@@ -977,6 +977,14 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   and never kept). On a care page nothing is offered: a film there shows no
   card, and a question page that sends a reader to Find Help keeps only its
   Find Help line.
+- **Films in the site search (2026-12-01)**: `build-search-index.mjs` has a
+  "Films" group read from the film library's own data: every narrated film
+  that is not an Explorer film (those are found by their Explorer pages), at
+  `<page>#film` with its first spoken words as its line, and every remade
+  film at its watch page. Rerun `pnpm run search:index` after a film is
+  published. The one-minute answers are found through their question
+  pages, whose prerendered text lists them by name; their spoken words are
+  not prerendered, because the page shows them only once a film is opened.
 - **Small pictures on film cards (2026-12-01)**: a card shows a thumbnail
   (480 wide, 360 for a tall one), never the 1920 poster; the player's own
   poster stays the full picture. `film/tools/make-thumbs.mjs` cuts them with

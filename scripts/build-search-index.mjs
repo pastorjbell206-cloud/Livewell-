@@ -20,6 +20,7 @@
  *   Compare the Views    theology/index.json                   -> /theology/doctrine/<slug>
  *   Church History       theology/church-history-*.json        -> /theology/history#<person-, council-, heresy-><name>
  *   Seasonal devotions   client/public/family-seasonal.json    -> /family/devotions?tab=<set>&day=<n>
+ *   Films                client/src/data/narrated-film-library.json, remakes.json -> <page>#film, /study/films/watch/<slug>
  *
  * A visitor who types the name of a section ("church history", "family
  * devotions", "study bible") must be handed that section. Until 2026-11 the
@@ -345,6 +346,42 @@ function films() {
     });
 }
 
+/**
+ * The film library's own films (client/src/data, written by
+ * scripts/build-narrated-films.mjs and scripts/build-shorts.mjs): every
+ * narrated film that sits on a page of its own kind (a book, a doctrine, a
+ * history lesson; the Explorer's films are found through films() above), and
+ * every film remade from James's essays and sermons, at its watch page. A
+ * film's line is its own first spoken words; a remade film's is what its
+ * script says it was made from. The one-minute answers are not repeated
+ * here: each is found through its question's own page.
+ */
+function filmLibrary() {
+  const data = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, "client/src/data", f), "utf8"));
+  const library = data("narrated-film-library.json");
+  const words = new Map(data("narrated-films.json").films.map((f) => [f.slug, f.lines]));
+  const seriesName = new Map(library.series.map((x) => [x.id, str(x.name)]));
+  const minutes = (sec) => `${Math.max(1, Math.round(sec / 60))} minute${Math.round(sec / 60) > 1 ? "s" : ""}`;
+  const narrated = library.films
+    .filter((f) => !f.page.startsWith("/study/explorer/watch/"))
+    .map((f) => ({
+      title: str(f.title),
+      blurb: clip((words.get(f.slug) ?? []).filter((l) => !l.shown).map((l) => str(l.text)).join(" ")),
+      facet: seriesName.get(f.series) ?? "",
+      keywords: `film video watch narrated ${minutes(f.seconds)}`,
+      href: `${f.page}#film`,
+    }));
+  const from = (r) => (r.source.kind === "book" ? `From the book ${r.page?.title ?? r.source.name}` : r.source.kind === "post" ? `From a Facebook post of ${r.source.name}` : `From the ${r.source.kind} “${r.source.name}”`);
+  const remade = data("remakes.json").remakes.map((r) => ({
+    title: str(r.title),
+    blurb: `${from(r)}. A film of about ${minutes(r.seconds)}, with every word written under it.`,
+    facet: "From James's essays and sermons",
+    keywords: `film video watch james bell ${r.source.kind} ${str(r.source.name)}`.toLowerCase(),
+    href: `/study/films/watch/${r.slug}`,
+  }));
+  return [...narrated, ...remade];
+}
+
 /** The Study Bible beyond its chapters: each book's introduction, the reading guides, the acts of the story. */
 function studyBible() {
   const books = readJson("bible/books.json").flatMap((b) => {
@@ -562,6 +599,8 @@ export function buildSearchIndex() {
       // the nation essays and church history, so that on a tie a search for a
       // council or for the Christian-nation question still opens the page it did.
       ...(questions().length ? [source("The case for the faith", "/questions", questions())] : []),
+      // After the pages the films sit on, so on a tie a book or a doctrine still opens as itself.
+      source("Films", "/study/films", filmLibrary()),
       source("Family Devotions", "/family/devotions", [...devotions(), ...seasonal()]),
       source("Family Catechism", "/family/catechism", catechism()),
       source("What the Bible Says", "/wisdom", [...wisdom(), ...wisdomDeep()]),

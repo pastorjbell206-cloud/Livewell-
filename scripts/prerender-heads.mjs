@@ -2903,6 +2903,9 @@ function prerenderQuestions(template) {
   };
   const shown = (a, pending) => a.pieces.filter((p) => p.live || pending);
   const list = (items) => `<ul>\n${items.map((x) => `<li>${inline(x)}</li>`).join("\n")}\n</ul>`;
+  /** page -> its one-minute films, in order (client/src/data/shorts.json, written by scripts/build-shorts.mjs). */
+  const SHORTS_BY_PAGE = new Map();
+  for (const x of readJsonSafe("client/src/data/shorts.json")?.shorts ?? []) SHORTS_BY_PAGE.set(x.page, [...(SHORTS_BY_PAGE.get(x.page) ?? []), x]);
 
   // The room and the claims index (pending while no area is live).
   const roomPending = !q.roomLive;
@@ -2955,6 +2958,9 @@ function prerenderQuestions(template) {
     });
     for (const p of a.pieces) {
       const route = `/questions/${a.slug}/${p.slug}`;
+      // The page's one-minute films, by the names their cards show (components/ShortAnswers.tsx).
+      // Their spoken words are not written here: the page shows them only once a film is opened.
+      const shortsHere = SHORTS_BY_PAGE.get(route) || [];
       const parts = p.sections.map((s) =>
         sec(s.heading, s.role === "argument"
           ? [mdToHtml(s.intro), `<ol>\n${s.steps.map((t) => `<li>${inline(t)}</li>`).join("\n")}\n</ol>`, `<p><strong>${inline(s.conclusion)}</strong></p>`, mdToHtml(s.after)].join("\n")
@@ -2974,6 +2980,7 @@ function prerenderQuestions(template) {
           // (.qx-short), so the answer sits where the page puts it and the
           // page's paragraph is never the larger paint.
           `<section><h2 class="pre-kicker">The short answer</h2>\n${mdToHtml(p.shortAnswer)}</section>`,
+          shortsHere.length ? sec("Short answers", `<p>${shortsHere.length === 1 ? "One short film" : `${shortsHere.length} short films`} on this question, about one minute each.</p>\n<ul>\n${shortsHere.map((x) => `<li>${escapeHtml(x.hookTitle)}</li>`).join("\n")}\n</ul>`) : "",
           ...parts,
           sec("Read the other side", list(p.otherSide || [])),
           sec("Read further", list(p.further || [])),
