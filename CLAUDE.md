@@ -489,7 +489,7 @@ be set before the Vercel build. Auth model: bcrypt password → HMAC-SHA256
 
 ### CI gates (`.github/workflows/ci.yml`)
 
-On every PR, five blocking steps: `pnpm check` → the content-gates step (65
+On every PR, five blocking steps: `pnpm check` → the content-gates step (66
 commands, the workflow file is the list; among them: 26 validators: scripture, design, life, studyguides, pathways,
 theology, politics, no-emdash, essays, content-integrity, skeptic-track,
 answers, argument-cases, links, needs (pages and drafts), grow-links, plans,
@@ -499,8 +499,8 @@ drift checks for the family year map, family index, topics index, search
 index, passage index, the seven cross-book Bible indexes (timeline, atlas,
 key words, hard passages, books at a glance, key chapters, themes), the
 Study Bible's word index and cross-reference index, Bible text, Bible word search, the 2027 story plan,
-the family film map, the memory verses and the Bible Explorer films'
-recorded voice) → `pnpm test` →
+the family film map, the memory verses, the Bible Explorer films'
+recorded voice, and the one-minute Shorts and remade films) → `pnpm test` →
 `pnpm build` → the canonical audit (sitemap +
 prerender + `audit:canonicals`). A separate, non-blocking `quality` job runs
 Lighthouse + axe against the built site. Keep all five blocking steps green.
@@ -951,6 +951,35 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   so import a helper from it nowhere outside `NarratedFilm.tsx`
   (`lib/filmLength.ts` is the helper's home): one such import put all the
   narration in the site's first script.
+- **Shorts and remade films, hosted on the site (2026-12-01; James: "Host on
+  the site")**: the one-minute Shorts and the films remade from his essays,
+  sermons and book play in the site's own player (`components/HostedVideo.tsx`:
+  no `<video>` until play, never by itself, `playsInline`), from the same
+  video store as the narrated films (`shorts/<id>.mp4`, `remakes/<slug>.mp4`),
+  never a YouTube embed. The videos are made outside the repo;
+  `scripts/build-shorts.mjs` reads that folder on his Mac and writes four
+  files to commit together: `client/src/data/shorts.json`,
+  `short-words.json`, `remakes.json`, `remake-words.json` (titles, hooks and
+  words are the scripts' own; nothing typed). Its `--check` is a content gate:
+  without the folder (CI) it holds the committed files to the site instead.
+  `scripts/publish-shorts.mjs` uploads what the data lists (`--dry-run`,
+  `--only`; it skips what is already there); remade films need a poster
+  first (`film/tools/remake-posters.mjs`). A Short belongs to a live
+  `/questions/<area>/<slug>` page and shows there as "Short answers"
+  (`components/ShortAnswers.tsx`), and in the film library as its ninth
+  series, "One-minute answers" (`?series=shorts`; a card opens
+  `<page>?short=<id>#short-answers`). The tenth, "From James's essays and
+  sermons" (`?series=remakes`), gives each remade film a watch page,
+  `/study/films/watch/<slug>`, linked from its book's page
+  (`components/RemakesHere.tsx`) only where the site has that page
+  (`scripts/remake-pages.json` for a book; an essay only by its own title on
+  the shelf). One Short never rolls into the next; on a care page (the piece
+  itself sends a reader to Find Help) no next one is offered and Find Help
+  stays under the row. Watched and left-at join `livewell-progress-films-v1`
+  as `short:<id>` and `remake:<slug>`. **Held:** the three Shorts on
+  `/questions/morality/what-the-bible-says-about-homosexuality` wait for
+  James; `scripts/lib/shorts-source.mjs` refuses them by id and
+  `lib/shorts.test.ts` fails if they reach any data file.
 - **Films in the family devotions (James, 2026-11-22)**: a devotion or a
   catechism question whose passage or subject has a finished Bible Explorer
   film offers it as "Watch first", played in place at the younger level

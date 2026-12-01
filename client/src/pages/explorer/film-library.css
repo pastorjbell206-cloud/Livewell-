@@ -67,6 +67,14 @@
 .fl-seen, .fl-left { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 500; }
 .fl-heard { font-family: var(--font-reading); font-size: 15px; line-height: 1.5; color: var(--ink-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
+/* Tall cards (the one-minute answers), and a tall picture shown whole in a wide frame. */
+.fl-pic--tall { aspect-ratio: 9 / 16; }
+.fl-pic--fit { background: var(--charcoal); }
+.fl-pic--fit img { object-fit: contain; }
+.fl-grid--tall { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-3) var(--s-2); }
+.fl-grid--tall .fl-name { font-size: 18px; }
+.fl-shelf__head .fl-meta { margin-top: 2px; }
+
 .fl-none { max-width: 62ch; }
 .fl-none p { font-family: var(--B); font-size: 17px; line-height: 1.6; color: var(--ink); margin: 0 0 var(--s-2); }
 
@@ -109,6 +117,9 @@
 @media (max-width: 1000px) {
   .fl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fl-grid--row > li:nth-child(n + 4) { display: none; }
+  .fl-grid--tall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fl-grid--tall.fl-grid--row > li:nth-child(4) { display: block; }
+  .fl-grid--tall.fl-grid--row > li:nth-child(n + 5) { display: none; }
   .fl-start { grid-template-columns: minmax(0, 1fr); align-items: start; }
 }
 @media (max-width: 720px) {
@@ -117,8 +128,29 @@
   .fl-row { grid-template-columns: 1.25rem 104px minmax(0, 1fr); gap: 12px; }
   .fl-row__name { font-size: 19px; }
   .fl-grid--row > li:nth-child(n + 4) { display: block; }
+  .fl-grid--tall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fl-grid--tall.fl-grid--row > li:nth-child(n + 5) { display: none; }
+  .fl-grid--tall .fl-name { font-size: 17px; }
   /* One line of chips that scrolls sideways, bleeding to the screen's edge so a cut chip shows there is more. */
   .fl-chips { flex-wrap: nowrap; overflow-x: auto; margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding: 4px var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
   .fl-chips::-webkit-scrollbar { display: none; }
   .fl-chip { flex: none; padding: 0 14px; font-size: 14px; white-space: nowrap; }
 }
+
+/* ── A remade film's own page (RemakeWatch.tsx) ── */
+.rw { background: var(--bone); padding: var(--s-3) var(--gutter) var(--s-6); }
+.rw__wrap { max-width: var(--w-content); margin: 0 auto; }
+.rw__film--tall { display: flex; justify-content: center; }
+.rw__note { font-family: var(--U); font-size: 14px; line-height: 1.6; color: var(--ink-muted); margin: var(--s-1) 0 0; max-width: 68ch; }
+.rw__seen { margin-left: 12px; }
+.rw__from { margin: var(--s-3) 0 0; }
+.rw__from .btn, .rw__all .btn { gap: 8px; }
+.rw__h2 { margin-top: var(--s-5); }
+.rw__words { max-width: var(--w-read); }
+.rw__words section + section { margin-top: var(--s-4); }
+.rw__words .eyebrow { margin: 0 0 var(--s-1); }
+.rw__words p { font-family: var(--font-reading); font-size: var(--fs-read); line-height: var(--lh-read); color: var(--ink); margin: 0 0 1.1em; }
+.rw__words blockquote { margin: 0 0 1.1em; padding: 2px 0 2px var(--s-2); border-left: 3px solid var(--mustard); }
+.rw__words blockquote p { margin-bottom: 6px; font-style: italic; }
+.rw__words blockquote footer { font-family: var(--U); font-size: 13px; color: var(--ink-muted); }
+.rw__all { margin: var(--s-3) 0 0; }
