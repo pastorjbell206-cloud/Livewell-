@@ -1,7 +1,7 @@
 /**
  * HostedVideo: the site's own player for a video kept in the site's video
- * store (the one-minute Shorts, the films remade from James's essays and
- * sermons). James, 2026-12-01: "Host on the site".
+ * store (the narrated films, the one-minute Shorts, the films remade from
+ * James's essays and sermons). James, 2026-12-01: "Host on the site".
  *
  * Nothing of the video is asked for until play is pressed: before that there
  * is no <video> element, only the picture and a real button. It never starts
@@ -10,11 +10,17 @@
  * join the films' record on the device (livewell-progress-films-v1) under
  * `progressKey`, so a film is offered again from where it stopped.
  *
+ * `captions` is the film's WebVTT file (lib/captions.ts). It is attached as
+ * a real captions track when the video element is made, and the button under
+ * the film turns it on and off; the choice is kept on the device and follows
+ * the browser's own captions menu too.
+ *
  * `started` is for a video the reader has just chosen by pressing its card:
  * that press is the press of play.
  */
-import { useRef, useState } from "react";
-import { Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Captions, Play } from "lucide-react";
+import { readCaptionsOn, saveCaptionsOn } from "@/lib/captions";
 import { clock, noteFilmProgress, readFilmProgress, spokenLength } from "@/lib/filmLibrary";
 import "./hosted-video.css";
 
@@ -24,6 +30,8 @@ export default function HostedVideo({
   title,
   seconds,
   progressKey,
+  captions,
+  playLabel = "Play",
   vertical = false,
   started = false,
   onEnded,
@@ -34,6 +42,10 @@ export default function HostedVideo({
   title: string;
   seconds: number;
   progressKey: string;
+  /** The film's captions file. */
+  captions?: string;
+  /** The words on the play button. */
+  playLabel?: string;
   vertical?: boolean;
   started?: boolean;
   onEnded?: () => void;
@@ -46,49 +58,86 @@ export default function HostedVideo({
     const p = readFilmProgress()[progressKey];
     return p && !p.done && p.t >= 5 ? p.t : 0;
   });
+  const [cc, setCc] = useState(readCaptionsOn);
+  const [ccKept, setCcKept] = useState(true);
+  const video = useRef<HTMLVideoElement>(null);
   const noted = useRef(0);
   const note = (v: HTMLVideoElement, done = false) => {
     noted.current = v.currentTime;
     onSaved?.(noteFilmProgress(progressKey, v.currentTime, done));
   };
+  const choose = (on: boolean) => {
+    setCc(on);
+    setCcKept(saveCaptionsOn(on));
+  };
+
+  // The track follows the choice; a choice made in the browser's own captions menu is kept as well.
+  useEffect(() => {
+    const tracks = video.current?.textTracks;
+    const track = tracks?.[0];
+    if (!tracks || !track) return;
+    track.mode = cc ? "showing" : "disabled";
+    const heard = () => {
+      const on = track.mode === "showing";
+      if (on !== cc) choose(on);
+    };
+    tracks.addEventListener("change", heard);
+    return () => tracks.removeEventListener("change", heard);
+  }, [cc, playing]);
 
   return (
-    <div className={vertical ? "hv hv--tall" : "hv"} data-hosted-video={progressKey}>
-      {playing ? (
-        <video
-          controls
-          autoPlay
-          playsInline
-          preload="metadata"
-          poster={poster}
-          aria-label={title}
-          onLoadedMetadata={(e) => {
-            const v = e.currentTarget;
-            if (left && left < v.duration - 5) v.currentTime = left;
-          }}
-          onTimeUpdate={(e) => {
-            const v = e.currentTarget;
-            if (Math.abs(v.currentTime - noted.current) >= 5) note(v);
-          }}
-          onPause={(e) => {
-            if (!e.currentTarget.ended) note(e.currentTarget);
-          }}
-          onEnded={(e) => {
-            note(e.currentTarget, true);
-            onEnded?.();
-          }}
-        >
-          <source src={src} type="video/mp4" />
-          <a href={src}>Download the video</a>
-        </video>
-      ) : (
-        <button type="button" className="hv__start" onClick={() => setPlaying(true)} aria-label={left ? `Keep watching from ${clock(left)}: ${title}` : `Play: ${title} (${spokenLength(seconds)})`}>
-          <img src={poster} alt="" loading="lazy" decoding="async" width={vertical ? 720 : 1280} height={vertical ? 1280 : 720} />
-          <span className="hv__pill" aria-hidden="true">
-            <Play size={18} fill="currentColor" />
-            {left ? `Keep watching from ${clock(left)}` : "Play"}
-          </span>
-        </button>
+    <div className={vertical ? "hv-wrap hv-wrap--tall" : "hv-wrap"} data-hosted-video={progressKey}>
+      <div className={vertical ? "hv hv--tall" : "hv"}>
+        {playing ? (
+          <video
+            ref={video}
+            controls
+            autoPlay
+            playsInline
+            preload="metadata"
+            poster={poster}
+            aria-label={title}
+            onLoadedMetadata={(e) => {
+              const v = e.currentTarget;
+              if (left && left < v.duration - 5) v.currentTime = left;
+            }}
+            onTimeUpdate={(e) => {
+              const v = e.currentTarget;
+              if (Math.abs(v.currentTime - noted.current) >= 5) note(v);
+            }}
+            onPause={(e) => {
+              if (!e.currentTarget.ended) note(e.currentTarget);
+            }}
+            onEnded={(e) => {
+              note(e.currentTarget, true);
+              onEnded?.();
+            }}
+          >
+            <source src={src} type="video/mp4" />
+            {captions && <track kind="captions" srcLang="en" label="English" src={captions} default={cc} />}
+            <a href={src}>Download the video</a>
+          </video>
+        ) : (
+          <button type="button" className="hv__start" onClick={() => setPlaying(true)} aria-label={left ? `Keep watching from ${clock(left)}: ${title}` : `${playLabel}: ${title} (${spokenLength(seconds)})`}>
+            <img src={poster} alt="" loading="lazy" decoding="async" width={vertical ? 720 : 1280} height={vertical ? 1280 : 720} />
+            <span className="hv__pill" aria-hidden="true">
+              <Play size={18} fill="currentColor" />
+              {left ? `Keep watching from ${clock(left)}` : playLabel}
+            </span>
+          </button>
+        )}
+      </div>
+      {captions && (
+        <div className="hv-bar">
+          <button type="button" className="hv-cc" aria-pressed={cc} onClick={() => choose(!cc)} data-captions={cc ? "on" : "off"}>
+            <Captions size={18} strokeWidth={1.75} aria-hidden="true" />
+            Captions
+            <span className="hv-cc__state" aria-hidden="true">
+              {cc ? "On" : "Off"}
+            </span>
+          </button>
+          {!ccKept && <span className="hv-bar__note">Couldn't save to this browser. This choice will not survive a reload.</span>}
+        </div>
       )}
     </div>
   );

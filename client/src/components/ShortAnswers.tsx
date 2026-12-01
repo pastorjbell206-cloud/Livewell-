@@ -20,6 +20,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
 import { Check, Play, X } from "lucide-react";
 import HostedVideo from "@/components/HostedVideo";
+import { captionsFor } from "@/lib/captions";
 import { holdInView } from "@/lib/followHash";
 import { clock, readFilmProgress, spokenLength, type FilmProgress } from "@/lib/filmLibrary";
 import { SHORTS_ANCHOR, SHORT_PARAM, loadShortWords, shortCover, shortKey, shortPicture, shortVideo, shortsOn, watchedShort, type ShortLine } from "@/lib/shorts";
@@ -108,6 +109,7 @@ export default function ShortAnswers({ page }: { page: string }) {
             title={now.hookTitle}
             seconds={now.seconds}
             progressKey={shortKey(now.id)}
+            captions={captionsFor("shorts", now.id)}
             onSaved={setSaved}
             onEnded={() => {
               setEnded(true);

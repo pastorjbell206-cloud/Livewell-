@@ -1,7 +1,9 @@
 /* The site's own video player (components/HostedVideo.tsx). Tokens only. */
 .hv { position: relative; aspect-ratio: 16 / 9; width: 100%; background: var(--bone-muted); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
 /* A tall video is never taller than the screen it plays on. */
-.hv--tall { aspect-ratio: 9 / 16; width: min(100%, calc(min(78vh, 640px) * 9 / 16)); }
+.hv--tall { aspect-ratio: 9 / 16; }
+.hv-wrap { width: 100%; }
+.hv-wrap--tall { width: min(100%, calc(min(78vh, 640px) * 9 / 16)); }
 .hv video { display: block; width: 100%; height: 100%; background: var(--charcoal); }
 .hv__start { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .hv__start:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
@@ -15,3 +17,18 @@
 }
 /* A tall picture carries its title in the middle: the button sits under it. */
 .hv--tall .hv__pill { top: auto; bottom: 12%; transform: translateX(-50%); }
+
+/* Under the film: the captions switch. */
+.hv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin-top: 6px; }
+.hv-cc {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 12px;
+  font-family: var(--U); font-size: 14px; font-weight: 500; line-height: 1.2; color: var(--ink);
+  background: transparent; border: 1px solid var(--borderdk); border-radius: var(--radius-pill); cursor: pointer;
+}
+.hv-cc:hover { border-color: var(--ink); }
+.hv-cc:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hv-cc[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bone); }
+.hv-cc__state { font-weight: 400; opacity: 0.75; font-variant-numeric: tabular-nums; }
+.hv-bar__note { font-family: var(--U); font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
+/* Captions the viewer turned on: the site's reading face, sized to the film. */
+.hv video::cue { font-family: var(--U); line-height: 1.35; }

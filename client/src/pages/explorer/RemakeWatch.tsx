@@ -18,6 +18,7 @@ import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
 import HostedVideo from "@/components/HostedVideo";
 import TurnNav from "@/components/TurnNav";
+import { captionsFor } from "@/lib/captions";
 import { LIBRARY_PATH, readFilmProgress } from "@/lib/filmLibrary";
 import { lengthLabel } from "@/lib/filmLength";
 import { moreById, moreHref } from "@/lib/moreFilms";
@@ -84,6 +85,7 @@ function Watch({ film }: { film: Remake }) {
               title={film.title}
               seconds={film.seconds}
               progressKey={remakeKey(film.slug)}
+              captions={captionsFor("remakes", film.slug)}
               onSaved={setSaved}
               onEnded={() => setWatched(true)}
             />

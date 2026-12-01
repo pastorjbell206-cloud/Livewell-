@@ -44,7 +44,7 @@
 
 @media (max-width: 640px) {
   .sa__stage { grid-template-columns: minmax(0, 1fr); padding: 12px; }
-  .sa__stage .hv--tall { margin: 0 auto; }
+  .sa__stage .hv-wrap--tall { margin: 0 auto; }
   .sa .sa__row { display: flex; gap: 12px; overflow-x: auto; margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 8px; scroll-snap-type: x proximity; scroll-padding: 0 var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
   .sa .sa__row::-webkit-scrollbar { display: none; }
   .sa .sa__row > li { flex: 0 0 44%; scroll-snap-align: start; }

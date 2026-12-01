@@ -489,7 +489,7 @@ be set before the Vercel build. Auth model: bcrypt password → HMAC-SHA256
 
 ### CI gates (`.github/workflows/ci.yml`)
 
-On every PR, five blocking steps: `pnpm check` → the content-gates step (66
+On every PR, five blocking steps: `pnpm check` → the content-gates step (67
 commands, the workflow file is the list; among them: 26 validators: scripture, design, life, studyguides, pathways,
 theology, politics, no-emdash, essays, content-integrity, skeptic-track,
 answers, argument-cases, links, needs (pages and drafts), grow-links, plans,
@@ -500,7 +500,8 @@ index, passage index, the seven cross-book Bible indexes (timeline, atlas,
 key words, hard passages, books at a glance, key chapters, themes), the
 Study Bible's word index and cross-reference index, Bible text, Bible word search, the 2027 story plan,
 the family film map, the memory verses, the Bible Explorer films'
-recorded voice, and the one-minute Shorts and remade films) → `pnpm test` →
+recorded voice, the one-minute Shorts and remade films, and every hosted
+video's captions) → `pnpm test` →
 `pnpm build` → the canonical audit (sitemap +
 prerender + `audit:canonicals`). A separate, non-blocking `quality` job runs
 Lighthouse + axe against the built site. Keep all five blocking steps green.
@@ -951,6 +952,21 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   so import a helper from it nowhere outside `NarratedFilm.tsx`
   (`lib/filmLength.ts` is the helper's home): one such import put all the
   narration in the site's first script.
+- **Captions on every hosted video (2026-12-01)**: one player,
+  `components/HostedVideo.tsx`, plays the narrated films, the Shorts and the
+  remade films, and attaches a real captions track (WebVTT) when the video
+  element is made. `scripts/build-captions.mjs` writes
+  `client/public/captions/<films|shorts|remakes>/<id>.vtt` from data that
+  exists: a narrated film's `timeline.json` (a long line is cut into
+  captions, never reworded; rules in `scripts/lib/captions.mjs`), a Short's
+  or remade film's own `.srt`. Its `--check` is a content gate (without the
+  videos' folder it rebuilds the films' and holds the rest to one sound file
+  per listed video), so rerun it after `build-narrated-films.mjs` or
+  `build-shorts.mjs` changes what is listed. Every film already draws its
+  words in the picture, so captions start off (`CAPTIONS_START_ON` in
+  `lib/captions.ts`); the "Captions" button under a film turns them on, and
+  the choice is kept on the device (`livewell-captions-v1`). The front
+  page's welcome film has its own player and no track yet.
 - **Small pictures on film cards (2026-12-01)**: a card shows a thumbnail
   (480 wide, 360 for a tall one), never the 1920 poster; the player's own
   poster stays the full picture. `film/tools/make-thumbs.mjs` cuts them with
