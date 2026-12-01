@@ -1,0 +1,147 @@
+{
+ "host": "https://6tank2ikr2l6p1eo.public.blob.vercel-storage.com/remakes",
+ "remakes": [
+  {
+   "slug": "the-messiah-you-want-vs-the-messiah-you-need",
+   "title": "The Messiah You Want vs. the Messiah You Need",
+   "seconds": 544,
+   "source": {
+    "kind": "book",
+    "name": "When \"God Bless America\" Replaces \"Thy Kingdom Come\""
+   },
+   "page": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  {
+   "slug": "zanah-a-spiritual-affair",
+   "title": "Zanah - A Spiritual Affair",
+   "seconds": 366,
+   "source": {
+    "kind": "book",
+    "name": "When \"God Bless America\" Replaces \"Thy Kingdom Come\""
+   },
+   "page": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  {
+   "slug": "the-most-dangerous-sentence",
+   "title": "The Most Dangerous Sentence",
+   "seconds": 354,
+   "source": {
+    "kind": "book",
+    "name": "When \"God Bless America\" Replaces \"Thy Kingdom Come\""
+   },
+   "page": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  {
+   "slug": "political-idolatry",
+   "title": "Political Idolatry",
+   "seconds": 333,
+   "source": {
+    "kind": "book",
+    "name": "When \"God Bless America\" Replaces \"Thy Kingdom Come\""
+   },
+   "page": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  {
+   "slug": "when-patriotism-becomes-a-savior",
+   "title": "When Patriotism Becomes a Savior",
+   "seconds": 360,
+   "source": {
+    "kind": "book",
+    "name": "When \"God Bless America\" Replaces \"Thy Kingdom Come\""
+   },
+   "page": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  {
+   "slug": "when-god-doesnt-make-sense",
+   "title": "When God Doesn't Make Sense",
+   "seconds": 507,
+   "source": {
+    "kind": "essay",
+    "name": "When God Doesn’t Make Sense"
+   }
+  },
+  {
+   "slug": "the-cross-and-the-sword",
+   "title": "The Cross and the Sword",
+   "seconds": 495,
+   "source": {
+    "kind": "book",
+    "name": "When \"God Bless America\" Replaces \"Thy Kingdom Come\""
+   },
+   "page": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  {
+   "slug": "followers-of-the-way",
+   "title": "Followers of the Way",
+   "seconds": 413,
+   "source": {
+    "kind": "podcast",
+    "name": "Following the Way"
+   }
+  },
+  {
+   "slug": "suffering-and-the-kingdom",
+   "title": "Suffering and the Kingdom",
+   "seconds": 455,
+   "source": {
+    "kind": "sermon",
+    "name": "How Suffering Advances the Kingdom"
+   }
+  },
+  {
+   "slug": "breaking-the-cycle",
+   "title": "Breaking the Cycle",
+   "seconds": 107,
+   "source": {
+    "kind": "post",
+    "name": "July 17, 2025"
+   }
+  },
+  {
+   "slug": "mishpat-a-justice-framework",
+   "title": "Mishpat - A Justice Framework",
+   "seconds": 331,
+   "source": {
+    "kind": "essay",
+    "name": "Before We Choose Sides, We Must Grieve"
+   }
+  },
+  {
+   "slug": "unlearning-faith",
+   "title": "Unlearning Faith",
+   "seconds": 174,
+   "source": {
+    "kind": "post",
+    "name": "July 16, 2025"
+   }
+  },
+  {
+   "slug": "persecution-that-ignited-growth",
+   "title": "Persecution That Ignited Growth",
+   "seconds": 71,
+   "vertical": true,
+   "source": {
+    "kind": "sermon",
+    "name": "How Suffering Advances the Kingdom"
+   }
+  }
+ ]
+}

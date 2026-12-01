@@ -1,0 +1,52 @@
+/* "Short answers" on a question page (components/ShortAnswers.tsx). Tokens only. */
+.sa { margin: 0 0 var(--s-4); padding: var(--s-3) 0 0; border-top: 1px solid var(--border); scroll-margin-top: 96px; }
+.sa .sa__eyebrow { display: flex; margin: 0 0 6px; }
+.sa .sa__title { font-family: var(--F); font-weight: 400; font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 6px; }
+.sa .sa__line, .sa .sa__meta, .sa .sa__help { font-family: var(--U); font-size: 14px; line-height: 1.6; color: var(--ink-muted); margin: 0; }
+.sa .sa__line { margin-bottom: var(--s-2); max-width: 62ch; }
+
+/* The row of tall cards: three side by side; on a phone one line that scrolls sideways. */
+.sa .sa__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+.sa .sa__row > li { margin: 0; padding: 0; }
+.sa__card { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.sa__card:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.sa__pic { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: var(--bone-muted); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.sa__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sa__card:hover .sa__pic, .sa__card[aria-pressed="true"] .sa__pic { border-color: var(--ink); }
+.sa__card[aria-pressed="true"] .sa__pic { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sa__play {
+  position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+  border-radius: var(--radius-pill); background: var(--charcoal); color: var(--charcoal-fg); border: 1px solid color-mix(in srgb, var(--charcoal-fg) 35%, transparent);
+}
+.sa__len {
+  position: absolute; right: 8px; bottom: 8px; padding: 3px 8px; border-radius: var(--radius-sm); background: var(--charcoal); color: var(--charcoal-fg);
+  font-family: var(--U); font-size: 13px; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums;
+}
+.sa__name { font-family: var(--F); font-size: 19px; font-weight: 500; line-height: 1.2; color: var(--ink); }
+.sa__card:hover .sa__name { text-decoration: underline; text-decoration-color: var(--mustard); text-underline-offset: 3px; }
+.sa__seen { display: inline-flex; align-items: center; gap: 4px; margin-left: 12px; font-family: var(--U); font-size: 13px; font-weight: 500; color: var(--ink); }
+.sa__card .sa__seen { margin-left: 0; }
+
+/* The film that is open: the player, and beside it its name, its words and what comes next. */
+.sa__stage { display: grid; grid-template-columns: minmax(0, 288px) minmax(0, 1fr); gap: var(--s-3); align-items: start; margin: 0 0 var(--s-3); padding: var(--s-2); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); scroll-margin-top: 96px; }
+.sa .sa__now { font-family: var(--F); font-size: var(--fs-h3); font-weight: 500; line-height: 1.2; color: var(--ink); margin: 0 0 6px; }
+.sa .sa__now:focus { outline: none; }
+.sa .sa__now:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.sa__words { margin-top: var(--s-1); }
+.sa__words summary { display: flex; align-items: center; min-height: 44px; font-family: var(--U); font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.sa .sa__words ol { margin: 4px 0 var(--s-1); padding-left: 1.4em; }
+.sa .sa__words li { font-family: var(--font-reading); font-size: 17px; line-height: 1.6; color: var(--ink); margin: 0 0 0.5em; }
+.sa__ref { font-family: var(--U); font-size: 13px; color: var(--ink-muted); }
+.sa__acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s-2); }
+.sa__acts .btn { gap: 8px; }
+.sa__link { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: underline; text-decoration-color: var(--mustard); text-underline-offset: 3px; cursor: pointer; min-height: 44px; }
+.sa .sa__help { margin-top: var(--s-2); font-size: 15px; color: var(--ink); }
+
+@media (max-width: 640px) {
+  .sa__stage { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .sa__stage .hv--tall { margin: 0 auto; }
+  .sa .sa__row { display: flex; gap: 12px; overflow-x: auto; margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 8px; scroll-snap-type: x proximity; scroll-padding: 0 var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .sa .sa__row::-webkit-scrollbar { display: none; }
+  .sa .sa__row > li { flex: 0 0 44%; scroll-snap-align: start; }
+  .sa__name { font-size: 17px; }
+}

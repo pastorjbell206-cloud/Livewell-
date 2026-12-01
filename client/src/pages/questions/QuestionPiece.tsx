@@ -2,7 +2,8 @@
  * /questions/:area/:slug: one piece of the apologetics library
  * (client/public/questions/<area>/<slug>.json), word for word.
  *
- * The short answer at the top; then the contents of the argued piece, each
+ * The short answer at the top; then the page's one-minute films, where it
+ * has any ("Short answers", components/ShortAnswers.tsx); then the contents of the argued piece, each
  * part with a way back to the contents (a long page on a phone needs one);
  * the argument's steps as a real numbered list with the step that carries
  * the weight marked; the two reading lists; the piece's own pointers into the
@@ -13,6 +14,7 @@
  */
 import FilmsHere from "@/components/FilmsHere";
 import NarratedFilm from "@/components/NarratedFilm";
+import { Suspense, lazy } from "react";
 import { Link, useRoute } from "wouter";
 import { ArrowLeft, ArrowRight, ArrowUp, BookOpen, MessageCircleQuestion } from "lucide-react";
 import Layout from "@/components/Layout";
@@ -24,6 +26,9 @@ import { SCRIPTURE_BOOKS } from "@/lib/scripture-ref";
 import { QUESTIONS_ROOM, areaHref, fetchQuestionPiece, fetchQuestionsIndex, pieceHref, sectionId, visiblePieces, type QPiece, type QSection } from "@/lib/questions";
 import { QMd, ReviewLine, Waiting, useQFile } from "./parts";
 import "./questions.css";
+
+/** The page's one-minute films, in their own chunk (components/ShortAnswers.tsx reads which, from the Shorts' own data). */
+const ShortAnswers = lazy(() => import("@/components/ShortAnswers"));
 
 const SITE = "https://www.livewellbyjamesbell.co";
 
@@ -116,6 +121,10 @@ export default function QuestionPiece() {
               <h2 className="eyebrow">The short answer</h2>
               <QMd>{p.shortAnswer}</QMd>
             </div>
+
+            <Suspense fallback={null}>
+              <ShortAnswers key={pieceHref(area, slug)} page={pieceHref(area, slug)} />
+            </Suspense>
 
             <nav className="qx-contents" id="contents" aria-labelledby="qx-contents-title">
               <h2 id="qx-contents-title" className="eyebrow">In this piece</h2>

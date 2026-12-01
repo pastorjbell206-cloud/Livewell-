@@ -14,6 +14,7 @@ import { freeEbook } from "@/data/ebooks";
 import { OfferLine, OfferMeta, useEbookLabel } from "@/components/BookOffer";
 import { AUTHOR_BIO, SITE_URL } from "@/lib/site";
 import NarratedFilm from "@/components/NarratedFilm";
+import RemakesHere from "@/components/RemakesHere";
 
 const COVER = "/covers/when-god-bless-america-800.webp";
 const SHARE = "/covers/when-god-bless-america.jpg";
@@ -87,6 +88,7 @@ export default function WhenGodBlessAmerica() {
       </section>
 
       <NarratedFilm page="/books/a-higher-allegiance" band="warm" />
+      <RemakesHere page="/books/a-higher-allegiance" />
 
       {/* PITCH */}
       <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--s-4)" }}>
