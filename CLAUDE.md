@@ -967,6 +967,16 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   `lib/captions.ts`); the "Captions" button under a film turns them on, and
   the choice is kept on the device (`livewell-captions-v1`). The front
   page's welcome film has its own player and no track yet.
+- **Up next (2026-12-01)**: when a narrated film, a Short or a remade film
+  plays to its end, the player shows one card under it
+  (`components/UpNext.tsx`): the next film of its series in the order its
+  previous and next links already use (small picture, name, length, Play)
+  and "Back to the series". Nothing starts by itself and nothing counts
+  down; Play on a film that sits on another page opens that page and starts
+  it there (`playOnArrival` in `lib/filmLibrary.ts`, good for four seconds
+  and never kept). On a care page nothing is offered: a film there shows no
+  card, and a question page that sends a reader to Find Help keeps only its
+  Find Help line.
 - **Small pictures on film cards (2026-12-01)**: a card shows a thumbnail
   (480 wide, 360 for a tall one), never the 1920 poster; the player's own
   poster stays the full picture. `film/tools/make-thumbs.mjs` cuts them with

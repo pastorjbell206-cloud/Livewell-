@@ -224,6 +224,20 @@ export function placeInSeries(slug: string): SeriesPlace | null {
   };
 }
 
+/* ── "Up next": a film the reader pressed Play for on another page ──── */
+
+let arriving: { key: string; at: number } | null = null;
+
+/** Play was pressed for a film that sits on another page: its player starts when that page opens. */
+export function playOnArrival(key: string, now = Date.now()): void {
+  arriving = { key, at: now };
+}
+
+/** Whether Play was pressed for this film a moment ago, on the page before. Never true on a plain visit. */
+export function arrivedToPlay(key: string, now = Date.now()): boolean {
+  return arriving !== null && arriving.key === key && now - arriving.at < 4000;
+}
+
 /* ── What this device has watched ────────────────────────────────────── */
 
 export const FILM_PROGRESS_KEY = "livewell-progress-films-v1";

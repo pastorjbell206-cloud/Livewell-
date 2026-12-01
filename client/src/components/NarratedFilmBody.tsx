@@ -7,19 +7,23 @@
  *
  * Under the words: the film before and the film after it in its series, and
  * the way back to the whole series in the film library (lib/filmLibrary.ts;
- * no film is typed here). A film on a care page offers none of that
+ * no film is typed here). When the film ends, the same next film is offered
+ * under the player as "Up next" (components/UpNext.tsx): it starts only when
+ * Play is pressed. A film on a care page offers none of that
  * (data/sensitive-pages.json, as with tools). Where the film was left, and
  * that it was finished, is kept on the device so the library can offer
  * "Continue watching".
  */
-import { useId } from "react";
+import { useId, useState } from "react";
 import { Link } from "wouter";
 import data from "@/data/narrated-films.json";
 import HostedVideo from "@/components/HostedVideo";
 import TurnNav from "@/components/TurnNav";
+import UpNext from "@/components/UpNext";
+import { followHash } from "@/lib/followHash";
 import { captionsFor } from "@/lib/captions";
 import { lengthLabel } from "@/lib/filmLength";
-import { FILM_ANCHOR, filmBySlug, filmPageHref, libraryHref, placeInSeries } from "@/lib/filmLibrary";
+import { FILM_ANCHOR, arrivedToPlay, filmBySlug, filmPageHref, filmPicture, libraryHref, placeInSeries, playOnArrival } from "@/lib/filmLibrary";
 
 type Line = { text: string; ref?: string; shown?: boolean };
 type FilmData = {
@@ -45,9 +49,12 @@ export default function NarratedFilmBody({
 }) {
   const film = FILMS.find((f) => f.slug === slug);
   const titleId = useId();
+  // Play was pressed for this film under the one before it ("Up next"): that press starts it.
+  const [started] = useState(() => arrivedToPlay(slug));
   if (!film) return null;
   const card = filmBySlug(film.slug);
   const place = card && !card.care ? placeInSeries(film.slug) : null;
+  const nextFilm = place?.next ?? null;
 
   return (
     <section
@@ -90,7 +97,30 @@ export default function NarratedFilmBody({
           a person. Every word is under the film.
         </p>
 
-        <HostedVideo src={film.video} poster={film.poster} title={film.title} seconds={film.seconds} progressKey={film.slug} captions={captionsFor("films", film.slug)} playLabel="Play the film" />
+        <HostedVideo src={film.video} poster={film.poster} title={film.title} seconds={film.seconds} progressKey={film.slug} captions={captionsFor("films", film.slug)}
+          playLabel="Play the film"
+          started={started}
+          after={
+            place && (
+              <UpNext
+                series={place.series.name}
+                back={libraryHref({ series: place.series.id })}
+                next={
+                  nextFilm && {
+                    title: nextFilm.title,
+                    seconds: nextFilm.seconds,
+                    picture: filmPicture(nextFilm.slug),
+                    href: filmPageHref(nextFilm),
+                    onPlay: () => {
+                      playOnArrival(nextFilm.slug);
+                      followHash(`#${FILM_ANCHOR}`);
+                    },
+                  }
+                }
+              />
+            )
+          }
+        />
 
         <details style={{ marginTop: "var(--s-2)" }}>
           <summary

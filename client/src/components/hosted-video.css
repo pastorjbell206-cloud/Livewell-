@@ -32,3 +32,29 @@
 .hv-bar__note { font-family: var(--U); font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
 /* Captions the viewer turned on: the site's reading face, sized to the film. */
 .hv video::cue { font-family: var(--U); line-height: 1.35; }
+
+/* "Up next", under a film that has ended (components/UpNext.tsx). */
+.un { margin-top: 10px; padding: 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.un__film { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; }
+.un__pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bone-muted); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.un__pic--tall { aspect-ratio: 9 / 16; width: 56px; justify-self: center; }
+.un__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.un .un__eyebrow { display: flex; margin: 0 0 4px; }
+.un .un__name { font-family: var(--F); font-size: 21px; font-weight: 500; line-height: 1.2; color: var(--ink); margin: 0; }
+.un .un__meta { font-family: var(--U); font-size: 13px; line-height: 1.5; color: var(--ink-muted); margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+.un .un__end { font-family: var(--B); font-size: 16px; line-height: 1.6; color: var(--ink); margin: 0; }
+.un__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 12px; }
+.un__acts .btn { gap: 8px; }
+.un a.un__back {
+  border: 0; background: none; box-shadow: none;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font-family: var(--U); font-size: 15px; font-weight: 500; color: var(--ink);
+  text-decoration: underline; text-decoration-color: var(--mustard); text-underline-offset: 4px;
+}
+.un a.un__back:hover { text-decoration-thickness: 2px; }
+.un a.un__back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (min-width: 720px) {
+  .hv-wrap:not(.hv-wrap--tall) .un { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-3); padding: 16px 18px; }
+  .hv-wrap:not(.hv-wrap--tall) .un__film { grid-template-columns: 160px minmax(0, 1fr); }
+  .hv-wrap:not(.hv-wrap--tall) .un__acts { margin-top: 0; justify-content: flex-end; }
+}

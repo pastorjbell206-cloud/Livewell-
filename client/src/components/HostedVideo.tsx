@@ -15,10 +15,13 @@
  * the film turns it on and off; the choice is kept on the device and follows
  * the browser's own captions menu too.
  *
+ * `after` is what to offer once the film has played to its end ("Up next",
+ * components/UpNext.tsx); it is taken away again if the film is replayed.
+ *
  * `started` is for a video the reader has just chosen by pressing its card:
  * that press is the press of play.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Captions, Play } from "lucide-react";
 import { readCaptionsOn, saveCaptionsOn } from "@/lib/captions";
 import { clock, noteFilmProgress, readFilmProgress, spokenLength } from "@/lib/filmLibrary";
@@ -34,6 +37,7 @@ export default function HostedVideo({
   playLabel = "Play",
   vertical = false,
   started = false,
+  after,
   onEnded,
   onSaved,
 }: {
@@ -48,6 +52,8 @@ export default function HostedVideo({
   playLabel?: string;
   vertical?: boolean;
   started?: boolean;
+  /** Shown under the film once it has ended. */
+  after?: ReactNode;
   onEnded?: () => void;
   /** Told whether the device kept the record (false in a private window, say). */
   onSaved?: (ok: boolean) => void;
@@ -58,6 +64,7 @@ export default function HostedVideo({
     const p = readFilmProgress()[progressKey];
     return p && !p.done && p.t >= 5 ? p.t : 0;
   });
+  const [ended, setEnded] = useState(false);
   const [cc, setCc] = useState(readCaptionsOn);
   const [ccKept, setCcKept] = useState(true);
   const video = useRef<HTMLVideoElement>(null);
@@ -108,8 +115,10 @@ export default function HostedVideo({
             onPause={(e) => {
               if (!e.currentTarget.ended) note(e.currentTarget);
             }}
+            onPlay={() => setEnded(false)}
             onEnded={(e) => {
               note(e.currentTarget, true);
+              setEnded(true);
               onEnded?.();
             }}
           >
@@ -118,7 +127,7 @@ export default function HostedVideo({
             <a href={src}>Download the video</a>
           </video>
         ) : (
-          <button type="button" className="hv__start" onClick={() => setPlaying(true)} aria-label={left ? `Keep watching from ${clock(left)}: ${title}` : `${playLabel}: ${title} (${spokenLength(seconds)})`}>
+          <button type="button" className="hv__start" onClick={() => setPlaying(true)} aria-label={left ? `${playLabel.replace(/^Play/, "Keep watching")} from ${clock(left)}: ${title}` : `${playLabel}: ${title} (${spokenLength(seconds)})`}>
             <img src={poster} alt="" loading="lazy" decoding="async" width={vertical ? 720 : 1280} height={vertical ? 1280 : 720} />
             <span className="hv__pill" aria-hidden="true">
               <Play size={18} fill="currentColor" />
@@ -139,6 +148,7 @@ export default function HostedVideo({
           {!ccKept && <span className="hv-bar__note">Couldn't save to this browser. This choice will not survive a reload.</span>}
         </div>
       )}
+      {ended && after}
     </div>
   );
 }
