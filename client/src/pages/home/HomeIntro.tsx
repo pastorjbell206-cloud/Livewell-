@@ -21,7 +21,7 @@
  */
 import { useRef, useState } from "react";
 import intro from "@/data/site-intro.json";
-import { lengthLabel } from "@/components/NarratedFilmBody";
+import { lengthLabel } from "@/lib/filmLength";
 
 /** The note under the film; the static hero writes the same words. */
 export function introNote(seconds: number): string {

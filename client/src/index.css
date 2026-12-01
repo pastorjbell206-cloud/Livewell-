@@ -1789,6 +1789,8 @@ html{-webkit-tap-highlight-color:transparent}
 .qa-turn small{display:inline-flex;align-items:center;gap:6px;font-family:var(--U);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mustard-text)}
 .qa-turn span{font-family:var(--F);font-size:20px;line-height:1.2}
 .qa-turn__next{text-align:right;align-items:flex-end}
+/* Under a narrated film (components/NarratedFilmBody.tsx): the series line sits right above it. */
+.qa-turn.nf-turn{margin-top:var(--s-2)}
 .qa-page__foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:var(--s-4)}
 /* An argued answer (data/answers.ts sections and sources): headed parts, an argument laid out, the sources */
 .qa-part{margin-top:var(--s-5)}

@@ -931,6 +931,26 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   and offered on other pages only through their own data
   (`film-links.json`, the passage index), never a typed list, and never on
   a wisdom topic marked heavy (`data/sensitive-pages.json`), as with tools.
+- **The film library (2026-12-01; James: "every narrated film should have a
+  place on the site ... extremely user-friendly")**: `/study/films` is one
+  library of every live narrated film (`pages/explorer/BibleFilms.tsx`,
+  `lib/filmLibrary.ts`): a search of titles and spoken words (the words load
+  only when someone searches), chips for eight series and three lengths kept
+  in the address (`?series=history&length=short&q=grace`), Start here,
+  Continue watching and a Watched tick (this device only,
+  `livewell-progress-films-v1`), Newest, and a shelf for each series. A film's
+  series is never typed in a page: `scripts/lib/film-series.mjs` reads it from
+  the film's own data (`series` in its `script.json`, else its Explorer group,
+  its slug's prefix, its page) and `build-narrated-films.mjs` writes
+  `data/narrated-film-library.json` and `narrated-film-count.json` (its
+  `--check` covers both; commit them with a new film). Every count of the
+  films is read from that data, the catalogue's included
+  (`filmLibrary.test.ts` fails on a typed one). The film block shows the
+  previous and next film of its series and the way back to the series, except
+  on a care page. `components/NarratedFilmBody.tsx` holds every film's words,
+  so import a helper from it nowhere outside `NarratedFilm.tsx`
+  (`lib/filmLength.ts` is the helper's home): one such import put all the
+  narration in the site's first script.
 - **Films in the family devotions (James, 2026-11-22)**: a devotion or a
   catechism question whose passage or subject has a finished Bible Explorer
   film offers it as "Watch first", played in place at the younger level
