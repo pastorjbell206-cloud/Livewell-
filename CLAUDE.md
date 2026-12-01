@@ -951,6 +951,18 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   so import a helper from it nowhere outside `NarratedFilm.tsx`
   (`lib/filmLength.ts` is the helper's home): one such import put all the
   narration in the site's first script.
+- **Small pictures on film cards (2026-12-01)**: a card shows a thumbnail
+  (480 wide, 360 for a tall one), never the 1920 poster; the player's own
+  poster stays the full picture. `film/tools/make-thumbs.mjs` cuts them with
+  `sips` into `film/out/thumbs-site/` (not in git) and
+  `scripts/publish-thumbs.mjs` (`--dry-run`, `--only`, `--list-only`) uploads
+  them beside the originals (`films/<slug>-thumb.jpg`,
+  `shorts/<id>-thumb.jpg`, `remakes/<slug>-thumb.jpg`) and writes
+  `client/src/data/film-thumbs.json`, the list of those the store answered
+  for. A card asks for a thumbnail only when that list names it
+  (`lib/filmThumbs.ts`), else the full poster, so commit the list after an
+  upload. `publish-narrated-films.mjs` cuts, uploads and lists a new film's
+  thumbnail itself; after new Shorts or remade films, run the two scripts.
 - **Shorts and remade films, hosted on the site (2026-12-01; James: "Host on
   the site")**: the one-minute Shorts and the films remade from his essays,
   sermons and book play in the site's own player (`components/HostedVideo.tsx`:

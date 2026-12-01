@@ -22,7 +22,7 @@ import { Check, Play, X } from "lucide-react";
 import HostedVideo from "@/components/HostedVideo";
 import { holdInView } from "@/lib/followHash";
 import { clock, readFilmProgress, spokenLength, type FilmProgress } from "@/lib/filmLibrary";
-import { SHORTS_ANCHOR, SHORT_PARAM, loadShortWords, shortCover, shortKey, shortVideo, shortsOn, watchedShort, type ShortLine } from "@/lib/shorts";
+import { SHORTS_ANCHOR, SHORT_PARAM, loadShortWords, shortCover, shortKey, shortPicture, shortVideo, shortsOn, watchedShort, type ShortLine } from "@/lib/shorts";
 import "./short-answers.css";
 
 export default function ShortAnswers({ page }: { page: string }) {
@@ -184,7 +184,7 @@ export default function ShortAnswers({ page }: { page: string }) {
               data-short-card={s.id}
             >
               <span className="sa__pic">
-                <img src={shortCover(s.id)} alt="" loading="lazy" decoding="async" width={270} height={480} />
+                <img {...shortPicture(s.id)} alt="" loading="lazy" decoding="async" />
                 <span className="sa__play" aria-hidden="true">
                   <Play size={16} fill="currentColor" />
                 </span>

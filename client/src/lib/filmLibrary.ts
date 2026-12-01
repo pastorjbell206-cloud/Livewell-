@@ -13,6 +13,7 @@
  * through lib/storage.ts): where a film was left, and whether it was finished.
  */
 import data from "@/data/narrated-film-library.json";
+import { cardPicture, type CardPicture } from "./filmThumbs";
 import { readStoredJSON, writeStoredJSON } from "./storage";
 
 export type SeriesId = "story" | "books" | "believe" | "questions" | "reliable" | "ideas" | "stories" | "history";
@@ -63,6 +64,8 @@ export function newestFilms(n: number): FilmCard[] {
 }
 
 export const posterFor = (slug: string): string => `${LIBRARY.posters}/${slug}-poster.jpg`;
+/** The picture a film's card shows: the small copy of its poster where the store holds one. */
+export const filmPicture = (slug: string): CardPicture => cardPicture("films", slug, posterFor(slug));
 
 /** The id the film block carries on its page, so a link can land on the film. */
 export const FILM_ANCHOR = "film";

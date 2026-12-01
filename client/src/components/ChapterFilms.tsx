@@ -15,6 +15,7 @@ import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { Play } from "lucide-react";
 import pages from "@/data/narrated-film-pages.json";
+import { cardPicture } from "@/lib/filmThumbs";
 import { fetchChapterIndex, type PassageRow } from "@/lib/passageIndex";
 import "./chapter-films.css";
 
@@ -54,7 +55,7 @@ export default function ChapterFilms({ slug, chapter, label }: { slug: string; c
             <li key={r.h}>
               <Link href={r.h} className="chf-card">
                 <span className="chf-pic">
-                  {narrated ? <img src={`${POSTERS}/${narrated}-poster.jpg`} alt="" loading="lazy" decoding="async" width={320} height={180} /> : null}
+                  {narrated ? <img {...cardPicture("films", narrated, `${POSTERS}/${narrated}-poster.jpg`)} alt="" loading="lazy" decoding="async" /> : null}
                   <span className="chf-play" aria-hidden>
                     <Play size={18} />
                   </span>
