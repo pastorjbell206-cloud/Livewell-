@@ -395,6 +395,9 @@ function manifestPages() {
     if (fs.existsSync("client/public/explorer/index.json"))
       for (const f of JSON.parse(fs.readFileSync("client/public/explorer/index.json", "utf8")).films || [])
         if (f.status === "finished") pages.push({ url: `/study/explorer/watch/${f.slug}`, priority: "0.7", changefreq: "monthly" });
+    // The films remade from James's essays and sermons, each on its own watch page (scripts/build-shorts.mjs).
+    if (fs.existsSync("client/src/data/remakes.json"))
+      for (const f of JSON.parse(fs.readFileSync("client/src/data/remakes.json", "utf8")).remakes) pages.push({ url: `/study/films/watch/${f.slug}`, priority: "0.6", changefreq: "monthly" });
     pages.push({ url: "/study/bible/doctrines", priority: "0.8", changefreq: "monthly" });
     pages.push({ url: "/study/bible/guides", priority: "0.8", changefreq: "monthly" });
     pages.push({ url: "/study/bible/guides/whole-story-2027", priority: "0.8", changefreq: "monthly" });

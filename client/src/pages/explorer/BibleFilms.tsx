@@ -14,6 +14,12 @@
  * one-minute welcome (pages/home/HomeIntro.tsx), and that only when pressed.
  * What was watched, and where a film was left, is this device's own record
  * (livewell-progress-films-v1).
+ *
+ * Two more series sit in the same finder (lib/moreFilms.ts): the one-minute
+ * answers, each opening on its question page with the Short ready to play,
+ * and the films remade from James's essays and sermons, each with a watch
+ * page of its own (RemakeWatch.tsx). Their cards and counts are their own
+ * data's (scripts/build-shorts.mjs).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
@@ -49,6 +55,9 @@ import {
   type FilmProgress,
   type FilmWords,
 } from "@/lib/filmLibrary";
+import { MORE_SERIES, counted, moreById, moreHref, readMore, unfinishedRemakes, type MoreId } from "@/lib/moreFilms";
+import { findRemakes, loadRemakeWords, remakeHref, remakePoster, sourceLine, watchedRemake, type Remake, type RemakeWords } from "@/lib/remakes";
+import { SHORT_AREAS, findShorts, loadShortWords, shortCover, shortHref, shortsInArea, watchedShort, type Short, type ShortWords } from "@/lib/shorts";
 import "./film-library.css";
 
 /** How many of a series the open library shows before "See all". */
@@ -57,7 +66,66 @@ const NEWEST = 4;
 /** The first films to watch after the welcome: the head of "The Bible's story". */
 const FIRST = 3;
 
+/** How many one-minute answers a shelf or a mixed search shows before "See all". */
+const TALL_SHELF = 6;
+
 const films = (n: number) => `${n} ${n === 1 ? "film" : "films"}`;
+const SHORTS = moreById("shorts")!;
+const REMADE = moreById("remakes")!;
+
+/** One one-minute answer: a tall card that opens its question page with the Short ready to play. */
+function ShortCard({ short, heard, watched, deep }: { short: Short; heard?: string; watched?: boolean; deep?: boolean }) {
+  const href = shortHref(short);
+  const Title = deep ? "h4" : "h3";
+  return (
+    <Link href={href} className="fl-card" onClick={() => followHash(href)} data-short={short.id}>
+      <span className="fl-pic fl-pic--tall">
+        <img src={shortCover(short.id)} alt="" loading="lazy" decoding="async" width={270} height={480} />
+        <span className="fl-len" aria-hidden="true">
+          {clock(short.seconds)}
+        </span>
+      </span>
+      <Title className="fl-name">{short.hookTitle}</Title>
+      <span className="fl-meta">
+        <span className="sr-only">{spokenLength(short.seconds)}</span>
+        {watched && (
+          <span className="fl-seen">
+            <Check size={14} strokeWidth={2} aria-hidden="true" /> Watched
+          </span>
+        )}
+      </span>
+      {heard && <span className="fl-heard">In the film: “{heard.replace(/^“|”$/g, "")}”</span>}
+    </Link>
+  );
+}
+
+/** One film remade from an essay, a sermon or the book: it opens its own watch page. */
+function RemakeCard({ remake, heard, left, watched, deep }: { remake: Remake; heard?: string; left?: number; watched?: boolean; deep?: boolean }) {
+  const Title = deep ? "h4" : "h3";
+  return (
+    <Link href={remakeHref(remake)} className="fl-card" data-remake={remake.slug}>
+      <span className={remake.vertical ? "fl-pic fl-pic--fit" : "fl-pic"}>
+        <img src={remakePoster(remake.slug)} alt="" loading="lazy" decoding="async" width={320} height={180} />
+        <span className="fl-len" aria-hidden="true">
+          {clock(remake.seconds)}
+        </span>
+        {left !== undefined && <span className="fl-bar" aria-hidden="true" style={{ width: `${Math.min(100, Math.round((left / remake.seconds) * 100))}%` }} />}
+      </span>
+      <Title className="fl-name">{remake.title}</Title>
+      <span className="fl-meta">
+        {sourceLine(remake)}
+        <span className="sr-only">, {spokenLength(remake.seconds)}</span>
+        {left !== undefined && <span className="fl-left">Left at {clock(left)}</span>}
+        {watched && left === undefined && (
+          <span className="fl-seen">
+            <Check size={14} strokeWidth={2} aria-hidden="true" /> Watched
+          </span>
+        )}
+      </span>
+      {heard && <span className="fl-heard">In the film: “{heard.replace(/^“|”$/g, "")}”</span>}
+    </Link>
+  );
+}
 
 /** One film. `shelved`: the card sits under its series' own heading, so the series is not said again. */
 function Card({ film, heard, left, watched, shelved, deep }: { film: FilmCard; heard?: string; left?: number; watched?: boolean; shelved?: boolean; deep?: boolean }) {
@@ -92,9 +160,9 @@ function Card({ film, heard, left, watched, shelved, deep }: { film: FilmCard; h
 }
 
 /** `row`: a taste of a longer list, kept to one row on a wide screen. */
-function Grid({ children, label, row }: { children: React.ReactNode; label?: string; row?: boolean }) {
+function Grid({ children, label, row, tall }: { children: React.ReactNode; label?: string; row?: boolean; tall?: boolean }) {
   return (
-    <ul className={row ? "fl-grid fl-grid--row" : "fl-grid"} aria-label={label}>
+    <ul className={`fl-grid${row ? " fl-grid--row" : ""}${tall ? " fl-grid--tall" : ""}`} aria-label={label}>
       {children}
     </ul>
   );
@@ -106,7 +174,11 @@ export default function BibleFilms() {
   const inAddress = useMemo(() => readFilter(search), [search]);
   const [q, setQ] = useState(inAddress.q);
   const filter: FilmFilter = { series: inAddress.series, length: inAddress.length, q };
+  /** One of the two series that are not narrated films, when the address names it. */
+  const more = readMore(search);
   const [words, setWords] = useState<FilmWords | null | undefined>(undefined);
+  const [shortWords, setShortWords] = useState<ShortWords | null | undefined>(undefined);
+  const [remakeWords, setRemakeWords] = useState<RemakeWords | null | undefined>(undefined);
   const [progress] = useState<FilmProgress>(readFilmProgress);
   const asked = useRef(false);
   const box = useRef<HTMLInputElement>(null);
@@ -118,7 +190,7 @@ export default function BibleFilms() {
       const row = c.parentElement;
       if (row && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, c.offsetLeft - row.offsetLeft - 16);
     });
-  }, [inAddress.series, inAddress.length]);
+  }, [inAddress.series, inAddress.length, more]);
 
   /** The spoken words are a large file, so they are fetched only once someone searches. */
   const wantWords = () => {
@@ -127,6 +199,12 @@ export default function BibleFilms() {
     loadFilmWords()
       .then(setWords)
       .catch(() => setWords(null));
+    loadShortWords()
+      .then(setShortWords)
+      .catch(() => setShortWords(null));
+    loadRemakeWords()
+      .then(setRemakeWords)
+      .catch(() => setRemakeWords(null));
   };
   useEffect(() => {
     if (inAddress.q) wantWords();
@@ -134,7 +212,12 @@ export default function BibleFilms() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const go = (next: Partial<FilmFilter>) => navigate(libraryHref({ ...filter, ...next }), { replace: true });
+  /** Choosing one of the eight series leaves the other two, and the other way about; length and search carry over. */
+  const go = (next: Partial<FilmFilter> & { more?: MoreId | null }) => {
+    const to = { ...filter, ...next };
+    const m = "more" in next ? next.more : "series" in next ? null : more;
+    navigate(m ? moreHref(m, to) : libraryHref(to), { replace: true });
+  };
   // The address follows the typing a moment behind it, so it is not rewritten on every key.
   useEffect(() => {
     if (q.trim() === inAddress.q) return;
@@ -143,14 +226,25 @@ export default function BibleFilms() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q]);
 
-  const filtered = isFiltered(filter);
-  const hits = useMemo(() => findFilms(filter, words), [filter.series, filter.length, filter.q, words]); // eslint-disable-line react-hooks/exhaustive-deps
+  const filtered = isFiltered(filter) || Boolean(more);
+  const hits = useMemo(() => (more ? [] : findFilms(filter, words)), [more, filter.series, filter.length, filter.q, words]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The one-minute answers and the remade films answer a search and a length too, unless one of the eight series is chosen.
+  const shortHits = useMemo(() => (filter.series || more === "remakes" ? [] : findShorts(filter, shortWords)), [more, filter.series, filter.length, filter.q, shortWords]); // eslint-disable-line react-hooks/exhaustive-deps
+  const remakeHits = useMemo(() => (filter.series || more === "shorts" ? [] : findRemakes(filter, remakeWords)), [more, filter.series, filter.length, filter.q, remakeWords]); // eslint-disable-line react-hooks/exhaustive-deps
+  const chosen = moreById(more);
   const series = seriesById(filter.series);
   const length = FILM_LENGTHS.find((l) => l.id === filter.length);
   const searching = Boolean(q.trim());
-  const waiting = searching && words === undefined;
+  const waiting = searching && (words === undefined || shortWords === undefined || remakeWords === undefined);
   const watched = (slug: string) => Boolean(progress[slug]?.done);
   const unfinished = unfinishedFilms(progress);
+  const unfinishedRemade = unfinishedRemakes(progress);
+  const found = hits.length + shortHits.length + remakeHits.length;
+  /** "12 films, 30 one-minute answers and 2 films from James's essays and sermons" */
+  const tally = (f: number, s: number, r: number) => {
+    const parts = [f || (!s && !r) ? films(f) : "", s ? counted(SHORTS, s) : "", r ? counted(REMADE, r) : ""].filter(Boolean);
+    return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
+  };
   const clear = () => {
     setQ("");
     navigate(LIBRARY_PATH, { replace: true });
@@ -160,12 +254,12 @@ export default function BibleFilms() {
   const where = [series ? `in ${series.name}` : "", length ? `${length.name.toLowerCase().replace("min", "minutes")}` : "", searching ? `for “${q.trim()}”` : ""].filter(Boolean).join(", ");
   const stop = /[?”]$/.test(where) && !where.endsWith("”") ? "" : ".";
   const status = !filtered
-    ? `${films(FILM_COUNT)} in the library.`
-    : hits.length
-      ? `${films(hits.length)} ${where}${stop}${waiting ? " Still reading the spoken words." : ""}`
+    ? `${tally(FILM_COUNT, SHORTS.count, REMADE.count)} in the library.`
+    : found
+      ? `${chosen ? counted(chosen, found) : tally(hits.length, shortHits.length, remakeHits.length)} ${where || "in the library"}${stop}${waiting ? " Still reading the spoken words." : ""}`
       : waiting
         ? "Reading the spoken words."
-        : `No film ${where}${stop}`;
+        : `${chosen ? `No ${chosen.one}` : "No film"} ${where}${stop}`;
 
   const beside = DOORS.flatMap((d) => d.rooms).find((r) => r.href === LIBRARY_PATH)?.inside ?? [];
 
@@ -219,12 +313,17 @@ export default function BibleFilms() {
           </form>
 
           <div className="fl-chips" role="group" aria-label="Series">
-            <button type="button" className="fl-chip" aria-pressed={!filter.series} onClick={() => go({ series: null })}>
+            <button type="button" className="fl-chip" aria-pressed={!filter.series && !more} onClick={() => go({ series: null })}>
               All series
             </button>
             {FILM_SERIES.map((s) => (
               <button key={s.id} type="button" className="fl-chip" aria-pressed={filter.series === s.id} onClick={() => go({ series: filter.series === s.id ? null : s.id })}>
                 {s.name} <span className="fl-chip__n">{s.films.length}</span>
+              </button>
+            ))}
+            {MORE_SERIES.map((m) => (
+              <button key={m.id} type="button" className="fl-chip" aria-pressed={more === m.id} onClick={() => go(more === m.id ? { series: null } : { series: null, more: m.id })}>
+                {m.name} <span className="fl-chip__n">{m.count}</span>
               </button>
             ))}
           </div>
@@ -240,7 +339,7 @@ export default function BibleFilms() {
           </div>
 
           <div className="fl-status">
-            <p role="status" aria-live="polite" data-film-count={hits.length}>
+            <p role="status" aria-live="polite" data-film-count={hits.length} data-found={found}>
               {status}
             </p>
             {filtered && (
@@ -256,10 +355,11 @@ export default function BibleFilms() {
         <section className="fl-sec" aria-labelledby="fl-found-title">
           <div className="fl-wrap">
             <h2 id="fl-found-title" className="fl-h2">
-              {series ? series.name : searching ? "Films found" : length ? `Films ${length.name.toLowerCase()}` : "Films"}
+              {series ? series.name : chosen ? chosen.name : searching ? "Films found" : length ? `Films ${length.name.toLowerCase()}` : "Films"}
             </h2>
             {series && <p className="fl-line">{series.line}</p>}
-            {hits.length > 0 ? (
+            {chosen && <p className="fl-line">{chosen.line}</p>}
+            {hits.length > 0 && (
               <Grid>
                 {hits.map((h) => (
                   <li key={h.film.slug}>
@@ -267,13 +367,88 @@ export default function BibleFilms() {
                   </li>
                 ))}
               </Grid>
-            ) : (
+            )}
+
+            {/* The one-minute answers: every one of them by question area when the series is chosen, a first few beside a search of everything. */}
+            {more === "shorts" &&
+              SHORT_AREAS.map((a) => {
+                const here = shortsInArea(shortHits.map((h) => h.short), a.slug);
+                if (!here.length) return null;
+                return (
+                  <div key={a.slug} className="fl-shelf" id={`area-${a.slug}`}>
+                    <div className="fl-shelf__head">
+                      <div>
+                        <h3 className="fl-h3">{a.title}</h3>
+                        <p className="fl-meta">{counted(SHORTS, here.length)}</p>
+                      </div>
+                      <Link href={`/questions/${a.slug}`} className="fl-all">
+                        The questions in this area
+                        <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                      </Link>
+                    </div>
+                    <Grid tall label={`One-minute answers: ${a.title}`}>
+                      {shortHits
+                        .filter((h) => here.includes(h.short))
+                        .map((h) => (
+                          <li key={h.short.id}>
+                            <ShortCard short={h.short} heard={h.heard} watched={watchedShort(progress, h.short.id)} deep />
+                          </li>
+                        ))}
+                    </Grid>
+                  </div>
+                );
+              })}
+            {!more && shortHits.length > 0 && (
+              <div className="fl-shelf" id="found-shorts">
+                <div className="fl-shelf__head">
+                  <div>
+                    <h3 className="fl-h3">{SHORTS.name}</h3>
+                    <p className="fl-meta">{counted(SHORTS, shortHits.length)}</p>
+                  </div>
+                  {shortHits.length > TALL_SHELF && (
+                    <Link href={moreHref("shorts", filter)} className="fl-all" replace onClick={() => finder.current?.scrollIntoView({ block: "start" })}>
+                      See all {shortHits.length}
+                      <span className="sr-only"> {SHORTS.many}</span>
+                      <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+                <Grid tall>
+                  {shortHits.slice(0, TALL_SHELF).map((h) => (
+                    <li key={h.short.id}>
+                      <ShortCard short={h.short} heard={h.heard} watched={watchedShort(progress, h.short.id)} deep />
+                    </li>
+                  ))}
+                </Grid>
+              </div>
+            )}
+            {remakeHits.length > 0 && (
+              <div className={more ? undefined : "fl-shelf"} id="found-remakes">
+                {!more && (
+                  <div className="fl-shelf__head">
+                    <div>
+                      <h3 className="fl-h3">{REMADE.name}</h3>
+                      <p className="fl-meta">{films(remakeHits.length)}</p>
+                    </div>
+                  </div>
+                )}
+                <Grid>
+                  {remakeHits.map((h) => (
+                    <li key={h.remake.slug}>
+                      <RemakeCard remake={h.remake} heard={h.heard} watched={watchedRemake(progress, h.remake.slug)} deep={!more} />
+                    </li>
+                  ))}
+                </Grid>
+              </div>
+            )}
+
+            {found === 0 && (
               !waiting && (
                 <div className="fl-none">
                   <p>
                     {searching
                       ? "Nothing matches those words with these filters on. Try one plain word, such as grace, exile or covenant, or clear the filters and search every film."
-                      : "No film is that length in this series. Choose another length, or clear the filters."}
+                      : "Nothing here is that length. Choose another length, or clear the filters."}
                   </p>
                   <button type="button" className="btn btn--quiet" onClick={clear}>
                     Show every film
@@ -324,7 +499,7 @@ export default function BibleFilms() {
             </div>
           </section>
 
-          {unfinished.length > 0 && (
+          {unfinished.length + unfinishedRemade.length > 0 && (
             <section className="fl-sec" aria-labelledby="fl-continue-title">
               <div className="fl-wrap">
                 <h2 id="fl-continue-title" className="fl-h2">
@@ -332,11 +507,15 @@ export default function BibleFilms() {
                 </h2>
                 <p className="fl-line">Films begun on this device and not finished. Nothing is sent anywhere.</p>
                 <Grid row>
-                  {unfinished.slice(0, SHELF).map(({ film, t }) => (
-                    <li key={film.slug}>
-                      <Card film={film} left={t} />
-                    </li>
-                  ))}
+                  {[
+                    ...unfinished.map((u) => ({ at: progress[u.film.slug]?.at ?? 0, card: <Card film={u.film} left={u.t} />, key: u.film.slug })),
+                    ...unfinishedRemade.map((u) => ({ at: u.at, card: <RemakeCard remake={u.remake} left={u.t} />, key: `remake:${u.remake.slug}` })),
+                  ]
+                    .sort((a, b) => b.at - a.at)
+                    .slice(0, SHELF)
+                    .map((u) => (
+                      <li key={u.key}>{u.card}</li>
+                    ))}
                 </Grid>
               </div>
             </section>
@@ -394,6 +573,39 @@ export default function BibleFilms() {
                   </div>
                 );
               })}
+              {MORE_SERIES.map((m) => (
+                <div key={m.id} className="fl-shelf" id={`series-${m.id}`}>
+                  <div className="fl-shelf__head">
+                    <div>
+                      <h3 className="fl-h3">{m.name}</h3>
+                      <p className="fl-line">{m.line}</p>
+                      <p className="fl-meta">{counted(m, m.count)}.</p>
+                    </div>
+                    <Link href={moreHref(m.id)} className="fl-all" replace onClick={() => finder.current?.scrollIntoView({ block: "start" })}>
+                      See all {m.count}
+                      <span className="sr-only"> in {m.name}</span>
+                      <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                    </Link>
+                  </div>
+                  {m.id === "shorts" ? (
+                    <Grid row tall label={`The first of ${m.name}`}>
+                      {shortHits.slice(0, TALL_SHELF).map((h) => (
+                        <li key={h.short.id}>
+                          <ShortCard short={h.short} watched={watchedShort(progress, h.short.id)} deep />
+                        </li>
+                      ))}
+                    </Grid>
+                  ) : (
+                    <Grid row label={`The first films in ${m.name}`}>
+                      {remakeHits.slice(0, SHELF).map((h) => (
+                        <li key={h.remake.slug}>
+                          <RemakeCard remake={h.remake} watched={watchedRemake(progress, h.remake.slug)} deep />
+                        </li>
+                      ))}
+                    </Grid>
+                  )}
+                </div>
+              ))}
             </div>
           </section>
         </>

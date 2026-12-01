@@ -1,0 +1,6 @@
+{
+  "$comment": "Judgments only: which page of the site a book named in a remade film's Script.md is. scripts/build-shorts.mjs checks the page is on the book shelf (client/src/lib/bookShelf.ts). An essay is matched by its own title on the essay shelf, never here.",
+  "books": {
+    "When \"God Bless America\" Replaces \"Thy Kingdom Come\"": "/books/a-higher-allegiance"
+  }
+}
