@@ -8,6 +8,7 @@
  */
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { followHash } from "@/lib/followHash";
 
 export interface Turn {
   href: string;
@@ -31,10 +32,12 @@ export default function TurnNav({
   className?: string;
 }) {
   if (!prev && !next) return null;
+  // An end that names a part of its page (/books/blind-spots#film) is brought into view there.
+  const go = (href: string) => (href.includes("#") ? () => followHash(href) : undefined);
   return (
     <nav className={`qa-turn no-print${className ? ` ${className}` : ""}`} aria-label={label}>
       {prev ? (
-        <Link href={prev.href} rel="prev">
+        <Link href={prev.href} rel="prev" onClick={go(prev.href)}>
           <small>
             <ArrowLeft aria-hidden="true" size={16} strokeWidth={1.75} /> {prevLabel}
           </small>
@@ -44,7 +47,7 @@ export default function TurnNav({
         <span aria-hidden="true" />
       )}
       {next && (
-        <Link href={next.href} rel="next" className="qa-turn__next">
+        <Link href={next.href} rel="next" className="qa-turn__next" onClick={go(next.href)}>
           <small>
             {nextLabel} <ArrowRight aria-hidden="true" size={16} strokeWidth={1.75} />
           </small>

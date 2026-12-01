@@ -1,0 +1,1032 @@
+{
+ "posters": "https://6tank2ikr2l6p1eo.public.blob.vercel-storage.com/films",
+ "series": [
+  {
+   "id": "story",
+   "name": "The Bible's story",
+   "line": "The whole Bible from beginning to end.",
+   "films": [
+    "bible-two-minutes",
+    "bible-in-a-minute",
+    "sixty-six-books",
+    "one-story"
+   ]
+  },
+  {
+   "id": "books",
+   "name": "Books of the Bible",
+   "line": "One book at a time: what it is, how it is laid out, what to watch for, and where to start.",
+   "films": [
+    "book-genesis",
+    "book-exodus",
+    "book-leviticus",
+    "book-numbers",
+    "book-deuteronomy",
+    "book-joshua",
+    "book-judges",
+    "book-ruth",
+    "book-1-samuel",
+    "book-2-samuel",
+    "book-nehemiah",
+    "book-psalms",
+    "book-proverbs",
+    "book-isaiah",
+    "book-jeremiah",
+    "book-daniel",
+    "book-amos",
+    "book-jonah",
+    "book-matthew",
+    "book-mark",
+    "mark-in-a-minute",
+    "book-luke",
+    "book-john",
+    "book-acts",
+    "book-romans",
+    "book-1-corinthians",
+    "book-2-corinthians",
+    "book-galatians",
+    "book-ephesians",
+    "book-philippians",
+    "book-colossians",
+    "book-1-thessalonians",
+    "book-hebrews",
+    "book-james",
+    "book-1-peter",
+    "book-1-john",
+    "book-revelation"
+   ]
+  },
+  {
+   "id": "believe",
+   "name": "What Christians believe",
+   "line": "What Christians everywhere confess, and where the Bible says it.",
+   "films": [
+    "who-god-is",
+    "image-of-god",
+    "what-sin-is",
+    "who-jesus-is",
+    "why-jesus-died",
+    "the-resurrection",
+    "how-salvation-works",
+    "grace",
+    "faith",
+    "gospel-in-a-minute",
+    "spirit-in-a-believer",
+    "the-church",
+    "baptism-and-supper",
+    "the-bible",
+    "prayer",
+    "life-to-come",
+    "doc-trinity",
+    "doc-attributes",
+    "doc-creation",
+    "doc-providence",
+    "doc-incarnation",
+    "doc-justification",
+    "doc-regeneration",
+    "doc-union",
+    "doc-sanctification",
+    "doc-repentance",
+    "doc-sabbath",
+    "doc-worship",
+    "doc-return"
+   ]
+  },
+  {
+   "id": "questions",
+   "name": "Hard questions",
+   "line": "Honest questions people ask, answered from the Bible.",
+   "films": [
+    "who-made-god",
+    "does-god-exist",
+    "why-cant-i-see-god",
+    "why-bad-things-happen",
+    "is-the-bible-true",
+    "did-jesus-come-back-to-life",
+    "when-we-die",
+    "so-many-churches",
+    "never-heard",
+    "temple-destroyed",
+    "love-when-i-do-wrong",
+    "god-silent",
+    "science-and-the-bible"
+   ]
+  },
+  {
+   "id": "reliable",
+   "name": "Is the Bible reliable?",
+   "line": "How the Bible was written, copied, chosen and translated, with each objection at full strength.",
+   "films": [
+    "trust-the-bible",
+    "the-oldest-report",
+    "apol-copies-of-copies",
+    "apol-written-too-late",
+    "apol-who-chose-the-books",
+    "apol-lost-in-translation",
+    "apol-what-the-ground-says",
+    "apol-side-by-side"
+   ]
+  },
+  {
+   "id": "ideas",
+   "name": "Big ideas",
+   "line": "Themes that run from the first page to the last.",
+   "films": [
+    "holy-spirit",
+    "god-with-his-people",
+    "the-king",
+    "covenant",
+    "the-lamb",
+    "why-blood",
+    "exile-and-home",
+    "all-nations",
+    "kingdom-of-god",
+    "light-and-darkness",
+    "whose-kingdom"
+   ]
+  },
+  {
+   "id": "stories",
+   "name": "Stories and verses",
+   "line": "Stories told as the text tells them, and well-known verses read in their own chapters.",
+   "films": [
+    "the-exodus",
+    "david-and-goliath",
+    "john-3-16",
+    "psalm-23",
+    "romans-8-28",
+    "you-are-that-man",
+    "the-verse-next-door",
+    "how-long"
+   ]
+  },
+  {
+   "id": "history",
+   "name": "Church history",
+   "line": "The church's story, from the apostles to today.",
+   "films": [
+    "hist-the-apostolic-age",
+    "hist-the-age-of-martyrs",
+    "hist-the-constantinian-turn",
+    "hist-the-fathers-at-work",
+    "hist-the-great-councils",
+    "hist-the-church-that-outlived-rome",
+    "hist-the-east-west-schism",
+    "hist-the-medieval-west",
+    "hist-the-reformation",
+    "hist-the-missionary-century",
+    "hist-the-global-church"
+   ]
+  }
+ ],
+ "films": [
+  {
+   "slug": "trust-the-bible",
+   "title": "Can you trust the Bible?",
+   "page": "/books/the-reliability-of-scripture",
+   "seconds": 85,
+   "series": "reliable"
+  },
+  {
+   "slug": "whose-kingdom",
+   "title": "Whose kingdom?",
+   "page": "/books/a-higher-allegiance",
+   "seconds": 75,
+   "series": "ideas"
+  },
+  {
+   "slug": "you-are-that-man",
+   "title": "You are that man",
+   "page": "/books/blind-spots",
+   "seconds": 70,
+   "series": "stories"
+  },
+  {
+   "slug": "one-story",
+   "title": "One story",
+   "page": "/study",
+   "seconds": 77,
+   "series": "story"
+  },
+  {
+   "slug": "the-verse-next-door",
+   "title": "Read the verse next door",
+   "page": "/study/how-to-study",
+   "seconds": 56,
+   "series": "stories"
+  },
+  {
+   "slug": "mark-in-a-minute",
+   "title": "Mark in a minute",
+   "page": "/tracks/mark",
+   "seconds": 71,
+   "series": "books"
+  },
+  {
+   "slug": "the-oldest-report",
+   "title": "The oldest report",
+   "page": "/skeptics",
+   "seconds": 72,
+   "series": "reliable"
+  },
+  {
+   "slug": "how-long",
+   "title": "How long?",
+   "page": "/studyguides/lament",
+   "seconds": 60,
+   "series": "stories",
+   "care": true
+  },
+  {
+   "slug": "bible-two-minutes",
+   "title": "The whole Bible in two minutes",
+   "page": "/study/explorer/watch/bible-two-minutes",
+   "seconds": 153,
+   "series": "story"
+  },
+  {
+   "slug": "bible-in-a-minute",
+   "title": "The Bible in a minute",
+   "page": "/study/explorer/watch/bible-in-a-minute",
+   "seconds": 87,
+   "series": "story"
+  },
+  {
+   "slug": "sixty-six-books",
+   "title": "How the 66 books fit together",
+   "page": "/study/explorer/watch/sixty-six-books",
+   "seconds": 104,
+   "series": "story"
+  },
+  {
+   "slug": "book-genesis",
+   "title": "Genesis: the book of beginnings",
+   "page": "/study/explorer/watch/book-genesis",
+   "seconds": 136,
+   "series": "books"
+  },
+  {
+   "slug": "book-exodus",
+   "title": "Exodus: out of slavery, to God",
+   "page": "/study/explorer/watch/book-exodus",
+   "seconds": 127,
+   "series": "books"
+  },
+  {
+   "slug": "book-leviticus",
+   "title": "Leviticus: living near a holy God",
+   "page": "/study/explorer/watch/book-leviticus",
+   "seconds": 154,
+   "series": "books"
+  },
+  {
+   "slug": "book-numbers",
+   "title": "Numbers: forty years in the wilderness",
+   "page": "/study/explorer/watch/book-numbers",
+   "seconds": 142,
+   "series": "books"
+  },
+  {
+   "slug": "book-deuteronomy",
+   "title": "Deuteronomy: love the LORD with all your heart",
+   "page": "/study/explorer/watch/book-deuteronomy",
+   "seconds": 144,
+   "series": "books"
+  },
+  {
+   "slug": "book-joshua",
+   "title": "Joshua: a promise kept",
+   "page": "/study/explorer/watch/book-joshua",
+   "seconds": 129,
+   "series": "books"
+  },
+  {
+   "slug": "book-judges",
+   "title": "Judges: a people coming apart",
+   "page": "/study/explorer/watch/book-judges",
+   "seconds": 143,
+   "series": "books"
+  },
+  {
+   "slug": "book-ruth",
+   "title": "Ruth: loyal love in a hard time",
+   "page": "/study/explorer/watch/book-ruth",
+   "seconds": 122,
+   "series": "books"
+  },
+  {
+   "slug": "book-1-samuel",
+   "title": "1 Samuel: the heart God sees",
+   "page": "/study/explorer/watch/book-1-samuel",
+   "seconds": 147,
+   "series": "books"
+  },
+  {
+   "slug": "book-2-samuel",
+   "title": "2 Samuel: the king and the promise",
+   "page": "/study/explorer/watch/book-2-samuel",
+   "seconds": 135,
+   "series": "books"
+  },
+  {
+   "slug": "book-nehemiah",
+   "title": "Nehemiah: rebuilding the walls, and a people",
+   "page": "/study/explorer/watch/book-nehemiah",
+   "seconds": 134,
+   "series": "books"
+  },
+  {
+   "slug": "book-psalms",
+   "title": "Psalms: the prayer book of the Bible",
+   "page": "/study/explorer/watch/book-psalms",
+   "seconds": 124,
+   "series": "books"
+  },
+  {
+   "slug": "book-proverbs",
+   "title": "Proverbs: skill for ordinary days",
+   "page": "/study/explorer/watch/book-proverbs",
+   "seconds": 137,
+   "series": "books"
+  },
+  {
+   "slug": "book-isaiah",
+   "title": "Isaiah: the Holy One who comforts",
+   "page": "/study/explorer/watch/book-isaiah",
+   "seconds": 136,
+   "series": "books"
+  },
+  {
+   "slug": "book-jeremiah",
+   "title": "Jeremiah: the prophet who wept",
+   "page": "/study/explorer/watch/book-jeremiah",
+   "seconds": 134,
+   "series": "books"
+  },
+  {
+   "slug": "book-daniel",
+   "title": "Daniel: the Most High rules",
+   "page": "/study/explorer/watch/book-daniel",
+   "seconds": 138,
+   "series": "books"
+  },
+  {
+   "slug": "book-amos",
+   "title": "Amos: let justice roll on like a river",
+   "page": "/study/explorer/watch/book-amos",
+   "seconds": 134,
+   "series": "books"
+  },
+  {
+   "slug": "book-jonah",
+   "title": "Jonah: the prophet who ran from mercy",
+   "page": "/study/explorer/watch/book-jonah",
+   "seconds": 138,
+   "series": "books"
+  },
+  {
+   "slug": "book-matthew",
+   "title": "Matthew: God with us",
+   "page": "/study/explorer/watch/book-matthew",
+   "seconds": 126,
+   "series": "books"
+  },
+  {
+   "slug": "book-mark",
+   "title": "Mark: the story at a run",
+   "page": "/study/explorer/watch/book-mark",
+   "seconds": 121,
+   "series": "books"
+  },
+  {
+   "slug": "book-luke",
+   "title": "Luke: good news for the lost",
+   "page": "/study/explorer/watch/book-luke",
+   "seconds": 122,
+   "series": "books"
+  },
+  {
+   "slug": "book-john",
+   "title": "John: the Word made flesh",
+   "page": "/study/explorer/watch/book-john",
+   "seconds": 142,
+   "series": "books"
+  },
+  {
+   "slug": "book-acts",
+   "title": "Acts: to the ends of the earth",
+   "page": "/study/explorer/watch/book-acts",
+   "seconds": 160,
+   "series": "books"
+  },
+  {
+   "slug": "book-romans",
+   "title": "Romans: the good news, set out",
+   "page": "/study/explorer/watch/book-romans",
+   "seconds": 148,
+   "series": "books"
+  },
+  {
+   "slug": "book-1-corinthians",
+   "title": "1 Corinthians: a gifted church, coming apart",
+   "page": "/study/explorer/watch/book-1-corinthians",
+   "seconds": 147,
+   "series": "books"
+  },
+  {
+   "slug": "book-2-corinthians",
+   "title": "2 Corinthians: power in weakness",
+   "page": "/study/explorer/watch/book-2-corinthians",
+   "seconds": 155,
+   "series": "books"
+  },
+  {
+   "slug": "book-galatians",
+   "title": "Galatians: nothing added to Christ",
+   "page": "/study/explorer/watch/book-galatians",
+   "seconds": 153,
+   "series": "books"
+  },
+  {
+   "slug": "book-ephesians",
+   "title": "Ephesians: one new people in Christ",
+   "page": "/study/explorer/watch/book-ephesians",
+   "seconds": 175,
+   "series": "books"
+  },
+  {
+   "slug": "book-philippians",
+   "title": "Philippians: joy in chains",
+   "page": "/study/explorer/watch/book-philippians",
+   "seconds": 129,
+   "series": "books"
+  },
+  {
+   "slug": "book-colossians",
+   "title": "Colossians: complete in Christ",
+   "page": "/study/explorer/watch/book-colossians",
+   "seconds": 149,
+   "series": "books"
+  },
+  {
+   "slug": "book-1-thessalonians",
+   "title": "1 Thessalonians: hope that does not give up",
+   "page": "/study/explorer/watch/book-1-thessalonians",
+   "seconds": 128,
+   "series": "books"
+  },
+  {
+   "slug": "book-hebrews",
+   "title": "Hebrews: hold on to Jesus",
+   "page": "/study/explorer/watch/book-hebrews",
+   "seconds": 132,
+   "series": "books"
+  },
+  {
+   "slug": "book-james",
+   "title": "James: faith that works",
+   "page": "/study/explorer/watch/book-james",
+   "seconds": 135,
+   "series": "books"
+  },
+  {
+   "slug": "book-1-peter",
+   "title": "1 Peter: hope for strangers",
+   "page": "/study/explorer/watch/book-1-peter",
+   "seconds": 146,
+   "series": "books"
+  },
+  {
+   "slug": "book-1-john",
+   "title": "1 John: so that you may know",
+   "page": "/study/explorer/watch/book-1-john",
+   "seconds": 139,
+   "series": "books"
+  },
+  {
+   "slug": "book-revelation",
+   "title": "Revelation: the Lamb on the throne",
+   "page": "/study/explorer/watch/book-revelation",
+   "seconds": 133,
+   "series": "books"
+  },
+  {
+   "slug": "who-god-is",
+   "title": "Who God is: Father, Son and Holy Spirit",
+   "page": "/study/explorer/watch/who-god-is",
+   "seconds": 185,
+   "series": "believe"
+  },
+  {
+   "slug": "image-of-god",
+   "title": "Creation and the image of God",
+   "page": "/study/explorer/watch/image-of-god",
+   "seconds": 125,
+   "series": "believe"
+  },
+  {
+   "slug": "what-sin-is",
+   "title": "What sin is",
+   "page": "/study/explorer/watch/what-sin-is",
+   "seconds": 129,
+   "series": "believe"
+  },
+  {
+   "slug": "who-jesus-is",
+   "title": "Who Jesus is",
+   "page": "/study/explorer/watch/who-jesus-is",
+   "seconds": 116,
+   "series": "believe"
+  },
+  {
+   "slug": "why-jesus-died",
+   "title": "Why did Jesus die?",
+   "page": "/study/explorer/watch/why-jesus-died",
+   "seconds": 155,
+   "series": "believe"
+  },
+  {
+   "slug": "the-resurrection",
+   "title": "The resurrection",
+   "page": "/study/explorer/watch/the-resurrection",
+   "seconds": 148,
+   "series": "believe"
+  },
+  {
+   "slug": "how-salvation-works",
+   "title": "How salvation works",
+   "page": "/study/explorer/watch/how-salvation-works",
+   "seconds": 164,
+   "series": "believe"
+  },
+  {
+   "slug": "grace",
+   "title": "Grace: the gift no one earns",
+   "page": "/study/explorer/watch/grace",
+   "seconds": 140,
+   "series": "believe"
+  },
+  {
+   "slug": "faith",
+   "title": "Faith: trusting the one who promised",
+   "page": "/study/explorer/watch/faith",
+   "seconds": 130,
+   "series": "believe"
+  },
+  {
+   "slug": "gospel-in-a-minute",
+   "title": "The gospel in a minute",
+   "page": "/study/explorer/watch/gospel-in-a-minute",
+   "seconds": 83,
+   "series": "believe"
+  },
+  {
+   "slug": "spirit-in-a-believer",
+   "title": "The Holy Spirit in a believer",
+   "page": "/study/explorer/watch/spirit-in-a-believer",
+   "seconds": 129,
+   "series": "believe"
+  },
+  {
+   "slug": "the-church",
+   "title": "What the church is",
+   "page": "/study/explorer/watch/the-church",
+   "seconds": 110,
+   "series": "believe"
+  },
+  {
+   "slug": "baptism-and-supper",
+   "title": "Baptism and the Lord's Supper",
+   "page": "/study/explorer/watch/baptism-and-supper",
+   "seconds": 169,
+   "series": "believe"
+  },
+  {
+   "slug": "the-bible",
+   "title": "The Bible: how we got it",
+   "page": "/study/explorer/watch/the-bible",
+   "seconds": 178,
+   "series": "believe"
+  },
+  {
+   "slug": "prayer",
+   "title": "Prayer",
+   "page": "/study/explorer/watch/prayer",
+   "seconds": 130,
+   "series": "believe"
+  },
+  {
+   "slug": "apol-copies-of-copies",
+   "title": "Copies of copies",
+   "page": "/questions/text/copies-of-copies",
+   "seconds": 275,
+   "series": "reliable"
+  },
+  {
+   "slug": "apol-written-too-late",
+   "title": "Written too late?",
+   "page": "/questions/authors/written-decades-later",
+   "seconds": 228,
+   "series": "reliable"
+  },
+  {
+   "slug": "apol-who-chose-the-books",
+   "title": "Who chose the books?",
+   "page": "/questions/authors/did-constantine-decide-the-bible",
+   "seconds": 217,
+   "series": "reliable"
+  },
+  {
+   "slug": "apol-lost-in-translation",
+   "title": "Lost in translation?",
+   "page": "/questions/text/lost-in-translation",
+   "seconds": 221,
+   "series": "reliable"
+  },
+  {
+   "slug": "apol-what-the-ground-says",
+   "title": "What the ground says",
+   "page": "/questions/old-testament/what-archaeology-shows",
+   "seconds": 178,
+   "series": "reliable"
+  },
+  {
+   "slug": "apol-side-by-side",
+   "title": "Side by side",
+   "page": "/questions/contradictions",
+   "seconds": 182,
+   "series": "reliable"
+  },
+  {
+   "slug": "who-made-god",
+   "title": "Who made God?",
+   "page": "/study/explorer/watch/who-made-god",
+   "seconds": 273,
+   "series": "questions"
+  },
+  {
+   "slug": "does-god-exist",
+   "title": "Does God exist?",
+   "page": "/study/explorer/watch/does-god-exist",
+   "seconds": 270,
+   "series": "questions"
+  },
+  {
+   "slug": "why-bad-things-happen",
+   "title": "Why do bad things happen?",
+   "page": "/study/explorer/watch/why-bad-things-happen",
+   "seconds": 267,
+   "series": "questions"
+  },
+  {
+   "slug": "did-jesus-come-back-to-life",
+   "title": "Did Jesus really come back to life?",
+   "page": "/study/explorer/watch/did-jesus-come-back-to-life",
+   "seconds": 271,
+   "series": "questions"
+  },
+  {
+   "slug": "science-and-the-bible",
+   "title": "Science and the Bible",
+   "page": "/study/explorer/watch/science-and-the-bible",
+   "seconds": 273,
+   "series": "questions"
+  },
+  {
+   "slug": "why-cant-i-see-god",
+   "title": "Why can't I see God?",
+   "page": "/study/explorer/watch/why-cant-i-see-god",
+   "seconds": 272,
+   "series": "questions"
+  },
+  {
+   "slug": "god-silent",
+   "title": "Why does God seem silent sometimes?",
+   "page": "/study/explorer/watch/god-silent",
+   "seconds": 264,
+   "series": "questions"
+  },
+  {
+   "slug": "when-we-die",
+   "title": "What happens when we die?",
+   "page": "/study/explorer/watch/when-we-die",
+   "seconds": 266,
+   "series": "questions"
+  },
+  {
+   "slug": "never-heard",
+   "title": "What about people who never heard?",
+   "page": "/study/explorer/watch/never-heard",
+   "seconds": 267,
+   "series": "questions"
+  },
+  {
+   "slug": "so-many-churches",
+   "title": "Why are there so many churches?",
+   "page": "/study/explorer/watch/so-many-churches",
+   "seconds": 289,
+   "series": "questions"
+  },
+  {
+   "slug": "doc-incarnation",
+   "title": "The Word became flesh",
+   "page": "/study/bible/doctrines/incarnation",
+   "seconds": 230,
+   "series": "believe"
+  },
+  {
+   "slug": "doc-justification",
+   "title": "Right with God",
+   "page": "/study/bible/doctrines/justification",
+   "seconds": 235,
+   "series": "believe"
+  },
+  {
+   "slug": "doc-union",
+   "title": "In Christ",
+   "page": "/study/bible/doctrines/union",
+   "seconds": 236,
+   "series": "believe"
+  },
+  {
+   "slug": "doc-sanctification",
+   "title": "Growing in grace",
+   "page": "/study/bible/doctrines/sanctification",
+   "seconds": 245,
+   "series": "believe"
+  },
+  {
+   "slug": "love-when-i-do-wrong",
+   "title": "Does God still love me when I do wrong?",
+   "page": "/study/explorer/watch/love-when-i-do-wrong",
+   "seconds": 246,
+   "series": "questions"
+  },
+  {
+   "slug": "temple-destroyed",
+   "title": "Why did God let his temple be destroyed?",
+   "page": "/study/explorer/watch/temple-destroyed",
+   "seconds": 264,
+   "series": "questions"
+  },
+  {
+   "slug": "is-the-bible-true",
+   "title": "Is the Bible true?",
+   "page": "/study/explorer/watch/is-the-bible-true",
+   "seconds": 264,
+   "series": "questions"
+  },
+  {
+   "slug": "life-to-come",
+   "title": "The life to come",
+   "page": "/study/explorer/watch/life-to-come",
+   "seconds": 275,
+   "series": "believe"
+  },
+  {
+   "slug": "the-exodus",
+   "title": "The Exodus: out of Egypt",
+   "page": "/study/explorer/watch/the-exodus",
+   "seconds": 277,
+   "series": "stories"
+  },
+  {
+   "slug": "david-and-goliath",
+   "title": "David and Goliath",
+   "page": "/study/explorer/watch/david-and-goliath",
+   "seconds": 249,
+   "series": "stories"
+  },
+  {
+   "slug": "john-3-16",
+   "title": "John 3:16 in its chapter",
+   "page": "/study/explorer/watch/john-3-16",
+   "seconds": 265,
+   "series": "stories"
+  },
+  {
+   "slug": "psalm-23",
+   "title": "Psalm 23: the LORD is my shepherd",
+   "page": "/study/explorer/watch/psalm-23",
+   "seconds": 258,
+   "series": "stories"
+  },
+  {
+   "slug": "romans-8-28",
+   "title": "Romans 8:28: what it promises, and what it does not",
+   "page": "/study/explorer/watch/romans-8-28",
+   "seconds": 264,
+   "series": "stories"
+  },
+  {
+   "slug": "holy-spirit",
+   "title": "The Holy Spirit through the Bible",
+   "page": "/study/explorer/watch/holy-spirit",
+   "seconds": 274,
+   "series": "ideas"
+  },
+  {
+   "slug": "doc-return",
+   "title": "He will come again",
+   "page": "/study/bible/doctrines/return",
+   "seconds": 236,
+   "series": "believe"
+  },
+  {
+   "slug": "doc-creation",
+   "title": "In the beginning",
+   "page": "/study/bible/doctrines/creation",
+   "seconds": 234,
+   "series": "believe"
+  },
+  {
+   "slug": "doc-attributes",
+   "title": "Holy, loving, just",
+   "page": "/study/bible/doctrines/attributes",
+   "seconds": 255,
+   "series": "believe"
+  },
+  {
+   "slug": "god-with-his-people",
+   "title": "God with his people",
+   "page": "/study/explorer/watch/god-with-his-people",
+   "seconds": 257,
+   "series": "ideas"
+  },
+  {
+   "slug": "the-king",
+   "title": "The king",
+   "page": "/study/explorer/watch/the-king",
+   "seconds": 275,
+   "series": "ideas"
+  },
+  {
+   "slug": "covenant",
+   "title": "Promises that build: the covenants",
+   "page": "/study/explorer/watch/covenant",
+   "seconds": 273,
+   "series": "ideas"
+  },
+  {
+   "slug": "the-lamb",
+   "title": "Sacrifice and the Lamb",
+   "page": "/study/explorer/watch/the-lamb",
+   "seconds": 264,
+   "series": "ideas"
+  },
+  {
+   "slug": "why-blood",
+   "title": "Sacrifice: why blood?",
+   "page": "/study/explorer/watch/why-blood",
+   "seconds": 287,
+   "series": "ideas"
+  },
+  {
+   "slug": "doc-regeneration",
+   "title": "Born again",
+   "page": "/study/bible/doctrines/regeneration",
+   "seconds": 233,
+   "series": "believe"
+  },
+  {
+   "slug": "doc-repentance",
+   "title": "Turning around",
+   "page": "/study/bible/doctrines/repentance",
+   "seconds": 244,
+   "series": "believe"
+  },
+  {
+   "slug": "doc-worship",
+   "title": "Worship",
+   "page": "/study/bible/doctrines/worship",
+   "seconds": 235,
+   "series": "believe"
+  },
+  {
+   "slug": "hist-the-apostolic-age",
+   "title": "The first Christians",
+   "page": "/theology/history/the-apostolic-age",
+   "seconds": 231,
+   "series": "history"
+  },
+  {
+   "slug": "hist-the-age-of-martyrs",
+   "title": "The age of the martyrs",
+   "page": "/theology/history/the-age-of-martyrs",
+   "seconds": 258,
+   "series": "history"
+  },
+  {
+   "slug": "hist-the-great-councils",
+   "title": "Nicaea to Chalcedon",
+   "page": "/theology/history/the-great-councils",
+   "seconds": 242,
+   "series": "history"
+  },
+  {
+   "slug": "hist-the-east-west-schism",
+   "title": "1054",
+   "page": "/theology/history/the-east-west-schism",
+   "seconds": 244,
+   "series": "history"
+  },
+  {
+   "slug": "hist-the-reformation",
+   "title": "The Reformation",
+   "page": "/theology/history/the-reformation",
+   "seconds": 245,
+   "series": "history"
+  },
+  {
+   "slug": "kingdom-of-god",
+   "title": "The kingdom of God",
+   "page": "/study/explorer/watch/kingdom-of-god",
+   "seconds": 266,
+   "series": "ideas"
+  },
+  {
+   "slug": "exile-and-home",
+   "title": "Exile and coming home",
+   "page": "/study/explorer/watch/exile-and-home",
+   "seconds": 260,
+   "series": "ideas"
+  },
+  {
+   "slug": "all-nations",
+   "title": "A blessing for all nations",
+   "page": "/study/explorer/watch/all-nations",
+   "seconds": 269,
+   "series": "ideas"
+  },
+  {
+   "slug": "light-and-darkness",
+   "title": "Light and Darkness",
+   "page": "/study/explorer/watch/light-and-darkness",
+   "seconds": 251,
+   "series": "ideas"
+  },
+  {
+   "slug": "hist-the-fathers-at-work",
+   "title": "The church fathers",
+   "page": "/theology/history/the-fathers-at-work",
+   "seconds": 247,
+   "series": "history"
+  },
+  {
+   "slug": "hist-the-constantinian-turn",
+   "title": "When Rome became Christian",
+   "page": "/theology/history/the-constantinian-turn",
+   "seconds": 251,
+   "series": "history"
+  },
+  {
+   "slug": "hist-the-church-that-outlived-rome",
+   "title": "The Church That Outlived Rome",
+   "page": "/theology/history/the-church-that-outlived-rome",
+   "seconds": 251,
+   "series": "history"
+  },
+  {
+   "slug": "hist-the-medieval-west",
+   "title": "The Church in the Middle Ages",
+   "page": "/theology/history/the-medieval-west",
+   "seconds": 248,
+   "series": "history"
+  },
+  {
+   "slug": "hist-the-missionary-century",
+   "title": "The missionary century",
+   "page": "/theology/history/the-missionary-century",
+   "seconds": 261,
+   "series": "history"
+  },
+  {
+   "slug": "hist-the-global-church",
+   "title": "The Church Since 1900",
+   "page": "/theology/history/the-global-church",
+   "seconds": 253,
+   "series": "history"
+  },
+  {
+   "slug": "doc-trinity",
+   "title": "One God, three persons",
+   "page": "/study/bible/doctrines/trinity",
+   "seconds": 235,
+   "series": "believe"
+  },
+  {
+   "slug": "doc-providence",
+   "title": "Not one sparrow",
+   "page": "/study/bible/doctrines/providence",
+   "seconds": 235,
+   "series": "believe"
+  },
+  {
+   "slug": "doc-sabbath",
+   "title": "A day to stop",
+   "page": "/study/bible/doctrines/sabbath",
+   "seconds": 230,
+   "series": "believe"
+  }
+ ]
+}

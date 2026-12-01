@@ -19,10 +19,13 @@
  * Every entry is written on one line in the order id, name, line, href:
  * scripts/prerender-heads.mjs and scripts/site-audit-manifest.mjs read this
  * file as text. Counts are checked against the repo's own data by
- * siteCatalog.test.ts.
+ * siteCatalog.test.ts. The films' count is not typed at all: it is read from
+ * the live films' own data (data/narrated-film-count.json, one number, written
+ * by scripts/build-narrated-films.mjs), so a new film never leaves it stale.
  */
 
 import { GIVING, supportRooms } from "./giving";
+import LIVE_FILMS from "../data/narrated-film-count.json";
 
 export type DoorId = "bible" | "history" | "questions" | "family" | "tools" | "essays" | "about";
 
@@ -118,7 +121,7 @@ export const DOORS: Door[] = [
     page: { id: "bible", name: "Study the Bible", line: "Read, search and understand the Bible, with notes beside every chapter.", href: "/study", icon: "BookOpen" },
     rooms: [
       {
-        id: "bible.films", name: "Bible films", line: "Short narrated films on the Bible's story, its books, its big ideas and hard questions.", href: "/study/films", icon: "Clapperboard", count: { n: 83, of: "films" },
+        id: "bible.films", name: "Bible films", line: "Short narrated films on the Bible's story, its books, its big ideas and hard questions.", href: "/study/films", icon: "Clapperboard", count: { n: LIVE_FILMS.films, of: "films" },
         inside: [
           { id: "bible.story", name: "The Bible's story", line: "The whole Bible as one story, in eleven parts.", href: "/study/bible/story", icon: "Route", count: { n: 11, of: "parts" } },
           { id: "bible.explorer", name: "Bible Explorer", line: "The Bible's story on one illustrated map, for ages 7 to 16.", href: "/study/explorer", icon: "Map" },

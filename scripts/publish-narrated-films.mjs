@@ -9,8 +9,11 @@
  * films/<slug>-poster.jpg, checks that the video answers (200, and 206 to a
  * range request, which seeking needs), adds the slug to
  * scripts/narrated-films-live.json, and runs build-narrated-films.mjs so the
- * two data files the pages read are current. Then commit those three files,
- * open a pull request and merge it: merging main is what deploys.
+ * data files the pages read are current (the films, their pages, the film
+ * library's cards and the count). Then commit the list and every
+ * client/src/data/narrated-film*.json file, open a pull request and merge it:
+ * merging main is what deploys. A new film takes its series from its own data
+ * (scripts/lib/film-series.mjs); `series` in its script.json names one outright.
  *
  * Where the upload key comes from, on James's Mac. Nothing secret is in this
  * repo. The Vercel CLI is already logged in on the Mac (its login lives in
@@ -114,4 +117,4 @@ if (UPLOAD_ONLY) process.exit(0);
 const next = [...live, ...slugs.filter((s) => !live.includes(s))];
 fs.writeFileSync(LIVE_FILE, JSON.stringify(next, null, 2) + "\n");
 execFileSync("node", [path.join(ROOT, "scripts/build-narrated-films.mjs")], { stdio: "inherit" });
-console.log(`\n${slugs.length} film(s) published to the list. Now commit scripts/narrated-films-live.json, client/src/data/narrated-films.json and client/src/data/narrated-film-pages.json, and merge to main to deploy.`);
+console.log(`\n${slugs.length} film(s) published to the list. Now commit scripts/narrated-films-live.json and every client/src/data/narrated-film*.json file (the films, their pages, the library and the count), and merge to main to deploy.`);
