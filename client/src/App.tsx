@@ -2,6 +2,7 @@ import PageTracker from "@/components/PageTracker";
 import WebVitalsBeacon from "@/components/WebVitalsBeacon";
 import DownloadGiftHost from "@/components/DownloadGiftHost";
 import ClientErrorReporter from "@/components/ClientErrorReporter";
+import ScrollToTopOnNavigate from "@/components/ScrollToTopOnNavigate";
 import NotFound from "@/pages/NotFound";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { Route, Router as WouterRouter, Switch, useLocation } from "wouter";
@@ -885,6 +886,8 @@ function App() {
           </Suspense>
           <ToastContainer />
           <WouterRouter hook={useTransitionLocation}>
+            {/* A new page starts at its top; Back, Forward and #part links are left alone. */}
+            <ScrollToTopOnNavigate />
             <PageTracker />
             <WebVitalsBeacon />
             <ClientErrorReporter />
