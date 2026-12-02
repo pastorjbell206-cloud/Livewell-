@@ -1391,7 +1391,7 @@ export default function ConflictGuide() {
                       cursor: "pointer",
                       transition: "all 0.2s",
                       background: "var(--charcoal)",
-                      color: "var(--bone)",
+                      color: "var(--charcoal-fg)",
                       border: "none",
                     }}
                     onMouseEnter={(e) => {
@@ -1419,7 +1419,7 @@ export default function ConflictGuide() {
                         alignItems: "center",
                         justifyContent: "space-between",
                         background: "var(--charcoal)",
-                        color: "var(--bone)",
+                        color: "var(--charcoal-fg)",
                         borderRadius: "2px",
                         padding: "24px 32px",
                         textDecoration: "none",

@@ -534,7 +534,7 @@ export default function QuoteLibrary() {
                     view === v.id ? "var(--charcoal)" : "rgba(0,0,0,0.12)",
                   background: view === v.id ? "var(--charcoal)" : "transparent",
                   color:
-                    view === v.id ? "var(--bone)" : "var(--ink)",
+                    view === v.id ? "var(--charcoal-fg)" : "var(--ink)",
                   cursor: "pointer",
                   transition: "all 0.15s",
                 }}

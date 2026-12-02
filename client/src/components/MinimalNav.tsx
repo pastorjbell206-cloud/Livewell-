@@ -326,7 +326,7 @@ export default function MinimalNav() {
                   border: "none",
                   borderBottom: "2px solid var(--mustard)",
                   fontSize: "clamp(28px, 4vw, 48px)",
-                  color: "var(--bone)",
+                  color: "var(--charcoal-fg)",
                   outline: "none",
                   padding: "8px 0 16px",
                   caretColor: "var(--mustard)",
