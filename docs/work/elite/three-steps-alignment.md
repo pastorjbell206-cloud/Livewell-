@@ -25,7 +25,7 @@ page, moved, not rewritten.
 | Homepage search description (`META_DESCRIPTION`) | already the three steps | unchanged | Existing | No |
 | /about pull quote (`HOME_WHY`) | "What does it look like to follow Jesus when the culture around you no longer shares your assumptions? ..." | unchanged: it is his paragraph | his 2026-10-14 words | Yes: keep, or a new opening he writes |
 | Menu: Academy front line | "Five levels, from first opening the Bible to explaining it to others." | unchanged | his 2026-11-27 Academy brief | No |
-| Menu: "Publishing" group | "Publishing" | unchanged | | Yes: keep, or "Essays and books" |
+| Menu: "Publishing" group | "Publishing" | "Essays and books" (the same pages, in the same order) | new label | Decided: James chose "Essays and books" (2026-12-02) |
 | YouTube banner and channel description (off the site) | "Learning to follow Jesus, and live well, in post-Christian America." | not touched (account settings) | | Yes: he updates it, or tells a session to |
 
 ## "Post-Christian" on the site

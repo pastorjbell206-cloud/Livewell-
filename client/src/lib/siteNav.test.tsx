@@ -56,7 +56,7 @@ const internal = (href: string) => href.startsWith("/");
 
 const group = (title: string) => SITE_NAV_GROUPS.find((g) => g.title === title)!;
 /** The bar's six doors (James, 2026-11-27; components/nav/menu.ts). */
-const MENU_NAMES = ["Explore", "Academy", "Bible Tools", "Families", "Churches", "Publishing"];
+const MENU_NAMES = ["Explore", "Academy", "Bible Tools", "Families", "Churches", "Essays and books"];
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -151,7 +151,7 @@ describe("the header", () => {
 
   it("keeps a door's panel open when a mouse hovers and then clicks it", () => {
     renderWithProviders(<MinimalNav />);
-    const pub = screen.getByRole("button", { name: /^Publishing$/ });
+    const pub = screen.getByRole("button", { name: /^Essays and books$/ });
     fireEvent.mouseEnter(pub.parentElement!);
     expect(document.getElementById("sn-panel-publishing")).not.toBeNull();
     fireEvent.click(pub);
@@ -173,7 +173,7 @@ describe("the header", () => {
     fireEvent.keyDown(document.activeElement!, { key: "ArrowLeft" });
     fireEvent.keyDown(document.activeElement!, { key: "ArrowLeft" });
     // Left from Explore wraps to the last door.
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: /^Publishing$/ }));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: /^Essays and books$/ }));
     explore.focus();
     act(() => {
       fireEvent.keyDown(explore, { key: "ArrowDown" });
@@ -194,8 +194,8 @@ describe("the header", () => {
 
   it("marks the door that holds the page in view", () => {
     const cases = [
-      ["/books/believe", "Publishing"],
-      ["/writing", "Publishing"],
+      ["/books/believe", "Essays and books"],
+      ["/writing", "Essays and books"],
       ["/family/tonight", "Families"],
       ["/resources/creeds", "Explore"],
       ["/explore/history", "Explore"],

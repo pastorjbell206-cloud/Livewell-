@@ -107,7 +107,8 @@ export const MENU_DOORS: Door[] = [
   door("churches", "Churches", E("tools.groups"), ["tools.groups", "bible.tracks", "tools.plans", "tools.booklets", "tools.downloads", "about.speaking"].map(E), "letter"),
   door(
     "publishing",
-    "Publishing",
+    // "Essays and books" (James, 2026-12-02), once "Publishing"; the id stays.
+    "Essays and books",
     doorPage("essays"),
     [
       { ...doorPage("essays"), id: "publishing.essays", name: "Essays", line: "Long-form essays on faith, history and the hard questions." },
