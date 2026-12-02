@@ -247,7 +247,6 @@ function DevotionView({
               </>
             )}
           </p>
-          <TakeItWithYou title={row.title} kind="Family devotion" href={devotionHref(row.id)} summary={row.description} print />
           {nights.length === 3 && (
             <p className="tb-nights no-print">
               <span>Three short nights instead of one:</span>{" "}
@@ -277,6 +276,8 @@ function DevotionView({
               {part.id === "read" && <ScriptureNote rendering={devotion.rendering === "bsb" ? "bsb" : "paraphrase"} />}
             </section>
           ))}
+          {/* Save and Print come after Pray, the last part, so the reading starts near the top (it began 510 px down a phone, under four buttons). */}
+          <TakeItWithYou title={row.title} kind="Family devotion" href={devotionHref(row.id)} summary={row.description} print />
           {row.grownups && (
             <aside className="tb-grownups no-print" aria-labelledby="tb-grownups">
               <p id="tb-grownups" className="tb-label">
