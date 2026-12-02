@@ -621,8 +621,8 @@ img{display:block;max-width:100%}
 @media (max-width:1023px){.hero-steps{margin-bottom:var(--s-2)}}
 /* The one sentence under the headline: what the site is for (HOME_LINE in
    positioning.ts). Both heroes carry it, so the swap moves nothing. */
-.home-hero__line{font-family:var(--B);font-size:var(--fs-lede);line-height:1.6;color:var(--ink-muted);max-width:34em;margin:calc(-1 * var(--s-2)) 0 var(--s-3);text-wrap:pretty}
-@media (max-width:1023px){.home-hero__line{font-size:16px;line-height:1.55;margin:0 0 var(--s-2)}}
+.home-hero__line{font-family:var(--B);font-size:var(--fs-lede);line-height:1.6;color:var(--ink-muted);max-width:34em;margin:0 0 var(--s-2);text-wrap:pretty}
+@media (max-width:1023px){.home-hero__line{font-size:16px;line-height:1.55;margin:0 0 var(--s-1)}}
 
 /* Find (pages/home/HomeFind) and tonight's line, under the headline. One
    ruled field with the search mark on an ink button. Links are underlined in

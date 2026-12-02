@@ -47,13 +47,15 @@ export const HOME_WHY =
   "What does it look like to follow Jesus when the culture around you no longer shares your assumptions? The early church knew. So did believers in every age who lived without power. This site is here to help you study the Bible in its context, learn the church's long history, and think through the hardest questions of our time with patience and depth.";
 
 /**
- * The one sentence under the headline on the home page: the last sentence of
- * HOME_WHY, word for word, so the hero says what the site is for and nothing
- * James did not write. (siteNav.test.tsx holds the two together.) The full
- * paragraph still opens /about. scripts/prerender-heads.mjs reads this too.
+ * The need, the one sentence before the headline on the home page: the welcome
+ * film's opening two lines, word for word (film/livewell-welcome-2/script.json,
+ * approved by James on 2026-12-01), so the hero names the need first and says
+ * nothing James has not heard. Until 2026-12-02 this was the last sentence of
+ * HOME_WHY. (siteNav.test.tsx holds it to the film.) scripts/prerender-heads.mjs
+ * reads this too.
  */
 export const HOME_LINE =
-  "This site is here to help you study the Bible in its context, learn the church's long history, and think through the hardest questions of our time with patience and depth.";
+  "So many voices tell you what to believe. So many churches. So many belief systems. So many books. Where do you start?";
 
 /** The word in the headline that links to the page explaining it, and that page: what Christians believe. */
 export const HOME_LINKED_WORD = "believe";

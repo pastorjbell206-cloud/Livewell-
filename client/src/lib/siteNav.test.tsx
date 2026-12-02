@@ -23,7 +23,7 @@ import { DOORS, EVERYTHING_ENTRY, START_LINK, nameForHref } from "./siteCatalog"
 import { GIVING, supportRooms } from "./giving";
 import { BOOK_SHELF, isShelfBookHref } from "./bookShelf";
 import { START_WITH, SHELF_ESSAYS, isPublicEssay } from "./shelf";
-import { HOME_HEADLINE, HOME_LINE, HOME_LINKED_HREF, HOME_LINKED_WORD, HOME_WHY } from "./positioning";
+import { HOME_HEADLINE, HOME_LINE, HOME_LINKED_HREF, HOME_LINKED_WORD } from "./positioning";
 import { ANSWERS } from "@/data/answers";
 import { bookFor } from "@/components/KeepReadingBook";
 import MinimalNav from "@/components/MinimalNav";
@@ -311,13 +311,18 @@ describe("the home page", () => {
     renderWithProviders(<Home />);
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1.textContent?.replace(/\u00A0/g, " ")).toBe(HOME_HEADLINE);
-    // "post-Christian" in the headline opens the page that explains it.
+    // "believe" in the headline opens the page that explains it: what Christians believe.
     expect(within(h1).getByRole("link", { name: HOME_LINKED_WORD }).getAttribute("href")).toBe(HOME_LINKED_HREF);
     expect(isRoute(HOME_LINKED_HREF)).toBe(true);
-    // The sentence under the headline is still the last sentence of James's paragraph (it opens /about's quote).
-    expect(HOME_WHY.endsWith(HOME_LINE)).toBe(true);
-    // ...and it stands under the headline, saying what the site is for.
+    // The need, in the welcome film's own opening words (James approved the film on 2026-12-01),
+    // stands before the headline: need first, then the three steps.
+    const film = JSON.parse(fs.readFileSync(path.join(ROOT, "film/livewell-welcome-2/script.json"), "utf8"));
+    const need = film.chapters.find((c: { id: string }) => c.id === "need").lines as string[];
+    expect(HOME_LINE).toBe(`${need[0]} ${need[1]}`);
     expect(document.querySelector(".home-hero__line")?.textContent).toBe(HOME_LINE);
+    expect(!!(document.querySelector(".home-hero__line")!.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+    // The headline is the film's three steps, word for word.
+    expect(need[3]).toBe(HOME_HEADLINE);
     // The hero's picture is the drawn plate, never a photograph; the film's card is type.
     expect(document.querySelector(".home-hero img")).toBeNull();
     expect(document.querySelector(".home-hero svg.lw-plate")).not.toBeNull();
@@ -327,13 +332,9 @@ describe("the home page", () => {
     expect(follows(".home-hero__line", ".home-find")).toBe(true);
     expect(follows(".home-find", ".home-film")).toBe(true);
     expect(follows(".home-film", ".hero-steps")).toBe(true);
-    // Three steps under the headline, each a room of the catalogue by its own name.
+    // Three steps under the headline, in the headline's own words, each a room of the catalogue by its own name.
     const steps = Array.from(document.querySelectorAll(".hero-steps a"));
-    expect(steps.map((a) => a.querySelector(".hero-step__t")?.textContent)).toEqual([
-      "Know what you believe",
-      "Know why you believe it",
-      "Learn how to explain it",
-    ]);
+    expect(steps.map((a) => `${a.querySelector(".hero-step__t")?.textContent}.`).join(" ")).toBe(HOME_HEADLINE);
     for (const a of steps) {
       const href = a.getAttribute("href") ?? "";
       expect(isRoute(href), href).toBe(true);
@@ -371,9 +372,9 @@ describe("the home page", () => {
     for (const cls of ["home-film", "home-film__play", "home-film__card", "home-film__title", "home-film__pill", "home-film__note", "hero-steps", "hero-step"]) {
       expect(hero, cls).toContain(`class="${cls}"`);
     }
-    // ...in Home's order: the words (headline, sentence, Find), the side (film, Plate I), then the steps and the rest.
+    // ...in Home's order: the words (the need, the headline, Find), the side (film, Plate I), then the steps and the rest.
     const tpl = hero.slice(hero.indexOf('<section class="home-hero">'), hero.indexOf("</section>"));
-    const at = ['class="home-hero__words"', 'class="home-hero__title"', 'class="home-hero__line"', 'class="home-find"', 'class="home-hero__side"', "homeFilmHtml(esc)", 'home-hero__art"', 'class="home-hero__more"', "homeStepsHtml(esc)", "home-tonight--slot"].map((m) => tpl.indexOf(m));
+    const at = ['class="home-hero__words"', 'class="home-hero__line"', 'class="home-hero__title"', 'class="home-find"', 'class="home-hero__side"', "homeFilmHtml(esc)", 'home-hero__art"', 'class="home-hero__more"', "homeStepsHtml(esc)", "home-tonight--slot"].map((m) => tpl.indexOf(m));
     expect(at.every((i) => i > -1), at.join()).toBe(true);
     expect(at).toEqual([...at].sort((a, b) => a - b));
   });

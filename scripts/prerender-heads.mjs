@@ -1523,10 +1523,10 @@ function homeHeroHtml() {
   const headline = positioningString("HOME_HEADLINE").replace(/ \u2014/g, "\u00A0\u2014");
   const word = positioningString("HOME_LINKED_WORD");
   const href = positioningString("HOME_LINKED_HREF");
-  // The one sentence under the headline: what the site is for, as in Home.tsx.
+  // The need, before the headline, in the welcome film's opening words, as in Home.tsx.
   const line = positioningString("HOME_LINE");
   if (!headline) return "";
-  // "post-Christian" in the headline opens the page that explains it, as in Home.tsx.
+  // "believe" in the headline opens the page that explains it, as in Home.tsx.
   const [before, after] = word && href && headline.includes(word) ? headline.split(word) : [headline, null];
   const title = after === null ? esc(headline) : `${esc(before)}<a href="${esc(href)}">${esc(word)}</a>${esc(after)}`;
   // Find works before the app runs: a plain GET to /search. Plate I's frame is
@@ -1559,8 +1559,9 @@ function homeHeroHtml() {
         <section class="home-hero">
           <div class="home-hero__inner">
             <div class="home-hero__words">
-              <h1 class="home-hero__title">${title}</h1>${line ? `
+${line ? `
               <p class="home-hero__line">${esc(line)}</p>` : ""}
+              <h1 class="home-hero__title">${title}</h1>
               <form role="search" class="home-find" action="/search" method="get" aria-label="${label}">
                 <div class="home-find__row">
                   <input class="home-find__input" type="search" name="q" autocomplete="off" placeholder="John 3:16, or your question" aria-label="${label}">
