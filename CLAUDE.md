@@ -966,7 +966,37 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   words in the picture, so captions start off (`CAPTIONS_START_ON` in
   `lib/captions.ts`); the "Captions" button under a film turns them on, and
   the choice is kept on the device (`livewell-captions-v1`). The front
-  page's welcome film has its own player and no track yet.
+  page's welcome film has its own player (`pages/home/HomeIntro.tsx`) and
+  the same switch; its file is `captions/films/livewell-intro.vtt`, made by
+  the same script, and its track joins the video only once the film is
+  started. The static hero paints the same switch (`homeFilmHtml`).
+- **Follow along with a film (2026-12-01)**: with the words open under a
+  narrated film, a Short or a remade film, the line being spoken is marked
+  and a line plays the film from itself (`components/FollowWords.tsx`, one
+  hook for all three; `HostedVideo` gives it `handle.playFrom` and `onTime`).
+  The times are the captions file, matched to the lines by their words in
+  order (`lib/followAlong.ts`); `followAlong.test.ts` holds every film's
+  captions to its words, so a caption that stops matching fails by name. The
+  file is asked for only once the words are open. Once a film has started its
+  words scroll in their own box; only the box follows the line, never the
+  page, and not for four seconds after the reader touches it. "Download the
+  words" makes a text file in the browser from the lines on the page.
+- **Films on a book (2026-12-01)**: `build-passage-index.mjs` also writes
+  `client/public/index/book-films.json` (each book's narrated films, from its
+  chapters' own film rows; the film for the whole book first), read by the
+  line "Films on John" on a book's page and by `/study/films?book=john`
+  (`lib/bookFilms.ts`). Rerun it after a film goes live.
+- **A book's page opens on its chapters (2026-12-01)**: the chapter tiles sit
+  under the book's name and line, then one closed "Contents" bar listing the
+  page's own parts (`PageContents` in `BookFront.tsx`; a new part of the page
+  joins `parts` there). Both are drawn from `books.json`, so nothing that
+  loads later moves them.
+- **The player's poster at 960 wide (2026-12-01)**: as with the cards'
+  thumbnails, `film/tools/make-posters-960.mjs` then
+  `scripts/publish-posters-960.mjs` (`--dry-run`, `--only`, `--list-only`)
+  write `client/src/data/film-posters-960.json`; the player offers the
+  smaller copy (`posterSet` in `lib/filmThumbs.ts`) only for a film that list
+  names. The list is empty until the copies are uploaded.
 - **Up next (2026-12-01)**: when a narrated film, a Short or a remade film
   plays to its end, the player shows one card under it
   (`components/UpNext.tsx`): the next film of its series in the order its
