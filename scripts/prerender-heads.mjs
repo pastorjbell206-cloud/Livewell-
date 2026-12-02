@@ -1310,13 +1310,17 @@ const PAGE_BODIES = {
     const answers = await loadAnswers();
     const { ARGUMENT_CASES = [] } = await loadTs("client/src/data/argumentCases.ts");
     const { QUESTION_GROUPS = [] } = await loadTs("client/src/data/questionGroups.ts");
+    const track = readJsonSafe("client/public/tracks/skeptical.json");
     const first = QUESTION_GROUPS.filter((g) => g.id === "true").flatMap((g) => g.answers)
       .map((s) => answers.find((a) => a.slug === s)).filter(Boolean);
     return {
       html: article([
         `<p class="pre-eyebrow"><a href="/topics">Questions</a></p>`,
         `<h1>For skeptics</h1>`,
-        `<p class="pre-subtitle">Weigh the case at your own pace. Push back anywhere.</p>`,
+        `<p class="pre-subtitle">I was an atheist before I was a Christian.</p>`,
+        `<p class="pre-lede">Weigh the case at your own pace. Push back anywhere.</p>`,
+        `<p><a href="/tools/test-the-case">Start with the first question</a></p>`,
+        track?.title ? `<p><a href="/tracks/skeptical">Or take the ${track.sessions.length}-session path: ${escapeHtml(track.title)}</a></p>` : "",
         sec("Test the Case", `<ul>\n${ARGUMENT_CASES.map((c) => `<li><a href="/tools/test-the-case?case=${escapeHtml(c.slug)}">${escapeHtml(c.title)}</a></li>`).join("\n")}\n</ul>`),
         sec("The first questions", `<ul>\n${first.map((a) => `<li><a href="/answers/${escapeHtml(a.slug)}">${escapeHtml(a.question)}</a></li>`).join("\n")}\n</ul>`),
         sec("Take longer", `<ul>\n<li><a href="/plans/skeptic">Eight Weeks for the Curious Skeptic</a></li>\n<li><a href="/topics">Hard questions</a></li>\n</ul>`),

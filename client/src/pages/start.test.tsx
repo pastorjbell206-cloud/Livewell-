@@ -16,7 +16,7 @@ import { renderWithProviders, offlineFetch } from "@/test/harness";
 import { ROADS, START_PAGES, START_ROADS_KEY, WAYS_IN, readRoadProgress } from "@/lib/startRoads";
 import { TRACKS_KEY } from "@/lib/tracks";
 import { isPublicEssayHref } from "@/lib/shelf";
-import { START_LINK, nameForHref } from "@/lib/siteCatalog";
+import { START_LINK } from "@/lib/siteCatalog";
 import { ROAD_CHIPS } from "./home/roadChips";
 import Start, { START_NEXT, START_STEPS } from "./Start";
 import { ANSWERS } from "@/data/answers";

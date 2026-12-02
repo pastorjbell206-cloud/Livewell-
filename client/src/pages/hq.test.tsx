@@ -28,6 +28,7 @@ import HistoryPeople from "./history/HistoryPeople";
 import Answers from "./Answers";
 import AnswerPage from "./AnswerPage";
 import Skeptics from "./Skeptics";
+import { SKEPTICAL_TRACK as SKEPTIC_TRACK } from "@/lib/skepticTrack";
 
 const PUBLIC = path.resolve(__dirname, "../../public");
 const read = (name: string) => fs.readFileSync(path.join(PUBLIC, name), "utf8");
@@ -308,6 +309,20 @@ describe("/skeptics", () => {
     expect(screen.getByRole("link", { name: /Did the resurrection happen\?/ }).getAttribute("href")).toBe("/tools/test-the-case?case=resurrection");
     expect(screen.getByRole("link", { name: "Does God actually exist?" }).getAttribute("href")).toBe("/answers/does-god-actually-exist");
     expect(screen.getByRole("link", { name: /Eight Weeks for the Curious Skeptic/ }).getAttribute("href")).toBe("/plans/skeptic");
+  });
+
+  it("opens on James's own sentence, the first question, and the skeptic's track by its own title", () => {
+    renderAt("/skeptics");
+    // The line is word for word from /about.
+    const about = fs.readFileSync(path.join(process.cwd(), "client/src/pages/About.tsx"), "utf8");
+    expect(about).toContain("I was an atheist before I was a Christian.");
+    expect(screen.getByText("I was an atheist before I was a Christian.")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Start with the first question" }).getAttribute("href")).toBe("/tools/test-the-case");
+    const track = JSON.parse(fs.readFileSync(path.join(process.cwd(), "client/public/tracks/skeptical.json"), "utf8"));
+    expect(SKEPTIC_TRACK.title).toBe(track.title);
+    expect(SKEPTIC_TRACK.sessions).toBe(track.sessions.length);
+    const link = screen.getByRole("link", { name: `Or take the ${track.sessions.length}-session path: ${track.title}` });
+    expect(link.getAttribute("href")).toBe("/tracks/skeptical");
   });
 
   it("reaches the case for the faith, under the name and line every menu gives it", () => {
