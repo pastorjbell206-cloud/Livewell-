@@ -36,6 +36,12 @@ export interface Searchable {
   keywords?: string;
   /** "Find Help", "Tools", a library label. */
   sourceLabel?: string;
+  /**
+   * The page's place among the pages made for one question, when a search
+   * asks it (scripts/build-search-index.mjs sets it; see askedIfTrue): 1 the
+   * page for the question, 2 the short answers, 3 the longer path.
+   */
+  lead?: number;
 }
 
 /** A search result: where it opens, and the page that lists everything of its kind. */
@@ -175,6 +181,24 @@ const isSession = (item: Searchable) => item.sourceLabel === "Tracks" && /\(sess
 /** Every word of the search is in the title (scoreEntry: 10 to start, 50 or more for the title). */
 const FOUND_BY_TITLE = 60;
 
+/**
+ * A search that asks whether the faith is true or real ("is christianity
+ * true", "is god real", "evidence for christianity"). The site has pages made
+ * for that question, and they come first, in their order (Searchable.lead):
+ * For skeptics, then the short answers of "Is it true?" on what was asked
+ * about, then the twelve-session track. For skeptics and the track are the
+ * pages for the question itself, so they lead whatever its words; an answer
+ * leads when the words find it ("real" read as "true") or its title names
+ * what was asked about (God, Jesus, the Bible, the resurrection, Christianity).
+ */
+const ASKS_IF_TRUE =
+  /\b(?:is|are)\s+(?:the\s+)?(christianity|christian faith|faith|god|jesus|bible|gospel|resurrection)\s+(?:really\s+|actually\s+)?(?:true|real)\b|\b(?:evidence|proof|arguments?|reasons?)\s+(?:for|of)\s+(?:the\s+)?(christianity|christian faith|god|jesus|resurrection)\b/;
+/** What a search asks is true ("god", "christianity"), or null when it does not ask that. */
+export function askedIfTrue(q: string): string | null {
+  const m = ASKS_IF_TRUE.exec(normalizeText(q));
+  return m ? (m[1] ?? m[2]).split(" ").pop()! : null;
+}
+
 /** The matching items, best first (stable for equal scores). */
 export function rankEntries<T extends Searchable>(items: T[], q: string): T[] {
   const ranked = items
@@ -184,7 +208,17 @@ export function rankEntries<T extends Searchable>(items: T[], q: string): T[] {
   const kept = new Set(ranked.filter((x) => isSession(x.item)).slice(0, SESSION_CAP));
   const named = ranked.filter((x) => !isSession(x.item) && x.score >= FOUND_BY_TITLE);
   const rest = ranked.filter((x) => kept.has(x) || (!isSession(x.item) && x.score < FOUND_BY_TITLE));
-  return [...named, ...rest].map((x) => x.item);
+  const found = [...named, ...rest].map((x) => x.item);
+  const subject = askedIfTrue(q);
+  if (!subject) return found;
+  const asTrue = normalizeText(q).replace(/\breal\b/g, "true");
+  const leads = items
+    .map((item, i) => ({ item, i }))
+    .filter(({ item }) => item.lead && (item.lead !== 2 || hasWordStarts(item.title, [subject]) || scoreEntry(item, q) > 0 || scoreEntry(item, asTrue) > 0))
+    .sort((a, b) => (a.item.lead ?? 0) - (b.item.lead ?? 0) || scoreEntry(b.item, asTrue) - scoreEntry(a.item, asTrue) || a.i - b.i)
+    .map((x) => x.item);
+  const led = new Set(leads);
+  return [...leads, ...found.filter((item) => !led.has(item))];
 }
 
 // ── the sources ──────────────────────────────────────────────────────────────
@@ -221,7 +255,8 @@ export function indexEntries(data: unknown): SearchEntry[] {
     return s.entries.filter(isRecord).flatMap((e) => {
       const href = text(e.href);
       if (!text(e.title) || !href.startsWith("/")) return [];
-      return [{ title: text(e.title), blurb: text(e.blurb), facet: text(e.facet), keywords: text(e.keywords), sourceLabel: label, href, indexHref }];
+      const lead = typeof e.lead === "number" && e.lead > 0 ? { lead: e.lead } : {};
+      return [{ title: text(e.title), blurb: text(e.blurb), facet: text(e.facet), keywords: text(e.keywords), sourceLabel: label, href, indexHref, ...lead }];
     });
   });
 }

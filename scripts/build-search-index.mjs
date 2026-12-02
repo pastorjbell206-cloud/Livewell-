@@ -47,6 +47,15 @@ import { loadQuestions } from "./lib/questions.mjs";
 import { supportSearchPages } from "./lib/giving.mjs";
 
 import { ANSWERS } from "../client/src/data/answers.ts";
+import { QUESTION_GROUPS } from "../client/src/data/questionGroups.ts";
+
+/**
+ * The pages made for one question, "is it true?" (askedIfTrue in
+ * client/src/lib/siteSearch.ts): /skeptics first (1), the answers of the
+ * Honest Answers group "Is it true?" (2), the skeptic's track (3).
+ */
+const TRUE_GROUP = QUESTION_GROUPS.find((g) => g.id === "true");
+const TRUE_ANSWERS = new Set(TRUE_GROUP?.answers ?? []);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUB = path.join(ROOT, "client/public");
@@ -146,8 +155,10 @@ function answers() {
     blurb: clip(a.paragraphs?.[0]),
     // The essay's title and address carry the plain name of the subject
     // ("trinity", "inerrancy") when the question itself does not use the word.
-    keywords: `${str(a.essayTitle)} ${str(a.essaySlug).replace(/-/g, " ")} ${str(a.askedAs)}`.trim(),
+    // An answer in "Is it true?" carries the group's name, as /answers files it.
+    keywords: `${str(a.essayTitle)} ${str(a.essaySlug).replace(/-/g, " ")} ${str(a.askedAs)}${TRUE_ANSWERS.has(a.slug) ? ` ${str(TRUE_GROUP.name)}` : ""}`.trim(),
     href: `/answers/${a.slug}`,
+    ...(TRUE_ANSWERS.has(a.slug) ? { lead: 2 } : {}),
   }));
 }
 
@@ -238,6 +249,8 @@ const MAIN_PAGES = [
   { title: "Study guides for groups", href: "/studyguides", blurb: "Bible studies to work through with a group, a class, or on your own.", keywords: "small group bible study sunday school class discussion" },
   { title: "Everything on LiveWell", href: "/explore", blurb: "Every door, room and tool on LiveWell, on one page.", keywords: "everything site map all pages index directory list what is on this site" },
   { title: "New to faith? Start here", href: "/start", blurb: "Where to begin if you are new to the faith or coming back to it.", keywords: "start here new christian beginner begin discipleship first steps coming back where to start" },
+  // Its keywords are the page's own words: its title, James's line, the case it tests and the first questions it lists.
+  { title: "For skeptics", href: "/skeptics", blurb: "Where to start if you do not believe, or are not sure.", keywords: "skeptic skeptics atheist is it true is christianity true test the case weigh the case does god exist did the resurrection happen what if christianity is wrong first questions", lead: 1 },
   { title: "Topics: the hard questions", href: "/topics", blurb: "The hard questions of faith, each with the answers, plans and tools that go with it.", keywords: "topics questions subjects issues" },
   { title: "Honest Answers", href: "/answers", blurb: "Short, direct answers to the questions people ask about the Christian faith.", keywords: "questions answers faq doubt objections apologetics" },
   { title: "What the Bible says", href: "/wisdom", blurb: "What Scripture says about the things people face, one subject to a page.", keywords: "bible verses about topics what does the bible say" },
@@ -424,7 +437,7 @@ function tracks() {
   const file = "tracks/index.json";
   if (!fs.existsSync(path.join(PUB, file))) return [];
   return readJson(file).tracks.flatMap((t) => [
-    { title: str(t.title), blurb: clip(t.subtitle), facet: "Tracks", keywords: `${str(t.for)} track discipleship steps sessions`, href: `/tracks/${t.slug}` },
+    { title: str(t.title), blurb: clip(t.subtitle), facet: "Tracks", keywords: `${str(t.for)} track discipleship steps sessions`, href: `/tracks/${t.slug}`, ...(t.slug === "skeptical" ? { lead: 3 } : {}) },
     ...t.sessions.map((x) => ({
       title: `${str(x.title)} (session ${x.n})`,
       blurb: clip(`${str(t.title)}, session ${x.n} of ${t.sessions.length}. About ${x.minutes} minutes. Opens: ${str(x.opens)}.`),

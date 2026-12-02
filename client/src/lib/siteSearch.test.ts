@@ -8,6 +8,7 @@ import path from "node:path";
 
 import { LIBRARY_SOURCES } from "./catalog";
 import {
+  askedIfTrue,
   crisisTopicsFor,
   essayEntries,
   findHref,
@@ -207,6 +208,23 @@ describe("the whole site, as a reader searches it", () => {
     }
     // a track is still found by its own name
     expect(rankEntries(entries, "weigh the case for yourself")[0].href).toBe("/tracks/skeptical");
+  });
+
+  it("answers \"is it true?\" with the pages made for it: For skeptics, the answer on what was asked, the skeptic's track", () => {
+    // The audit of 2026-12-02 (task 4): these found care pages and a study guide, not /skeptics.
+    const firstThree = (q: string) => rankEntries(entries, q).slice(0, 3).map((e) => e.href);
+    expect(firstThree("is christianity true")).toEqual(["/skeptics", "/answers/what-if-christianity-is-wrong", "/tracks/skeptical"]);
+    expect(firstThree("is christianity real")).toEqual(["/skeptics", "/answers/what-if-christianity-is-wrong", "/tracks/skeptical"]);
+    expect(firstThree("is god real")).toEqual(["/skeptics", "/answers/does-god-actually-exist", "/tracks/skeptical"]);
+    expect(firstThree("evidence for christianity")).toEqual(["/skeptics", "/answers/what-if-christianity-is-wrong", "/tracks/skeptical"]);
+    const jesus = rankEntries(entries, "is jesus real").map((e) => e.href);
+    expect(jesus[0]).toBe("/skeptics");
+    expect(jesus.indexOf("/answers/was-jesus-just-a-good-teacher")).toBe(1);
+    expect(jesus.slice(1, jesus.indexOf("/tracks/skeptical")).every((h) => h.startsWith("/answers/"))).toBe(true);
+    // Nothing else is moved: a search that does not ask it ranks as before.
+    expect(askedIfTrue("did the resurrection actually happen")).toBeNull();
+    expect(askedIfTrue("true love")).toBeNull();
+    expect(top("did the resurrection actually happen")).toBe("/answers/did-the-resurrection-actually-happen");
   });
 
   it("finds a wisdom topic, an Honest Answer, a devotion, and a catechism question by their own words", () => {
