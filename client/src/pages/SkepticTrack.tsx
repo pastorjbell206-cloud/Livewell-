@@ -57,7 +57,7 @@ export default function SkepticTrack() {
         style={{
           background: "var(--charcoal)",
           padding: "var(--s-7) var(--s-4) var(--s-6)",
-          color: "var(--bone)",
+          color: "var(--charcoal-fg)",
         }}
       >
         <div style={{ maxWidth: "var(--w-content)", margin: "0 auto" }}>
@@ -71,7 +71,7 @@ export default function SkepticTrack() {
               fontWeight: 400,
               lineHeight: 1.05,
               letterSpacing: "-0.025em",
-              color: "var(--bone)",
+              color: "var(--charcoal-fg)",
               marginBottom: "20px",
               maxWidth: "20ch",
             }}

@@ -43,7 +43,7 @@
 .ac-stop.is-next .ac-stop__body{border-color:var(--ink)}
 .ac-stop__for{margin:0 0 6px}
 .ac-stop__title{font-family:var(--F);font-weight:400;font-size:clamp(1.45rem,1.15rem + .9vw,1.9rem);line-height:1.1;letter-spacing:-.01em;color:var(--ink);margin:0 0 8px}
-.ac-stop__title a{color:inherit;text-decoration:none}
+.ac-stop__title a{display:inline-block;padding:9px 0;margin:-9px 0;color:inherit;text-decoration:none}
 .ac-stop__title a:hover{text-decoration:underline;text-decoration-color:var(--mustard);text-decoration-thickness:1.5px;text-underline-offset:.14em}
 .ac-stop__dek{font-family:var(--B);font-size:16.5px;line-height:1.6;color:var(--ink);margin:0 0 8px}
 .ac-stop__acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}

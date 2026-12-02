@@ -183,9 +183,9 @@ export default function PropheticConsistency({ config }: { config: SectionConfig
             </section>
           )}
 
-          <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--gutter)", color: "var(--bone)" }}>
+          <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--gutter)", color: "var(--charcoal-fg)" }}>
             <div style={wrap}>
-              {data.closing.split("\n\n").map((p, i) => <p key={i} style={{ fontFamily: "var(--F)", fontSize: "clamp(20px, 2.8vw, 26px)", fontWeight: 400, lineHeight: 1.5, color: "var(--bone)", maxWidth: "60ch", marginBottom: "14px" }}>{p}</p>)}
+              {data.closing.split("\n\n").map((p, i) => <p key={i} style={{ fontFamily: "var(--F)", fontSize: "clamp(20px, 2.8vw, 26px)", fontWeight: 400, lineHeight: 1.5, color: "var(--charcoal-fg)", maxWidth: "60ch", marginBottom: "14px" }}>{p}</p>)}
               <div style={{ marginTop: "var(--s-4)" }}>
                 <Link href={SECTION_HREF} style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard)" }}>Read the essays on faith and power →</Link>
               </div>

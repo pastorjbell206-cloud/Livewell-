@@ -147,7 +147,7 @@ export default function FormationGuides() {
         description="Free, session-by-session training guides for the church: a Servant Leadership Bible study, an Elder Training Manual, a Deacon Training Manual, and more."
         url={`${SITE_URL}/leadership/guides`}
       />
-      <section style={{ background: "var(--charcoal)", color: "var(--bone)", padding: "var(--s-6) var(--s-4) var(--s-5)" }}>
+      <section style={{ background: "var(--charcoal)", color: "var(--charcoal-fg)", padding: "var(--s-6) var(--s-4) var(--s-5)" }}>
         <div style={wrap}>
           <div style={{ ...eyebrow, color: "var(--mustard)" }}>
             <Link href="/leadership" style={{ color: "inherit", textDecoration: "none" }}>Leadership Formation</Link> · Training guides

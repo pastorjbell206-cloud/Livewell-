@@ -48,7 +48,7 @@ export function TestProviders({ children }: { children: ReactNode }) {
   return (
     <trpc.Provider client={trpcClient} queryClient={queryClient}>
       <QueryClientProvider client={queryClient}>
-        <ThemeProvider defaultTheme="light" switchable>
+        <ThemeProvider>
           <ToastProvider>{children}</ToastProvider>
         </ThemeProvider>
       </QueryClientProvider>

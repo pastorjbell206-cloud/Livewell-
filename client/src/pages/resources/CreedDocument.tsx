@@ -61,7 +61,7 @@ export default function CreedDocument() {
     <Layout>
       {data && <SEOMeta title={`${data.title} — Full Text with Notes`} description={data.subtitle} url={`https://www.livewellbyjamesbell.co/resources/creeds/${slug}`} />}
 
-      <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--bone)" }}>
+      <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>
           <Place path={`/resources/creeds/${slug ?? ""}`} after={data?.date} dark style={{ marginBottom: "16px" }} />
           <h1 style={{ fontFamily: "var(--F)", fontSize: "clamp(30px, 5vw, 50px)", fontWeight: 400, lineHeight: 1.06, letterSpacing: "-0.025em", marginBottom: "14px" }}>{data?.title ?? (missing ? "This document" : "Loading…")}</h1>

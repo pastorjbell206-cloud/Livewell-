@@ -83,7 +83,7 @@ export default function TheologyGlossary() {
         </p>
       </InnerHead>
 
-      <section style={{ background: "var(--charcoal)", padding: "var(--s-5) var(--gutter)", color: "var(--bone)" }}>
+      <section style={{ background: "var(--charcoal)", padding: "var(--s-5) var(--gutter)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>
           <div style={{ position: "relative", maxWidth: "440px" }}>
             <Search size={18} aria-hidden style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)", color: "var(--ink-muted)" }} />

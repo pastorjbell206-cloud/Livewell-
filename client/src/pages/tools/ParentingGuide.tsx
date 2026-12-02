@@ -798,7 +798,7 @@ export default function ParentingGuide() {
                   alignItems: "center",
                   justifyContent: "space-between",
                   background: "var(--charcoal)",
-                  color: "var(--bone)",
+                  color: "var(--charcoal-fg)",
                   borderRadius: "8px",
                   padding: "24px 32px",
                   textDecoration: "none",

@@ -111,7 +111,7 @@ export function EbookThankYou({ slug, title }: { slug: string; title: string }) 
                 Thank you for buying <em>{title}</em>. Download the PDF below — it reads on your phone, tablet, e-reader, or computer. Keep this page bookmarked; your download link stays active here.
               </p>
               <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
-                <button type="button" onClick={handleDownload} disabled={downloading} style={{ ...btn, background: "var(--mustard)", color: "var(--ink)", opacity: downloading ? 0.7 : 1 }}>
+                <button type="button" onClick={handleDownload} disabled={downloading} style={{ ...btn, background: "var(--mustard)", color: "var(--on-light)", opacity: downloading ? 0.7 : 1 }}>
                   {downloading ? "Preparing your download…" : "Download the PDF"}
                 </button>
               </div>
@@ -154,7 +154,7 @@ export function EbookThankYou({ slug, title }: { slug: string; title: string }) 
                 Your payment stands. Try again below.
               </p>
               <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
-                <button type="button" onClick={retryVerification} style={{ ...btn, background: "var(--mustard)", color: "var(--ink)" }}>
+                <button type="button" onClick={retryVerification} style={{ ...btn, background: "var(--mustard)", color: "var(--on-light)" }}>
                   Try again
                 </button>
               </div>
@@ -170,7 +170,7 @@ export function EbookThankYou({ slug, title }: { slug: string; title: string }) 
                 This download is available only after a completed checkout. If you just paid and are seeing this, give it a moment and try again — or email us and we'll send your file directly.
               </p>
               <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
-                <button type="button" onClick={retryVerification} style={{ ...btn, background: "var(--mustard)", color: "var(--ink)" }}>
+                <button type="button" onClick={retryVerification} style={{ ...btn, background: "var(--mustard)", color: "var(--on-light)" }}>
                   Check again
                 </button>
                 <Link href="/books" style={{ ...btn, background: "var(--ink)", color: "var(--bone)" }}>

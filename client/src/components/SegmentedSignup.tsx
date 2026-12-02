@@ -116,7 +116,7 @@ export function SegmentedSignup({
       <div
         style={{
           background: isPanel ? "var(--charcoal)" : "var(--card)",
-          color: isPanel ? "var(--bone)" : "var(--ink)",
+          color: isPanel ? "var(--charcoal-fg)" : "var(--ink)",
           border: isPanel ? "none" : "1px solid var(--border)",
           borderLeft: isPanel ? "none" : "2px solid var(--mustard)",
           padding: isPanel ? "var(--s-6) var(--s-5)" : "var(--s-4)",
@@ -130,7 +130,7 @@ export function SegmentedSignup({
             fontWeight: 500,
             letterSpacing: "-0.01em",
             marginBottom: "10px",
-            color: isPanel ? "var(--bone)" : "var(--ink)",
+            color: isPanel ? "var(--charcoal-fg)" : "var(--ink)",
           }}
         >
           One more step
@@ -156,7 +156,7 @@ export function SegmentedSignup({
             display: "inline-block",
             padding: "12px 22px",
             background: "var(--mustard)",
-            color: "var(--ink)",
+            color: "var(--on-light)",
             textDecoration: "none",
             borderRadius: "var(--radius-sm)",
             fontFamily: "var(--U)",
@@ -174,7 +174,7 @@ export function SegmentedSignup({
     <div
       style={{
         background: isPanel ? "var(--charcoal)" : "var(--card)",
-        color: isPanel ? "var(--bone)" : "var(--ink)",
+        color: isPanel ? "var(--charcoal-fg)" : "var(--ink)",
         border: isPanel ? "none" : "1px solid var(--border)",
         borderLeft: isPanel ? "none" : "2px solid var(--mustard)",
         padding: isPanel ? "var(--s-6) var(--s-5)" : "var(--s-4)",
@@ -188,7 +188,7 @@ export function SegmentedSignup({
           fontWeight: 500,
           letterSpacing: "-0.01em",
           marginBottom: "10px",
-          color: isPanel ? "var(--bone)" : "var(--ink)",
+          color: isPanel ? "var(--charcoal-fg)" : "var(--ink)",
         }}
       >
         {title}
@@ -291,7 +291,7 @@ export function SegmentedSignup({
               borderRadius: "var(--radius-sm)",
               fontFamily: "var(--B)",
               fontSize: "16px",
-              color: isPanel ? "var(--bone)" : "var(--ink)",
+              color: isPanel ? "var(--charcoal-fg)" : "var(--ink)",
               outline: "none",
             }}
           />
@@ -301,7 +301,7 @@ export function SegmentedSignup({
             style={{
               padding: "12px 22px",
               background: !email || !audience ? "var(--ink-muted)" : "var(--mustard)",
-              color: "var(--ink)",
+              color: "var(--on-light)",
               border: "none",
               borderRadius: "var(--radius-sm)",
               fontFamily: "var(--U)",

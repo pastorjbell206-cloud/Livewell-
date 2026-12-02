@@ -27,7 +27,7 @@ export function Hero({ eyebrow, eyebrowHref, title, children, tone = "bone" }: {
         <div className="eyebrow" style={{ color: "var(--mustard-text)", marginBottom: "12px" }}>
           {eyebrowHref ? <Link href={eyebrowHref} style={{ color: "inherit", textDecoration: "none", backgroundImage: "none" }}>{eyebrow}</Link> : eyebrow}
         </div>
-        <h1 style={{ fontFamily: "var(--F)", fontSize: "clamp(2.1rem, 4.8vw, 3.4rem)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1.08, color: dark ? "var(--bone)" : "var(--ink)", margin: "0 0 14px", textWrap: "balance" }}>{title}</h1>
+        <h1 style={{ fontFamily: "var(--F)", fontSize: "clamp(2.1rem, 4.8vw, 3.4rem)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1.08, color: dark ? "var(--charcoal-fg)" : "var(--ink)", margin: "0 0 14px", textWrap: "balance" }}>{title}</h1>
         {children}
       </div>
     </section>
@@ -35,7 +35,7 @@ export function Hero({ eyebrow, eyebrowHref, title, children, tone = "bone" }: {
 }
 
 export function Lede({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
-  return <p style={{ fontFamily: "var(--B)", fontSize: "1.1rem", lineHeight: 1.7, color: dark ? "var(--bone-muted)" : "var(--ink-muted)", maxWidth: "64ch", margin: 0 }}>{children}</p>;
+  return <p style={{ fontFamily: "var(--B)", fontSize: "1.1rem", lineHeight: 1.7, color: dark ? "var(--charcoal-fg-soft)" : "var(--ink-muted)", maxWidth: "64ch", margin: 0 }}>{children}</p>;
 }
 
 /** An authored field rendered as paragraphs. */

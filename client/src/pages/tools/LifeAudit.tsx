@@ -937,6 +937,7 @@ export default function LifeAudit() {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
+              gap: "12px",
               padding: "12px 32px",
             }}
           >
@@ -947,11 +948,14 @@ export default function LifeAudit() {
                 fontWeight: 600,
                 color: "var(--ink-muted)",
                 letterSpacing: "0.08em",
+                flexShrink: 0,
+                whiteSpace: "nowrap",
               }}
             >
               {answeredCount} of {totalQuestions} answered
             </span>
-            <div style={{ display: "flex", gap: "6px" }}>
+            {/* Each dot is drawn 10px and taken 44px tall, and as wide as the row allows (44px where there is room). */}
+            <div style={{ display: "flex", flex: "1 1 auto", justifyContent: "flex-end", minWidth: 0, margin: "-10px 0" }}>
               {CATEGORIES.map((cat, i) => (
                 <button
                   key={cat.slug}
@@ -960,25 +964,36 @@ export default function LifeAudit() {
                     persist(answers, i);
                   }}
                   style={{
-                    width: "10px",
-                    height: "10px",
-                    borderRadius: "50%",
+                    flex: "0 1 44px",
+                    minWidth: "24px",
+                    height: "44px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: 0,
                     border: "none",
+                    background: "transparent",
                     cursor: "pointer",
-                    background:
+                  }}
+                  aria-label={`Go to ${cat.name}`}
+                  aria-current={i === currentCategory ? "step" : undefined}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: "10px",
+                      height: "10px",
+                      borderRadius: "50%",
+                      transition: "background 0.2s",
+                      background:
                       i === currentCategory
                         ? "var(--mustard)"
                         : isComplete(cat)
                           ? "var(--ink-muted)"
                           : "var(--bone-muted)",
-                    transition: "background 0.2s",
-                    padding: "7px",
-                    boxSizing: "content-box",
-                    backgroundClip: "content-box",
-                  }}
-                  aria-label={`Go to ${cat.name}`}
-                  aria-current={i === currentCategory ? "step" : undefined}
-                />
+                    }}
+                  />
+                </button>
               ))}
             </div>
           </div>
@@ -1237,6 +1252,7 @@ export default function LifeAudit() {
                           onClick={() => handleRate(q.id, value)}
                           aria-pressed={isSelected}
                           style={{
+                            minHeight: "44px",
                             padding: "10px 16px",
                             borderRadius: "2px",
                             fontSize: "13px",
@@ -1248,7 +1264,7 @@ export default function LifeAudit() {
                               ? "var(--mustard)"
                               : "var(--bone)",
                             color: isSelected
-                              ? "var(--ink)"
+                              ? "var(--on-light)"
                               : "var(--ink-muted)",
                             border: isSelected
                               ? "1px solid var(--mustard)"
@@ -1300,6 +1316,7 @@ export default function LifeAudit() {
                       ? "var(--bone-muted)"
                       : "var(--ink-muted)",
                   cursor: currentCategory === 0 ? "default" : "pointer",
+                  minHeight: "44px",
                   padding: "12px 0",
                   background: "none",
                   border: "none",
@@ -1326,7 +1343,7 @@ export default function LifeAudit() {
                   background: nextEnabled
                     ? "var(--mustard)"
                     : "var(--bone-muted)",
-                  color: nextEnabled ? "var(--ink)" : "var(--ink-muted)",
+                  color: nextEnabled ? "var(--on-light)" : "var(--ink-muted)",
                   border: "none",
                 }}
               >
@@ -1537,7 +1554,7 @@ export default function LifeAudit() {
                   minHeight: "44px",
                   padding: "12px 28px",
                   background: "var(--mustard)",
-                  color: "var(--ink)",
+                  color: "var(--on-light)",
                   borderRadius: "2px",
                   fontSize: "14px",
                   fontFamily: "var(--U)",

@@ -58,6 +58,20 @@ describe("the Scripture it rests on", () => {
 });
 
 describe("/disruption/consistency", () => {
+  it("offers one tap to the first statement, with the introduction whole and where it was", async () => {
+    renderWithProviders(<PropheticConsistency config={DISRUPTION} />);
+    const go = await screen.findByRole("link", { name: "Go to the test" });
+    expect(go.getAttribute("href")).toBe("#the-test");
+    const test = document.getElementById("the-test")!;
+    expect(test.contains(await first())).toBe(true);
+    for (const para of DATA.intro.split("\n\n")) {
+      const p = screen.getByText(para);
+      // The link comes before the introduction, and both before the test.
+      expect(go.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(p.compareDocumentPosition(test) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+  });
+
   it("keeps the reader's marks through a reload and reads them back with Scripture", async () => {
     const one = renderWithProviders(<PropheticConsistency config={DISRUPTION} />);
     expect(screen.queryByText("Your examen")).toBeNull();

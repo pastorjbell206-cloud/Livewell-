@@ -12,6 +12,7 @@ import Layout from "@/components/Layout";
 import LoadFailed from "@/components/LoadFailed";
 import { SEOMeta } from "@/components/SEOMeta";
 import Plate from "@/components/art/Plate";
+import Place from "@/components/art/Place";
 import {
   ACADEMY_PATH,
   LEARNED_PATH,
@@ -135,6 +136,10 @@ export default function AcademyCertificate() {
       <div className="tk-page ac-page">
         <section className="tk-sec ac-cert-sec">
           <div className="tk-in">
+            {/* Where this page sits, as on the Academy's other pages. Never printed on the certificate. */}
+            <div className="no-print">
+              <Place path="/academy/certificate" place={{ door: { name: "Academy", href: ACADEMY_PATH } }} style={{ margin: "0 0 var(--s-3)" }} />
+            </div>
             {data === undefined && (
               <div className="tk-wait" data-lw-loading aria-busy="true" />
             )}

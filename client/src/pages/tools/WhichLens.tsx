@@ -323,7 +323,7 @@ export default function WhichLens() {
                       style={{
                         display: "block", width: "100%", textAlign: "left", cursor: "pointer",
                         background: answers[i] === key ? "var(--charcoal)" : "var(--card)",
-                        color: answers[i] === key ? "var(--bone)" : "var(--ink)",
+                        color: answers[i] === key ? "var(--charcoal-fg)" : "var(--ink)",
                         border: "1px solid rgba(20,17,12,0.15)", padding: "0.6rem 0.9rem", marginBottom: "0.4rem",
                         fontFamily: "var(--F)", fontSize: "0.98rem", lineHeight: 1.45,
                       }}
@@ -333,7 +333,7 @@ export default function WhichLens() {
                   ))}
                 </div>
               ))}
-              <button onClick={() => setReviewing(false)} style={{ marginTop: "1.6rem", background: "var(--charcoal)", color: "var(--bone)", border: "none", cursor: "pointer", fontFamily: "var(--U)", fontWeight: 500, fontSize: "0.875rem", padding: "0.85rem 1.6rem" }}>
+              <button onClick={() => setReviewing(false)} style={{ marginTop: "1.6rem", background: "var(--charcoal)", color: "var(--charcoal-fg)", border: "none", cursor: "pointer", fontFamily: "var(--U)", fontWeight: 500, fontSize: "0.875rem", padding: "0.85rem 1.6rem" }}>
                 See my lens
               </button>
             </div>

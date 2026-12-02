@@ -65,15 +65,21 @@ export function useStaged(): boolean {
  * few frames until it has stopped moving.
  */
 export function jumpTo(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
+  if (!document.getElementById(id)) return;
   window.history.replaceState(null, "", `#${id}`);
   const UNDER_MASTHEAD = 90;
   let tries = 0;
   let steady = 0;
   const go = () => {
     // The page may be gone before the last look (a reader who left; a test that ended).
-    if (typeof window === "undefined" || !el.isConnected) return;
+    if (typeof window === "undefined" || typeof document === "undefined") return;
+    // Found afresh each time: a prerendered page's own heading is swapped for the real page's
+    // while this is still looking, and the one found first would be left behind with it.
+    const el = document.getElementById(id);
+    if (!el) {
+      if (++tries < 20) window.setTimeout(go, 60);
+      return;
+    }
     const off = el.getBoundingClientRect().top - UNDER_MASTHEAD;
     // At once: the page's own smooth scrolling would never settle while the lists above are still finding their height.
     if (Math.abs(off) > 2) {
