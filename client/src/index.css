@@ -2385,3 +2385,10 @@ aside .sb-tabs{margin-left:calc(var(--s-4) * -1);margin-right:calc(var(--s-4) * 
 /* AlsoIn.tsx: the next step at the foot of a page inside a room, read from the catalogue. */
 .lw-also{border-top:1px solid var(--border)}
 .lw-also .lw-sec-head{margin-bottom:var(--s-3)}
+
+/* The glossary (/theology/glossary): a letter row on its charcoal search band, and "See also" as links. */
+.gl-letters{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s-3)}
+.gl-letters a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--charcoal-line);border-radius:var(--radius-sm);font-family:var(--U);font-size:15px;font-weight:600;color:var(--charcoal-fg);text-decoration:none}
+.gl-letters a:hover,.gl-letters a:focus-visible{border-color:var(--mustard)}
+.gl-see{line-height:2}
+.gl-see a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:3px}
