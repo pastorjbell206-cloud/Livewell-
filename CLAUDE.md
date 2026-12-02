@@ -985,6 +985,11 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   published. The one-minute answers are found through their question
   pages, whose prerendered text lists them by name; their spoken words are
   not prerendered, because the page shows them only once a film is opened.
+- **A line under each film card (2026-12-01)**: `line` in
+  `narrated-film-library.json` is the film's own text, written out by
+  `build-narrated-films.mjs`: an Explorer film's own line, else the first
+  whole sentences the film speaks. Never write one for a card
+  (`filmLines.test.ts` holds it).
 - **Small pictures on film cards (2026-12-01)**: a card shows a thumbnail
   (480 wide, 360 for a tall one), never the 1920 poster; the player's own
   poster stays the full picture. `film/tools/make-thumbs.mjs` cuts them with

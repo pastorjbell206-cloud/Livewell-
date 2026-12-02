@@ -22,6 +22,8 @@ export type LengthId = "short" | "medium" | "long";
 export interface FilmCard {
   slug: string;
   title: string;
+  /** One line under the name on a card: the film's own text (an Explorer film's own line, else its first spoken sentences). */
+  line: string;
   /** The page the film sits on. */
   page: string;
   seconds: number;

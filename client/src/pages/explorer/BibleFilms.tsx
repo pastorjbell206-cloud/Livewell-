@@ -141,6 +141,7 @@ function Card({ film, heard, left, watched, shelved, deep }: { film: FilmCard; h
         {left !== undefined && <span className="fl-bar" aria-hidden="true" style={{ width: `${Math.min(100, Math.round((left / film.seconds) * 100))}%` }} />}
       </span>
       <Title className="fl-name">{film.title}</Title>
+      {!heard && left === undefined && <span className="fl-desc">{film.line}</span>}
       <span className="fl-meta">
         {!shelved && seriesById(film.series)?.name}
         <span className="sr-only">
