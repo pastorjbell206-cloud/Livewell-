@@ -1316,6 +1316,7 @@ export default function LifeAudit() {
                       ? "var(--bone-muted)"
                       : "var(--ink-muted)",
                   cursor: currentCategory === 0 ? "default" : "pointer",
+                  minHeight: "44px",
                   padding: "12px 0",
                   background: "none",
                   border: "none",

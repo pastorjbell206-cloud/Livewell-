@@ -12,7 +12,7 @@
 .bk-body{display:flex;flex-direction:column;flex:1;padding:var(--s-3)}
 .bk-title{margin:0 0 6px;font-family:var(--F);font-size:26px;font-weight:500;line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
 /* The title is a link to the book: a 44px target that takes no more room than the words. */
-.bk-title a{display:inline-block;padding:7px 0;margin:-7px 0;color:inherit;text-decoration:none}
+.bk-title a{display:inline-block;padding:8px 0;margin:-8px 0;color:inherit;text-decoration:none}
 .bk-title a:hover{text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:.16em}
 .bk-sub{margin:0 0 12px;font-family:var(--F);font-size:18px;font-style:italic;line-height:1.3;color:var(--ink)}
 .bk-line{margin:0 0 12px;font-family:var(--B);font-size:15px;line-height:1.6;color:var(--ink-muted)}
