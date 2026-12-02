@@ -12,7 +12,7 @@ import { SEOMeta } from "@/components/SEOMeta";
 import NarratedFilm from "@/components/NarratedFilm";
 import PageHead from "@/components/art/PageHead";
 import { LoadFailed } from "@/components/LoadFailed";
-import { QUESTIONS_ROOM, areaHref, fetchQuestionsArea, fetchQuestionsIndex, pieceHref, visiblePieces } from "@/lib/questions";
+import { dropPaths, QUESTIONS_ROOM, areaHref, fetchQuestionsArea, fetchQuestionsIndex, pieceHref, visiblePieces } from "@/lib/questions";
 import { QMd, ReviewLine, Waiting, useQFile } from "./parts";
 import "./questions.css";
 
@@ -43,7 +43,7 @@ export default function QuestionsArea() {
 
   return (
     <Layout>
-      {entry && a && <SEOMeta title={entry.title} description={a.intro.split("\n\n")[0]} url={`${SITE}${areaHref(slug)}`} noindex={pending} />}
+      {entry && a && <SEOMeta title={entry.title} description={dropPaths(a.intro.split("\n\n")[0])} url={`${SITE}${areaHref(slug)}`} noindex={pending} />}
       <Waiting when={!failed && !a} />
       <PageHead door="The case for the faith" doorHref={QUESTIONS_ROOM} title={entry?.title ?? "Opening the area…"} width="var(--w-read)" />
       {slug && entry && <NarratedFilm page={`/questions/${slug}`} />}
@@ -70,7 +70,7 @@ export default function QuestionsArea() {
                 <li key={p.slug}>
                   <Link href={pieceHref(slug, p.slug)}>
                     <strong>{p.question}</strong>
-                    {blurbs.get(p.slug) && <span>{blurbs.get(p.slug)}</span>}
+                    {blurbs.get(p.slug) && <span>{dropPaths(blurbs.get(p.slug)!)}</span>}
                   </Link>
                 </li>
               ))}

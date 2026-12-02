@@ -2882,8 +2882,23 @@ async function main() {
  * line; none of them is in the sitemap. A live page lists only live pages.
  */
 const QUESTIONS_REVIEW = "This page is being reviewed and is not yet published.";
+/**
+ * The library's prose names a page and then its address in brackets,
+ * "Find Help (/help)". The page makes the name the link and never shows the
+ * address (linkPaths in client/src/lib/questions.ts). This static text has no
+ * links in its prose, so here the address is left out and the words stand as
+ * written; the description in the head gets the same.
+ */
+const withoutPaths = (v) =>
+  typeof v === "string"
+    ? v.replace(/ ?(?<!\])\((\/[a-z0-9][^)\s]*)\)/g, "")
+    : Array.isArray(v)
+      ? v.map(withoutPaths)
+      : v && typeof v === "object"
+        ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, withoutPaths(x)]))
+        : v;
 function prerenderQuestions(template) {
-  const q = loadQuestions(REPO_ROOT);
+  const q = withoutPaths(loadQuestions(REPO_ROOT));
   if (!q.areas.length) return 0;
   let n = 0;
   const review = (pending) => (pending ? `<p class="pre-subtitle">${escapeHtml(QUESTIONS_REVIEW)}</p>` : "");

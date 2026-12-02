@@ -99,10 +99,62 @@ export const fetchQuestionPiece = (area: string, slug: string) => fetchJson(`/qu
 export const visiblePieces = (area: QIndexArea, pagePending: boolean) => area.pieces.filter((p) => p.live || pagePending);
 
 /**
- * A site path written in the prose as "(/answers/...)" becomes a link whose
- * text is the same path, so the wording on the page does not change.
+ * The library's prose names a page and then its address in brackets:
+ *   The argued answer "Why would anyone trust the Bible?" (/answers/why-would-anyone-trust-the-bible).
+ *   The Study Bible's notes on John 19 (/study/bible/john/19) and Mark 14 (/study/bible/mark/14).
+ * A reader should be given the name as the link and never be shown the
+ * address (it was printed, underlined, on 79 pages). So the words that name
+ * the page become the link and the bracket goes:
+ *   - a title in quotation marks just before the address, as it stands;
+ *   - a book or chapter of the Bible just before a Study Bible address;
+ *   - otherwise the phrase that leads up to the address, from the last
+ *     comma, semicolon or full stop (or the link before it), without a
+ *     leading "and" or "or".
+ * No word of the prose changes. An address with nothing before it to name it
+ * stays as it was, a link that shows its address.
  */
-export const linkPaths = (md: string) => md.replace(/(?<!\])\((\/[a-z0-9][^)\s]*)\)/g, "([$1]($1))");
+const PATH_IN_BRACKETS = /(?<!\])\((\/[a-z0-9][^)\s]*)\)/g;
+const QUOTED_TITLE = /(["\u201C][^"\u201C\u201D]*["\u201D])\s*$/;
+
+const LONG_NAME = 70;
+
+function nameBefore(before: string, href: string): { lead: string; name: string; rest?: string } | null {
+  const text = before.replace(/\s+$/, "");
+  const cut = (at: number) => ({ lead: before.slice(0, at), name: text.slice(at) });
+  const quoted = QUOTED_TITLE.exec(text);
+  if (quoted) return cut(quoted.index);
+  const bible = /^\/study\/bible\/([1-3]-)?([a-z-]+?)s?(?:\/(\d+))?$/.exec(href);
+  if (bible) {
+    const book = `${bible[1] ? `${bible[1][0]} ` : ""}${bible[2].replace(/-/g, " ")}s?`;
+    const found = new RegExp(`(?<![A-Za-z0-9])${book}${bible[3] ? ` ${bible[3]}` : ""}$`, "i").exec(text);
+    if (found) return cut(found.index);
+  }
+  const stop = Math.max(text.lastIndexOf(", "), text.lastIndexOf("; "), text.lastIndexOf(". "), text.lastIndexOf(": "));
+  let at = stop < 0 ? 0 : stop + 2;
+  // A title in quotation marks earlier in the phrase is the page's name: "Galileo and the war," this library's page on ...
+  const titled = /^\s*(["\u201C][^"\u201C\u201D]*["\u201D])/.exec(text.slice(at));
+  if (titled) return { lead: text.slice(0, at) + titled[0].slice(0, titled[0].length - titled[1].length), name: titled[1], rest: text.slice(at + titled[0].length) };
+  at += /^\s*(?:(?:and|or)\s+)?/.exec(text.slice(at))![0].length;
+  if (text.length - at > LONG_NAME) {
+    // Too long to be a name: keep the page's own name at the end of it ("... should turn to Find Help").
+    const named = /(?:[A-Z][\w'\u2019]*)(?: [A-Z][\w'\u2019]*)+$/.exec(text.slice(at));
+    if (named) at += named.index;
+  }
+  return at < text.length ? cut(at) : null;
+}
+
+export function linkPaths(md: string): string {
+  let out = "";
+  let last = 0;
+  for (const m of Array.from(md.matchAll(PATH_IN_BRACKETS))) {
+    const href = m[1];
+    const named = nameBefore(md.slice(last, m.index), href);
+    const found = named && !/[[\]]/.test(named.name) ? named : null; // a name that already holds a link stays as written
+    out += found ? `${found.lead}[${found.name}](${href})${found.rest ?? ""}` : `${md.slice(last, m.index)}([${href}](${href}))`;
+    last = m.index + m[0].length;
+  }
+  return out + md.slice(last);
+}
 
 /** A plain id for a heading, for the in-page contents list. */
 export const sectionId = (heading: string) =>
@@ -110,3 +162,6 @@ export const sectionId = (heading: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+
+/** The same prose where no link can go (inside a card that is itself a link): the words, without the address. */
+export const dropPaths = (text: string): string => text.replace(/ ?(?<!\])\((\/[a-z0-9][^)\s]*)\)/g, "");
