@@ -218,6 +218,12 @@ function Plan({ plan }: { plan: StoryPlan }) {
                 `Mark day ${day} read`
               )}
             </button>
+            {/* A day read: the next one is the main thing to do (world-class 3.5). */}
+            {read && day < PLAN_DAYS && (
+              <button type="button" className="st-action" onClick={() => go(day + 1)}>
+                Go on to day {day + 1} <ArrowRight size={16} aria-hidden style={{ marginLeft: "8px" }} />
+              </button>
+            )}
           </div>
           {saveFailed && (
             <p role="alert" className="sy-note sy-note--alert">

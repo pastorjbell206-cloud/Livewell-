@@ -1,0 +1,17 @@
+{
+  "note": "The keys in this browser that can hold something to continue on Home (client/src/lib/continueRow.ts; Home leaves tonight's devotion to its own line). Home reserves the Continue row's room only when one of them is here: the static hero's head script (scripts/lib/home-continue-slot.mjs) and Home itself read this one list, so the shell and the app agree.",
+  "title": "Continue where you left off",
+  "exact": [
+    "livewell-bible-last",
+    "livewell-progress-films-v1",
+    "livewell-progress-tracks-v1",
+    "livewell-progress-life-audit",
+    "livewell-progress-emotional-health",
+    "livewell-progress-spiritual-gifts",
+    "livewell-progress-marriage-assessment",
+    "livewell-progress-financial-health"
+  ],
+  "prefix": [
+    "lw-plan-"
+  ]
+}

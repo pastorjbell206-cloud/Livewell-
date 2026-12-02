@@ -25,7 +25,7 @@ import { SAVE_FAILED } from "@/components/TakeItWithYou";
 import TrackReturnBar from "@/components/TrackReturnBar";
 import { NO_TRACKS, readReturn, readTracks, saveTracks, setReturn, withDone } from "@/lib/tracks";
 import { KEPT_HERE } from "@/lib/study-method";
-import Tracks from "./Tracks";
+import Tracks, { FIRST_TRACKS } from "./Tracks";
 import Track from "./Track";
 import TrackSession from "./TrackSession";
 import TrackLeader from "./TrackLeader";
@@ -90,7 +90,10 @@ describe("/tracks", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Tracks");
     const INDEX_TRACKS = JSON.parse(fs.readFileSync(path.join(PUBLIC, "tracks/index.json"), "utf8")).tracks as { slug: string; title: string }[];
     await screen.findByRole("link", { name: FILE.title });
-    const cards = Array.from(document.querySelectorAll(".tk-track h3 a")).map((a) => a.getAttribute("href"));
+    // The first few show at once, the rest behind one button (world-class 3.6).
+    expect(document.querySelectorAll("a.tk-track")).toHaveLength(FIRST_TRACKS);
+    fireEvent.click(screen.getByRole("button", { name: `Show all ${INDEX_TRACKS.length} tracks` }));
+    const cards = Array.from(document.querySelectorAll("a.tk-track")).map((a) => a.getAttribute("href"));
     expect(cards).toEqual(INDEX_TRACKS.map((t) => `/tracks/${t.slug}`));
     // The tracks that grew from a road on /start come first, in the roads' order; the Academy's others follow.
     expect(cards.slice(0, 5)).toEqual(["/tracks/skeptical", "/tracks/new-to-this", "/tracks/stepped-back", "/tracks/deeper", "/tracks/family"]);

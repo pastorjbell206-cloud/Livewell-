@@ -9,3 +9,11 @@
   .sr-band .lw-chips { margin-top: var(--s-2); }
   .sr-results { padding-top: var(--s-3); }
 }
+
+/* The best answer first, then the rest by where they sit (world-class 3.3). */
+.sr-eyebrow { margin: 0 0 var(--s-2); font-family: var(--U); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mustard-text); }
+.sr-best h3 { font-size: 1.5rem; }
+.sr-group { margin: 0 0 var(--s-5); }
+.sr-group__title { margin: 0 0 var(--s-2); font-family: var(--F); font-size: 1.5rem; font-weight: 500; line-height: 1.2; color: var(--ink); }
+.sr-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s-2); padding: 0 16px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--card); color: var(--ink); font-family: var(--U); font-size: 14px; font-weight: 500; cursor: pointer; }
+.sr-more:hover { border-color: var(--borderdk); }

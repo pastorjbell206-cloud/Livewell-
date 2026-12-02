@@ -156,6 +156,23 @@ export const roadAsProgram = (all: Program[]): Program => ({
   tracks: roadPrograms(all).flatMap(p => p.tracks),
 });
 
+/**
+ * The track that follows a finished one in the Academy: the next in its own
+ * program, else, on the road, the first track of the next program. Null at
+ * the end of a program beside the road, at the end of the road, or for a
+ * track no program holds. The program named is the one the next track is in.
+ */
+export function nextInAcademy(all: Program[], slug: string): { track: string; program: Program } | null {
+  const home = all.find(p => p.tracks.includes(slug));
+  if (!home) return null;
+  const at = home.tracks.indexOf(slug);
+  if (at < home.tracks.length - 1) return { track: home.tracks[at + 1], program: home };
+  if (home.beside) return null;
+  const road = roadPrograms(all);
+  const after = road.slice(road.indexOf(home) + 1).find(p => p.tracks.length > 0);
+  return after ? { track: after.tracks[0], program: after } : null;
+}
+
 /** Minutes a program asks, in all: the sum of its sessions. */
 export const programMinutes = (p: Program, briefs: Map<string, TrackBrief>) =>
   p.tracks.reduce(

@@ -1,7 +1,6 @@
 /**
  * Home's tonight line (master plan 3.2, U18): tonight's family devotion by
- * name, "Continue" beside it when this device has something to pick up
- * again, and from the Sunday a week before Advent Sunday until the calendar
+ * name, and from the Sunday a week before Advent Sunday until the calendar
  * starts, the Advent line (U13). Nothing at all when there is nothing to show.
  *
  * Tonight comes from the reader's own clock and the static year map
@@ -21,7 +20,9 @@ import { adventTonight } from "@/lib/familyAdvent";
 import { devotionHref, seasonalId, tonightOn, tonightTitle, type Tonight } from "@/lib/familyTable";
 import type { FamilySetKey } from "@/lib/familyYear.generated";
 import { localISODate } from "@/lib/familyYear";
-import { continueHere, type ContinueItem } from "@/lib/myProgress";
+
+/* The Continue row rides in this module's chunk, so Home's entry carries none of its data (Home.tsx). */
+export { default as ContinueRow } from "@/components/ContinueRow";
 
 /** A line that names a devotion: lead text, the title as the link, then the rest. */
 export interface TonightLine {
@@ -95,34 +96,22 @@ export function homeTonight(date: string): HomeTonightCopy {
 }
 
 export default function HomeTonight() {
-  const [{ copy, next }] = useState<{ copy: HomeTonightCopy; next: ContinueItem | null }>(() => ({
-    copy: homeTonight(localISODate()),
-    next: continueHere(),
-  }));
+  const [copy] = useState<HomeTonightCopy>(() => homeTonight(localISODate()));
   const { tonight, advent } = copy;
-  if (!tonight && !advent && !next) return null;
+  if (!tonight && !advent) return null;
 
   return (
     <div className="home-tonight">
-      {(tonight || next) && (
+      {tonight && (
         <div className="home-tonight__row">
-          {tonight && (
-            <p className="home-tonight__line" data-testid="home-tonight">
-              {tonight.lead}{" "}
-              <Link href={tonight.href} className="home-tonight__link">
-                {tonight.title}
-              </Link>
-              {tonight.after}
-              {/[.?!]$/.test(tonight.after || tonight.title) ? "" : "."}
-            </p>
-          )}
-          {next && (
-            <p className="home-tonight__line" data-testid="home-continue">
-              <Link href={next.href} className="home-tonight__link">
-                Continue {next.label}
-              </Link>
-            </p>
-          )}
+          <p className="home-tonight__line" data-testid="home-tonight">
+            {tonight.lead}{" "}
+            <Link href={tonight.href} className="home-tonight__link">
+              {tonight.title}
+            </Link>
+            {tonight.after}
+            {/[.?!]$/.test(tonight.after || tonight.title) ? "" : "."}
+          </p>
         </div>
       )}
       {advent && (

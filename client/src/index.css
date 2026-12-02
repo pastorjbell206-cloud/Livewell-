@@ -573,7 +573,7 @@ img{display:block;max-width:100%}
 .home-film__under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:var(--s-3);margin-top:6px}
 .home-film__note{font-family:var(--U);font-size:14px;line-height:1.5;color:var(--ink-muted);margin:0}
 /* The captions switch: the same height as "Read the words" beside it, and one width whether it says On or Off. */
-.home-film__cc{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin:4px 0;padding:0 12px 0 10px;font-family:var(--U);font-size:14px;font-weight:500;line-height:1.2;color:var(--ink);background:transparent;border:1px solid var(--borderdk);border-radius:var(--radius-pill);cursor:pointer}
+.home-film__cc{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0 12px 0 10px;font-family:var(--U);font-size:14px;font-weight:500;line-height:1.2;color:var(--ink);background:transparent;border:1px solid var(--borderdk);border-radius:var(--radius-pill);cursor:pointer}
 .home-film__cc:hover{border-color:var(--ink)}
 .home-film__cc:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .home-film__cc[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bone)}
@@ -656,6 +656,20 @@ img{display:block;max-width:100%}
 /* On a phone an ordinary night's line runs to two lines; both the slot and the
    line hold two, so the doors under the hero never move when it arrives. */
 @media (max-width:760px){.home-tonight{margin-top:var(--s-1)}.home-tonight--slot,.home-tonight,.home-tonight__row--held{min-height:calc(17px * 1.6 * 2)}}
+
+/* Continue where you left off (components/ContinueRow.tsx): a quiet row of
+   cards, one line of them, its height fixed so Home's slot (.lw-continue--slot,
+   drawn by the static hero and by Home before the row's module arrives) holds
+   exactly its room. On a narrow screen the cards scroll sideways inside the row. */
+.lw-continue{display:block;height:100px;margin:0 0 var(--s-3);min-width:0}
+.lw-continue__title{margin:0 0 8px;font-family:var(--U);font-size:12px;font-weight:600;line-height:16px;letter-spacing:0.16em;text-transform:uppercase;color:var(--mustard-text)}
+.lw-continue__list{display:flex;gap:10px;list-style:none;margin:0;padding:0 0 6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+.lw-continue__list>li{flex:0 0 auto;scroll-snap-align:start}
+.lw-continue__item{display:flex;flex-direction:column;justify-content:center;gap:2px;box-sizing:border-box;width:clamp(148px,38vw,228px);height:64px;padding:8px 14px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--mustard);border-radius:var(--radius-sm);color:var(--ink);text-decoration:none}
+.lw-continue__item:hover{border-color:var(--borderdk);border-left-color:var(--mustard)}
+.lw-continue__kind{font-family:var(--U);font-size:13px;line-height:18px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-continue__name{font-family:var(--F);font-size:20px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-continue--slot[hidden]{display:none}
 
 /* ─── EDITORIAL SYSTEM (the reading room) ───────────────────────────
  * Collections read as an index, not a wall of boxes: type carries the
@@ -1236,12 +1250,13 @@ footer{background:var(--charcoal);color:var(--charcoal-fg);padding:60px 0 40px}
 @media (hover: hover) { .sb-verse:hover { background: var(--bone-warm); } }
 .sb-dot { display: inline-block; width: 5px; height: 5px; margin-left: 3px; border-radius: 50%; background: currentColor; vertical-align: middle; }
 .sb-text--poetry .sb-verse { display: block; position: relative; padding-left: 2.2em; margin: 0 0 0.55em; line-height: 1.7; }
-/* A verse's number is 24px, as small as the type asks. Under a finger its
-   hit area is 44px square, centred on the number, and nothing looks different. */
-.sb-num { position: relative; }
-@media (pointer: coarse) {
-  .sb-num::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
-}
+/* A verse's number is 24px, as small as the type asks (.sb-num__n). Its button
+   is 44px or more each way around it: padding of 12px and 10px, taken back by
+   margins of the same size, so the hit area is a finger's and the line, the
+   number and the words beside it sit exactly where they did (4px stays after it). */
+.sb-num { position: relative; display: inline-block; padding: 12px 10px; margin: -12px -6px -12px -10px; border: 0; background: transparent; color: inherit; cursor: pointer; vertical-align: super; line-height: 1; }
+.sb-num:focus-visible { outline: none; }
+.sb-num:focus-visible .sb-num__n { outline: 2px solid var(--mustard); outline-offset: 2px; }
 .sb-text--poetry .sb-num { position: absolute; left: 0; top: 0.35em; }
 .sb-text--poetry .sb-line { display: block; padding-left: 1.2em; text-indent: -1.2em; }
 .sb-text--poetry .sb-line + .sb-line { padding-left: 2.6em; }
@@ -2468,7 +2483,8 @@ aside .sb-tabs{margin-left:calc(var(--s-4) * -1);margin-right:calc(var(--s-4) * 
 .gl-letters a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--charcoal-line);border-radius:var(--radius-sm);font-family:var(--U);font-size:15px;font-weight:600;color:var(--charcoal-fg);text-decoration:none}
 .gl-letters a:hover,.gl-letters a:focus-visible{border-color:var(--mustard)}
 .gl-see{line-height:2}
-.gl-see a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:3px}
+/* Each "See also" a finger's size (44px), still a plain underlined word. */
+.gl-see a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:3px}
 
 /* A section's "see all" link (.ed-see-all) keeps its look and takes a 44px target. */
 .ed-see-all{position:relative}

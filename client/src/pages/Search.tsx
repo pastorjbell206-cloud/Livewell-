@@ -43,10 +43,6 @@ export function resultLabel(entry: Pick<SearchEntry, "sourceLabel" | "href">): s
   return place ? (place.room ?? place.door).name : "";
 }
 
-/** "See all" for the hubs goes to the whole site on one page, by its catalogue name. */
-const seeAll = (entry: SearchEntry) =>
-  entry.sourceLabel === HUBS ? { href: EVERYTHING_ENTRY.href, label: `${EVERYTHING_ENTRY.name} →` } : { href: entry.indexHref, label: `See all in ${entry.sourceLabel} →` };
-
 // The verses that hold the words typed ("born again"). The Bible's words are
 // a large download, so the code and the text both wait for a query.
 const BibleMatchesPreview = lazy(() => import("@/pages/study-bible/BibleSearchResults"));
@@ -58,7 +54,42 @@ const BibleMatchesPreview = lazy(() => import("@/pages/study-bible/BibleSearchRe
 // the Nation come from one small index (public/search-index.json), and the
 // rewritten essays from essayOverrides.generated.ts.
 
-const LIBRARY_RESULT_CAP = 16;
+/** The most pages a search lists; beyond them the reader is better served by another word. */
+const LIBRARY_RESULT_CAP = 40;
+/** Each group shows its best few; "Show N more" opens the rest in place. */
+const GROUP_SHOW = 3;
+
+/**
+ * A part of a page ("Anxiety and Worry: often misread", /wisdom/anxiety#misread)
+ * says nothing new when the page itself is among the results: it is left out,
+ * and the page stands for it.
+ */
+export function withoutParts<T extends { href: string }>(list: T[]): T[] {
+  const pages = new Set(list.map((e) => e.href));
+  return list.filter((e) => {
+    const i = e.href.indexOf("#");
+    return i < 0 || !pages.has(e.href.slice(0, i));
+  });
+}
+
+export interface ResultGroup {
+  /** The group's name: the library or the door a result sits in (resultLabel). */
+  label: string;
+  entries: SearchEntry[];
+}
+
+/**
+ * The results after the best answer, by where they sit, each group in the
+ * order its own best result came, so the groups follow the ranking.
+ */
+export function groupResults(entries: SearchEntry[]): ResultGroup[] {
+  const groups = new Map<string, SearchEntry[]>();
+  for (const e of entries) {
+    const label = resultLabel(e) || "Pages";
+    groups.set(label, [...(groups.get(label) ?? []), e]);
+  }
+  return Array.from(groups, ([label, list]) => ({ label, entries: list }));
+}
 
 /** Where a search that found nothing can go on from: Find Help first, then the seven doors, the start road, and the whole site on one page. */
 const NO_RESULT_PLACES: CatalogEntry[] = [HELP_ENTRY, ...DOORS.map((d) => ({ ...d.page, icon: d.icon })), START_LINK, EVERYTHING_ENTRY];
@@ -93,10 +124,14 @@ async function fetchEntries(url: string, read: (data: unknown) => SearchEntry[])
 
 const fetchLibrarySource = (source: LibrarySource) => fetchEntries(source.url, (data) => libraryEntries(source, data));
 
-/** One result, whatever found it: where it sits, its name, and a line about it. */
-function ResultCard({ href, label, title, blurb }: { href: string; label: string; title: string; blurb: string }) {
+/** One result, whatever found it: where it sits, its name, and a line about it. The best answer is drawn larger. */
+function ResultCard({ href, label, title, blurb, best = false }: { href: string; label: string; title: string; blurb: string; best?: boolean }) {
   return (
-    <Link href={href} className="block p-4 border hover:shadow-md transition-shadow" style={{ borderColor: "var(--border)", backgroundColor: "var(--bone)" }}>
+    <Link
+      href={href}
+      className={`block p-4 border hover:shadow-md transition-shadow${best ? " sr-best" : ""}`}
+      style={{ borderColor: "var(--border)", backgroundColor: best ? "var(--card)" : "var(--bone)", ...(best ? { borderLeft: "2px solid var(--mustard)" } : {}) }}
+    >
       {label && (
         <p className="text-xs font-ui mb-2 uppercase tracking-wider" style={{ color: "var(--mustard-text)" }}>
           {label}
@@ -167,22 +202,19 @@ export default function SearchPage() {
   // nearest pages (lib/searchMend.ts), so a search does not end on nothing
   // because of one letter.
   const found = useMemo<Found<SearchEntry>>(() => (query.trim().length === 0 ? { items: [] } : findEntries(entries, query)), [entries, query]);
-  const libraryMatches = found.items;
+  const libraryMatches = useMemo(() => withoutParts(found.items), [found.items]);
 
   const visibleLibraryMatches = libraryMatches.slice(0, LIBRARY_RESULT_CAP);
   // A reader who types their trouble here ("I want to die") sees how to reach
   // a person before any page.
   const crisisTopics = useMemo(() => crisisTopicsFor(query), [query]);
-  const truncatedLibraries = useMemo(() => {
-    if (libraryMatches.length <= LIBRARY_RESULT_CAP) return [];
-    const visible = new Set(visibleLibraryMatches);
-    const hidden = libraryMatches.filter((entry) => !visible.has(entry));
-    const seen = new Map<string, SearchEntry>();
-    for (const entry of hidden) {
-      if (!seen.has(entry.indexHref)) seen.set(entry.indexHref, entry);
-    }
-    return Array.from(seen.values());
-  }, [libraryMatches, visibleLibraryMatches]);
+  // The best answer first: the passage when one was named, else the first page. The rest by where they sit.
+  const bestEntry = passage ? null : visibleLibraryMatches[0] ?? null;
+  const groups = useMemo(() => groupResults(bestEntry ? visibleLibraryMatches.slice(1) : visibleLibraryMatches), [visibleLibraryMatches, bestEntry]);
+  // The groups opened with "Show N more", for this query only: a new query starts closed.
+  const [openedFor, setOpenedFor] = useState<{ query: string; labels: Set<string> }>({ query: "", labels: new Set() });
+  const opened = openedFor.query === query ? openedFor.labels : new Set<string>();
+  const setOpened = (f: (o: Set<string>) => Set<string>) => setOpenedFor({ query, labels: f(opened) });
 
   // Get search results based on type
   const allResults = trpc.search.global.useQuery(
@@ -356,35 +388,43 @@ export default function SearchPage() {
                         : `Nothing for "${query.trim()}". Showing "${found.mended}".`}
                     </p>
                   )}
-                  <p
-                    className="font-ui text-xs font-medium uppercase mb-6"
-                    style={{ color: "var(--mustard-text)", letterSpacing: "0.18em" }}
-                  >
-                    Across the site
-                  </p>
-                  <div className="space-y-4">
-                    {visibleLibraryMatches.map((entry, i) => (
-                      // Several entries share a page (the catechism's questions), so the place in the list keys them.
-                      <ResultCard key={`library-${i}-${entry.href}`} href={entry.href} label={resultLabel(entry)} title={entry.title} blurb={entry.blurb} />
-                    ))}
-                    {/* The essays and resources the database holds, in the same list and the same dress. */}
-                    {moreResults.map((result) => (
-                      <ResultCard key={`${result.type}-${result.id}`} href={getResultLink(result)} label={cleanExcerpt(result.category) || KIND[result.type] || ""} title={cleanExcerpt(result.title)} blurb={cleanExcerpt(result.excerpt)} />
-                    ))}
-                  </div>
-                  {truncatedLibraries.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {truncatedLibraries.map((entry) => (
-                        <Link
-                          key={`see-all-${entry.indexHref}`}
-                          href={seeAll(entry).href}
-                          className="font-ui text-sm font-medium inline-flex items-center"
-                          style={{ minHeight: "44px", padding: "0 16px", border: "1px solid var(--border)", borderRadius: "var(--radius-pill)", background: "var(--card)", color: "var(--ink)", textDecoration: "none" }}
-                        >
-                          {seeAll(entry).label}
-                        </Link>
-                      ))}
+                  {bestEntry && (
+                    <div className="mb-10">
+                      <p className="sr-eyebrow">{found.nearest ? "Closest" : "Best answer"}</p>
+                      <ResultCard best href={bestEntry.href} label={resultLabel(bestEntry)} title={bestEntry.title} blurb={bestEntry.blurb} />
                     </div>
+                  )}
+                  {groups.map((g) => {
+                    const open = opened.has(g.label);
+                    const shown = open ? g.entries : g.entries.slice(0, GROUP_SHOW);
+                    const more = g.entries.length - shown.length;
+                    return (
+                      <section key={g.label} className="sr-group" aria-label={g.label}>
+                        <h2 className="sr-group__title">{g.label}</h2>
+                        <div className="space-y-3">
+                          {shown.map((entry, i) => (
+                            // Several entries share a page (the catechism's questions), so the place in the list keys them.
+                            <ResultCard key={`library-${i}-${entry.href}`} href={entry.href} label="" title={entry.title} blurb={entry.blurb} />
+                          ))}
+                        </div>
+                        {more > 0 && (
+                          <button type="button" className="sr-more" onClick={() => setOpened((o) => new Set(o).add(g.label))}>
+                            {`Show ${more} more in ${g.label}`}
+                          </button>
+                        )}
+                      </section>
+                    );
+                  })}
+                  {/* The essays and resources the database holds, in the same dress, after the site's own pages. */}
+                  {moreResults.length > 0 && (
+                    <section className="sr-group" aria-label="More essays and resources">
+                      <h2 className="sr-group__title">More essays and resources</h2>
+                      <div className="space-y-3">
+                        {moreResults.map((result) => (
+                          <ResultCard key={`${result.type}-${result.id}`} href={getResultLink(result)} label={cleanExcerpt(result.category) || KIND[result.type] || ""} title={cleanExcerpt(result.title)} blurb={cleanExcerpt(result.excerpt)} />
+                        ))}
+                      </div>
+                    </section>
                   )}
                 </div>
               )}

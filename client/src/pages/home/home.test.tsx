@@ -127,14 +127,28 @@ describe("Home's tonight line", () => {
     expect(await screen.findByTestId("home-tonight")).toHaveTextContent("Tonight at the table: Strong Enough to Be Gentle.");
     expect(screen.getByRole("link", { name: "Strong Enough to Be Gentle" })).toHaveAttribute("href", "/family/devotions/gentleness");
     expect(fetch.mock.calls.map(([url]) => String(url)).filter((u) => u.includes("family"))).toEqual([]);
-    expect(screen.queryByTestId("home-continue")).toBeNull();
   });
 
-  it("offers Continue beside it when this device has a self-check left part-way", async () => {
+  it("leaves Continue to the row at the top: none for a first visit", async () => {
     setToday(2026, 10, 27);
+    renderHome();
+    await tonightSettled();
+    expect(screen.queryByTestId("continue-row")).toBeNull();
+    expect(document.querySelector(".lw-continue--slot")).toBeNull();
+  });
+
+  it("puts Continue first for a returning reader: the chapter, the track and a self-check, one tap each", async () => {
+    setToday(2026, 10, 27);
+    window.localStorage.setItem("livewell-bible-last", JSON.stringify({ slug: "john", chapter: 3, label: "John 3" }));
     window.localStorage.setItem("livewell-progress-life-audit", JSON.stringify({ answers: { 0: 4 }, step: 2, savedAt: "2026-10-26T20:00:00.000Z" }));
     renderHome();
-    expect(await screen.findByRole("link", { name: "Continue a Quick Check on Eight Areas of Life" })).toHaveAttribute("href", "/tools/life-audit");
+    const row = await screen.findByTestId("continue-row");
+    expect(row).toHaveTextContent("Continue where you left off");
+    expect(within(row).getByRole("link", { name: /John 3/ })).toHaveAttribute("href", "/study/bible/john/3");
+    expect(within(row).getByRole("link", { name: /A Quick Check on Eight Areas of Life/ })).toHaveAttribute("href", "/tools/life-audit");
+    // First in the hero, above its headline.
+    const words = document.querySelector(".home-hero__words")!;
+    expect(words.firstElementChild).toBe(row);
   });
 
   it("shows nothing at all when there is nothing to show", async () => {

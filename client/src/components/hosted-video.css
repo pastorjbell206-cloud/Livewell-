@@ -66,13 +66,18 @@
 [data-fw] [data-fw-line][aria-current="true"] { background: color-mix(in srgb, var(--ink) 8%, transparent); box-shadow: inset 3px 0 0 var(--ink); }
 /* Once the film is going, the words scroll in their own box so the film stays in sight. */
 [data-fw="live"] { max-height: min(46vh, 26rem); overflow-y: auto; padding-top: 4px; padding-bottom: 4px; border-block: 1px solid var(--line); }
+/* The pill is 26px tall, drawn by ::before; the button itself is 44px tall, its
+   extra height taken back by margins, so a finger has room and the line does not move. */
 .fw-play {
-  display: inline-flex; align-items: center; gap: 5px; min-height: 26px; padding: 0 8px; vertical-align: 0.1em;
+  position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 44px; margin-block: -9px; padding: 0 10px; vertical-align: 0.1em;
   font-family: var(--U); font-size: 12px; font-weight: 500; font-style: normal; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink-muted);
-  background: transparent; border: 1px solid var(--border); border-radius: var(--radius-pill); cursor: pointer; white-space: nowrap;
+  background: transparent; border: 0; cursor: pointer; white-space: nowrap;
 }
-.fw-play:hover { color: var(--ink); border-color: var(--ink); }
-.fw-play:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; color: var(--ink); }
+.fw-play::before { content: ""; position: absolute; inset: 9px 0; border: 1px solid var(--border); border-radius: var(--radius-pill); pointer-events: none; }
+.fw-play:hover { color: var(--ink); }
+.fw-play:hover::before { border-color: var(--ink); }
+.fw-play:focus-visible { outline: none; color: var(--ink); }
+.fw-play:focus-visible::before { outline: 2px solid var(--ink); outline-offset: 2px; }
 /* "Download the words", with the words. */
 .fw-save {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0;

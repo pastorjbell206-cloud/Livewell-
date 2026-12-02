@@ -12,6 +12,7 @@
  * book studied chapter by chapter ("Deep in one") grows from no road and is
  * listed with the rest.
  */
+import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, ChevronRight, LifeBuoy, Lock, Milestone, Users } from "lucide-react";
 
@@ -35,25 +36,32 @@ function TrackCard({ t, entry }: { t: TrackBrief; entry?: TrackProgress }) {
   const next = nextSession(entry, total);
   const started = !!entry;
   return (
-    <li className="tk-track">
-      <div className="tk-track__body">
-        <p className="eyebrow tk-track__for">{t.for}</p>
-        <h3 className="tk-track__title">
-          <Link href={trackHref(t.slug)}>{t.title}</Link>
-        </h3>
-        <p className="tk-track__facts">
-          {total} sessions, about {t.minutes} minutes each
-          {started && next !== null ? `. You are on session ${next}.` : started ? ". You have done them all." : ""}
-        </p>
-        {started && <ProgressBar total={total} entry={entry} now={next} />}
-      </div>
-      <ChevronRight className="tk-track__go" aria-hidden="true" size={22} strokeWidth={1.75} />
+    <li>
+      {/* The whole card is the link (44px and more each way), not only its name. */}
+      <Link href={trackHref(t.slug)} className="tk-track" aria-labelledby={`tk-t-${t.slug}`} aria-describedby={`tk-f-${t.slug}`}>
+        <span className="tk-track__body">
+          <span className="eyebrow tk-track__for">{t.for}</span>
+          <h3 className="tk-track__title">
+            <span id={`tk-t-${t.slug}`}>{t.title}</span>
+          </h3>
+          <span className="tk-track__facts" id={`tk-f-${t.slug}`}>
+            {total} sessions, about {t.minutes} minutes each
+            {started && next !== null ? `. You are on session ${next}.` : started ? ". You have done them all." : ""}
+          </span>
+          {started && <ProgressBar total={total} entry={entry} now={next} />}
+        </span>
+        <ChevronRight className="tk-track__go" aria-hidden="true" size={22} strokeWidth={1.75} />
+      </Link>
     </li>
   );
 }
 
+/** The tracks shown first; "Show all N tracks" opens the rest in place (world-class 3.6). */
+export const FIRST_TRACKS = 6;
+
 export default function Tracks() {
   const { data, retry } = useLoad("index", fetchTrackIndex);
+  const [all, setAll] = useState(false);
   const { progress, kept } = useTracksProgress();
   const next = trackToContinue(progress);
   const written = new Set((data?.tracks ?? []).map((t) => t.road));
@@ -91,11 +99,21 @@ export default function Tracks() {
             {data === undefined && <div className="tk-wait" data-lw-loading aria-busy="true" />}
             {data === null && <LoadFailed what="The list of tracks" onRetry={retry} backHref="/start" backLabel="Start here" />}
             {data && (
-              <ul className="tk-tracks">
-                {data.tracks.map((t) => (
-                  <TrackCard key={t.slug} t={t} entry={progress.tracks[t.slug]} />
-                ))}
-              </ul>
+              <>
+                <ul className="tk-tracks">
+                  {/* The first few in their order, and any the reader has begun, wherever they sit. */}
+                  {data.tracks
+                    .filter((t, i) => all || i < FIRST_TRACKS || progress.tracks[t.slug])
+                    .map((t) => (
+                      <TrackCard key={t.slug} t={t} entry={progress.tracks[t.slug]} />
+                    ))}
+                </ul>
+                {!all && data.tracks.length > FIRST_TRACKS && (
+                  <button type="button" className="btn btn--quiet tk-all" onClick={() => setAll(true)}>
+                    Show all {data.tracks.length} tracks
+                  </button>
+                )}
+              </>
             )}
             <p className="tk-note">
               <Lock aria-hidden="true" size={18} strokeWidth={1.75} />

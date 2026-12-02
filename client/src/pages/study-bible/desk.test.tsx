@@ -152,6 +152,8 @@ describe("Read and Study", { timeout: 20000 }, () => {
     await screen.findByRole("group", { name: "How to show this chapter" }, { timeout: 5000 });
     expect(views().getByRole("button", { name: "Study", pressed: true })).toBeTruthy();
     expect(screen.getByText(/shows the words alone/)).toBeTruthy();
+    // The first visit says what a verse number does (world-class 3.4), in the line the reader can put away.
+    expect(screen.getByText(/Tap a verse number to open its notes and cross-references/)).toBeTruthy();
     expect(screen.getByRole("button", { name: /Study this chapter/ })).toBeTruthy();
 
     fireEvent.click(views().getByRole("button", { name: "Read" }));
@@ -230,5 +232,20 @@ describe("highlights and notes on a verse", { timeout: 20000 }, () => {
     await waitFor(() => expect(document.querySelector('#v16[data-mark]')).toBeNull());
     expect(readMarks()).toEqual([]);
     act(() => {});
+  });
+});
+
+describe("a verse number's hit area", () => {
+  it("is 44px or more each way by padding taken back by margins, so the line does not move", () => {
+    const css = fs.readFileSync(path.resolve(__dirname, "../../index.css"), "utf8");
+    const rule = css.match(/\.sb-num \{([^}]*)\}/)![1];
+    const pad = rule.match(/padding: (\d+)px (\d+)px/)!.map(Number);
+    const margin = rule.match(/margin: -(\d+)px -(\d+)px -(\d+)px -(\d+)px/)!.map(Number);
+    // The number itself is at least 24px (verseNumStyle), so 24 + 2 x padding is a finger's size.
+    expect(24 + 2 * pad[1]).toBeGreaterThanOrEqual(44);
+    expect(24 + 2 * pad[2]).toBeGreaterThanOrEqual(44);
+    expect([margin[1], margin[3]]).toEqual([pad[1], pad[1]]);
+    expect(margin[4]).toBe(pad[2]);
+    expect(pad[2] - margin[2]).toBe(4);
   });
 });

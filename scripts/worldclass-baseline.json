@@ -2,9 +2,6 @@
   "_readme": "Today's failures of scripts/check-worldclass.mjs, route by route and rule by rule, as counts (docs/work/elite/worldclass/standard.md). A ratchet: the check fails only when a count rises or a route fails a rule it had no entry for. Lower it with `node scripts/check-worldclass.mjs --update` after fixing; never raise it by hand.",
   "viewport": "390x844",
   "failures": {
-    "/": {
-      "tap-target": 68
-    },
     "/alone-in-a-crowded-church": {
       "tap-target": 2
     },
@@ -23,29 +20,11 @@
     "/covenant": {
       "tap-target": 2
     },
-    "/explore/apologetics": {
-      "tap-target": 8
-    },
-    "/explore/bible": {
-      "tap-target": 76
-    },
     "/explore/church": {
-      "tap-target": 8
-    },
-    "/explore/culture": {
-      "tap-target": 6
-    },
-    "/explore/history": {
-      "tap-target": 10
+      "tap-target": 1
     },
     "/explore/living": {
-      "tap-target": 9
-    },
-    "/explore/questions": {
-      "tap-target": 8
-    },
-    "/explore/theology": {
-      "tap-target": 9
+      "tap-target": 1
     },
     "/faith-after-deconstruction": {
       "tap-target": 2
@@ -80,11 +59,8 @@
     "/prayer-in-the-dark": {
       "tap-target": 2
     },
-    "/preview/explore/:discipline": {
-      "tap-target": 76
-    },
     "/preview/home": {
-      "tap-target": 68
+      "tap-target": 1
     },
     "/privacy": {
       "contrast-light": 1
@@ -114,14 +90,11 @@
     "/start/quiz": {
       "tap-target": 7
     },
-    "/study": {
-      "tap-target": 66
-    },
     "/study/bible/:book": {
       "tap-target": 8
     },
     "/study/bible/:book/:chapter": {
-      "tap-target": 105
+      "tap-target": 74
     },
     "/study/bible/doctrines/:id": {
       "tap-target": 17
@@ -138,11 +111,7 @@
     "/study/explorer/watch/:slug": {
       "tap-target": 1
     },
-    "/study/films": {
-      "tap-target": 1
-    },
     "/study/films/watch/:slug": {
-      "tap-target": 68,
       "contrast-light": 10
     },
     "/study/key-chapters": {
@@ -174,9 +143,6 @@
     },
     "/theology/doctrine/:slug": {
       "tap-target": 29
-    },
-    "/theology/glossary": {
-      "tap-target": 389
     },
     "/theology/history/:slug": {
       "tap-target": 3
@@ -240,9 +206,6 @@
     "/tools/verse-finder": {
       "tap-target": 3,
       "contrast-light": 2
-    },
-    "/tracks": {
-      "tap-target": 44
     },
     "/tracks/:slug": {
       "tap-target": 11

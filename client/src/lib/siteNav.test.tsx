@@ -221,19 +221,23 @@ describe("the header", () => {
 });
 
 describe("the phone sheet", () => {
-  it("leads with Start here, the eight disciplines as pictures, the other five doors, then Find Help, My Library, Everything and Subscribe", () => {
+  it("leads with Start here, the other five doors, Find Help, My Library, Everything and Subscribe, then the eight disciplines as pictures", () => {
     renderWithProviders(<MinimalNav />);
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
     const sheet = document.getElementById("mobile-nav-panel")!;
     const links = within(sheet).getAllByRole("link");
     expect(links[0].getAttribute("href")).toBe("/start");
-    expect(links.slice(1, 9).map((a) => a.getAttribute("href"))).toEqual(DISCIPLINES.map((d) => `/explore/${d.id}`));
-    expect(sheet.querySelectorAll(".sn-sheet-way__art")).toHaveLength(8);
     const doorNames = Array.from(sheet.querySelectorAll(".sn-sheet-door")).map((el) => el.textContent);
     expect(doorNames).toEqual(MENU_NAMES.slice(1));
     for (const [name, href] of [["Find Help", "/help"], ["My Library", "/my-library"], [EVERYTHING_ENTRY.name, "/explore"], ["Subscribe", "/subscribe"]]) {
       expect(within(sheet).getAllByRole("link", { name }).some((a) => a.getAttribute("href") === href), name).toBe(true);
     }
+    // Every word of the menu first (world-class 3.2), the pictures last.
+    expect(links.slice(-8).map((a) => a.getAttribute("href"))).toEqual(DISCIPLINES.map((d) => `/explore/${d.id}`));
+    expect(sheet.querySelectorAll(".sn-sheet-way__art")).toHaveLength(8);
+    const order = (sel: string) => Array.from(sheet.querySelectorAll("*")).indexOf(sheet.querySelector(sel)!);
+    expect(order(".sn-sheet-doors")).toBeLessThan(order(".sn-sheet-more"));
+    expect(order(".sn-sheet-more")).toBeLessThan(order(".sn-sheet-ways"));
   });
 
   it("opens a door to its rooms in pictures with the whole row, and a tap on the next door does not first fold the open one", () => {

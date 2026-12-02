@@ -27,6 +27,7 @@ import { essayDate, loadEssayShelf, loadTakenDown, RETIRED_SENTENCE, PENDING_SEN
 import { loadQuestions } from "./lib/questions.mjs";
 import { SUPPORT_HEAD, givingOpen, supportNoindex, writeBuiltLlms } from "./lib/giving.mjs";
 import { slotData, slotScript, withSlotScript } from "./lib/home-tonight-slot.mjs";
+import { continueKeys, continueSlotHtml, continueSlotScript } from "./lib/home-continue-slot.mjs";
 
 dotenv.config();
 
@@ -1578,6 +1579,7 @@ function homeHeroHtml() {
         <section class="home-hero">
           <div class="home-hero__inner">
             <div class="home-hero__words">
+              ${continueSlotHtml(continueKeys(REPO_ROOT), esc)}
 ${line ? `
               <p class="home-hero__line">${esc(line)}</p>` : ""}
               <h1 class="home-hero__title">${title}</h1>
@@ -1654,7 +1656,8 @@ function homeStepsHtml(esc) {
  * stylesheet (withSlotScript), never inside the hero (see homeHeroHtml).
  */
 function homeSlotScript() {
-  return slotScript(slotData(REPO_ROOT));
+  // The Continue row's slot is shown by a few lines of its own in the same script (lib/home-continue-slot.mjs).
+  return slotScript(slotData(REPO_ROOT)) + continueSlotScript(continueKeys(REPO_ROOT));
 }
 
 /**

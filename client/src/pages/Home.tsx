@@ -43,6 +43,7 @@ import { liveChannels } from "@/lib/channels";
 import { HOME_HEADLINE, HOME_LINE, HOME_WHO, HOME_LINKED_HREF, HOME_LINKED_WORD, META_DESCRIPTION } from "@/lib/positioning";
 import { START_WITH, isPublicEssay, overrideMeta, shelfEntry } from "@/lib/shelf";
 import { followHash } from "@/lib/followHash";
+import { CONTINUE_TITLE, mightContinue, storedKeys } from "@/lib/continueHint";
 import HomeFind from "./home/HomeFind";
 import TonightSlot, { readShellLines } from "./home/TonightSlot";
 import { ROAD_CHIPS } from "./home/roadChips";
@@ -94,6 +95,39 @@ function Tonight() {
   if (!loaded) return <TonightSlot lines={SHELL_LINES} />;
   const HomeTonight = loaded.default;
   return <HomeTonight />;
+}
+
+/*
+ * Continue where you left off (components/ContinueRow, in the tonight line's
+ * chunk). Whether to hold its room is decided from the names of this
+ * browser's keys alone (lib/continueHint, the same list the static hero's head
+ * script reads), so the slot is there from the first frame for a returning
+ * reader, and never for a first-time visitor.
+ */
+function Continue() {
+  const [hint] = useState(() => typeof window !== "undefined" && mightContinue(storedKeys()));
+  const [loaded, setLoaded] = useState(tonightModule);
+  useEffect(() => {
+    if (loaded || !hint) return;
+    let live = true;
+    loadTonight().then(
+      (m) => live && setLoaded(m),
+      () => {},
+    );
+    return () => {
+      live = false;
+    };
+  }, [loaded, hint]);
+  if (!hint) return null;
+  if (!loaded) {
+    return (
+      <div className="lw-continue lw-continue--slot" aria-hidden="true">
+        <p className="lw-continue__title">{CONTINUE_TITLE}</p>
+      </div>
+    );
+  }
+  const { ContinueRow } = loaded;
+  return <ContinueRow />;
 }
 
 /* The things to touch, each its own chunk. */
@@ -218,6 +252,8 @@ export default function Home() {
         <div className="home-hero__inner">
           {/* Words first (James, 2026-12-01). */}
           <div className="home-hero__words">
+            {/* A returning reader's way back, first (world-class 3.2). Nothing for a first visit. */}
+            <Continue />
             {/* The need first, in the welcome film's opening words; then the three steps. */}
             <p className="home-hero__line">{HOME_LINE}</p>
             <h1 className="home-hero__title">
