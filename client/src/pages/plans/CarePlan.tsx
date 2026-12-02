@@ -17,6 +17,7 @@ import { SAVE_FAILED, TakeItWithYou } from "@/components/TakeItWithYou";
 import { RefText } from "@/components/VerseRef";
 import { readStoredJSON, removeStoredJSON, writeStoredJSON } from "@/lib/storage";
 import { ArrowDown, BookOpen, Wrench, PenLine, Check, RotateCcw, Printer } from "lucide-react";
+import PaperSizes from "@/components/PaperSizes";
 
 const wrap = { maxWidth: "var(--w-content)", margin: "0 auto" } as const;
 
@@ -243,16 +244,14 @@ export default function CarePlan() {
             <p style={{ fontFamily: "var(--U)", fontSize: "14px", lineHeight: 1.6, color: "var(--ink-muted)", marginTop: "var(--s-3)" }}>
               <Printer size={14} style={{ verticalAlign: "-2px", marginRight: "6px" }} aria-hidden="true" />
               Print the whole plan as a booklet, one week to a page with room to write:{" "}
-              <a href={`/downloads/plans/${data.slug}-booklet-letter.pdf`} style={{ color: "var(--mustard-text)", fontWeight: 600 }}>US Letter</a>
-              {" · "}
-              <a href={`/downloads/plans/${data.slug}-booklet-a4.pdf`} style={{ color: "var(--mustard-text)", fontWeight: 600 }}>A4</a>
+              <PaperSizes base={`/downloads/plans/${data.slug}-booklet`} name={data.title} />
               {" "}(PDF)
             </p>
 
             <CrisisHelp />
 
             <div style={{ display: "flex", gap: "var(--s-4)", flexWrap: "wrap", marginTop: "var(--s-4)" }}>
-              <Link href="/help" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard-text)" }}>← Find help for something else</Link>
+              <Link href="/help" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard-text)", display: "inline-flex", alignItems: "center", minHeight: "44px" }}>← Find help for something else</Link>
               {progress && (
                 <button type="button" onClick={reset} style={{ display: "inline-flex", alignItems: "center", gap: "6px", minHeight: "44px", background: "none", border: "none", cursor: "pointer", fontFamily: "var(--U)", fontSize: "14px", fontWeight: 600, color: "var(--ink-muted)", padding: "0 4px" }}>
                   <RotateCcw size={14} /> Start over

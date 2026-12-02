@@ -208,3 +208,5 @@
 .bx-follow__further{margin:8px 0 0;padding:0 0 0 var(--s-3);border-left:2.25px solid var(--art-ink)}
 .bx-verse__t sup{font-family:var(--U);font-size:.62em;font-weight:600;color:var(--mustard-text);margin-right:.3em}
 .bx-top a+a{margin-left:0}
+/* The jump row straight under a word's plain facts (StudyWord.tsx), before its long dictionary entry. */
+.bx-top--near{margin-top:6px}

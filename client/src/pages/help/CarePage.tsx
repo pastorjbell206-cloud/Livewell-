@@ -394,7 +394,7 @@ export default function CarePage() {
             <div className="eyebrow" style={{ color: "var(--mustard-text)", marginBottom: "10px" }}>Also carrying</div>
             <EditorialIndex columns={1} compact headingAs="h3" label="Related needs" items={related.map((s) => ({ href: titles[s].page ? `/help/${s}` : `/help?need=${s}`, title: titles[s].title }))} />
             <p style={{ fontFamily: "var(--U)", fontSize: "15px", margin: "var(--s-3) 0 0" }}>
-              <Link href="/help" style={{ color: "var(--mustard-text)", fontWeight: 600 }}>Everything on Find Help →</Link>
+              <Link href="/help" style={{ color: "var(--mustard-text)", fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: "44px" }}>Everything on Find Help →</Link>
             </p>
           </div>
         </section>

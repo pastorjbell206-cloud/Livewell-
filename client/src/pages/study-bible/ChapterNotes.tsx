@@ -380,12 +380,12 @@ export function ChapterNotesBody(props: {
         {place && (
           <nav aria-label="The story" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "10px" }}>
             {place.prev ? (
-              <Link href={`${chapterHref(place.prev.slug, place.prev.chapter)}?path=story`} style={{ ...quietLink, display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: "var(--U)", fontSize: "14px", textDecoration: "none" }}>
+              <Link href={`${chapterHref(place.prev.slug, place.prev.chapter)}?path=story`} style={{ ...quietLink, display: "inline-flex", alignItems: "center", gap: "6px", minHeight: "44px", fontFamily: "var(--U)", fontSize: "14px", textDecoration: "none" }}>
                 <ArrowLeft size={15} aria-hidden /> Before this in the story: {bookName(place.prev.slug)} {place.prev.chapter}
               </Link>
             ) : <span />}
             {place.next && (
-              <Link href={`${chapterHref(place.next.slug, place.next.chapter)}?path=story`} style={{ ...quietLink, display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: "var(--U)", fontSize: "14px", textDecoration: "none" }}>
+              <Link href={`${chapterHref(place.next.slug, place.next.chapter)}?path=story`} style={{ ...quietLink, display: "inline-flex", alignItems: "center", gap: "6px", minHeight: "44px", fontFamily: "var(--U)", fontSize: "14px", textDecoration: "none" }}>
                 Next in the story: {bookName(place.next.slug)} {place.next.chapter} <ArrowRight size={15} aria-hidden />
               </Link>
             )}

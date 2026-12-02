@@ -23,6 +23,7 @@ import { SEOMeta } from "@/components/SEOMeta";
 import { PageHead } from "@/components/editorial/PageHead";
 import ScriptureNote from "@/components/ScriptureNote";
 import LoadFailed from "@/components/LoadFailed";
+import TurnNav from "@/components/TurnNav";
 import { SAVE_FAILED, TakeItWithYou } from "@/components/TakeItWithYou";
 import { Position } from "@/components/study/Position";
 import { localISODate } from "@/lib/familyYear";
@@ -316,23 +317,18 @@ function DevotionView({
               </Link>
             )}
           </div>
-          <nav className="tb-more no-print" aria-label="More family devotions">
-            {prev ? (
-              <Link href={devotionHref(prev.id)} className="tb-link">
-                Before this: {prev.title}
-              </Link>
-            ) : (
-              <span />
-            )}
-            {next && (
-              <Link href={devotionHref(next.id)} className="tb-link">
-                Next: {next.title}
-              </Link>
-            )}
+          <TurnNav
+            prev={prev ? { href: devotionHref(prev.id), title: prev.title } : null}
+            next={next ? { href: devotionHref(next.id), title: next.title } : null}
+            label="The devotion before and the devotion after"
+            prevLabel="Before this"
+            nextLabel="Next devotion"
+          />
+          <p className="tb-more no-print" style={{ margin: "var(--s-2) 0 0", paddingTop: 0, borderTop: 0 }}>
             <Link href="/family/devotions" className="tb-link">
               All family devotions
             </Link>
-          </nav>
+          </p>
         </article>
       </section>
     </div>

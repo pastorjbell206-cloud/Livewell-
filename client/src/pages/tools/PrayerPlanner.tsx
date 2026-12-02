@@ -21,6 +21,7 @@ import { ToolActions } from "@/components/ToolActions";
 import { RemindMe } from "@/components/RemindMe";
 import ScriptureNote from "@/components/ScriptureNote";
 import { readStoredJSON, writeStoredJSON, removeStoredJSON } from "@/lib/storage";
+import PaperSizes from "@/components/PaperSizes";
 
 export const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
 /** -1 means every day. */
@@ -268,13 +269,9 @@ export default function PrayerPlanner() {
           </p>
           <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "var(--ink)", margin: "0 0 var(--s-3)" }}>
             Rather keep it on paper? Print a blank week:{" "}
-            <a href="/downloads/tools/prayer-list-letter.pdf" style={{ color: "var(--mustard-text)", fontWeight: 600 }}>US Letter</a>
-            {" · "}
-            <a href="/downloads/tools/prayer-list-a4.pdf" style={{ color: "var(--mustard-text)", fontWeight: 600 }}>A4</a> (PDF).
+            <PaperSizes base="/downloads/tools/prayer-list" name="A weekly prayer list" /> (PDF).
             {" "}Or a month of prayer journal pages, shaped by the Lord's Prayer:{" "}
-            <a href="/downloads/tools/prayer-journal-letter.pdf" style={{ color: "var(--mustard-text)", fontWeight: 600 }}>US Letter</a>
-            {" · "}
-            <a href="/downloads/tools/prayer-journal-a4.pdf" style={{ color: "var(--mustard-text)", fontWeight: 600 }}>A4</a> (PDF).
+            <PaperSizes base="/downloads/tools/prayer-journal" name="A prayer journal: a month of mornings" /> (PDF).
           </p>
           <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "var(--ink)", margin: "0 0 var(--s-3)" }}>
             If prayer itself feels impossible right now, start with{" "}

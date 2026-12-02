@@ -23,6 +23,7 @@ import { Link } from "wouter";
 import { ArrowRight, CalendarDays, Printer } from "lucide-react";
 
 import Layout from "@/components/Layout";
+import AlsoIn from "@/components/art/AlsoIn";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
 import SectionHead from "@/components/art/SectionHead";
@@ -324,6 +325,7 @@ export default function BiblePlans() {
           )}
         </div>
       </section>
+      <AlsoIn path="/study/plans" tone="bone" />
     </Layout>
   );
 }

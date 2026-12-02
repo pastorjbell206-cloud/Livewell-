@@ -24,7 +24,7 @@
  */
 import { startTransition, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
-import { BookMarked, CalendarDays, FileText, House, Layers, Library, LifeBuoy, Map as MapIcon, Milestone, NotebookPen, PenLine, Search, Users, type LucideIcon } from "lucide-react";
+import { BookMarked, CalendarDays, FileText, House, Layers, Library, LifeBuoy, Map as MapIcon, Milestone, NotebookPen, PenLine, Search, Signpost, Users, type LucideIcon } from "lucide-react";
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
@@ -35,7 +35,8 @@ import { SendButton } from "@/components/TakeItWithYou";
 import BookCard from "@/components/BookCard";
 import { kindCover } from "@/lib/covers";
 import { useGivingOpen } from "@/lib/downloadGift";
-import { ADVICE_LINE, GIVING } from "@/lib/giving";
+import { ADVICE_LINE, GIVING, SUPPORT_PATH, SUPPORT_ROOM } from "@/lib/giving";
+import ITEMS from "@shared/download-items.json";
 import { SHELF_GROUPS, SHELF_ITEMS } from "@/lib/shelfItems";
 import { asksForGift, downloadIdForHref, formatUsd, suggestedCents } from "@shared/downloads";
 import { hasWordStarts, queryWords } from "@/lib/siteSearch";
@@ -45,7 +46,7 @@ import { hasWordStarts, queryWords } from "@/lib/siteSearch";
 const SHELVES: Record<string, { label: string; blurb: string }> = {
   Booklet: {
     label: "The Hard Issues booklets",
-    blurb: "Free booklets for elders and church leaders on governing the local church. Each as a PDF and an EPUB.",
+    blurb: "Booklets for elders and church leaders on governing the local church. Each as a PDF and an EPUB.",
   },
   "Study guide": {
     label: "Study guides and curriculum",
@@ -79,6 +80,10 @@ const SHELVES: Record<string, { label: string; blurb: string }> = {
     label: "For families",
     blurb: "The Thanksgiving, Advent, and Holy Week family devotions as printable booklets, one day to a page.",
   },
+  "Reading path": {
+    label: "Reading paths",
+    blurb: "A short list of study guides in the order to take them, for a skeptic, for doubt, for a marriage, and for parents. Two pages each.",
+  },
   "Context guide": {
     label: "Reading Scripture in context",
     blurb: "The historical and cultural background a passage assumes you already know. One printable per guide.",
@@ -97,6 +102,7 @@ const KIND_ICON: Record<string, LucideIcon> = {
   "reading-plan": CalendarDays,
   family: House,
   "context-guide": MapIcon,
+  "reading-path": Signpost,
   books: Library,
   ebooks: BookMarked,
 };
@@ -104,12 +110,32 @@ const KIND_ICON: Record<string, LucideIcon> = {
 /** The bookshelf, shelf by shelf; the church leaders' booklets go last. */
 const EBOOK_SHELVES = SHELF_GROUPS.map((g) => ({ id: `ebooks-${g.id}`, label: g.label, line: g.line, books: SHELF_ITEMS.filter((b) => b.group === g.id) }));
 const EBOOK_COUNT = SHELF_ITEMS.length;
+/** The first shelf stands at the top of the page (and in the prerendered HTML); the others follow the finder. */
+const [FIRST_SHELF, ...MORE_SHELVES] = EBOOK_SHELVES;
+const SHELF_LABEL = new Map(SHELF_GROUPS.map((g) => [g.id, g.label]));
+
+/**
+ * The four reading paths (client/public/reading-paths/index.json), which the
+ * catalogue does not list: named from shared/download-items.json, each one
+ * file at /downloads/reading-paths/<slug>.pdf with its page at
+ * /reading-paths/<slug>. Until 2026-12-01 they were on no shelf.
+ */
+const READING_PATH_ROWS: CatalogueItem[] = Object.entries(ITEMS as Record<string, string>)
+  .filter(([id]) => id.startsWith("reading-path:"))
+  .map(([id, title]) => {
+    const slug = id.slice(id.indexOf(":") + 1);
+    return { kind: "Reading path", title, summary: "Study guides in the order to take them, with a line on why each one comes where it does.", href: `/reading-paths/${slug}`, files: [{ label: "PDF", href: `/downloads/reading-paths/${slug}.pdf` }] };
+  });
 
 /** The download a catalogue row's files belong to, and the card for its kind. */
 function rowDownload(files: CatalogueFile[] | undefined) {
   const id = files?.[0] ? downloadIdForHref(files[0].href) : null;
   return { id, thumb: id ? kindCover(id.slice(0, id.indexOf(":"))) : null };
 }
+
+/** A shelf with more rows than FOLD_OVER shows FOLD_SHOW of them until it is opened. */
+const FOLD_OVER = 8;
+const FOLD_SHOW = 6;
 
 /** Shown on this page as ebooks, so left out of the catalogue's shelves. */
 const SHOWN_AS_EBOOKS = new Set(["Book", "Booklet", "Ebook"]);
@@ -134,11 +160,32 @@ export function fileLines(files: CatalogueFile[]): { name: string; files: { labe
   return lines;
 }
 
+/** One shelf of books: its name and count, its line, its cards. */
+function BookShelf({ shelf, eager = false }: { shelf: (typeof EBOOK_SHELVES)[number]; eager?: boolean }) {
+  return (
+    <div id={shelf.id} style={{ marginBottom: "var(--s-5)", scrollMarginTop: "80px" }}>
+      <h3 className="eyebrow" style={{ color: "var(--mustard-text)", margin: "0 0 6px" }}>
+        {shelf.label} <span style={{ color: "var(--ink-muted)" }}>· {shelf.books.length}</span>
+      </h3>
+      <p style={{ fontFamily: "var(--U)", fontSize: "15px", color: "var(--ink-muted)", margin: "0 0 var(--s-2)" }}>{shelf.line}</p>
+      <ul className="bk-shelf">
+        {shelf.books.map((b) => (
+          <li key={b.folder}>
+            <BookCard item={b} headingLevel={4} eager={eager} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function Downloads() {
   const [catalogue, setCatalogue] = useState<Catalogue | null>(null);
   const [failed, setFailed] = useState(false);
   const [nonce, setNonce] = useState(0);
   const [query, setQuery] = useState("");
+  // A long shelf shows its first few; "Show all" opens it. A search shows every match.
+  const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set());
   const giving = useGivingOpen();
 
   useEffect(() => {
@@ -154,7 +201,7 @@ export default function Downloads() {
 
   const shelves = useMemo(() => {
     const byKind = new Map<string, CatalogueItem[]>();
-    for (const it of catalogue?.items ?? []) {
+    for (const it of catalogue ? [...catalogue.items, ...READING_PATH_ROWS] : []) {
       if (SHOWN_AS_EBOOKS.has(it.kind)) continue;
       if (!it.files?.length) continue;
       byKind.set(it.kind, [...(byKind.get(it.kind) ?? []), it]);
@@ -185,18 +232,23 @@ export default function Downloads() {
             .filter((s) => s.rows.length)
         : shelves;
   }, [shelves, q]);
-  const matchCount = visible.reduce((n, s) => n + s.rows.length, 0);
+  // The books and booklets answer the same search, by title, subtitle, line and shelf.
+  const bookMatches = useMemo(() => {
+    const words = queryWords(q);
+    return words.length ? SHELF_ITEMS.filter((b) => hasWordStarts(`${b.title} ${b.subtitle} ${b.line} ${SHELF_LABEL.get(b.group) ?? ""} book booklet ebook`, words)) : [];
+  }, [q]);
+  const matchCount = bookMatches.length + visible.reduce((n, s) => n + s.rows.length, 0);
 
   const fileCount = shelves.reduce((n, s) => n + s.rows.reduce((m, r) => m + (r.files?.length ?? 0), 0), 0);
   // Before the list arrives the shelves are named from SHELVES (counts follow),
   // so the cards hold their place and nothing below them moves.
-  const ebooksCard = { id: "ebooks", label: giving ? "Books and booklets" : "Free ebooks", n: EBOOK_COUNT as number | null };
+  const bookCards: { id: string; label: string; n: number | null }[] = EBOOK_SHELVES.map((s) => ({ id: s.id, label: s.label, n: s.books.length }));
   const jump: { id: string; label: string; n: number | null }[] = catalogue
-    ? [ebooksCard, ...shelves.map((s) => ({ id: s.id, label: s.label, n: s.rows.length }))]
+    ? [...bookCards, ...shelves.map((s) => ({ id: s.id, label: s.label, n: s.rows.length }))]
     : failed
-      ? [ebooksCard]
+      ? bookCards
       : [
-          ebooksCard,
+          ...bookCards,
           ...Object.keys(SHELVES)
             .filter((k) => !SHOWN_AS_EBOOKS.has(k))
             .sort((a, b) => kindRank(a) - kindRank(b))
@@ -228,41 +280,45 @@ export default function Downloads() {
         <div className="home-wrap">
           <SectionHead icon={BookMarked} label={giving ? `${EBOOK_COUNT} books and booklets` : `${EBOOK_COUNT} ebooks, all free`} title={giving ? "Books and booklets" : "Free ebooks"} id="dl-ebooks-title" />
           {giving ? (
-            <p className="bk-note">
-              Each download carries a suggested gift. You can change the amount or skip it: no account, and no one is turned away. {GIVING.recipientLine} {GIVING.taxLine} {ADVICE_LINE} The PDF reads anywhere; the EPUB is for e-readers.
-            </p>
+            <>
+              <p className="bk-note" style={{ marginBottom: "4px" }}>
+                Each download carries a suggested gift. You can change the amount or skip it: no account, and no one is turned away. {GIVING.recipientLine} {GIVING.taxLine} {ADVICE_LINE} The PDF reads anywhere; the EPUB is for e-readers.
+              </p>
+              <p className="bk-note">
+                <Link href={SUPPORT_PATH} className="btn--text">
+                  {SUPPORT_ROOM.name}
+                </Link>
+              </p>
+            </>
           ) : (
             <p className="bk-note">Every ebook on the site is free to download. No email, no checkout. The PDF reads anywhere; the EPUB is for e-readers.</p>
           )}
-          {EBOOK_SHELVES.map((shelf, s) => (
-            <div key={shelf.id} id={shelf.id} style={{ marginBottom: "var(--s-5)", scrollMarginTop: "80px" }}>
-              <h3 className="eyebrow" style={{ color: "var(--mustard-text)", margin: "0 0 6px" }}>
-                {shelf.label} <span style={{ color: "var(--ink-muted)" }}>· {shelf.books.length}</span>
-              </h3>
-              <p style={{ fontFamily: "var(--U)", fontSize: "15px", color: "var(--ink-muted)", margin: "0 0 var(--s-2)" }}>{shelf.line}</p>
-              <ul className="bk-shelf">
-                {shelf.books.map((b) => (
-                  <li key={b.folder}>
-                    <BookCard item={b} headingLevel={4} eager={s === 0} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <BookShelf shelf={FIRST_SHELF} eager />
+          <p className="bk-note" style={{ marginBottom: 0 }}>
+            More books, further down:{" "}
+            {MORE_SHELVES.map((m, i) => (
+              <span key={m.id}>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                <a href={`#${m.id}`} className="btn--text">
+                  {m.label} ({m.books.length})
+                </a>
+              </span>
+            ))}
+          </p>
         </div>
       </section>
 
-      {/* THEN: find a printable. */}
+      {/* THEN: find a book or a printable. */}
       <section className="home-sec home-sec--dark lw-band-tight" aria-labelledby="dl-find-title">
         <div className="home-wrap">
-          <SectionHead dark icon={Search} label={giving ? "Nothing gated" : "Free, nothing gated"} title="What do you want to print?" id="dl-find-title" />
+          <SectionHead dark icon={Search} label={giving ? "Nothing gated" : "Free, nothing gated"} title="What are you looking for?" id="dl-find-title" />
           <div className="lw-find" role="search">
             <label htmlFor="dl-find" className="lw-find__label">
-              Find a printable
+              Find a book or a printable
             </label>
             <div className="lw-find__field">
               <Search size={20} strokeWidth={1.75} aria-hidden="true" />
-              <input id="dl-find" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Try: grief, marriage, Romans" autoComplete="off" />
+              <input id="dl-find" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Try: grief, marriage, elders" autoComplete="off" />
             </div>
           </div>
           <p className="lw-find__status">
@@ -278,7 +334,7 @@ export default function Downloads() {
             <SectionHead icon={Library} label={catalogue ? `${jump.length} shelves` : "The shelves"} title="Pick a shelf." id="dl-shelves-title" />
             <ul className="lw-index">
               {jump.map((j) => {
-                const Icon = KIND_ICON[j.id] ?? FileText;
+                const Icon = KIND_ICON[j.id] ?? (j.id.startsWith("ebooks-") ? BookMarked : FileText);
                 return (
                   <li key={j.id}>
                     <a href={`#${j.id}`} className="lw-index__card">
@@ -304,7 +360,7 @@ export default function Downloads() {
           <p role="status" style={{ fontFamily: "var(--U)", fontSize: "15px", color: "var(--ink-muted)", margin: words.length > 0 && catalogue ? "0 0 var(--s-4)" : 0 }}>
             {words.length > 0 && catalogue
               ? matchCount
-                ? `${matchCount} ${matchCount === 1 ? "printable matches" : "printables match"} "${query.trim()}".`
+                ? `${matchCount} ${matchCount === 1 ? "download matches" : "downloads match"} "${query.trim()}".`
                 : <>Nothing here matches "{query.trim()}". Try another word, or <Link href={`/search?q=${encodeURIComponent(query.trim())}`} style={{ color: "var(--mustard-text)", fontWeight: 600 }}>search the whole site</Link>.</>
               : null}
           </p>
@@ -320,7 +376,24 @@ export default function Downloads() {
             <p role="status" style={{ fontFamily: "var(--B)", fontSize: "15px", color: "var(--ink-muted)" }}>Gathering the files…</p>
           )}
 
-          {visible.map((s) => (
+          {words.length > 0 && bookMatches.length > 0 && (
+            <div style={{ marginBottom: "var(--s-7)" }}>
+              <SectionHead icon={BookMarked} label={`${bookMatches.length} ${bookMatches.length === 1 ? "item" : "items"}`} title="Books and booklets" id="dl-book-matches-title" />
+              <ul className="bk-shelf">
+                {bookMatches.map((b) => (
+                  <li key={b.folder}>
+                    <BookCard item={b} headingLevel={3} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {!words.length && MORE_SHELVES.map((shelf) => <BookShelf key={shelf.id} shelf={shelf} />)}
+
+          {visible.map((s) => {
+            const folded = !words.length && s.rows.length > FOLD_OVER && !opened.has(s.id);
+            const rows = folded ? s.rows.slice(0, FOLD_SHOW) : s.rows;
+            return (
             <div key={s.id} id={s.id} style={{ marginBottom: "var(--s-7)", scrollMarginTop: "80px" }}>
               <SectionHead icon={KIND_ICON[s.id] ?? FileText} label={`${s.rows.length} ${s.rows.length === 1 ? "item" : "items"}`} title={s.label} id={`${s.id}-title`} />
               {s.blurb && (
@@ -330,16 +403,14 @@ export default function Downloads() {
               )}
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(340px, 100%), 1fr))", gap: "12px" }}>
-                {s.rows.map((r) => {
+                {rows.map((r) => {
                   const { id, thumb } = rowDownload(r.files);
                   return (
                   <div key={`${r.href}|${r.title}`} className="pr-card" style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)" }}>
                     {thumb ? <img className="pr-thumb" src={thumb.src} alt="" width={thumb.width} height={thumb.height} loading="lazy" decoding="async" /> : <span />}
                     <div>
-                    <div className="pr-title">{r.title}</div>
-                    {r.summary && r.kind === "Booklet" && (
-                      <div style={{ fontFamily: "var(--B)", fontSize: "15px", lineHeight: 1.6, color: "var(--ink-muted)", marginBottom: "10px" }}>{r.summary}</div>
-                    )}
+                    <h3 className="pr-title">{r.title}</h3>
+                    {r.summary && <p className="pr-line">{r.summary}</p>}
                     {fileLines(r.files ?? []).map((line) => (
                       <div key={line.name || "files"} className="pr-files" style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.4 }}>
                         {line.name && <span style={{ marginRight: "8px" }}>{line.name}:</span>}
@@ -353,7 +424,7 @@ export default function Downloads() {
                               rel="noopener"
                               aria-label={`${r.title}: ${line.name ? `${line.name}, ` : ""}${label}`}
                               style={{
-                                display: "inline-flex", alignItems: "center", gap: "5px", minHeight: "44px",
+                                display: "inline-flex", alignItems: "center", gap: "5px", minHeight: "44px", minWidth: "44px",
                                 fontSize: "14px", fontWeight: 600,
                                 color: "var(--mustard-text)", textDecoration: "none",
                               }}
@@ -380,13 +451,22 @@ export default function Downloads() {
                   );
                 })}
               </div>
+              {folded && (
+                <p style={{ marginTop: "var(--s-3)" }}>
+                  <button type="button" className="btn btn--quiet" aria-expanded="false" onClick={() => setOpened((o) => new Set(o).add(s.id))}>
+                    Show all {s.rows.length}
+                    <span className="sr-only"> in {s.label}</span>
+                  </button>
+                </p>
+              )}
               {!words.length && (
                 <p style={{ marginTop: "var(--s-3)" }}>
-                  <a href="#downloads-top" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontFamily: "var(--U)", fontSize: "14px", fontWeight: 600, color: "var(--mustard-text)" }}>Back to the top</a>
+                  <a href="#dl-shelves-title" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontFamily: "var(--U)", fontSize: "14px", fontWeight: 600, color: "var(--mustard-text)" }}>Back to the shelves</a>
                 </p>
               )}
             </div>
-          ))}
+            );
+          })}
 
         </div>
       </section>

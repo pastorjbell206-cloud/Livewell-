@@ -23,7 +23,7 @@
 import { useDeferredValue, useEffect, useId, useRef, useState } from "react";
 import { scrollBehavior } from "@/lib/motion";
 import { createPortal } from "react-dom";
-import { Link, useLocation, useParams } from "wouter";
+import { Link, useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { DISCUSSION_GUIDES } from "@/data/discussion-guides";
 import { Markdown } from "@/components/Markdown";
@@ -514,7 +514,6 @@ interface EssayView {
 export default function ArticleDetail() {
   const { slug } = useParams<{ slug: string }>();
   const bodyRef = useRef<HTMLDivElement>(null);
-  const [, navigate] = useLocation();
 
   // The shelf decides what this URL shows (lib/shelf.ts). A pending shelf
   // essay with no rewrite yet needs nothing from the server; one with a
@@ -674,36 +673,23 @@ export default function ArticleDetail() {
   if (!post) {
     return (
       <Layout>
-        <div style={{ padding: "var(--s-6) var(--s-4)", textAlign: "center" }}>
-          <h2
-            style={{
-              fontFamily: "var(--F)",
-              fontSize: "28px",
-              fontWeight: 500,
-              color: "var(--ink)",
-              marginBottom: "20px",
-            }}
-          >
-            Essay not found
-          </h2>
-          <button
-            type="button"
-            onClick={() => navigate("/writing")}
-            style={{
-              padding: "12px 24px",
-              background: "var(--ink)",
-              color: "var(--bone)",
-              border: "none",
-              borderRadius: "var(--radius-sm)",
-              cursor: "pointer",
-              fontFamily: "var(--U)",
-              fontWeight: 600,
-              fontSize: "13px",
-            }}
-          >
-            All essays
-          </button>
-        </div>
+        <section className="nf" aria-labelledby="nf-title">
+          <div className="nf__inner">
+            <p className="eyebrow nf__eyebrow">Essay not found</p>
+            <h1 id="nf-title" className="nf__title">
+              There is no essay here.
+            </h1>
+            <p className="nf__text">The address may have changed, or the link was wrong. The essays are all still where they were.</p>
+            <div className="nf__actions">
+              <Link href="/writing" className="pg-action">
+                All essays
+              </Link>
+              <Link href="/search" className="pg-action pg-action--quiet">
+                Search the site
+              </Link>
+            </div>
+          </div>
+        </section>
       </Layout>
     );
   }

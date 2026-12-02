@@ -379,17 +379,16 @@ export default function SearchPage() {
                     ))}
                   </div>
                   {truncatedLibraries.length > 0 && (
-                    <div className="mt-4 space-y-1">
+                    <div className="mt-4 flex flex-wrap gap-2">
                       {truncatedLibraries.map((entry) => (
-                        <p key={`see-all-${entry.indexHref}`} className="text-sm">
-                          <Link
-                            href={seeAll(entry).href}
-                            className="font-ui font-medium hover:opacity-70 transition-opacity"
-                            style={{ color: "var(--mustard-text)" }}
-                          >
-                            {seeAll(entry).label}
-                          </Link>
-                        </p>
+                        <Link
+                          key={`see-all-${entry.indexHref}`}
+                          href={seeAll(entry).href}
+                          className="font-ui text-sm font-medium inline-flex items-center"
+                          style={{ minHeight: "44px", padding: "0 16px", border: "1px solid var(--border)", borderRadius: "var(--radius-pill)", background: "var(--card)", color: "var(--ink)", textDecoration: "none" }}
+                        >
+                          {seeAll(entry).label}
+                        </Link>
                       ))}
                     </div>
                   )}
