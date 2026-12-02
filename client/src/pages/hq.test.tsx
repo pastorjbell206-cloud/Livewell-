@@ -28,7 +28,7 @@ import HistoryPeople from "./history/HistoryPeople";
 import Answers from "./Answers";
 import AnswerPage from "./AnswerPage";
 import Skeptics from "./Skeptics";
-import { SKEPTICAL_TRACK as SKEPTIC_TRACK } from "@/lib/skepticTrack";
+import { SKEPTICAL_TRACK as SKEPTIC_TRACK } from "@/lib/tracks";
 
 const PUBLIC = path.resolve(__dirname, "../../public");
 const read = (name: string) => fs.readFileSync(path.join(PUBLIC, name), "utf8");

@@ -24,7 +24,8 @@ import { QUESTION_GROUPS } from "@/data/questionGroups";
 import { answerHref } from "@/lib/askQuestion";
 import { isPublicEssay, overrideMeta, shelfEntry } from "@/lib/shelf";
 import { entryById } from "@/lib/siteCatalog";
-import { SKEPTIC_STOPS, SKEPTICAL_TRACK as SKEPTIC_TRACK } from "@/lib/skepticTrack";
+import { SKEPTIC_STOPS } from "@/lib/skepticTrack";
+import { SKEPTICAL_TRACK as SKEPTIC_TRACK } from "@/lib/tracks";
 import "./home/home.css";
 import NarratedFilm from "@/components/NarratedFilm";
 
