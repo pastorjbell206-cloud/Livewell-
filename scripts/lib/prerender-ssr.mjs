@@ -40,11 +40,11 @@ function bundle(root) {
 }
 
 const BLOCKS = new Set(["H1", "H2", "H3", "H4", "P", "UL", "OL", "LI", "BLOCKQUOTE", "DL", "DT", "DD"]);
-const INLINE = new Set(["A", "STRONG", "EM", "CITE", "B", "I"]);
+const INLINE = new Set(["A", "STRONG", "EM", "CITE", "B", "I", "BR"]);
 const DROP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "SVG", "BUTTON", "FORM", "INPUT", "SELECT", "TEXTAREA", "LABEL", "IMG", "PICTURE", "VIDEO", "AUDIO", "IFRAME", "TEMPLATE", "DIALOG", "CANVAS", "NAV"]);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const escAttr = (s) => esc(s).replace(/"/g, "&quot;");
-const tidy = (s) => s.replace(/\s+/g, " ").replace(/ ([.,;:!?)])/g, "$1").trim();
+const tidy = (s) => s.replace(/\s+/g, " ").replace(/ ([.,;:!?)])/g, "$1").replace(/\s*<br>\s*/g, "<br>").replace(/^(<br>)+|(<br>)+$/g, "").trim();
 /** Children joined; two elements side by side (two links, two labels) keep a space between them. */
 const joined = (nodes, f) => nodes.map((n, i) => (i && n.nodeType === 1 && nodes[i - 1].nodeType === 1 ? " " : "") + f(n)).join("");
 
@@ -65,6 +65,8 @@ function dropped(node) {
 function inline(node) {
   if (node.nodeType === 3) return esc(node.textContent);
   if (node.nodeType !== 1 || dropped(node)) return "";
+  // A line break the page sets (a list of roles) stays one.
+  if (node.tagName === "BR") return "<br>";
   const inner = joined(Array.from(node.childNodes), inline);
   if (node.tagName === "A") {
     const href = node.getAttribute("href") || "";
