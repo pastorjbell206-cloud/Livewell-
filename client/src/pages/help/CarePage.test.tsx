@@ -72,7 +72,8 @@ describe("CarePage", () => {
         </Router>
       </TestProviders>,
     );
-    await waitFor(() => expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument());
+    // Wait for the page itself, not the "Loading…" heading that stands in while it is fetched.
+    await waitFor(() => expect(container.querySelectorAll(".bx-fold__h button").length).toBe(7));
     const rows = Array.from(container.querySelectorAll<HTMLButtonElement>(".bx-fold__h button"));
     const state = Object.fromEntries(rows.map((b) => [b.closest("h2")!.id, b.getAttribute("aria-expanded")]));
     expect(state).toEqual({ "whats-going-on": "true", scripture: "false", "why-hard": "false", "this-week": "true", "more-help": "false", helping: "false", questions: "false" });
