@@ -1521,6 +1521,16 @@ async function loadHubCrumbs() {
   }
 }
 
+/** The subject a page belongs to, when the site has a main page for it (client/src/data/topic-clusters.json). */
+let CLUSTER_BY_PAGE = null;
+function clusterOf(routePath) {
+  if (!CLUSTER_BY_PAGE) {
+    const clusters = readJsonSafe("client/src/data/topic-clusters.json")?.clusters ?? [];
+    CLUSTER_BY_PAGE = new Map(clusters.flatMap((c) => c.pages.map((p) => [p, c])));
+  }
+  return CLUSTER_BY_PAGE.get(routePath);
+}
+
 /** A page's head with the structured data its address calls for, each type once. */
 function withRouteSchemas(head, routePath) {
   const p = routePath || "/";
@@ -1883,6 +1893,10 @@ function writeRoute(template, route, head, bodyHtml = "") {
   // The structured data a page carries by its address, whichever writer made
   // it: a narrated film's VideoObject, a book's Book, a hub's breadcrumbs.
   head = withRouteSchemas(head, route.path);
+  // A page on a subject the site covers on many pages names the main one,
+  // as the page itself does at its end (client/src/data/topic-clusters.json).
+  const cluster = clusterOf(route.path);
+  if (bodyHtml && cluster) bodyHtml = `${bodyHtml}\n<p>The main page on ${escapeHtml(cluster.name)}: <a href="${escapeHtml(cluster.main)}">${escapeHtml(cluster.title)}</a></p>`;
   let html = rewriteIndexHtml(template, preloads ? `${head}\n    ${preloads}` : head);
   // The front page's head also carries the script that fills the hero's tonight slot, early (homeSlotScript).
   if (isHome) html = withSlotScript(html, homeSlotScript());
