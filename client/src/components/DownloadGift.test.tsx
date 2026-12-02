@@ -32,7 +32,7 @@ import { renderWithProviders } from "@/test/harness";
 import DownloadGiftHost from "./DownloadGiftHost";
 import { FAILED_MESSAGE, SKIP_LABEL } from "./DownloadGiftSheet";
 import DownloadThanks from "@/pages/DownloadThanks";
-import { ASKED_KEY, PENDING_KEY, forgetAsked, isDownloadOf, markAsked, pendingFor, rememberPending, shouldAsk } from "@/lib/downloadGift";
+import { ASKED_KEY, PENDING_KEY, deliveredFor, forgetAsked, isDownloadOf, markAsked, pendingFor, rememberDelivered, rememberPending, shouldAsk } from "@/lib/downloadGift";
 import { ADVICE_LINE, GIVING } from "@/lib/giving";
 
 const CHECKOUT_URL = "https://checkout.stripe.com/c/pay/cs_test_download_gift";
@@ -110,6 +110,7 @@ const originalLocation = window.location;
 beforeEach(() => {
   forgetAsked();
   window.localStorage.clear();
+  window.sessionStorage.clear();
   const fake = {
     ...originalLocation,
     href: "http://localhost/downloads",
@@ -351,6 +352,26 @@ describe("/downloads/thanks", () => {
     expect(screen.getByText(ADVICE_LINE)).toBeInTheDocument();
     await waitFor(() => expect(robots()).toMatch(/noindex/));
     expect(window.localStorage.getItem(PENDING_KEY)).toBeNull();
+  });
+
+  it("after a gift, on a reload: the file is still offered and does not start a second time", async () => {
+    rememberDelivered({ itemId: "ebook:believe", href: BOOK, title: "Believe" });
+    const clicked: string[] = [];
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
+      clicked.push(this.getAttribute("href") ?? "");
+    });
+    arrive("?item=ebook%3Abelieve");
+    expect(await screen.findByRole("link", { name: "Download Believe" })).toHaveAttribute("href", BOOK);
+    expect(clicked).toEqual([]);
+    // And only for the download the address names.
+    expect(deliveredFor("ebook:the-reliability-of-scripture")).toBeNull();
+  });
+
+  it("offers a way onward: the Downloads page, the books, the essays by email", async () => {
+    arrive("?item=ebook%3Abelieve");
+    expect(await screen.findByRole("link", { name: "Back to Downloads" })).toHaveAttribute("href", "/downloads");
+    expect(screen.getByRole("link", { name: "Books by James Bell" })).toHaveAttribute("href", "/books");
+    expect(screen.getByRole("link", { name: "New essays by email" })).toHaveAttribute("href", "/subscribe");
   });
 
   it("after backing out: nothing was charged, the file is still offered, and nothing starts by itself", async () => {

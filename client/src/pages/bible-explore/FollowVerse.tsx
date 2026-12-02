@@ -17,6 +17,7 @@ import { ChevronDown } from "lucide-react";
 
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
+import AlsoIn from "@/components/art/AlsoIn";
 import InnerHead from "@/components/art/InnerHead";
 import { LoadFailed } from "@/components/LoadFailed";
 import { BIBLE_TRANSLATION, chapterHref, fetchBooks, fetchChapterText, parseRef, type BibleBook } from "@/lib/bible";
@@ -229,6 +230,7 @@ export default function FollowVerse() {
       )}
       {data === null && <LoadFailed what="The cross-references" onRetry={retry} backHref="/study" backLabel="Back to Study the Bible" />}
       {data && <FollowView key={refCode ?? ""} refCode={refCode} books={data.books} examples={data.examples} />}
+      {data && <AlsoIn path="/study/cross-references" tone="bone" />}
       {data && <Credits />}
     </Layout>
   );

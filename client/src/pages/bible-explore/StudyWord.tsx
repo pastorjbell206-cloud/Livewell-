@@ -25,11 +25,13 @@ import { Search } from "lucide-react";
 
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
+import AlsoIn from "@/components/art/AlsoIn";
 import InnerHead from "@/components/art/InnerHead";
 import { LoadFailed } from "@/components/LoadFailed";
 import { BIBLE_TRANSLATION, chapterBookName, chapterHref, fetchBooks, fetchChapterText, langOf, lookupLex, plainGloss, safeDefinition, type BibleBook, type LexEntry } from "@/lib/bible";
 import { fetchWordIndex, fetchWordPage, fetchWordUse, findWords, markMeaning, strongKey, strongLabel, wordHref, type FoundWord, type WordIndex, type WordRow, type WordUse } from "@/lib/bibleStudy";
 import { Band, Credits, Status, useLoad } from "../study-bible/shared";
+import { onJump } from "./shared";
 import "../study-bible/bible.css";
 import "./explore.css";
 
@@ -292,7 +294,6 @@ export function WordView({ strong, entry, use, books }: { strong: string; entry:
           </span>{" "}
           <i>{entry.tr}</i> · {entry.g}
         </p>
-        <div className="bx-def" dangerouslySetInnerHTML={{ __html: definition }} />
         <p className="bx-count bx-uses">
           {use ? (
             <>
@@ -303,6 +304,17 @@ export function WordView({ strong, entry, use, books }: { strong: string; entry:
             "The Study Bible's chapters hold no verse for this word."
           )}
         </p>
+        {use && (
+          <p className="bx-top bx-top--near">
+            <a href="#books" onClick={onJump("books")}>
+              The books that use it
+            </a>
+            <a href="#verses" onClick={onJump("verses")}>
+              Its verses
+            </a>
+          </p>
+        )}
+        <div className="bx-def" dangerouslySetInnerHTML={{ __html: definition }} />
         <p className="bx-top">
           <Link href="/study/word">Find another word</Link>
         </p>
@@ -331,6 +343,7 @@ function Finder({ note }: { note?: string }) {
       )}
       {data === null && <LoadFailed what="The word finder" onRetry={retry} backHref="/study" backLabel="Back to Study the Bible" />}
       {data && <WordFinder index={data} note={note} />}
+      {data && <AlsoIn path="/study/word" tone="bone" />}
       {data && <Credits />}
     </>
   );
@@ -375,6 +388,7 @@ function Word({ strong }: { strong: string }) {
       {data === null && <LoadFailed what="The word" onRetry={retry} backHref="/study/word" backLabel="Find a word" />}
       {data && !data.lex && <WordFinder index={data.index} note={`The Study Bible's dictionary has no word numbered ${strongLabel(strong)}. Look for it by its meaning.`} />}
       {data?.lex && <WordView strong={data.lex.key} entry={data.lex.entry} use={data.use} books={data.books} />}
+      {data && <AlsoIn path="/study/word" tone="bone" />}
       {data && <Credits />}
     </>
   );

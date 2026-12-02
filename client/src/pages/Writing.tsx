@@ -258,7 +258,7 @@ export default function Writing() {
         description={
           filtering
             ? intro
-            : "A short shelf of essays by James Bell on the church after Christendom, the long history of the faith, and reading the Bible in its world."
+            : "Essays by James Bell on the church after Christendom, the long history of the faith, and reading the Bible in its world."
         }
         url={canonical}
         image={ogImageUrl(filtering ? heading : "Essays by James Bell", "LiveWell")}

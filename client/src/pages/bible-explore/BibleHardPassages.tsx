@@ -17,6 +17,7 @@ import { LifeBuoy, MessageCircleQuestion } from "lucide-react";
 
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
+import AlsoIn from "@/components/art/AlsoIn";
 import InnerHead from "@/components/art/InnerHead";
 import { LoadFailed } from "@/components/LoadFailed";
 import { chapterBookName, chapterHref } from "@/lib/bible";
@@ -88,7 +89,6 @@ export function HardView({ data }: { data: HardData }) {
         <p className="bx-lede">
           {count} passages from the pages of {data.books.length} books: the places where readers often stop and ask.
         </p>
-        <p className="bx-note">Each one opens its chapter, where the notes face the question.</p>
         <CareLine lines={data.care} />
         <p className="bx-note">The book pages do not sort these passages by kind, so they are listed by book, in the Bible's order.</p>
         <NotYet without={data.without} what="list of hard passages" />
@@ -185,6 +185,7 @@ export default function BibleHardPassages() {
       )}
       {data === null && <LoadFailed what="The hard passages" onRetry={retry} backHref="/study" backLabel="Back to Study the Bible" />}
       {data && <HardView data={data} />}
+      {data && <AlsoIn path="/study/hard-passages" />}
     </Layout>
   );
 }

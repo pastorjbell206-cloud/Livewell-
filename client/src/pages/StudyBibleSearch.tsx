@@ -20,6 +20,8 @@ import { Credits, Hero, Lede, card, kicker, quietLink, wrap } from "@/pages/stud
 import "./study-bible-search.css";
 
 const PAGE = 40;
+/** The searches offered before anything is typed: the box's own hint, as buttons. */
+const EXAMPLES = ["born again", "shepherd", "fear not"];
 type Part = "all" | "OT" | "NT";
 
 const readQuery = () => (typeof window === "undefined" ? "" : new URLSearchParams(window.location.search).get("q") ?? "");
@@ -82,7 +84,7 @@ export default function StudyBibleSearch() {
             type="search"
             autoComplete="off"
             spellCheck={false}
-            placeholder="born again, shepherd, fear not"
+            placeholder={EXAMPLES.join(", ")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             style={{ width: "100%", minHeight: "48px", padding: "0 18px", border: "1px solid var(--border)", borderRadius: "999px", background: "var(--card)", color: "var(--ink)", fontFamily: "var(--U)", fontSize: "17px" }}
@@ -100,9 +102,19 @@ export default function StudyBibleSearch() {
           )}
 
           {!worthSearching(query) ? (
+            <>
+            <div role="group" aria-label="Searches to try" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px", margin: "0 0 var(--s-3)" }}>
+              <span style={{ fontFamily: "var(--U)", fontSize: "14px", fontWeight: 600, color: "var(--ink)" }}>Try one</span>
+              {EXAMPLES.map((x) => (
+                <button key={x} type="button" onClick={() => setQuery(x)} style={{ minHeight: "44px", padding: "0 16px", borderRadius: "999px", border: "1px solid var(--border)", background: "var(--card)", color: "var(--ink)", cursor: "pointer", fontFamily: "var(--U)", fontSize: "14px", fontWeight: 600 }}>
+                  {x}
+                </button>
+              ))}
+            </div>
             <p style={{ fontFamily: "var(--B)", fontSize: "16.5px", lineHeight: 1.7, color: "var(--ink-muted)", maxWidth: "62ch", margin: 0 }}>
               The search looks for whole words, the way a concordance does, so “love” and “loved” are two searches. When you type more than one word, the verses that hold them side by side come first. To open a passage you already know, type its reference, such as John 3:16.
             </p>
+            </>
           ) : failed ? (
             <LoadFailed what="The Bible search" onRetry={retry} backHref="/study/bible" backLabel="Back to the Study Bible" />
           ) : loading || !result || !books ? (

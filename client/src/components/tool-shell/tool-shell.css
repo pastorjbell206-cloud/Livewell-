@@ -3,8 +3,15 @@
  * Tokens only. Mustard marks the one thing that matters on a screen: the
  * chosen answer's edge, the progress fill, the "start here" bar. */
 
-/* ToolHead: how long, and what this keeps. */
-.ts-facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 0;padding:0}
+/* ToolHead: how long, and what this keeps, in one row that opens in place. */
+.ts-about{margin:14px 0 0}
+.ts-about__row{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font-family:var(--U);font-size:14.5px;font-weight:500;color:var(--ink-muted);cursor:pointer;text-decoration:underline;text-decoration-color:var(--borderdk);text-underline-offset:.22em}
+.ts-about__row:hover{color:var(--ink)}
+.ts-about__row svg{flex:none}
+.ts-about__chev{transition:transform .2s var(--motion-ease)}
+.ts-about__row[aria-expanded="true"] .ts-about__chev{transform:rotate(180deg)}
+.ts-facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 0;padding:0}
+.ts-facts[hidden]{display:none}
 .ts-fact{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ts-fact dt{display:inline-flex;align-items:center;gap:6px;font-family:var(--U);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink-muted)}
 .ts-fact dd{margin:0;font-family:var(--U);font-size:15px;line-height:1.5;color:var(--ink);max-width:46ch}
@@ -120,7 +127,7 @@
 
 /* One print sheet for every tool: the reading and its Scripture, nothing for the screen. */
 @media print{
-  .ts-actions,.ts-q__keys,.ts-progress__bar,.ts-facts,.ts-nav,.ts-resume{display:none !important}
+  .ts-actions,.ts-q__keys,.ts-progress__bar,.ts-about,.ts-facts,.ts-nav,.ts-resume{display:none !important}
   .ts-band{padding:0 0 6pt}
   .ts-area{break-inside:avoid-page;padding:6pt 0}
   .ts-area>p,.ts-steps li,.ts-verse blockquote p,.ts-help p{font-size:10.5pt;line-height:1.45;margin:0 0 4pt}

@@ -19,11 +19,12 @@ import { LoadFailed } from "@/components/LoadFailed";
 import PageHead from "@/components/art/PageHead";
 import SectionHead from "@/components/art/SectionHead";
 import { fetchJson } from "@/lib/fetch-json";
+import { groupCreeds, isCreedIndex, yearOf, type CreedEntry } from "@/lib/creeds";
 import "../home/home.css";
 import "./libraries.css";
 
-interface Entry { slug: string; title: string; blurb: string; group: string; date: string }
-const isIndex = (x: unknown): x is { documents: Entry[] } => !!x && Array.isArray((x as { documents?: unknown }).documents);
+type Entry = CreedEntry;
+const isIndex = isCreedIndex;
 
 const GROUPS: { group: string; icon: LucideIcon; tone: string }[] = [
   { group: "The Ecumenical Creeds", icon: Landmark, tone: "clay" },
@@ -33,12 +34,6 @@ const GROUPS: { group: string; icon: LucideIcon; tone: string }[] = [
   { group: "Modern Confessions", icon: Newspaper, tone: "paper" },
 ];
 const groupOf = (g: string) => GROUPS.find((x) => x.group === g) ?? { group: g, icon: ScrollText, tone: "paper" };
-
-/** The first year the manifest's date names ("AD 325 / 381" is 325; "c. AD 200–700" is 200). */
-const yearOf = (date: string) => {
-  const m = date.match(/\d{2,4}/);
-  return m ? Number(m[0]) : NaN;
-};
 
 const FROM = 100;
 const TO = 2000;
@@ -61,12 +56,7 @@ export default function CreedsLibrary() {
   }, [nonce]);
 
   const dated = useMemo(() => (items ?? []).filter((i) => Number.isFinite(yearOf(i.date))).sort((a, b) => yearOf(a.date) - yearOf(b.date)), [items]);
-  const grouped = useMemo(() => {
-    const present = Array.from(new Set((items ?? []).map((i) => i.group)));
-    const order = GROUPS.map((g) => g.group).filter((g) => present.includes(g)).concat(present.filter((g) => !GROUPS.some((x) => x.group === g)).sort());
-    const byYear = (a: Entry, b: Entry) => (yearOf(a.date) || 9999) - (yearOf(b.date) || 9999);
-    return order.map((g) => [g, (items ?? []).filter((i) => i.group === g).sort(byYear)] as const);
-  }, [items]);
+  const grouped = useMemo(() => groupCreeds(items ?? []), [items]);
   const picked = dated.find((d) => d.slug === cur) ?? null;
   const years = dated.filter((d) => d.group === only).map((d) => yearOf(d.date));
   const span = only && years.length ? (years.length === 1 || years[0] === years[years.length - 1] ? `AD ${years[0]}` : `AD ${years[0]} to ${years[years.length - 1]}`) : null;

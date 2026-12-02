@@ -8,11 +8,11 @@
  * rules that hold them are checked, so none can quietly go.
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import fs from "node:fs";
 import path from "node:path";
 
-import GatedDownload from "@/components/GatedDownload";
+import DownloadButton from "@/components/DownloadButton";
 import { HelpForThisGuide } from "@/components/HelpForThisGuide";
 
 const SRC = path.resolve(__dirname, "..");
@@ -48,20 +48,12 @@ describe("controls of 44 px", () => {
     expect(cards).toContain("min-height:44px");
   });
 
-  it("makes a study guide's PDF buttons, and the email form behind them, 44 px tall", () => {
-    render(<GatedDownload href="/downloads/studyguides/x-leader.pdf" label="Leader's Guide (PDF)" source="test" />);
-    const button = screen.getByRole("button", { name: /Leader's Guide \(PDF\)/ });
-    expect(button.style.minHeight).toBe("44px");
-    // It still asks for an email first: only its size changed.
-    fireEvent.click(button);
-    expect(screen.getByLabelText("Email to receive the toolkit").style.minHeight).toBe("44px");
-    expect(screen.getByRole("button", { name: /Get the download/ }).style.minHeight).toBe("44px");
-  });
-
-  it("makes the unlocked download link 44 px tall too", () => {
-    window.localStorage.setItem("lw-toolkit-unlocked", "1");
-    render(<GatedDownload href="/downloads/studyguides/x-leader.pdf" label="Leader's Guide (PDF)" source="test" />);
-    expect(screen.getByRole("link", { name: /Leader's Guide \(PDF\)/ }).style.minHeight).toBe("44px");
+  it("makes a study guide's PDF buttons the site's own button, 44 px tall, with no email form in the way", () => {
+    render(<DownloadButton href="/downloads/studyguides/x-leader.pdf" label="Leader's Guide (PDF)" />);
+    const link = screen.getByRole("link", { name: /Leader's Guide \(PDF\)/ });
+    expect(link.className.split(" ")).toContain("btn");
+    expect(rule(css("index.css"), ".pg-action,.st-action,.btn")).toContain("min-height:48px");
+    expect(screen.queryByRole("textbox")).toBeNull();
   });
 
   it("makes a study guide's Find Help links 44 px tall", async () => {

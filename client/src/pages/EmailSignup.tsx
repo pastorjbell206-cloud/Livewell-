@@ -67,7 +67,7 @@ export default function EmailSignup() {
             The essays are open now
           </h2>
           <p style={{ fontFamily: "var(--B)", fontSize: "16px", color: "var(--ink-muted)", lineHeight: 1.7, maxWidth: "54ch", margin: "0 auto 32px" }}>
-            A short shelf of essays, grouped by subject, with three to start with.
+            Longer essays, grouped by subject, with one to start with.
             Read them at your own pace, no inbox required.
           </p>
           {/* One link, styled as the site's button (a button inside a link was two targets, the link 20px tall). */}

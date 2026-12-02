@@ -148,12 +148,11 @@ export default function Marriage() {
 
       {/* LEAD MAGNET — email-gated reading path */}
       <PillarLeadMagnet
-        kicker="Free Reading Path"
+        kicker="Reading Path"
         title="The Marriage Reading Path"
         blurb="Three studies from inside the room where marriages fall apart and come back together — the covenant under the marriage, the hardest word, and the wounds carried in. A short PDF to read with your spouse or alone."
         slug="marriage"
         downloadLabel="Get the reading path (PDF)"
-        source="reading-path-marriage"
       />
 
       {/* NEWSLETTER STRIP — real form, no silent failures */}

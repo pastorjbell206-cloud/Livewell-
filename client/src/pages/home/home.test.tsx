@@ -277,12 +277,16 @@ describe("Find on Home", () => {
   });
 });
 
-describe("the welcome film at the top of Home", () => {
-  it("comes first under the menu, loads only its poster, and starts inside the tap", () => {
+describe("the welcome film in Home's hero", () => {
+  it("follows the headline and Find, loads nothing until asked, and starts inside the tap", () => {
     const play = vi.spyOn(window.HTMLMediaElement.prototype, "play").mockImplementation(() => Promise.resolve());
     renderHome();
     const hero = document.querySelector(".home-hero")!;
-    expect(hero.firstElementChild?.classList.contains("home-film")).toBe(true);
+    // Words first (James, 2026-12-01): the film comes after Find in the page, so a phone and a keyboard reach it third.
+    const film = hero.querySelector(".home-film")!;
+    expect(hero.querySelector(".home-hero__title")!.compareDocumentPosition(film) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(hero.querySelector(".home-find")!.compareDocumentPosition(film) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(film.compareDocumentPosition(hero.querySelector(".hero-steps")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const video = hero.querySelector("video")!;
     expect(video.getAttribute("preload")).toBe("none");
     expect(video.controls).toBe(false);

@@ -1,10 +1,12 @@
 /**
  * Home: the front door, drawn as a gallery.
  *
- * The first screen is Plate I (the road), James's headline, the one sentence
- * that says what the site is for, and Find (one field: a passage or a
- * question), with tonight's family devotion under it. On a phone the plate
- * runs edge to edge above the headline. Then the eight disciplines as
+ * The first screen is words first (James, 2026-12-01): his headline, the one
+ * sentence that says what the site is for, and Find (one field: a passage or
+ * a question), with the one-minute welcome film smaller beside them and Plate
+ * I (the road) under the film. On a phone the film follows Find and the plate
+ * steps aside. Then the three steps, tonight's family devotion and the roads
+ * of /start. Then the eight disciplines as
  * picture cards with six more ways in beneath, the Bible films playing in
  * place, and the things a visitor can touch: a hard question asked straight,
  * the 66 books on one shelf, tonight at the table, and two thousand years of
@@ -54,8 +56,8 @@ import "./home/home.css";
  * The tonight line (pages/home/HomeTonight) reads the family year map with
  * its titles, the Advent calendar, and this device's progress for Continue:
  * about 45 kB that every route's entry script would otherwise carry. It loads
- * on its own, starting as this module runs on "/", into a slot at the foot of
- * the hero's text (index.css, .home-tonight--slot) that holds the room the
+ * on its own, starting as this module runs on "/", into a slot under the three
+ * steps (index.css, .home-tonight--slot) that holds the room the
  * line will take, so nothing moves when it arrives: the static shell writes
  * the line's words into its slot unseen, and this slot draws the same
  * (home/TonightSlot, read once here, before the app replaces the shell).
@@ -209,12 +211,12 @@ export default function Home() {
         structuredData={[getOrganizationSchema(), getWebSiteSchema()]}
       />
 
-      {/* THE WELCOME FILM, THEN THE HEADLINE, THE THREE STEPS, FIND, AND PLATE I.
-          Mirrored by the static hero in prerender-heads.mjs. */}
+      {/* THE HEADLINE, THE SENTENCE AND FIND; THE WELCOME FILM BESIDE THEM (UNDER THEM ON A PHONE)
+          WITH PLATE I; THEN THE THREE STEPS, TONIGHT AND THE ROADS. In this order in the markup, so a
+          phone and a keyboard meet them in it. Mirrored by the static hero in prerender-heads.mjs. */}
       <section className="home-hero">
-        {/* The first thing under the menu (James, 2026-11-27). */}
-        <HomeIntro />
         <div className="home-hero__inner">
+          {/* Words first (James, 2026-12-01). */}
           <div className="home-hero__words">
             <h1 className="home-hero__title">
               {headBefore}
@@ -223,17 +225,22 @@ export default function Home() {
             </h1>
             {/* What the site is for, in James's own sentence (the end of HOME_WHY). */}
             <p className="home-hero__line">{HOME_LINE}</p>
+            <HomeFind />
+          </div>
+          <div className="home-hero__side">
+            <HomeIntro />
+            <PlateFrame className="home-hero__art" ratio={null} number="Plate I" title="The road">
+              <RoadPlate />
+            </PlateFrame>
+          </div>
+          <div className="home-hero__more">
             {/* Know what you believe, why, and how to explain it: one room each. */}
             <HomeSteps />
-            <HomeFind />
             {/* Tonight's devotion, Continue, and the Advent line; empty when there is nothing to show. */}
             <Tonight />
             {/* The choices of /start, one chip each: five roads, and the doubter's and the pastor's page. */}
             <RoadChips />
           </div>
-          <PlateFrame className="home-hero__art" ratio={null} number="Plate I" title="The road">
-            <RoadPlate />
-          </PlateFrame>
         </div>
       </section>
 

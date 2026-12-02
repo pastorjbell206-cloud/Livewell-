@@ -85,27 +85,27 @@ afterEach(() => {
 });
 
 describe("/tracks", () => {
-  it("lists every track with who it is for and Start at session 1, and, with every road written, no list of what is coming", async () => {
+  it("lists every track as one card (who it is for, its name, how many sessions) that opens the track's page, and, with every road written, no list of what is coming", async () => {
     renderAt("/tracks");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Tracks");
-    const starts = await screen.findAllByRole("link", { name: "Start at session 1" });
-    // In the order of the roads on /start, and a book studied chapter by chapter after them.
-    const INDEX_TRACKS = JSON.parse(fs.readFileSync(path.join(PUBLIC, "tracks/index.json"), "utf8")).tracks as { slug: string }[];
-    expect(starts).toHaveLength(INDEX_TRACKS.length);
+    const INDEX_TRACKS = JSON.parse(fs.readFileSync(path.join(PUBLIC, "tracks/index.json"), "utf8")).tracks as { slug: string; title: string }[];
+    await screen.findByRole("link", { name: FILE.title });
+    const cards = Array.from(document.querySelectorAll(".tk-track h3 a")).map((a) => a.getAttribute("href"));
+    expect(cards).toEqual(INDEX_TRACKS.map((t) => `/tracks/${t.slug}`));
     // The tracks that grew from a road on /start come first, in the roads' order; the Academy's others follow.
-    expect(starts.slice(0, 5).map((a) => a.getAttribute("href"))).toEqual(["/tracks/skeptical/1", "/tracks/new-to-this/1", "/tracks/stepped-back/1", "/tracks/deeper/1", "/tracks/family/1"]);
-    expect(starts.map((a) => a.getAttribute("href"))).toContain("/tracks/mark/1");
+    expect(cards.slice(0, 5)).toEqual(["/tracks/skeptical", "/tracks/new-to-this", "/tracks/stepped-back", "/tracks/deeper", "/tracks/family"]);
+    expect(cards).toContain("/tracks/mark");
     for (const t of [FILE, SKEPTIC, STEPPED, DEEPER, FAMILY, MARK]) {
       const card = screen.getByRole("link", { name: t.title }).closest("li") as HTMLElement;
       expect(within(card).getByText(t.for)).toBeInTheDocument();
+      // One card, one link: the sessions, the leader's guide and "Start" are on the track's own page.
+      expect(within(card).getAllByRole("link")).toHaveLength(1);
     }
     expect(screen.getByRole("link", { name: FILE.title }).getAttribute("href")).toBe("/tracks/new-to-this");
     expect(screen.getAllByText(/^12 sessions, about 10 minutes each/).length).toBeGreaterThanOrEqual(5);
     expect(screen.getAllByText(/^16 sessions, about 15 minutes each/).length).toBeGreaterThanOrEqual(1);
-    // A leader's guide on the card of every track.
-    const guides = screen.getAllByRole("link", { name: "Leader's guide" }).map((a) => a.getAttribute("href"));
-    expect(guides).toEqual(INDEX_TRACKS.map((t) => `/tracks/${t.slug}/leader`));
-    expect(guides.slice(0, 5)).toEqual(["/tracks/skeptical/leader", "/tracks/new-to-this/leader", "/tracks/stepped-back/leader", "/tracks/deeper/leader", "/tracks/family/leader"]);
+    expect(screen.queryByRole("link", { name: "Leader's guide" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Start at session 1" })).toBeNull();
     expect(screen.queryByTestId("track-continue")).toBeNull();
 
     // Every road on /start has its track, so nothing is listed as coming.
@@ -120,7 +120,11 @@ describe("/tracks", () => {
     const line = screen.getByTestId("track-continue");
     expect(within(line).getByRole("link").getAttribute("href")).toBe("/tracks/new-to-this/3");
     expect(line).toHaveTextContent("session 3 of 12");
-    expect((await screen.findByRole("link", { name: "Continue at session 3" })).getAttribute("href")).toBe("/tracks/new-to-this/3");
+    // The track's own card says where the reader is, and still opens the track's page.
+    const card = (await screen.findByRole("link", { name: FILE.title })).closest("li") as HTMLElement;
+    expect(card).toHaveTextContent("You are on session 3.");
+    expect(card.querySelectorAll('.tk-bar li[data-state="done"]')).toHaveLength(2);
+    expect(within(card).getByRole("link").getAttribute("href")).toBe("/tracks/new-to-this");
   });
 
   it("says the list did not load, with a way to try again", async () => {
@@ -130,22 +134,15 @@ describe("/tracks", () => {
     expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
   });
 
-  it("is held, before it loads, with each track's description whole and at its card's size", () => {
-    // The prerendered list gave the description cut short, at 15px; the
-    // card's own, set larger when the page arrived, was the page's largest
-    // paint, counted after the app's code (Lighthouse on a phone, 2026-11-25).
+  it("is held, before it loads, with each track's description whole", () => {
+    // The prerendered list keeps every track's description whole, though the
+    // card itself now carries only the track's name, who it is for and its
+    // length (2026-12-02): nothing the static page says is cut.
     const ROOT = path.resolve(__dirname, "../../../..");
     const src = fs.readFileSync(path.join(ROOT, "scripts/prerender-heads.mjs"), "utf8");
     const listing = src.slice(src.indexOf('"/tracks": { label: "Tracks"'), src.indexOf('"/study/plans": {'));
     expect(listing).toContain("{ title: t.title, href: `/tracks/${t.slug}`, blurb: t.subtitle, dek: true }");
     expect(src).toContain('it.dek ? `<p class="pre-dek">${escapeHtml(it.blurb)}</p>`');
-    const rule = (css: string, selector: string) => css.slice(css.indexOf(`${selector}{`)).split("}")[0];
-    const held = rule(fs.readFileSync(path.join(ROOT, "client/src/index.css"), "utf8"), ".prerender-content .pre-dek");
-    const card = rule(fs.readFileSync(path.join(__dirname, "tracks.css"), "utf8"), ".tk-track__dek");
-    const px = (r: string) => Number(r.match(/font-size:(\d+(?:\.\d+)?)px/)?.[1]);
-    const lh = (r: string) => Number(r.match(/line-height:(\d+(?:\.\d+)?)/)?.[1]);
-    expect(px(held)).toBe(px(card));
-    expect(lh(held)).toBeGreaterThanOrEqual(lh(card));
   });
 });
 
@@ -413,7 +410,7 @@ describe("the way back", () => {
   it("does not show on the tracks' own pages", async () => {
     setReturn({ slug: "new-to-this", n: 2, total: 12, to: "/study/explorer/watch/why-jesus-died" });
     renderAt("/tracks");
-    await screen.findAllByRole("link", { name: "Start at session 1" });
+    await screen.findByRole("link", { name: FILE.title });
     expect(screen.queryByTestId("track-return")).toBeNull();
   });
 });

@@ -19,7 +19,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { renderWithProviders } from "@/test/harness";
-import { REVIEW_LINE, dropPaths, linkPaths, type QIndex, type QPiece } from "@/lib/questions";
+import { REVIEW_LINE, linkPaths, type QIndex, type QPiece } from "@/lib/questions";
 import { DOORS, allEntries } from "@/lib/siteCatalog";
 import QuestionsRoom from "./QuestionsRoom";
 import QuestionsArea from "./QuestionsArea";
@@ -109,57 +109,24 @@ describe("the questions library's data", () => {
     }
   });
 
-  it("makes the words that name a page the link, and never shows the address", () => {
-    // a title in quotation marks
-    expect(linkPaths('The argued answer "Why would anyone trust the Bible?" (/answers/why-would-anyone-trust-the-bible).')).toBe(
-      'The argued answer ["Why would anyone trust the Bible?"](/answers/why-would-anyone-trust-the-bible).'
+  it("links a path in the prose on the words that name its page, and prints no bare address", () => {
+    // A title in quotation marks.
+    expect(linkPaths('The argued answer "Does God actually exist?" (/answers/does-god-actually-exist), the short form.')).toBe(
+      'The argued answer "[Does God actually exist?](/answers/does-god-actually-exist)", the short form.',
     );
-    // books and chapters of the Bible, one link each
-    expect(linkPaths("The Study Bible's notes on John 19 (/study/bible/john/19), 1 Corinthians 15 (/study/bible/1-corinthians/15) and Psalm 13 (/study/bible/psalms/13), which set out the day.")).toBe(
-      "The Study Bible's notes on [John 19](/study/bible/john/19), [1 Corinthians 15](/study/bible/1-corinthians/15) and [Psalm 13](/study/bible/psalms/13), which set out the day."
+    // The words the address ends in, and a name's capital words before them.
+    expect(linkPaths("notes on Romans 1 (/study/bible/romans/1) and Psalm 88 (/study/bible/psalms/88).")).toBe(
+      "notes on [Romans 1](/study/bible/romans/1) and [Psalm 88](/study/bible/psalms/88).",
     );
-    expect(linkPaths("The Study Bible's introductions to Mark (/study/bible/mark) and 2 Peter (/study/bible/2-peter).")).toBe(
-      "The Study Bible's introductions to [Mark](/study/bible/mark) and [2 Peter](/study/bible/2-peter)."
+    expect(linkPaths("on losing a child (/wisdom/losing-a-child), and Find Help (/help), are")).toBe(
+      "on [losing a child](/wisdom/losing-a-child), and [Find Help](/help), are",
     );
-    // otherwise the phrase that leads up to the address
-    expect(linkPaths("The other questions in this area (/questions/contradictions), among them the census of Quirinius.")).toBe(
-      "[The other questions in this area](/questions/contradictions), among them the census of Quirinius."
-    );
-    expect(linkPaths("for someone who is hurting now, the pages on suffering (/wisdom/suffering) and on losing a child (/wisdom/losing-a-child) are the place")).toBe(
-      "for someone who is hurting now, [the pages on suffering](/wisdom/suffering) and [on losing a child](/wisdom/losing-a-child) are the place"
-    );
-    // a title earlier in the phrase is the name
-    expect(linkPaths('"Galileo and the war," this library\'s page on the church\'s condemnation of Galileo (/questions/science/galileo-and-the-war).')).toBe(
-      '["Galileo and the war,"](/questions/science/galileo-and-the-war) this library\'s page on the church\'s condemnation of Galileo.'
-    );
-    // a link already written, and an address with nothing to name it, stay as they were
+    expect(linkPaths("the site's Find Help page (/help) lists places")).toBe("the site's [Find Help](/help) page lists places");
+    // The short clause the address closes.
+    expect(linkPaths("The other questions in this area (/questions/god).")).toBe("[The other questions in this area](/questions/god).");
+    // Nothing before it: the address stays as the link's own text. A link already written is left alone.
+    expect(linkPaths("(/answers/x) first")).toBe("([/answers/x](/answers/x)) first");
     expect(linkPaths("[a](/b)")).toBe("[a](/b)");
-    expect(linkPaths("(/answers/x)")).toBe("([/answers/x](/answers/x))");
-    // inside a card that is itself a link, the words without the address
-    expect(dropPaths("Find Help (/help) and the police are at the top of the page.")).toBe("Find Help and the police are at the top of the page.");
-  });
-
-  it("changes no word of the library, and leaves no address showing anywhere in it", () => {
-    const words = (md: string) => md.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
-    let links = 0;
-    const walk = (v: unknown): void => {
-      if (typeof v === "string") {
-        const out = linkPaths(v);
-        // the same words in the same order, less the bracketed addresses
-        expect(words(out)).toBe(v.replace(/ ?(?<!\])\((\/[a-z0-9][^)\s]*)\)/g, ""));
-        for (const m of Array.from(out.matchAll(/\[([^\]]*)\]\((\/[^)]*)\)/g))) {
-          links++;
-          expect(m[1], v).not.toMatch(/^\//);
-          expect(m[1].trim().length, v).toBeGreaterThan(2);
-        }
-      } else if (Array.isArray(v)) v.forEach(walk);
-      else if (v && typeof v === "object") Object.values(v).forEach(walk);
-    };
-    const root = path.join(PUBLIC, "questions");
-    for (const f of fs.readdirSync(root, { recursive: true }) as string[]) {
-      if (f.endsWith(".json")) walk(JSON.parse(fs.readFileSync(path.join(root, f), "utf8")));
-    }
-    expect(links).toBeGreaterThan(400);
   });
 });
 

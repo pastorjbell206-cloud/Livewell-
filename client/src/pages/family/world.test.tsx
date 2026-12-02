@@ -198,7 +198,7 @@ describe("the after-the-vote devotions once live", () => {
     // Next stays inside the strand; the weekly set is not its neighbour.
     expect(
       screen.getByRole("link", {
-        name: "Next: Praying for Leaders We Did Not Choose",
+        name: /^Next devotion\s*Praying for Leaders We Did Not Choose$/,
       })
     ).toHaveAttribute("href", "/family/devotions/praying-for-leaders");
     expect(screen.queryByRole("link", { name: /^Before this/ })).toBeNull();

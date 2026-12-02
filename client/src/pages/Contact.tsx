@@ -30,7 +30,6 @@ export default function Contact() {
       <section aria-labelledby="contact-title" style={{ background: "var(--bone)", padding: `var(--s-4) ${gutter} var(--s-6)` }}>
         <div style={{ maxWidth: "var(--w-default)", margin: "0 auto" }} className="contact-grid">
           <div style={{ maxWidth: "44ch" }}>
-            <FollowRow style={{ margin: "0 0 var(--s-3)", paddingBottom: "var(--s-2)", borderBottom: "1px solid var(--border)" }} />
             <p style={p}>If it cannot wait, write to the address below.</p>
             <p style={p}>
               Email{" "}
@@ -51,13 +50,15 @@ export default function Contact() {
               <CrisisNote />
             </div>
           </div>
-          <div>
+          <div className="contact-grid__form">
             <ContactForm idPrefix="contact" />
           </div>
+          {/* The other ways to follow him come after the form: on a phone the reader who came to write reaches the form sooner. */}
+          <FollowRow style={{ maxWidth: "44ch", margin: 0, paddingTop: "var(--s-3)", borderTop: "1px solid var(--border)" }} />
         </div>
       </section>
 
-      <style>{`.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--s-5);align-items:start}@media (max-width:860px){.contact-grid{grid-template-columns:minmax(0,1fr)}}`}</style>
+      <style>{`.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--s-4) var(--s-5);align-items:start}.contact-grid__form{grid-column:2;grid-row:1 / span 2}@media (max-width:860px){.contact-grid{grid-template-columns:minmax(0,1fr)}.contact-grid__form{grid-column:auto;grid-row:auto}}`}</style>
     </Layout>
   );
 }

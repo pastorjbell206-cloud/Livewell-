@@ -1,10 +1,11 @@
 /**
- * PillarLeadMagnet — the email-gated reading-path offer on a pillar page.
- * A cream card with a kicker, title, one line of prose, and a GatedDownload
- * that reveals the curated reading-path PDF after an email capture. The PDF
- * curates real study guides that already ship; nothing here is invented.
+ * PillarLeadMagnet: the reading-path offer on a pillar page. A cream card
+ * with a kicker, title, one line of prose, and the reading path's PDF as a
+ * plain download (components/DownloadButton.tsx): no email asked, the same
+ * flow as every other download (James, 2026-12-01). The PDF curates real
+ * study guides that already ship; nothing here is invented.
  */
-import GatedDownload from "@/components/GatedDownload";
+import DownloadButton, { SuggestedGiftFor } from "@/components/DownloadButton";
 
 export default function PillarLeadMagnet({
   kicker,
@@ -12,7 +13,6 @@ export default function PillarLeadMagnet({
   blurb,
   slug,
   downloadLabel,
-  source,
 }: {
   kicker: string;
   title: string;
@@ -20,7 +20,6 @@ export default function PillarLeadMagnet({
   /** Reading-path slug under /downloads/reading-paths/<slug>.pdf */
   slug: string;
   downloadLabel: string;
-  source: string;
 }) {
   return (
     <section style={{ background: "var(--bone-warm)", padding: "64px 20px" }}>
@@ -45,12 +44,9 @@ export default function PillarLeadMagnet({
           {blurb}
         </p>
         <div style={{ display: "flex", justifyContent: "center" }}>
-          <GatedDownload
-            href={`/downloads/reading-paths/${slug}.pdf`}
-            label={downloadLabel}
-            source={source}
-          />
+          <DownloadButton href={`/downloads/reading-paths/${slug}.pdf`} label={downloadLabel} />
         </div>
+        <SuggestedGiftFor href={`/downloads/reading-paths/${slug}.pdf`} />
       </div>
     </section>
   );

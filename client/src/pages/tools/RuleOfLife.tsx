@@ -14,6 +14,7 @@ import { Link } from "wouter";
 import { Copy, Check, RotateCcw, Sunrise, BookOpen, Moon, Users, HandHeart, HeartPulse } from "lucide-react";
 import { copyToClipboard } from "@/lib/clipboard";
 import { isArrayOf, readStoredJSON, removeStoredJSON, writeStoredJSON } from "@/lib/storage";
+import PaperSizes from "@/components/PaperSizes";
 
 const wrap = { maxWidth: "var(--w-default)", margin: "0 auto" } as const;
 const eyebrow = { fontFamily: "var(--U)", fontSize: "12px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--mustard)" } as const;
@@ -330,9 +331,7 @@ export default function RuleOfLife() {
           </div>
           <p className="no-print" style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "var(--ink)", margin: "var(--s-3) 0 0" }}>
             Rather keep it on paper, in your Bible? Print a one-page rule of life:{" "}
-            <a href="/downloads/tools/rule-of-life-letter.pdf" style={{ color: "var(--mustard-text)", fontWeight: 600 }}>US Letter</a>
-            {" · "}
-            <a href="/downloads/tools/rule-of-life-a4.pdf" style={{ color: "var(--mustard-text)", fontWeight: 600 }}>A4</a> (PDF).
+            <PaperSizes base="/downloads/tools/rule-of-life" name="A rule of life on one page" /> (PDF).
           </p>
         </div>
       </section>

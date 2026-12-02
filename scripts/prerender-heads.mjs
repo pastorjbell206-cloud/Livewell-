@@ -1500,8 +1500,10 @@ const HOME_HERO_MARKER = /\s*<!--\s*prerender:home-hero[\s\S]*?-->/;
  * throttled mobile connection put LCP near four seconds against a 90-score
  * budget. Painting it from the HTML, inside the existing static shell, moves
  * the largest paint to the first paint. main.tsx waits for that paint to be
- * recorded before React replaces it (lib/static-hero.ts). The hero is the
- * headline, Find, and the empty frame Plate I fills; no photograph.
+ * recorded before React replaces it (lib/static-hero.ts). The hero is words
+ * first (James, 2026-12-01): the headline, the sentence and Find; beside them
+ * (under them on a phone) the welcome film's card and the empty frame Plate I
+ * fills; then the three steps, tonight's slot and the roads. No photograph.
  */
 function positioningString(name) {
   const src = fs.readFileSync(
@@ -1554,20 +1556,24 @@ function homeHeroHtml() {
               <nav class="home-roads" aria-labelledby="home-roads-label"><p id="home-roads-label" class="home-roads__label">Start where you are</p><ul class="home-roads__list">${chips}</ul></nav>`
     : "";
   return `
-        <section class="home-hero">${homeFilmHtml(esc)}
+        <section class="home-hero">
           <div class="home-hero__inner">
             <div class="home-hero__words">
               <h1 class="home-hero__title">${title}</h1>${line ? `
-              <p class="home-hero__line">${esc(line)}</p>` : ""}${homeStepsHtml(esc)}
+              <p class="home-hero__line">${esc(line)}</p>` : ""}
               <form role="search" class="home-find" action="/search" method="get" aria-label="${label}">
                 <div class="home-find__row">
                   <input class="home-find__input" type="search" name="q" autocomplete="off" placeholder="John 3:16, or your question" aria-label="${label}">
                   <button type="submit" class="home-find__go" aria-label="Find"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
                 </div>
               </form>
+            </div>
+            <div class="home-hero__side">${homeFilmHtml(esc)}
+              <figure class="lw-frame-fig home-hero__art"><div class="lw-frame"><div class="lw-frame__in"></div></div><figcaption class="lw-cap"><span>Plate I</span><span>The road</span></figcaption></figure>
+            </div>
+            <div class="home-hero__more">${homeStepsHtml(esc)}
               <div class="home-tonight home-tonight--slot" aria-hidden="true"></div>${roads}
             </div>
-            <figure class="lw-frame-fig home-hero__art"><div class="lw-frame"><div class="lw-frame__in"></div></div><figcaption class="lw-cap"><span>Plate I</span><span>The road</span></figcaption></figure>
           </div>
         </section>`;
 }
@@ -1582,7 +1588,7 @@ function filmLength(seconds) {
 }
 
 /**
- * The welcome film at the top of the static hero, as pages/home/HomeIntro.tsx
+ * The welcome film beside the static hero's words, as pages/home/HomeIntro.tsx
  * first draws it (the poster under its play button, the note, the words), from
  * client/src/data/site-intro.json, so the swap to React moves nothing. The
  * card before the film is type, not a picture: the hero carries no image
@@ -2882,23 +2888,8 @@ async function main() {
  * line; none of them is in the sitemap. A live page lists only live pages.
  */
 const QUESTIONS_REVIEW = "This page is being reviewed and is not yet published.";
-/**
- * The library's prose names a page and then its address in brackets,
- * "Find Help (/help)". The page makes the name the link and never shows the
- * address (linkPaths in client/src/lib/questions.ts). This static text has no
- * links in its prose, so here the address is left out and the words stand as
- * written; the description in the head gets the same.
- */
-const withoutPaths = (v) =>
-  typeof v === "string"
-    ? v.replace(/ ?(?<!\])\((\/[a-z0-9][^)\s]*)\)/g, "")
-    : Array.isArray(v)
-      ? v.map(withoutPaths)
-      : v && typeof v === "object"
-        ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, withoutPaths(x)]))
-        : v;
 function prerenderQuestions(template) {
-  const q = withoutPaths(loadQuestions(REPO_ROOT));
+  const q = loadQuestions(REPO_ROOT);
   if (!q.areas.length) return 0;
   let n = 0;
   const review = (pending) => (pending ? `<p class="pre-subtitle">${escapeHtml(QUESTIONS_REVIEW)}</p>` : "");

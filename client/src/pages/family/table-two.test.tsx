@@ -162,11 +162,14 @@ describe("/family, part two", () => {
   });
 });
 
+/** The list's own headings: every H2 but the next step at the foot of the page (AlsoIn). */
+const themeHeads = () => screen.getAllByRole("heading", { level: 2 }).filter((h) => h.id !== "lw-also-title");
+
 describe("the library by strand and theme", () => {
   it("sets the Foundations out by theme, each under its own heading, in the library's order", async () => {
     renderAt("/family/devotions");
     expect(await screen.findByRole("button", { name: "Foundations · 72" })).toHaveAttribute("aria-pressed", "true");
-    const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    const headings = themeHeads().map((h) => h.textContent);
     expect(headings).toEqual(INDEX.groups!.map((g) => g.label));
     const story = screen.getByRole("list", { name: "The big story" });
     expect(within(story).getAllByRole("link")).toHaveLength(INDEX.groups!.find((g) => g.key === "story")!.count);
@@ -178,18 +181,18 @@ describe("the library by strand and theme", () => {
     const select = await screen.findByRole("combobox", { name: "Theme" });
     fireEvent.change(select, { target: { value: "feelings" } });
     await waitFor(() => expect(window.location.search).toBe("?theme=feelings"));
-    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["Hard days and big feelings"]);
+    expect(themeHeads().map((h) => h.textContent)).toEqual(["Hard days and big feelings"]);
     expect(screen.getByRole("link", { name: /When the Lights Go Out/ })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /What Love Was Willing to Do/ })).toBeNull();
     fireEvent.change(select, { target: { value: "" } });
     await waitFor(() => expect(window.location.search).toBe(""));
-    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(INDEX.groups!.length);
+    expect(themeHeads()).toHaveLength(INDEX.groups!.length);
   });
 
   it("opens the theme a link names, and ignores one it does not know", async () => {
     renderAt("/family/devotions?theme=story");
     expect(await screen.findByRole("heading", { level: 2, name: "The big story" })).toBeInTheDocument();
-    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(1);
+    expect(themeHeads()).toHaveLength(1);
   });
 
   it("keeps the daily sets as their own tabs, without a theme", async () => {

@@ -12,6 +12,7 @@ import { Link } from "wouter";
 import { ArrowRight, BookOpen, CircleHelp, Compass, Eye, Footprints, Languages, Link2, Lock } from "lucide-react";
 
 import Layout from "@/components/Layout";
+import AlsoIn from "@/components/art/AlsoIn";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
 import SectionHead from "@/components/art/SectionHead";
@@ -109,6 +110,7 @@ export default function HowToStudy() {
           </p>
         </div>
       </section>
+      <AlsoIn path="/study/how-to-study" tone="bone" />
     </Layout>
   );
 }

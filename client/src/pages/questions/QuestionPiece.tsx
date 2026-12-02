@@ -23,7 +23,7 @@ import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
 import { LoadFailed } from "@/components/LoadFailed";
 import { SCRIPTURE_BOOKS } from "@/lib/scripture-ref";
-import { QUESTIONS_ROOM, areaHref, dropPaths, fetchQuestionPiece, fetchQuestionsIndex, pieceHref, sectionId, visiblePieces, type QPiece, type QSection } from "@/lib/questions";
+import { QUESTIONS_ROOM, areaHref, fetchQuestionPiece, fetchQuestionsIndex, pieceHref, sectionId, visiblePieces, type QPiece, type QSection } from "@/lib/questions";
 import { QMd, ReviewLine, Waiting, useQFile } from "./parts";
 import "./questions.css";
 
@@ -106,7 +106,7 @@ export default function QuestionPiece() {
 
   return (
     <Layout>
-      {p && <SEOMeta title={p.question} description={dropPaths(p.shortAnswer)} url={`${SITE}${pieceHref(area, slug)}`} type="article" noindex={pending} />}
+      {p && <SEOMeta title={p.question} description={p.shortAnswer} url={`${SITE}${pieceHref(area, slug)}`} type="article" noindex={pending} />}
       <Waiting when={!failed && !p} />
       <PageHead door={entry?.title ?? "The case for the faith"} doorHref={entry ? areaHref(area) : QUESTIONS_ROOM} title={listed?.question ?? "Opening the question…"} width="var(--w-read)" />
       {listed && pending && <ReviewLine width="var(--w-read)" />}

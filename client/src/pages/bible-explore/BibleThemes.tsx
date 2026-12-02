@@ -14,6 +14,7 @@ import { Link } from "wouter";
 
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
+import AlsoIn from "@/components/art/AlsoIn";
 import InnerHead from "@/components/art/InnerHead";
 import { LoadFailed } from "@/components/LoadFailed";
 import { fetchThemes, nameList, type ExploreBook, type Theme, type ThemesData } from "@/lib/bibleExplore";
@@ -170,6 +171,7 @@ export default function BibleThemes() {
       )}
       {data === null && <LoadFailed what="The themes" onRetry={retry} backHref="/study" backLabel="Back to Study the Bible" />}
       {data && <ThemesView data={data} />}
+      {data && <AlsoIn path="/study/themes" />}
     </Layout>
   );
 }
