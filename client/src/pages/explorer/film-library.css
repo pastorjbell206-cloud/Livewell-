@@ -27,6 +27,9 @@
 
 .fl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s-2); }
 .fl-chips--length { margin-top: 10px; }
+/* "Films on John": the book filter, named, with its way out. */
+.fl-book { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: var(--s-2) 0 0; }
+.fl-book .fl-chip { gap: 8px; }
 .fl-chip {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
   font-family: var(--U); font-size: 15px; font-weight: 500; line-height: 1.2; color: var(--ink);

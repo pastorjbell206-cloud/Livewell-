@@ -115,6 +115,8 @@ export interface FilmFilter {
   series: SeriesId | null;
   length: LengthId | null;
   q: string;
+  /** A book of the Bible, by its slug ("john"): only the films on that book (lib/bookFilms.ts). */
+  book?: string | null;
 }
 
 export const NO_FILTER: FilmFilter = { series: null, length: null, q: "" };
@@ -124,10 +126,13 @@ export function readFilter(search: string): FilmFilter {
   const p = new URLSearchParams(search);
   const series = p.get("series");
   const length = p.get("length");
+  const book = p.get("book");
   return {
     series: series && SERIES_BY_ID.has(series as SeriesId) ? (series as SeriesId) : null,
     length: length && LENGTH_IDS.has(length) ? (length as LengthId) : null,
     q: (p.get("q") ?? "").slice(0, 80),
+    // only when the address names one, so a filter without a book is the three fields it always was
+    ...(book && /^[a-z0-9-]{1,40}$/.test(book) ? { book } : {}),
   };
 }
 
@@ -136,6 +141,7 @@ export const LIBRARY_PATH = "/study/films";
 /** The library's address with a filter on. */
 export function libraryHref(filter: Partial<FilmFilter> = {}): string {
   const p = new URLSearchParams();
+  if (filter.book) p.set("book", filter.book);
   if (filter.series) p.set("series", filter.series);
   if (filter.length) p.set("length", filter.length);
   if (filter.q?.trim()) p.set("q", filter.q.trim());
@@ -143,7 +149,7 @@ export function libraryHref(filter: Partial<FilmFilter> = {}): string {
   return s ? `${LIBRARY_PATH}?${s}` : LIBRARY_PATH;
 }
 
-export const isFiltered = (f: FilmFilter): boolean => Boolean(f.series || f.length || f.q.trim());
+export const isFiltered = (f: FilmFilter): boolean => Boolean(f.series || f.length || f.q.trim() || f.book);
 
 /* ── Search: titles at once, spoken words once they have loaded ──────── */
 
@@ -178,11 +184,15 @@ export interface FilmHit {
 /**
  * The films a filter leaves, in library order (series by series). A search
  * matches every word typed, in the title or in one spoken line; titles first.
+ *
+ * `onBook` is the list of films on the filter's book (lib/bookFilms.ts), in
+ * its own order, the book's own film first; while it has not arrived
+ * (undefined) or the book has none, a book filter leaves nothing.
  */
-export function findFilms(filter: FilmFilter, words?: FilmWords | null): FilmHit[] {
-  const pool = (filter.series ? filmsIn(filter.series) : FILM_SERIES.flatMap((s) => filmsIn(s.id))).filter(
-    (f) => !filter.length || lengthOf(f.seconds) === filter.length,
-  );
+export function findFilms(filter: FilmFilter, words?: FilmWords | null, onBook?: string[] | null): FilmHit[] {
+  const inSeries = filter.series ? filmsIn(filter.series) : FILM_SERIES.flatMap((s) => filmsIn(s.id));
+  const from = filter.book ? (onBook ?? []).map((slug) => inSeries.find((f) => f.slug === slug)).filter((f): f is FilmCard => Boolean(f)) : inSeries;
+  const pool = from.filter((f) => !filter.length || lengthOf(f.seconds) === filter.length);
   const terms = plain(filter.q).split(" ").filter(Boolean);
   if (!terms.length) return pool.map((film) => ({ film }));
   const has = (text: string) => {

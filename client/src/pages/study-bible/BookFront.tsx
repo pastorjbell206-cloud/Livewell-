@@ -14,7 +14,7 @@
  */
 import { useId, useState, type ReactNode } from "react";
 import { Link } from "wouter";
-import { ChevronDown, ListTree } from "lucide-react";
+import { ArrowRight, ChevronDown, Clapperboard, ListTree } from "lucide-react";
 
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
@@ -34,6 +34,7 @@ import { Band, H2, H3, Pill, Prose, RelatedList, kicker, useLoad } from "./share
 import BookGlance from "./BookGlance";
 import BookTeaching, { teachingContents } from "./BookTeaching";
 import FilmsHere from "@/components/FilmsHere";
+import { loadBookFilms } from "@/lib/bookFilms";
 import { fetchBookMeta } from "./bookFacts";
 import "../home/home.css";
 import "./bible.css";
@@ -93,6 +94,9 @@ export default function BookFront({ books, book }: { books: BibleBook[]; book: B
     fetchCatalogue().then((c) => spreadKinds(itemsForPassage(c.items, book.slug), 8)),
   );
   const { data: doctrines } = useLoad("doctrines", fetchDoctrines);
+  // The narrated films on this book (lib/bookFilms.ts: read from the passage index, never typed here).
+  const { data: filmsBy } = useLoad("book-films", loadBookFilms);
+  const onBook = filmsBy?.[book.slug]?.films.length ?? 0;
   const titles = index?.titles[book.slug] ?? [];
   const testament = book.testament === "OT" ? "The Old Testament" : "The New Testament";
   const teaching = intro?.teaching;
@@ -100,6 +104,7 @@ export default function BookFront({ books, book }: { books: BibleBook[]; book: B
   // The page's parts in the order they are drawn below, each named by its own heading.
   const parts = [
     { id: "glance", h: `${book.name} at a glance` },
+    ...(onBook > 0 ? [{ id: "bk-films", h: `Films on ${book.name}` }] : []),
     ...(teaching
       ? [{ id: "learn", h: `${book.name}, taught from the start` }, ...teachingContents(teaching)]
       : intro
@@ -168,6 +173,19 @@ export default function BookFront({ books, book }: { books: BibleBook[]; book: B
           screen. */}
       <div className="home-wrap" style={{ paddingInline: "var(--gutter)" }}>
         <FilmsHere path={`/study/bible/${book.slug}`} />
+        {/* "Films on John": one line into the film library, with this book chosen (/study/films?book=john). */}
+        {onBook > 0 && (
+          <p className="bk-films bk-anchor no-print" id="bk-films">
+            <Link href={`/study/films?book=${book.slug}`}>
+              <Clapperboard aria-hidden="true" size={22} strokeWidth={1.75} />
+              <span className="bk-films__name">Films on {book.name}</span>
+              <span className="bk-films__line">
+                {onBook === 1 ? "1 short film" : `${onBook} short films`} in the film library, each with its words written under it
+              </span>
+              <ArrowRight aria-hidden="true" size={18} strokeWidth={1.75} className="bk-films__go" />
+            </Link>
+          </p>
+        )}
       </div>
 
       {intro && teaching && <BookTeaching book={book} teaching={teaching} />}

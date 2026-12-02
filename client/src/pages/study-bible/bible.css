@@ -116,6 +116,14 @@
 .bk-toc__list{list-style:none;margin:0;padding:0 var(--s-3) var(--s-2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s-5)}
 .bk-toc__list a{display:flex;align-items:center;min-height:44px;padding:6px 0;border-top:1px solid var(--border);font-family:var(--U);font-size:15px;line-height:1.35;color:var(--ink);text-decoration:none}
 .bk-toc__list a:hover,.bk-toc__list a:focus-visible{text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:3px}
+/* "Films on John": one line into the film library. */
+.bk-films{margin:var(--s-4) 0}
+.bk-films a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 14px;min-height:64px;padding:12px var(--s-3);border:1.5px solid var(--art-ink);background:var(--card);color:var(--ink);text-decoration:none;background-image:none;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.bk-films a:hover,.bk-films a:focus-visible{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--art-clay)}
+.bk-films a>svg:first-child{grid-row:1 / span 2}
+.bk-films__name{font-family:var(--F);font-size:22px;line-height:1.15}
+.bk-films__line{grid-column:2;font-family:var(--U);font-size:14px;line-height:1.45;color:var(--ink-muted)}
+.bk-films__go{grid-column:3;grid-row:1 / span 2}
 .bk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4) var(--s-5)}
 .bk-anchor{scroll-margin-top:90px}
 .bk-themes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
@@ -180,7 +188,8 @@
   .bk-toc__list{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
-  .bg-part,.bk-tiles a,.bk-more summary svg,.bk-toc__chev{transition:none}
+  .bg-part,.bk-tiles a,.bk-more summary svg,.bk-toc__chev,.bk-films a{transition:none}
+  .bk-films a:hover,.bk-films a:focus-visible{transform:none}
   .bg-part:hover,.bg-part[aria-pressed="true"]{transform:none}
 }
 
