@@ -20,6 +20,10 @@
  *       series' films in watching order
  *   client/src/data/narrated-film-count.json  how many films are live, for
  *       the site catalogue (client/src/lib/siteCatalog.ts)
+ *   client/src/data/narrated-film-heads.json  each film's name and length and
+ *       each series' films in order, nothing else (small; a page holds the
+ *       film block's exact place with it while the film's own script loads,
+ *       so nothing jumps: components/NarratedFilmFrame.tsx)
  *
  * No page holds a typed list: components/NarratedFilm.tsx reads these files.
  *
@@ -144,11 +148,18 @@ const library = {
   films: cards,
 };
 
+// What a page needs to hold the film block's place before the film's own script arrives.
+const heads = {
+  films: Object.fromEntries(cards.map((c) => [c.slug, c.care ? [c.title, c.seconds, 1] : [c.title, c.seconds]])),
+  series: library.series.map((s) => [s.id, s.name, s.films]),
+};
+
 const out = [
   ["client/src/data/narrated-films.json", JSON.stringify({ films }, null, 2) + "\n"],
   ["client/src/data/narrated-film-pages.json", JSON.stringify(pages, null, 2) + "\n"],
   ["client/src/data/narrated-film-library.json", JSON.stringify(library, null, 1) + "\n"],
   ["client/src/data/narrated-film-count.json", JSON.stringify({ films: films.length }) + "\n"],
+  ["client/src/data/narrated-film-heads.json", JSON.stringify(heads) + "\n"],
 ];
 let stale = 0;
 for (const [file, text] of out) {

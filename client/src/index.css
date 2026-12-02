@@ -1223,6 +1223,12 @@ footer{background:var(--charcoal);color:var(--bone);padding:60px 0 40px}
 @media (hover: hover) { .sb-verse:hover { background: var(--bone-warm); } }
 .sb-dot { display: inline-block; width: 5px; height: 5px; margin-left: 3px; border-radius: 50%; background: currentColor; vertical-align: middle; }
 .sb-text--poetry .sb-verse { display: block; position: relative; padding-left: 2.2em; margin: 0 0 0.55em; line-height: 1.7; }
+/* A verse's number is 24px, as small as the type asks. Under a finger its
+   hit area is 44px square, centred on the number, and nothing looks different. */
+.sb-num { position: relative; }
+@media (pointer: coarse) {
+  .sb-num::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+}
 .sb-text--poetry .sb-num { position: absolute; left: 0; top: 0.35em; }
 .sb-text--poetry .sb-line { display: block; padding-left: 1.2em; text-indent: -1.2em; }
 .sb-text--poetry .sb-line + .sb-line { padding-left: 2.6em; }
@@ -2166,7 +2172,7 @@ html.dark{--mark-a:#4A3C0E;--mark-b:#343B26;--mark-c:#22333C;--mark-line:#6A6252
 .sb-aa[aria-expanded="true"]{border-color:var(--ink)}
 .sb-sizerow{margin-top:8px}
 .sb-hint{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;padding:0 0 0 12px;border-left:2px solid var(--mustard);font-family:var(--U);font-size:13.5px;line-height:1.5;color:var(--ink-muted)}
-.sb-hint button:not(.sb-hint__x){border:0;padding:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:3px;cursor:pointer;min-height:24px}
+.sb-hint button:not(.sb-hint__x){border:0;padding:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:3px;cursor:pointer;min-height:44px}
 .sb-hint__x{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:var(--ink-muted);cursor:pointer}
 @media (max-width:420px){.sb-walkbtn{padding:0 14px}.sb-switch button{min-width:64px;padding:0 14px}}
 
@@ -2206,10 +2212,24 @@ html.dark{--mark-a:#4A3C0E;--mark-b:#343B26;--mark-c:#22333C;--mark-line:#6A6252
 .sb-tabs [role="tab"]{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--ink);font-family:var(--U);font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 .sb-tabs [role="tab"][aria-selected="true"]{border-bottom-color:var(--ink)}
 .sb-tabs [role="tab"][data-empty]{color:var(--ink-muted);font-weight:500}
-.sb-tabs__n{font-size:11.5px;font-weight:600;color:var(--ink-muted)}
+.sb-tabs__n{margin-left:3px;font-size:11.5px;font-weight:600;color:var(--ink-muted)}
 .sb-tabpanel{padding-top:12px}
-aside .sb-tabs{margin-left:calc(var(--s-4) * -1);margin-right:calc(var(--s-4) * -1);padding:0 var(--s-4)}
-.sb-panel .sb-tabs{margin-left:calc(var(--s-3) * -1);margin-right:calc(var(--s-3) * -1);padding:0 var(--s-3)}
+/* The four tabs always fit: a long name breaks onto a second line inside its
+   tab ("Cross-" / "references") before any name is cut off at the edge. */
+.sb-tabs [role="tab"]{flex:0 1 auto;white-space:normal;text-align:left;line-height:1.15;padding:4px 8px}
+.sb-tabs [role="tab"]:first-child{padding-left:0}
+/* Copy, the highlights and the note. Beside the text: the copy buttons, then
+   the highlights under them. On a phone: one row. */
+.sb-acts__copy{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.sb-panel .sb-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.sb-panel .sb-acts__copy{flex-wrap:nowrap;gap:6px;margin:0}
+.sb-panel .sb-marks{display:contents}
+.sb-panel .sb-marks__row{gap:6px}
+.sb-panel .sb-marks__colors{margin-right:0}
+.sb-panel .sb-marks__edit,.sb-panel .sb-marks__note,.sb-panel .sb-marks__alert{flex:1 0 100%;margin-top:2px}
+.sb-panel .sb-tabs{margin-top:8px}
+aside .sb-tabs{margin-left:calc(var(--s-4) * -1);margin-right:calc(var(--s-4) * -1);padding:0 0 0 var(--s-4)}
+.sb-panel .sb-tabs{margin-left:calc(var(--s-3) * -1);margin-right:calc(var(--s-3) * -1);padding:0 0 0 var(--s-3)}
 
 .sb-mynotes{margin:var(--s-4) 0 0;max-width:68ch;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--card)}
 .sb-mynotes summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;cursor:pointer;list-style:none;font-family:var(--F);font-size:1.3rem;color:var(--ink)}

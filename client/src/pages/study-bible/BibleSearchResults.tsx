@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 
 import { chapterHref, fetchBooks, type BibleBook } from "@/lib/bible";
-import { highlightParts, loadBibleCorpus, searchCorpus, searchWordsOf, type BibleHit, type BibleSearchResult } from "@/lib/bible-search";
+import { highlightParts, loadBibleCorpus, mendBibleQuery, searchCorpus, searchWordsOf, type BibleHit, type BibleSearchResult } from "@/lib/bible-search";
 import { kicker, quietLink } from "@/pages/study-bible/shared";
 
 type Loaded = { books: BibleBook[]; corpus: Awaited<ReturnType<typeof loadBibleCorpus>> };
@@ -21,7 +21,7 @@ export const bibleSearchHref = (q: string) => `/study/bible/search?q=${encodeURI
  * Searches the Bible's words for `query`. Nothing loads until a query is
  * worth searching; `result` is null until the words have arrived.
  */
-export function useBibleSearch(query: string): { books: BibleBook[] | null; result: BibleSearchResult | null; loading: boolean; failed: boolean; retry: () => void } {
+export function useBibleSearch(query: string, { mend = false }: { /** Mend a misspelling when the words as typed are in no verse. */ mend?: boolean } = {}): { books: BibleBook[] | null; result: BibleSearchResult | null; /** The words searched instead, when a spelling was mended. */ mended: string | null; loading: boolean; failed: boolean; retry: () => void } {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [failed, setFailed] = useState(false);
   const [nonce, setNonce] = useState(0);
@@ -36,10 +36,19 @@ export function useBibleSearch(query: string): { books: BibleBook[] | null; resu
     return () => { stale = true; };
   }, [wanted, loaded, nonce]);
 
-  const result = useMemo(() => (loaded && wanted ? searchCorpus(loaded.corpus, query) : null), [loaded, wanted, query]);
+  const found = useMemo(() => {
+    if (!loaded || !wanted) return { result: null, mended: null };
+    const result = searchCorpus(loaded.corpus, query);
+    if (result.hits.length || !mend) return { result, mended: null };
+    const mended = mendBibleQuery(loaded.corpus, query);
+    const again = mended ? searchCorpus(loaded.corpus, mended) : null;
+    return again?.hits.length ? { result: again, mended } : { result, mended: null };
+  }, [loaded, wanted, query, mend]);
+  const { result, mended } = found;
   return {
     books: loaded?.books ?? null,
     result,
+    mended,
     loading: wanted && !loaded && !failed,
     failed: wanted && !loaded && failed,
     retry: () => { setFailed(false); setNonce((n) => n + 1); },

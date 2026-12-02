@@ -126,7 +126,7 @@ export default function HistoryEssay() {
         )}
         {data && place && inCourse && (
           <nav className="hx-place" aria-label="Your place in the course">
-            <strong>Essay {place.entry.course} of {place.total} in the course</strong>
+            <strong>Lesson {place.entry.course} of {place.total} in the course</strong>
             {place.prev && <Link href={`/theology/history/${place.prev.slug}`}>← Previous</Link>}
             {place.next && <Link href={`/theology/history/${place.next.slug}`}>Next →</Link>}
           </nav>
@@ -135,7 +135,7 @@ export default function HistoryEssay() {
           <nav className="hx-place" aria-label="Where this essay sits">
             <strong>One of the longer essays, for going deeper.</strong>
             {place.alongside.map((e) => (
-              <Link key={e.slug} href={`/theology/history/${e.slug}`}>Essay {e.course}: {e.title}</Link>
+              <Link key={e.slug} href={`/theology/history/${e.slug}`}>Lesson {e.course}: {e.title}</Link>
             ))}
           </nav>
         )}
@@ -176,14 +176,14 @@ export default function HistoryEssay() {
         <section style={{ background: "var(--bone-warm)", padding: "var(--s-5) var(--gutter)", borderTop: "1px solid var(--border)" }}>
           <div style={wrap}>
             <p style={{ fontFamily: "var(--U)", fontSize: "14px", fontWeight: 500, color: "var(--ink-muted)", margin: "0 0 var(--s-3)" }}>
-              That was essay {place.entry.course} of {place.total} in the church history course.
+              That was lesson {place.entry.course} of {place.total} in the church history course.
             </p>
-            <nav className="hx-turn" aria-label="Previous and next essay">
+            <nav className="hx-turn" aria-label="Previous and next lesson">
               {place.prev ? (
-                <Link href={`/theology/history/${place.prev.slug}`}><span>← Previous · Essay {place.prev.course}</span><b>{place.prev.title}</b></Link>
+                <Link href={`/theology/history/${place.prev.slug}`}><span>← Previous · Lesson {place.prev.course}</span><b>{place.prev.title}</b></Link>
               ) : <span aria-hidden />}
               {place.next && (
-                <Link href={`/theology/history/${place.next.slug}`} className="is-next"><span>Next · Essay {place.next.course} →</span><b>{place.next.title}</b></Link>
+                <Link href={`/theology/history/${place.next.slug}`} className="is-next"><span>Next · Lesson {place.next.course} →</span><b>{place.next.title}</b></Link>
               )}
             </nav>
           </div>
@@ -193,11 +193,11 @@ export default function HistoryEssay() {
         <section style={{ background: "var(--bone-warm)", padding: "var(--s-5) var(--gutter)", borderTop: "1px solid var(--border)" }}>
           <div style={wrap}>
             <p style={{ fontFamily: "var(--U)", fontSize: "14px", fontWeight: 500, color: "var(--ink-muted)", margin: "0 0 var(--s-3)" }}>
-              This is one of the longer essays. The course covers the same years in {place.alongside.length === 1 ? "this essay" : "these essays"}.
+              This is one of the longer essays. The course covers the same years in {place.alongside.length === 1 ? "this lesson" : "these lessons"}.
             </p>
-            <nav className="hx-turn" aria-label="The course essays for these years">
+            <nav className="hx-turn" aria-label="The course lessons for these years">
               {place.alongside.map((e) => (
-                <Link key={e.slug} href={`/theology/history/${e.slug}`}><span>Essay {e.course} of {place.total}</span><b>{e.title}</b></Link>
+                <Link key={e.slug} href={`/theology/history/${e.slug}`}><span>Lesson {e.course} of {place.total}</span><b>{e.title}</b></Link>
               ))}
             </nav>
           </div>

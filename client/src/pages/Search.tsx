@@ -9,7 +9,7 @@ import { Search as SearchIcon } from "lucide-react";
 
 import { LIBRARY_SOURCES, type LibrarySource } from "@/lib/catalog";
 import { ESSAY_OVERRIDES } from "@/lib/essayOverrides.generated";
-import { essayDate, isPublicEssay } from "@/lib/shelf";
+import { cleanExcerpt, essayDate, isPublicEssay } from "@/lib/shelf";
 import {
   crisisTopicsFor,
   essayEntries,
@@ -26,6 +26,7 @@ import { DOORS, EVERYTHING_ENTRY, HELP_ENTRY, START_LINK, type CatalogEntry } fr
 import { ICONS } from "@/lib/siteIcons";
 import { trailFor } from "@/lib/pagePlace";
 import { findEntries, type Found } from "@/lib/searchMend";
+import "./search.css";
 
 /**
  * search-index.json files the site's hub pages and films under "Main Pages",
@@ -91,6 +92,27 @@ async function fetchEntries(url: string, read: (data: unknown) => SearchEntry[])
 }
 
 const fetchLibrarySource = (source: LibrarySource) => fetchEntries(source.url, (data) => libraryEntries(source, data));
+
+/** One result, whatever found it: where it sits, its name, and a line about it. */
+function ResultCard({ href, label, title, blurb }: { href: string; label: string; title: string; blurb: string }) {
+  return (
+    <Link href={href} className="block p-4 border hover:shadow-md transition-shadow" style={{ borderColor: "var(--border)", backgroundColor: "var(--bone)" }}>
+      {label && (
+        <p className="text-xs font-ui mb-2 uppercase tracking-wider" style={{ color: "var(--mustard-text)" }}>
+          {label}
+        </p>
+      )}
+      <h3 className="font-display font-medium leading-tight mb-2" style={{ color: "var(--ink)" }}>
+        {title}
+      </h3>
+      {blurb && (
+        <p className="text-sm line-clamp-2" style={{ color: "var(--ink-muted)" }}>
+          {blurb}
+        </p>
+      )}
+    </Link>
+  );
+}
 
 export default function SearchPage() {
   // A deep link (/search?q=Genesis 1, from the Study Bible) opens on its query.
@@ -223,26 +245,31 @@ export default function SearchPage() {
     }
   };
 
-  const getResultIcon = (type: string) => {
-    switch (type) {
-      case "article":
-        return "📄";
-      case "resource":
-        return "";
-      case "book":
-        return "";
-      default:
-        return "🔍";
-    }
-  };
+  // What kind of thing a row from the database is, said the way the site says it.
+  const KIND: Record<string, string> = { article: "Essays", resource: "Resources", book: "Books" };
+  const visibleHrefs = new Set(visibleLibraryMatches.map((e) => e.href));
+  // One list: a page the libraries already found is not listed a second time.
+  // They wait for the libraries, which lead the list: shown first, they were pushed down the moment the libraries loaded.
+  const moreResults = libraryLoaded ? results.filter((r) => !visibleHrefs.has(getResultLink(r))) : [];
+  const siteFound = visibleLibraryMatches.length > 0 || moreResults.length > 0;
+  // The verses that hold the words typed. They take seconds to arrive the
+  // first time (the Bible's words are a large download), so they sit under
+  // the pages already on screen and move nothing: above them, their arrival
+  // pushed a list the reader had started on down by a screen (shift 0.68).
+  // Only when the site itself has no page do they come first.
+  const verses = bibleQuery && crisisTopics.length === 0 && libraryLoaded && (
+    <Suspense fallback={null}>
+      <BibleMatchesPreview query={bibleQuery} />
+    </Suspense>
+  );
 
   return (
     <Layout>
       <SEOMeta title="Search" description="Search the essays, libraries, tools, and books on LiveWell." />
-      <InnerHead path="/search" title="Search LiveWell" plate="lens" />
+      <InnerHead path="/search" title="Search LiveWell" plate="lens" className="sr-head" />
 
       {/* FIRST: the search box. */}
-      <section className="home-sec home-sec--dark lw-band-tight" aria-labelledby="search-box-title">
+      <section className="sr-band home-sec home-sec--dark lw-band-tight" aria-labelledby="search-box-title">
         <div className="home-wrap">
           <h2 id="search-box-title" className="sr-only">
             Search the site
@@ -269,7 +296,7 @@ export default function SearchPage() {
         </div>
       </section>
 
-      <div className="container px-4 py-16 max-w-4xl mx-auto">
+      <div className="sr-results container px-4 max-w-4xl mx-auto">
 
         {/* Results */}
         <div>
@@ -317,18 +344,12 @@ export default function SearchPage() {
                   </Link>
                 </div>
               )}
-              {/* The verses that hold these words, ahead of pages about them. A
-                  reader who typed their own danger gets the help above, and no
-                  list of verses that happen to share its words. */}
-              {bibleQuery && crisisTopics.length === 0 && (
-                <Suspense fallback={null}>
-                  <BibleMatchesPreview query={bibleQuery} />
-                </Suspense>
-              )}
+              {/* No page on the site holds these words: the verses that do come first. */}
+              {!siteFound && verses}
               {/* Library results from the static JSON manifests */}
-              {visibleLibraryMatches.length > 0 && (
+              {siteFound && (
                 <div className="mb-12">
-                  {(found.mended || found.nearest) && (
+                  {visibleLibraryMatches.length > 0 && (found.mended || found.nearest) && (
                     <p role="status" className="text-base mb-6" style={{ color: "var(--ink)" }}>
                       {found.nearest
                         ? `No page holds every word of "${query.trim()}". These are the closest.`
@@ -343,39 +364,12 @@ export default function SearchPage() {
                   </p>
                   <div className="space-y-4">
                     {visibleLibraryMatches.map((entry, i) => (
-                      <Link
-                        // Several entries share a page (the catechism's questions), so the place in the list keys them.
-                        key={`library-${i}-${entry.href}`}
-                        href={entry.href}
-                        className="block p-4 border hover:shadow-md transition-shadow"
-                        style={{
-                          borderColor: "var(--border)",
-                          backgroundColor: "var(--bone)",
-                        }}
-                      >
-                        {resultLabel(entry) && (
-                          <p
-                            className="text-xs font-ui mb-2 uppercase tracking-wider"
-                            style={{ color: "var(--mustard-text)" }}
-                          >
-                            {resultLabel(entry)}
-                          </p>
-                        )}
-                        <h3
-                          className="font-display font-medium leading-tight mb-2"
-                          style={{ color: "var(--ink)" }}
-                        >
-                          {entry.title}
-                        </h3>
-                        {entry.blurb && (
-                          <p
-                            className="text-sm line-clamp-2"
-                            style={{ color: "var(--ink-muted)" }}
-                          >
-                            {entry.blurb}
-                          </p>
-                        )}
-                      </Link>
+                      // Several entries share a page (the catechism's questions), so the place in the list keys them.
+                      <ResultCard key={`library-${i}-${entry.href}`} href={entry.href} label={resultLabel(entry)} title={entry.title} blurb={entry.blurb} />
+                    ))}
+                    {/* The essays and resources the database holds, in the same list and the same dress. */}
+                    {moreResults.map((result) => (
+                      <ResultCard key={`${result.type}-${result.id}`} href={getResultLink(result)} label={cleanExcerpt(result.category) || KIND[result.type] || ""} title={cleanExcerpt(result.title)} blurb={cleanExcerpt(result.excerpt)} />
                     ))}
                   </div>
                   {truncatedLibraries.length > 0 && (
@@ -396,9 +390,12 @@ export default function SearchPage() {
               )}
 
               {isLoading ? (
-                <div className="text-center py-12" style={{ color: "var(--ink-muted)" }}>
-                  <p className="text-lg">Searching…</p>
-                </div>
+                // With pages already listed, the essays join the list when they arrive; nothing is announced over them.
+                siteFound ? null : (
+                  <div className="text-center py-12" style={{ color: "var(--ink-muted)" }}>
+                    <p className="text-lg">Searching…</p>
+                  </div>
+                )
               ) : results.length === 0 ? (
                 visibleLibraryMatches.length === 0 && !passage ? (
                   isError ? (
@@ -430,55 +427,8 @@ export default function SearchPage() {
                   </div>
                   )
                 ) : null
-              ) : (
-            <div>
-              <p role="status" className="text-sm font-ui mb-6" style={{ color: "var(--ink-muted)" }}>
-                Found {results.length} result{results.length !== 1 ? "s" : ""}
-              </p>
-
-              <div className="space-y-4">
-                {results.map((result) => (
-                  <Link
-                    key={`${result.type}-${result.id}`}
-                    href={getResultLink(result)}
-                    className="block p-4 border hover:shadow-md transition-shadow"
-                    style={{
-                      borderColor: "var(--border)",
-                      backgroundColor: "var(--bone)",
-                    }}
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="text-2xl">{getResultIcon(result.type)}</div>
-                      <div className="flex-1">
-                        <h3
-                          className="font-display font-medium leading-tight mb-2"
-                          style={{ color: "var(--ink)" }}
-                        >
-                          {result.title}
-                        </h3>
-                        {result.excerpt && (
-                          <p
-                            className="text-sm line-clamp-2"
-                            style={{ color: "var(--ink-muted)" }}
-                          >
-                            {result.excerpt}
-                          </p>
-                        )}
-                        {result.category && (
-                          <p
-                            className="text-xs font-ui mt-2 uppercase tracking-wider"
-                            style={{ color: "var(--mustard-text)" }}
-                          >
-                            {result.category}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-              )}
+              ) : null}
+              {siteFound && verses}
             </>
           )}
         </div>

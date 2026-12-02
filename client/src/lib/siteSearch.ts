@@ -161,13 +161,30 @@ export function crisisTopicsFor(query: string): CrisisTopic[] {
   return ["suicide", ...topics.filter((t) => t !== "suicide")];
 }
 
+/**
+ * A track's session ("Did Jesus exist? (session 3)") is a way through other
+ * pages: it has its own short teaching and then opens a page the site already
+ * has, and its summary names that page. So it matches whatever that page
+ * matches, and two sessions stood above the answer itself for "did jesus
+ * exist". A session never leads a page found by its own title, and two
+ * sessions are enough for one search (the track itself and "See all in
+ * Tracks" hold the rest).
+ */
+const SESSION_CAP = 2;
+const isSession = (item: Searchable) => item.sourceLabel === "Tracks" && /\(session \d+\)$/.test(item.title);
+/** Every word of the search is in the title (scoreEntry: 10 to start, 50 or more for the title). */
+const FOUND_BY_TITLE = 60;
+
 /** The matching items, best first (stable for equal scores). */
 export function rankEntries<T extends Searchable>(items: T[], q: string): T[] {
-  return items
+  const ranked = items
     .map((item, i) => ({ item, i, score: scoreEntry(item, q) }))
     .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score || a.i - b.i)
-    .map((x) => x.item);
+    .sort((a, b) => b.score - a.score || a.i - b.i);
+  const kept = new Set(ranked.filter((x) => isSession(x.item)).slice(0, SESSION_CAP));
+  const named = ranked.filter((x) => !isSession(x.item) && x.score >= FOUND_BY_TITLE);
+  const rest = ranked.filter((x) => kept.has(x) || (!isSession(x.item) && x.score < FOUND_BY_TITLE));
+  return [...named, ...rest].map((x) => x.item);
 }
 
 // ── the sources ──────────────────────────────────────────────────────────────
