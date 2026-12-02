@@ -38,8 +38,8 @@ export default function Academy() {
   return (
     <Layout>
       <SEOMeta
-        title="The LiveWell Academy: Learn the Bible from the Beginning"
-        description="A free Bible academy in five levels: from first opening the Bible, to understanding it whole, to knowing what Christians believe and why, and explaining it to others. Unaccredited certificates."
+        title="Free Bible Academy: Learn the Bible Step by Step | LiveWell"
+        description="A free Bible academy in five levels, from first opening the Bible to knowing what Christians believe and why, and explaining it to others. Unaccredited."
         url="https://www.livewellbyjamesbell.co/academy"
       />
       <div className="tk-page ac-page">

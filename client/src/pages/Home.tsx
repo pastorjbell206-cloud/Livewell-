@@ -204,7 +204,7 @@ export default function Home() {
   return (
     <Layout>
       <SEOMeta
-        title="Study the Bible, Church History, Family Devotions | LiveWell"
+        title="LiveWell: Know What You Believe, and Why | James Bell"
         description={META_DESCRIPTION}
         url="https://www.livewellbyjamesbell.co"
         type="website"

@@ -258,8 +258,8 @@ export default function Downloads() {
   return (
     <Layout>
       <SEOMeta
-        title="Free Printable Bible Study Guides and PDFs"
-        description="Every printable in one place, free: study guides, Find Help guides and worksheets, plan booklets, Bible reading plans, workbooks, and Scripture cards."
+        title="Printable Bible Study Guides and PDFs"
+        description="Every printable in one place: study guides, Find Help guides and worksheets, plan booklets, Bible reading plans, workbooks, and Scripture cards."
         url="https://www.livewellbyjamesbell.co/downloads"
       />
 

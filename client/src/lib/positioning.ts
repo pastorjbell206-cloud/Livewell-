@@ -25,7 +25,7 @@ export const PRIMARY_SUBHEAD_SHORT =
   "For believers trying to follow Jesus in a culture that no longer shares Christian assumptions. Essays on theology, culture, family, and the American church, helping readers reconstruct a deeper historical faith and learn to live well in post-Christian America.";
 
 export const META_DESCRIPTION =
-  "Know what you believe, understand why, and learn to live it well: a free Study Bible with notes on every chapter, church history, family devotions, and honest answers.";
+  "Know what you believe and why: a free Study Bible with notes on every chapter, church history, family devotions, and honest answers to hard questions.";
 
 /*
  * The home page hero. James chose the two paragraphs below on 2026-10-14

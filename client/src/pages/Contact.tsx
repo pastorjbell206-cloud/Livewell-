@@ -20,7 +20,7 @@ export default function Contact() {
   return (
     <Layout>
       <SEOMeta
-        title="Contact James Bell"
+        title="Contact James Bell | LiveWell"
         description="Write to James Bell. A message sent here is saved for him to read, and his address is on the page. To ask him to speak or preach, see the speaking page."
         url="https://www.livewellbyjamesbell.co/contact"
       />

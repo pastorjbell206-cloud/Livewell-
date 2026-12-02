@@ -59,7 +59,7 @@ const FALLBACK_DESC =
 const STATIC_PAGES = [
   {
     path: "",
-    title: "Study the Bible, Church History, Family Devotions | LiveWell",
+    title: "LiveWell: Know What You Believe, and Why | James Bell",
     // The same description the home page's SEOMeta declares.
     description: positioningString("META_DESCRIPTION") || FALLBACK_DESC,
     type: "website",
@@ -67,7 +67,7 @@ const STATIC_PAGES = [
   },
   {
     path: "/about",
-    title: "About James Bell",
+    title: "About James Bell: Pastor, Writer, Former Atheist | LiveWell",
     description: "Who James Bell is and why he writes: his story in his own words, the church he pastors, and how to reach him.",
     type: "profile",
     // Its own share card, so a link to About unfurls as About (lazy: ogImageUrl is declared below).
@@ -76,21 +76,21 @@ const STATIC_PAGES = [
   },
   {
     path: "/writing",
-    title: "Essays by James Bell",
+    title: "Essays by James Bell | LiveWell",
     description: "A short shelf of essays by James Bell on the church after Christendom, the long history of the faith, and reading the Bible in its world.",
     type: "website",
     get image() { return ogImageUrl("Essays by James Bell", "LiveWell"); },
   },
   {
     path: "/books",
-    title: "Books by James Bell",
-    description: "The books James Bell wrote himself: A Higher Allegiance, Blind Spots, and Believe. Each is a free ebook to download.",
+    title: "Books by James Bell | LiveWell",
+    description: "The books James Bell wrote himself: A Higher Allegiance, Blind Spots, and Believe. Each is an ebook to download, as a PDF and an EPUB.",
     type: "website",
     get image() { return ogImageUrl("Books by James Bell", "LiveWell"); },
   },
   {
     path: "/connect",
-    title: "Find James Bell: Substack, Facebook, Essays, and Contact",
+    title: "Find James Bell: Substack, Facebook and Contact | LiveWell",
     description: "Everything James Bell does, on one page: LiveWell, ENDS, his Substack, his Facebook, his books, speaking, and contact.",
     type: "website",
     // Its own share card: the address James puts in his Facebook and Substack profiles.
@@ -1808,6 +1808,7 @@ function shellBeforeRoot(html) {
  * crawlers, its introduction or study notes and (for a chapter) the Berean
  * Standard Bible text as plain HTML. The client replaces #root on mount.
  */
+let CHAPTER_HEAD = null;
 function prerenderStudyBible(template) {
   const BIBLE = path.join(REPO_ROOT, "client/public/bible");
   const read = (rel) => { try { return JSON.parse(fs.readFileSync(path.join(BIBLE, rel), "utf8")); } catch { return null; } };
@@ -1902,8 +1903,9 @@ function prerenderStudyBible(template) {
       ].join("\n");
       emit(
         `/study/bible/${b.slug}/${c}`,
-        note ? `${chName(b)} ${c} Study Notes \u2013 ${note.title}` : `${chName(b)} ${c} Study Notes, Hebrew and Greek`,
-        note ? trim(note.summary) : `${chName(b)} ${c} with study notes, cross-references, and the ${lang} beneath every word.`,
+        // One rule with the page (client/src/lib/chapterHead.ts): within 60 characters, and no ellipsis.
+        CHAPTER_HEAD.chapterSearchTitle(chName(b), c, note?.title),
+        CHAPTER_HEAD.chapterSearchDescription(chName(b), c, note, lang),
         [root, { name: b.name, path: `/study/bible/${b.slug}` }, { name: `${chName(b)} ${c}`, path: `/study/bible/${b.slug}/${c}` }],
         body,
         "article"
@@ -2595,6 +2597,7 @@ async function main() {
 
   wrote += prerenderQuestions(template);
 
+  CHAPTER_HEAD = await loadTs("client/src/lib/chapterHead.ts");
   const studyBible = prerenderStudyBible(template);
   wrote += studyBible;
   console.log(`[prerender] wrote ${studyBible} Study Bible pages (books, chapters, acts, doctrines)`);

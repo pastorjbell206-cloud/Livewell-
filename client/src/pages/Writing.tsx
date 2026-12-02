@@ -254,7 +254,7 @@ export default function Writing() {
   return (
     <Layout>
       <SEOMeta
-        title={filtering ? `${heading}: Essays` : "Essays by James Bell"}
+        title={filtering ? `${heading}: Essays` : "Essays by James Bell | LiveWell"}
         description={
           filtering
             ? intro
