@@ -2015,6 +2015,8 @@ html{-webkit-tap-highlight-color:transparent}
   .pc-page>:not(.pc-reading){display:none !important}
   .pc-reading{background:none !important;padding:0 !important}
 }
+/* Quotes (pages/tools/QuoteLibrary.tsx): on a phone the filters do not follow the reader down the list. */
+@media (max-width:640px){.ql-filters{position:static!important}}
 /* Memorize Scripture (pages/tools/ScriptureMemory.tsx). */
 .sm-sec{background:var(--bone);padding:var(--s-5) var(--gutter)}
 .sm-sec--warm{background:var(--bone-warm)}
