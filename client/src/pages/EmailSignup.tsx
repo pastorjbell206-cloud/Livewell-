@@ -51,6 +51,7 @@ export default function EmailSignup() {
       <section style={{ background: "var(--bone)", padding: "72px var(--gutter)" }}>
         <div style={{ maxWidth: 640, margin: "0 auto" }}>
           <SegmentedSignup
+            headingLevel={2}
             title="Subscribe on Substack"
             description="Pick the line closest to where you stand. It tells James who is reading, and everyone gets the same essays."
           />

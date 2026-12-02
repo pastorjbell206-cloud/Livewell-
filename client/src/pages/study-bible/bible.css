@@ -23,6 +23,8 @@
 .bc-case{padding:20px 22px 6px}
 .bc-test + .bc-test{margin-top:6px}
 .bc-shelf{display:flex;align-items:flex-end;gap:10px;height:200px;padding:0 3px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+/* Each book on the shelf is at least 44px tall to tap; sixty-six cannot each be 44px wide on a phone, so Previous book and Next book (44px) and a drag along the shelf choose one too. */
+.bc .hs-spine{min-height:44px}
 .bc-bay{display:flex;align-items:flex-end;gap:2px;height:100%;flex-basis:0;min-width:0;position:relative}
 .bc-bay + .bc-bay::before{content:"";position:absolute;left:-6px;bottom:0;height:62%;border-left:1.5px solid var(--art-ink);opacity:.55}
 .bc-shelf.is-filtered .hs-spine:not(.is-kind){opacity:.2}

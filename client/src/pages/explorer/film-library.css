@@ -158,5 +158,6 @@
 .rw__words p { font-family: var(--font-reading); font-size: var(--fs-read); line-height: var(--lh-read); color: var(--ink); margin: 0 0 1.1em; }
 .rw__words blockquote { margin: 0 0 1.1em; padding: 2px 0 2px var(--s-2); border-left: 3px solid var(--mustard); }
 .rw__words blockquote p { margin-bottom: 6px; font-style: italic; }
-.rw__words blockquote footer { font-family: var(--U); font-size: 13px; color: var(--ink-muted); }
+/* A quotation's own footer (its reference and time), not the site footer: index.css's bare footer{} rule gave it a charcoal box, and its muted words read at 2.3:1 on it (the audit of 2026-12-02). */
+.rw__words blockquote footer { font-family: var(--U); font-size: 13px; color: var(--ink-muted); background: none; padding: 0; }
 .rw__all { margin: var(--s-3) 0 0; }

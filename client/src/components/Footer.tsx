@@ -97,6 +97,9 @@ export default function Footer() {
             </p>
           )}
         </div>
+        {/* The doors' headings are h3s; this names the footer above them, so a
+            page whose own content ends at its h1 (/contact) still steps h1, h2, h3. */}
+        <h2 className="sr-only">LiveWell</h2>
         <div style={{ display: "grid", gridTemplateColumns: phone ? "1fr" : "repeat(auto-fit, minmax(min(140px, 100%), 1fr))", gap: phone ? 0 : "clamp(20px, 3vw, 32px)", marginBottom: "36px" }}>
           {DOORS.map((door) => {
             const links = [door.page, ...door.rooms];
