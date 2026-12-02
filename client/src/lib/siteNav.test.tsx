@@ -319,8 +319,12 @@ describe("the home page", () => {
     // The hero's picture is the drawn plate, never a photograph; the film's card is type.
     expect(document.querySelector(".home-hero img")).toBeNull();
     expect(document.querySelector(".home-hero svg.lw-plate")).not.toBeNull();
-    // The welcome film is the first thing in the hero, under the menu (James, 2026-11-27).
-    expect(document.querySelector(".home-hero")?.firstElementChild?.classList.contains("home-film")).toBe(true);
+    // Words first (James, 2026-12-01): the headline, the sentence and Find, then the welcome film, then the steps.
+    const follows = (a: string, b: string) => !!(document.querySelector(a)!.compareDocumentPosition(document.querySelector(b)!) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(Array.from(document.querySelector(".home-hero__inner")!.children).map((c) => c.className)).toEqual(["home-hero__words", "home-hero__side", "home-hero__more"]);
+    expect(follows(".home-hero__line", ".home-find")).toBe(true);
+    expect(follows(".home-find", ".home-film")).toBe(true);
+    expect(follows(".home-film", ".hero-steps")).toBe(true);
     // Three steps under the headline, each a room of the catalogue by its own name.
     const steps = Array.from(document.querySelectorAll(".hero-steps a"));
     expect(steps.map((a) => a.querySelector(".hero-step__t")?.textContent)).toEqual([
@@ -365,6 +369,11 @@ describe("the home page", () => {
     for (const cls of ["home-film", "home-film__play", "home-film__card", "home-film__title", "home-film__pill", "home-film__note", "hero-steps", "hero-step"]) {
       expect(hero, cls).toContain(`class="${cls}"`);
     }
+    // ...in Home's order: the words (headline, sentence, Find), the side (film, Plate I), then the steps and the rest.
+    const tpl = hero.slice(hero.indexOf('<section class="home-hero">'), hero.indexOf("</section>"));
+    const at = ['class="home-hero__words"', 'class="home-hero__title"', 'class="home-hero__line"', 'class="home-find"', 'class="home-hero__side"', "homeFilmHtml(esc)", 'home-hero__art"', 'class="home-hero__more"', "homeStepsHtml(esc)", "home-tonight--slot"].map((m) => tpl.indexOf(m));
+    expect(at.every((i) => i > -1), at.join()).toBe(true);
+    expect(at).toEqual([...at].sort((a, b) => a - b));
   });
 });
 
