@@ -37,6 +37,22 @@ export const CHANNELS: Channel[] = [
     live: true,
   },
   {
+    id: "livewell-facebook",
+    label: "LiveWell on Facebook",
+    blurb: "The LiveWell Page: an essay at noon and a short Bible film every evening.",
+    // The Page James created on 2026-12-01; he asked for it in the footer that day.
+    url: "https://www.facebook.com/livewellbyjamesbell",
+    live: true,
+  },
+  {
+    id: "youtube",
+    label: "YouTube",
+    blurb: "The LiveWell films: the Bible's big story, what Christians believe, and hard questions answered.",
+    // The LiveWell channel (handle set 2026-11-26), read on 2026-12-01.
+    url: "https://www.youtube.com/@livewellbyjamesbell",
+    live: true,
+  },
+  {
     id: "ends",
     label: "ENDS (Ends of the Earth Initiative)",
     blurb: "James founded it. It trains local shepherds, sends them out, and helps the churches they plant do the same.",
@@ -67,7 +83,7 @@ export interface FollowLink {
 
 /**
  * The "Follow James" row (components/FollowRow.tsx), in order: Substack,
- * Facebook, RSS. A channel joins the row only with a real https address.
+ * Facebook, LiveWell on Facebook, YouTube, RSS. A channel joins the row only with a real https address.
  * Links only: nothing from Facebook or Substack is
  * imported or embedded on this site.
  */
@@ -80,6 +96,8 @@ export function followLinks(): FollowLink[] {
   return [
     ...pick("substack", "Substack"),
     ...pick("facebook", "Facebook"),
+    ...pick("livewell-facebook", "LiveWell on Facebook"),
+    ...pick("youtube", "YouTube"),
     { id: "rss", label: "RSS", href: RSS_PATH, external: false },
   ];
 }
