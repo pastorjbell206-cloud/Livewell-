@@ -194,14 +194,13 @@ export default function SkepticTrack() {
           </Link>
         </div>
       </section>
-      {/* LEAD MAGNET — email-gated reading path */}
+      {/* The reading list, a plain download */}
       <PillarLeadMagnet
-        kicker="Free reading list"
+        kicker="Reading list"
         title="The Skeptic's Reading List"
         blurb="Four studies, in the order I'd hand them to the version of me that was an atheist — the questions worth asking, the resurrection, the whole story, the ancient creed underneath it. A short PDF, no conversion bait."
         slug="skeptic"
         downloadLabel="Download the reading list (PDF)"
-        source="reading-path-skeptic"
       />
 
       {/* NEWSLETTER — skeptic-specific */}

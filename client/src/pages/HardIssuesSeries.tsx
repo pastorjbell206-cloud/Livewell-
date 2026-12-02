@@ -13,7 +13,11 @@ import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import { SITE_URL } from "@/lib/site";
-import { Download } from "lucide-react";
+import { Link } from "wouter";
+import { FreeEbookButtons } from "@/components/FreeEbookButtons";
+import { SuggestedGiftFor } from "@/components/DownloadButton";
+import { useGivingOpen } from "@/lib/downloadGift";
+import SupportNote from "@/components/SupportNote";
 import { BOOKLETS, HELD_BOOKLETS, type Booklet } from "@/data/booklets";
 
 const ELDERSHIP = BOOKLETS.filter((b) => b.group === "eldership");
@@ -26,7 +30,7 @@ const hardIssuesSchema = {
   "@type": "ItemList",
   name: "The Hard Issues Series",
   description:
-    "Free booklets for church leaders on deacons, church government and leading a church through change.",
+    "Booklets for church leaders on elders, deacons, church government and leading a church through change.",
   url: `${SITE_URL}/resources/hard-issues-series`,
   numberOfItems: BOOKLETS.length,
   itemListElement: BOOKLETS.map((b, i) => ({
@@ -45,30 +49,6 @@ const eyebrow: React.CSSProperties = {
   letterSpacing: "0.18em",
   color: "var(--mustard-text)",
 };
-
-function DownloadLink({ href, label }: { href: string; label: string }) {
-  return (
-    <a
-      href={href}
-      download
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        gap: "8px",
-        fontFamily: "var(--U)",
-        fontSize: "13px",
-        fontWeight: 600,
-        color: "var(--ink)",
-        textDecoration: "none",
-        borderBottom: "1px solid var(--mustard)",
-        paddingBottom: "2px",
-      }}
-    >
-      <Download size={14} aria-hidden />
-      {label}
-    </a>
-  );
-}
 
 function BookletCard({ b }: { b: Booklet }) {
   return (
@@ -103,9 +83,10 @@ function BookletCard({ b }: { b: Booklet }) {
         <p style={{ fontFamily: "var(--B)", fontSize: "15px", lineHeight: 1.65, color: "var(--ink)", margin: "0 0 20px", maxWidth: "56ch" }}>
           {b.note}
         </p>
-        <div style={{ display: "flex", gap: "24px", flexWrap: "wrap", alignItems: "center" }}>
-          <DownloadLink href={b.pdf} label="Download PDF" />
-          <DownloadLink href={b.epub} label="Download EPUB" />
+        {b.pages ? <p className="bk-meta">{b.pages} pages · PDF and EPUB</p> : null}
+        <SuggestedGiftFor href={b.pdf} />
+        <div style={{ marginTop: "var(--s-2)" }}>
+          <FreeEbookButtons title={b.title} pdf={b.pdf} epub={b.epub} size="sm" />
         </div>
       </div>
     </article>
@@ -129,22 +110,27 @@ function BookletGroup({ label, heading, booklets }: { label: string; heading: st
 }
 
 export default function HardIssuesSeries() {
+  const giving = useGivingOpen();
   return (
     <Layout>
       <SEOMeta
-        title="Free Booklets on Elders and Church Government"
-        description="Free booklets for elders and church leaders on choosing deacons, church government, and bringing a major change to a church. PDF and EPUB."
+        title="Booklets on Elders and Church Government"
+        description="Short booklets for elders and church leaders on what elders are for, choosing elders and deacons, church government, and bringing a major change to a church. PDF and EPUB."
         image={`${SITE_URL}/covers/${BOOKLETS[0].slug}.jpg`}
         url={`${SITE_URL}/resources/hard-issues-series`}
         structuredData={hardIssuesSchema}
       />
 
-      <InnerHead path="/resources/hard-issues-series" title="Free booklets for elders and church leaders" line="The Hard Issues Series." plate="books">
+      <InnerHead path="/resources/hard-issues-series" title={giving ? "Booklets for elders and church leaders" : "Free booklets for elders and church leaders"} line="The Hard Issues Series." plate="books">
         <p className="pg-head__lede">Booklets for the men who carry the weight of leading a church.</p>
         <p className="pg-head__lede">
-          Most of the damage in a church's leadership is done long before the crisis, in the quiet years when nobody decided how deacons are chosen, who makes which decision, or how a hard change gets brought to the people. These booklets are about that work: choosing deacons, building a structure that serves the church, and making a major change without losing people along the way.
+          Most of the damage in a church's leadership is done long before the crisis, in the quiet years when nobody decided how elders and deacons are chosen, who makes which decision, or how a hard change gets brought to the people. These booklets are about that work: what elders are for and how to find them, what to do when they disagree, choosing deacons, building a structure that serves the church, and making a major change without losing people along the way.
         </p>
-        <p className="pg-head__lede">Every one of these is free, as a PDF and as an EPUB. Nothing here asks you for an email address or a gift.</p>
+        <p className="pg-head__lede">
+          {giving
+            ? "Each one is a PDF and an EPUB. A download carries a suggested gift, which you can change or skip."
+            : "Every one of these is free, as a PDF and as an EPUB. Nothing here asks you for an email address."}
+        </p>
         {HELD_BOOKLETS.length > 0 && (
           <p className="pg-head__lede">The booklets on eldership and two on leading change are off this page for now while their files are corrected.</p>
         )}
@@ -155,7 +141,7 @@ export default function HardIssuesSeries() {
         <div style={{ maxWidth: "var(--w-content)", margin: "0 auto" }}>
           <div style={eyebrow}>The Collection</div>
           <h2 style={{ fontFamily: "var(--F)", fontSize: "clamp(26px, 3.4vw, 34px)", fontWeight: 400, letterSpacing: "-0.02em", color: "var(--ink)", margin: "10px 0 8px" }}>
-            All free, as a PDF and as an EPUB.
+            {giving ? "Each as a PDF and an EPUB." : "All free, as a PDF and as an EPUB."}
           </h2>
           <div style={{ width: "36px", height: "2px", background: "var(--mustard)", marginBottom: "var(--s-5)" }} />
 
@@ -176,6 +162,12 @@ export default function HardIssuesSeries() {
               />
             </div>
           )}
+
+          <SupportNote facts>
+            <Link href="/downloads" className="btn--text">
+              Every download
+            </Link>
+          </SupportNote>
         </div>
       </section>
 

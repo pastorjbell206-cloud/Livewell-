@@ -1114,6 +1114,20 @@ const PAGE_BODIES = {
         `<h1>Bible films</h1>`,
         `<p class="pre-subtitle">${escapeHtml(`${d.films.length} short films on the Bible's story, its books, what Christians believe and the questions people ask. Search them, or choose a series. Every word is written under each film.`)}</p>`,
         ...d.series.map(series).filter(Boolean),
+        // The two series that are not narrated films (scripts/build-shorts.mjs): the films remade from
+        // James's essays and sermons, each on its own watch page, and the one-minute answers, each on its question page.
+        ...(() => {
+          const r = readJsonSafe("client/src/data/remakes.json")?.remakes ?? [];
+          const sh = readJsonSafe("client/src/data/shorts.json");
+          const out = [];
+          if (r.length) out.push(`<h2>From James's essays and sermons</h2>\n<ul>\n${r.map((f) => `<li><a href="/study/films/watch/${f.slug}">${escapeHtml(f.title)}</a> (${mins(f.seconds)})</li>`).join("\n")}\n</ul>`);
+          if (sh?.shorts?.length)
+            out.push(
+              `<h2>One-minute answers</h2>`,
+              ...sh.areas.map((a) => `<h3>${escapeHtml(a.title)}</h3>\n<ul>\n${sh.shorts.filter((x) => x.page.split("/")[2] === a.slug).map((x) => `<li><a href="${x.page}">${escapeHtml(x.hookTitle)}</a></li>`).join("\n")}\n</ul>`),
+            );
+          return out;
+        })(),
       ]),
     };
   },
@@ -2480,6 +2494,43 @@ async function main() {
       n++;
     }
     console.log(`[prerender] wrote ${n} Bible Explorer moving pictures`);
+  }
+
+  // A page per film remade from James's essays, sermons and book
+  // (/study/films/watch/:slug, pages/explorer/RemakeWatch.tsx). The head is
+  // the page's own SEOMeta, built from the same data
+  // (client/src/data/remakes.json, written by scripts/build-shorts.mjs); the
+  // body is every word the film speaks, by section.
+  {
+    const d = readJsonSafe("client/src/data/remakes.json");
+    const words = readJsonSafe("client/src/data/remake-words.json") || {};
+    const said = (n) => [Math.floor(n / 60), n % 60].map((v, i) => (v ? `${v} ${i ? "second" : "minute"}${v === 1 ? "" : "s"}` : "")).filter(Boolean).join(" ");
+    const from = (f) => (f.source.kind === "book" ? `From the book ${f.page?.title ?? f.source.name}` : f.source.kind === "post" ? `From a Facebook post of ${f.source.name}` : `From the ${f.source.kind} “${f.source.name}”`);
+    let n = 0;
+    for (const f of d?.remakes || []) {
+      const route = `/study/films/watch/${f.slug}`;
+      const head = buildHead({
+        title: `${f.title}: A Film`,
+        description: `${from(f)}, in James Bell's own words: a film of ${said(f.seconds)}, with every word written under it.`,
+        url: `${SITE_URL}${route}`,
+        image: `${d.host}/${f.slug}-poster.jpg`,
+        type: "article",
+        schemas: [breadcrumbSchema([{ name: "Home", path: "" }, { name: "Bible films", path: "/study/films" }, { name: f.title, path: route }])],
+      });
+      const line = (l) => (l.ref ? `<blockquote>${escapeHtml(l.text)} <strong>${escapeHtml(l.ref)}</strong></blockquote>` : `<p>${escapeHtml(l.text)}</p>`);
+      const body = article([
+        `<p class="pre-eyebrow"><a href="/study/films?series=remakes">From James's essays and sermons</a></p>`,
+        `<h1>${escapeHtml(f.title)}</h1>`,
+        `<p class="pre-subtitle">${escapeHtml(`${from(f)}. ${said(f.seconds)}.`)}</p>`,
+        f.page ? `<p><a href="${escapeHtml(f.page.href)}">${escapeHtml(f.page.title)}</a></p>` : "",
+        ...(words[f.slug] || []).map((sct) => sec(sct.title, sct.lines.map(line).join("\n"))),
+        `<p><a href="/study/films">Every film</a></p>`,
+      ]);
+      writeRoute(template, { path: route }, head, body);
+      wrote++;
+      n++;
+    }
+    console.log(`[prerender] wrote ${n} films remade from James's essays and sermons`);
   }
 
   wrote += prerenderQuestions(template);

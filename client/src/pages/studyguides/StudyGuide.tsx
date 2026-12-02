@@ -14,7 +14,7 @@ import { HelpForThisGuide } from "@/components/HelpForThisGuide";
 import ScriptureNote from "@/components/ScriptureNote";
 import { GUIDE_TOPICS, SENSITIVE_GUIDES } from "@/lib/needs";
 import { SEOMeta } from "@/components/SEOMeta";
-import GatedDownload from "@/components/GatedDownload";
+import DownloadButton, { SuggestedGiftFor } from "@/components/DownloadButton";
 import PageEndNav from "@/components/PageEndNav";
 import { isPublicEssay } from "@/lib/shelf";
 import { TakeItWithYou } from "@/components/TakeItWithYou";
@@ -120,7 +120,6 @@ export default function StudyGuide() {
   const data = result && result.slug === slug ? result.data : null;
   const missing = !!result && result.slug === slug && result.data === null;
 
-  const source = useMemo(() => `toolkit:${slug}`, [slug]);
   const hasDevotional = !!data?.sessions.some((s) => s.devotional && s.devotional.length > 0);
   const tabs = useMemo(() => ALL_TABS.filter((t) => t !== "Devotional" || hasDevotional), [hasDevotional]);
   const para = (text: string, st: React.CSSProperties = {}) =>
@@ -144,9 +143,10 @@ export default function StudyGuide() {
             <>
               <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "rgba(245,240,230,0.8)", maxWidth: "60ch", marginBottom: "8px" }}>{data.audience} · {data.sessionsLabel}</p>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "16px" }}>
-                <GatedDownload href={`/downloads/studyguides/${slug}-leader.pdf`} label="Leader's Guide (PDF)" source={source} />
-                <GatedDownload href={`/downloads/studyguides/${slug}-participant.pdf`} label="Participant Handout (PDF)" source={source} />
+                <DownloadButton href={`/downloads/studyguides/${slug}-leader.pdf`} label="Leader's Guide (PDF)" band="charcoal" />
+                <DownloadButton href={`/downloads/studyguides/${slug}-participant.pdf`} label="Participant Handout (PDF)" band="charcoal" quiet />
               </div>
+              <SuggestedGiftFor href={`/downloads/studyguides/${slug}-leader.pdf`} className="bk-gift bk-gift--on-dark" />
             </>
           )}
         </div>

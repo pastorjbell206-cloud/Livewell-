@@ -295,11 +295,11 @@ export const DOORS: Door[] = [
           { id: "path.doubt", name: "When faith has questions", line: "Four study guides, in order, for a faith under strain.", href: "/reading-paths/doubt", icon: "Route" },
           { id: "path.marriage", name: "The marriage reading path", line: "Three study guides, in order, for a marriage.", href: "/reading-paths/marriage", icon: "Route" },
           { id: "path.parenting", name: "The parenting reading path", line: "Three study guides, in order, for parents.", href: "/reading-paths/parenting", icon: "Route" },
-          { id: "tools.booklets", name: "Booklets on elders and church government", line: "Free booklets for church leaders.", href: "/resources/hard-issues-series", icon: "FileText" },
+          { id: "tools.booklets", name: "Booklets on elders and church government", line: "Short booklets for church leaders.", href: "/resources/hard-issues-series", icon: "FileText" },
         ],
       },
       {
-        id: "tools.downloads", name: "Downloads", line: "Free guides and plans to print or keep.", href: "/downloads", icon: "Download",
+        id: "tools.downloads", name: "Downloads", line: "Books, guides and plans to print or keep.", href: "/downloads", icon: "Download",
         inside: [
           { id: "tools.resources", name: "All resources, on one page", line: "Downloads, tools, help and family pages in one list.", href: "/resources", icon: "LayoutGrid" },
         ],

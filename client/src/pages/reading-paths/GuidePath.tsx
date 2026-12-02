@@ -15,6 +15,7 @@ import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
 import LoadFailed from "@/components/LoadFailed";
+import DownloadButton, { SuggestedGiftFor } from "@/components/DownloadButton";
 import { fetchJson } from "@/lib/fetch-json";
 
 export const GUIDE_PATH_SLUGS = ["skeptic", "doubt", "marriage", "parenting"] as const;
@@ -67,7 +68,7 @@ export default function GuidePath({ slug }: { slug: string }) {
     <Layout>
       <SEOMeta
         title={path ? `${path.title}: Study Guides in Order` : "A Reading Path of Study Guides"}
-        description={path ? path.subtitle : "Study guides in the order to take them, each one free to use alone or with a group."}
+        description={path ? path.subtitle : "Study guides in the order to take them, each one to use alone or with a group."}
         url={`https://www.livewellbyjamesbell.co/reading-paths/${slug}`}
       />
       {failed ? (
@@ -112,9 +113,13 @@ export default function GuidePath({ slug }: { slug: string }) {
               <p style={{ fontFamily: "var(--font-reading)", fontStyle: "italic", fontSize: "var(--fs-read)", lineHeight: 1.6, color: "var(--ink)", margin: "0 0 var(--s-4)" }}>
                 {path.closing}
               </p>
-              <Link href="/studyguides" className="btn btn--quiet" style={{ gap: "8px" }}>
-                <Users aria-hidden="true" size={18} strokeWidth={1.75} /> All study guides
-              </Link>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+                <DownloadButton href={`/downloads/reading-paths/${slug}.pdf`} label="Download this path (PDF)" />
+                <Link href="/studyguides" className="btn btn--quiet" style={{ gap: "8px" }}>
+                  <Users aria-hidden="true" size={18} strokeWidth={1.75} /> All study guides
+                </Link>
+              </div>
+              <SuggestedGiftFor href={`/downloads/reading-paths/${slug}.pdf`} />
             </div>
           </section>
         </>

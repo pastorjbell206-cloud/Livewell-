@@ -169,12 +169,11 @@ export default function Doubt() {
 
       {/* LEAD MAGNET — email-gated reading path */}
       <PillarLeadMagnet
-        kicker="Free Reading Path"
+        kicker="Reading Path"
         title="When Faith Has Questions"
         blurb="Four studies for keeping the question inside the faith instead of leaving to keep it — from the doubt itself down to the ground underneath it. A short PDF you can read alone or hand to a group."
         slug="doubt"
         downloadLabel="Get the reading path (PDF)"
-        source="reading-path-doubt"
       />
 
       {/* NEWSLETTER STRIP — real form */}

@@ -1,0 +1,17 @@
+/* The site's own video player (components/HostedVideo.tsx). Tokens only. */
+.hv { position: relative; aspect-ratio: 16 / 9; width: 100%; background: var(--bone-muted); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
+/* A tall video is never taller than the screen it plays on. */
+.hv--tall { aspect-ratio: 9 / 16; width: min(100%, calc(min(78vh, 640px) * 9 / 16)); }
+.hv video { display: block; width: 100%; height: 100%; background: var(--charcoal); }
+.hv__start { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.hv__start:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.hv__start img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hv__pill {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 14px 22px; white-space: nowrap;
+  border-radius: var(--radius-pill); background: var(--charcoal); color: var(--charcoal-fg);
+  font-family: var(--U); font-size: 15px; font-weight: 600; box-shadow: var(--shadow-card);
+  border: 1px solid color-mix(in srgb, var(--charcoal-fg) 35%, transparent);
+}
+/* A tall picture carries its title in the middle: the button sits under it. */
+.hv--tall .hv__pill { top: auto; bottom: 12%; transform: translateX(-50%); }

@@ -23,6 +23,7 @@ import { RemindMe } from "@/components/RemindMe";
 import ScriptureNote from "@/components/ScriptureNote";
 import { CrisisBlock } from "@/components/CrisisBlock";
 import { readStoredJSON, writeStoredJSON, removeStoredJSON, isArrayOf } from "@/lib/storage";
+import PaperSizes from "@/components/PaperSizes";
 
 export type Outcome = "didnt" | "through" | "waiting";
 
@@ -259,9 +260,7 @@ export default function WorryJournal() {
         <div style={wrap}>
           <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "var(--ink)", margin: "0 0 10px" }}>
             Rather write by hand? Print a week of evenings:{" "}
-            <a href="/downloads/tools/worry-log-letter.pdf" style={{ color: "var(--mustard-text)", fontWeight: 600 }}>US Letter</a>
-            {" · "}
-            <a href="/downloads/tools/worry-log-a4.pdf" style={{ color: "var(--mustard-text)", fontWeight: 600 }}>A4</a> (PDF).
+            <PaperSizes base="/downloads/tools/worry-log" name="The Worry Journal, on paper" /> (PDF).
           </p>
           <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "var(--ink)", margin: "0 0 var(--s-3)" }}>
             For the whole picture of what worry is, what Scripture says to it, and when to get more help, read{" "}

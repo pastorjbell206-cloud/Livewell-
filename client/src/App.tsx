@@ -206,6 +206,7 @@ const AcademyCertificate = lazy(() => import("./pages/academy/AcademyCertificate
 const ExplorerMap = lazy(() => import("./pages/explorer/ExplorerMap"));
 const ExplorerStop = lazy(() => import("./pages/explorer/ExplorerStop"));
 const ExplorerFilm = lazy(() => import("./pages/explorer/ExplorerFilm"));
+const RemakeWatch = lazy(() => import("./pages/explorer/RemakeWatch"));
 const ExplorerTravels = lazy(() => import("./pages/explorer/ExplorerTravels"));
 const ExplorerAbraham = lazy(() => import("./pages/explorer/ExplorerAbraham"));
 const BibleFilms = lazy(() => import("./pages/explorer/BibleFilms"));
@@ -686,6 +687,7 @@ function Router() {
         <Route path="/tracks/:slug/leader" component={TrackLeader} />
         <Route path="/tracks/:slug/print" component={TrackPrint} />
         <Route path="/tracks/:slug/:n" component={TrackSession} />
+        <Route path="/study/films/watch/:slug" component={RemakeWatch} />
         <Route path="/study/films" component={BibleFilms} />
         <Route path="/study/explorer/watch/:slug" component={ExplorerFilm} />
         <Route path="/study/explorer/pauls-travels" component={ExplorerTravels} />

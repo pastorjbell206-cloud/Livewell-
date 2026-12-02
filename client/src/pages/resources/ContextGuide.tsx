@@ -14,6 +14,7 @@ import { SEOMeta } from "@/components/SEOMeta";
 import PageEndNav from "@/components/PageEndNav";
 import { TakeItWithYou } from "@/components/TakeItWithYou";
 import { VerseRef } from "@/components/VerseRef";
+import DownloadButton, { SuggestedGiftFor } from "@/components/DownloadButton";
 
 const wrap = { maxWidth: "var(--w-default)", margin: "0 auto" } as const;
 
@@ -145,12 +146,15 @@ export default function ContextGuide() {
       )}
 
       <section style={{ background: "var(--bone)", padding: "var(--s-5) var(--s-4)" }}>
-        <div style={{ ...wrap, display: "flex", gap: "var(--s-4)", flexWrap: "wrap" }}>
-          <Link href="/resources/context" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard-text)", display: "inline-flex", alignItems: "center", minHeight: "44px" }}>← All context guides</Link>
-          {data && (
-            <a href={`/downloads/context/${slug}.pdf`} target="_blank" rel="noopener" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard-text)" }}>Open the PDF</a>
-          )}
+        <div style={{ ...wrap, display: "flex", gap: "var(--s-2) var(--s-4)", flexWrap: "wrap", alignItems: "center" }}>
+          {data && <DownloadButton href={`/downloads/context/${slug}.pdf`} label="Download this guide (PDF)" quiet />}
+          <Link href="/resources/context" className="btn--text">← All context guides</Link>
         </div>
+        {data && (
+          <div style={wrap}>
+            <SuggestedGiftFor href={`/downloads/context/${slug}.pdf`} />
+          </div>
+        )}
       </section>
 
       {data && slug && <MoreOnThis href={`/resources/context/${slug}`} />}

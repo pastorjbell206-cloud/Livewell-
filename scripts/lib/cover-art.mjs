@@ -360,6 +360,130 @@ export const BOOK_ART = {
       p.sh(rect(150, 284, 100, 16), rect(210, 284, 40, 16), "h2"),
     ].join("");
   },
+
+  /** A shepherd's crook leaning on the wall of a sheepfold, the sun low behind it. */
+  crook: (p) => {
+    const wall = rect(150, 232, 220, 68);
+    const joints = "M150,255H370M150,278H370M186,232V255M240,232V255M300,232V255M350,232V255M168,255V278M214,255V278M268,255V278M326,255V278M190,278V300M246,278V300M304,278V300M356,278V300";
+    return [
+      p.m(circle(292, 168, 22)),
+      p.l(rays(292, 168, 30, 44, 14, 180, 180), 1.6),
+      p.sh(wall, rect(270, 232, 100, 68), "h2"),
+      p.f(joints),
+      p.l("M136,300L120,96", 7),
+      p.l("M120,98C114,56 152,40 172,58C188,72 180,96 164,96", 7),
+    ].join("");
+  },
+
+  /** An oil lamp on a stand, lit. */
+  lamp: (p) => {
+    const body = "M140,160C140,128 226,122 262,140L298,132L294,150L252,160Z";
+    const handle = "M142,148C116,146 116,118 144,126";
+    const flame = "M296,130C286,116 294,100 300,88C308,102 314,116 304,130Z";
+    return [
+      p.l(rays(300, 108, 30, 44, 12), 1.6),
+      p.m(flame) + p.l(flame, 1.6),
+      p.l(handle, 5),
+      p.sh(body, "M200,160V128C226,126 246,132 262,140L298,132L294,150L252,160Z", "h2"),
+      p.f("M170,136C190,132 214,132 232,136"),
+      p.sh(rect(150, 160, 120, 10), rect(226, 160, 44, 10), "hh"),
+      p.sh(rect(194, 170, 32, 110), rect(214, 170, 12, 110), "h2"),
+      p.sh(rect(160, 280, 100, 20), rect(222, 280, 38, 20), "h2"),
+    ].join("");
+  },
+
+  /** A horn of oil tipped over a stone, one drop gilded as it falls. */
+  horn: (p) => {
+    const horn = "M112,104C118,158 206,190 290,182L300,146C226,152 150,142 124,104C120,98 112,98 112,104Z";
+    const mouth = "M300,146C314,150 314,180 290,182C282,174 288,150 300,146Z";
+    const drop = "M296,198C302,210 306,218 296,224C286,218 290,210 296,198Z";
+    return [
+      p.sh(horn, "M210,154C240,156 272,152 300,146L290,182C260,184 232,180 210,174Z", "h2"),
+      p.f("M150,140C152,152 150,160 144,166M186,156C188,166 186,174 180,180M226,162C228,172 226,180 222,186M262,160C264,170 262,178 258,184"),
+      p.o(mouth) + p.k("M298,152C306,158 304,174 292,178C290,168 292,158 298,152Z") + p.l(mouth),
+      p.m(drop) + p.l(drop, 1.4),
+      p.sh(rect(236, 236, 132, 14), rect(320, 236, 48, 14), "hh"),
+      p.sh(rect(248, 250, 108, 50), rect(316, 250, 40, 50), "h2"),
+      p.f("M248,275H356M290,250V275M270,275V300M320,275V300"),
+    ].join("");
+  },
+
+  /** Two chairs facing each other across a table, a lamp lit between them. */
+  chairs: (p) => {
+    const chair = () => [
+      p.sh(rect(60, 138, 10, 92), rect(64, 138, 6, 92), "h2"),
+      p.sh(rect(60, 222, 64, 10), rect(100, 222, 24, 10), "hh"),
+      p.l("M64,232V300M120,232V300", 5),
+      p.f("M60,160H70M60,190H70"),
+    ].join("");
+    const flame = "M200,186C192,172 198,160 200,148C204,160 210,172 200,186Z";
+    return [
+      chair(),
+      mirror(chair()),
+      p.l(rays(200, 166, 24, 36, 10), 1.4),
+      p.m(flame) + p.l(flame, 1.4),
+      p.sh(rect(186, 186, 28, 12), rect(202, 186, 12, 12), "hh"),
+      p.sh(rect(140, 198, 120, 12), rect(214, 198, 46, 12), "h2"),
+      p.l("M152,210V300M248,210V300", 6),
+      p.f("M152,262H248"),
+    ].join("");
+  },
+
+  /** A vine cut back to the stock along a wire, one new bud gilded, the pruning hook on the ground. */
+  vine: (p) => {
+    const stock = "M190,300C184,262 198,230 192,192H208C204,230 216,262 210,300Z";
+    const blade = "M318,268C340,262 352,238 338,224C346,246 334,260 312,262Z";
+    const leaves = [[132, 178, -118], [112, 182, -64], [154, 178, -72], [92, 184, -112]];
+    return [
+      p.f("M60,176H300"),
+      p.l("M196,198C170,182 130,176 86,184", 8),
+      p.l("M204,198C220,190 236,188 250,190", 8),
+      p.l("M252,180V198", 2.25),
+      ...leaves.map(([x, y, d]) => p.o(leaf(x, y, d)) + p.t(leaf(x, y, d)) + p.l(leaf(x, y, d), 1.6)),
+      p.sh(stock, "M200,192H208C204,230 216,262 210,300H200Z", "h2"),
+      p.m(leaf(207, 214, -40, 16)) + p.l(leaf(207, 214, -40, 16), 1.2),
+      p.l("M250,294L318,266", 7),
+      p.o(blade) + p.t(blade) + p.l(blade),
+    ].join("");
+  },
+
+  /** An hourglass, the sand gathered gold in the lower glass. */
+  hourglass: (p) => {
+    const glass = "M162,86C162,150 194,166 194,183C194,200 162,216 162,280H238C238,216 206,200 206,183C206,166 238,150 238,86Z";
+    const heap = "M168,280C176,250 224,250 232,280Z";
+    return [
+      p.o(glass) + p.t(glass),
+      p.h("M180,140C190,160 210,160 220,140Z", "h2"),
+      p.m(heap),
+      p.f("M200,184V254"),
+      p.l(glass),
+      p.l(heap, 1.4),
+      p.sh(rect(132, 72, 136, 14), rect(220, 72, 48, 14), "hh"),
+      p.sh(rect(132, 280, 136, 20), rect(220, 280, 48, 20), "h2"),
+      p.l("M142,86V280M258,86V280", 6),
+    ].join("");
+  },
+
+  /** A stone wall with one stone taken out and the light coming through, the stone on the ground beside it. */
+  wall: (p) => {
+    const parts = [];
+    const rows = [150, 180, 210, 240, 270];
+    rows.forEach((y, i) => {
+      for (let x = 40 - (i % 2) * 26; x < 300; x += 52) {
+        const x0 = Math.max(x, 40);
+        const x1 = Math.min(x + 52, 300);
+        if (y === 210 && x0 === 170) continue;
+        const r = rect(x0, y, x1 - x0, 30);
+        parts.push(p.o(r) + p.t(r) + ((x0 + y) % 3 === 0 ? p.h(r, "h1") : "") + p.l(r, 2));
+      }
+    });
+    return [
+      ...parts,
+      p.m(rect(170, 210, 52, 30)),
+      p.l(rect(170, 210, 52, 30), 2),
+      p.sh(rect(312, 270, 52, 30), rect(340, 270, 24, 30), "h2"),
+    ].join("");
+  },
 };
 
 /** One emblem per kind of printable, by name, in a 240 by 240 box. */
@@ -428,4 +552,11 @@ export const ART_META = {
   basin: { box: [42, 98, 316, 300] },
   columns: { box: [40, 28, 360, 300] },
   compass: { box: [74, 30, 326, 300] },
+  crook: { box: [40, 40, 370, 300] },
+  lamp: { box: [114, 64, 344, 300] },
+  horn: { box: [112, 98, 368, 300] },
+  chairs: { box: [60, 130, 340, 300] },
+  vine: { box: [60, 150, 352, 300] },
+  hourglass: { box: [132, 72, 268, 300] },
+  wall: { box: [40, 150, 364, 300] },
 };

@@ -1063,3 +1063,18 @@ compressed files in memory, so restart it after a rebuild; and
 `prerender-heads.mjs` must run once on a fresh `pnpm build`, since a second
 run reads its own output as the template and puts the page text outside the
 shell, where the hold cannot find it.
+
+## 10. The flow, walked and evened out (2026-12-01)
+
+`docs/work/elite/flow-2026-12.md` is the walk of every download on the live
+site and what it changed. In short, for this file's sections: the ten
+booklets for church leaders are all $3.99 and the sheet calls each "this
+booklet" (section 4's ladder; the seven that came back on 2026-12-01 had
+fallen to $8.99); the email form on a study guide's PDFs and on the reading
+lists is gone, so every download is the same plain link with the same sheet
+(`components/DownloadButton.tsx`); the four reading paths are on a shelf of
+/downloads and on their own pages; /downloads opens on the three books, then
+the finder (books and printables), then the shelves; the thank-you page
+keeps the file through a reload (`livewell-gift-delivered-v1`, one sitting);
+and one support note (`components/SupportNote.tsx`) stands wherever books
+are listed.
