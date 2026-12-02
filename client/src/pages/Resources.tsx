@@ -114,12 +114,12 @@ export default function Resources() {
               {
                 label: "Every download, on one shelf",
                 href: "/downloads",
-                note: "A leader's guide and a handout for every group study, a printable for every context guide, the Find Help worksheets, the eight-week plans as booklets, Bible reading plans, workbooks, and the free booklets.",
+                note: "A leader's guide and a handout for every group study, a printable for every context guide, the Find Help worksheets, the eight-week plans as booklets, Bible reading plans, workbooks, and the booklets.",
               },
               {
                 label: "The Hard Issues booklets",
                 href: "/resources/hard-issues-series",
-                note: "Free booklets for the people who lead the church, on eldership and on governing a local church. Each as a PDF and an EPUB.",
+                note: "Booklets for the people who lead the church, on eldership and on governing a local church. Each as a PDF and an EPUB.",
               },
             ]}
           >
