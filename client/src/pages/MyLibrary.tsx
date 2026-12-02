@@ -24,8 +24,11 @@ import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import { AddToHomeScreen } from "@/components/AddToHomeScreen";
 import { CarryReading } from "@/components/CarryReading";
+import ContinueRow from "@/components/ContinueRow";
 import { SAVE_FAILED, SendButton, absoluteUrl } from "@/components/TakeItWithYou";
 import { removeFromLibrary, useLibrary, type LibraryItem } from "@/lib/library";
+import { continueItems } from "@/lib/continueRow";
+import { localISODate } from "@/lib/familyYear";
 import { collectProgress, recentEssays, savedSnippetCount, type ProgressRow } from "@/lib/myProgress";
 import { isPublicEssay } from "@/lib/shelf";
 
@@ -71,6 +74,8 @@ export default function MyLibrary() {
   const progress = useMemo<ProgressRow[]>(() => collectProgress(planTitles), [planTitles]);
   const [recent] = useState(() => recentEssays());
   const [snippets] = useState(() => savedSnippetCount());
+  // The Continue row's own reading (components/ContinueRow), so an empty library is told apart.
+  const [resumable] = useState(() => continueItems({ devotion: true, today: localISODate() }).length);
   const [removeFailed, setRemoveFailed] = useState(false);
   // After a Remove, focus lands on the list's heading (or the page's, when the
   // list is gone), not on the page body.
@@ -98,7 +103,7 @@ export default function MyLibrary() {
     };
   }, []);
 
-  const nothingYet = items.length === 0 && progress.length === 0 && recent.length === 0 && snippets === 0;
+  const nothingYet = items.length === 0 && progress.length === 0 && recent.length === 0 && snippets === 0 && resumable === 0;
 
   return (
     <Layout>
@@ -124,6 +129,14 @@ export default function MyLibrary() {
           ) : undefined
         }
       />
+
+      {resumable > 0 && (
+        <section style={{ background: "var(--bone)", padding: "var(--s-5) var(--s-4) 0" }}>
+          <div style={wrap}>
+            <ContinueRow devotion />
+          </div>
+        </section>
+      )}
 
       {nothingYet && (
         <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--s-4)" }}>

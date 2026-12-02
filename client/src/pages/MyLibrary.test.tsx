@@ -47,4 +47,12 @@ describe("My Library", () => {
     expect(screen.queryByRole("link", { name: "An Old Essay" })).toBeNull();
     expect(screen.getByText("James has taken this essay down for now.")).toBeInTheDocument();
   });
+
+  it("puts Continue first: the chapter last opened, one tap back, though nothing else is saved", () => {
+    localStorage.setItem("livewell-bible-last", JSON.stringify({ slug: "john", chapter: 3, label: "John 3" }));
+    render(<TestProviders><MyLibrary /></TestProviders>);
+    expect(screen.getByTestId("continue-row")).toHaveTextContent("Continue where you left off");
+    expect(screen.getByRole("link", { name: /John 3/ })).toHaveAttribute("href", "/study/bible/john/3");
+    expect(screen.queryByRole("heading", { name: "Nothing here yet" })).toBeNull();
+  });
 });

@@ -655,6 +655,20 @@ img{display:block;max-width:100%}
    line hold two, so the doors under the hero never move when it arrives. */
 @media (max-width:760px){.home-tonight{margin-top:var(--s-1)}.home-tonight--slot,.home-tonight,.home-tonight__row--held{min-height:calc(17px * 1.6 * 2)}}
 
+/* Continue where you left off (components/ContinueRow.tsx): a quiet row of
+   cards, one line of them, its height fixed so Home's slot (.lw-continue--slot,
+   drawn by the static hero and by Home before the row's module arrives) holds
+   exactly its room. On a narrow screen the cards scroll sideways inside the row. */
+.lw-continue{display:block;height:100px;margin:0 0 var(--s-3);min-width:0}
+.lw-continue__title{margin:0 0 8px;font-family:var(--U);font-size:12px;font-weight:600;line-height:16px;letter-spacing:0.16em;text-transform:uppercase;color:var(--mustard-text)}
+.lw-continue__list{display:flex;gap:10px;list-style:none;margin:0;padding:0 0 6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+.lw-continue__list>li{flex:0 0 auto;scroll-snap-align:start}
+.lw-continue__item{display:flex;flex-direction:column;justify-content:center;gap:2px;box-sizing:border-box;width:clamp(148px,38vw,228px);height:64px;padding:8px 14px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--mustard);border-radius:var(--radius-sm);color:var(--ink);text-decoration:none}
+.lw-continue__item:hover{border-color:var(--borderdk);border-left-color:var(--mustard)}
+.lw-continue__kind{font-family:var(--U);font-size:13px;line-height:18px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-continue__name{font-family:var(--F);font-size:20px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-continue--slot[hidden]{display:none}
+
 /* ─── EDITORIAL SYSTEM (the reading room) ───────────────────────────
  * Collections read as an index, not a wall of boxes: type carries the
  * hierarchy, hairlines replace borders, the whole row is the link (no
