@@ -186,3 +186,14 @@ jobs:
             exit 0
           fi
           exit $code
+      # The world-class check (docs/work/elite/worldclass/standard.md): every
+      # route in App.tsx at phone width, for tap targets, contrast in light
+      # and dark, sideways scroll, Find Help, an h1, a next step at the foot,
+      # loading text that never ends, and console errors. It fails only on a
+      # failure that is not in scripts/worldclass-baseline.json. Informational,
+      # like the rest of this job, until the baseline is paid down.
+      - name: World-class check (every route, against its baseline)
+        if: always()
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          node scripts/check-worldclass.mjs --concurrency 4
