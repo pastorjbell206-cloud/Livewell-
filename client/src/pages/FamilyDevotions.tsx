@@ -20,6 +20,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import Layout from "@/components/Layout";
+import AlsoIn from "@/components/art/AlsoIn";
 import { SEOMeta } from "@/components/SEOMeta";
 import { PageHead } from "@/components/editorial/PageHead";
 import { EditorialIndex, type IndexItem } from "@/components/editorial/EditorialIndex";
@@ -245,6 +246,7 @@ export default function FamilyDevotions() {
           )}
         </div>
       </section>
+      <AlsoIn path="/family/devotions" />
     </Layout>
   );
 }

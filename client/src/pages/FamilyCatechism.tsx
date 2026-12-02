@@ -12,6 +12,7 @@ import { useProgress } from "@/hooks/useProgress";
 import { Link } from "wouter";
 import { ChevronDown, Mic } from "lucide-react";
 import Layout from "@/components/Layout";
+import AlsoIn from "@/components/art/AlsoIn";
 import PageHead from "@/components/art/PageHead";
 import SectionHead from "@/components/art/SectionHead";
 import CatechismPractice from "./family/CatechismPractice";
@@ -287,6 +288,7 @@ export default function FamilyCatechism() {
         </div>
       </section>
       </div>
+      <AlsoIn path="/family/catechism" />
     </Layout>
   );
 }
