@@ -534,7 +534,7 @@ export default function QuoteLibrary() {
                     view === v.id ? "var(--charcoal)" : "rgba(0,0,0,0.12)",
                   background: view === v.id ? "var(--charcoal)" : "transparent",
                   color:
-                    view === v.id ? "var(--bone)" : "var(--ink)",
+                    view === v.id ? "var(--charcoal-fg)" : "var(--ink)",
                   cursor: "pointer",
                   transition: "all 0.15s",
                 }}
@@ -803,6 +803,7 @@ export default function QuoteLibrary() {
                       fontFamily: "var(--U)",
                       fontSize: "0.9rem",
                       fontWeight: 500,
+                      minHeight: "44px",
                       padding: "0.75rem 2rem",
                       background: "var(--ink)",
                       color: "var(--bone)",

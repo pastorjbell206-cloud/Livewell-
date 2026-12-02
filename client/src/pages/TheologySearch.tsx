@@ -105,7 +105,7 @@ export default function TheologySearch() {
 
       <InnerHead path="/theology/search" title="Search the doctrines, creeds, and glossary" plate="lens" />
 
-      <section style={{ background: "var(--charcoal)", padding: "var(--s-5) var(--gutter)", color: "var(--bone)" }}>
+      <section style={{ background: "var(--charcoal)", padding: "var(--s-5) var(--gutter)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>
           <div style={{ position: "relative", maxWidth: "560px" }}>
             <Search size={20} aria-hidden style={{ position: "absolute", left: "16px", top: "50%", transform: "translateY(-50%)", color: "var(--ink-muted)" }} />
