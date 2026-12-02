@@ -279,10 +279,10 @@ function SessionBody({ track, s }: { track: Track; s: Session }) {
           prevLabel={prev ? `Session ${prev.n}` : undefined}
           nextLabel={next ? `Session ${next.n}` : undefined}
         />
-        <p className="tk-note">
+        <p className="tk-note" style={{ alignItems: "center" }}>
           <Milestone aria-hidden="true" size={18} strokeWidth={1.75} />
           <span>
-            <Link href={trackHref(track.slug)}>All {total} sessions of this track</Link>
+            <Link href={trackHref(track.slug)} className="btn--text">All {total} sessions of this track</Link>
           </span>
         </p>
       </div>
