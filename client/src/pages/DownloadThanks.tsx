@@ -83,7 +83,7 @@ export default function DownloadThanks() {
           </div>
           {pending && (
             <p className="sp-next" style={{ margin: "var(--s-2) 0 var(--s-3)" }}>
-              <a href={pending.href} download data-gift-skip="" className="btn">
+              <a href={pending.href} download data-gift-skip="" className="btn" style={{ padding: "12px 22px" }}>
                 Download {pending.title}
               </a>
             </p>
