@@ -375,7 +375,7 @@ export default function PrayerGenerator() {
               </div>
               {copyFailed && (
                 <p role="status" style={{ fontFamily: "var(--U)", fontSize: "12px", color: "var(--ink3)", margin: "12px 0 0" }}>
-                  Copy failed — select and copy manually.
+                  Copy failed. Select the words and copy them by hand.
                 </p>
               )}
             </div>
@@ -423,7 +423,7 @@ export default function PrayerGenerator() {
             </div>
             {dailyCopyFailed && (
               <p role="status" style={{ fontFamily: "var(--U)", fontSize: "12px", color: "var(--ink3)", margin: "10px 0 0" }}>
-                Copy failed — select and copy manually.
+                Copy failed. Select the words and copy them by hand.
               </p>
             )}
           </div>
