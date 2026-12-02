@@ -1360,6 +1360,25 @@ const PAGE_BODIES = {
   },
 };
 
+// The three shelf books' own pages (client/src/lib/bookShelf.ts, the same
+// title, subtitle and 800-wide cover their pages show first). The cover is
+// the page's largest paint; drawn from the HTML, at least as large as the
+// page's own, it is on screen before the app's code has run, where it
+// waited 5 s on a phone before (docs/work/elite/worldclass/polish.md).
+async function shelfBookBody(slug) {
+  const { BOOK_SHELF = [] } = await loadTs("client/src/lib/bookShelf.ts");
+  const b = BOOK_SHELF.find((x) => x.slug === slug);
+  if (!b) return null;
+  const html = [
+    `<img class="pre-hero-cover" src="${escapeHtml(b.cover)}" alt="${escapeHtml(`Cover of ${b.title}`)}" width="800" height="1200" fetchpriority="high">`,
+    `<h1>${escapeHtml(b.title)}</h1>`,
+    `<p class="pre-book-sub">${escapeHtml(b.sub)}</p>`,
+    `<p class="pre-book-meta">James Bell</p>`,
+  ].join("\n");
+  return { html: article([html]), headExtra: `<link rel="preload" as="image" href="${escapeHtml(b.cover)}" fetchpriority="high">` };
+}
+for (const slug of ["a-higher-allegiance", "blind-spots", "believe"]) PAGE_BODIES[`/books/${slug}`] = async () => shelfBookBody(slug);
+
 /** A static route's own body and structured data, when it has one. */
 async function pageBody(routePath, title) {
   const make = PAGE_BODIES[routePath];
