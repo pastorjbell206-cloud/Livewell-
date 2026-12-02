@@ -146,7 +146,7 @@ export default function ContextGuide() {
 
       <section style={{ background: "var(--bone)", padding: "var(--s-5) var(--s-4)" }}>
         <div style={{ ...wrap, display: "flex", gap: "var(--s-4)", flexWrap: "wrap" }}>
-          <Link href="/resources/context" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard-text)" }}>← All context guides</Link>
+          <Link href="/resources/context" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard-text)", display: "inline-flex", alignItems: "center", minHeight: "44px" }}>← All context guides</Link>
           {data && (
             <a href={`/downloads/context/${slug}.pdf`} target="_blank" rel="noopener" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard-text)" }}>Open the PDF</a>
           )}

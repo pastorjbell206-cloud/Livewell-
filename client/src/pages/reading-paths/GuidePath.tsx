@@ -112,7 +112,7 @@ export default function GuidePath({ slug }: { slug: string }) {
               <p style={{ fontFamily: "var(--font-reading)", fontStyle: "italic", fontSize: "var(--fs-read)", lineHeight: 1.6, color: "var(--ink)", margin: "0 0 var(--s-4)" }}>
                 {path.closing}
               </p>
-              <Link href="/studyguides" className="btn btn--quiet">
+              <Link href="/studyguides" className="btn btn--quiet" style={{ gap: "8px" }}>
                 <Users aria-hidden="true" size={18} strokeWidth={1.75} /> All study guides
               </Link>
             </div>

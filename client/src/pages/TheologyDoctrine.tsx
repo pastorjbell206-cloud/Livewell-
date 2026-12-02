@@ -93,7 +93,7 @@ export default function TheologyDoctrine() {
             {doc.subtitle}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center" }}>
-            <TriageBadge triage={doc.triage} />
+            <TriageBadge triage={doc.triage} dark />
             <span style={{ fontFamily: "var(--B)", fontSize: "14px", color: "rgba(245,240,230,0.7)", maxWidth: "54ch", fontStyle: "italic" }}>{doc.triageNote}</span>
           </div>
         </div>

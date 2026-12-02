@@ -2392,3 +2392,7 @@ aside .sb-tabs{margin-left:calc(var(--s-4) * -1);margin-right:calc(var(--s-4) * 
 .gl-letters a:hover,.gl-letters a:focus-visible{border-color:var(--mustard)}
 .gl-see{line-height:2}
 .gl-see a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:3px}
+
+/* A section's "see all" link (.ed-see-all) keeps its look and takes a 44px target. */
+.ed-see-all{position:relative}
+.ed-see-all::after{content:"";position:absolute;left:0;right:0;top:-9px;bottom:-9px}
