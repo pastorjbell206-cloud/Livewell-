@@ -133,7 +133,7 @@ export default function HardIssuesSeries() {
     <Layout>
       <SEOMeta
         title="Free Booklets on Elders and Church Government"
-        description="Free booklets for elders and church leaders on choosing deacons, church government, and bringing a major change to a church. PDF and EPUB."
+        description="Free booklets for elders and church leaders on what elders are for, choosing elders and deacons, church government, and bringing a major change to a church. PDF and EPUB."
         image={`${SITE_URL}/covers/${BOOKLETS[0].slug}.jpg`}
         url={`${SITE_URL}/resources/hard-issues-series`}
         structuredData={hardIssuesSchema}
@@ -142,7 +142,7 @@ export default function HardIssuesSeries() {
       <InnerHead path="/resources/hard-issues-series" title="Free booklets for elders and church leaders" line="The Hard Issues Series." plate="books">
         <p className="pg-head__lede">Booklets for the men who carry the weight of leading a church.</p>
         <p className="pg-head__lede">
-          Most of the damage in a church's leadership is done long before the crisis, in the quiet years when nobody decided how deacons are chosen, who makes which decision, or how a hard change gets brought to the people. These booklets are about that work: choosing deacons, building a structure that serves the church, and making a major change without losing people along the way.
+          Most of the damage in a church's leadership is done long before the crisis, in the quiet years when nobody decided how elders and deacons are chosen, who makes which decision, or how a hard change gets brought to the people. These booklets are about that work: what elders are for and how to find them, what to do when they disagree, choosing deacons, building a structure that serves the church, and making a major change without losing people along the way.
         </p>
         <p className="pg-head__lede">Every one of these is free, as a PDF and as an EPUB. Nothing here asks you for an email address or a gift.</p>
         {HELD_BOOKLETS.length > 0 && (
