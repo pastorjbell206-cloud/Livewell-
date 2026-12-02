@@ -156,7 +156,7 @@ export function SegmentedSignup({
             display: "inline-block",
             padding: "12px 22px",
             background: "var(--mustard)",
-            color: "var(--ink)",
+            color: "var(--on-light)",
             textDecoration: "none",
             borderRadius: "var(--radius-sm)",
             fontFamily: "var(--U)",
@@ -301,7 +301,7 @@ export function SegmentedSignup({
             style={{
               padding: "12px 22px",
               background: !email || !audience ? "var(--ink-muted)" : "var(--mustard)",
-              color: "var(--ink)",
+              color: "var(--on-light)",
               border: "none",
               borderRadius: "var(--radius-sm)",
               fontFamily: "var(--U)",

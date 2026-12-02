@@ -318,7 +318,7 @@ export default function VerseFinder() {
                 style={{
                   padding: "14px 16px",
                   background: selected === topic ? "var(--gold)" : "var(--card)",
-                  color: selected === topic ? "var(--ink)" : "var(--ink2)",
+                  color: selected === topic ? "var(--on-light)" : "var(--ink2)",
                   border: `1px solid ${selected === topic ? "var(--gold)" : "var(--border)"}`,
                   borderRadius: "6px",
                   fontSize: "14px",

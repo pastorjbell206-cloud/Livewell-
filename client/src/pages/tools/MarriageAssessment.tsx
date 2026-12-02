@@ -985,7 +985,7 @@ export default function MarriageAssessment() {
                               ? "var(--mustard)"
                               : "var(--bone)",
                             color: isSelected
-                              ? "var(--ink)"
+                              ? "var(--on-light)"
                               : "var(--ink-muted)",
                             border: isSelected
                               ? "1px solid var(--mustard)"
@@ -1059,7 +1059,7 @@ export default function MarriageAssessment() {
                   cursor: canProceed ? "pointer" : "default",
                   transition: "all 0.2s",
                   background: canProceed ? "var(--mustard)" : "var(--bone-muted)",
-                  color: canProceed ? "var(--ink)" : "var(--ink-muted)",
+                  color: canProceed ? "var(--on-light)" : "var(--ink-muted)",
                   border: "none",
                 }}
               >
@@ -1224,7 +1224,7 @@ export default function MarriageAssessment() {
                   minHeight: "44px",
                   padding: "12px 28px",
                   background: "var(--mustard)",
-                  color: "var(--ink)",
+                  color: "var(--on-light)",
                   borderRadius: "2px",
                   fontSize: "14px",
                   fontFamily: "var(--U)",

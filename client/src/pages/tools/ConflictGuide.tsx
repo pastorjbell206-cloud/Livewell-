@@ -1369,7 +1369,7 @@ export default function ConflictGuide() {
                       cursor: "pointer",
                       transition: "all 0.2s",
                       background: "var(--mustard)",
-                      color: "var(--ink)",
+                      color: "var(--on-light)",
                       border: "none",
                     }}
                   >
