@@ -3,7 +3,9 @@
  * (components/HostedVideo.tsx: a poster with a play button, no <video>
  * element until it is pressed, captions made from the recorded voice's own
  * timings), then "Read the words". Every spoken line is listed under the
- * film, with its verse reference, so nobody needs sound.
+ * film, with its verse reference, so nobody needs sound. With the words
+ * open, the line being spoken is marked as the film plays, and pressing a
+ * line plays the film from it (components/FollowWords.tsx).
  *
  * Under the words: the film before and the film after it in its series, and
  * the way back to the whole series in the film library (lib/filmLibrary.ts;
@@ -14,10 +16,11 @@
  * that it was finished, is kept on the device so the library can offer
  * "Continue watching".
  */
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Link } from "wouter";
 import data from "@/data/narrated-films.json";
 import HostedVideo from "@/components/HostedVideo";
+import { PlayFrom, useFollowWords } from "@/components/FollowWords";
 import TurnNav from "@/components/TurnNav";
 import UpNext from "@/components/UpNext";
 import { followHash } from "@/lib/followHash";
@@ -51,6 +54,9 @@ export default function NarratedFilmBody({
   const titleId = useId();
   // Play was pressed for this film under the one before it ("Up next"): that press starts it.
   const [started] = useState(() => arrivedToPlay(slug));
+  const [wordsOpen, setWordsOpen] = useState(false);
+  const spoken = useMemo(() => film?.lines.map((l) => l.text), [film]);
+  const follow = useFollowWords(captionsFor("films", slug), spoken, wordsOpen);
   if (!film) return null;
   const card = filmBySlug(film.slug);
   const place = card && !card.care ? placeInSeries(film.slug) : null;
@@ -100,6 +106,8 @@ export default function NarratedFilmBody({
         <HostedVideo src={film.video} poster={film.poster} title={film.title} seconds={film.seconds} progressKey={film.slug} captions={captionsFor("films", film.slug)}
           playLabel="Play the film"
           started={started}
+          handle={follow.player}
+          onTime={follow.onTime}
           after={
             place && (
               <UpNext
@@ -122,7 +130,7 @@ export default function NarratedFilmBody({
           }
         />
 
-        <details style={{ marginTop: "var(--s-2)" }}>
+        <details style={{ marginTop: "var(--s-2)" }} onToggle={(e) => setWordsOpen(e.currentTarget.open)}>
           <summary
             style={{
               fontFamily: "var(--U)",
@@ -138,6 +146,7 @@ export default function NarratedFilmBody({
             Read the words
           </summary>
           <ol
+            {...follow.box}
             style={{
               margin: "var(--s-1) 0 0",
               paddingLeft: "1.4em",
@@ -149,7 +158,7 @@ export default function NarratedFilmBody({
             }}
           >
             {film.lines.map((line, i) => (
-              <li key={i} style={{ marginBottom: "0.5em" }}>
+              <li key={i} {...follow.line(i)} style={{ marginBottom: "0.5em" }}>
                 {line.shown ? "On screen: " : ""}
                 {line.ref ? `“${line.text.replace(/^“|”$/g, "")}”` : line.text}
                 {line.ref && (
@@ -158,6 +167,7 @@ export default function NarratedFilmBody({
                     ({line.ref}, {film.translation})
                   </span>
                 )}
+                <PlayFrom follow={follow} i={i} text={line.text} />
               </li>
             ))}
           </ol>

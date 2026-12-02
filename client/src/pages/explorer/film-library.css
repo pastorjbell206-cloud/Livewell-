@@ -148,6 +148,8 @@
 .rw__from .btn, .rw__all .btn { gap: 8px; }
 .rw__h2 { margin-top: var(--s-5); }
 .rw__words { max-width: var(--w-read); }
+/* Room for the mark on the line being spoken (components/FollowWords.tsx), which reaches a little past the text. */
+.rw__words[data-fw] { padding-inline: 8px; margin-inline: -8px; }
 .rw__words section + section { margin-top: var(--s-4); }
 .rw__words .eyebrow { margin: 0 0 var(--s-1); }
 .rw__words p { font-family: var(--font-reading); font-size: var(--fs-read); line-height: var(--lh-read); color: var(--ink); margin: 0 0 1.1em; }
