@@ -21,7 +21,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
 import { Check, Play, X } from "lucide-react";
 import HostedVideo from "@/components/HostedVideo";
-import { PlayFrom, useFollowWords } from "@/components/FollowWords";
+import { PlayFrom, WordsDownload, useFollowWords } from "@/components/FollowWords";
 import UpNext from "@/components/UpNext";
 import { captionsFor } from "@/lib/captions";
 import { holdInView } from "@/lib/followHash";
@@ -152,6 +152,7 @@ export default function ShortAnswers({ page }: { page: string }) {
               }}
             >
               <summary>Read the words</summary>
+              {lines && <WordsDownload title={now.hookTitle} parts={[{ lines }]} />}
               {lines ? (
                 <ol {...follow.box}>
                   {lines.map((l, i) => (

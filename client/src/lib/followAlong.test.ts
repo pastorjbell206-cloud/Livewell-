@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { firstWords, followMap, lineAt, lineStarts, matchCues, parseVtt, plainWords } from "./followAlong";
+import { firstWords, followMap, lineAt, lineStarts, matchCues, parseVtt, plainWords, wordsAsText, wordsFileName } from "./followAlong";
 
 const ROOT = path.resolve(__dirname, "../../..");
 const json = (p: string) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
@@ -141,6 +141,29 @@ describe("firstWords", () => {
   it("is the start of a line, for a button's name", () => {
     expect(firstWords("Like a game of telephone.")).toBe("Like a game of telephone.");
     expect(firstWords("The Bible was copied in many places and many languages, and thousands of those copies still exist.")).toBe("The Bible was copied in many places and…");
+  });
+});
+
+describe("the words as a text file", () => {
+  it("is the film's name, its address, and every line as written, a verse with its reference", () => {
+    const text = wordsAsText("Can you trust the Bible?", "https://www.livewellbyjamesbell.co/books/the-reliability-of-scripture", [
+      { lines: [{ text: "Like a game of telephone." }, { text: "The grass withers, the flower fades.", ref: "Isaiah 40:8, BSB" }] },
+    ]);
+    expect(text).toBe("Can you trust the Bible?\nhttps://www.livewellbyjamesbell.co/books/the-reliability-of-scripture\n\n\nLike a game of telephone.\n\nThe grass withers, the flower fades. (Isaiah 40:8, BSB)\n");
+  });
+
+  it("keeps a film's parts under their own headings", () => {
+    const text = wordsAsText("A film", "https://example.test/a", [
+      { title: "The first part", lines: [{ text: "One." }] },
+      { title: "The second part", lines: [{ text: "Two." }] },
+    ]);
+    expect(text).toContain("THE FIRST PART\n\nOne.\n\n\nTHE SECOND PART\n\nTwo.\n");
+  });
+
+  it("names the file after the film", () => {
+    expect(wordsFileName("Can you trust the Bible?")).toBe("can-you-trust-the-bible-words.txt");
+    expect(wordsFileName("God's “good” plan")).toBe("gods-good-plan-words.txt");
+    expect(wordsFileName("???")).toBe("film-words.txt");
   });
 });
 

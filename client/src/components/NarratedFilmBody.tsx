@@ -20,7 +20,7 @@ import { useId, useMemo, useState } from "react";
 import { Link } from "wouter";
 import data from "@/data/narrated-films.json";
 import HostedVideo from "@/components/HostedVideo";
-import { PlayFrom, useFollowWords } from "@/components/FollowWords";
+import { PlayFrom, WordsDownload, useFollowWords } from "@/components/FollowWords";
 import TurnNav from "@/components/TurnNav";
 import UpNext from "@/components/UpNext";
 import { followHash } from "@/lib/followHash";
@@ -145,6 +145,10 @@ export default function NarratedFilmBody({
           >
             Read the words
           </summary>
+          <WordsDownload
+            title={film.title}
+            parts={[{ lines: film.lines.map((l) => ({ text: `${l.shown ? "On screen: " : ""}${l.text}`, ref: l.ref ? `${l.ref}, ${film.translation}` : undefined })) }]}
+          />
           <ol
             {...follow.box}
             style={{

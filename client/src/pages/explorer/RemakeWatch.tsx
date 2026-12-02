@@ -17,7 +17,7 @@ import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
 import HostedVideo from "@/components/HostedVideo";
-import { PlayFrom, useFollowWords } from "@/components/FollowWords";
+import { PlayFrom, WordsDownload, useFollowWords } from "@/components/FollowWords";
 import TurnNav from "@/components/TurnNav";
 import UpNext from "@/components/UpNext";
 import { captionsFor } from "@/lib/captions";
@@ -129,6 +129,7 @@ function Watch({ film }: { film: Remake }) {
           )}
 
           <h2 className="fl-h2 rw__h2">Read the words</h2>
+          {words && <WordsDownload title={film.title} parts={words} />}
           {words ? (
             <div className="rw__words" {...follow.box}>
               {words.map((s, i) => (

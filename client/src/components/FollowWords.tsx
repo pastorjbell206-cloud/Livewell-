@@ -18,9 +18,9 @@
  * (NarratedFilmBody, ShortAnswers, RemakeWatch); each keeps its own markup.
  */
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type RefObject } from "react";
-import { Play } from "lucide-react";
+import { Download, Play } from "lucide-react";
 import type { HostedVideoHandle } from "@/components/HostedVideo";
-import { firstWords, followMap, lineAt, type FollowMap } from "@/lib/followAlong";
+import { firstWords, followMap, lineAt, wordsAsText, wordsFileName, type FollowMap, type WordsPart } from "@/lib/followAlong";
 import { clock } from "@/lib/filmLibrary";
 
 /** How long the box leaves the reader alone after they scroll or touch it. */
@@ -157,5 +157,30 @@ export function PlayFrom({ follow, i, text }: { follow: Follow; i: number; text:
         {clock(t)}
       </button>
     </>
+  );
+}
+
+/**
+ * "Download the words": the lines already under the film, as a plain text
+ * file made in the browser. Nothing is asked of the site.
+ */
+export function WordsDownload({ title, parts }: { title: string; parts: WordsPart[] }) {
+  const save = () => {
+    const address = `${window.location.origin}${window.location.pathname}`;
+    const href = URL.createObjectURL(new Blob([wordsAsText(title, address, parts)], { type: "text/plain;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = wordsFileName(title);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(href), 1000);
+  };
+  return (
+    <button type="button" className="fw-save no-print" onClick={save}>
+      <Download size={16} strokeWidth={1.75} aria-hidden="true" />
+      Download the words
+      <span className="fw-save__kind">(text file)</span>
+    </button>
   );
 }

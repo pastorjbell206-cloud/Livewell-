@@ -152,3 +152,34 @@ export function followMap(vtt: string, lines: string[]): FollowMap {
   const at = matchCues(cues, lines);
   return { cues, at, starts: lineStarts(cues, at, lines.length) };
 }
+
+/* ── The words as a plain text file ──────────────────────────────────── */
+
+export interface WordsPart {
+  /** A heading over these lines, where the film's words have parts. */
+  title?: string;
+  lines: { text: string; ref?: string }[];
+}
+
+/**
+ * A film's words as plain text: its name, where it is, then every line as it
+ * is written under the film, a verse with its reference. Nothing is added to
+ * the words and none is left out.
+ */
+export function wordsAsText(title: string, address: string, parts: WordsPart[]): string {
+  const body = parts
+    .map((p) => [...(p.title ? [p.title.toUpperCase(), ""] : []), ...p.lines.map((l) => (l.ref ? `${l.text} (${l.ref})` : l.text))].join("\n\n").replace(/\n\n\n+/g, "\n\n"))
+    .join("\n\n\n");
+  return `${title}\n${address}\n\n\n${body}\n`;
+}
+
+/** A file name from a film's name: "can-you-trust-the-bible-words.txt". */
+export function wordsFileName(title: string): string {
+  const stem = title
+    .toLowerCase()
+    .replace(/[‘’']/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 60);
+  return `${stem || "film"}-words.txt`;
+}
