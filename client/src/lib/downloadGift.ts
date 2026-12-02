@@ -102,6 +102,33 @@ export function clearPending(): void {
 }
 
 /**
+ * The download the thank-you page has already started, kept for this sitting
+ * only (sessionStorage), so a reload of that page still offers the file and
+ * does not start it a second time.
+ */
+export const DELIVERED_KEY = "livewell-gift-delivered-v1";
+
+function sitting(): Storage | undefined {
+  try {
+    return typeof window === "undefined" ? undefined : window.sessionStorage;
+  } catch {
+    return undefined;
+  }
+}
+
+export function rememberDelivered(pending: PendingDownload): void {
+  const store = sitting();
+  if (store) writeStoredJSON(DELIVERED_KEY, pending, store);
+}
+
+export function deliveredFor(itemId: string): PendingDownload | null {
+  const store = sitting();
+  if (!store) return null;
+  const kept = readStoredJSON<PendingDownload | null>(DELIVERED_KEY, (x): x is PendingDownload | null => x === null || isPending(x), null, store);
+  return kept && kept.itemId === itemId && isDownloadOf(kept.href, itemId) ? kept : null;
+}
+
+/**
  * True only when a gift can really be started: the switch is on and the
  * server has a Stripe key. While the switch is off the server is never asked.
  */

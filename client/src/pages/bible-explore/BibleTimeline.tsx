@@ -17,6 +17,7 @@ import { Link } from "wouter";
 
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
+import AlsoIn from "@/components/art/AlsoIn";
 import InnerHead from "@/components/art/InnerHead";
 import { LoadFailed } from "@/components/LoadFailed";
 import { chapterBookName, chapterHref } from "@/lib/bible";
@@ -247,6 +248,7 @@ export default function BibleTimeline() {
       )}
       {data === null && <LoadFailed what="The timeline" onRetry={retry} backHref="/study" backLabel="Back to Study the Bible" />}
       {data && <TimelineView data={data} initialBook={initialBook} />}
+      {data && <AlsoIn path="/study/timeline" />}
     </Layout>
   );
 }

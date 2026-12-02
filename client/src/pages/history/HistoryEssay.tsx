@@ -225,7 +225,7 @@ export default function HistoryEssay() {
 
       <section style={{ background: "var(--bone)", padding: "var(--s-5) var(--gutter)" }}>
         <div style={wrap}>
-          <Link href="/theology/history" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard-text)" }}>← The whole course, the timeline and the people</Link>
+          <Link href="/theology/history" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard-text)", display: "inline-flex", alignItems: "center", minHeight: "44px" }}>← The whole course, the timeline and the people</Link>
         </div>
       </section>
 

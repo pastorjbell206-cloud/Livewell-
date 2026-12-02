@@ -98,11 +98,71 @@ export const fetchQuestionPiece = (area: string, slug: string) => fetchJson(`/qu
 /** The pieces a page may list: live ones always; pending ones only on a pending page. */
 export const visiblePieces = (area: QIndexArea, pagePending: boolean) => area.pieces.filter((p) => p.live || pagePending);
 
+/** A run of capital words and numbers at the end of a string: "Find Help", "Psalm 88". */
+const NAME_RUN = /((?:[A-Z][A-Za-zÀ-ÿ0-9'’]*|\d+[\d:–-]*)(?: (?:[A-Z][A-Za-zÀ-ÿ0-9'’]*|\d+[\d:–-]*|of|the|and|to|in|for))*)$/;
+
 /**
- * A site path written in the prose as "(/answers/...)" becomes a link whose
- * text is the same path, so the wording on the page does not change.
+ * The words just before "(/an/address)" that name the page it opens, and how
+ * many characters of the text they take up; null when nothing there names it.
+ * In order: a title in quotation marks; the words the address itself ends in
+ * ("losing a child" before /wisdom/losing-a-child, "Romans 1" before
+ * /study/bible/romans/1); a name in capitals that shares a word with the
+ * address ("Find Help", "Psalm 88"); the same named as a page ("the site's
+ * Find Help page"); and last the short clause the address closes ("The other
+ * questions in this area").
  */
-export const linkPaths = (md: string) => md.replace(/(?<!\])\((\/[a-z0-9][^)\s]*)\)/g, "([$1]($1))");
+function nameBefore(before: string, href: string): { take: number; md: string } | null {
+  if (!before.endsWith(" ")) return null;
+  const t = before.slice(0, -1);
+  const quoted = t.match(/(["“])([^"“”\n]{2,280})(["”])$/);
+  if (quoted) return { take: quoted[0].length + 1, md: `${quoted[1]}[${quoted[2]}](${href})${quoted[3]}` };
+  const segs = href.split("#")[0].split("/").filter(Boolean);
+  const tails = [segs.slice(-2).join(" "), segs[segs.length - 1] ?? ""].map((x) => x.replace(/-/g, " "));
+  for (const tail of tails) {
+    if (tail.length > 2 && t.toLowerCase().endsWith(tail) && !/[A-Za-zÀ-ÿ0-9]/.test(t[t.length - tail.length - 1] ?? " ")) {
+      let words = t.slice(t.length - tail.length);
+      // A name keeps the capital words in front of it ("Find" before "Help", "The" before "Nicene Creed").
+      if (/^[A-Z]/.test(words)) {
+        const lead = t.slice(0, t.length - words.length).match(/((?:[A-Z][A-Za-zÀ-ÿ'’]* )+)$/);
+        if (lead) words = lead[1] + words;
+      }
+      return { take: words.length + 1, md: `[${words}](${href})` };
+    }
+  }
+  const run = t.match(NAME_RUN);
+  if (run && /^[A-Z]/.test(run[1]) && run[1].length > 2) {
+    const addr = segs.join(" ").replace(/-/g, " ").split(" ").filter((w) => w.length > 2);
+    const shares = run[1].toLowerCase().split(" ").some((w) => w.length > 2 && addr.some((a) => a === w || a === `${w}s`));
+    if (shares) return { take: run[1].length + 1, md: `[${run[1]}](${href})` };
+  }
+  const page = t.match(/([A-Z][A-Za-zÀ-ÿ'’]*(?: [A-Z][A-Za-zÀ-ÿ'’]*)*) page$/);
+  if (page) return { take: page[0].length + 1, md: `[${page[1]}](${href}) page` };
+  const cut = Math.max(...[". ", "; ", ": ", ", ", " and ", " or ", "\n"].map((b) => { const i = t.lastIndexOf(b); return i < 0 ? 0 : i + b.length; }));
+  const clause = t.slice(cut);
+  if (clause.length >= 3 && clause.length <= 80 && !/[[\]()*_]/.test(clause)) return { take: clause.length + 1, md: `[${clause}](${href})` };
+  return null;
+}
+
+/**
+ * A site path written in the prose as "(/answers/...)" becomes a link. The
+ * link is put on the words that name the page ("Romans 1", a quoted title,
+ * "Find Help"), and the bare address is no longer printed; no other word on
+ * the page changes. Where nothing before the address names it, the address
+ * itself stays as the link's text.
+ */
+export const linkPaths = (md: string) => {
+  const re = /(?<!\])\((\/[a-z0-9][^)\s]*)\)/g;
+  let out = "";
+  let last = 0;
+  for (let m = re.exec(md); m; m = re.exec(md)) {
+    const before = md.slice(last, m.index);
+    const href = m[1];
+    const named = nameBefore(before, href);
+    out += named ? before.slice(0, before.length - named.take) + named.md : `${before}([${href}](${href}))`;
+    last = m.index + m[0].length;
+  }
+  return out + md.slice(last);
+};
 
 /** A plain id for a heading, for the in-page contents list. */
 export const sectionId = (heading: string) =>

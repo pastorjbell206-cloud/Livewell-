@@ -9,12 +9,12 @@ import { Link } from "wouter";
 import { FreeEbookButtons, formerlyLine } from "@/components/FreeEbookButtons";
 import { useGivingOpen } from "@/lib/downloadGift";
 import { formatLine, type ShelfItem } from "@/lib/shelfItems";
-import { formatUsd, suggestedCents } from "@shared/downloads";
+import { asksForGift, formatUsd, suggestedCents } from "@shared/downloads";
 import "./bookshelf.css";
 
 export function SuggestedGift({ id, className = "bk-gift" }: { id: string; className?: string }) {
   const open = useGivingOpen();
-  if (!open) return null;
+  if (!open || !asksForGift(id)) return null;
   return <p className={className}>Suggested gift: {formatUsd(suggestedCents(id))}</p>;
 }
 

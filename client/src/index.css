@@ -1379,6 +1379,10 @@ h1, h2, h3 { text-wrap: balance; }
 .btn--quiet.btn--on-dark{background:transparent;color:var(--charcoal-fg);border:1px solid color-mix(in srgb,var(--charcoal-fg) 45%,transparent)}
 .btn--quiet.btn--on-dark:hover{background:transparent;border-color:var(--charcoal-fg)}
 .btn--sm{min-height:44px;padding:0 16px;font-size:14px}
+/* A printable offered in a line of prose (components/PaperSizes.tsx): each paper size is a 44 px target. */
+.dl-sizes{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.dl-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-family:var(--U);font-weight:600;color:var(--mustard-text);text-decoration:underline;text-decoration-color:var(--mustard);text-decoration-thickness:1px;text-underline-offset:.25em}
+.dl-link:hover{text-decoration-thickness:2px}
 /* Free ebooks (James, 2026-11-18): the two download buttons, and the cards on /downloads. */
 .ebook-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ebook-actions .btn{gap:8px}
@@ -2399,3 +2403,18 @@ aside .sb-tabs{margin-left:calc(var(--s-4) * -1);margin-right:calc(var(--s-4) * 
 .lw-tile:hover .lw-tile__icon,.lw-tile:focus-visible .lw-tile__icon{transform:none;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.lw-rooms .lw-door,.lw-rooms .lw-door .lw-frame__in svg,.lw-tile{transition:none}}
 @media (max-width:900px){.lw-rooms .lw-door:hover,.lw-tile:hover{transform:none}}
+
+/* AlsoIn.tsx: the next step at the foot of a page inside a room, read from the catalogue. */
+.lw-also{border-top:1px solid var(--border)}
+.lw-also .lw-sec-head{margin-bottom:var(--s-3)}
+
+/* The glossary (/theology/glossary): a letter row on its charcoal search band, and "See also" as links. */
+.gl-letters{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s-3)}
+.gl-letters a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--charcoal-line);border-radius:var(--radius-sm);font-family:var(--U);font-size:15px;font-weight:600;color:var(--charcoal-fg);text-decoration:none}
+.gl-letters a:hover,.gl-letters a:focus-visible{border-color:var(--mustard)}
+.gl-see{line-height:2}
+.gl-see a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:3px}
+
+/* A section's "see all" link (.ed-see-all) keeps its look and takes a 44px target. */
+.ed-see-all{position:relative}
+.ed-see-all::after{content:"";position:absolute;left:0;right:0;top:-9px;bottom:-9px}

@@ -10,6 +10,7 @@
 import { Link } from "wouter";
 
 import { NewsletterSignup } from "@/components/NewsletterSignup";
+import SupportNote from "@/components/SupportNote";
 import { BOOK_SHELF } from "@/lib/bookShelf";
 
 export interface RelatedBookLink {
@@ -31,6 +32,17 @@ export function BookNextSteps({
   const shelf: RelatedBookLink[] = BOOK_SHELF.filter((b) => b.slug !== slug).map((b) => ({ href: b.href, title: b.title }));
   return (
     <>
+      {/* SUPPORT: the two ways to give, and the rest of the shelf. Nothing while giving is held but the shelf link. */}
+      <section style={{ background: "var(--bone)", padding: "0 var(--s-4) var(--s-5)" }}>
+        <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
+          <SupportNote facts>
+            <Link href="/downloads#ebooks" className="btn--text">
+              All books and booklets
+            </Link>
+          </SupportNote>
+        </div>
+      </section>
+
       {/* NEWSLETTER — same pitch as BookDetail so the copy stays one variant */}
       <section style={{ background: "var(--bone-warm)", padding: "var(--s-6) var(--s-4)" }}>
         <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>

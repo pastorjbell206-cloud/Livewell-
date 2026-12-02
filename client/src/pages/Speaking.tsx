@@ -115,7 +115,7 @@ export default function Speaking() {
               </div>
             ))}
             <p style={{ margin: "var(--s-3) 0 0", fontFamily: "var(--U)", fontSize: "15px" }}>
-              <a href="#speaking-form" className="speak-link">
+              <a href="#speaking-form" className="btn btn--quiet">
                 Go to the form
               </a>
             </p>

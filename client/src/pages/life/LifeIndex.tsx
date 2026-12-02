@@ -122,6 +122,11 @@ export default function LifeIndex() {
               The Whole-Life Assessment maps where your life is flourishing and where it has gone quiet, then hands you a rule of life for this season. It is not a scorecard. God is not grading you.
             </p>
           </div>
+          <p style={{ margin: "var(--s-4) 0 0" }}>
+            <Link href="/life/assessment" className="btn">
+              Take the Whole-Life Assessment
+            </Link>
+          </p>
         </div>
       </section>
     </Layout>

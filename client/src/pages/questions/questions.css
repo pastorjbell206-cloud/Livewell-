@@ -11,7 +11,7 @@
 .qx-prose p,.qx-prose li{font-family:var(--font-reading);font-size:var(--fs-read);line-height:var(--lh-read);color:var(--ink)}
 .qx-prose p{margin:0 0 1.1em}
 .qx-prose em{font-style:italic}
-.qx-prose a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mustard);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.qx-prose a,.qx-list a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mustard);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
 
 /* The short answer, set apart at the top */
 .qx-short{margin:0 0 var(--s-4);padding:var(--s-3);background:var(--card);border:1px solid var(--border);border-top:3px solid var(--mustard);border-radius:var(--radius-sm)}

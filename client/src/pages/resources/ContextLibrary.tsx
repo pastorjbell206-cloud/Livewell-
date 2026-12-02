@@ -12,6 +12,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Compass, Landmark, Map as MapIcon, MessageCircleQuestion, Quote, Scroll, Search, UtensilsCrossed, Vote, Columns3, type LucideIcon } from "lucide-react";
 import Layout from "@/components/Layout";
+import AlsoIn from "@/components/art/AlsoIn";
 import { SEOMeta } from "@/components/SEOMeta";
 import { LoadFailed } from "@/components/LoadFailed";
 import PageHead from "@/components/art/PageHead";
@@ -170,6 +171,7 @@ export default function ContextLibrary() {
           </div>
         </section>
       )}
+      <AlsoIn path="/resources/context" tone="bone" />
     </Layout>
   );
 }

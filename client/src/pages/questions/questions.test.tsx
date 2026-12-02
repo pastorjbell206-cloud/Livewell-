@@ -109,8 +109,23 @@ describe("the questions library's data", () => {
     }
   });
 
-  it("links a path in the prose without changing the words", () => {
-    expect(linkPaths("the answer (/answers/x), which")).toBe("the answer ([/answers/x](/answers/x)), which");
+  it("links a path in the prose on the words that name its page, and prints no bare address", () => {
+    // A title in quotation marks.
+    expect(linkPaths('The argued answer "Does God actually exist?" (/answers/does-god-actually-exist), the short form.')).toBe(
+      'The argued answer "[Does God actually exist?](/answers/does-god-actually-exist)", the short form.',
+    );
+    // The words the address ends in, and a name's capital words before them.
+    expect(linkPaths("notes on Romans 1 (/study/bible/romans/1) and Psalm 88 (/study/bible/psalms/88).")).toBe(
+      "notes on [Romans 1](/study/bible/romans/1) and [Psalm 88](/study/bible/psalms/88).",
+    );
+    expect(linkPaths("on losing a child (/wisdom/losing-a-child), and Find Help (/help), are")).toBe(
+      "on [losing a child](/wisdom/losing-a-child), and [Find Help](/help), are",
+    );
+    expect(linkPaths("the site's Find Help page (/help) lists places")).toBe("the site's [Find Help](/help) page lists places");
+    // The short clause the address closes.
+    expect(linkPaths("The other questions in this area (/questions/god).")).toBe("[The other questions in this area](/questions/god).");
+    // Nothing before it: the address stays as the link's own text. A link already written is left alone.
+    expect(linkPaths("(/answers/x) first")).toBe("([/answers/x](/answers/x)) first");
     expect(linkPaths("[a](/b)")).toBe("[a](/b)");
   });
 });

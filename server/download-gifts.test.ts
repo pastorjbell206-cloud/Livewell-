@@ -21,6 +21,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import superjson from "superjson";
 import { GIVING_CLOSED_MESSAGE, GIFT_MAX_USD, GIFT_MIN_USD } from "@shared/giving";
 import {
+  BOOKLET_CENTS,
   DOWNLOAD_GIFT_MAX_CENTS,
   DOWNLOAD_GIFT_MIN_CENTS,
   DOWNLOAD_KINDS,
@@ -32,6 +33,7 @@ import {
   downloadGiftCheckoutParams,
   downloadIdForHref,
   downloadKind,
+  downloadNoun,
   formatUsd,
   giftPresetsCents,
   isSmallAsk,
@@ -94,6 +96,14 @@ describe("the amounts data", () => {
     expect(suggestedCents("ebook:the-reliability-of-scripture")).toBe(699);
     expect(suggestedCents("ebook:bible-and-homosexuality")).toBe(599);
     expect(suggestedCents("ebook:church-governance")).toBe(399);
+    // Every booklet for church leaders, not only the first three: a booklet added to the shelf must not fall to a full book's amount.
+    for (const b of BOOKLETS) {
+      const id = downloadIdForHref(b.pdf)!;
+      expect(suggestedCents(id), b.slug).toBe(BOOKLET_CENTS);
+      expect(downloadNoun(id), b.slug).toBe("booklet");
+    }
+    expect(downloadNoun("ebook:believe")).toBe("book");
+    expect(downloadNoun("study-guide:lament")).toBe("study guide");
     expect(suggestedCents("workbook:before-you-marry")).toBe(499);
     expect(suggestedCents("study-guide:lament")).toBe(299);
     expect(suggestedCents("family:advent")).toBe(299);

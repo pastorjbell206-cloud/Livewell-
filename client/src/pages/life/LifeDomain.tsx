@@ -152,8 +152,8 @@ export default function LifeDomain() {
       {data && (
         <section style={{ background: "var(--bone)", padding: "var(--s-5) var(--s-4)" }}>
           <div style={{ ...wrap, display: "flex", gap: "var(--s-4)", flexWrap: "wrap" }}>
-            <Link href="/life" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard-text)" }}>← All of Everyday life</Link>
-            <Link href="/life/assessment" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard-text)" }}>Take the Whole-Life Assessment</Link>
+            <Link href="/life" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard-text)", display: "inline-flex", alignItems: "center", minHeight: "44px" }}>← All of Everyday life</Link>
+            <Link href="/life/assessment" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard-text)", display: "inline-flex", alignItems: "center", minHeight: "44px" }}>Take the Whole-Life Assessment</Link>
           </div>
         </section>
       )}

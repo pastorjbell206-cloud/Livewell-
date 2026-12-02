@@ -168,7 +168,7 @@ export default function Track() {
                   </p>
                 )}
                 <p className="tk-p">
-                  <Link href={TRACKS_PATH}>All tracks</Link>
+                  <Link href={TRACKS_PATH} className="btn--text">All tracks</Link>
                 </p>
               </div>
             </section>

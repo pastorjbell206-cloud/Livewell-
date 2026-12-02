@@ -24,8 +24,20 @@
 /* A short printable on /downloads: the card for its kind beside its files. */
 .pr-card{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;padding:16px 18px}
 .pr-thumb{display:block;width:56px;height:auto;aspect-ratio:400 / 518;border:1px solid var(--border)}
-.pr-title{margin:0 0 8px;font-family:var(--F);font-size:19px;font-weight:500;line-height:1.25;color:var(--ink)}
+.pr-title{margin:0 0 6px;font-family:var(--F);font-size:19px;font-weight:500;line-height:1.25;color:var(--ink)}
+.pr-line{margin:0 0 8px;font-family:var(--U);font-size:14px;line-height:1.5;color:var(--ink-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pr-files{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px}
 .pr-sep{display:none}
+.bk-gift--on-dark{color:var(--charcoal-fg)}
 .pr-gift{margin:2px 0 0;font-family:var(--U);font-size:13px;color:var(--ink-muted)}
 .bk-note{max-width:64ch;margin:0 0 var(--s-4);font-family:var(--B);font-size:16px;line-height:1.65;color:var(--ink-muted)}
+
+/* The support note (components/SupportNote.tsx): prose, then one row of text links. No fill, no mustard beyond the links' own underline. */
+.bk-support{max-width:64ch;margin:var(--s-5) 0 0;padding-top:var(--s-3);border-top:1px solid var(--border);font-family:var(--U);font-size:16px;line-height:1.65;color:var(--ink)}
+.bk-support p{margin:0 0 8px}
+.bk-support__facts{font-size:15px;color:var(--ink-muted)}
+.bk-support__links{display:flex;flex-wrap:wrap;gap:4px var(--s-4);margin:0}
+.bk-support p.bk-support__links{margin:0}
+.bk-support--on-dark{border-top-color:var(--charcoal-line);color:var(--charcoal-fg)}
+.bk-support--on-dark .bk-support__facts{color:var(--charcoal-fg-muted)}
+.bk-support--on-dark .btn--text{color:var(--charcoal-fg)}

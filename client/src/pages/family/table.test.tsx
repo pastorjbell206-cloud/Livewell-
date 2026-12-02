@@ -72,6 +72,9 @@ afterEach(() => {
   window.history.pushState({}, "", "/");
 });
 
+/** The next-devotion card's name: its small label, then the devotion's title (TurnNav). */
+const nextName = (title: string) => new RegExp(`^Next devotion\\s*${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`);
+
 describe("/family", () => {
   it("opens on tonight's devotion, with where the family is, and never asks for the posts list", async () => {
     const when = new Date(2026, 10, 3, 19); // Tuesday, November 3, 2026, 7 pm
@@ -197,7 +200,7 @@ describe("/family/devotions/:id", () => {
     expect(screen.getByText("1 of 72 · Foundations")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Start at the table" })).toHaveAttribute("href", "/family/devotions/identity?mode=table");
     expect(screen.getByRole("button", { name: "Print" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: `Next: ${INDEX.devotions[1].title}` })).toHaveAttribute("href", `/family/devotions/${INDEX.devotions[1].id}`);
+    expect(screen.getByRole("link", { name: nextName(INDEX.devotions[1].title) })).toHaveAttribute("href", `/family/devotions/${INDEX.devotions[1].id}`);
 
     fireEvent.click(screen.getByRole("button", { name: "We did this tonight" }));
     expect(await screen.findByText("Done. This device will remember that you did this one tonight.")).toBeInTheDocument();
@@ -213,7 +216,7 @@ describe("/family/devotions/:id", () => {
     renderAt("/family/devotions/identity");
     await screen.findByRole("heading", { level: 1, name: row("identity").title });
     expect(scrollTo).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("link", { name: `Next: ${row("fear-and-anxiety").title}` }));
+    fireEvent.click(screen.getByRole("link", { name: nextName(row("fear-and-anxiety").title) }));
     expect(await screen.findByRole("heading", { level: 1, name: row("fear-and-anxiety").title })).toBeInTheDocument();
     expect(scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: "instant" });
     scrollTo.mockRestore();
@@ -231,7 +234,7 @@ describe("/family/devotions/:id", () => {
     expect(screen.queryByText(/The wording here is a paraphrase/)).toBeNull();
     expect(screen.getByText("In other words (a retelling, not a quotation)")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { level: 2, name: "Do" })).toBeNull();
-    expect(screen.getByRole("link", { name: `Next: ${row("advent-7").title}` })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: nextName(row("advent-7").title) })).toBeInTheDocument();
   });
 
   it("marks the page as tonight's when it is", async () => {

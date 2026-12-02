@@ -18,6 +18,7 @@ import { MapPin } from "lucide-react";
 
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
+import AlsoIn from "@/components/art/AlsoIn";
 import InnerHead from "@/components/art/InnerHead";
 import { LoadFailed } from "@/components/LoadFailed";
 import type { MapFrameId } from "@/lib/bible-notes";
@@ -87,7 +88,7 @@ export function AtlasView({ data, initialPlace = "" }: { data: AtlasData; initia
   return (
     <Band id="atlas">
       <p className="bx-lede">
-        {data.places.length} places from the maps of {data.books.length} books, each where its own book page puts it. Choose a place to see the books and chapters that name it.
+        {data.places.length} places from the maps of {data.books.length} books, each where its own book page puts it.
       </p>
       <NotYet without={data.without} what="map" />
 
@@ -191,6 +192,7 @@ export default function BibleAtlas() {
       )}
       {data === null && <LoadFailed what="The atlas" onRetry={retry} backHref="/study" backLabel="Back to Study the Bible" />}
       {data && <AtlasView data={data} initialPlace={initialPlace} />}
+      {data && <AlsoIn path="/study/atlas" />}
     </Layout>
   );
 }
