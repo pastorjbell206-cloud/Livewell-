@@ -4,15 +4,16 @@
  * ending by asking something of the reader (lib/tracks.ts; the data is
  * client/public/tracks/, listed in its index.json).
  *
- * The page lists the tracks that are written, each with who it is for, how
- * many sessions it has, "Start" or "Continue", and its leader's guide when it
- * has one; then, plainly, the roads of /start (lib/startRoads) that have no
+ * The page lists the tracks that are written, one small card each: who it is
+ * for, its name, how many sessions it has and the reader's place in it. A
+ * card opens the track's own page, where the sessions, "Start" or "Continue",
+ * the leader's guide and the printed track are; then, plainly, the roads of /start (lib/startRoads) that have no
  * track yet, each linking to its steps on /start, which stay as they are. A
  * book studied chapter by chapter ("Deep in one") grows from no road and is
  * listed with the rest.
  */
 import { Link } from "wouter";
-import { ArrowRight, LifeBuoy, Lock, Milestone, Users } from "lucide-react";
+import { ArrowRight, ChevronRight, LifeBuoy, Lock, Milestone, Users } from "lucide-react";
 
 import Layout from "@/components/Layout";
 import LoadFailed from "@/components/LoadFailed";
@@ -20,41 +21,33 @@ import { SEOMeta } from "@/components/SEOMeta";
 import { SAVE_FAILED } from "@/components/TakeItWithYou";
 import InnerHead from "@/components/art/InnerHead";
 import { ROADS, roadHref } from "@/lib/startRoads";
-import { fetchTrackIndex, leaderHref, nextSession, sessionHref, trackHref, trackToContinue, type TrackBrief, type TrackProgress } from "@/lib/tracks";
+import { fetchTrackIndex, nextSession, trackHref, trackToContinue, type TrackBrief, type TrackProgress } from "@/lib/tracks";
 import { ContinueLine, ProgressBar, useLoad, useTracksProgress } from "./parts";
 import "./tracks.css";
 
+/**
+ * One track, one card: who it is for, its name, how many sessions, and the
+ * reader's place when they have begun it. The whole card opens the track's
+ * own page, where its sessions, its leader's guide and its printed form are.
+ */
 function TrackCard({ t, entry }: { t: TrackBrief; entry?: TrackProgress }) {
   const total = t.sessions.length;
   const next = nextSession(entry, total);
   const started = !!entry;
   return (
     <li className="tk-track">
-      <div>
+      <div className="tk-track__body">
         <p className="eyebrow tk-track__for">{t.for}</p>
         <h3 className="tk-track__title">
           <Link href={trackHref(t.slug)}>{t.title}</Link>
         </h3>
-        <p className="tk-track__dek">{t.subtitle}</p>
         <p className="tk-track__facts">
           {total} sessions, about {t.minutes} minutes each
           {started && next !== null ? `. You are on session ${next}.` : started ? ". You have done them all." : ""}
         </p>
         {started && <ProgressBar total={total} entry={entry} now={next} />}
       </div>
-      <div className="tk-track__acts">
-        <Link href={next === null ? trackHref(t.slug) : sessionHref(t.slug, next)} className="btn">
-          {!started ? "Start at session 1" : next === null ? "See the sessions" : `Continue at session ${next}`}
-        </Link>
-        <Link href={trackHref(t.slug)} className="btn btn--quiet">
-          All {total} sessions
-        </Link>
-        {t.leader && (
-          <Link href={leaderHref(t.slug)} className="btn btn--quiet">
-            Leader's guide
-          </Link>
-        )}
-      </div>
+      <ChevronRight className="tk-track__go" aria-hidden="true" size={22} strokeWidth={1.75} />
     </li>
   );
 }
@@ -144,7 +137,7 @@ export default function Tracks() {
             </p>
             <p className="tk-p">
               Every session ends with a guide for a group: a question to open with, three to talk over, and something to pray about. It prints on one sheet. Every track has a leader's guide, offered
-              on its card, and every track prints whole, a session to a sheet.
+              on its own page, and every track prints whole, a session to a sheet.
             </p>
             <p className="lw-newline">
               <LifeBuoy aria-hidden="true" size={22} strokeWidth={1.75} />

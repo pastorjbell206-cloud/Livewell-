@@ -17,11 +17,10 @@
  * "Continue watching".
  */
 import { useId, useMemo, useState } from "react";
-import { Link } from "wouter";
 import data from "@/data/narrated-films.json";
 import HostedVideo from "@/components/HostedVideo";
+import NarratedFilmFrame from "@/components/NarratedFilmFrame";
 import { PlayFrom, WordsDownload, useFollowWords } from "@/components/FollowWords";
-import TurnNav from "@/components/TurnNav";
 import UpNext from "@/components/UpNext";
 import { followHash } from "@/lib/followHash";
 import { captionsFor } from "@/lib/captions";
@@ -64,46 +63,24 @@ export default function NarratedFilmBody({
   const nextFilm = place?.next ?? null;
 
   return (
-    <section
-      id={FILM_ANCHOR}
-      aria-labelledby={titleId}
-      data-narrated-film={film.slug}
-      style={{
-        background: band === "warm" ? "var(--bone-warm)" : "var(--bone)",
-        padding: "var(--s-5) var(--gutter)",
-        scrollMarginTop: "var(--s-6)",
-      }}
+    <NarratedFilmFrame
+      slug={film.slug}
+      band={band}
+      title={film.title}
+      titleId={titleId}
+      seconds={film.seconds}
+      place={
+        place && {
+          seriesId: place.series.id,
+          seriesName: place.series.name,
+          seriesHref: libraryHref({ series: place.series.id }),
+          at: place.at,
+          of: place.series.films.length,
+          prev: place.prev && { href: filmPageHref(place.prev), title: place.prev.title },
+          next: place.next && { href: filmPageHref(place.next), title: place.next.title },
+        }
+      }
     >
-      <div style={{ maxWidth: "var(--w-content)", margin: "0 auto" }}>
-        <div className="eyebrow" style={{ marginBottom: "10px" }}>
-          A short film
-        </div>
-        <h2
-          id={titleId}
-          style={{
-            fontFamily: "var(--F)",
-            fontSize: "var(--fs-h2)",
-            fontWeight: 400,
-            lineHeight: 1.15,
-            color: "var(--ink)",
-            margin: "0 0 6px",
-          }}
-        >
-          {film.title}
-        </h2>
-        <p
-          style={{
-            fontFamily: "var(--U)",
-            fontSize: "14px",
-            lineHeight: 1.6,
-            color: "var(--ink-muted)",
-            margin: "0 0 var(--s-2)",
-          }}
-        >
-          {lengthLabel(film.seconds)}. Read aloud by a computer-made voice, not
-          a person. Every word is under the film.
-        </p>
-
         <HostedVideo src={film.video} poster={film.poster} posterSet={posterSet("films", film.slug, film.poster)} title={film.title} seconds={film.seconds} progressKey={film.slug} captions={captionsFor("films", film.slug)}
           playLabel="Play the film"
           started={started}
@@ -177,33 +154,6 @@ export default function NarratedFilmBody({
             ))}
           </ol>
         </details>
-
-        {place && (
-          <div style={{ marginTop: "var(--s-3)", paddingTop: "var(--s-3)", borderTop: "1px solid var(--line)" }}>
-            <p style={{ fontFamily: "var(--U)", fontSize: "15px", lineHeight: 1.6, color: "var(--ink-muted)", margin: 0 }}>
-              Film {place.at} of {place.series.films.length} in{" "}
-              <Link
-                href={libraryHref({ series: place.series.id })}
-                data-film-series={place.series.id}
-                style={{ color: "var(--ink)", fontWeight: 600, textDecoration: "underline", textDecorationColor: "var(--mustard)", textUnderlineOffset: "3px" }}
-              >
-                {place.series.name}
-              </Link>
-              .
-            </p>
-            <div>
-              <TurnNav
-                className="nf-turn"
-                label={`Previous and next film in ${place.series.name}`}
-                prevLabel="Previous film"
-                nextLabel="Next film"
-                prev={place.prev && { href: filmPageHref(place.prev), title: place.prev.title }}
-                next={place.next && { href: filmPageHref(place.next), title: place.next.title }}
-              />
-            </div>
-          </div>
-        )}
-      </div>
-    </section>
+    </NarratedFilmFrame>
   );
 }

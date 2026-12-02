@@ -9,6 +9,8 @@
  * siteCatalog.test.ts.
  */
 import { DISCIPLINES } from "@/pages/preview/disciplines";
+import filmHeads from "@/data/narrated-film-heads.json";
+import filmPages from "@/data/narrated-film-pages.json";
 import { ACADEMY_PROGRAMS, ACADEMY_ROOMS, MENU_DOORS, menuDoorForPath } from "@/components/nav/menu";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
@@ -383,7 +385,9 @@ describe("the hubs", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Study the Bible");
     const h2s = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
     // Between the rooms and "Go deeper": everything else in the door, from the catalogue (components/art/DoorInside).
-    expect(h2s).toEqual(["Pick a book to open.", "Where to study.", "One step further in.", "Go deeper."]);
+    // The door's film comes first and holds its place from the first paint (components/NarratedFilmFrame.tsx), so its name is a heading at once.
+    const film = (filmHeads as unknown as { films: Record<string, [string, number]> }).films[(filmPages as Record<string, string>)["/study"]]?.[0];
+    expect(h2s).toEqual([...(film ? [film] : []), "Pick a book to open.", "Where to study.", "One step further in.", "Go deeper."]);
     // The rooms are picture cards, no more than six (PROJECT-PROMPT, the map).
     const rooms = document.querySelectorAll(".lw-rooms > li");
     expect(rooms.length).toBeGreaterThan(0);

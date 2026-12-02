@@ -984,6 +984,7 @@ export default function WholeLifeAssessment() {
           time={`About ${tool.time}, once a year`}
           keeps="The answers of a check-up in progress, each year's map, and the rule of life it draws with the weeks you mark. All of it stays in this browser and is never sent anywhere."
           plate="compass"
+          result={screen === RESULTS_SCREEN}
         />
       </div>
 

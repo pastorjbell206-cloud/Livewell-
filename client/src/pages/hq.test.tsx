@@ -184,7 +184,9 @@ describe("a lesson", () => {
   it("shows its age's roundel and its place in the course", async () => {
     renderAt("/theology/history/the-great-councils");
     expect(await screen.findByRole("heading", { level: 1, name: /Councils/ })).toBeTruthy();
-    await waitFor(() => expect(screen.getByText(/Lesson 6 of 14/)).toBeTruthy());
+    // The page says "Lesson" wherever it counts (it said "Essay 6 of 14" under a head that said "Lesson 6 of 14").
+    await waitFor(() => expect(screen.getAllByText(/Lesson 6 of 14/).length).toBe(2));
+    expect(screen.queryByText(/Essay \d+ of \d+/)).toBeNull();
     const nav = screen.getByRole("navigation", { name: "Your place in the course" });
     expect(within(nav).getByRole("link", { name: /Previous/ })).toBeTruthy();
     expect(within(nav).getByRole("link", { name: /Next/ })).toBeTruthy();

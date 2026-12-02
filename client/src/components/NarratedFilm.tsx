@@ -5,10 +5,13 @@
  * shown, and otherwise nothing is. No page holds a list of films.
  *
  * The film itself, and its words, load in their own chunk
- * (NarratedFilmBody), so a page without a film pays for one small map.
+ * (NarratedFilmBody), so a page without a film pays for two small maps.
+ * While that chunk is on its way the block's place is held at its finished
+ * height (NarratedFilmHold), so the page under it does not jump.
  */
 import { Suspense, lazy } from "react";
 import pages from "@/data/narrated-film-pages.json";
+import { NarratedFilmHold } from "./NarratedFilmFrame";
 
 const Body = lazy(() => import("./NarratedFilmBody"));
 const PAGES = pages as Record<string, string>;
@@ -30,7 +33,7 @@ export default function NarratedFilm({
   const slug = PAGES[page];
   if (!slug) return null;
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<NarratedFilmHold slug={slug} band={band} />}>
       {/* Keyed by the film, so the next film on the same kind of page starts clean. */}
       <Body key={slug} slug={slug} band={band} />
     </Suspense>
