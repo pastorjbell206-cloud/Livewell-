@@ -72,7 +72,7 @@ export default function DeconstructionOfFaith() {
               The Deconstruction of Faith
             </h1>
             <p style={{ fontFamily: "var(--F)", fontSize: "20px", fontStyle: "italic", color: "rgba(245,240,230,.82)", margin: "0 0 8px" }}>
-              Why People Are Leaving the Church — and What Comes After
+              Why People Are Leaving the Church, and What Comes After
             </p>
             <p style={{ fontFamily: "var(--U)", fontSize: "13px", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(245,240,230,.7)", margin: "0 0 28px" }}>
               James Bell

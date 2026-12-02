@@ -257,7 +257,7 @@ export default function BookReader() {
                 <div style={{ display: "flex", gap: "6px" }}>
                   {(["sm", "md", "lg"] as FontSize[]).map((f) => (
                     <button key={f} onClick={() => setFont(f)} aria-pressed={fontSize === f} aria-label={`Text size ${f === "sm" ? "small" : f === "md" ? "medium" : "large"}`}
-                      style={{ flex: 1, padding: "6px 0", cursor: "pointer", fontFamily: "var(--F)", background: fontSize === f ? "var(--charcoal)" : "var(--card)", color: fontSize === f ? "var(--bone)" : "var(--ink-muted)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", fontSize: f === "sm" ? "13px" : f === "md" ? "16px" : "19px", lineHeight: 1 }}>A</button>
+                      style={{ flex: 1, padding: "6px 0", cursor: "pointer", fontFamily: "var(--F)", background: fontSize === f ? "var(--charcoal)" : "var(--card)", color: fontSize === f ? "var(--charcoal-fg)" : "var(--ink-muted)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", fontSize: f === "sm" ? "13px" : f === "md" ? "16px" : "19px", lineHeight: 1 }}>A</button>
                   ))}
                 </div>
               </div>
@@ -271,7 +271,7 @@ export default function BookReader() {
                 </button>
                 <div style={{ display: "flex", gap: "5px" }}>
                   {(["sm", "md", "lg"] as FontSize[]).map((f) => (
-                    <button key={f} onClick={() => setFont(f)} aria-pressed={fontSize === f} aria-label={`Text size ${f === "sm" ? "small" : f === "md" ? "medium" : "large"}`} style={{ width: "30px", padding: "5px 0", cursor: "pointer", fontFamily: "var(--F)", background: fontSize === f ? "var(--charcoal)" : "var(--card)", color: fontSize === f ? "var(--bone)" : "var(--ink-muted)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", fontSize: f === "sm" ? "12px" : f === "md" ? "15px" : "18px", lineHeight: 1 }}>A</button>
+                    <button key={f} onClick={() => setFont(f)} aria-pressed={fontSize === f} aria-label={`Text size ${f === "sm" ? "small" : f === "md" ? "medium" : "large"}`} style={{ width: "30px", padding: "5px 0", cursor: "pointer", fontFamily: "var(--F)", background: fontSize === f ? "var(--charcoal)" : "var(--card)", color: fontSize === f ? "var(--charcoal-fg)" : "var(--ink-muted)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", fontSize: f === "sm" ? "12px" : f === "md" ? "15px" : "18px", lineHeight: 1 }}>A</button>
                   ))}
                 </div>
               </div>

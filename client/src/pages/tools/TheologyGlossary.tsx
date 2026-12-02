@@ -1085,7 +1085,7 @@ export default function TheologyGlossary() {
         style={{
           background: "var(--charcoal)",
           padding: "var(--s-5) 0",
-          color: "var(--bone)",
+          color: "var(--charcoal-fg)",
         }}
       >
         <div style={wrap}>
@@ -1193,7 +1193,7 @@ export default function TheologyGlossary() {
                   style={{
                     ...categoryBtnBase,
                     background: isActive ? "var(--charcoal)" : "transparent",
-                    color: isActive ? "var(--bone)" : "var(--ink)",
+                    color: isActive ? "var(--charcoal-fg)" : "var(--ink)",
                     borderColor: isActive ? "var(--charcoal)" : "var(--border)",
                   }}
                 >
@@ -1533,7 +1533,7 @@ export default function TheologyGlossary() {
       </section>
 
       {/* ============ FOOTER CTA ============ */}
-      <section style={{ background: "var(--charcoal)", padding: "var(--s-6) 0", color: "var(--bone)" }}>
+      <section style={{ background: "var(--charcoal)", padding: "var(--s-6) 0", color: "var(--charcoal-fg)" }}>
         <div style={{ ...wrap, textAlign: "center", maxWidth: "640px" }}>
           <h2
             style={{
@@ -1585,7 +1585,7 @@ export default function TheologyGlossary() {
                 borderRadius: "var(--radius-sm)",
                 border: "1px solid rgba(245,240,230,0.3)",
                 background: "transparent",
-                color: "var(--bone)",
+                color: "var(--charcoal-fg)",
                 textDecoration: "none",
                 transition: "opacity var(--dur) var(--ease)",
               }}

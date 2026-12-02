@@ -1881,7 +1881,7 @@ function MarkToggle({ marked, label, onToggle }: { marked: boolean; label: strin
         background: marked ? "var(--charcoal, #1a1a1a)" : "none",
         border: `1px solid ${marked ? "var(--charcoal, #1a1a1a)" : "var(--border)"}`,
         borderRadius: "2px",
-        color: marked ? "var(--bone, #F5F0E6)" : "var(--ink-muted)",
+        color: marked ? "var(--charcoal-fg, #F5F0E6)" : "var(--ink-muted)",
         fontSize: "0.75rem", fontFamily: "var(--U, Inter, sans-serif)", fontWeight: 500,
         cursor: "pointer", whiteSpace: "nowrap",
       }}

@@ -125,7 +125,7 @@ export default function Proverbs31() {
               ))}
             </div>
 
-            <div style={{ background: "var(--charcoal)", padding: "var(--s-4)", color: "var(--bone)" }}>
+            <div style={{ background: "var(--charcoal)", padding: "var(--s-4)", color: "var(--charcoal-fg)" }}>
               <div className="eyebrow" style={{ color: "var(--mustard)", marginBottom: "8px" }}>Carry it into the day</div>
               <p style={{ fontFamily: "var(--F)", fontSize: "20px", lineHeight: 1.45, maxWidth: "52ch" }}>{entry.prompt}</p>
             </div>
