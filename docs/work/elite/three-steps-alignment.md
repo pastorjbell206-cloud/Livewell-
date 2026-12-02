@@ -12,7 +12,7 @@ page, moved, not rewritten.
 
 | Place | Before | After | Source | James decides? |
 |---|---|---|---|---|
-| Homepage, the line by the headline (`HOME_LINE`) | "This site is here to help you study the Bible in its context, learn the church's long history, and think through the hardest questions of our time with patience and depth." (under the headline) | "So many voices tell you what to believe. So many churches. So many belief systems. So many books. Where do you start?" (now before the headline: the need first) | Film, the first two lines | Yes: keep his 2026-10-14 line, use the film's, or write a new one |
+| Homepage, the line by the headline (`HOME_LINE`) | "This site is here to help you study the Bible in its context, learn the church's long history, and think through the hardest questions of our time with patience and depth." (under the headline) | "So many voices tell you what to believe. So many churches. So many belief systems. So many books. Where do you start?" (now before the headline: the need first) | Film, the first two lines | Decided: James chose the film's words (2026-12-02) |
 | Homepage headline (`HOME_HEADLINE`) | Know what you believe. Understand why. Learn to live it well. | unchanged | Headline | No |
 | Homepage step 1 | "Know what you believe" opens What Christians believe | unchanged | Headline, Catalogue | No |
 | Homepage step 2 | "Know why you believe it" opens The case for the faith | "Understand why" opens Church history (the course, the creeds, the traditions guide) | Headline, Catalogue | Yes: the roots or the case for the faith |
