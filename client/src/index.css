@@ -530,33 +530,31 @@ img{display:block;max-width:100%}
 .lw-door__f{display:block;font-family:var(--U);font-size:14px;line-height:1.45;color:var(--ink-muted);margin-top:6px}
 .lw-door--lead .lw-door__t{font-size:clamp(1.75rem,1.2rem + 2vw,2.75rem)}
 
-/* Home hero: James's headline, Find, tonight's line, and Plate I beside them
-   (on a phone the plate runs edge to edge above the headline). These classes
-   style both the React hero (pages/Home.tsx) and the static copy
-   scripts/prerender-heads.mjs writes into "/", so the swap from HTML to React
-   moves nothing: the static copy has the same frame, empty, at the same size. */
-.home-hero{background:var(--bone);color:var(--ink);padding:var(--s-5) var(--gutter) var(--s-4)}
-.home-hero__inner{max-width:var(--w-default);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s-5);align-items:start}
-/* Both columns hang from the top, so tonight's line arriving under Find (React only) moves nothing above it. */
-.home-hero__art{margin-top:12px}
+/* Home hero, words first (James, 2026-12-01): his headline, the one sentence
+   and Find open the page; the one-minute welcome film sits smaller beside them
+   on a wide screen, with Plate I under it, and below Find on a phone, where
+   the plate steps aside. Then the three steps, tonight's line and the roads.
+   The markup runs words, side, more, so a phone reads it in that order and a
+   keyboard goes headline, Find, film. These classes style both the React hero
+   (pages/Home.tsx) and the static copy scripts/prerender-heads.mjs writes into
+   "/", so the swap from HTML to React moves nothing: the static copy has the
+   same film card and the same plate frame, empty, at the same size. */
+.home-hero{background:var(--bone);color:var(--ink);padding:var(--s-4) var(--gutter) var(--s-4)}
+/* The second row takes whatever the side column needs beyond the words, so the
+   steps always follow Find at the same distance. Everything hangs from the top,
+   so tonight's line arriving (React only) moves nothing above it. */
+.home-hero__inner{max-width:var(--w-default);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);grid-template-rows:auto 1fr;column-gap:var(--s-5);align-items:start}
+.home-hero__words{grid-column:1;grid-row:1}
+.home-hero__side{grid-column:2;grid-row:1 / span 2;margin-top:10px}
+.home-hero__more{grid-column:1;grid-row:2;margin-top:var(--s-4)}
+.home-hero__art{margin-top:var(--s-4)}
 .home-hero__title{font-family:var(--F);font-weight:400;font-size:clamp(2.25rem,4.4vw,4.125rem);line-height:1.04;letter-spacing:-0.025em;color:var(--ink);margin:0 0 var(--s-4);text-wrap:pretty}
 .home-hero__title a{white-space:nowrap;color:inherit;text-decoration:underline;text-decoration-color:var(--mustard);text-decoration-thickness:max(1.5px,0.03em);text-underline-offset:0.14em}
 .home-hero__title a:hover{text-decoration-thickness:max(2px,0.05em)}
 .home-hero__art .lw-frame__in{aspect-ratio:1200/700}
-@media (max-width:900px){
-  .home-hero{padding:0 var(--gutter) var(--s-3)}
-  .home-hero__inner{display:flex;flex-direction:column-reverse;align-items:stretch}
-  .home-hero__art{margin:0 calc(var(--gutter) * -1)}
-  .home-hero__art .lw-frame{border-width:0 0 1.5px;padding:0}
-  .home-hero__art .lw-frame__in{border:0;aspect-ratio:390/228}
-  .home-hero__art .lw-cap{padding:0 var(--gutter);margin-top:7px}
-  .home-hero__title{font-size:clamp(2.125rem,8.6vw,2.75rem);margin:var(--s-2) 0 var(--s-2)}
-}
-/* The welcome film, the first thing under the menu (James, 2026-11-27:
-   pages/home/HomeIntro.tsx, and the static copy in prerender-heads.mjs). The
-   poster sits over the waiting <video> until the tap starts it. On a phone the
-   film runs edge to edge and Plate I steps aside, so the headline follows it. */
-.home-hero{padding-top:var(--s-3)}
+/* The welcome film (pages/home/HomeIntro.tsx, and the static copy in
+   prerender-heads.mjs). The card sits over the waiting <video> until the tap
+   starts it. The film library's "Start here" draws the same card (film-library.css). */
 .home-film{max-width:1040px;margin:0 auto var(--s-4)}
 .home-film__frame{position:relative;aspect-ratio:16/9;background:var(--bone);border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden}
 .home-film__video{position:absolute;inset:0;display:block;width:100%;height:100%;background:var(--bone)}
@@ -575,12 +573,32 @@ img{display:block;max-width:100%}
 .home-film__words ol{max-width:68ch;margin:var(--s-1) 0 var(--s-2);padding-left:1.4em;font-family:var(--font-reading);font-size:var(--fs-lede);line-height:1.65;color:var(--ink)}
 .home-film__words li{margin-bottom:0.5em}
 @media (max-width:900px){
-  .home-hero{padding-top:0}
   .home-film{margin:0 calc(var(--gutter) * -1) var(--s-2)}
   .home-film__frame{border-width:0 0 1px;border-radius:0}
   .home-film__under{padding:0 var(--gutter)}
   .home-film__pill{min-height:48px;padding:12px 22px;font-size:15px}
+}
+/* In the hero the film is a column wide, not a page wide, so its card's type is
+   sized from the frame's own width (cqw); the first value of each pair is for a
+   browser without container units. */
+.home-hero .home-film{max-width:none;margin:0}
+.home-hero .home-film__frame{border-width:1px;border-radius:var(--radius-md);container-type:inline-size}
+.home-hero .home-film__kicker{margin-bottom:8px;margin-bottom:clamp(6px,2cqw,14px)}
+.home-hero .home-film__title{font-size:1.75rem;font-size:clamp(1.75rem,7.6cqw,3rem)}
+.home-hero .home-film__sub{font-size:11px;font-size:clamp(11px,2.3cqw,13px);margin:6px 0 12px;margin:clamp(6px,2cqw,14px) 0 clamp(12px,4.4cqw,26px)}
+.home-hero .home-film__under{padding:0;margin-top:8px}
+.home-hero .home-film__note{flex:1 1 18em}
+/* One column under 1024px: the words, then the film at the width of the
+   column (no wider than the steps under it on a tablet), then the steps. */
+@media (max-width:1023px){
+  .home-hero{padding:var(--s-2) var(--gutter) var(--s-3)}
+  .home-hero__inner{display:flex;flex-direction:column;align-items:stretch}
+  .home-hero__side{margin-top:var(--s-3)}
+  .home-hero__more{margin-top:var(--s-3)}
   .home-hero__art{display:none}
+  .home-hero__title{font-size:clamp(2.125rem,8.6vw,2.75rem);margin:0 0 var(--s-2)}
+  .home-hero .home-film{max-width:34em}
+  .home-hero .home-film__pill{min-height:48px;padding:12px 22px;font-size:15px}
 }
 /* What LiveWell is for, in three steps under the headline (pages/home/HomeSteps.tsx). */
 .hero-steps{list-style:none;max-width:34em;margin:0 0 var(--s-3);padding:0}
@@ -591,11 +609,11 @@ img{display:block;max-width:100%}
 .hero-step__t{display:block;font-family:var(--F);font-size:clamp(1.25rem,1.1rem + 0.5vw,1.5rem);line-height:1.2;color:var(--ink)}
 .hero-step__r{display:block;margin-top:2px;font-family:var(--U);font-size:14px;line-height:1.4;color:var(--ink-muted)}
 .hero-step:hover .hero-step__t,.hero-step:focus-visible .hero-step__t{text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:0.14em}
-@media (max-width:900px){.hero-steps{margin-bottom:var(--s-2)}}
+@media (max-width:1023px){.hero-steps{margin-bottom:var(--s-2)}}
 /* The one sentence under the headline: what the site is for (HOME_LINE in
    positioning.ts). Both heroes carry it, so the swap moves nothing. */
 .home-hero__line{font-family:var(--B);font-size:var(--fs-lede);line-height:1.6;color:var(--ink-muted);max-width:34em;margin:calc(-1 * var(--s-2)) 0 var(--s-3);text-wrap:pretty}
-@media (max-width:900px){.home-hero__line{font-size:16px;line-height:1.55;margin:0 0 var(--s-2)}}
+@media (max-width:1023px){.home-hero__line{font-size:16px;line-height:1.55;margin:0 0 var(--s-2)}}
 
 /* Find (pages/home/HomeFind) and tonight's line, under the headline. One
    ruled field with the search mark on an ink button. Links are underlined in

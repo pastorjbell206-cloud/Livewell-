@@ -1,9 +1,10 @@
 /**
- * The one-minute welcome film, the first thing on the front page, right under
- * the menu (James, 2026-11-27: "the first thing they will see is the menu ...
- * and then the video ... make it like the main thing"). It sits at the top of
- * the hero, so scripts/prerender-heads.mjs paints the same poster, button and
- * note into the static "/" (homeHeroHtml) and React's mount moves nothing.
+ * The one-minute welcome film on the front page. It was the first thing under
+ * the menu (James, 2026-11-27); on 2026-12-01 he chose words first, so it now
+ * sits smaller beside the headline and Find on a wide screen and under Find on
+ * a phone (index.css, .home-hero__side). scripts/prerender-heads.mjs paints the
+ * same card, button and note into the static "/" (homeFilmHtml), so React's
+ * mount moves nothing.
  *
  * Before the tap the frame is a title card drawn in type, not a picture: the
  * hero carries no image (lib/static-hero.ts: an image would hold the front

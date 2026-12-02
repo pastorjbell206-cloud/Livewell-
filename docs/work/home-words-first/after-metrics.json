@@ -1,0 +1,546 @@
+{
+ "1280x800": {
+  "static": {
+   "mounted": false,
+   "headline": {
+    "top": 102,
+    "bottom": 278,
+    "left": 50,
+    "width": 636
+   },
+   "line": {
+    "top": 294,
+    "bottom": 385,
+    "left": 50,
+    "width": 636
+   },
+   "find": {
+    "top": 409,
+    "bottom": 463,
+    "left": 50,
+    "width": 520
+   },
+   "film": {
+    "top": 112,
+    "bottom": 443,
+    "left": 734,
+    "width": 496
+   },
+   "filmFrame": {
+    "top": 112,
+    "bottom": 391,
+    "left": 734,
+    "width": 496
+   },
+   "filmUnder": {
+    "top": 399,
+    "bottom": 443,
+    "left": 734,
+    "width": 496
+   },
+   "steps": {
+    "top": 495,
+    "bottom": 722,
+    "left": 50,
+    "width": 544
+   },
+   "plate": {
+    "top": 475,
+    "bottom": 798,
+    "left": 734,
+    "width": 496
+   },
+   "hero": {
+    "top": 70,
+    "bottom": 968,
+    "left": 0,
+    "width": 1280
+   },
+   "scrollW": 1280
+  },
+  "hydrated": {
+   "mounted": true,
+   "headline": {
+    "top": 102,
+    "bottom": 278,
+    "left": 50,
+    "width": 636
+   },
+   "line": {
+    "top": 294,
+    "bottom": 385,
+    "left": 50,
+    "width": 636
+   },
+   "find": {
+    "top": 409,
+    "bottom": 463,
+    "left": 50,
+    "width": 520
+   },
+   "film": {
+    "top": 112,
+    "bottom": 443,
+    "left": 734,
+    "width": 496
+   },
+   "filmFrame": {
+    "top": 112,
+    "bottom": 391,
+    "left": 734,
+    "width": 496
+   },
+   "filmUnder": {
+    "top": 399,
+    "bottom": 443,
+    "left": 734,
+    "width": 496
+   },
+   "steps": {
+    "top": 495,
+    "bottom": 722,
+    "left": 50,
+    "width": 544
+   },
+   "plate": {
+    "top": 475,
+    "bottom": 798,
+    "left": 734,
+    "width": 496
+   },
+   "hero": {
+    "top": 70,
+    "bottom": 968,
+    "left": 0,
+    "width": 1280
+   },
+   "scrollW": 1280
+  },
+  "cls": 0,
+  "shifts": [
+   {
+    "v": 0.000012421846389770508,
+    "t": 61,
+    "n": [
+     "SPAN"
+    ]
+   }
+  ],
+  "behaviour": {
+   "tabOrder": [
+    "A",
+    "home-find__input",
+    "home-find__go",
+    "home-film__play"
+   ],
+   "play": {
+    "controls": true,
+    "paused": false,
+    "buttonGone": true,
+    "src": "https://6tank2ikr2l6p1eo.public.blob.vercel-storage.com/films/livewell-intro.mp4",
+    "readyState": 4,
+    "t": 0.981356
+   },
+   "filmAfterPlay": {
+    "top": 112,
+    "bottom": 391,
+    "left": 734,
+    "width": 496
+   },
+   "passageLink": "Open John 3 in the Study Bible",
+   "findLandsOn": "/study/bible/john/3"
+  }
+ },
+ "390x844": {
+  "static": {
+   "mounted": false,
+   "headline": {
+    "top": 76,
+    "bottom": 182,
+    "left": 16,
+    "width": 358
+   },
+   "line": {
+    "top": 198,
+    "bottom": 297,
+    "left": 16,
+    "width": 358
+   },
+   "find": {
+    "top": 313,
+    "bottom": 367,
+    "left": 16,
+    "width": 358
+   },
+   "film": {
+    "top": 391,
+    "bottom": 687,
+    "left": 16,
+    "width": 358
+   },
+   "filmFrame": {
+    "top": 391,
+    "bottom": 593,
+    "left": 16,
+    "width": 358
+   },
+   "filmUnder": {
+    "top": 601,
+    "bottom": 687,
+    "left": 16,
+    "width": 358
+   },
+   "steps": {
+    "top": 711,
+    "bottom": 923,
+    "left": 16,
+    "width": 358
+   },
+   "plate": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "width": 0
+   },
+   "hero": {
+    "top": 60,
+    "bottom": 1250,
+    "left": 0,
+    "width": 390
+   },
+   "scrollW": 390
+  },
+  "hydrated": {
+   "mounted": true,
+   "headline": {
+    "top": 76,
+    "bottom": 182,
+    "left": 16,
+    "width": 358
+   },
+   "line": {
+    "top": 198,
+    "bottom": 297,
+    "left": 16,
+    "width": 358
+   },
+   "find": {
+    "top": 313,
+    "bottom": 367,
+    "left": 16,
+    "width": 358
+   },
+   "film": {
+    "top": 391,
+    "bottom": 687,
+    "left": 16,
+    "width": 358
+   },
+   "filmFrame": {
+    "top": 391,
+    "bottom": 593,
+    "left": 16,
+    "width": 358
+   },
+   "filmUnder": {
+    "top": 601,
+    "bottom": 687,
+    "left": 16,
+    "width": 358
+   },
+   "steps": {
+    "top": 711,
+    "bottom": 923,
+    "left": 16,
+    "width": 358
+   },
+   "plate": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "width": 0
+   },
+   "hero": {
+    "top": 60,
+    "bottom": 1250,
+    "left": 0,
+    "width": 390
+   },
+   "scrollW": 390
+  },
+  "cls": 0,
+  "shifts": [],
+  "behaviour": {
+   "tabOrder": [
+    "A",
+    "home-find__input",
+    "home-find__go",
+    "home-film__play"
+   ],
+   "play": {
+    "controls": true,
+    "paused": false,
+    "buttonGone": true,
+    "src": "https://6tank2ikr2l6p1eo.public.blob.vercel-storage.com/films/livewell-intro.mp4",
+    "readyState": 4,
+    "t": 0.416443
+   },
+   "filmAfterPlay": {
+    "top": 391,
+    "bottom": 593,
+    "left": 16,
+    "width": 358
+   },
+   "passageLink": "Open John 3 in the Study Bible",
+   "findLandsOn": "/study/bible/john/3"
+  }
+ },
+ "768x1024": {
+  "static": {
+   "mounted": false,
+   "headline": {
+    "top": 86,
+    "bottom": 178,
+    "left": 31,
+    "width": 707
+   },
+   "line": {
+    "top": 194,
+    "bottom": 268,
+    "left": 31,
+    "width": 544
+   },
+   "find": {
+    "top": 284,
+    "bottom": 338,
+    "left": 31,
+    "width": 520
+   },
+   "film": {
+    "top": 362,
+    "bottom": 720,
+    "left": 31,
+    "width": 544
+   },
+   "filmFrame": {
+    "top": 362,
+    "bottom": 668,
+    "left": 31,
+    "width": 544
+   },
+   "filmUnder": {
+    "top": 676,
+    "bottom": 720,
+    "left": 31,
+    "width": 544
+   },
+   "steps": {
+    "top": 744,
+    "bottom": 962,
+    "left": 31,
+    "width": 544
+   },
+   "plate": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "width": 0
+   },
+   "hero": {
+    "top": 70,
+    "bottom": 1157,
+    "left": 0,
+    "width": 768
+   },
+   "scrollW": 768
+  },
+  "hydrated": {
+   "mounted": true,
+   "headline": {
+    "top": 86,
+    "bottom": 178,
+    "left": 31,
+    "width": 707
+   },
+   "line": {
+    "top": 194,
+    "bottom": 268,
+    "left": 31,
+    "width": 544
+   },
+   "find": {
+    "top": 284,
+    "bottom": 338,
+    "left": 31,
+    "width": 520
+   },
+   "film": {
+    "top": 362,
+    "bottom": 720,
+    "left": 31,
+    "width": 544
+   },
+   "filmFrame": {
+    "top": 362,
+    "bottom": 668,
+    "left": 31,
+    "width": 544
+   },
+   "filmUnder": {
+    "top": 676,
+    "bottom": 720,
+    "left": 31,
+    "width": 544
+   },
+   "steps": {
+    "top": 744,
+    "bottom": 962,
+    "left": 31,
+    "width": 544
+   },
+   "plate": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "width": 0
+   },
+   "hero": {
+    "top": 70,
+    "bottom": 1157,
+    "left": 0,
+    "width": 768
+   },
+   "scrollW": 768
+  },
+  "cls": 0,
+  "shifts": []
+ },
+ "1440x900": {
+  "static": {
+   "mounted": false,
+   "headline": {
+    "top": 102,
+    "bottom": 300,
+    "left": 130,
+    "width": 636
+   },
+   "line": {
+    "top": 316,
+    "bottom": 407,
+    "left": 130,
+    "width": 636
+   },
+   "find": {
+    "top": 431,
+    "bottom": 485,
+    "left": 130,
+    "width": 520
+   },
+   "film": {
+    "top": 112,
+    "bottom": 443,
+    "left": 814,
+    "width": 496
+   },
+   "filmFrame": {
+    "top": 112,
+    "bottom": 391,
+    "left": 814,
+    "width": 496
+   },
+   "filmUnder": {
+    "top": 399,
+    "bottom": 443,
+    "left": 814,
+    "width": 496
+   },
+   "steps": {
+    "top": 517,
+    "bottom": 744,
+    "left": 130,
+    "width": 544
+   },
+   "plate": {
+    "top": 475,
+    "bottom": 798,
+    "left": 814,
+    "width": 496
+   },
+   "hero": {
+    "top": 70,
+    "bottom": 990,
+    "left": 0,
+    "width": 1440
+   },
+   "scrollW": 1440
+  },
+  "hydrated": {
+   "mounted": true,
+   "headline": {
+    "top": 102,
+    "bottom": 300,
+    "left": 130,
+    "width": 636
+   },
+   "line": {
+    "top": 316,
+    "bottom": 407,
+    "left": 130,
+    "width": 636
+   },
+   "find": {
+    "top": 431,
+    "bottom": 485,
+    "left": 130,
+    "width": 520
+   },
+   "film": {
+    "top": 112,
+    "bottom": 443,
+    "left": 814,
+    "width": 496
+   },
+   "filmFrame": {
+    "top": 112,
+    "bottom": 391,
+    "left": 814,
+    "width": 496
+   },
+   "filmUnder": {
+    "top": 399,
+    "bottom": 443,
+    "left": 814,
+    "width": 496
+   },
+   "steps": {
+    "top": 517,
+    "bottom": 744,
+    "left": 130,
+    "width": 544
+   },
+   "plate": {
+    "top": 475,
+    "bottom": 798,
+    "left": 814,
+    "width": 496
+   },
+   "hero": {
+    "top": 70,
+    "bottom": 990,
+    "left": 0,
+    "width": 1440
+   },
+   "scrollW": 1440
+  },
+  "cls": 0,
+  "shifts": [
+   {
+    "v": 0.000008724259741512344,
+    "t": 30,
+    "n": [
+     "SPAN"
+    ]
+   }
+  ]
+ }
+}
