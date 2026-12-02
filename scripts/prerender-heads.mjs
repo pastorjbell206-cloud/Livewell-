@@ -899,7 +899,7 @@ const PAGE_BODIES = {
     if (!chips.length) return null;
     return {
       html: article([
-        `<p>In danger or thinking about ending your life? Call or text <a href="tel:988">988</a>, text <a href="sms:741741?&amp;body=HOME">HOME to 741741</a>, or call <a href="tel:911">911</a>. <a href="#help-now">More lines below</a></p>`,
+        `<p>In danger or thinking about ending your life? Call or text <a class="crisis-tap" href="tel:988">988</a>, text <a class="crisis-tap" href="sms:741741?&amp;body=HOME">HOME to 741741</a>, or call <a class="crisis-tap" href="tel:911">911</a>. <a href="#help-now">More lines below</a></p>`,
         `<h1>Find Help</h1>`,
         `<p class="pre-subtitle">What are you facing?</p>`,
         `<p class="pre-lede">Say it the way you would say it to a friend. Each page here starts with what you are carrying, reads Scripture in context, and ends with something you can do this week and people who can help.</p>`,

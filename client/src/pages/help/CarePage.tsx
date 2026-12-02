@@ -235,9 +235,9 @@ export default function CarePage() {
           {sensitive && (
             <p style={{ fontFamily: "var(--U)", fontSize: "14px", lineHeight: 1.6, color: "var(--charcoal-fg)", margin: "0 0 var(--s-3)", padding: "10px 14px", border: "1px solid var(--charcoal-soft)", borderLeft: "3px solid var(--mustard)", borderRadius: "var(--radius-sm)" }}>
               In danger or thinking about ending your life? Call or text{" "}
-              <a href="tel:988" style={{ color: "inherit", fontWeight: 700 }}>988</a>, text{" "}
-              <a href="sms:741741?&body=HOME" style={{ color: "inherit", fontWeight: 700 }}>HOME to 741741</a>, or call{" "}
-              <a href="tel:911" style={{ color: "inherit", fontWeight: 700 }}>911</a>.{" "}
+              <a href="tel:988" className="crisis-tap" style={{ color: "inherit", fontWeight: 700 }}>988</a>, text{" "}
+              <a href="sms:741741?&body=HOME" className="crisis-tap" style={{ color: "inherit", fontWeight: 700 }}>HOME to 741741</a>, or call{" "}
+              <a href="tel:911" className="crisis-tap" style={{ color: "inherit", fontWeight: 700 }}>911</a>.{" "}
               <a href="#help-now" style={{ color: "var(--mustard)", fontWeight: 600 }}>More help below</a>
             </p>
           )}

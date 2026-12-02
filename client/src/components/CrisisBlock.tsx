@@ -128,9 +128,9 @@ export function CrisisBlock({
       >
         <p style={{ fontFamily: "var(--B)", fontSize: "15px", lineHeight: 1.7, color: "var(--ink-muted)", margin: 0 }}>
           If you are in crisis or thinking about ending your life, call or text{" "}
-          <a href="tel:988" style={{ color: "var(--ink)", fontWeight: 600 }}>988</a> for the Suicide &amp; Crisis
-          Lifeline, or text <a href="sms:741741?&body=HOME" style={{ color: "var(--ink)", fontWeight: 600 }}>HOME to 741741</a>.
-          If anyone is in immediate danger, call <a href="tel:911" style={{ color: "var(--ink)", fontWeight: 600 }}>911</a>.
+          <a href="tel:988" className="crisis-tap" style={{ color: "var(--ink)", fontWeight: 600 }}>988</a> for the Suicide &amp; Crisis
+          Lifeline, or text <a href="sms:741741?&body=HOME" className="crisis-tap" style={{ color: "var(--ink)", fontWeight: 600 }}>HOME to 741741</a>.
+          If anyone is in immediate danger, call <a href="tel:911" className="crisis-tap" style={{ color: "var(--ink)", fontWeight: 600 }}>911</a>.
           {/* Lines beyond 988 and the Crisis Text Line, when the page's subject calls for them. */}
           {crisisLines(topics)
             .filter((r) => r.id !== "988" && r.id !== "crisis-text-line")
