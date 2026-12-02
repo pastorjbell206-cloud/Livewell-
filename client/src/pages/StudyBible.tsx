@@ -505,7 +505,7 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
           )}
           {!reading && !chosen && (
             <p className="sb-hint">
-              <span>New here? <button type="button" onClick={() => changeView("read")}>Read</button> shows the words alone, with nothing in the way.</span>
+              <span>New here? Tap a verse number to open its notes and cross-references. <button type="button" onClick={() => changeView("read")}>Read</button> shows the words alone, with nothing in the way.</span>
               <button type="button" className="sb-hint__x" aria-label="Keep the Study view and hide this line" onClick={() => changeView("study")}><X size={16} strokeWidth={1.75} aria-hidden /></button>
             </p>
           )}
@@ -629,8 +629,10 @@ function NavBtn({ href, label, children }: { href: string; label: string; childr
   );
 }
 
+/* The number as it is seen. Its button (.sb-num in index.css) is 44px or more each way around it, held in
+   the line by negative margins of the same size, so the hit area grows and the text does not move. */
 const verseNumStyle = (active: boolean): CSSProperties => ({
-  border: "none",
+  display: "inline-block",
   background: active ? "var(--mustard)" : "transparent",
   color: active ? "var(--charcoal)" : "var(--mustard-text)",
   fontFamily: "var(--U)",
@@ -639,19 +641,20 @@ const verseNumStyle = (active: boolean): CSSProperties => ({
   padding: "2px 5px",
   marginRight: "4px",
   borderRadius: "4px",
-  cursor: "pointer",
-  verticalAlign: "super",
   lineHeight: 1,
   minWidth: "24px",
   minHeight: "24px",
+  boxSizing: "border-box",
 });
 
 /** The verse number: the button a keyboard or a screen reader uses, with a dot when the verse has notes and a pen when the reader wrote one. */
 function VerseNum({ v, active, noted, mine, onVerse }: { v: BibleVerse; active: boolean; noted: boolean; mine?: Mark; onVerse: (v: BibleVerse) => void }) {
   const yours = mine ? (mine.note ? ", with your note" : ", which you highlighted") : "";
   return (
-    <button type="button" className="sb-num" data-v={v.v} aria-expanded={active} aria-controls={active ? PANEL_ID : undefined} aria-label={`Study verse ${v.v}${noted ? ", which has notes" : ""}${yours}`} onClick={(e) => { e.stopPropagation(); onVerse(v); }} style={verseNumStyle(active)}>
-      {v.v}{noted && <span className="sb-dot" aria-hidden />}{mine?.note && <PencilLine className="sb-pen" size={11} strokeWidth={1.75} aria-hidden />}
+    <button type="button" className="sb-num" data-v={v.v} aria-expanded={active} aria-controls={active ? PANEL_ID : undefined} aria-label={`Study verse ${v.v}${noted ? ", which has notes" : ""}${yours}`} onClick={(e) => { e.stopPropagation(); onVerse(v); }}>
+      <span className="sb-num__n" style={verseNumStyle(active)}>
+        {v.v}{noted && <span className="sb-dot" aria-hidden />}{mine?.note && <PencilLine className="sb-pen" size={11} strokeWidth={1.75} aria-hidden />}
+      </span>
     </button>
   );
 }

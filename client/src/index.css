@@ -1248,12 +1248,13 @@ footer{background:var(--charcoal);color:var(--charcoal-fg);padding:60px 0 40px}
 @media (hover: hover) { .sb-verse:hover { background: var(--bone-warm); } }
 .sb-dot { display: inline-block; width: 5px; height: 5px; margin-left: 3px; border-radius: 50%; background: currentColor; vertical-align: middle; }
 .sb-text--poetry .sb-verse { display: block; position: relative; padding-left: 2.2em; margin: 0 0 0.55em; line-height: 1.7; }
-/* A verse's number is 24px, as small as the type asks. Under a finger its
-   hit area is 44px square, centred on the number, and nothing looks different. */
-.sb-num { position: relative; }
-@media (pointer: coarse) {
-  .sb-num::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
-}
+/* A verse's number is 24px, as small as the type asks (.sb-num__n). Its button
+   is 44px or more each way around it: padding of 12px and 10px, taken back by
+   margins of the same size, so the hit area is a finger's and the line, the
+   number and the words beside it sit exactly where they did (4px stays after it). */
+.sb-num { position: relative; display: inline-block; padding: 12px 10px; margin: -12px -6px -12px -10px; border: 0; background: transparent; color: inherit; cursor: pointer; vertical-align: super; line-height: 1; }
+.sb-num:focus-visible { outline: none; }
+.sb-num:focus-visible .sb-num__n { outline: 2px solid var(--mustard); outline-offset: 2px; }
 .sb-text--poetry .sb-num { position: absolute; left: 0; top: 0.35em; }
 .sb-text--poetry .sb-line { display: block; padding-left: 1.2em; text-indent: -1.2em; }
 .sb-text--poetry .sb-line + .sb-line { padding-left: 2.6em; }
