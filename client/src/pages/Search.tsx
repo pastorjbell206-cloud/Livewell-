@@ -265,7 +265,7 @@ export default function SearchPage() {
 
   return (
     <Layout>
-      <SEOMeta title="Search" description="Search the essays, libraries, tools, and books on LiveWell." />
+      <SEOMeta title="Search" description="Search the essays, libraries, tools, and books on LiveWell." noindex />
       <InnerHead path="/search" title="Search LiveWell" plate="lens" className="sr-head" />
 
       {/* FIRST: the search box. */}

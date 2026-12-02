@@ -14,7 +14,7 @@
  *
  * URL parameters: ?section=<slug> shows one section, ?track=<slug> shows the
  * sections that answer for a taxonomy track (old hub links land here), and
- * ?q= searches the public essays (the WebSite SearchAction target).
+ * ?q= searches the public essays (the whole-site search, /search, is the WebSite SearchAction target).
  *
  * The search box sits in the hero, above "Start with these", so it stays put
  * while the reader types and the row below it gives way to the results; a

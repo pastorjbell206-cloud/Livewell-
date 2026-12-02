@@ -98,7 +98,7 @@ describe("every entry", () => {
     expect(doorForPath("/resources/creeds")).toBe("history");
     expect(doorForPath("/study/bible/john/3")).toBe("bible");
     expect(doorForPath("/books/believe")).toBe("about");
-    expect(doorForPath("/faq/does-god-exist")).toBe("questions");
+    expect(doorForPath("/theology/questions")).toBe("questions");
     expect(doorForPath("/help")).toBeNull();
     expect(nameForHref("/resources/context")).toBe("Bible background");
   });
