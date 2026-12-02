@@ -21,6 +21,9 @@
  * `started` is for a video the reader has just chosen by pressing its card:
  * that press is the press of play.
  *
+ * `posterSet` offers the picture before play in a smaller size as well
+ * (lib/filmThumbs.ts), so a phone need not load the full poster.
+ *
  * `handle` and `onTime` are for the words under a film (components/
  * FollowWords.tsx): `onTime` hears where the film is, and `handle.playFrom`
  * plays it from a given second. Pressing a line is a press of play, so on a
@@ -30,6 +33,7 @@ import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type 
 import { Captions, Play } from "lucide-react";
 import { readCaptionsOn, saveCaptionsOn } from "@/lib/captions";
 import { clock, noteFilmProgress, readFilmProgress, spokenLength } from "@/lib/filmLibrary";
+import type { PosterSet } from "@/lib/filmThumbs";
 import "./hosted-video.css";
 
 /** Show or hide a captions track. */
@@ -45,6 +49,7 @@ export interface HostedVideoHandle {
 export default function HostedVideo({
   src,
   poster,
+  posterSet,
   title,
   seconds,
   progressKey,
@@ -60,6 +65,8 @@ export default function HostedVideo({
 }: {
   src: string;
   poster: string;
+  /** Smaller copies of the poster, where the store holds them. */
+  posterSet?: PosterSet;
   title: string;
   seconds: number;
   progressKey: string;
@@ -171,7 +178,7 @@ export default function HostedVideo({
           </video>
         ) : (
           <button type="button" className="hv__start" onClick={() => setPlaying(true)} aria-label={left ? `${playLabel.replace(/^Play/, "Keep watching")} from ${clock(left)}: ${title}` : `${playLabel}: ${title} (${spokenLength(seconds)})`}>
-            <img src={poster} alt="" loading="lazy" decoding="async" width={vertical ? 720 : 1280} height={vertical ? 1280 : 720} />
+            <img src={poster} {...posterSet} alt="" loading="lazy" decoding="async" width={vertical ? 720 : 1280} height={vertical ? 1280 : 720} />
             <span className="hv__pill" aria-hidden="true">
               <Play size={18} fill="currentColor" />
               {left ? `Keep watching from ${clock(left)}` : playLabel}

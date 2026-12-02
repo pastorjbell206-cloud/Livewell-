@@ -26,6 +26,7 @@ import UpNext from "@/components/UpNext";
 import { followHash } from "@/lib/followHash";
 import { captionsFor } from "@/lib/captions";
 import { lengthLabel } from "@/lib/filmLength";
+import { posterSet } from "@/lib/filmThumbs";
 import { FILM_ANCHOR, arrivedToPlay, filmBySlug, filmPageHref, filmPicture, libraryHref, placeInSeries, playOnArrival } from "@/lib/filmLibrary";
 
 type Line = { text: string; ref?: string; shown?: boolean };
@@ -103,7 +104,7 @@ export default function NarratedFilmBody({
           a person. Every word is under the film.
         </p>
 
-        <HostedVideo src={film.video} poster={film.poster} title={film.title} seconds={film.seconds} progressKey={film.slug} captions={captionsFor("films", film.slug)}
+        <HostedVideo src={film.video} poster={film.poster} posterSet={posterSet("films", film.slug, film.poster)} title={film.title} seconds={film.seconds} progressKey={film.slug} captions={captionsFor("films", film.slug)}
           playLabel="Play the film"
           started={started}
           handle={follow.player}

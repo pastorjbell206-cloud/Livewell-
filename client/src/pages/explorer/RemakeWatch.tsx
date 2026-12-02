@@ -23,6 +23,7 @@ import UpNext from "@/components/UpNext";
 import { captionsFor } from "@/lib/captions";
 import { LIBRARY_PATH, arrivedToPlay, playOnArrival, readFilmProgress } from "@/lib/filmLibrary";
 import { lengthLabel } from "@/lib/filmLength";
+import { posterSet } from "@/lib/filmThumbs";
 import { moreById, moreHref } from "@/lib/moreFilms";
 import { REMAKES, REMAKE_WATCH, loadRemakeWords, remakeBySlug, remakeHref, remakeKey, remakePicture, remakePoster, remakeVideo, sourceLine, watchedRemake, type Remake, type RemakeSection } from "@/lib/remakes";
 import "./film-library.css";
@@ -91,6 +92,7 @@ function Watch({ film }: { film: Remake }) {
               vertical={film.vertical}
               src={remakeVideo(film.slug)}
               poster={remakePoster(film.slug)}
+              posterSet={film.vertical ? undefined : posterSet("remakes", film.slug, remakePoster(film.slug))}
               title={film.title}
               seconds={film.seconds}
               progressKey={remakeKey(film.slug)}
