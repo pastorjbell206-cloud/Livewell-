@@ -193,6 +193,22 @@ describe("the whole site, as a reader searches it", () => {
     expect(top("is america a christian nation")).toBe("/nation/christian-nation");
   });
 
+  it("puts the page itself ahead of a track session that opens it, and shows two sessions at most", () => {
+    const found = rankEntries(entries, "did jesus exist");
+    expect(found[0].href).toBe("/questions/jesus/did-jesus-exist");
+    const session = (e: { href: string }) => /^\/tracks\/[^/]+\/\d+$/.test(e.href);
+    expect(found.filter(session).length).toBeGreaterThan(0);
+    expect(found.filter(session).length).toBeLessThanOrEqual(2);
+    // every page found by its own title comes before the first session
+    const firstSession = found.findIndex(session);
+    for (const e of found.slice(firstSession)) expect(session(e) || !["did", "jesus", "exist"].every((w) => e.title.toLowerCase().includes(w)), e.title).toBe(true);
+    for (const q of ["prayer", "grace", "why does god allow suffering", "resurrection"]) {
+      expect(rankEntries(entries, q).filter(session).length, q).toBeLessThanOrEqual(2);
+    }
+    // a track is still found by its own name
+    expect(rankEntries(entries, "weigh the case for yourself")[0].href).toBe("/tracks/skeptical");
+  });
+
   it("finds a wisdom topic, an Honest Answer, a devotion, and a catechism question by their own words", () => {
     expect(top("wayward child")).toBe("/wisdom/wayward-child");
     expect(top("did the resurrection actually happen")).toBe("/answers/did-the-resurrection-actually-happen");
