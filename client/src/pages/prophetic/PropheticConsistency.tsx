@@ -86,6 +86,12 @@ export default function PropheticConsistency({ config }: { config: SectionConfig
       <SEOMeta title="Do You Hold Your Own Side to the Same Standard?" description="A self-check on whether you defend truth selectively, with one standard for your side and another for your opponents. A mirror, not a weapon." url={`https://www.livewellbyjamesbell.co${config.base}/consistency`} />
       <div className="pc-page">
       <InnerHead path={`${config.base}/consistency`} title="Do you hold your own side to the same standard?" line="One standard, or two?" plate="arch">
+        {/* One tap to the first question for a reader who has read the introduction before; the introduction stays as it is. */}
+        {data && (
+          <p className="pg-head__actions">
+            <a href="#the-test" className="btn btn--quiet">Go to the test</a>
+          </p>
+        )}
         {data && data.intro.split("\n\n").map((p, i) => <p key={i} className="pg-head__lede">{p}</p>)}
       </InnerHead>
 
@@ -104,7 +110,7 @@ export default function PropheticConsistency({ config }: { config: SectionConfig
             </div>
           </section>
 
-          <section style={{ background: "var(--bone)", padding: "var(--s-5) var(--gutter) var(--s-6)" }}>
+          <section id="the-test" style={{ background: "var(--bone)", padding: "var(--s-5) var(--gutter) var(--s-6)", scrollMarginTop: "90px" }}>
             <div style={{ ...wrap, display: "flex", flexDirection: "column", gap: "12px" }}>
               <p style={{ fontFamily: "var(--U)", fontSize: "14px", lineHeight: 1.6, color: "var(--ink-muted)", margin: 0 }}>
                 Mark the ones that land. Your marks stay on this device, so you can leave and come back.
