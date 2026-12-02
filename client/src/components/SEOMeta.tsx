@@ -12,6 +12,7 @@
  * mounts on a route, it overrides them.
  */
 import { useLocation } from "wouter";
+import { META_DESCRIPTION } from "@/lib/positioning";
 import { SITE_URL, SITE_NAME, AUTHOR_NAME, OG_DEFAULT_IMAGE } from "@/lib/site";
 import { SAME_AS } from "@/lib/channels";
 
@@ -162,8 +163,7 @@ export function getWebSiteSchema() {
     "@type": "WebSite",
     name: SITE_NAME,
     url: SITE_URL,
-    description:
-      "Theology that carries the weight of everyday life. Essays on faith, justice, marriage, parenting, and pastoral ministry.",
+    description: META_DESCRIPTION,
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE_URL}/writing?q={search_term_string}`,

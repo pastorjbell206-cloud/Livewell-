@@ -6,6 +6,7 @@ import { APP_ENTRY, DOORS, EVERYTHING_ENTRY, HELP_ENTRY, LEGAL_LINKS, LIBRARY_EN
 import { channelUrl, liveChannels } from "@/lib/channels";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import FollowRow from "@/components/FollowRow";
+import { HOME_HEADLINE } from "@/lib/positioning";
 
 // Vertical padding brings each footer link to a ~44px tap target (Apple/Google
 // minimum) so the dense footer is easy to hit on a phone; the padding provides
@@ -84,7 +85,7 @@ export default function Footer() {
         {/* Brand */}
         <div style={{ marginBottom: "28px" }}>
           <div style={{ fontSize: "22px", fontWeight: 500, color: "var(--gold)", marginBottom: "8px", fontFamily: "var(--F)" }}>LiveWell</div>
-          <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.75)", lineHeight: "1.7", margin: 0 }}>Theology that carries the weight of everyday life.</p>
+          <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.75)", lineHeight: "1.7", margin: 0 }}>{HOME_HEADLINE}</p>
           {ENDS_URL && (
             <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.75)", lineHeight: "1.7", margin: "4px 0 0" }}>
               James also founded{" "}
