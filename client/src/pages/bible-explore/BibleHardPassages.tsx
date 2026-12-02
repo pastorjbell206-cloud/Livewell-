@@ -10,6 +10,11 @@
  * question (the build leaves out any whose chapter has no note). The book
  * pages give these passages no kinds, so none are invented: they are listed
  * by book, and the page says so.
+ *
+ * Each book is a row that opens in place (shared.tsx, Fold): its name and how
+ * many passages it has, the first book open. The rows are the list of books
+ * the page used to carry as a row of chips. The care lines stand outside the
+ * rows, at the top and under each testament, so they show with every row shut.
  */
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
@@ -24,7 +29,7 @@ import { chapterBookName, chapterHref } from "@/lib/bible";
 import { fetchHard, type HardData } from "@/lib/bibleExplore";
 import { HELP_ENTRY } from "@/lib/siteCatalog";
 import { Band, Status, useLoad } from "../study-bible/shared";
-import { NotYet, TestamentChips, useStaged, type Testament } from "./shared";
+import { Fold, NotYet, TestamentChips, useFolds, type Testament } from "./shared";
 import "../study-bible/bible.css";
 import "./explore.css";
 
@@ -70,7 +75,6 @@ export function HardView({ data }: { data: HardData }) {
   const [query, setQuery] = useState("");
   const [testament, setTestament] = useState<Testament>("all");
   const count = data.books.reduce((n, b) => n + b.items.length, 0);
-  const all = useStaged();
 
   const q = fold(query.trim());
   const shown = useMemo(
@@ -82,6 +86,11 @@ export function HardView({ data }: { data: HardData }) {
     [data.books, testament, q],
   );
   const total = shown.reduce((n, b) => n + b.items.length, 0);
+  // Each book is a row that opens in place; a search opens every book it finds a passage in.
+  const folds = useFolds(
+    shown.map((b) => `hard-${b.slug}`),
+    { openAll: q !== "" },
+  );
 
   return (
     <>
@@ -104,7 +113,7 @@ export function HardView({ data }: { data: HardData }) {
           </p>
         </div>
 
-        {total === 0 ? (
+        {total === 0 && (
           <p className="bx-note">
             No hard passage matches that.{" "}
             <button
@@ -118,46 +127,41 @@ export function HardView({ data }: { data: HardData }) {
               Show every passage
             </button>
           </p>
-        ) : (
-          <nav aria-label="Books">
-            <ul className="bx-books">
-              {shown.map((b) => (
-                <li key={b.slug}>
-                  <a href={`#hard-${b.slug}`}>
-                    {b.name} <span>{b.items.length}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
         )}
       </Band>
 
-      {PARTS.filter(([t]) => shown.some((b) => b.testament === t)).filter((_, i) => all || i === 0).map(([t, name], i) => (
+      {PARTS.filter(([t]) => shown.some((b) => b.testament === t)).map(([t, name], i) => (
         <Band key={t} tone={i % 2 ? "bone" : "warm"}>
           <div className="bx-band__head">
             <h2 id={`hard-${t.toLowerCase()}`}>{name}</h2>
           </div>
-          {shown
-            .filter((b) => b.testament === t)
-            .map((b) => (
-              <section key={b.slug} className="bx-hardbook" aria-labelledby={`hard-${b.slug}`}>
-                <h3 id={`hard-${b.slug}`} tabIndex={-1}>
-                  <Link href={`/study/bible/${b.slug}#hard-passages`}>{b.name}</Link>
-                </h3>
-                <ul className="bk-hard">
-                  {b.items.map((h) => (
-                    <li key={h.ref}>
-                      <MessageCircleQuestion aria-hidden="true" size={20} strokeWidth={1.75} />
-                      <Link href={chapterHref(b.slug, h.ch, h.v)}>
-                        {chapterBookName(b)} {h.ref}
-                      </Link>
-                      <span>{h.line}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+          <div className="bx-folds bx-folds--books">
+            {shown
+              .filter((b) => b.testament === t)
+              .map((b) => {
+                const id = `hard-${b.slug}`;
+                return (
+                  <Fold key={b.slug} id={id} level={3} title={b.name} count={`${b.items.length} ${b.items.length === 1 ? "passage" : "passages"}`} open={folds.isOpen(id)} onToggle={() => folds.toggle(id)}>
+                    <div className="bx-hardbook">
+                      <p className="bx-entry__meta">
+                        <Link href={`/study/bible/${b.slug}#hard-passages`}>On the {b.name} page</Link>
+                      </p>
+                      <ul className="bk-hard">
+                        {b.items.map((h) => (
+                          <li key={h.ref}>
+                            <MessageCircleQuestion aria-hidden="true" size={20} strokeWidth={1.75} />
+                            <Link href={chapterHref(b.slug, h.ch, h.v)}>
+                              {chapterBookName(b)} {h.ref}
+                            </Link>
+                            <span>{h.line}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </Fold>
+                );
+              })}
+          </div>
           <CareLine lines={data.care} />
           <p className="bx-top">
             <a href="#hard">Back to the top of the list</a>

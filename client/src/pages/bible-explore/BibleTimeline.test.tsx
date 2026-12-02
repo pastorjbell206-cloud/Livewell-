@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { renderWithProviders } from "@/test/harness";
+import { openEveryRow } from "./open-rows";
 import { isTimeline, type TimelineData } from "@/lib/bibleExplore";
 import type { BookIntro } from "@/lib/bible-notes";
 // @ts-expect-error a plain .mjs build library, read here to hold its rules
@@ -101,20 +102,41 @@ describe("the timeline's data", () => {
 describe("the timeline page", () => {
   it("draws every entry once, each with the way to its book", () => {
     renderWithProviders(<TimelineView data={DATA} />);
+    openEveryRow();
     expect(document.querySelectorAll("li[data-kind]")).toHaveLength(DATA.entries.length);
     for (const li of Array.from(document.querySelectorAll("li[data-kind]"))) {
       const links = Array.from(li.querySelectorAll("a")).map((a) => a.getAttribute("href") ?? "");
       expect(links.some((h) => h.startsWith("/study/bible/")), li.id).toBe(true);
     }
-    // The line of time is a list of links to the stretches of years below it.
-    const line = within(screen.getByRole("navigation", { name: "The line of time" })).getAllByRole("link");
+    // The line of time is its stretches of years, each a row with its own address.
+    const line = within(screen.getByRole("group", { name: "The line of time" })).getAllByRole("heading", { level: 2 });
     expect(line).toHaveLength(DATA.bands.length);
-    for (const a of line) expect(document.getElementById(a.getAttribute("href")!.slice(1))).toBeTruthy();
+    expect(line.map((h) => h.id)).toEqual(DATA.bands.map((x) => x.id));
     expect(screen.getByRole("link", { name: "Genesis 1:1" }).getAttribute("href")).toBe("/study/bible/genesis/1#v1");
+  });
+
+  it("opens one stretch of years at a time: the first dated one is open, each row has its count, and an entry's own address opens its stretch", async () => {
+    renderWithProviders(<TimelineView data={DATA} />);
+    const rows = Array.from(document.querySelectorAll<HTMLButtonElement>(".bx-fold__h button"));
+    const firstDated = DATA.bands.findIndex((b) => b.id !== "no-year");
+    expect(rows.map((b) => b.getAttribute("aria-expanded"))).toEqual(DATA.bands.map((_, i) => String(i === firstDated)));
+    DATA.bands.forEach((b, i) => expect(rows[i].textContent).toBe(`${b.name}${DATA.entries.filter((e) => e.band === b.id).length} entries`));
+    // An entry in a closed stretch is not drawn until its address is asked for.
+    const far = DATA.entries.find((e) => e.band === DATA.bands[DATA.bands.length - 1].id && !e.group)!;
+    expect(document.getElementById(far.id)).toBeNull();
+    window.history.replaceState(null, "", `#${far.id}`);
+    try {
+      fireEvent(window, new HashChangeEvent("hashchange"));
+      await waitFor(() => expect(document.getElementById(far.id)).toBeTruthy());
+      expect(rows[rows.length - 1].getAttribute("aria-expanded")).toBe("true");
+    } finally {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
   });
 
   it("shows both dates where books differ, says they differ, and picks neither", () => {
     renderWithProviders(<TimelineView data={DATA} />);
+    openEveryRow();
     const first = DATA.groups.find((g) => g.id === "crucifixion")!.entries[0];
     const box = document.getElementById(first)!.closest(".bx-same") as HTMLElement;
     expect(box.hasAttribute("data-differ")).toBe(true);
@@ -133,13 +155,16 @@ describe("the timeline page", () => {
     const count = () => document.querySelectorAll("li[data-kind]").length;
     const ot = new Set(DATA.books.filter((b) => b.testament === "OT").map((b) => b.slug));
     fireEvent.click(screen.getByRole("button", { name: "Old Testament" }));
+    openEveryRow();
     expect(count()).toBe(DATA.entries.filter((e) => ot.has(e.book)).length);
+    // One book chosen: every stretch it has an entry in is open.
     fireEvent.change(screen.getByLabelText("One book"), { target: { value: "mark" } });
     expect(count()).toBe(DATA.entries.filter((e) => e.book === "mark").length);
     fireEvent.click(screen.getByRole("button", { name: "How the books came to be" }));
     expect(count()).toBe(DATA.entries.filter((e) => e.book === "mark" && e.kind === "book").length);
     expect(screen.getByRole("status").textContent).toContain(`of ${DATA.entries.length} entries`);
     fireEvent.click(screen.getAllByRole("button", { name: "Show everything" })[0]);
+    openEveryRow();
     expect(count()).toBe(DATA.entries.length);
   });
 
@@ -157,7 +182,9 @@ describe("the timeline page", () => {
     vi.stubGlobal("fetch", answer(DATA));
     const { unmount } = renderWithProviders(<BibleTimeline />);
     expect(screen.getByRole("heading", { level: 1, name: "The Bible's timeline" })).toBeTruthy();
-    await waitFor(() => expect(document.querySelectorAll("li[data-kind]").length).toBe(DATA.entries.length));
+    await waitFor(() => expect(screen.getByLabelText("One book")).toBeTruthy());
+    openEveryRow();
+    expect(document.querySelectorAll("li[data-kind]").length).toBe(DATA.entries.length);
     unmount();
     vi.stubGlobal("fetch", answer({ v: 1 }));
     renderWithProviders(<BibleTimeline />);

@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { renderWithProviders } from "@/test/harness";
+import { openEveryRow } from "./open-rows";
 import { isThemes, type ThemesData } from "@/lib/bibleExplore";
 import type { BookIntro } from "@/lib/bible-notes";
 // @ts-expect-error a plain .mjs build library, read here to hold its rules
@@ -61,6 +62,7 @@ describe("the themes' data", () => {
 describe("the themes page", () => {
   it("lists every theme once, each book's paragraph under it with the way to the book", () => {
     renderWithProviders(<ThemesView data={DATA} />);
+    openEveryRow();
     expect(cards()).toBe(DATA.themes.length);
     const day = DATA.themes.find((t) => t.title.toLowerCase() === "the day of the lord")!;
     const card = document.getElementById(day.id)!;
@@ -72,8 +74,26 @@ describe("the themes page", () => {
     }
     // Sorted by the alphabet alone: every letter heading has its themes.
     const letters = Array.from(new Set(DATA.themes.map((t) => letterOf(t.title))));
-    expect(within(screen.getByRole("navigation", { name: "Jump to a letter" })).getAllByRole("link")).toHaveLength(letters.length);
+    expect(document.querySelectorAll(".bx-fold")).toHaveLength(letters.length);
     for (const l of letters) expect(document.getElementById(`themes-${l}`)).toBeTruthy();
+  });
+
+  it("opens one letter at a time: the first is open, each row says how many themes it has, and a theme named further down opens its letter", async () => {
+    renderWithProviders(<ThemesView data={DATA} />);
+    const letters = Array.from(new Set(DATA.themes.map((t) => letterOf(t.title))));
+    const rows = Array.from(document.querySelectorAll<HTMLButtonElement>(".bx-fold__h button"));
+    expect(rows.map((b) => b.getAttribute("aria-expanded"))).toEqual(letters.map((_, i) => String(i === 0)));
+    letters.forEach((l, i) => {
+      const n = DATA.themes.filter((t) => letterOf(t.title) === l).length;
+      expect(rows[i].textContent).toBe(`${l}${n} ${n === 1 ? "theme" : "themes"}`);
+    });
+    expect(cards()).toBe(DATA.themes.filter((t) => letterOf(t.title) === letters[0]).length);
+    // "Named by more than one book" links to a theme under a closed letter: the letter opens.
+    const day = DATA.themes.find((t) => t.title.toLowerCase() === "the day of the lord")!;
+    expect(document.getElementById(day.id)).toBeNull();
+    fireEvent.click(screen.getByRole("link", { name: day.title }));
+    await waitFor(() => expect(document.getElementById(day.id)).toBeTruthy());
+    expect(document.getElementById("themes-D")!.querySelector("button")!.getAttribute("aria-expanded")).toBe("true");
   });
 
   it("finds a theme by its title, a word of its paragraph, or a book", () => {
@@ -86,6 +106,7 @@ describe("the themes page", () => {
     fireEvent.change(screen.getByLabelText("Find a theme"), { target: { value: "zzzz" } });
     expect(screen.getByText(/No theme matches that/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Show every theme" }));
+    openEveryRow();
     expect(cards()).toBe(DATA.themes.length);
   });
 
@@ -93,6 +114,7 @@ describe("the themes page", () => {
     renderWithProviders(<ThemesView data={DATA} />);
     fireEvent.click(screen.getByRole("button", { name: "New Testament" }));
     const nt = new Set(DATA.books.filter((b) => b.testament === "NT").map((b) => b.slug));
+    openEveryRow();
     expect(cards()).toBe(DATA.themes.filter((t) => t.entries.some((e) => nt.has(e.book))).length);
     const day = DATA.themes.find((t) => t.title.toLowerCase() === "the day of the lord")!;
     expect(document.getElementById(day.id)!.querySelectorAll(".bx-word__entry")).toHaveLength(day.entries.filter((e) => nt.has(e.book)).length);

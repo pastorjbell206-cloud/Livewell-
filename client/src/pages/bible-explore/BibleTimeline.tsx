@@ -9,8 +9,11 @@
  * more than one book tells of one event, their entries stand side by side,
  * and when they do not date it alike the page says so and chooses none.
  *
- * It is a list all the way down (the line is drawn by CSS), so a keyboard and
- * a screen reader get the same page a mouse does.
+ * It is a list all the way down, so a keyboard and a screen reader get the
+ * same page a mouse does. Each stretch of years is a row that opens in place
+ * (shared.tsx, Fold): its name, a bar for how much the books place there and
+ * the count; the first dated stretch is open, and choosing one book opens
+ * every stretch that book has an entry in.
  */
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
@@ -23,7 +26,7 @@ import { LoadFailed } from "@/components/LoadFailed";
 import { chapterBookName, chapterHref } from "@/lib/bible";
 import { fetchTimeline, nameList, type ExploreBook, type TimelineData, type TimelineEntry, type TimelineKind } from "@/lib/bibleExplore";
 import { Band, Status, useLoad } from "../study-bible/shared";
-import { NotYet, TestamentChips, onJump, useStaged, type Testament } from "./shared";
+import { Fold, NotYet, TestamentChips, onJump, useFolds, type Testament } from "./shared";
 import "../study-bible/bible.css";
 import "./explore.css";
 
@@ -68,7 +71,6 @@ export function TimelineView({ data, initialBook = "" }: { data: TimelineData; i
   const [testament, setTestament] = useState<Testament>("all");
   const [bookSlug, setBookSlug] = useState(data.books.some((b) => b.slug === initialBook) ? initialBook : "");
   const [kind, setKind] = useState<Kind>("all");
-  const all = useStaged();
 
   const books = useMemo(() => new Map(data.books.map((b) => [b.slug, b])), [data.books]);
   const groups = useMemo(() => new Map(data.groups.map((g) => [g.id, g])), [data.groups]);
@@ -93,16 +95,39 @@ export function TimelineView({ data, initialBook = "" }: { data: TimelineData; i
     setKind("all");
   };
 
-  // An event more than one book tells of is drawn once, where its first entry falls.
-  const drawn = new Set<string>();
-  const rows = (band: string) =>
-    shown
+  // An event more than one book tells of is drawn once, in the earliest stretch one of its entries falls in.
+  const bandAt = useMemo(() => new Map(data.bands.map((b, i) => [b.id, i])), [data.bands]);
+  const groupBand = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const e of shown) {
+      if (!e.group || !groups.has(e.group)) continue;
+      const at = m.get(e.group);
+      if (at === undefined || (bandAt.get(e.band) ?? 0) < (bandAt.get(at) ?? 0)) m.set(e.group, e.band);
+    }
+    return m;
+  }, [shown, groups, bandAt]);
+  const live = data.bands.filter((b) => shown.some((e) => e.band === b.id));
+  const folds = useFolds(
+    live.map((b) => b.id),
+    {
+      openAll: bookSlug !== "",
+      first: live.find((b) => b.id !== "no-year")?.id,
+      // An entry's own address opens the stretch it is drawn in.
+      groupOf: (id) => {
+        const e = byId.get(id);
+        return e && shownIds.has(e.id) ? ((e.group && groupBand.get(e.group)) ?? e.band) : undefined;
+      },
+    },
+  );
+  const rows = (band: string) => {
+    const drawn = new Set<string>();
+    return shown
       .filter((e) => e.band === band)
       .map((e) => {
         const g = e.group ? groups.get(e.group) : undefined;
         const b = books.get(e.book)!;
         if (!g) return <Entry key={e.id} e={e} book={b} />;
-        if (drawn.has(g.id)) return null;
+        if (groupBand.get(g.id) !== band || drawn.has(g.id)) return null;
         drawn.add(g.id);
         const members = g.entries.map((id) => byId.get(id)).filter((m): m is TimelineEntry => !!m);
         const here = members.filter((m) => shownIds.has(m.id));
@@ -126,6 +151,7 @@ export function TimelineView({ data, initialBook = "" }: { data: TimelineData; i
           </li>
         );
       });
+  };
 
   return (
     <>
@@ -166,66 +192,65 @@ export function TimelineView({ data, initialBook = "" }: { data: TimelineData; i
           </p>
         </div>
 
-        {shown.length === 0 ? (
+        {shown.length === 0 && (
           <p className="bx-note">
             Nothing on the timeline matches that.{" "}
             <button type="button" className="bx-reset" onClick={reset}>
               Show everything
             </button>
           </p>
-        ) : (
-          <nav aria-label="The line of time">
-            <ol className="bx-line">
-              {data.bands.map((b) => {
-                const n = shown.filter((e) => e.band === b.id).length;
-                const row = (
-                  <>
-                    <span className="bx-line__name">{b.name}</span>
-                    <span className="bx-line__bar" aria-hidden="true">
-                      <i style={{ ["--n" as string]: n / most }} />
-                    </span>
-                    <span className="bx-line__n">
-                      {n}
-                      <span className="sr-only"> entries</span>
-                    </span>
-                  </>
-                );
-                return <li key={b.id}>{n ? <a href={`#${b.id}`} onClick={onJump(b.id)}>{row}</a> : <span className="bx-line__row">{row}</span>}</li>;
-              })}
-            </ol>
-          </nav>
         )}
       </Band>
 
-      {data.bands
-        .filter((b) => shown.some((e) => e.band === b.id))
-        .filter((_, i) => all || i === 0)
-        .map((b, i) => (
-          <Band key={b.id} tone={i % 2 ? "bone" : "warm"}>
-            <div className="bx-band__head">
-              <h2 id={b.id} tabIndex={-1}>
-                {b.name}
-              </h2>
-              <p>
-                {b.id === "no-year"
-                  ? "The books give these no year, so they are not placed on the line. They are in the Bible's order."
-                  : "Listed by the first year each book's own words name."}
-              </p>
-            </div>
-            <ol className={`bk-tl bx-tl${i ? " bx-far" : ""}`}>{rows(b.id)}</ol>
-            <p className="bx-top">
-              <a href="#line" onClick={onJump("line")}>Back to the line of time</a>
-              {narrowed && (
+      {shown.length > 0 && (
+        <Band tone="warm">
+          <div className="bx-folds bx-folds--line" role="group" aria-label="The line of time">
+            {data.bands.map((b, i) => {
+              const n = shown.filter((e) => e.band === b.id).length;
+              const bar = (
+                <span className="bx-line__bar" aria-hidden="true">
+                  <i style={{ ["--n" as string]: n / most }} />
+                </span>
+              );
+              const count = (
                 <>
-                  {" "}
-                  <button type="button" className="bx-reset" onClick={reset}>
-                    Show everything
-                  </button>
+                  {n}
+                  <span className="sr-only"> entries</span>
                 </>
-              )}
-            </p>
-          </Band>
-        ))}
+              );
+              if (!n)
+                return (
+                  <p key={b.id} className="bx-fold bx-fold--none">
+                    <span className="bx-fold__name">{b.name}</span>
+                    {bar}
+                    <span className="bx-fold__n">{count}</span>
+                  </p>
+                );
+              return (
+                <Fold key={b.id} id={b.id} title={b.name} bar={bar} count={count} open={folds.isOpen(b.id)} onToggle={() => folds.toggle(b.id)}>
+                  <p className="bx-fold__note">
+                    {b.id === "no-year"
+                      ? "The books give these no year, so they are not placed on the line. They are in the Bible's order."
+                      : "Listed by the first year each book's own words name."}
+                  </p>
+                  <ol className={`bk-tl bx-tl${i ? " bx-far" : ""}`}>{rows(b.id)}</ol>
+                  <p className="bx-top">
+                    <a href="#line" onClick={onJump("line")}>Back to the line of time</a>
+                    {narrowed && (
+                      <>
+                        {" "}
+                        <button type="button" className="bx-reset" onClick={reset}>
+                          Show everything
+                        </button>
+                      </>
+                    )}
+                  </p>
+                </Fold>
+              );
+            })}
+          </div>
+        </Band>
+      )}
     </>
   );
 }
