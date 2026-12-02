@@ -88,7 +88,7 @@ export function AtlasView({ data, initialPlace = "" }: { data: AtlasData; initia
   return (
     <Band id="atlas">
       <p className="bx-lede">
-        {data.places.length} places from the maps of {data.books.length} books, each where its own book page puts it. Choose a place to see the books and chapters that name it.
+        {data.places.length} places from the maps of {data.books.length} books, each where its own book page puts it.
       </p>
       <NotYet without={data.without} what="map" />
 

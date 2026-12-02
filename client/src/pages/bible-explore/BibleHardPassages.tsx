@@ -89,7 +89,6 @@ export function HardView({ data }: { data: HardData }) {
         <p className="bx-lede">
           {count} passages from the pages of {data.books.length} books: the places where readers often stop and ask.
         </p>
-        <p className="bx-note">Each one opens its chapter, where the notes face the question.</p>
         <CareLine lines={data.care} />
         <p className="bx-note">The book pages do not sort these passages by kind, so they are listed by book, in the Bible's order.</p>
         <NotYet without={data.without} what="list of hard passages" />

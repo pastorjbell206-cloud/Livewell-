@@ -98,7 +98,7 @@ export function GlanceView({ data }: { data: GlanceData }) {
         <p className="bx-lede">
           All {data.books.length} books, each drawn as one band in {count} parts, from the outline on its own page.
         </p>
-        <p className="bx-note">A part is as wide as the stretch of its book it covers. Choose a part to open the chapter where it starts.</p>
+        <p className="bx-note">A part is as wide as the stretch of its book it covers.</p>
         <div className="bx-filters">
           <TestamentChips value={testament} onChange={setTestament} />
           <div className="bx-field">
