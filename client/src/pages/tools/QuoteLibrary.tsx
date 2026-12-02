@@ -804,7 +804,7 @@ export default function QuoteLibrary() {
                       fontSize: "0.9rem",
                       fontWeight: 500,
                       padding: "0.75rem 2rem",
-                      background: "var(--charcoal)",
+                      background: "var(--ink)",
                       color: "var(--bone)",
                       border: "none",
                       borderRadius: "4px",
@@ -825,7 +825,7 @@ export default function QuoteLibrary() {
       <section
         style={{
           background: "var(--charcoal)",
-          color: "var(--bone)",
+          color: "var(--charcoal-fg)",
           padding: "3rem 1.5rem",
           textAlign: "center",
         }}
@@ -851,13 +851,13 @@ export default function QuoteLibrary() {
               fontWeight: 500,
               padding: "0.75rem 2rem",
               background: "var(--mustard)",
-              color: "var(--card)",
+              color: "var(--charcoal)",
               borderRadius: "4px",
               textDecoration: "none",
               display: "inline-block",
             }}
           >
-            Browse the Library
+            Read the essays
           </Link>
         </div>
       </section>
