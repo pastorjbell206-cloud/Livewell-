@@ -2150,7 +2150,7 @@ html.dark{--mark-a:#4A3C0E;--mark-b:#343B26;--mark-c:#22333C;--mark-line:#6A6252
 .sb-aa[aria-expanded="true"]{border-color:var(--ink)}
 .sb-sizerow{margin-top:8px}
 .sb-hint{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;padding:0 0 0 12px;border-left:2px solid var(--mustard);font-family:var(--U);font-size:13.5px;line-height:1.5;color:var(--ink-muted)}
-.sb-hint button:not(.sb-hint__x){border:0;padding:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:3px;cursor:pointer;min-height:24px}
+.sb-hint button:not(.sb-hint__x){border:0;padding:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:3px;cursor:pointer;min-height:44px}
 .sb-hint__x{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:var(--ink-muted);cursor:pointer}
 @media (max-width:420px){.sb-walkbtn{padding:0 14px}.sb-switch button{min-width:64px;padding:0 14px}}
 

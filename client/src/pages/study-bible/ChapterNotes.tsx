@@ -291,7 +291,7 @@ export function ChapterNotesBody(props: {
             return (
               <li key={o.v} style={{ display: "flex", gap: "12px", alignItems: "baseline", padding: "6px 0", borderBottom: "1px solid var(--border)" }}>
                 {verse ? (
-                  <a href={`#v${a}`} onClick={() => onVerse(verse)} style={{ ...quietLink, flex: "0 0 64px", fontFamily: "var(--U)", fontSize: "13px", fontWeight: 600 }}>{chapter}:{o.v.replace("-", "–")}</a>
+                  <a href={`#v${a}`} onClick={() => onVerse(verse)} style={{ ...quietLink, flex: "0 0 64px", padding: "11px 0", margin: "-11px 0", fontFamily: "var(--U)", fontSize: "13px", fontWeight: 600 }}>{chapter}:{o.v.replace("-", "–")}</a>
                 ) : <span style={{ flex: "0 0 64px", fontFamily: "var(--U)", fontSize: "13px" }}>{o.v}</span>}
                 <span style={{ fontFamily: "var(--B)", fontSize: "15.5px", lineHeight: 1.5, color: "var(--ink)" }}>{o.t}</span>
               </li>
@@ -324,7 +324,7 @@ export function ChapterNotesBody(props: {
                 </div>
                 <p style={{ margin: "6px 0 8px", fontFamily: "var(--B)", fontSize: "15.5px", lineHeight: 1.65, color: "var(--ink)" }}>{w.note}</p>
                 {at && (
-                  <button type="button" onClick={() => onWord(at.verse, at.index)} style={{ ...quietLink, border: "none", background: "none", padding: 0, cursor: "pointer", fontFamily: "var(--U)", fontSize: "13px" }}>
+                  <button type="button" onClick={() => onWord(at.verse, at.index)} style={{ ...quietLink, border: "none", background: "none", padding: "14px 0", margin: "-14px 0", cursor: "pointer", fontFamily: "var(--U)", fontSize: "13px" }}>
                     Open the dictionary and every place it appears
                   </button>
                 )}
@@ -380,12 +380,12 @@ export function ChapterNotesBody(props: {
         {place && (
           <nav aria-label="The story" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "10px" }}>
             {place.prev ? (
-              <Link href={`${chapterHref(place.prev.slug, place.prev.chapter)}?path=story`} style={{ ...quietLink, display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: "var(--U)", fontSize: "14px", textDecoration: "none" }}>
+              <Link href={`${chapterHref(place.prev.slug, place.prev.chapter)}?path=story`} style={{ ...quietLink, display: "inline-flex", alignItems: "center", gap: "6px", minHeight: "44px", fontFamily: "var(--U)", fontSize: "14px", textDecoration: "none" }}>
                 <ArrowLeft size={15} aria-hidden /> Before this in the story: {bookName(place.prev.slug)} {place.prev.chapter}
               </Link>
             ) : <span />}
             {place.next && (
-              <Link href={`${chapterHref(place.next.slug, place.next.chapter)}?path=story`} style={{ ...quietLink, display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: "var(--U)", fontSize: "14px", textDecoration: "none" }}>
+              <Link href={`${chapterHref(place.next.slug, place.next.chapter)}?path=story`} style={{ ...quietLink, display: "inline-flex", alignItems: "center", gap: "6px", minHeight: "44px", fontFamily: "var(--U)", fontSize: "14px", textDecoration: "none" }}>
                 Next in the story: {bookName(place.next.slug)} {place.next.chapter} <ArrowRight size={15} aria-hidden />
               </Link>
             )}
