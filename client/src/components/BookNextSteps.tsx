@@ -63,10 +63,10 @@ export function BookNextSteps({
           </h2>
           <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
             {shelf.map(book => (
-              <li key={book.href} style={{ padding: "12px 0", borderBottom: "1px solid var(--border)" }}>
+              <li key={book.href} style={{ padding: "4px 0", borderBottom: "1px solid var(--border)" }}>
                 <Link
                   href={book.href}
-                  style={{ display: "inline-flex", alignItems: "baseline", gap: "10px", textDecoration: "none" }}
+                  style={{ display: "flex", alignItems: "center", gap: "10px", minHeight: "44px", textDecoration: "none" }}
                 >
                   <span style={{ fontFamily: "var(--F)", fontSize: "19px", lineHeight: 1.3, color: "var(--ink)", borderBottom: "1px solid var(--mustard)", paddingBottom: "2px" }}>
                     {book.title}
