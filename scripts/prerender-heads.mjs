@@ -1543,9 +1543,10 @@ function withRouteSchemas(head, routePath) {
   return add.length ? `${head}\n    ${add.map((x) => `<script type="application/ld+json">${escapeJson(x)}</script>`).join("\n    ")}` : head;
 }
 async function ssrPaths() {
-  const { TOOLS = [] } = await loadTs("client/src/lib/toolsList.ts");
+  // Every tool page, those folded into another tool too (they still answer at their own address).
+  const { TOOL_LIST = [] } = await loadTs("client/src/lib/toolsList.ts");
   const shelf = (await loadTs("client/src/lib/bookShelf.ts")).BOOK_SHELF ?? [];
-  const tools = TOOLS.map((t) => t.href).filter((h) => typeof h === "string" && /^\/tools\/[a-z0-9-]+$/.test(h));
+  const tools = TOOL_LIST.map((t) => t.href).filter((h) => typeof h === "string" && /^\/tools\/[a-z0-9-]+$/.test(h));
   return [...new Set(["/about", "/books", ...shelf.map((b) => b.href), "/study", "/support", "/subscribe", "/contact", "/connect", ...tools])].filter((p) => !PAGE_BODIES[p]);
 }
 
