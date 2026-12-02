@@ -32,6 +32,8 @@ import { refHref } from "@/lib/scripture-ref";
 import { isPublicEssayHref } from "@/lib/shelf";
 import { SKEPTIC_TRACK_LIVE } from "@/lib/skepticTrack";
 import type { CarePageData, NeedsIndex } from "@/lib/needs";
+import { Fold } from "@/pages/bible-explore/shared";
+import "@/pages/bible-explore/explore.css";
 
 /**
  * A link a care page may show: never an essay that is off the shelf (it would
@@ -70,6 +72,33 @@ function Prose({ text, light = false }: { text: string; light?: boolean }) {
     </Markdown>
   );
 }
+
+/**
+ * A part of the page. On a long page (FOLDED) it is a row that opens in
+ * place, the Fold the Bible lists use; elsewhere it is the full section.
+ */
+function Part({ fold, id, eyebrow, title, tone, count, children }: { fold?: { open: boolean; onToggle: () => void }; id: string; eyebrow?: string; title: string; tone?: "bone" | "warm" | "dark"; count?: string; children: ReactNode }) {
+  if (!fold) return <Section id={id} eyebrow={eyebrow} title={title} tone={tone}>{children}</Section>;
+  return (
+    <div style={{ background: "var(--bone)", padding: "0 var(--s-4)" }}>
+      <div style={column}>
+        <Fold id={id} title={title} count={count ?? null} open={fold.open} onToggle={fold.onToggle}>
+          {children}
+        </Fold>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The care pages whose long parts fold into rows (the audit of 2026-12-02:
+ * /help/pastors ran to 37 screens on a phone). The first part and What to
+ * do this week start open; a link to a part (#this-week) opens it. The crisis
+ * lines are never folded.
+ */
+const FOLDED = new Set(["pastors"]);
+const OPEN_AT_START = ["whats-going-on", "this-week"];
+const FOLD_IDS = ["whats-going-on", "scripture", "why-hard", "this-week", "more-help", "helping", "questions"];
 
 function Section({ id, eyebrow, title, tone = "bone", children }: { id: string; eyebrow?: string; title: string; tone?: "bone" | "warm" | "dark"; children: ReactNode }) {
   const bg = tone === "dark" ? "var(--charcoal)" : tone === "warm" ? "var(--bone-warm)" : "var(--bone)";
@@ -138,6 +167,17 @@ export default function CarePage() {
   const [nonce, setNonce] = useState(0);
   const [state, setState] = useState<{ slug: string; data?: CarePageData; missing?: boolean; failed?: boolean } | null>(null);
   const [titles, setTitles] = useState<Record<string, { title: string; page: boolean }>>({});
+  const [openParts, setOpenParts] = useState<Set<string>>(() => new Set(OPEN_AT_START));
+  // A link to a folded part (the jump pills, a shared #more-help) opens it.
+  useEffect(() => {
+    const openNamed = () => {
+      const id = window.location.hash.slice(1);
+      if (FOLD_IDS.includes(id)) setOpenParts((open) => (open.has(id) ? open : new Set(open).add(id)));
+    };
+    openNamed();
+    window.addEventListener("hashchange", openNamed);
+    return () => window.removeEventListener("hashchange", openNamed);
+  }, []);
 
   useEffect(() => {
     if (!slug) return;
@@ -205,6 +245,20 @@ export default function CarePage() {
   const kitShown = kitItems.filter((i) => isLiveHref(i.href));
 
   const related = (data.related ?? []).filter((s) => titles[s]);
+  const folded = FOLDED.has(data.slug);
+  const fold = (id: string) =>
+    folded
+      ? {
+          open: openParts.has(id),
+          onToggle: () =>
+            setOpenParts((open) => {
+              const next = new Set(open);
+              if (next.has(id)) next.delete(id);
+              else next.add(id);
+              return next;
+            }),
+        }
+      : undefined;
 
   return (
     <Layout>
@@ -271,11 +325,11 @@ export default function CarePage() {
         </div>
       </section>
 
-      <Section id="whats-going-on" title="What's going on">
+      <Part fold={fold("whats-going-on")} id="whats-going-on" title="What's going on">
         <Prose text={data.happening} />
-      </Section>
+      </Part>
 
-      <Section id="scripture" tone="warm" title="What Scripture says">
+      <Part fold={fold("scripture")} count={`${data.scripture.passages.length} passage${data.scripture.passages.length === 1 ? "" : "s"}`} id="scripture" tone="warm" title="What Scripture says">
         <ScriptureNote rendering="bsb" />
         <Prose text={data.scripture.intro} />
         {data.scripture.passages.map((p) => (
@@ -292,13 +346,13 @@ export default function CarePage() {
             <Prose text={p.reading} />
           </figure>
         ))}
-      </Section>
+      </Part>
 
-      <Section id="why-hard" title="Why this is so hard">
+      <Part fold={fold("why-hard")} id="why-hard" title="Why this is so hard">
         <Prose text={data.whyHard} />
-      </Section>
+      </Part>
 
-      <Section id="this-week" tone="warm" title="What to do this week">
+      <Part fold={fold("this-week")} count={`${data.thisWeek.steps.length} step${data.thisWeek.steps.length === 1 ? "" : "s"}`} id="this-week" tone="warm" title="What to do this week">
         <Prose text={data.thisWeek.intro} />
         <ol style={{ listStyle: "none", margin: 0, padding: 0, counterReset: "step" }}>
           {data.thisWeek.steps.map((s, i) => (
@@ -311,9 +365,9 @@ export default function CarePage() {
             </li>
           ))}
         </ol>
-      </Section>
+      </Part>
 
-      <Section id="more-help" title="When to get more help">
+      <Part fold={fold("more-help")} id="more-help" title="When to get more help">
         <Prose text={data.moreHelp.body} />
         <h3 style={subhead}>Signs it is time to call someone</h3>
         <ul style={listStyle}>
@@ -326,9 +380,9 @@ export default function CarePage() {
         <p style={{ fontFamily: "var(--B)", fontSize: "14px", lineHeight: 1.6, color: "var(--ink-muted)", margin: "var(--s-3) 0 0", maxWidth: "64ch" }}>
           This page is pastoral counsel. It is not medical, legal, or financial advice, and it does not replace a doctor, a licensed counselor, or a lawyer who knows your situation.
         </p>
-      </Section>
+      </Part>
 
-      <Section id="helping" tone="warm" title="If you're helping someone">
+      <Part fold={fold("helping")} id="helping" tone="warm" title="If you're helping someone">
         <Prose text={data.helping.body} />
         <div className="ed-split" style={{ gap: "var(--s-4)", alignItems: "start", marginTop: "var(--s-2)" }}>
           <div>
@@ -342,7 +396,7 @@ export default function CarePage() {
         </div>
         <h3 style={subhead}>What to do next</h3>
         <Prose text={data.helping.next} />
-      </Section>
+      </Part>
 
       <Section id="prayer" tone="dark" eyebrow="A prayer" title="When you don't have the words">
         <div style={{ fontFamily: "var(--F)", fontSize: "clamp(20px, 2.4vw, 23px)", lineHeight: 1.6, color: "var(--charcoal-fg)", maxWidth: "60ch" }}>
@@ -379,14 +433,14 @@ export default function CarePage() {
         </ul>
       </Section>
 
-      <Section id="questions" title="Questions people ask">
+      <Part fold={fold("questions")} count={`${data.faq.length} question${data.faq.length === 1 ? "" : "s"}`} id="questions" title="Questions people ask">
         {data.faq.map((f) => (
           <div key={f.q} style={{ padding: "var(--s-3) 0", borderTop: "1px solid var(--border)" }}>
             <h3 style={{ fontFamily: "var(--F)", fontSize: "23px", fontWeight: 500, lineHeight: 1.25, margin: "0 0 10px", color: "var(--ink)" }}>{f.q}</h3>
             <Prose text={f.a} />
           </div>
         ))}
-      </Section>
+      </Part>
 
       {related.length > 0 && (
         <section style={{ background: "var(--bone-warm)", padding: "var(--s-5) var(--s-4)" }}>
@@ -396,6 +450,19 @@ export default function CarePage() {
             <p style={{ fontFamily: "var(--U)", fontSize: "15px", margin: "var(--s-3) 0 0" }}>
               <Link href="/help" style={{ color: "var(--mustard-text)", fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: "44px" }}>Everything on Find Help →</Link>
             </p>
+          </div>
+        </section>
+      )}
+
+      {/* The end of a folded page: a person to write to. It says what the
+          contact page says (a message is saved for James to read) and
+          promises nothing more. */}
+      {folded && (
+        <section aria-labelledby="write-to-james-h" style={{ background: "var(--bone)", padding: "var(--s-5) var(--s-4)" }}>
+          <div style={column}>
+            <h2 id="write-to-james-h" style={{ fontFamily: "var(--F)", fontSize: "var(--fs-h2)", fontWeight: 400, lineHeight: 1.15, margin: "0 0 10px", color: "var(--ink)" }}>Write to James</h2>
+            <p style={{ fontFamily: "var(--B)", fontSize: "17.5px", lineHeight: 1.75, color: "var(--ink)", margin: "0 0 var(--s-2)", maxWidth: "62ch" }}>A message sent from the contact page is saved for James to read.</p>
+            <Link href="/contact" className="btn">Write to James</Link>
           </div>
         </section>
       )}
