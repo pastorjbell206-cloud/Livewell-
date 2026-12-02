@@ -18,7 +18,7 @@
  * browser only lets a film play with sound from inside the tap, so a film that
  * mounted after the tap needed a second one on an iPhone. Every spoken line is
  * under the film, so nobody needs sound. The film and its words are
- * client/src/data/site-intro.json, made from film/livewell-intro/.
+ * client/src/data/site-intro.json, made from film/livewell-welcome/.
  *
  * "Captions" is the same switch every other film has (lib/captions.ts: one
  * choice, kept on the device). The captions file is made from the film's own
@@ -95,7 +95,7 @@ export default function HomeIntro() {
             <span className="home-film__card" aria-hidden="true">
               <span className="home-film__kicker">Start here</span>
               <span className="home-film__title">{intro.title}</span>
-              <span className="home-film__sub">The whole site in one minute</span>
+              <span className="home-film__sub">The whole site in under five minutes</span>
               <span className="home-film__pill">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
