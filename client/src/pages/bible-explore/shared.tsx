@@ -72,6 +72,8 @@ export function jumpTo(id: string) {
   let tries = 0;
   let steady = 0;
   const go = () => {
+    // The page may be gone before the last look (a reader who left; a test that ended).
+    if (typeof window === "undefined" || !el.isConnected) return;
     const off = el.getBoundingClientRect().top - UNDER_MASTHEAD;
     // At once: the page's own smooth scrolling would never settle while the lists above are still finding their height.
     if (Math.abs(off) > 2) {
