@@ -6,12 +6,16 @@
  *
  * For each slug it uploads film/out/<slug>.mp4 and film/out/<slug>-poster.jpg
  * to the Vercel Blob store "livewell-films" as films/<slug>.mp4 and
- * films/<slug>-poster.jpg, checks that the video answers (200, and 206 to a
+ * films/<slug>-poster.jpg, makes the film's small card picture
+ * (film/tools/make-thumbs.mjs) and uploads it as films/<slug>-thumb.jpg,
+ * checks that the video answers (200, and 206 to a
  * range request, which seeking needs), adds the slug to
  * scripts/narrated-films-live.json, and runs build-narrated-films.mjs so the
  * data files the pages read are current (the films, their pages, the film
- * library's cards and the count). Then commit the list and every
- * client/src/data/narrated-film*.json file, open a pull request and merge it:
+ * library's cards and the count), and adds the film to the list of small
+ * pictures the store holds (client/src/data/film-thumbs.json). Then commit
+ * the list, every client/src/data/narrated-film*.json file and
+ * film-thumbs.json, open a pull request and merge it:
  * merging main is what deploys. A new film takes its series from its own data
  * (scripts/lib/film-series.mjs); `series` in its script.json names one outright.
  *
@@ -37,6 +41,8 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+
+import { WIDE, cutThumb, inStore, readManifest, thumbFile, thumbPath, writeManifest } from "./lib/film-thumbs.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LIVE_FILE = path.join(ROOT, "scripts/narrated-films-live.json");
@@ -73,6 +79,10 @@ if (problems.length) {
   process.exit(1);
 }
 
+// ---- the small picture a card shows, cut from each poster ----
+// The film is not on the live list yet, so the thumbnail is cut here the way film/tools/make-thumbs.mjs cuts one.
+for (const slug of slugs) cutThumb(path.join(ROOT, "film/out", `${slug}-poster.jpg`), thumbFile("films", slug), WIDE);
+
 // ---- the upload key, held in memory only ----
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "livewell-blob-"));
 let token = "";
@@ -91,6 +101,9 @@ try {
         { cwd: tmp, stdio: ["ignore", "ignore", "pipe"], env: { ...process.env, BLOB_READ_WRITE_TOKEN: token } });
       console.log(`uploaded ${HOST}/films/${file}`);
     }
+    execFileSync("npx", [...NPX, "blob", "put", thumbFile("films", slug), "--access", "public", "--pathname", thumbPath("films", slug), "--content-type", "image/jpeg", "--force"],
+      { cwd: tmp, stdio: ["ignore", "ignore", "pipe"], env: { ...process.env, BLOB_READ_WRITE_TOKEN: token } });
+    console.log(`uploaded ${HOST}/${thumbPath("films", slug)}`);
   }
 } catch (e) {
   const msg = String(e.stderr || e.message || e).split(token || "\u0000").join("[key]");
@@ -117,4 +130,11 @@ if (UPLOAD_ONLY) process.exit(0);
 const next = [...live, ...slugs.filter((s) => !live.includes(s))];
 fs.writeFileSync(LIVE_FILE, JSON.stringify(next, null, 2) + "\n");
 execFileSync("node", [path.join(ROOT, "scripts/build-narrated-films.mjs")], { stdio: "inherit" });
-console.log(`\n${slugs.length} film(s) published to the list. Now commit scripts/narrated-films-live.json and every client/src/data/narrated-film*.json file (the films, their pages, the library and the count), and merge to main to deploy.`);
+// A card asks for the small picture only when the store answers for it.
+const thumbs = readManifest();
+for (const slug of slugs) {
+  if ((await inStore(thumbPath("films", slug))) > 0) thumbs.films.push(slug);
+  else console.log(`note: ${slug}'s small picture did not answer; its cards will show the full poster (node scripts/publish-thumbs.mjs --only ${slug})`);
+}
+writeManifest(thumbs);
+console.log(`\n${slugs.length} film(s) published to the list. Now commit scripts/narrated-films-live.json, every client/src/data/narrated-film*.json file (the films, their pages, the library and the count) and client/src/data/film-thumbs.json, and merge to main to deploy.`);

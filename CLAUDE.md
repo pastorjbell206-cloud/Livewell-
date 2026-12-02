@@ -489,7 +489,7 @@ be set before the Vercel build. Auth model: bcrypt password → HMAC-SHA256
 
 ### CI gates (`.github/workflows/ci.yml`)
 
-On every PR, five blocking steps: `pnpm check` → the content-gates step (66
+On every PR, five blocking steps: `pnpm check` → the content-gates step (67
 commands, the workflow file is the list; among them: 26 validators: scripture, design, life, studyguides, pathways,
 theology, politics, no-emdash, essays, content-integrity, skeptic-track,
 answers, argument-cases, links, needs (pages and drafts), grow-links, plans,
@@ -500,7 +500,8 @@ index, passage index, the seven cross-book Bible indexes (timeline, atlas,
 key words, hard passages, books at a glance, key chapters, themes), the
 Study Bible's word index and cross-reference index, Bible text, Bible word search, the 2027 story plan,
 the family film map, the memory verses, the Bible Explorer films'
-recorded voice, and the one-minute Shorts and remade films) → `pnpm test` →
+recorded voice, the one-minute Shorts and remade films, and every hosted
+video's captions) → `pnpm test` →
 `pnpm build` → the canonical audit (sitemap +
 prerender + `audit:canonicals`). A separate, non-blocking `quality` job runs
 Lighthouse + axe against the built site. Keep all five blocking steps green.
@@ -951,6 +952,56 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   so import a helper from it nowhere outside `NarratedFilm.tsx`
   (`lib/filmLength.ts` is the helper's home): one such import put all the
   narration in the site's first script.
+- **Captions on every hosted video (2026-12-01)**: one player,
+  `components/HostedVideo.tsx`, plays the narrated films, the Shorts and the
+  remade films, and attaches a real captions track (WebVTT) when the video
+  element is made. `scripts/build-captions.mjs` writes
+  `client/public/captions/<films|shorts|remakes>/<id>.vtt` from data that
+  exists: a narrated film's `timeline.json` (a long line is cut into
+  captions, never reworded; rules in `scripts/lib/captions.mjs`), a Short's
+  or remade film's own `.srt`. Its `--check` is a content gate (without the
+  videos' folder it rebuilds the films' and holds the rest to one sound file
+  per listed video), so rerun it after `build-narrated-films.mjs` or
+  `build-shorts.mjs` changes what is listed. Every film already draws its
+  words in the picture, so captions start off (`CAPTIONS_START_ON` in
+  `lib/captions.ts`); the "Captions" button under a film turns them on, and
+  the choice is kept on the device (`livewell-captions-v1`). The front
+  page's welcome film has its own player and no track yet.
+- **Up next (2026-12-01)**: when a narrated film, a Short or a remade film
+  plays to its end, the player shows one card under it
+  (`components/UpNext.tsx`): the next film of its series in the order its
+  previous and next links already use (small picture, name, length, Play)
+  and "Back to the series". Nothing starts by itself and nothing counts
+  down; Play on a film that sits on another page opens that page and starts
+  it there (`playOnArrival` in `lib/filmLibrary.ts`, good for four seconds
+  and never kept). On a care page nothing is offered: a film there shows no
+  card, and a question page that sends a reader to Find Help keeps only its
+  Find Help line.
+- **Films in the site search (2026-12-01)**: `build-search-index.mjs` has a
+  "Films" group read from the film library's own data: every narrated film
+  that is not an Explorer film (those are found by their Explorer pages), at
+  `<page>#film` with its first spoken words as its line, and every remade
+  film at its watch page. Rerun `pnpm run search:index` after a film is
+  published. The one-minute answers are found through their question
+  pages, whose prerendered text lists them by name; their spoken words are
+  not prerendered, because the page shows them only once a film is opened.
+- **A line under each film card (2026-12-01)**: `line` in
+  `narrated-film-library.json` is the film's own text, written out by
+  `build-narrated-films.mjs`: an Explorer film's own line, else the first
+  whole sentences the film speaks. Never write one for a card
+  (`filmLines.test.ts` holds it).
+- **Small pictures on film cards (2026-12-01)**: a card shows a thumbnail
+  (480 wide, 360 for a tall one), never the 1920 poster; the player's own
+  poster stays the full picture. `film/tools/make-thumbs.mjs` cuts them with
+  `sips` into `film/out/thumbs-site/` (not in git) and
+  `scripts/publish-thumbs.mjs` (`--dry-run`, `--only`, `--list-only`) uploads
+  them beside the originals (`films/<slug>-thumb.jpg`,
+  `shorts/<id>-thumb.jpg`, `remakes/<slug>-thumb.jpg`) and writes
+  `client/src/data/film-thumbs.json`, the list of those the store answered
+  for. A card asks for a thumbnail only when that list names it
+  (`lib/filmThumbs.ts`), else the full poster, so commit the list after an
+  upload. `publish-narrated-films.mjs` cuts, uploads and lists a new film's
+  thumbnail itself; after new Shorts or remade films, run the two scripts.
 - **Shorts and remade films, hosted on the site (2026-12-01; James: "Host on
   the site")**: the one-minute Shorts and the films remade from his essays,
   sermons and book play in the site's own player (`components/HostedVideo.tsx`:

@@ -43,7 +43,7 @@ import {
   libraryHref,
   loadFilmWords,
   newestFilms,
-  posterFor,
+  filmPicture,
   readFilmProgress,
   readFilter,
   runningTime,
@@ -56,8 +56,8 @@ import {
   type FilmWords,
 } from "@/lib/filmLibrary";
 import { MORE_SERIES, counted, moreById, moreHref, readMore, unfinishedRemakes, type MoreId } from "@/lib/moreFilms";
-import { findRemakes, loadRemakeWords, remakeHref, remakePoster, sourceLine, watchedRemake, type Remake, type RemakeWords } from "@/lib/remakes";
-import { SHORT_AREAS, findShorts, loadShortWords, shortCover, shortHref, shortsInArea, watchedShort, type Short, type ShortWords } from "@/lib/shorts";
+import { findRemakes, loadRemakeWords, remakeHref, remakePicture, sourceLine, watchedRemake, type Remake, type RemakeWords } from "@/lib/remakes";
+import { SHORT_AREAS, findShorts, loadShortWords, shortHref, shortPicture, shortsInArea, watchedShort, type Short, type ShortWords } from "@/lib/shorts";
 import "./film-library.css";
 
 /** How many of a series the open library shows before "See all". */
@@ -80,7 +80,7 @@ function ShortCard({ short, heard, watched, deep }: { short: Short; heard?: stri
   return (
     <Link href={href} className="fl-card" onClick={() => followHash(href)} data-short={short.id}>
       <span className="fl-pic fl-pic--tall">
-        <img src={shortCover(short.id)} alt="" loading="lazy" decoding="async" width={270} height={480} />
+        <img {...shortPicture(short.id)} alt="" loading="lazy" decoding="async" />
         <span className="fl-len" aria-hidden="true">
           {clock(short.seconds)}
         </span>
@@ -105,7 +105,7 @@ function RemakeCard({ remake, heard, left, watched, deep }: { remake: Remake; he
   return (
     <Link href={remakeHref(remake)} className="fl-card" data-remake={remake.slug}>
       <span className={remake.vertical ? "fl-pic fl-pic--fit" : "fl-pic"}>
-        <img src={remakePoster(remake.slug)} alt="" loading="lazy" decoding="async" width={320} height={180} />
+        <img {...remakePicture(remake)} alt="" loading="lazy" decoding="async" />
         <span className="fl-len" aria-hidden="true">
           {clock(remake.seconds)}
         </span>
@@ -134,13 +134,14 @@ function Card({ film, heard, left, watched, shelved, deep }: { film: FilmCard; h
   return (
     <Link href={href} className="fl-card" onClick={() => followHash(href)} data-film={film.slug}>
       <span className="fl-pic">
-        <img src={posterFor(film.slug)} alt="" loading="lazy" decoding="async" width={320} height={180} />
+        <img {...filmPicture(film.slug)} alt="" loading="lazy" decoding="async" />
         <span className="fl-len" aria-hidden="true">
           {clock(film.seconds)}
         </span>
         {left !== undefined && <span className="fl-bar" aria-hidden="true" style={{ width: `${Math.min(100, Math.round((left / film.seconds) * 100))}%` }} />}
       </span>
       <Title className="fl-name">{film.title}</Title>
+      {!heard && left === undefined && <span className="fl-desc">{film.line}</span>}
       <span className="fl-meta">
         {!shelved && seriesById(film.series)?.name}
         <span className="sr-only">
@@ -478,7 +479,7 @@ export default function BibleFilms() {
                           {i + 1}
                         </span>
                         <span className="fl-row__pic">
-                          <img src={posterFor(f.slug)} alt="" loading="lazy" decoding="async" width={160} height={90} />
+                          <img {...filmPicture(f.slug)} alt="" loading="lazy" decoding="async" />
                         </span>
                         <span className="fl-row__words">
                           <span className="fl-row__name">{f.title}</span>

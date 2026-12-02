@@ -18,10 +18,12 @@ import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
 import HostedVideo from "@/components/HostedVideo";
 import TurnNav from "@/components/TurnNav";
-import { LIBRARY_PATH, readFilmProgress } from "@/lib/filmLibrary";
+import UpNext from "@/components/UpNext";
+import { captionsFor } from "@/lib/captions";
+import { LIBRARY_PATH, arrivedToPlay, playOnArrival, readFilmProgress } from "@/lib/filmLibrary";
 import { lengthLabel } from "@/lib/filmLength";
 import { moreById, moreHref } from "@/lib/moreFilms";
-import { REMAKES, REMAKE_WATCH, loadRemakeWords, remakeBySlug, remakeHref, remakeKey, remakePoster, remakeVideo, sourceLine, watchedRemake, type Remake, type RemakeSection } from "@/lib/remakes";
+import { REMAKES, REMAKE_WATCH, loadRemakeWords, remakeBySlug, remakeHref, remakeKey, remakePicture, remakePoster, remakeVideo, sourceLine, watchedRemake, type Remake, type RemakeSection } from "@/lib/remakes";
 import "./film-library.css";
 
 const SITE = "https://www.livewellbyjamesbell.co";
@@ -47,6 +49,8 @@ function Watch({ film }: { film: Remake }) {
   const [tries, setTries] = useState(0);
   const [watched, setWatched] = useState(() => watchedRemake(readFilmProgress(), film.slug));
   const [saved, setSaved] = useState(true);
+  // Play was pressed for this film under the one before it ("Up next"): that press starts it.
+  const [started] = useState(() => arrivedToPlay(remakeKey(film.slug)));
 
   useEffect(() => {
     let live = true;
@@ -84,8 +88,17 @@ function Watch({ film }: { film: Remake }) {
               title={film.title}
               seconds={film.seconds}
               progressKey={remakeKey(film.slug)}
+              captions={captionsFor("remakes", film.slug)}
               onSaved={setSaved}
               onEnded={() => setWatched(true)}
+              started={started}
+              after={
+                <UpNext
+                  series={SERIES.name}
+                  back={moreHref("remakes")}
+                  next={next && { title: next.title, seconds: next.seconds, picture: remakePicture(next), href: remakeHref(next), onPlay: () => playOnArrival(remakeKey(next.slug)) }}
+                />
+              }
             />
           </div>
           <p className="rw__note">

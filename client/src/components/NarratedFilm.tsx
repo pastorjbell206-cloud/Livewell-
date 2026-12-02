@@ -31,7 +31,8 @@ export default function NarratedFilm({
   if (!slug) return null;
   return (
     <Suspense fallback={null}>
-      <Body slug={slug} band={band} />
+      {/* Keyed by the film, so the next film on the same kind of page starts clean. */}
+      <Body key={slug} slug={slug} band={band} />
     </Suspense>
   );
 }

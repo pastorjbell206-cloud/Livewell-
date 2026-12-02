@@ -89,9 +89,29 @@ const explorerAt = new Map(explorer.map((f, i) => [f.slug, i]));
 const group = (f) => (f.page === `/study/explorer/watch/${f.slug}` ? explorer[explorerAt.get(f.slug)]?.group : undefined);
 const books = new Set(read("client/public/bible/books.json").map((b) => b.slug));
 const sensitive = read("client/src/data/sensitive-pages.json");
+/**
+ * The one line a card shows under a film's name, always the film's own text:
+ * an Explorer film's own line (the one its page opens with), otherwise the
+ * first sentences the film speaks, whole, up to about 140 characters.
+ */
+const firstWords = (f) => {
+  const all = f.lines.filter((l) => !l.shown).map((l) => l.text).join(" ").replace(/\s+/g, " ");
+  let out = "";
+  for (const sentence of all.match(/[^.?!]+[.?!]+[”"’']?(?=\s|$)/g) ?? []) {
+    if (out && (out + sentence).length > 140) break;
+    out += sentence;
+    if (out.trim().length >= 60) break;
+  }
+  return out.trim();
+};
+const lineOf = (f) => {
+  const own = explorerAt.has(f.slug) && f.page === `/study/explorer/watch/${f.slug}` ? explorer[explorerAt.get(f.slug)].line : null;
+  return (own?.older || own?.younger || firstWords(f)).trim();
+};
 const cards = films.map((f) => ({
   slug: f.slug,
   title: f.title,
+  line: lineOf(f),
   page: f.page,
   seconds: f.seconds,
   series: seriesOf({ slug: f.slug, page: f.page, series: OWN_SERIES[f.slug], group: group(f) }, books),
