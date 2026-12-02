@@ -571,7 +571,7 @@ img{display:block;max-width:100%}
 .home-film__under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:var(--s-3);margin-top:6px}
 .home-film__note{font-family:var(--U);font-size:14px;line-height:1.5;color:var(--ink-muted);margin:0}
 /* The captions switch: the same height as "Read the words" beside it, and one width whether it says On or Off. */
-.home-film__cc{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin:4px 0;padding:0 12px 0 10px;font-family:var(--U);font-size:14px;font-weight:500;line-height:1.2;color:var(--ink);background:transparent;border:1px solid var(--borderdk);border-radius:var(--radius-pill);cursor:pointer}
+.home-film__cc{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0 12px 0 10px;font-family:var(--U);font-size:14px;font-weight:500;line-height:1.2;color:var(--ink);background:transparent;border:1px solid var(--borderdk);border-radius:var(--radius-pill);cursor:pointer}
 .home-film__cc:hover{border-color:var(--ink)}
 .home-film__cc:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .home-film__cc[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bone)}
@@ -2481,7 +2481,8 @@ aside .sb-tabs{margin-left:calc(var(--s-4) * -1);margin-right:calc(var(--s-4) * 
 .gl-letters a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--charcoal-line);border-radius:var(--radius-sm);font-family:var(--U);font-size:15px;font-weight:600;color:var(--charcoal-fg);text-decoration:none}
 .gl-letters a:hover,.gl-letters a:focus-visible{border-color:var(--mustard)}
 .gl-see{line-height:2}
-.gl-see a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:3px}
+/* Each "See also" a finger's size (44px), still a plain underlined word. */
+.gl-see a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:3px}
 
 /* A section's "see all" link (.ed-see-all) keeps its look and takes a 44px target. */
 .ed-see-all{position:relative}

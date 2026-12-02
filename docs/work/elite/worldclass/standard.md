@@ -89,7 +89,10 @@ tap.
 
 **9. Nothing below 44 px to tap.** Every link, button, field and control is
 at least 44 by 44 CSS pixels. A link inside a sentence is exempt (WCAG
-2.5.8's inline exception), as is a box or radio whose own label is 44 by 44.
+2.5.8's inline exception), as is a box or radio whose own label is 44 by 44,
+and a part marked `data-tap-equivalent` whose small targets are all reached
+by 44px controls beside it (2.5.8's "equivalent" exception; today only the
+Bible shelf's spines, reached with Previous and Next book).
 *Test (machine, `tap-target`).*
 
 **10. Text contrast at least 4.5:1, in light and in dark.** 3:1 for large
@@ -173,7 +176,11 @@ against a served build (`scripts/serve-like-vercel.mjs`), every route of
 route. It prints the failures by route and rule. Today's failures are
 recorded in `scripts/worldclass-baseline.json`; the check fails only on a
 failure that is new or larger, the way `scripts/validate-design.mjs` holds
-the hardcoded-colour count. When a page is fixed, run it with `--update` to
+the hardcoded-colour count. "Larger" allows for the small difference between
+machines (CI once counted 45 where the run that wrote the baseline counted
+44): a route may rise by 1 item, or 5% of its baseline for that rule, the
+larger, before it fails, and the check prints every such rise. A rule
+failing on a route with no entry for it always fails. When a page is fixed, run it with `--update` to
 lower the baseline, so the gain cannot be lost. It runs in CI's `quality`
 job, which does not block a merge, because it needs a browser.
 

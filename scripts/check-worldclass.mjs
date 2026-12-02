@@ -26,7 +26,9 @@
  *   tap-target       every link, button, field and control is at least 44 by
  *                    44 CSS pixels. A link inside a sentence is exempt (WCAG
  *                    2.5.8's inline exception), as is a box or radio whose own
- *                    label is 44 by 44.
+ *                    label is 44 by 44, and a part marked data-tap-equivalent
+ *                    (2.5.8's "equivalent" exception: it names the 44px
+ *                    controls beside it that do the same).
  *   contrast-light   text against its real background is at least 4.5:1
  *                    (3:1 for large text: 24px, or 18.66px bold).
  *   contrast-dark    the same in dark mode (the device asking for dark, and
@@ -48,7 +50,9 @@
  *
  * Today's failures are recorded in scripts/worldclass-baseline.json, route by
  * route and rule by rule, as counts. The check fails (exit 1) only on a NEW
- * failure: a count above the baseline, or a rule failing on a route that had
+ * failure: a count above the baseline by more than the tolerance between
+ * machines (1 item or 5% of the route's baseline for that rule, the larger;
+ * the same build counts a little differently in CI), or a rule failing on a route that had
  * no entry for it. A count that drops is reported; lock the gain in with
  * --update (which only lowers, like scripts/validate-design.mjs; raising
  * needs --update --allow-increase, on purpose). Exit 2 means the check could
@@ -264,6 +268,10 @@ export function measure(opts) {
     for (const el of document.querySelectorAll(SEL)) {
       if (!shown(el)) continue;
       if (el.closest("[disabled], [aria-disabled=true]")) continue;
+      // WCAG 2.5.8's "equivalent" exception: a part that names, in data-tap-equivalent, the
+      // 44px controls on the same screen that do what its small targets do (the Bible shelf's
+      // spines, reached with Previous and Next book).
+      if (el.closest("[data-tap-equivalent]")) continue;
       const r = el.getBoundingClientRect();
       if (r.width >= MIN - 0.5 && r.height >= MIN - 0.5) continue;
       const cs = getComputedStyle(el);
@@ -468,17 +476,24 @@ async function main() {
   results.sort((a, b) => a.route.localeCompare(b.route));
 
   // ---- compare with the baseline
+  const tolerance = (allowed) => (allowed > 0 ? Math.max(1, Math.ceil(allowed * 0.05)) : 0);
   const base = fs.existsSync(BASELINE) ? JSON.parse(fs.readFileSync(BASELINE, "utf8")) : { failures: {} };
   const known = base.failures ?? {};
   const fresh = [];
   const better = [];
+  const drift = [];
   const byRule = Object.fromEntries(RULES.map((r) => [r, { routes: 0, items: 0 }]));
   for (const r of results) {
     for (const [rule, f] of Object.entries(r.failures)) {
       byRule[rule].routes += 1;
       byRule[rule].items += f.count;
       const allowed = known[r.route]?.[rule] ?? 0;
-      if (f.count > allowed) fresh.push({ ...r, rule, f, allowed });
+      // The same build counts a few items more or fewer on another machine (CI found /tracks 45 where the
+      // run that wrote the baseline found 44: a font or a timing). So a route that already fails a rule may
+      // rise by TOLERANCE (1 item, or 5% of its baseline, the larger) before it is new; that is reported,
+      // never hidden. A rule failing on a route with no entry for it is always new.
+      if (f.count > allowed + tolerance(allowed)) fresh.push({ ...r, rule, f, allowed });
+      else if (f.count > allowed) drift.push(`${r.route} ${rule}: ${allowed} -> ${f.count}`);
     }
     for (const [rule, allowed] of Object.entries(known[r.route] ?? {})) {
       const now = r.failures[rule]?.count ?? 0;
@@ -526,6 +541,10 @@ async function main() {
     return 0;
   }
 
+  if (drift.length) {
+    console.log(`\nA little above the baseline, within the tolerance between machines (not a failure):`);
+    for (const d of drift) console.log(`  ${d}`);
+  }
   if (better.length) {
     console.log(`\nBetter than the baseline (lock it in with --update):`);
     for (const b of better) console.log(`  ${b}`);

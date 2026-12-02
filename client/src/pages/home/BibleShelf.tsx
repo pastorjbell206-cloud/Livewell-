@@ -140,6 +140,10 @@ export default function BibleShelf() {
         className={`hs-shelf${kind ? " is-filtered" : ""}`}
         role="group"
         aria-label={label}
+        // A spine is narrower than a finger, and the shelf is one control a finger slides along; each
+        // book is also reached with Previous and Next book (44px) and Read: WCAG 2.5.8's "equivalent"
+        // exception, which scripts/check-worldclass.mjs reads from this attribute.
+        data-tap-equivalent="Previous book and Next book"
         onKeyDown={onKey}
         onPointerDown={(e) => {
           drag.current = true;
