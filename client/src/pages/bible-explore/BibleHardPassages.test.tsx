@@ -3,11 +3,12 @@
  * words; never a question without the way to its note; Find Help in reach.
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import fs from "node:fs";
 import path from "node:path";
 
 import { renderWithProviders } from "@/test/harness";
+import { openEveryRow } from "./open-rows";
 import { isHard, type HardData } from "@/lib/bibleExplore";
 import type { BookIntro } from "@/lib/bible-notes";
 // @ts-expect-error a plain .mjs build library, read here to hold its rules
@@ -48,6 +49,7 @@ describe("the hard passages' data", () => {
 describe("the hard passages page", () => {
   it("never shows a passage without the way to its note", () => {
     renderWithProviders(<HardView data={DATA} />);
+    openEveryRow();
     const items = Array.from(document.querySelectorAll(".bk-hard li"));
     expect(items).toHaveLength(COUNT);
     for (const li of items) {
@@ -55,7 +57,37 @@ describe("the hard passages page", () => {
       expect(a?.getAttribute("href"), li.textContent ?? "").toMatch(/^\/study\/bible\/[a-z0-9-]+\/\d+#v\d+$/);
     }
     expect(screen.getByRole("link", { name: "Genesis 1:1" }).getAttribute("href")).toBe("/study/bible/genesis/1#v1");
-    expect(within(screen.getByRole("navigation", { name: "Books" })).getAllByRole("link")).toHaveLength(DATA.books.length);
+    // Every book is a row, with a link to its own page inside it.
+    expect(document.querySelectorAll(".bx-fold")).toHaveLength(DATA.books.length);
+    expect(screen.getByRole("link", { name: "On the Genesis page" }).getAttribute("href")).toBe("/study/bible/genesis#hard-passages");
+  });
+
+  it("opens one book at a time: the first is open, each row says how many passages it has, and the care lines show with every row shut", () => {
+    renderWithProviders(<HardView data={DATA} />);
+    const rows = Array.from(document.querySelectorAll<HTMLButtonElement>(".bx-fold__h button"));
+    expect(rows.map((b) => b.getAttribute("aria-expanded"))).toEqual(DATA.books.map((_, i) => String(i === 0)));
+    DATA.books.forEach((b, i) => expect(rows[i].textContent).toBe(`${b.name}${b.items.length} ${b.items.length === 1 ? "passage" : "passages"}`));
+    expect(document.querySelectorAll(".bk-hard li")).toHaveLength(DATA.books[0].items.length);
+    fireEvent.click(rows[0]);
+    expect(document.querySelectorAll(".bk-hard li")).toHaveLength(0);
+    // With every row shut, Find Help is still on the page, at the top and under each testament.
+    expect(screen.getAllByRole("link", { name: "Find Help" }).length).toBeGreaterThanOrEqual(2 * DATA.care.length);
+    const last = DATA.books[DATA.books.length - 1];
+    fireEvent.click(rows[rows.length - 1]);
+    expect(rows[rows.length - 1].getAttribute("aria-expanded")).toBe("true");
+    expect(document.getElementById(rows[rows.length - 1].getAttribute("aria-controls")!)!.querySelectorAll(".bk-hard li")).toHaveLength(last.items.length);
+  });
+
+  it("opens the book a #hash names", async () => {
+    window.history.replaceState(null, "", "#hard-romans");
+    try {
+      renderWithProviders(<HardView data={DATA} />);
+      const romans = document.getElementById("hard-romans")!.querySelector("button")!;
+      await waitFor(() => expect(romans.getAttribute("aria-expanded")).toBe("true"));
+      expect(screen.getByRole("link", { name: "On the Romans page" })).toBeTruthy();
+    } finally {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
   });
 
   it("keeps Find Help in reach, at the top and after each part", () => {
@@ -90,6 +122,7 @@ describe("the hard passages page", () => {
 
   it("narrows by a word or a testament, each result still with its link, and can be set back", () => {
     renderWithProviders(<HardView data={DATA} />);
+    // A search opens every book it finds a passage in.
     fireEvent.change(screen.getByLabelText("Find a passage"), { target: { value: "romans 9" } });
     const items = Array.from(document.querySelectorAll(".bk-hard li"));
     expect(items.length).toBeGreaterThan(0);
@@ -97,9 +130,11 @@ describe("the hard passages page", () => {
     for (const li of items) expect(li.querySelector("a")).toBeTruthy();
     fireEvent.change(screen.getByLabelText("Find a passage"), { target: { value: "" } });
     fireEvent.click(screen.getByRole("button", { name: "New Testament" }));
+    openEveryRow();
     expect(document.querySelectorAll(".bk-hard li")).toHaveLength(DATA.books.filter((b) => b.testament === "NT").reduce((n, b) => n + b.items.length, 0));
     fireEvent.change(screen.getByLabelText("Find a passage"), { target: { value: "zzzz" } });
     fireEvent.click(screen.getByRole("button", { name: "Show every passage" }));
+    openEveryRow();
     expect(document.querySelectorAll(".bk-hard li")).toHaveLength(COUNT);
   });
 

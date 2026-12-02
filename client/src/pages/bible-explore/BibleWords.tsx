@@ -9,6 +9,10 @@
  * Aramaic or Greek only when a book's own sentence names that language
  * ("Greek euangelion, good news"); the rest are listed by testament, and the
  * page says the book pages name no language for them. It does not guess.
+ *
+ * Each group is a row that opens in place (shared.tsx, Fold), the first one
+ * open. A group holds up to 314 words, so an open group shows its first few
+ * and "Show all"; a search opens every group it finds a word in, whole.
  */
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
@@ -23,7 +27,7 @@ import { chapterBookName, chapterHref } from "@/lib/bible";
 import { fetchWords, type ExploreBook, type KeyWord, type WordsData } from "@/lib/bibleExplore";
 import { strongLabel, wordHref } from "@/lib/bibleStudy";
 import { Band, Status, useLoad } from "../study-bible/shared";
-import { NotYet, TestamentChips, useStaged, type Testament } from "./shared";
+import { Fold, NotYet, TestamentChips, useFolds, type Testament } from "./shared";
 import "../study-bible/bible.css";
 import "./explore.css";
 
@@ -37,6 +41,9 @@ export const WORD_GROUPS: { id: GroupId; name: string; note: string; has: (w: Ke
   { id: "ot", name: "More key words in Old Testament books", note: "The book pages explain these and name no language for them.", has: (w) => w.langs.length === 0 && w.testaments.includes("OT") },
   { id: "nt", name: "More key words in New Testament books", note: "The book pages explain these and name no language for them.", has: (w) => w.langs.length === 0 && w.testaments.includes("NT") },
 ];
+
+/** How many words an open group shows before "Show all". A search shows every word it finds. */
+export const FIRST_WORDS = 8;
 
 const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[‘’']/g, "");
 
@@ -73,8 +80,9 @@ export function WordsView({ data }: { data: WordsData }) {
   const [query, setQuery] = useState("");
   const [testament, setTestament] = useState<Testament>("all");
   const [group, setGroup] = useState<GroupId | "all">("all");
+  // The groups whose every word is shown; an open group begins with its first few (FIRST_WORDS).
+  const [whole, setWhole] = useState<Record<string, boolean>>({});
   const books = useMemo(() => new Map(data.books.map((b) => [b.slug, b])), [data.books]);
-  const all = useStaged();
 
   const q = fold(query.trim());
   const shown = useMemo(
@@ -87,15 +95,30 @@ export function WordsView({ data }: { data: WordsData }) {
     [data.words, testament, q],
   );
   const groups = WORD_GROUPS.map((g) => ({ ...g, all: data.words.filter(g.has).length, words: shown.filter(g.has) })).filter((g) => g.all > 0);
-  const open = groups.filter((g) => (group === "all" || g.id === group) && g.words.length > 0);
-  const total = new Set(open.flatMap((g) => g.words.map((w) => w.id))).size;
+  const visible = groups.filter((g) => (group === "all" || g.id === group) && g.words.length > 0);
+  const total = new Set(visible.flatMap((g) => g.words.map((w) => w.id))).size;
+  // A word in two groups keeps its address on the first.
+  const home = new Map<string, string>();
+  for (const g of visible) for (const w of g.words) if (!home.has(w.id)) home.set(w.id, g.id);
+  // Each group is a row that opens in place; a search opens every group it finds a word in.
+  const folds = useFolds(
+    visible.map((g) => `words-${g.id}`),
+    {
+      openAll: q !== "",
+      // A word's own address opens its group, and all of the group, so the word is there to land on.
+      groupOf: (id) => {
+        const g = home.get(id);
+        if (!g) return undefined;
+        setWhole((w) => ({ ...w, [g]: true }));
+        return `words-${g}`;
+      },
+    },
+  );
   const reset = () => {
     setQuery("");
     setTestament("all");
     setGroup("all");
   };
-  // A word in two groups keeps its address on the first.
-  const placed = new Set<string>();
 
   return (
     <>
@@ -137,23 +160,33 @@ export function WordsView({ data }: { data: WordsData }) {
         )}
       </Band>
 
-      {open.filter((_, i) => all || i === 0).map((g, i) => (
-        <Band key={g.id} tone={i % 2 ? "bone" : "warm"}>
-          <div className="bx-band__head">
-            <h2 id={`words-${g.id}`}>{g.name}</h2>
-            <p>
-              {g.words.length} {g.words.length === 1 ? "word" : "words"}. {g.note}
-            </p>
-          </div>
-          <ul className={`bk-words bx-words${i ? " bx-far" : ""}`}>
-            {g.words.map((w) => {
-              const first = !placed.has(w.id);
-              placed.add(w.id);
-              return <Word key={w.id} w={w} books={books} id={first ? w.id : undefined} />;
+      {visible.length > 0 && (
+        <Band tone="warm">
+          <div className="bx-folds">
+            {visible.map((g, i) => {
+              const id = `words-${g.id}`;
+              const every = q !== "" || whole[g.id] || g.words.length <= FIRST_WORDS;
+              return (
+                <Fold key={g.id} id={id} title={g.name} count={`${g.words.length} ${g.words.length === 1 ? "word" : "words"}`} open={folds.isOpen(id)} onToggle={() => folds.toggle(id)}>
+                  <p className="bx-fold__note">{g.note}</p>
+                  <ul className={`bk-words bx-words${i ? " bx-far" : ""}`}>
+                    {(every ? g.words : g.words.slice(0, FIRST_WORDS)).map((w) => (
+                      <Word key={w.id} w={w} books={books} id={home.get(w.id) === g.id ? w.id : undefined} />
+                    ))}
+                  </ul>
+                  {!every && (
+                    <p className="bx-more">
+                      <button type="button" className="bx-reset" onClick={() => setWhole((w) => ({ ...w, [g.id]: true }))}>
+                        Show all {g.words.length} words
+                      </button>
+                    </p>
+                  )}
+                </Fold>
+              );
             })}
-          </ul>
+          </div>
         </Band>
-      ))}
+      )}
     </>
   );
 }

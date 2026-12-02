@@ -8,11 +8,12 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { renderWithProviders } from "@/test/harness";
+import { openEveryRow } from "./open-rows";
 import { isWords, type WordsData } from "@/lib/bibleExplore";
 import type { BookIntro } from "@/lib/bible-notes";
 // @ts-expect-error a plain .mjs build library, read here to hold its rules
 import { buildWords } from "../../../../scripts/lib/bible-explore.mjs";
-import BibleWords, { WORD_GROUPS, WordsView } from "./BibleWords";
+import BibleWords, { FIRST_WORDS, WORD_GROUPS, WordsView } from "./BibleWords";
 
 const PUBLIC = path.resolve(__dirname, "../../../../client/public");
 const json = (file: string) => JSON.parse(fs.readFileSync(path.join(PUBLIC, file), "utf8"));
@@ -93,6 +94,7 @@ describe("the way from a key word to the Study Bible's word", () => {
 
   it("is a link on the page, by the word's number", () => {
     renderWithProviders(<WordsView data={DATA} />);
+    openEveryRow();
     const gospel = DATA.words.find((w) => w.entries.some((e) => e.strong))!;
     const e = gospel.entries.find((x) => x.strong)!;
     const card = document.getElementById(gospel.id)!;
@@ -104,10 +106,22 @@ describe("the way from a key word to the Study Bible's word", () => {
 describe("the key words page", () => {
   it("lists every word under its group, with the way to its book", () => {
     renderWithProviders(<WordsView data={DATA} />);
+    // Each group is a row that opens in place: the first is open, and each says how many words it has.
+    const live = WORD_GROUPS.filter((g) => DATA.words.some(g.has));
+    const rows = Array.from(document.querySelectorAll<HTMLButtonElement>(".bx-fold__h button"));
+    expect(rows.map((b) => b.getAttribute("aria-expanded"))).toEqual(live.map((_, i) => String(i === 0)));
+    live.forEach((g, i) => expect(rows[i].textContent).toBe(`${g.name}${DATA.words.filter(g.has).length} words`));
+    // The open group shows its first few words, and the rest on request.
+    const firstCount = DATA.words.filter(live[0].has).length;
+    expect(document.querySelectorAll(".bk-words > li")).toHaveLength(Math.min(FIRST_WORDS, firstCount));
+    fireEvent.click(screen.getByRole("button", { name: `Show all ${firstCount} words` }));
+    expect(document.querySelectorAll(".bk-words > li")).toHaveLength(firstCount);
+    openEveryRow();
     for (const g of WORD_GROUPS) {
       const words = DATA.words.filter(g.has);
       if (!words.length) continue;
-      const head = screen.getByRole("heading", { level: 2, name: g.name });
+      const head = document.getElementById(`words-${g.id}`) as HTMLElement;
+      expect(head.tagName).toBe("H2");
       const section = head.closest("section") as HTMLElement;
       expect(within(section).getAllByRole("heading", { level: 3 })).toHaveLength(words.length);
     }
@@ -134,8 +148,10 @@ describe("the key words page", () => {
   it("narrows to one language and to one testament", () => {
     renderWithProviders(<WordsView data={DATA} />);
     fireEvent.click(screen.getByRole("button", { name: "Hebrew" }));
+    openEveryRow();
     expect(document.querySelectorAll(".bk-words > li")).toHaveLength(DATA.words.filter((w) => w.langs.includes("hebrew")).length);
     fireEvent.click(screen.getByRole("button", { name: "New Testament" }));
+    openEveryRow();
     expect(document.querySelectorAll(".bk-words > li")).toHaveLength(DATA.words.filter((w) => w.langs.includes("hebrew") && w.testaments.includes("NT")).length);
   });
 

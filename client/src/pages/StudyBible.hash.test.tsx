@@ -51,4 +51,49 @@ describe("the Study Bible reader", () => {
     expect(screen.getByRole("button", { name: "Close the study panel" })).toBeInTheDocument();
     expect(screen.getAllByText("John 3:16").length).toBeGreaterThan(0);
   });
+
+  // On a phone the other translations, the language switch, the find box and
+  // the summary sit behind one row (index.css hides .sb-opt until it is
+  // open, below 1000px). Every part stays on the page, and the row is a real
+  // button that says whether it is open.
+  it("keeps the reading options and the summary behind one row that opens in place, and removes none of them", { timeout: 15000 }, async () => {
+    vi.stubGlobal("fetch", diskFetch);
+    window.history.replaceState({}, "", "/study/bible/john/3");
+    renderWithProviders(<StudyBible />);
+    await waitFor(() => expect(document.getElementById("v16")).not.toBeNull(), { timeout: 5000 });
+    await waitFor(() => expect(document.querySelector("#sb-opt-about h2")).not.toBeNull(), { timeout: 5000 });
+    const row = document.querySelector<HTMLButtonElement>(".sb-optrow")!;
+    expect(row.textContent).toBe("Summary and reading options");
+    expect(row.getAttribute("aria-expanded")).toBe("false");
+    const parts = row.getAttribute("aria-controls")!.split(" ").map((id) => document.getElementById(id)!);
+    expect(parts).toHaveLength(3);
+    for (const el of parts) {
+      expect(el.classList.contains("sb-opt")).toBe(true);
+      expect(el.hasAttribute("data-open")).toBe(false);
+    }
+    // Nothing is taken off the page: the translations, the switch, the find box, the summary and its jumps.
+    const [also, text, about] = parts;
+    expect(also.querySelectorAll("a")).toHaveLength(5);
+    expect(Array.from(text.querySelectorAll("button[aria-pressed]")).map((b) => b.textContent)).toEqual(["English", "Greek"]);
+    expect(text.querySelector("input")).not.toBeNull();
+    expect(about.querySelector("h2")!.textContent).toBe("Nicodemus, New Birth, and God's Love for the World");
+    expect(Array.from(about.querySelectorAll("a")).map((a) => a.getAttribute("href"))).toEqual(expect.arrayContaining(["#questions", "#notes"]));
+    // What stays outside the row: where you are, the chapters either side, Read and Study.
+    for (const el of parts) {
+      expect(el.querySelector(".sb-switch")).toBeNull();
+      expect(el.querySelector('[aria-label="Next chapter"]')).toBeNull();
+    }
+    act(() => row.click());
+    expect(row.getAttribute("aria-expanded")).toBe("true");
+    for (const el of parts) expect(el.hasAttribute("data-open")).toBe(true);
+    act(() => row.click());
+    expect(row.getAttribute("aria-expanded")).toBe("false");
+    // Read has nothing to fold, so it has no row.
+    act(() => document.querySelector<HTMLButtonElement>(".sb-switch button")!.click());
+    expect(document.querySelector(".sb-optrow")).toBeNull();
+    // The rule that does the folding is a phone's alone.
+    const css = fs.readFileSync(path.resolve(__dirname, "../index.css"), "utf8");
+    expect(css).toContain(".sb-optrow{display:none}\n@media (max-width:999px){");
+    expect(css).toContain(".sb-opt:not([data-open]){display:none !important}");
+  });
 });

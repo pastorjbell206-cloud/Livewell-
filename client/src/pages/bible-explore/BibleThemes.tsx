@@ -8,6 +8,10 @@
  * one title, each book's paragraph kept apart and unchanged. Nothing else is
  * joined: the page does not decide that two differently named themes are one,
  * and it sorts them only by the alphabet, never into a scheme of its own.
+ *
+ * Each letter is a row that opens in place (shared.tsx, Fold), the first one
+ * open; the rows are the letters the page used to carry as a row of chips. A
+ * search opens every letter it finds a theme under.
  */
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
@@ -19,7 +23,7 @@ import InnerHead from "@/components/art/InnerHead";
 import { LoadFailed } from "@/components/LoadFailed";
 import { fetchThemes, nameList, type ExploreBook, type Theme, type ThemesData } from "@/lib/bibleExplore";
 import { Band, Status, useLoad } from "../study-bible/shared";
-import { TestamentChips, onJump, useStaged, type Testament } from "./shared";
+import { Fold, TestamentChips, useFolds, type Testament } from "./shared";
 import "../study-bible/bible.css";
 import "./explore.css";
 
@@ -50,7 +54,6 @@ function ThemeCard({ t, books }: { t: Theme; books: Map<string, ExploreBook> }) 
 export function ThemesView({ data }: { data: ThemesData }) {
   const [query, setQuery] = useState("");
   const [testament, setTestament] = useState<Testament>("all");
-  const all = useStaged();
   const books = useMemo(() => new Map(data.books.map((b) => [b.slug, b])), [data.books]);
   const paragraphs = data.themes.reduce((n, t) => n + t.entries.length, 0);
 
@@ -66,6 +69,17 @@ export function ThemesView({ data }: { data: ThemesData }) {
   );
   const shared = shown.filter((t) => t.entries.length > 1);
   const letters = Array.from(new Set(shown.map((t) => letterOf(t.title))));
+  // Each letter is a row that opens in place; a search opens every letter it finds a theme under.
+  const folds = useFolds(
+    letters.map((l) => `themes-${l}`),
+    {
+      openAll: q !== "",
+      groupOf: (id) => {
+        const t = shown.find((x) => x.id === id);
+        return t ? `themes-${letterOf(t.title)}` : undefined;
+      },
+    },
+  );
 
   return (
     <>
@@ -84,7 +98,7 @@ export function ThemesView({ data }: { data: ThemesData }) {
             Showing {shown.length} of {data.themes.length} themes{q || testament !== "all" ? "" : `, ${paragraphs} paragraphs`}.
           </p>
         </div>
-        {shown.length === 0 ? (
+        {shown.length === 0 && (
           <p className="bx-note">
             No theme matches that.{" "}
             <button
@@ -98,18 +112,6 @@ export function ThemesView({ data }: { data: ThemesData }) {
               Show every theme
             </button>
           </p>
-        ) : (
-          <nav aria-label="Jump to a letter">
-            <ul className="bx-books bx-letters">
-              {letters.map((l) => (
-                <li key={l}>
-                  <a href={`#themes-${l}`} onClick={onJump(`themes-${l}`)}>
-                    {l}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
         )}
         {shared.length > 0 && (
           <p className="bx-note bx-shared">
@@ -117,7 +119,7 @@ export function ThemesView({ data }: { data: ThemesData }) {
             {shared.map((t, i) => (
               <span key={t.id}>
                 {i > 0 && ", "}
-                <a href={`#${t.id}`} onClick={onJump(t.id)}>
+                <a href={`#${t.id}`} onClick={folds.onReveal(t.id)}>
                   {t.title}
                 </a>{" "}
                 ({nameList(t.entries.map((e) => books.get(e.book)?.name ?? e.book))})
@@ -128,28 +130,25 @@ export function ThemesView({ data }: { data: ThemesData }) {
         )}
       </Band>
 
-      {letters
-        .filter((_, i) => all || i === 0)
-        .map((l, i) => {
-          const themes = shown.filter((t) => letterOf(t.title) === l);
-          return (
-            <Band key={l} tone={i % 2 ? "bone" : "warm"}>
-              <div className="bx-band__head">
-                <h2 id={`themes-${l}`} tabIndex={-1}>
-                  {l}
-                </h2>
-                <p>
-                  {themes.length} {themes.length === 1 ? "theme" : "themes"}
-                </p>
-              </div>
-              <ul className={`bk-words bx-words bx-themes${i ? " bx-far" : ""}`}>
-                {themes.map((t) => (
-                  <ThemeCard key={t.id} t={t} books={books} />
-                ))}
-              </ul>
-            </Band>
-          );
-        })}
+      {letters.length > 0 && (
+        <Band tone="warm">
+          <div className="bx-folds">
+            {letters.map((l, i) => {
+              const themes = shown.filter((t) => letterOf(t.title) === l);
+              const id = `themes-${l}`;
+              return (
+                <Fold key={l} id={id} title={l} count={`${themes.length} ${themes.length === 1 ? "theme" : "themes"}`} open={folds.isOpen(id)} onToggle={() => folds.toggle(id)}>
+                  <ul className={`bk-words bx-words bx-themes${i ? " bx-far" : ""}`}>
+                    {themes.map((t) => (
+                      <ThemeCard key={t.id} t={t} books={books} />
+                    ))}
+                  </ul>
+                </Fold>
+              );
+            })}
+          </div>
+        </Band>
+      )}
     </>
   );
 }
