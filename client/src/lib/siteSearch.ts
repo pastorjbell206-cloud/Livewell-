@@ -137,7 +137,7 @@ export const isQuestion = (q: string): boolean => /\?\s*$/.test(q) || QUESTION_S
  * question leans toward them on a near tie (world-class 3.3: "the best answer
  * first"). Never enough to lift a page above one whose title is the question.
  */
-const ANSWER_SOURCES = new Set(["Honest Answers", "The case for the faith", "What the Bible Says"]);
+export const ANSWER_SOURCES = new Set(["Honest Answers", "The case for the faith", "What the Bible Says"]);
 
 export function scoreEntry(item: Searchable, q: string): number {
   const words = searchWords(q);

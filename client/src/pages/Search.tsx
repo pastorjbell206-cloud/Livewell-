@@ -12,8 +12,10 @@ import { ESSAY_OVERRIDES } from "@/lib/essayOverrides.generated";
 import { cleanExcerpt, essayDate, isPublicEssay } from "@/lib/shelf";
 import {
   crisisTopicsFor,
+  ANSWER_SOURCES,
   essayEntries,
   indexEntries,
+  isQuestion,
   libraryEntries,
   loadPassageParser,
   passageFor,
@@ -80,15 +82,21 @@ export interface ResultGroup {
 
 /**
  * The results after the best answer, by where they sit, each group in the
- * order its own best result came, so the groups follow the ranking.
+ * order its own best result came, so the groups follow the ranking. For a
+ * question asked in plain words, the libraries written as answers (Honest
+ * Answers, the case for the faith, What the Bible says) come first, in the
+ * same order among themselves.
  */
-export function groupResults(entries: SearchEntry[]): ResultGroup[] {
+export function groupResults(entries: SearchEntry[], question = false): ResultGroup[] {
   const groups = new Map<string, SearchEntry[]>();
   for (const e of entries) {
     const label = resultLabel(e) || "Pages";
     groups.set(label, [...(groups.get(label) ?? []), e]);
   }
-  return Array.from(groups, ([label, list]) => ({ label, entries: list }));
+  const list = Array.from(groups, ([label, items]) => ({ label, entries: items }));
+  if (!question) return list;
+  const answers = (g: ResultGroup) => (ANSWER_SOURCES.has(g.entries[0].sourceLabel) ? 0 : 1);
+  return list.map((g, i) => ({ g, i })).sort((a, b) => answers(a.g) - answers(b.g) || a.i - b.i).map((x) => x.g);
 }
 
 /** Where a search that found nothing can go on from: Find Help first, then the seven doors, the start road, and the whole site on one page. */
@@ -210,7 +218,10 @@ export default function SearchPage() {
   const crisisTopics = useMemo(() => crisisTopicsFor(query), [query]);
   // The best answer first: the passage when one was named, else the first page. The rest by where they sit.
   const bestEntry = passage ? null : visibleLibraryMatches[0] ?? null;
-  const groups = useMemo(() => groupResults(bestEntry ? visibleLibraryMatches.slice(1) : visibleLibraryMatches), [visibleLibraryMatches, bestEntry]);
+  const groups = useMemo(
+    () => groupResults(bestEntry ? visibleLibraryMatches.slice(1) : visibleLibraryMatches, isQuestion(query)),
+    [visibleLibraryMatches, bestEntry, query],
+  );
   // The groups opened with "Show N more", for this query only: a new query starts closed.
   const [openedFor, setOpenedFor] = useState<{ query: string; labels: Set<string> }>({ query: "", labels: new Set() });
   const opened = openedFor.query === query ? openedFor.labels : new Set<string>();

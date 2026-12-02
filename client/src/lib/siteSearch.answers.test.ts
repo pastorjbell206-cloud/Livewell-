@@ -84,4 +84,10 @@ describe("the results page's order", () => {
     const groups = groupResults([e("/answers/a", "Honest Answers"), e("/wisdom/b", "What the Bible Says"), e("/answers/c", "Honest Answers")]);
     expect(groups.map((g) => [g.label, g.entries.length])).toEqual([["Honest Answers", 2], ["What the Bible Says", 1]]);
   });
+
+  it("puts the libraries written as answers first for a question", () => {
+    const list = [e("/life/a", "The Integrated Life"), e("/answers/b", "Honest Answers"), e("/writing/c", "Essays")];
+    expect(groupResults(list).map((g) => g.label)).toEqual(["The Integrated Life", "Honest Answers", "Essays"]);
+    expect(groupResults(list, true).map((g) => g.label)).toEqual(["Honest Answers", "The Integrated Life", "Essays"]);
+  });
 });
