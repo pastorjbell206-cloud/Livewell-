@@ -8,7 +8,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { useState } from "react";
 import { TestProviders } from "@/test/harness";
-import { QuestionCard, ProgressLine, ResultActions, useToolProgress, progressKey, SAVE_FAILED, ScoreChart } from "./index";
+import { QuestionCard, ProgressLine, ResultActions, ToolHead, useToolProgress, progressKey, SAVE_FAILED, ScoreChart } from "./index";
 
 const OPTIONS = [
   { value: "a", label: "Never" },
@@ -162,5 +162,36 @@ describe("ScoreChart", () => {
     expect(screen.getByText("Your five areas")).toBeInTheDocument();
     expect(screen.getByText("2 of 5")).toBeInTheDocument();
     expect(screen.getByText("Start here")).toBeInTheDocument();
+  });
+});
+
+describe("ToolHead", () => {
+  const head = (result = false) => (
+    <TestProviders>
+      <ToolHead path="/tools/emotional-health" title="A check" line="What it does." time="About 10 minutes" keeps="Your answers, in this browser." notDiagnosis="Not a diagnosis." result={result} />
+    </TestProviders>
+  );
+
+  it("keeps how long and what it keeps in one closed row that opens in place, and never folds the not-a-diagnosis line", () => {
+    render(head());
+    const row = screen.getByRole("button", { name: "How long, and what this keeps" });
+    expect(row).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText("About 10 minutes").closest("dl")).not.toBeVisible();
+    expect(screen.getByText("Not a diagnosis.")).toBeVisible();
+    fireEvent.click(row);
+    expect(row).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("About 10 minutes")).toBeVisible();
+    expect(screen.getByText("Your answers, in this browser.")).toBeVisible();
+    expect(document.getElementById(row.getAttribute("aria-controls") as string)).toBe(screen.getByText("About 10 minutes").closest("dl"));
+    fireEvent.click(row);
+    expect(row).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("on a results screen is the tool's name and the not-a-diagnosis line, not the introduction again", () => {
+    render(head(true));
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("A check");
+    expect(screen.getByText("Not a diagnosis.")).toBeInTheDocument();
+    expect(screen.queryByText("What it does.")).toBeNull();
+    expect(screen.queryByRole("button", { name: "How long, and what this keeps" })).toBeNull();
   });
 });
