@@ -211,8 +211,10 @@ export default function SearchPage() {
   // The best answer first: the passage when one was named, else the first page. The rest by where they sit.
   const bestEntry = passage ? null : visibleLibraryMatches[0] ?? null;
   const groups = useMemo(() => groupResults(bestEntry ? visibleLibraryMatches.slice(1) : visibleLibraryMatches), [visibleLibraryMatches, bestEntry]);
-  const [opened, setOpened] = useState<Set<string>>(() => new Set());
-  useEffect(() => setOpened(new Set()), [query]);
+  // The groups opened with "Show N more", for this query only: a new query starts closed.
+  const [openedFor, setOpenedFor] = useState<{ query: string; labels: Set<string> }>({ query: "", labels: new Set() });
+  const opened = openedFor.query === query ? openedFor.labels : new Set<string>();
+  const setOpened = (f: (o: Set<string>) => Set<string>) => setOpenedFor({ query, labels: f(opened) });
 
   // Get search results based on type
   const allResults = trpc.search.global.useQuery(

@@ -13,7 +13,7 @@
  */
 import { useEffect, type ReactNode } from "react";
 import { Link, useRoute } from "wouter";
-import { ArrowRight, Award, BookOpen, Check, CornerDownRight, HelpCircle, Lock, Milestone, Printer, Users } from "lucide-react";
+import { ArrowRight, BookOpen, Check, CornerDownRight, HelpCircle, Lock, Milestone, Printer, Users } from "lucide-react";
 
 import Layout from "@/components/Layout";
 import LoadFailed from "@/components/LoadFailed";

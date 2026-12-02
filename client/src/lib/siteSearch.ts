@@ -332,16 +332,25 @@ export function spokenRef(q: string): string {
       continue;
     } else if (t in TENS) {
       if (cur !== null && takesTens) cur += TENS[t];
-      else (flush(), (cur = TENS[t]));
+      else {
+        flush();
+        cur = TENS[t];
+      }
       takesTens = false;
       takesUnit = true;
     } else if (t in TEENS) {
       if (cur !== null && takesTens) cur += TEENS[t];
-      else (flush(), (cur = TEENS[t]));
+      else {
+        flush();
+        cur = TEENS[t];
+      }
       takesTens = takesUnit = false;
     } else if (t in UNITS) {
       if (cur !== null && takesUnit) cur += UNITS[t];
-      else (flush(), (cur = UNITS[t]));
+      else {
+        flush();
+        cur = UNITS[t];
+      }
       takesTens = takesUnit = false;
     } else if (REF_WORDS.has(t) && (out.length > 0 || cur !== null)) {
       flush();
@@ -389,7 +398,11 @@ function mendedRef(q: string, p: Parser): string | null {
     const name = key.slice(prefix.length);
     if (word.length === 4 && sorted(word) !== sorted(name)) continue;
     const d = Math.abs(word.length - name.length) > max ? max + 1 : letterEdits(word, name);
-    if (d < bestD) (best = `${prefix}${name}`), (bestD = d), (ties = 0);
+    if (d < bestD) {
+      best = `${prefix}${name}`;
+      bestD = d;
+      ties = 0;
+    }
     else if (d === bestD && d <= max) ties++;
   }
   return best && bestD <= max && ties === 0 ? `${best} ${m[3]}` : null;
