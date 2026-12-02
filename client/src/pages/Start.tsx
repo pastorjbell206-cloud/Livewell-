@@ -30,6 +30,7 @@ import { ArrowRight, Check, LifeBuoy, Milestone, RotateCcw } from "lucide-react"
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
+import { HOME_HEADLINE } from "@/lib/positioning";
 import PlateFrame from "@/components/art/PlateFrame";
 import Plate from "@/components/art/Plate";
 import { SAVE_FAILED } from "@/components/TakeItWithYou";
@@ -237,16 +238,17 @@ export default function Start() {
     <Layout>
       <SEOMeta
         title="New to Faith, or Coming Back: Where to Start"
-        description="One road for a new Christian or someone coming back to church: read the Gospel of John, learn to pray, find a church, and take the first eight weeks."
+        description="Where to start on LiveWell: know what you believe, understand why, and learn to live it well. Pick the road that sounds like you."
         url="https://www.livewellbyjamesbell.co/start"
       />
 
-      <PageHead door="Start here" title="Start where you are" line="Pick the one that sounds like you." plate="tree" />
+      {/* The three steps of the homepage headline and the welcome film, in the same words. */}
+      <PageHead door="Start here" title="Start where you are" line={HOME_HEADLINE} plate="tree" />
 
       <section className="st-choose" aria-labelledby="st-choose-title">
         <div className="home-wrap">
-          <h2 id="st-choose-title" className="sr-only">
-            Where to start
+          <h2 id="st-choose-title" className="eyebrow" style={{ margin: "0 0 var(--s-2)" }}>
+            Pick the one that sounds like you
           </h2>
           {last && (
             <p className="st-resume">

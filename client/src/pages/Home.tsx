@@ -197,7 +197,7 @@ const ENDS = liveChannels().find((c) => c.id === "ends");
 
 export default function Home() {
   const lead = leadEssay();
-  // "post-Christian" in the headline opens the page that explains it.
+  // "believe" in the headline opens the page that explains it.
   // A dash keeps to the word before it, so no line of the headline opens on one.
   const [headBefore, headAfter = ""] = HOME_HEADLINE.replace(/ \u2014/g, "\u00A0\u2014").split(HOME_LINKED_WORD);
 
@@ -211,20 +211,20 @@ export default function Home() {
         structuredData={[getOrganizationSchema(), getWebSiteSchema()]}
       />
 
-      {/* THE HEADLINE, THE SENTENCE AND FIND; THE WELCOME FILM BESIDE THEM (UNDER THEM ON A PHONE)
+      {/* THE NEED, THE HEADLINE AND FIND; THE WELCOME FILM BESIDE THEM (UNDER THEM ON A PHONE)
           WITH PLATE I; THEN THE THREE STEPS, TONIGHT AND THE ROADS. In this order in the markup, so a
           phone and a keyboard meet them in it. Mirrored by the static hero in prerender-heads.mjs. */}
       <section className="home-hero">
         <div className="home-hero__inner">
           {/* Words first (James, 2026-12-01). */}
           <div className="home-hero__words">
+            {/* The need first, in the welcome film's opening words; then the three steps. */}
+            <p className="home-hero__line">{HOME_LINE}</p>
             <h1 className="home-hero__title">
               {headBefore}
               <Link href={HOME_LINKED_HREF}>{HOME_LINKED_WORD}</Link>
               {headAfter}
             </h1>
-            {/* What the site is for, in James's own sentence (the end of HOME_WHY). */}
-            <p className="home-hero__line">{HOME_LINE}</p>
             <HomeFind />
           </div>
           <div className="home-hero__side">
@@ -234,7 +234,7 @@ export default function Home() {
             </PlateFrame>
           </div>
           <div className="home-hero__more">
-            {/* Know what you believe, why, and how to explain it: one room each. */}
+            {/* Know what you believe, understand why, learn to live it well: one room each. */}
             <HomeSteps />
             {/* Tonight's devotion, Continue, and the Advent line; empty when there is nothing to show. */}
             <Tonight />

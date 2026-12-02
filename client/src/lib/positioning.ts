@@ -42,18 +42,28 @@ export const META_DESCRIPTION =
 export const HOME_HEADLINE =
   "Know what you believe. Understand why. Learn to live it well.";
 
-/** Why the site exists (also the pull quote at the top of /about). */
+/**
+ * Why the site exists: the pull quote at the top of /about. Rewritten on
+ * 2026-12-02 at James's request ("i want you to write a new one") from his own
+ * statement of LiveWell's purpose (2026-12-01: the many voices, churches and
+ * belief systems; where our beliefs came from, the creeds, history and
+ * denominations; how to live it; "That's where this name came from"),
+ * replacing the 2026-10-14 paragraph about a culture that "no longer shares
+ * your assumptions".
+ */
 export const HOME_WHY =
-  "What does it look like to follow Jesus when the culture around you no longer shares your assumptions? The early church knew. So did believers in every age who lived without power. This site is here to help you study the Bible in its context, learn the church's long history, and think through the hardest questions of our time with patience and depth.";
+  "With so many voices, churches and belief systems out there, it's hard to know what you believe, where to start, or which books to read. It's just as hard to understand why. Where did these beliefs come from? What do the creeds say? Why are there so many denominations? And then you still have to live it, at home and at work, on an ordinary Tuesday. I wanted one place that helps with all of it: know what you believe, understand why, and learn to live it well. That's where the name came from.";
 
 /**
- * The one sentence under the headline on the home page: the last sentence of
- * HOME_WHY, word for word, so the hero says what the site is for and nothing
- * James did not write. (siteNav.test.tsx holds the two together.) The full
- * paragraph still opens /about. scripts/prerender-heads.mjs reads this too.
+ * The need, the one sentence before the headline on the home page: the welcome
+ * film's opening two lines, word for word (film/livewell-welcome-2/script.json,
+ * approved by James on 2026-12-01), so the hero names the need first and says
+ * nothing James has not heard. Until 2026-12-02 this was the last sentence of
+ * HOME_WHY. (siteNav.test.tsx holds it to the film.) scripts/prerender-heads.mjs
+ * reads this too.
  */
 export const HOME_LINE =
-  "This site is here to help you study the Bible in its context, learn the church's long history, and think through the hardest questions of our time with patience and depth.";
+  "So many voices tell you what to believe. So many churches. So many belief systems. So many books. Where do you start?";
 
 /** The word in the headline that links to the page explaining it, and that page: what Christians believe. */
 export const HOME_LINKED_WORD = "believe";
