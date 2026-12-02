@@ -25,7 +25,7 @@ import InnerHead from "@/components/art/InnerHead";
 import { KEPT_HERE } from "@/lib/study-method";
 import { TRACKS_PATH, fetchTrack, kindLabel, leaderHref, sessionHref, setReturn, trackHref, withDone, withNotes, withStarted, type Track, type TrackLink, type TrackSession as Session } from "@/lib/tracks";
 import { certificateHref, trackComplete } from "@/lib/academy";
-import { ProgressBar, useLoad, useTracksProgress } from "./parts";
+import { NextInAcademy, ProgressBar, useLoad, useTracksProgress } from "./parts";
 import "./tracks.css";
 
 /** A care line names the Find Help page; here those two words open it. */
@@ -206,9 +206,7 @@ function SessionBody({ track, s }: { track: Track; s: Session }) {
                     Go on to session {next.n} <ArrowRight aria-hidden="true" size={18} strokeWidth={1.75} />
                   </Link>
                 ) : trackComplete(progress.tracks[track.slug], track.sessions.length) ? (
-                  <Link href={certificateHref("track", track.slug)} className="btn">
-                    <Award aria-hidden="true" size={18} strokeWidth={1.75} /> Track finished: your certificate
-                  </Link>
+                  <NextInAcademy slug={track.slug} certificate={certificateHref("track", track.slug)} />
                 ) : (
                   <Link href={trackHref(track.slug)} className="btn">
                     See the whole track

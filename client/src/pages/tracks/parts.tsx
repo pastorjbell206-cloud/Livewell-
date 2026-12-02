@@ -5,9 +5,10 @@
  */
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { Link } from "wouter";
-import { RotateCcw } from "lucide-react";
+import { ArrowRight, Award, RotateCcw } from "lucide-react";
 
-import { paperAddress, readTracks, saveTracks, type TrackProgress, type TrackToContinue, type TracksProgress } from "@/lib/tracks";
+import { fetchPrograms, nextInAcademy } from "@/lib/academy";
+import { fetchTrackIndex, paperAddress, readTracks, saveTracks, sessionHref, type TrackProgress, type TrackToContinue, type TracksProgress } from "@/lib/tracks";
 
 /**
  * Load one thing for one key. `data` is undefined while loading and null when
@@ -99,5 +100,33 @@ export function ContinueLine({ next }: { next: TrackToContinue }) {
         </Link>
       </span>
     </p>
+  );
+}
+
+/**
+ * At the end of a finished track: its certificate, and the track that follows
+ * it in the Academy (lib/academy nextInAcademy), one tap to its first
+ * session, so a finished track is never a dead end. Once the next track is
+ * known it is the main button and the certificate stands beside it; until
+ * then, or with none (the end of a program beside the road, or of the road),
+ * the certificate is the main button, as it was.
+ */
+export function NextInAcademy({ slug, certificate }: { slug: string; certificate: string }) {
+  const { data } = useLoad("academy-next", () => Promise.all([fetchPrograms(), fetchTrackIndex()]));
+  const found = data && nextInAcademy(data[0].programs, slug);
+  const title = found ? data[1].tracks.find((t) => t.slug === found.track)?.title : undefined;
+  const cert = (
+    <Link href={certificate} className={title ? "btn btn--quiet" : "btn"}>
+      <Award aria-hidden="true" size={18} strokeWidth={1.75} /> Track finished: your certificate
+    </Link>
+  );
+  if (!found || !title) return cert;
+  return (
+    <>
+      <Link href={sessionHref(found.track, 1)} className="btn" data-testid="next-in-academy">
+        Next in {found.program.title}: {title} <ArrowRight aria-hidden="true" size={18} strokeWidth={1.75} />
+      </Link>
+      {cert}
+    </>
   );
 }

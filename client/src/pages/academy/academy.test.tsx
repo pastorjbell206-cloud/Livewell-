@@ -19,7 +19,8 @@ import path from "node:path";
 
 import { TestProviders } from "@/test/harness";
 import { NO_TRACKS, saveTracks, withDone, withNotes } from "@/lib/tracks";
-import { UNACCREDITED } from "@/lib/academy";
+import { UNACCREDITED, nextInAcademy } from "@/lib/academy";
+import TrackSession from "../tracks/TrackSession";
 import Academy from "./Academy";
 import AcademyProgram from "./AcademyProgram";
 import AcademyLearned from "./AcademyLearned";
@@ -163,5 +164,45 @@ describe("/academy/learned", () => {
     renderAt("/academy/learned");
     expect(await screen.findByText("He touched the man first.")).toBeTruthy();
     expect(screen.getByRole("link", { name: `Track: ${MARK.title}` }).getAttribute("href")).toBe("/academy/certificate/track/mark");
+  });
+});
+
+describe("the end of a finished track", () => {
+  const ALL = read("academy/programs.json").programs as Parameters<typeof nextInAcademy>[0];
+
+  it("leads to the next track of its program, then to the next program on the road, and nowhere past a program beside it", () => {
+    const first = ALL.find((p) => !p.beside && p.tracks.length > 1)!;
+    expect(nextInAcademy(ALL, first.tracks[0])).toEqual({ track: first.tracks[1], program: first });
+    const road = ALL.filter((p) => !p.beside);
+    const i = road.indexOf(first);
+    const after = road.slice(i + 1).find((p) => p.tracks.length)!;
+    expect(nextInAcademy(ALL, first.tracks[first.tracks.length - 1])).toEqual({ track: after.tracks[0], program: after });
+    const last = road[road.length - 1];
+    expect(nextInAcademy(ALL, last.tracks[last.tracks.length - 1])).toBeNull();
+    const beside = ALL.find((p) => p.beside);
+    if (beside) expect(nextInAcademy(ALL, beside.tracks[beside.tracks.length - 1])).toBeNull();
+    expect(nextInAcademy(ALL, "no-such-track")).toBeNull();
+  });
+
+  it("offers the next track as the main button on the last session, the certificate beside it", async () => {
+    const prog = ALL.find((p) => !p.beside && p.tracks.length > 1)!;
+    const slug = prog.tracks[0];
+    const t = INDEX.find((x) => x.slug === slug)!;
+    let p = NO_TRACKS;
+    for (const s of t.sessions) p = withDone(p, { slug, title: t.title, total: t.sessions.length }, s.n);
+    saveTracks(p);
+    const loc = memoryLocation({ path: `/tracks/${slug}/${t.sessions.length}`, record: true });
+    render(
+      <TestProviders>
+        <Router hook={loc.hook}>
+          <Route path="/tracks/:slug/:n" component={TrackSession} />
+        </Router>
+      </TestProviders>,
+    );
+    const next = await screen.findByTestId("next-in-academy", {}, { timeout: 5000 });
+    const nextTitle = INDEX.find((x) => x.slug === prog.tracks[1])!.title;
+    expect(next).toHaveTextContent(`Next in ${prog.title}: ${nextTitle}`);
+    expect(next.getAttribute("href")).toBe(`/tracks/${prog.tracks[1]}/1`);
+    expect(screen.getByRole("link", { name: /Track finished: your certificate/ }).className).toContain("btn--quiet");
   });
 });
