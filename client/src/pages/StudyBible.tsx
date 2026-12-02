@@ -16,7 +16,7 @@
 import { Fragment, lazy, Suspense, useEffect, useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useRoute, useSearch } from "wouter";
 import { useLocationProperty } from "wouter/use-browser-location";
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, NotebookPen, PencilLine, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Copy, Link2, NotebookPen, PencilLine, X } from "lucide-react";
 
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
@@ -915,7 +915,7 @@ function WordStudy({ books, lang, word, sel, setSel }: { books: BibleBook[]; lan
 
 type Copied = { what: "verse" | "link"; ok: boolean; at: string } | null;
 
-function VerseStudy({ books, book, chapter, verse, lang, setSel, data, verseNotes, tab, onTab, mark, onMark, marksFailed }: PanelProps & { verse: BibleVerse }) {
+function VerseStudy({ books, book, chapter, verse, lang, setSel, data, verseNotes, tab, onTab, mark, onMark, marksFailed, tall }: PanelProps & { verse: BibleVerse }) {
   const [related, setRelated] = useState<CatalogueItem[] | null>(null);
   const { data: doctrines } = useLoad<Doctrine[]>("doctrines", fetchDoctrines);
   const entry = verseNotes ? noteForVerse(verseNotes, verse.v) : null;
@@ -942,6 +942,22 @@ function VerseStudy({ books, book, chapter, verse, lang, setSel, data, verseNote
     void copyToClipboard(text).then((ok) => setCopied({ what, ok, at }));
   };
   const copyLabel = (what: "verse" | "link", idle: string) => (copied?.what === what ? (copied.ok ? "Copied" : "Couldn’t copy") : idle);
+  // On a phone the panel is short (about two fifths of the screen) and sits
+  // under the verse itself, so the verse is not printed a second time there
+  // unless the panel has been made taller and covers it, and the two copy
+  // buttons are icons that share one row with the highlights and the note.
+  // The reader tapped for the notes: they start on the first screen.
+  const phone = tall !== undefined;
+  const copyBtn = (what: "verse" | "link", idle: string) => {
+    const label = copyLabel(what, idle);
+    const icon = phone && label === idle;
+    const Icon = what === "verse" ? Copy : Link2;
+    return (
+      <button type="button" onClick={() => copy(what)} aria-label={icon ? idle : undefined} title={icon ? idle : undefined} style={icon ? roundBtn : pillBtn}>
+        {icon ? <Icon size={17} strokeWidth={1.75} aria-hidden /> : label}
+      </button>
+    );
+  };
 
   const counts: Record<PanelTab, number> = { notes: entry ? 1 : 0, words: verse.w.length, xrefs: xrefs.length, translations: OTHER_TRANSLATIONS.length };
   // Arrow keys move along the tabs, as a tab list does.
@@ -957,21 +973,24 @@ function VerseStudy({ books, book, chapter, verse, lang, setSel, data, verseNote
 
   return (
     <div>
-      <p style={{ margin: "10px 0 0", fontFamily: "var(--font-reading)", fontSize: "18px", lineHeight: 1.6, color: "var(--ink)" }}>{verse.t || <i style={{ color: "var(--ink-muted)" }}>{LATER_NOTE}</i>}</p>
+      {(!phone || tall || !verse.t) && (
+        <p style={{ margin: "10px 0 0", fontFamily: "var(--font-reading)", fontSize: "18px", lineHeight: 1.6, color: "var(--ink)" }}>{verse.t || <i style={{ color: "var(--ink-muted)" }}>{LATER_NOTE}</i>}</p>
+      )}
       {laterOf && <p className="sb-later" style={{ ...LATER_LINE_STYLE, margin: "6px 0 0" }}>[The earliest manuscripts do not include {laterOf.name}.]</p>}
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", margin: "10px 0 0" }}>
-        {verse.t && <button type="button" onClick={() => copy("verse")} style={pillBtn}>{copyLabel("verse", "Copy verse")}</button>}
-        <button type="button" onClick={() => copy("link")} style={pillBtn}>{copyLabel("link", "Copy link")}</button>
+      <div className="sb-acts">
+        <div className="sb-acts__copy">
+          {verse.t && copyBtn("verse", "Copy verse")}
+          {copyBtn("link", "Copy link")}
+        </div>
+        {/* Highlights and notes: their own small chunk, loaded when a verse is first opened. */}
+        <Suspense fallback={<div className="sb-marks sb-marks--wait" />}>
+          <VerseMarks label={refLabel} mark={mark} onSave={onMark} saveFailed={marksFailed} />
+        </Suspense>
       </div>
       <p role="status" style={{ margin: copied && !copied.ok ? "8px 0 0" : 0, fontFamily: "var(--U)", fontSize: "13px", lineHeight: 1.5, color: "var(--ink-muted)" }}>
         {copied && !copied.ok ? (copied.what === "verse" ? "This browser would not copy it. Select the verse above and copy it by hand." : "This browser would not copy it. The link is the address of this page with the verse number on the end.") : ""}
       </p>
-
-      {/* Highlights and notes: their own small chunk, loaded when a verse is first opened. */}
-      <Suspense fallback={<div className="sb-marks sb-marks--wait" />}>
-        <VerseMarks label={refLabel} mark={mark} onSave={onMark} saveFailed={marksFailed} />
-      </Suspense>
 
       <div role="tablist" aria-label={`Study ${refLabel}`} className="sb-tabs" onKeyDown={onKeys}>
         {PANEL_TABS.map((t) => (
@@ -986,9 +1005,12 @@ function VerseStudy({ books, book, chapter, verse, lang, setSel, data, verseNote
             data-empty={counts[t.id] === 0 || undefined}
             onClick={() => onTab(t.id)}
           >
-            {t.name}
-            {(t.id === "words" || t.id === "xrefs") && counts[t.id] > 0 && <span className="sb-tabs__n">{counts[t.id]}</span>}
-            {counts[t.id] === 0 && <span className="sr-only"> (nothing here)</span>}
+            {/* One run of text, so a long name wraps with its number beside its last word. */}
+            <span>
+              {t.name}
+              {(t.id === "words" || t.id === "xrefs") && counts[t.id] > 0 && <span className="sb-tabs__n"> {counts[t.id]}</span>}
+              {counts[t.id] === 0 && <span className="sr-only"> (nothing here)</span>}
+            </span>
           </button>
         ))}
       </div>
