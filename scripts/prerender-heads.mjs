@@ -27,6 +27,7 @@ import { essayDate, loadEssayShelf, loadTakenDown, RETIRED_SENTENCE, PENDING_SEN
 import { loadQuestions } from "./lib/questions.mjs";
 import { SUPPORT_HEAD, givingOpen, supportNoindex, writeBuiltLlms } from "./lib/giving.mjs";
 import { slotData, slotScript, withSlotScript } from "./lib/home-tonight-slot.mjs";
+import { renderedBodies } from "./lib/prerender-ssr.mjs";
 
 dotenv.config();
 
@@ -1305,6 +1306,31 @@ const PAGE_BODIES = {
       ]),
     };
   },
+  // The Academy: its head as the page sets it (pages/academy/Academy.tsx),
+  // then the road's five levels with their programs, and the programs beside
+  // the road, each with who it is for and what it gives, from
+  // client/public/academy/programs.json; and the unaccredited notice (lib/academy.ts).
+  "/academy": async () => {
+    const d = readJsonSafe("client/public/academy/programs.json");
+    if (!d?.programs?.length || !d?.levels?.length) return null;
+    const { UNACCREDITED = "" } = await loadTs("client/src/lib/academy.ts");
+    const card = (p) => `<li><h4><a href="/academy/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></h4><p>${escapeHtml(p.reader)}</p><p>${escapeHtml(p.outcome)}</p></li>`;
+    const levels = d.levels.map((l) => {
+      const programs = d.programs.filter((p) => !p.beside && p.level === l.n).map(card).join("\n");
+      return `<li id="level-${l.n}"><p class="pre-eyebrow">Level ${l.n}</p><h3>${escapeHtml(l.title)}</h3><p>${escapeHtml(l.line)}</p>${programs ? `<ul>\n${programs}\n</ul>` : ""}</li>`;
+    }).join("\n");
+    const beside = d.programs.filter((p) => p.beside).map(card).join("\n");
+    return {
+      html: article([
+        `<p class="pre-eyebrow"><a href="/tracks">Academy</a></p>`,
+        `<h1>The LiveWell Academy</h1>`,
+        `<p class="pre-lede">From first opening the Bible to understanding it whole, knowing what we believe and why, and being able to explain it to others. Free, at your own pace, a session of about ten minutes at a time.</p>`,
+        sec("Begin where you are", `<p>The levels run in order, from the first questions to a faith you can explain to someone else. Start with the first program that fits you. Not sure Christianity is true? Begin at the very start. Already following Jesus? Begin with the Bible's story, at level two.</p>\n<ol>\n${levels}\n</ol>`),
+        beside ? sec("For teenagers, and for families", `<ul>\n${beside}\n</ul>`) : "",
+        UNACCREDITED ? `<p>${escapeHtml(UNACCREDITED)}</p>` : "",
+      ]),
+    };
+  },
   // For skeptics: Test the Case, the first questions, the eight-week plan.
   "/skeptics": async () => {
     const answers = await loadAnswers();
@@ -1367,8 +1393,25 @@ const PAGE_BODIES = {
 /** A static route's own body and structured data, when it has one. */
 async function pageBody(routePath, title) {
   const make = PAGE_BODIES[routePath];
-  if (!make) return null;
+  // A page whose words live in its own component: the text the app itself
+  // renders there (scripts/lib/prerender-ssr.mjs), read once in main().
+  if (!make) return SSR_BODIES[routePath] ? { html: article([SSR_BODIES[routePath]]) } : null;
   try { return await make(title); } catch { return null; }
+}
+
+/**
+ * The pages whose words are written in their own components, not in a data
+ * file: About, the books, Study, Support, Subscribe, Contact, Find James and
+ * every tool. Their held text is the app's own render (prerender-ssr.mjs), so
+ * it cannot drift from the page. A page that did not render whole is left
+ * without text, as before, and listed when the script runs.
+ */
+let SSR_BODIES = {};
+async function ssrPaths() {
+  const { TOOLS = [] } = await loadTs("client/src/lib/toolsList.ts");
+  const shelf = (await loadTs("client/src/lib/bookShelf.ts")).BOOK_SHELF ?? [];
+  const tools = TOOLS.map((t) => t.href).filter((h) => typeof h === "string" && /^\/tools\/[a-z0-9-]+$/.test(h));
+  return [...new Set(["/about", "/books", ...shelf.map((b) => b.href), "/study", "/support", "/subscribe", "/contact", "/connect", ...tools])].filter((p) => !PAGE_BODIES[p]);
 }
 
 function readJsonSafe(rel) {
@@ -2010,6 +2053,11 @@ async function main() {
 
   const template = fs.readFileSync(indexPath, "utf8");
   let wrote = 0;
+
+  const wanted = await ssrPaths();
+  SSR_BODIES = await renderedBodies(REPO_ROOT, wanted, SITE_URL);
+  const missed = wanted.filter((p) => !SSR_BODIES[p]);
+  console.log(`[prerender] ${Object.keys(SSR_BODIES).length} pages hold their own rendered text${missed.length ? `; without text: ${missed.join(", ")}` : ""}`);
 
   // Static pages
   // Support this work (/support) is written beside the curated pages, since
