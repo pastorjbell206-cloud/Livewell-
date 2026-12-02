@@ -17,6 +17,7 @@ import * as scriptureRef from "@/lib/scripture-ref";
 import { passageFor } from "@/lib/siteSearch";
 import { HitRow, useBibleSearch, worthSearching } from "@/pages/study-bible/BibleSearchResults";
 import { Credits, Hero, Lede, card, kicker, quietLink, wrap } from "@/pages/study-bible/shared";
+import "./study-bible-search.css";
 
 const PAGE = 40;
 /** The searches offered before anything is typed: the box's own hint, as buttons. */
@@ -46,7 +47,7 @@ export default function StudyBibleSearch() {
     if (window.location.pathname + window.location.search !== url) window.history.replaceState(window.history.state, "", url);
   }, [query]);
 
-  const { books, result, loading, failed, retry } = useBibleSearch(query);
+  const { books, result, mended, loading, failed, retry } = useBibleSearch(query, { mend: true });
   const passage = useMemo(() => (query.trim() ? passageFor(query, scriptureRef) : null), [query]);
 
   const inPart = useMemo(() => {
@@ -62,7 +63,9 @@ export default function StudyBibleSearch() {
   const visible = hits.slice(0, shown);
   const firstApart = visible.findIndex((h) => !h.phrase);
   const count = (p: Part) => (!result || !books ? 0 : p === "all" ? result.hits.length : result.hits.filter((h) => books[h.book]?.testament === p).length);
-  const q = query.trim();
+  const typed = query.trim();
+  // The words the verses below were found by: as typed, or with a spelling mended.
+  const q = mended ?? typed;
   const verses = (n: number) => `${n.toLocaleString("en-US")} verse${n === 1 ? "" : "s"}`;
 
   return (
@@ -115,20 +118,25 @@ export default function StudyBibleSearch() {
           ) : failed ? (
             <LoadFailed what="The Bible search" onRetry={retry} backHref="/study/bible" backLabel="Back to the Study Bible" />
           ) : loading || !result || !books ? (
-            <p role="status" style={{ fontFamily: "var(--B)", color: "var(--ink-muted)", margin: 0 }}>Opening the Bible…</p>
+            <div role="status" className="bs-wait">
+              <span className="bs-wait__bar" aria-hidden="true" />
+              <p>Opening the Bible to look for “{typed}”.</p>
+              <p className="bs-wait__more">The first search loads the Bible’s words, and that can take a few seconds. Every search after it is at once.</p>
+            </div>
           ) : result.hits.length === 0 ? (
             <div style={{ maxWidth: "62ch" }}>
               <p role="status" style={{ fontFamily: "var(--B)", fontSize: "17px", lineHeight: 1.7, color: "var(--ink)", margin: "0 0 10px" }}>
-                No verse in the {BIBLE_TRANSLATION} holds {result.words.length > 1 ? "all the words of " : ""}“{q}”.
+                No verse in the {BIBLE_TRANSLATION} holds {result.words.length > 1 ? "all the words of " : ""}“{typed}”.
               </p>
               <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "var(--ink-muted)", margin: 0 }}>
                 The search looks for whole words, so try fewer words or another form of the word. Other translations choose other words, too: a phrase you know from one of them may be worded differently here. You can also{" "}
-                <Link href={`/search?q=${encodeURIComponent(q)}`} style={quietLink}>search the rest of the site for it</Link>.
+                <Link href={`/search?q=${encodeURIComponent(typed)}`} style={quietLink}>search the rest of the site for it</Link>.
               </p>
             </div>
           ) : (
             <>
               <p role="status" style={{ fontFamily: "var(--B)", fontSize: "17px", lineHeight: 1.6, color: "var(--ink)", margin: "0 0 14px" }}>
+                {mended ? `Nothing for “${typed}”. Showing “${mended}”. ` : ""}
                 {result.words.length === 1
                   ? `“${q}” is in ${verses(result.hits.length)}.`
                   : result.phraseCount === result.hits.length

@@ -13,6 +13,7 @@
  */
 import { fetchJson } from "@/lib/fetch-json";
 import type { BibleBook } from "@/lib/bible";
+import { editDistance } from "@/lib/searchMend";
 
 interface SearchIndex {
   shards: { file: string; books: string[] }[];
@@ -120,6 +121,52 @@ export function searchCorpus(corpus: Corpus, query: string): BibleSearchResult {
     (isPhrase ? together : apart).push({ book: corpus.book[i], slug: corpus.slug[corpus.book[i]], chapter: corpus.chapter[i], verse: corpus.verse[i], text: corpus.text[i], phrase: isPhrase });
   }
   return { words, hits: [...together, ...apart], phraseCount: together.length };
+}
+
+const vocabOf = new WeakMap<Corpus, Map<string, number>>();
+
+/** Every word the Bible's text uses, with how many verses use it. Counted once, the first time a search finds nothing. */
+function vocabulary(corpus: Corpus): Map<string, number> {
+  const cached = vocabOf.get(corpus);
+  if (cached) return cached;
+  const vocab = new Map<string, number>();
+  for (const n of corpus.norm) {
+    new Set(n.split(" ")).forEach((w) => {
+      if (w) vocab.set(w, (vocab.get(w) ?? 0) + 1);
+    });
+  }
+  vocabOf.set(corpus, vocab);
+  return vocab;
+}
+
+/**
+ * A search that found no verse, with its spelling mended: "forgivness" to
+ * "forgiveness". The site search's own rule (lib/searchMend.ts): a word of
+ * five letters or more that the Bible never uses becomes the nearest word it
+ * does use that starts with the same letter, one letter away (two for a word
+ * of eight or more), the commoner word on a tie. Null when no word changes.
+ */
+export function mendBibleQuery(corpus: Corpus, query: string): string | null {
+  const words = searchWordsOf(query);
+  const vocab = vocabulary(corpus);
+  const fixed = words.map((w) => {
+    if (w.length < 5 || vocab.has(w) || /\d/.test(w)) return w;
+    const max = w.length >= 8 ? 2 : 1;
+    let best = w;
+    let bestD = max + 1;
+    let bestN = 0;
+    vocab.forEach((n, cand) => {
+      if (cand[0] !== w[0] || Math.abs(cand.length - w.length) > max) return;
+      const d = editDistance(w, cand, max);
+      if (d < bestD || (d === bestD && n > bestN)) {
+        best = cand;
+        bestD = d;
+        bestN = n;
+      }
+    });
+    return bestD <= max ? best : w;
+  });
+  return fixed.some((w, i) => w !== words[i]) ? fixed.join(" ") : null;
 }
 
 /**

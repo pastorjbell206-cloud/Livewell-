@@ -169,6 +169,35 @@ describe("Read and Study", { timeout: 20000 }, () => {
   });
 });
 
+describe("the study panel, by keyboard", { timeout: 20000 }, () => {
+  it("takes focus to its title when a verse's number opens it, says so on the number, and gives focus back on Escape", async () => {
+    window.history.replaceState({}, "", "/study/bible/john/3");
+    renderWithProviders(<StudyBible />);
+    const num = await screen.findByRole("button", { name: /^Study verse 16/ }, { timeout: 5000 });
+    expect(num.getAttribute("aria-expanded")).toBe("false");
+    num.focus();
+    fireEvent.click(num);
+    await waitFor(() => expect(document.getElementById("study-panel-title")?.textContent).toBe("John 3:16"));
+    const title = document.getElementById("study-panel-title")!;
+    await waitFor(() => expect(document.activeElement).toBe(title));
+    expect(num.getAttribute("aria-expanded")).toBe("true");
+    const panel = document.getElementById(num.getAttribute("aria-controls")!)!;
+    expect(panel.contains(title)).toBe(true);
+    expect(panel.getAttribute("aria-labelledby")).toBe(title.id);
+
+    // Inside the panel, the arrows keep focus where it is.
+    const nextVerse = within(panel).getByRole("button", { name: "The next verse" });
+    nextVerse.focus();
+    fireEvent.click(nextVerse);
+    await waitFor(() => expect(document.getElementById("study-panel-title")?.textContent).toBe("John 3:17"));
+    expect(document.activeElement).toBe(nextVerse);
+
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    await waitFor(() => expect(document.getElementById("study-panel-title")).toBeNull());
+    await waitFor(() => expect(document.activeElement?.getAttribute("aria-label")).toMatch(/^Study verse 17/));
+  });
+});
+
 describe("highlights and notes on a verse", { timeout: 20000 }, () => {
   it("keeps one verse's colour and note, and removes it in one step", () => {
     const where = { ref: "jhn.3.16", slug: "john", chapter: 3, verse: 16, label: "John 3:16" };

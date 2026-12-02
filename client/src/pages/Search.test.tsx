@@ -53,4 +53,23 @@ describe("Search", () => {
     expect(hrefs).toEqual(["/help", "/study", "/theology/history", "/topics", "/family", "/tools", "/writing", "/about", "/start", "/explore"]);
     expect(screen.getByRole("status").textContent).toContain('Nothing here for "zzqqxx"');
   });
+
+  it("lists what the database holds in the one list, in the same dress: no second list, no emoji, no raw entities", async () => {
+    window.history.replaceState({}, "", "/search?q=gospels");
+    const results = [{ id: 7, type: "resource", title: "The Church&#8217;s reading plan", url: "/resources", excerpt: "Four weeks &amp; four Gospels.", category: "Reading plans" }];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: RequestInfo | URL) =>
+        String(url).includes("/api/trpc")
+          ? new Response(JSON.stringify([{ result: { data: { json: { results } } } }]), { status: 200, headers: { "content-type": "application/json" } })
+          : new Response("{}", { status: 404 }),
+      ),
+    );
+    renderWithProviders(<Search />);
+    const card = (await screen.findByRole("heading", { name: "The Church\u2019s reading plan" }, { timeout: 8000 })).closest("a")!;
+    expect(card.getAttribute("href")).toBe("/resources");
+    expect(card.textContent).toContain("Four weeks & four Gospels.");
+    expect(card.querySelector("p")!.textContent).toBe("Reading plans");
+    expect(document.body.textContent).not.toMatch(/Found \d+ result|&#\d+;|&amp;|\uD83D[\uDCC4\uDD0D]/);
+  });
 });

@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { buildCorpus, highlightParts, normalizeVerse, searchCorpus, searchWordsOf } from "./bible-search";
+import { buildCorpus, highlightParts, mendBibleQuery, normalizeVerse, searchCorpus, searchWordsOf } from "./bible-search";
 
 const DIR = path.resolve(__dirname, "../../public/bible");
 const json = (p: string) => JSON.parse(fs.readFileSync(path.join(DIR, p), "utf8"));
@@ -62,5 +62,17 @@ describe("the Bible word search", () => {
     ]);
     expect(highlightParts("The LORD’s name", ["lords"]).filter((p) => p.hit).map((p) => p.text)).toEqual(["LORD’s"]);
     expect(highlightParts("glove", ["love"]).some((p) => p.hit)).toBe(false);
+  });
+
+  it("mends a misspelling to a word the Bible uses, and leaves a search that needs no mending alone", () => {
+    expect(refs("forgivness")).toEqual([]);
+    expect(mendBibleQuery(corpus, "forgivness")).toBe("forgiveness");
+    expect(refs("forgiveness").length).toBeGreaterThan(0);
+    expect(mendBibleQuery(corpus, "born agian")).toBe("born again");
+    expect(mendBibleQuery(corpus, "rightousness")).toBe("righteousness");
+    // every word is already one the Bible uses, or too short to guess at
+    expect(mendBibleQuery(corpus, "born again")).toBeNull();
+    expect(mendBibleQuery(corpus, "zzqq")).toBeNull();
+    expect(mendBibleQuery(corpus, "qqqqqqqqqq")).toBeNull();
   });
 });
