@@ -119,7 +119,7 @@ describe("/start: the five roads", () => {
 
     vi.stubGlobal("fetch", offlineFetch());
     renderWithProviders(<Start />);
-    const choose = screen.getByRole("region", { name: "Where to start" });
+    const choose = screen.getByRole("region", { name: "Pick the one that sounds like you" });
     expect(within(choose).getByRole("link", { name: /^I have doubts/ }).getAttribute("href")).toBe("/help/doubt");
     expect(within(choose).getByRole("link", { name: /^I'm a pastor or group leader/ }).getAttribute("href")).toBe("/studyguides");
     expect(within(choose).getAllByRole("listitem")).toHaveLength(7);
