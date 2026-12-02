@@ -28,6 +28,7 @@ import { devotionHref, readFamilyProgress, type FamilyIndex, type FamilyIndexRow
 import { familySetDayOn, localISODate, type FamilySetKey } from "@/lib/familyYear";
 import { adventSeasonFor, longDate } from "@/lib/familyAdvent";
 import { useFamilyIndex } from "./family/useFamilyData";
+import PaperSizes from "@/components/PaperSizes";
 
 /** The daily sets, each with its address and the booklet files scripts/lib/help-printables.mjs builds for it. */
 const SET_TABS: { id: FamilySetKey; param: string; file: string }[] = [
@@ -193,8 +194,7 @@ export default function FamilyDevotions() {
                   {tabId === FIRST_STRAND && (
                     <p style={{ fontFamily: "var(--U)", fontSize: "15px", lineHeight: 1.6, color: "var(--ink)", margin: "0 0 var(--s-3)" }}>
                       Print every weekly devotion as a card for the table, two to a page, each passage in full and a code that opens its page:{" "}
-                      <a href="/downloads/tools/family-cards-letter.pdf" style={{ color: "var(--mustard-text)", fontWeight: 600 }}>US Letter</a>{" · "}
-                      <a href="/downloads/tools/family-cards-a4.pdf" style={{ color: "var(--mustard-text)", fontWeight: 600 }}>A4</a>
+                      <PaperSizes base="/downloads/tools/family-cards" name="Family table cards" />
                     </p>
                   )}
                   {groups.length > 0 && (
@@ -223,8 +223,7 @@ export default function FamilyDevotions() {
                     )}
                     <p style={{ fontFamily: "var(--U)", fontSize: "15px", lineHeight: 1.6, color: "var(--ink)", margin: "0 0 var(--s-3)" }}>
                       Print the whole {tab.label} booklet, one day to a page, with each passage in full from the Berean Standard Bible:{" "}
-                      <a href={`/downloads/seasonal/${tab.file}-family-letter.pdf`} style={{ color: "var(--mustard-text)", fontWeight: 600 }}>US Letter</a>{" · "}
-                      <a href={`/downloads/seasonal/${tab.file}-family-a4.pdf`} style={{ color: "var(--mustard-text)", fontWeight: 600 }}>A4</a>
+                      <PaperSizes base={`/downloads/seasonal/${tab.file}-family`} name={`${tab.label} at the family table`} />
                     </p>
                   </>
                 )

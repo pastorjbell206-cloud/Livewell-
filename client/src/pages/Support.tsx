@@ -315,6 +315,11 @@ export function SupportPage({ facts = GIVING }: { facts?: GivingFacts }) {
           <SectionHead icon={Server} label="What gifts keep going" title="The work is what you see here." id="sp-kept-title" />
           <div className="sp-prose">
             <p>Gifts go to keep the work going. That is the pages below and the rest of the site, and the hosting that keeps all of it online. What is left after those costs goes to planting churches around the world.</p>
+{facts.open && (
+                        <p>
+                You can also give when you take a book or a printable. Each download carries a suggested gift, which you can change or skip. <Link href="/downloads">See the books and downloads</Link>.
+              </p>
+            )}
           </div>
           <ul className="lw-tiles sp-tiles">
             {KEPT.map(({ id, icon }) => {

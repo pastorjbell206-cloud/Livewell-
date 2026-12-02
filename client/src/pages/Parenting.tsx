@@ -147,12 +147,11 @@ export default function Parenting() {
 
       {/* LEAD MAGNET — email-gated reading path */}
       <PillarLeadMagnet
-        kicker="Free Reading Path"
+        kicker="Reading Path"
         title="The Parenting Reading Path"
         blurb="Three studies from a father of five — formation over performance, presence over advice. From the long work of raising believers to the particular weight a father carries. A short PDF to read alone or with the other parent in the house."
         slug="parenting"
         downloadLabel="Get the reading path (PDF)"
-        source="reading-path-parenting"
       />
 
       {/* NEWSLETTER STRIP — real form, no silent failures */}

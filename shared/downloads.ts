@@ -71,6 +71,9 @@ export const DOWNLOAD_KINDS: Record<DownloadKind, DownloadKindFacts> = {
   "reading-path": { noun: "reading path", suggestedCents: 199, ask: true },
 };
 
+/** The amount for a booklet for church leaders (about 40 pages). */
+export const BOOKLET_CENTS = 399;
+
 /** Items whose suggested gift is not their kind's. Ebooks are named by their folder under /ebook/. */
 export const ITEM_SUGGESTED_CENTS: Record<string, number> = {
   "ebook:the-reliability-of-scripture": 699,
@@ -80,8 +83,26 @@ export const ITEM_SUGGESTED_CENTS: Record<string, number> = {
   "ebook:deacon-qualifications": 399,
   "ebook:church-governance": 399,
   "ebook:change-without-casualties": 399,
+  "ebook:what-elders-are-for": 399,
+  "ebook:qualified-elder": 399,
+  "ebook:finding-installing-elders": 399,
+  "ebook:when-elders-disagree": 399,
+  "ebook:removing-an-elder": 399,
+  "ebook:the-patient-pastor": 399,
+  "ebook:changing-the-unchangeable": 399,
   "family:advent": 299,
 };
+
+/**
+ * What the sheet calls a download: its kind's noun, except that an ebook at
+ * the booklet amount is "this booklet", not "this book".
+ */
+export function downloadNoun(id: string): string {
+  const kind = downloadKind(id);
+  if (!kind) return "download";
+  if (kind === "ebook" && suggestedCents(id) === BOOKLET_CENTS) return "booklet";
+  return DOWNLOAD_KINDS[kind].noun;
+}
 
 /** Items that never raise the sheet, whatever their kind: written for grief and for abuse. */
 export const NO_ASK_ITEMS: readonly string[] = [

@@ -18,7 +18,7 @@ import { rememberPending } from "@/lib/downloadGift";
 import { ADVICE_LINE, GIVING } from "@/lib/giving";
 import { trpc } from "@/lib/trpc";
 import ITEMS from "@shared/download-items.json";
-import { DOWNLOAD_GIFT_MAX_CENTS, DOWNLOAD_GIFT_MIN_CENTS, DOWNLOAD_KINDS, downloadKind, formatUsd, giftPresetsCents, parseUsdToCents, suggestedCents } from "@shared/downloads";
+import { DOWNLOAD_GIFT_MAX_CENTS, DOWNLOAD_GIFT_MIN_CENTS, downloadNoun, formatUsd, giftPresetsCents, parseUsdToCents, suggestedCents } from "@shared/downloads";
 import "../pages/support/support.css";
 import "./download-gift.css";
 
@@ -31,8 +31,7 @@ export default function DownloadGiftSheet({ ask, onClose }: { ask: GiftAsk; onCl
   const suggested = suggestedCents(ask.itemId);
   const presets = useMemo(() => giftPresetsCents(suggested), [suggested]);
   const title = TITLES[ask.itemId] ?? "This download";
-  const kind = downloadKind(ask.itemId);
-  const noun = kind ? DOWNLOAD_KINDS[kind].noun : "download";
+  const noun = downloadNoun(ask.itemId);
   const cover = coverForDownload(ask.itemId);
   const otherId = useId();
   const errorId = useId();

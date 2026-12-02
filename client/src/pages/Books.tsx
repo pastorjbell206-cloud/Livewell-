@@ -16,7 +16,8 @@ import { SITE_URL, ogImageUrl } from "@/lib/site";
 import { BOOK_SHELF } from "@/lib/bookShelf";
 import BookCard from "@/components/BookCard";
 import { useGivingOpen } from "@/lib/downloadGift";
-import { shelfItemBySlug } from "@/lib/shelfItems";
+import { SHELF_ITEMS, shelfItemBySlug } from "@/lib/shelfItems";
+import SupportNote from "@/components/SupportNote";
 
 const BOOKS = BOOK_SHELF;
 
@@ -26,7 +27,7 @@ export default function Books() {
     <Layout>
       <SEOMeta
         title="Books by James Bell"
-        description="The books James Bell wrote himself: A Higher Allegiance, Blind Spots, and Believe. Each is a free ebook to download."
+        description="The books James Bell wrote himself: A Higher Allegiance, Blind Spots, and Believe. Each is an ebook to download, as a PDF and an EPUB."
         image={ogImageUrl("Books by James Bell", "LiveWell")}
         url={`${SITE_URL}/books`}
       />
@@ -52,6 +53,11 @@ export default function Books() {
               ) : null;
             })}
           </ul>
+          <SupportNote facts>
+            <Link href="/downloads#ebooks" className="btn--text">
+              All {SHELF_ITEMS.length} books and booklets
+            </Link>
+          </SupportNote>
         </div>
       </section>
 

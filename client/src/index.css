@@ -1361,6 +1361,10 @@ h1, h2, h3 { text-wrap: balance; }
 .btn--quiet.btn--on-dark{background:transparent;color:var(--charcoal-fg);border:1px solid color-mix(in srgb,var(--charcoal-fg) 45%,transparent)}
 .btn--quiet.btn--on-dark:hover{background:transparent;border-color:var(--charcoal-fg)}
 .btn--sm{min-height:44px;padding:0 16px;font-size:14px}
+/* A printable offered in a line of prose (components/PaperSizes.tsx): each paper size is a 44 px target. */
+.dl-sizes{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.dl-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-family:var(--U);font-weight:600;color:var(--mustard-text);text-decoration:underline;text-decoration-color:var(--mustard);text-decoration-thickness:1px;text-underline-offset:.25em}
+.dl-link:hover{text-decoration-thickness:2px}
 /* Free ebooks (James, 2026-11-18): the two download buttons, and the cards on /downloads. */
 .ebook-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ebook-actions .btn{gap:8px}
