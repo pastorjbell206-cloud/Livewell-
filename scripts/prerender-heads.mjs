@@ -1589,7 +1589,8 @@ function filmLength(seconds) {
 
 /**
  * The welcome film beside the static hero's words, as pages/home/HomeIntro.tsx
- * first draws it (the poster under its play button, the note, the words), from
+ * first draws it (the card under its play button, the note, the Captions
+ * switch as a device that has never chosen sees it, the words), from
  * client/src/data/site-intro.json, so the swap to React moves nothing. The
  * card before the film is type, not a picture: the hero carries no image
  * (lib/static-hero.ts). The button does nothing until the app mounts; a tap
@@ -1604,7 +1605,7 @@ function homeFilmHtml(esc) {
   return `
           <div class="home-film" data-home-intro>
             <div class="home-film__frame"><button type="button" class="home-film__play" aria-label="${esc(`Play the film: ${intro.title} (${label})`)}"><span class="home-film__card" aria-hidden="true"><span class="home-film__kicker">Start here</span><span class="home-film__title">${esc(intro.title)}</span><span class="home-film__sub">The whole site in one minute</span><span class="home-film__pill"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>Play the welcome</span></span></button></div>
-            <div class="home-film__under"><p class="home-film__note">${esc(note)}</p><details class="home-film__words"><summary>Read the words</summary><ol>${words}</ol></details></div>
+            <div class="home-film__under"><p class="home-film__note">${esc(note)}</p><button type="button" class="home-film__cc" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2" ry="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg>Captions<span class="home-film__cc-state" aria-hidden="true">Off</span></button><details class="home-film__words"><summary>Read the words</summary><ol>${words}</ol></details></div>
           </div>`;
 }
 

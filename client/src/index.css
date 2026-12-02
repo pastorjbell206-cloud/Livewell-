@@ -568,6 +568,14 @@ img{display:block;max-width:100%}
 .home-film__play:hover .home-film__pill,.home-film__play:focus-visible .home-film__pill{background:var(--charcoal-soft)}
 .home-film__under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:var(--s-3);margin-top:6px}
 .home-film__note{font-family:var(--U);font-size:14px;line-height:1.5;color:var(--ink-muted);margin:0}
+/* The captions switch: the same height as "Read the words" beside it, and one width whether it says On or Off. */
+.home-film__cc{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin:4px 0;padding:0 12px 0 10px;font-family:var(--U);font-size:14px;font-weight:500;line-height:1.2;color:var(--ink);background:transparent;border:1px solid var(--borderdk);border-radius:var(--radius-pill);cursor:pointer}
+.home-film__cc:hover{border-color:var(--ink)}
+.home-film__cc:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.home-film__cc[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bone)}
+.home-film__cc svg{flex:none}
+.home-film__cc-state{min-width:1.7em;font-weight:400;opacity:.75}
+.home-film__video::cue{font-family:var(--U);line-height:1.35}
 .home-film__words summary{display:flex;align-items:center;min-height:44px;font-family:var(--U);font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
 .home-film__words[open]{flex-basis:100%}
 .home-film__words ol{max-width:68ch;margin:var(--s-1) 0 var(--s-2);padding-left:1.4em;font-family:var(--font-reading);font-size:var(--fs-lede);line-height:1.65;color:var(--ink)}
@@ -587,7 +595,8 @@ img{display:block;max-width:100%}
 .home-hero .home-film__title{font-size:1.75rem;font-size:clamp(1.75rem,7.6cqw,3rem)}
 .home-hero .home-film__sub{font-size:11px;font-size:clamp(11px,2.3cqw,13px);margin:6px 0 12px;margin:clamp(6px,2cqw,14px) 0 clamp(12px,4.4cqw,26px)}
 .home-hero .home-film__under{padding:0;margin-top:8px}
-.home-hero .home-film__note{flex:1 1 18em}
+/* The note has a row to itself; Captions and "Read the words" share the one under it. */
+.home-hero .home-film__note{flex:1 1 100%}
 /* One column under 1024px: the words, then the film at the width of the
    column (no wider than the steps under it on a tablet), then the steps. */
 @media (max-width:1023px){

@@ -301,4 +301,25 @@ describe("the welcome film in Home's hero", () => {
     expect(hero.querySelector(".home-film__play")).toBeNull();
     play.mockRestore();
   });
+
+  it("has the Captions switch every film has, and asks for its captions only once the film is started", () => {
+    const play = vi.spyOn(window.HTMLMediaElement.prototype, "play").mockImplementation(() => Promise.resolve());
+    window.localStorage.removeItem("livewell-captions-v1");
+    renderHome();
+    const hero = document.querySelector(".home-hero")!;
+    const cc = within(hero as HTMLElement).getByRole("button", { name: /^Captions/ });
+    expect(cc.getAttribute("aria-pressed")).toBe("false");
+    // Nothing of the captions is in the page until the film is asked for.
+    expect(hero.querySelector("track")).toBeNull();
+    fireEvent.click(cc);
+    expect(cc.getAttribute("aria-pressed")).toBe("true");
+    expect(JSON.parse(window.localStorage.getItem("livewell-captions-v1")!)).toBe(true);
+    expect(hero.querySelector("track")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /^Play the film: Welcome to LiveWell/ }));
+    const track = hero.querySelector("track")!;
+    expect(track.getAttribute("src")).toBe("/captions/films/livewell-intro.vtt");
+    expect(track.getAttribute("kind")).toBe("captions");
+    window.localStorage.removeItem("livewell-captions-v1");
+    play.mockRestore();
+  });
 });
