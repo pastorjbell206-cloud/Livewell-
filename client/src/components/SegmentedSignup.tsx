@@ -291,7 +291,7 @@ export function SegmentedSignup({
               borderRadius: "var(--radius-sm)",
               fontFamily: "var(--B)",
               fontSize: "16px",
-              color: isPanel ? "var(--bone)" : "var(--ink)",
+              color: isPanel ? "var(--charcoal-fg)" : "var(--ink)",
               outline: "none",
             }}
           />

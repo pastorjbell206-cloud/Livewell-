@@ -96,7 +96,7 @@ export default function FormationTopic() {
       {data?.parts.map((part, i) => {
         const dark = part.id === "formation";
         const bg = dark ? "var(--charcoal)" : i % 2 ? "var(--bone-warm)" : "var(--bone)";
-        const ink = dark ? "var(--bone)" : "var(--ink)";
+        const ink = dark ? "var(--charcoal-fg)" : "var(--ink)";
         return (
           <section key={part.id} style={{ background: bg, padding: "var(--s-5) var(--s-4)", color: ink }}>
             <div style={wrap}>
