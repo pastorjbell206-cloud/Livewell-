@@ -51,6 +51,8 @@ export default function Contact() {
             </div>
           </div>
           <div className="contact-grid__form">
+            {/* Named for a screen reader, so the page steps h1, h2 before the footer's h3s (the audit of 2026-12-02). */}
+            <h2 className="sr-only">Send a message</h2>
             <ContactForm idPrefix="contact" />
           </div>
           {/* The other ways to follow him come after the form: on a phone the reader who came to write reaches the form sooner. */}
