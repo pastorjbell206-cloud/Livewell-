@@ -179,7 +179,7 @@ export function WordsDownload({ title, parts }: { title: string; parts: WordsPar
   return (
     <button type="button" className="fw-save no-print" onClick={save}>
       <Download size={16} strokeWidth={1.75} aria-hidden="true" />
-      Download the words
+      <span className="fw-save__name">Download the words</span>
       <span className="fw-save__kind">(text file)</span>
     </button>
   );
