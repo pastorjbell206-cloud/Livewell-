@@ -13,6 +13,7 @@
  * through lib/storage.ts): where a film was left, and whether it was finished.
  */
 import data from "@/data/narrated-film-library.json";
+import { cardPicture, type CardPicture } from "./filmThumbs";
 import { readStoredJSON, writeStoredJSON } from "./storage";
 
 export type SeriesId = "story" | "books" | "believe" | "questions" | "reliable" | "ideas" | "stories" | "history";
@@ -21,6 +22,8 @@ export type LengthId = "short" | "medium" | "long";
 export interface FilmCard {
   slug: string;
   title: string;
+  /** One line under the name on a card: the film's own text (an Explorer film's own line, else its first spoken sentences). */
+  line: string;
   /** The page the film sits on. */
   page: string;
   seconds: number;
@@ -63,6 +66,8 @@ export function newestFilms(n: number): FilmCard[] {
 }
 
 export const posterFor = (slug: string): string => `${LIBRARY.posters}/${slug}-poster.jpg`;
+/** The picture a film's card shows: the small copy of its poster where the store holds one. */
+export const filmPicture = (slug: string): CardPicture => cardPicture("films", slug, posterFor(slug));
 
 /** The id the film block carries on its page, so a link can land on the film. */
 export const FILM_ANCHOR = "film";
@@ -219,6 +224,20 @@ export function placeInSeries(slug: string): SeriesPlace | null {
     prev: i > 0 ? (BY_SLUG.get(series.films[i - 1]) ?? null) : null,
     next: i < series.films.length - 1 ? (BY_SLUG.get(series.films[i + 1]) ?? null) : null,
   };
+}
+
+/* ── "Up next": a film the reader pressed Play for on another page ──── */
+
+let arriving: { key: string; at: number } | null = null;
+
+/** Play was pressed for a film that sits on another page: its player starts when that page opens. */
+export function playOnArrival(key: string, now = Date.now()): void {
+  arriving = { key, at: now };
+}
+
+/** Whether Play was pressed for this film a moment ago, on the page before. Never true on a plain visit. */
+export function arrivedToPlay(key: string, now = Date.now()): boolean {
+  return arriving !== null && arriving.key === key && now - arriving.at < 4000;
 }
 
 /* ── What this device has watched ────────────────────────────────────── */

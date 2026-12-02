@@ -12,6 +12,7 @@
  */
 import data from "@/data/shorts.json";
 import { lengthOf, plain, type FilmProgress, type LengthId } from "./filmLibrary";
+import { cardPicture, type CardPicture } from "./filmThumbs";
 import { videoHost } from "./videoHost";
 
 export interface Short {
@@ -57,6 +58,8 @@ export const shortsInArea = (shorts: Short[], area: string): Short[] => shorts.f
 
 export const shortVideo = (id: string): string => `${HOST}/${id}.mp4`;
 export const shortCover = (id: string): string => `${HOST}/${id}-cover.jpg`;
+/** The picture a Short's card shows: the small copy of its cover where the store holds one. */
+export const shortPicture = (id: string): CardPicture => cardPicture("shorts", id, shortCover(id), true);
 
 /** The id of the row on a question page, and the address that opens a Short there, ready to play. */
 export const SHORTS_ANCHOR = "short-answers";

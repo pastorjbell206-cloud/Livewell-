@@ -9,7 +9,8 @@
  * scripts/build-shorts.mjs). A page with none shows nothing.
  *
  * Nothing plays by itself, and one Short never rolls into the next. When one
- * ends the next is offered as a button, except on a care page (a page whose
+ * ends the next is offered under the player as "Up next"
+ * (components/UpNext.tsx, as under every film), except on a care page (a page whose
  * own words send a reader to Find Help): there nothing further is offered,
  * and the way to Find Help stays under the row.
  *
@@ -20,10 +21,15 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
 import { Check, Play, X } from "lucide-react";
 import HostedVideo from "@/components/HostedVideo";
+import UpNext from "@/components/UpNext";
+import { captionsFor } from "@/lib/captions";
 import { holdInView } from "@/lib/followHash";
+import { moreById, moreHref } from "@/lib/moreFilms";
 import { clock, readFilmProgress, spokenLength, type FilmProgress } from "@/lib/filmLibrary";
-import { SHORTS_ANCHOR, SHORT_PARAM, loadShortWords, shortCover, shortKey, shortVideo, shortsOn, watchedShort, type ShortLine } from "@/lib/shorts";
+import { SHORTS_ANCHOR, SHORT_PARAM, loadShortWords, shortCover, shortKey, shortPicture, shortVideo, shortsOn, watchedShort, type ShortLine } from "@/lib/shorts";
 import "./short-answers.css";
+
+const SERIES = moreById("shorts")!;
 
 export default function ShortAnswers({ page }: { page: string }) {
   const shorts = shortsOn(page);
@@ -32,7 +38,6 @@ export default function ShortAnswers({ page }: { page: string }) {
   const [active, setActive] = useState<string | null>(linked);
   /** The reader pressed a card (so the film starts), as against arriving by a link (so it waits). */
   const [pressed, setPressed] = useState(false);
-  const [ended, setEnded] = useState(false);
   const [progress, setProgress] = useState<FilmProgress>(readFilmProgress);
   const [saved, setSaved] = useState(true);
   const [words, setWords] = useState<Record<string, ShortLine[]> | null | undefined>(undefined);
@@ -48,7 +53,6 @@ export default function ShortAnswers({ page }: { page: string }) {
     if (linked) {
       setActive(linked);
       setPressed(false);
-      setEnded(false);
     }
   }
   // Arriving by a link to one Short: bring the row into view (the page loads after the address does).
@@ -68,7 +72,6 @@ export default function ShortAnswers({ page }: { page: string }) {
   const play = (id: string) => {
     setActive(id);
     setPressed(true);
-    setEnded(false);
     // Say what opened to a screen reader, and keep the player in sight on a phone.
     window.setTimeout(() => {
       name.current?.focus({ preventScroll: true });
@@ -108,11 +111,18 @@ export default function ShortAnswers({ page }: { page: string }) {
             title={now.hookTitle}
             seconds={now.seconds}
             progressKey={shortKey(now.id)}
+            captions={captionsFor("shorts", now.id)}
             onSaved={setSaved}
-            onEnded={() => {
-              setEnded(true);
-              setProgress(readFilmProgress());
-            }}
+            onEnded={() => setProgress(readFilmProgress())}
+            after={
+              !care && (
+                <UpNext
+                  series={SERIES.name}
+                  back={moreHref("shorts")}
+                  next={next && { title: next.hookTitle, seconds: next.seconds, picture: shortPicture(next.id), onPlay: () => play(next.id) }}
+                />
+              )
+            }
           />
           <div className="sa__about">
             <h3 ref={name} tabIndex={-1} className="sa__now">
@@ -152,11 +162,6 @@ export default function ShortAnswers({ page }: { page: string }) {
               )}
             </details>
             <div className="sa__acts">
-              {ended && next && (
-                <button type="button" className="btn" onClick={() => play(next.id)} data-short-next={next.id}>
-                  <Play size={16} fill="currentColor" aria-hidden="true" /> Play the next one
-                </button>
-              )}
               <button
                 type="button"
                 className="btn btn--quiet"
@@ -184,7 +189,7 @@ export default function ShortAnswers({ page }: { page: string }) {
               data-short-card={s.id}
             >
               <span className="sa__pic">
-                <img src={shortCover(s.id)} alt="" loading="lazy" decoding="async" width={270} height={480} />
+                <img {...shortPicture(s.id)} alt="" loading="lazy" decoding="async" />
                 <span className="sa__play" aria-hidden="true">
                   <Play size={16} fill="currentColor" />
                 </span>

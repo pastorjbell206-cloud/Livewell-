@@ -1,25 +1,29 @@
 /**
- * The film block NarratedFilm shows: a poster with a play button, then the
- * video, then "Read the words".
- *
- * Nothing of the video is asked for until play is pressed: before that there
- * is no <video> element at all, only the poster image. Every spoken line is
- * listed under the film, with its verse reference, so nobody needs sound.
+ * The film block NarratedFilm shows: the film in the site's own player
+ * (components/HostedVideo.tsx: a poster with a play button, no <video>
+ * element until it is pressed, captions made from the recorded voice's own
+ * timings), then "Read the words". Every spoken line is listed under the
+ * film, with its verse reference, so nobody needs sound.
  *
  * Under the words: the film before and the film after it in its series, and
  * the way back to the whole series in the film library (lib/filmLibrary.ts;
- * no film is typed here). A film on a care page offers none of that
+ * no film is typed here). When the film ends, the same next film is offered
+ * under the player as "Up next" (components/UpNext.tsx): it starts only when
+ * Play is pressed. A film on a care page offers none of that
  * (data/sensitive-pages.json, as with tools). Where the film was left, and
  * that it was finished, is kept on the device so the library can offer
  * "Continue watching".
  */
-import { useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { Link } from "wouter";
-import { Play } from "lucide-react";
 import data from "@/data/narrated-films.json";
+import HostedVideo from "@/components/HostedVideo";
 import TurnNav from "@/components/TurnNav";
+import UpNext from "@/components/UpNext";
+import { followHash } from "@/lib/followHash";
+import { captionsFor } from "@/lib/captions";
 import { lengthLabel } from "@/lib/filmLength";
-import { FILM_ANCHOR, clock, filmBySlug, filmPageHref, libraryHref, noteFilmProgress, placeInSeries, readFilmProgress } from "@/lib/filmLibrary";
+import { FILM_ANCHOR, arrivedToPlay, filmBySlug, filmPageHref, filmPicture, libraryHref, placeInSeries, playOnArrival } from "@/lib/filmLibrary";
 
 type Line = { text: string; ref?: string; shown?: boolean };
 type FilmData = {
@@ -44,21 +48,13 @@ export default function NarratedFilmBody({
   band: "bone" | "warm";
 }) {
   const film = FILMS.find((f) => f.slug === slug);
-  const [playing, setPlaying] = useState(false);
   const titleId = useId();
-  // Where this device left the film (read once, when the block mounts).
-  const [left] = useState(() => {
-    const p = readFilmProgress()[slug];
-    return p && !p.done && p.t >= 5 ? p.t : 0;
-  });
-  const noted = useRef(0);
+  // Play was pressed for this film under the one before it ("Up next"): that press starts it.
+  const [started] = useState(() => arrivedToPlay(slug));
   if (!film) return null;
   const card = filmBySlug(film.slug);
   const place = card && !card.care ? placeInSeries(film.slug) : null;
-  const note = (v: HTMLVideoElement, done = false) => {
-    noted.current = v.currentTime;
-    noteFilmProgress(film.slug, v.currentTime, done);
-  };
+  const nextFilm = place?.next ?? null;
 
   return (
     <section
@@ -101,92 +97,30 @@ export default function NarratedFilmBody({
           a person. Every word is under the film.
         </p>
 
-        <div
-          style={{
-            position: "relative",
-            aspectRatio: "16 / 9",
-            background: "var(--bone-muted)",
-            border: "1px solid var(--line)",
-            borderRadius: "var(--radius-md)",
-            overflow: "hidden",
-          }}
-        >
-          {playing ? (
-            <video
-              controls
-              autoPlay
-              playsInline
-              poster={film.poster}
-              aria-label={film.title}
-              onLoadedMetadata={(e) => {
-                const v = e.currentTarget;
-                if (left && left < v.duration - 5) v.currentTime = left;
-              }}
-              onTimeUpdate={(e) => {
-                const v = e.currentTarget;
-                if (Math.abs(v.currentTime - noted.current) >= 5) note(v);
-              }}
-              onPause={(e) => {
-                if (!e.currentTarget.ended) note(e.currentTarget);
-              }}
-              onEnded={(e) => note(e.currentTarget, true)}
-              style={{ display: "block", width: "100%", height: "100%" }}
-            >
-              <source src={film.video} type="video/mp4" />
-              <a href={film.video}>Download the film</a>
-            </video>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setPlaying(true)}
-              aria-label={left ? `Keep watching the film from ${clock(left)}: ${film.title}` : `Play the film: ${film.title} (${lengthLabel(film.seconds)})`}
-              style={{
-                position: "absolute",
-                inset: 0,
-                width: "100%",
-                height: "100%",
-                padding: 0,
-                border: "none",
-                background: "none",
-                cursor: "pointer",
-              }}
-            >
-              <img
-                src={film.poster}
-                alt=""
-                width={1920}
-                height={1080}
-                loading="lazy"
-                decoding="async"
-                style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
+        <HostedVideo src={film.video} poster={film.poster} title={film.title} seconds={film.seconds} progressKey={film.slug} captions={captionsFor("films", film.slug)}
+          playLabel="Play the film"
+          started={started}
+          after={
+            place && (
+              <UpNext
+                series={place.series.name}
+                back={libraryHref({ series: place.series.id })}
+                next={
+                  nextFilm && {
+                    title: nextFilm.title,
+                    seconds: nextFilm.seconds,
+                    picture: filmPicture(nextFilm.slug),
+                    href: filmPageHref(nextFilm),
+                    onPlay: () => {
+                      playOnArrival(nextFilm.slug);
+                      followHash(`#${FILM_ANCHOR}`);
+                    },
+                  }
+                }
               />
-              <span
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  left: "50%",
-                  top: "50%",
-                  transform: "translate(-50%, -50%)",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  padding: "14px 22px",
-                  minHeight: "48px",
-                  borderRadius: "var(--radius-pill)",
-                  background: "var(--charcoal)",
-                  color: "var(--charcoal-fg)",
-                  fontFamily: "var(--U)",
-                  fontSize: "15px",
-                  fontWeight: 600,
-                  boxShadow: "var(--shadow-card)",
-                }}
-              >
-                <Play size={18} fill="currentColor" />
-                {left ? `Keep watching from ${clock(left)}` : "Play the film"}
-              </span>
-            </button>
-          )}
-        </div>
+            )
+          }
+        />
 
         <details style={{ marginTop: "var(--s-2)" }}>
           <summary

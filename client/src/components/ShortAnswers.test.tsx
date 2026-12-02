@@ -62,10 +62,10 @@ describe("Short answers", () => {
     fireEvent(words, new Event("toggle"));
     await waitFor(() => expect(within(words).getAllByRole("listitem").length).toBeGreaterThan(3));
 
-    expect(screen.queryByRole("button", { name: /Play the next one/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Play the next film: / })).toBeNull();
     fireEvent.ended(video);
     expect(readFilmProgress()[shortKey(first.id)]?.done).toBe(true);
-    fireEvent.click(screen.getByRole("button", { name: /Play the next one/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Play the next film: / }));
     expect(screen.getByRole("heading", { level: 3, name: second.hookTitle })).toBeInTheDocument();
     expect(cards(container)[0]).toHaveTextContent("Watched");
   });
@@ -75,7 +75,7 @@ describe("Short answers", () => {
     expect(screen.getByRole("link", { name: "Find Help" })).toHaveAttribute("href", "/help");
     fireEvent.click(cards(container)[0]);
     fireEvent.ended(container.querySelector("video")!);
-    expect(screen.queryByRole("button", { name: /Play the next one/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Play the next film: / })).toBeNull();
     expect(screen.getByRole("link", { name: "Find Help" })).toBeInTheDocument();
   });
 

@@ -12,6 +12,7 @@
  */
 import data from "@/data/remakes.json";
 import { lengthOf, plain, type FilmProgress, type LengthId } from "./filmLibrary";
+import { cardPicture, type CardPicture } from "./filmThumbs";
 import { videoHost } from "./videoHost";
 
 export interface Remake {
@@ -51,6 +52,8 @@ export const REMAKE_WATCH = "/study/films/watch";
 export const remakeHref = (r: Remake): string => `${REMAKE_WATCH}/${r.slug}`;
 export const remakeVideo = (slug: string): string => `${HOST}/${slug}.mp4`;
 export const remakePoster = (slug: string): string => `${HOST}/${slug}-poster.jpg`;
+/** The picture a remade film's card shows: the small copy of its poster where the store holds one. */
+export const remakePicture = (r: Remake): CardPicture => cardPicture("remakes", r.slug, remakePoster(r.slug), Boolean(r.vertical));
 
 export const remakeKey = (slug: string): string => `remake:${slug}`;
 export const watchedRemake = (progress: FilmProgress, slug: string): boolean => Boolean(progress[remakeKey(slug)]?.done);

@@ -135,7 +135,7 @@ export function readShorts() {
         continue;
       }
       if (HELD_PAGES.includes(script.page)) throw new Error(`${id}: its page ${script.page} is held, but its id is not in HELD_PREFIXES`);
-      shorts.push({ id, title: script.title, hookTitle: script.hookTitle, page: script.page, lines: spokenLines(script, id), video, cover });
+      shorts.push({ id, title: script.title, hookTitle: script.hookTitle, page: script.page, lines: spokenLines(script, id), video, cover, captions });
     }
   }
   return { shorts, skipped, held };
@@ -203,7 +203,7 @@ export function readRemakes() {
     if (!video || !fs.existsSync(md)) throw new Error(`${folder}: needs an MP4 and Script.md`);
     const text = fs.readFileSync(md, "utf8");
     const note = text.split(/^## /m)[0].replace(/\s+/g, " ");
-    remakes.push({ n: folder.slice(0, 2), slug: slugOf(title), title, source: sourceOf(note, folder), sections: remakeWords(text, folder), video: path.join(full, video) });
+    remakes.push({ n: folder.slice(0, 2), slug: slugOf(title), title, source: sourceOf(note, folder), sections: remakeWords(text, folder), video: path.join(full, video), captions: path.join(full, "Captions.srt") });
   }
   return remakes;
 }
