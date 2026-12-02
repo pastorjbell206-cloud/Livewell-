@@ -20,6 +20,7 @@ import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Copy, Link2, Noteboo
 
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
+import { chapterSearchDescription, chapterSearchTitle } from "@/lib/chapterHead";
 import { LoadFailed } from "@/components/LoadFailed";
 import { copyToClipboard } from "@/lib/clipboard";
 import { SITE_URL } from "@/lib/site";
@@ -451,8 +452,8 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
   return (
     <>
       <SEOMeta
-        title={note ? `${chapterBookName(book)} ${chapter} Study Notes – ${note.title}` : `${chapterBookName(book)} ${chapter} Study Notes, Hebrew and Greek`}
-        description={note?.summary ?? `${chapterBookName(book)} ${chapter} with study notes, cross-references, and the ${original} beneath every word.`}
+        title={chapterSearchTitle(chapterBookName(book), chapter, note?.title)}
+        description={chapterSearchDescription(chapterBookName(book), chapter, note, original)}
         url={`https://www.livewellbyjamesbell.co/study/bible/${book.slug}/${chapter}`}
         type="article"
       />

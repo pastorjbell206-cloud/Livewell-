@@ -52,7 +52,7 @@ export default function Believe() {
       {/* HERO */}
       <section style={{ background: "var(--charcoal)", color: "var(--charcoal-fg)", padding: "var(--s-6) var(--s-4)" }}>
         <div className="book-detail-hero" style={{ maxWidth: "var(--w-content)", margin: "0 auto", display: "grid", gap: "var(--s-5)", alignItems: "center" }}>
-          <img src={COVER} alt="Cover of Believe" width={800} height={1200}
+          <img src={COVER} srcSet={`${COVER.replace("-800.", "-400.")} 400w, ${COVER} 800w`} sizes="(max-width: 640px) 260px, 320px" alt="Cover of Believe" width={800} height={1200}
             style={{ width: "100%", height: "auto", borderRadius: "var(--radius-sm)", boxShadow: "0 16px 48px rgba(0,0,0,.45)" }} />
           <div>
             <Place path="/books/believe" after={ebookLabel} dark style={{ margin: 0 }} />

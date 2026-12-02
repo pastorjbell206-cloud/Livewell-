@@ -47,6 +47,8 @@ interface SegmentedSignupProps {
   variant?: "card" | "panel";
   /** Where this signup sits (attribution) — recorded on the subscriber row. */
   source?: string;
+  /** The heading's level where the card sits: 2 on a page whose next heading under its h1 this is (/subscribe). */
+  headingLevel?: 2 | 3;
 }
 
 export function SegmentedSignup({
@@ -54,7 +56,9 @@ export function SegmentedSignup({
   description = "New essays by email. Pick the line closest to where you stand. It tells James who is reading, and everyone gets the same essays.",
   variant = "card",
   source,
+  headingLevel = 3,
 }: SegmentedSignupProps) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const [email, setEmail] = useState("");
   const [audience, setAudience] = useState<Audience | null>(null);
   const [handoffUrl, setHandoffUrl] = useState<string | null>(null);
@@ -123,7 +127,7 @@ export function SegmentedSignup({
           borderRadius: "var(--radius-sm)",
         }}
       >
-        <h3
+        <Heading
           style={{
             fontFamily: "var(--F)",
             fontSize: isPanel ? "28px" : "22px",
@@ -134,7 +138,7 @@ export function SegmentedSignup({
           }}
         >
           One more step
-        </h3>
+        </Heading>
         <p
           style={{
             fontFamily: "var(--B)",
@@ -181,7 +185,7 @@ export function SegmentedSignup({
         borderRadius: "var(--radius-sm)",
       }}
     >
-      <h3
+      <Heading
         style={{
           fontFamily: "var(--F)",
           fontSize: isPanel ? "28px" : "22px",
@@ -192,7 +196,7 @@ export function SegmentedSignup({
         }}
       >
         {title}
-      </h3>
+      </Heading>
       <p
         style={{
           fontFamily: "var(--B)",

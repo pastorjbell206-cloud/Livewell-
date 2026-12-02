@@ -11,7 +11,7 @@ describe("placeFor: the label over an inner page's title", () => {
 
   it("names the door and the room for a page one step inside", () => {
     expect(placeFor("/how-tos")).toEqual({ door: { name: "Questions", href: "/topics" }, room: { name: "Everyday life", href: "/life" } });
-    expect(placeFor("/faq/does-god-exist")?.room?.name).toBe("Honest Answers");
+    expect(placeFor("/theology/questions")?.room?.name).toBe("Honest Answers");
     expect(placeFor("/compare/catholic-vs-protestant")?.room?.name).toBe("Where Christians differ");
     expect(placeFor("/downloads")?.door.name).toBe("Tools");
   });
@@ -47,7 +47,7 @@ describe("placeFor: the label over an inner page's title", () => {
 
 describe("trailFor: where any page sits, for the one line over its title", () => {
   it("is the page's own place when the catalogue lists it", () => {
-    for (const p of ["/life", "/how-tos", "/faq/does-god-exist", "/tools/prayer-generator"]) expect(trailFor(p)).toEqual(placeFor(p));
+    for (const p of ["/life", "/how-tos", "/theology/questions", "/tools/prayer-generator"]) expect(trailFor(p)).toEqual(placeFor(p));
   });
 
   it("leads a page inside a library back to the library, under its catalogue name", () => {

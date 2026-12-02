@@ -16,7 +16,7 @@ import { renderWithProviders, offlineFetch } from "@/test/harness";
 import { ROADS, START_PAGES, START_ROADS_KEY, WAYS_IN, readRoadProgress } from "@/lib/startRoads";
 import { TRACKS_KEY } from "@/lib/tracks";
 import { isPublicEssayHref } from "@/lib/shelf";
-import { START_LINK, nameForHref } from "@/lib/siteCatalog";
+import { START_LINK } from "@/lib/siteCatalog";
 import { ROAD_CHIPS } from "./home/roadChips";
 import Start, { START_NEXT, START_STEPS } from "./Start";
 import { ANSWERS } from "@/data/answers";
@@ -106,7 +106,7 @@ describe("/start: the five roads", () => {
     // The walk of 2026-11-23: neither had a chip on Home or a card on /start (findings 8 and 14).
     expect(START_PAGES.map((p) => [p.id, p.href])).toEqual([
       ["doubts", "/help/doubt"],
-      ["leading", "/studyguides"],
+      ["leading", "/help/pastors"],
     ]);
     for (const p of START_PAGES) {
       expect(resolveHref(p.href).status, p.href).toBe("ok");
@@ -115,13 +115,14 @@ describe("/start: the five roads", () => {
     // Each page under its own title.
     expect(json("client/public/needs/doubt.json").title).toBe(START_PAGES[0].link);
     expect(json("client/public/needs/doubt.json").answer).toContain("You don't have to settle this tonight.");
-    expect(nameForHref("/studyguides")).toBe(START_PAGES[1].link);
+    // The pastor's chip opens his own Find Help page, by its own title (audit of 2026-12-02, task 2).
+    expect(json("client/public/needs/pastors.json").title).toBe(START_PAGES[1].link);
 
     vi.stubGlobal("fetch", offlineFetch());
     renderWithProviders(<Start />);
     const choose = screen.getByRole("region", { name: "Pick the one that sounds like you" });
     expect(within(choose).getByRole("link", { name: /^I have doubts/ }).getAttribute("href")).toBe("/help/doubt");
-    expect(within(choose).getByRole("link", { name: /^I'm a pastor or group leader/ }).getAttribute("href")).toBe("/studyguides");
+    expect(within(choose).getByRole("link", { name: /^I'm a pastor or group leader/ }).getAttribute("href")).toBe("/help/pastors");
     expect(within(choose).getAllByRole("listitem")).toHaveLength(7);
   });
 

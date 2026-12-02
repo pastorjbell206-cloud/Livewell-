@@ -224,16 +224,16 @@ const Topics = lazy(() => import("./pages/Topics"));
 const Start = lazy(() => import("./pages/Start"));
 const Topic = lazy(() => import("./pages/Topic"));
 const Assessments = lazy(() => import("./pages/Assessments"));
-const FAQWhyArePeopleLeavingChurch = lazy(() => import("./pages/faq/WhyArePeopleLeavingChurch"));
-const FAQWhatIsDeconstruction = lazy(() => import("./pages/faq/WhatIsDeconstruction"));
-const FAQIsBibleHistoricallyAccurate = lazy(() => import("./pages/faq/IsBibleHistoricallyAccurate"));
-const FAQWhatDenominationShouldIJoin = lazy(() => import("./pages/faq/WhatDenominationShouldIJoin"));
-const FAQDoesGodExist = lazy(() => import("./pages/faq/DoesGodExist"));
-const FAQWhatDoChristiansBelieveAboutHell = lazy(() => import("./pages/faq/WhatDoChristiansBelieveAboutHell"));
-const FAQCatholicVsProtestant = lazy(() => import("./pages/faq/WhatIsTheDifferenceBetweenCatholicAndProtestant"));
-const FAQWhatIsReligiousTrauma = lazy(() => import("./pages/faq/WhatIsReligiousTrauma"));
-const FAQWhyDoYoungPeopleLeaveChurch = lazy(() => import("./pages/faq/WhyDoYoungPeopleLeaveChurch"));
-const FAQCanScienceAndFaithCoexist = lazy(() => import("./pages/faq/CanScienceAndFaithCoexist"));
+const FaqWhyArePeopleLeavingChurchRedirect = redirectTo("/answers/done-with-church-but-not-jesus");
+const FaqWhatIsDeconstructionRedirect = redirectTo("/answers/what-happens-after-deconstruction");
+const FaqIsBibleHistoricallyAccurateRedirect = redirectTo("/answers/why-would-anyone-trust-the-bible");
+const FaqWhatDenominationShouldIJoinRedirect = redirectTo("/theology/traditions");
+const FaqDoesGodExistRedirect = redirectTo("/answers/does-god-actually-exist");
+const FaqWhatDoChristiansBelieveAboutHellRedirect = redirectTo("/answers/is-hell-forever-or-does-it-end");
+const FaqCatholicVsProtestantRedirect = redirectTo("/theology/traditions");
+const FaqWhatIsReligiousTraumaRedirect = redirectTo("/help/church-hurt");
+const FaqWhyDoYoungPeopleLeaveChurchRedirect = redirectTo("/answers/when-your-teenager-says-they-dont-believe");
+const FaqCanScienceAndFaithCoexistRedirect = redirectTo("/answers/do-i-have-to-choose-between-faith-and-science");
 const CatholicVsProtestant = lazy(() => import("./pages/comparisons/CatholicVsProtestant"));
 const CalvinismVsArminianism = lazy(() => import("./pages/comparisons/CalvinismVsArminianism"));
 const BaptistVsMethodist = lazy(() => import("./pages/comparisons/BaptistVsMethodist"));
@@ -764,16 +764,16 @@ function Router() {
         <Route path="/compare/liturgical-vs-contemporary" component={LiturgicalVsContemporary} />
         <Route path="/post-christian" component={ToAfterChristendomRedirect} />
         <Route path="/faq" component={ToAnswersRedirect} />
-        <Route path="/faq/why-are-people-leaving-church" component={FAQWhyArePeopleLeavingChurch} />
-        <Route path="/faq/what-is-deconstruction" component={FAQWhatIsDeconstruction} />
-        <Route path="/faq/is-the-bible-historically-accurate" component={FAQIsBibleHistoricallyAccurate} />
-        <Route path="/faq/what-denomination-should-i-join" component={FAQWhatDenominationShouldIJoin} />
-        <Route path="/faq/does-god-exist" component={FAQDoesGodExist} />
-        <Route path="/faq/what-do-christians-believe-about-hell" component={FAQWhatDoChristiansBelieveAboutHell} />
-        <Route path="/faq/catholic-vs-protestant" component={FAQCatholicVsProtestant} />
-        <Route path="/faq/what-is-religious-trauma" component={FAQWhatIsReligiousTrauma} />
-        <Route path="/faq/why-do-young-people-leave-church" component={FAQWhyDoYoungPeopleLeaveChurch} />
-        <Route path="/faq/can-science-and-faith-coexist" component={FAQCanScienceAndFaithCoexist} />
+        <Route path="/faq/why-are-people-leaving-church" component={FaqWhyArePeopleLeavingChurchRedirect} />
+        <Route path="/faq/what-is-deconstruction" component={FaqWhatIsDeconstructionRedirect} />
+        <Route path="/faq/is-the-bible-historically-accurate" component={FaqIsBibleHistoricallyAccurateRedirect} />
+        <Route path="/faq/what-denomination-should-i-join" component={FaqWhatDenominationShouldIJoinRedirect} />
+        <Route path="/faq/does-god-exist" component={FaqDoesGodExistRedirect} />
+        <Route path="/faq/what-do-christians-believe-about-hell" component={FaqWhatDoChristiansBelieveAboutHellRedirect} />
+        <Route path="/faq/catholic-vs-protestant" component={FaqCatholicVsProtestantRedirect} />
+        <Route path="/faq/what-is-religious-trauma" component={FaqWhatIsReligiousTraumaRedirect} />
+        <Route path="/faq/why-do-young-people-leave-church" component={FaqWhyDoYoungPeopleLeaveChurchRedirect} />
+        <Route path="/faq/can-science-and-faith-coexist" component={FaqCanScienceAndFaithCoexistRedirect} />
         <Route path="/dashboard" component={ToMyLibraryRedirect} />
 <Route path="/admin/login" component={AdminLogin} />
         <Route path="/admin"><ProtectedRoute component={AdminDashboard} requireAdmin /></Route>

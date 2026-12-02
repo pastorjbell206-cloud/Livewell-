@@ -170,16 +170,6 @@ const STATIC_PAGES = [
   // A page folded by a vercel.json redirect leaves this list in the same change;
   // client/src/lib/site-structure.test.ts fails if a redirect source is listed.)
   // FAQ landing pages (built to win search)
-  { url: "/faq/can-science-and-faith-coexist", priority: "0.8", changefreq: "monthly" },
-  { url: "/faq/catholic-vs-protestant", priority: "0.8", changefreq: "monthly" },
-  { url: "/faq/does-god-exist", priority: "0.8", changefreq: "monthly" },
-  { url: "/faq/is-the-bible-historically-accurate", priority: "0.8", changefreq: "monthly" },
-  { url: "/faq/what-denomination-should-i-join", priority: "0.8", changefreq: "monthly" },
-  { url: "/faq/what-do-christians-believe-about-hell", priority: "0.8", changefreq: "monthly" },
-  { url: "/faq/what-is-deconstruction", priority: "0.8", changefreq: "monthly" },
-  { url: "/faq/what-is-religious-trauma", priority: "0.8", changefreq: "monthly" },
-  { url: "/faq/why-are-people-leaving-church", priority: "0.8", changefreq: "monthly" },
-  { url: "/faq/why-do-young-people-leave-church", priority: "0.8", changefreq: "monthly" },
   // Comparison pages
   { url: "/compare/baptist-vs-methodist", priority: "0.8", changefreq: "monthly" },
   { url: "/compare/calvinism-vs-arminianism", priority: "0.8", changefreq: "monthly" },

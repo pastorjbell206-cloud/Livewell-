@@ -10,6 +10,8 @@ import { downloadKind } from "@shared/downloads";
 export interface Cover {
   /** 400 px wide: the shelf, a card, the gift sheet. */
   src: string;
+  /** 112 px wide: a kind's card in a row of /downloads, shown 56 px wide. Kinds only. */
+  small?: string;
   /** 800 px wide: a book's own page. Books only. */
   large?: string;
   /** 1200 px wide JPEG: the share image. Books only. */
@@ -43,7 +45,7 @@ export function hasBookCover(folder: string): boolean {
 /** The card for a kind of printable ("study-guide"), or null for a kind with no card. */
 export function kindCover(kind: string): Cover | null {
   const label = KIND_LABEL.get(kind);
-  return label ? { src: `/covers/kind-${kind}-400.webp`, width: 400, height: 518, alt: "" } : null;
+  return label ? { src: `/covers/kind-${kind}-400.webp`, small: `/covers/kind-${kind}-112.webp`, width: 400, height: 518, alt: "" } : null;
 }
 
 /** The cover for a download id ("ebook:believe", "study-guide:lament"). */

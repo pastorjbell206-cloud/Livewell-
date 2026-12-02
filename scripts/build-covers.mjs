@@ -15,6 +15,8 @@
  *   <id>-800.webp   800 x 1200   a book's own page
  *   <id>.jpg        1200 x 1800  the share image
  *   kind-<id>-400.webp  400 x 518  the card for a kind of printable
+ *   kind-<id>-112.webp  112 x 145  the same card at twice the size a row of
+ *                                  /downloads shows it (56 px wide)
  *
  * and scripts/covers-manifest.json, which records the fingerprint of each
  * cover's drawing (the SVG, or the uploaded image's bytes). --check redraws
@@ -274,7 +276,7 @@ function plan() {
       all.push({ name: entry.id, uploaded: true, source: fs.readFileSync(abs), files });
     } else all.push({ name: entry.id, source: bookSvg(entry), files });
   }
-  for (const kind of COVERS.kinds) all.push({ name: `kind-${kind.id}`, source: kindSvg(kind), files: [[`kind-${kind.id}-400.webp`, KW, KH, "webp"]] });
+  for (const kind of COVERS.kinds) all.push({ name: `kind-${kind.id}`, source: kindSvg(kind), files: [[`kind-${kind.id}-400.webp`, KW, KH, "webp"], [`kind-${kind.id}-112.webp`, 112, Math.round((KH * 112) / KW), "webp"]] });
   return all;
 }
 

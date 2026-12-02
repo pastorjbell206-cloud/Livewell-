@@ -273,3 +273,10 @@ export function trackToContinue(p: TracksProgress = readTracks()): TrackToContin
 /* ── The way back from a page a session sent the reader to (lib/trackReturn.ts) ── */
 
 export { RETURN_EVENT, RETURN_KEY, clearReturn, offersReturn, readReturn, returnLabel, setReturn, type TrackReturn } from "./trackReturn";
+
+/**
+ * The twelve-session track for the skeptic (/tracks/skeptical), by its own
+ * title and length in client/public/tracks/skeptical.json; /skeptics offers
+ * it under its main button, and hq.test.tsx holds both to the file.
+ */
+export const SKEPTICAL_TRACK = { slug: "skeptical", title: "Weigh the case for yourself", sessions: 12 };

@@ -71,7 +71,7 @@ export default function Connect() {
   return (
     <Layout>
       <SEOMeta
-        title="Find James Bell: Substack, Facebook, Essays, and Contact"
+        title="Find James Bell: Substack, Facebook and Contact | LiveWell"
         description="Everything James Bell does, on one page: LiveWell, ENDS, his Substack, his Facebook, his books, speaking, and contact."
         image={ogImageUrl("Find James Bell", "LiveWell")}
         url="https://www.livewellbyjamesbell.co/connect"

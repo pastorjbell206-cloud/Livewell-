@@ -25,6 +25,7 @@ import { answerHref } from "@/lib/askQuestion";
 import { isPublicEssay, overrideMeta, shelfEntry } from "@/lib/shelf";
 import { entryById } from "@/lib/siteCatalog";
 import { SKEPTIC_STOPS } from "@/lib/skepticTrack";
+import { SKEPTICAL_TRACK as SKEPTIC_TRACK } from "@/lib/tracks";
 import "./home/home.css";
 import NarratedFilm from "@/components/NarratedFilm";
 
@@ -58,7 +59,7 @@ export default function Skeptics() {
   return (
     <Layout>
       <SEOMeta
-        title="For Skeptics: Questions You Can Test"
+        title="Is Christianity True? A Former Atheist Makes the Case"
         description="The case for Christianity one step at a time, short answers to the first questions a skeptic asks, and an eight-week reading plan. Read at your own pace."
         url="https://www.livewellbyjamesbell.co/skeptics"
       />
@@ -67,15 +68,24 @@ export default function Skeptics() {
         door="Questions"
         doorHref="/topics"
         title="For skeptics"
-        line="Weigh the case at your own pace. Push back anywhere."
+        // James's own sentence, word for word as /about has it (pages/About.tsx).
+        line="I was an atheist before I was a Christian."
         plate="lens"
         width="var(--w-default)"
         action={
-          <Link href="/tools/test-the-case" className="btn">
-            Open Test the Case
-          </Link>
+          <>
+            <Link href="/tools/test-the-case" className="btn">
+              Start with the first question
+            </Link>
+            {/* The skeptic's track by its own title and length (client/public/tracks/skeptical.json; hq.test.tsx holds both). */}
+            <Link href={`/tracks/${SKEPTIC_TRACK.slug}`} className="btn--text">
+              Or take the {SKEPTIC_TRACK.sessions}-session path: {SKEPTIC_TRACK.title}
+            </Link>
+          </>
         }
-      />
+      >
+        <p className="pg-head__lede">Weigh the case at your own pace. Push back anywhere.</p>
+      </PageHead>
 
       <NarratedFilm page="/skeptics" />
 

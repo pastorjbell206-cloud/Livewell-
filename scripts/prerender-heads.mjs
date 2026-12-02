@@ -27,6 +27,7 @@ import { essayDate, loadEssayShelf, loadTakenDown, RETIRED_SENTENCE, PENDING_SEN
 import { loadQuestions } from "./lib/questions.mjs";
 import { SUPPORT_HEAD, givingOpen, supportNoindex, writeBuiltLlms } from "./lib/giving.mjs";
 import { slotData, slotScript, withSlotScript } from "./lib/home-tonight-slot.mjs";
+import { renderedBodies } from "./lib/prerender-ssr.mjs";
 
 dotenv.config();
 
@@ -58,7 +59,7 @@ const FALLBACK_DESC =
 const STATIC_PAGES = [
   {
     path: "",
-    title: "Study the Bible, Church History, Family Devotions | LiveWell",
+    title: "LiveWell: Know What You Believe, and Why | James Bell",
     // The same description the home page's SEOMeta declares.
     description: positioningString("META_DESCRIPTION") || FALLBACK_DESC,
     type: "website",
@@ -66,7 +67,7 @@ const STATIC_PAGES = [
   },
   {
     path: "/about",
-    title: "About James Bell",
+    title: "About James Bell: Pastor, Writer, Former Atheist | LiveWell",
     description: "Who James Bell is and why he writes: his story in his own words, the church he pastors, and how to reach him.",
     type: "profile",
     // Its own share card, so a link to About unfurls as About (lazy: ogImageUrl is declared below).
@@ -75,21 +76,21 @@ const STATIC_PAGES = [
   },
   {
     path: "/writing",
-    title: "Essays by James Bell",
+    title: "Essays by James Bell | LiveWell",
     description: "A short shelf of essays by James Bell on the church after Christendom, the long history of the faith, and reading the Bible in its world.",
     type: "website",
     get image() { return ogImageUrl("Essays by James Bell", "LiveWell"); },
   },
   {
     path: "/books",
-    title: "Books by James Bell",
-    description: "The books James Bell wrote himself: A Higher Allegiance, Blind Spots, and Believe. Each is a free ebook to download.",
+    title: "Books by James Bell | LiveWell",
+    description: "The books James Bell wrote himself: A Higher Allegiance, Blind Spots, and Believe. Each is an ebook to download, as a PDF and an EPUB.",
     type: "website",
     get image() { return ogImageUrl("Books by James Bell", "LiveWell"); },
   },
   {
     path: "/connect",
-    title: "Find James Bell: Substack, Facebook, Essays, and Contact",
+    title: "Find James Bell: Substack, Facebook and Contact | LiveWell",
     description: "Everything James Bell does, on one page: LiveWell, ENDS, his Substack, his Facebook, his books, speaking, and contact.",
     type: "website",
     // Its own share card: the address James puts in his Facebook and Substack profiles.
@@ -221,19 +222,27 @@ function ogImageUrl(title, pillar) {
 /** The slugs on the /books shelf (client/src/lib/bookShelf.ts). */
 const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "believe"]);
 
+/**
+ * The live outside channels (client/src/lib/channels.ts, SAME_AS), read as text
+ * so the static head names the same profiles as the page's own schema.
+ */
+function sameAs() {
+  const src = fs.readFileSync(path.join(REPO_ROOT, "client/src/lib/channels.ts"), "utf8");
+  return Array.from(src.matchAll(/url: "(https:\/\/[^"]+)",[\s\S]*?live: (true|false)/g)).filter((m) => m[2] === "true").map((m) => m[1]);
+}
+
+// The same Person the About page gives (pages/About.tsx): his page is /about.
 function personSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     name: AUTHOR_NAME,
-    url: SITE_URL,
+    url: `${SITE_URL}/about`,
     jobTitle: "Pastor and writer",
     description:
       "James Bell pastors First Baptist Church of Fenton, Michigan, and writes. He came to faith from atheism, was raised without a father, and has five sons.",
-    sameAs: [
-      "https://substack.com/@jamesbell333289",
-      "https://www.facebook.com/james.bell.609252",
-    ],
+    worksFor: { "@type": "Organization", name: "First Baptist Church of Fenton" },
+    sameAs: sameAs(),
   };
 }
 
@@ -245,10 +254,7 @@ function orgSchema() {
     url: SITE_URL,
     description: "Connecting the depth of theology to the weight of everyday life.",
     founder: { "@type": "Person", name: AUTHOR_NAME, url: `${SITE_URL}/about` },
-    sameAs: [
-      "https://www.facebook.com/james.bell.609252",
-      "https://substack.com/@jamesbell333289",
-    ],
+    sameAs: sameAs(),
   };
 }
 
@@ -261,7 +267,7 @@ function webSiteSchema() {
     description: FALLBACK_DESC,
     potentialAction: {
       "@type": "SearchAction",
-      target: `${SITE_URL}/writing?q={search_term_string}`,
+      target: `${SITE_URL}/search?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };
@@ -899,7 +905,7 @@ const PAGE_BODIES = {
     if (!chips.length) return null;
     return {
       html: article([
-        `<p>In danger or thinking about ending your life? Call or text <a href="tel:988">988</a>, text <a href="sms:741741?&amp;body=HOME">HOME to 741741</a>, or call <a href="tel:911">911</a>. <a href="#help-now">More lines below</a></p>`,
+        `<p>In danger or thinking about ending your life? Call or text <a class="crisis-tap" href="tel:988">988</a>, text <a class="crisis-tap" href="sms:741741?&amp;body=HOME">HOME to 741741</a>, or call <a class="crisis-tap" href="tel:911">911</a>. <a href="#help-now">More lines below</a></p>`,
         `<h1>Find Help</h1>`,
         `<p class="pre-subtitle">What are you facing?</p>`,
         `<p class="pre-lede">Say it the way you would say it to a friend. Each page here starts with what you are carrying, reads Scripture in context, and ends with something you can do this week and people who can help.</p>`,
@@ -1305,18 +1311,66 @@ const PAGE_BODIES = {
       ]),
     };
   },
+  // The Academy: its head as the page sets it (pages/academy/Academy.tsx),
+  // then the road's five levels with their programs, and the programs beside
+  // the road, each with who it is for and what it gives, from
+  // client/public/academy/programs.json; and the unaccredited notice (lib/academy.ts).
+  "/academy": async () => {
+    const d = readJsonSafe("client/public/academy/programs.json");
+    if (!d?.programs?.length || !d?.levels?.length) return null;
+    const { UNACCREDITED = "" } = await loadTs("client/src/lib/academy.ts");
+    const card = (p) => `<li><h4><a href="/academy/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></h4><p>${escapeHtml(p.reader)}</p><p>${escapeHtml(p.outcome)}</p></li>`;
+    const levels = d.levels.map((l) => {
+      const programs = d.programs.filter((p) => !p.beside && p.level === l.n).map(card).join("\n");
+      return `<li id="level-${l.n}"><p class="pre-eyebrow">Level ${l.n}</p><h3>${escapeHtml(l.title)}</h3><p>${escapeHtml(l.line)}</p>${programs ? `<ul>\n${programs}\n</ul>` : ""}</li>`;
+    }).join("\n");
+    const beside = d.programs.filter((p) => p.beside).map(card).join("\n");
+    // Each program as schema.org's Course, from programs.json: its title, what it gives, its page.
+    const courses = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      itemListElement: d.programs.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Course",
+          name: p.title,
+          description: p.outcome,
+          url: `${SITE_URL}/academy/${p.slug}`,
+          provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+          isAccessibleForFree: true,
+          inLanguage: "en",
+        },
+      })),
+    };
+    return {
+      schemas: [courses],
+      html: article([
+        `<p class="pre-eyebrow"><a href="/tracks">Academy</a></p>`,
+        `<h1>The LiveWell Academy</h1>`,
+        `<p class="pre-lede">From first opening the Bible to understanding it whole, knowing what we believe and why, and being able to explain it to others. Free, at your own pace, a session of about ten minutes at a time.</p>`,
+        sec("Begin where you are", `<p>The levels run in order, from the first questions to a faith you can explain to someone else. Start with the first program that fits you. Not sure Christianity is true? Begin at the very start. Already following Jesus? Begin with the Bible's story, at level two.</p>\n<ol>\n${levels}\n</ol>`),
+        beside ? sec("For teenagers, and for families", `<ul>\n${beside}\n</ul>`) : "",
+        UNACCREDITED ? `<p>${escapeHtml(UNACCREDITED)}</p>` : "",
+      ]),
+    };
+  },
   // For skeptics: Test the Case, the first questions, the eight-week plan.
   "/skeptics": async () => {
     const answers = await loadAnswers();
     const { ARGUMENT_CASES = [] } = await loadTs("client/src/data/argumentCases.ts");
     const { QUESTION_GROUPS = [] } = await loadTs("client/src/data/questionGroups.ts");
+    const track = readJsonSafe("client/public/tracks/skeptical.json");
     const first = QUESTION_GROUPS.filter((g) => g.id === "true").flatMap((g) => g.answers)
       .map((s) => answers.find((a) => a.slug === s)).filter(Boolean);
     return {
       html: article([
         `<p class="pre-eyebrow"><a href="/topics">Questions</a></p>`,
         `<h1>For skeptics</h1>`,
-        `<p class="pre-subtitle">Weigh the case at your own pace. Push back anywhere.</p>`,
+        `<p class="pre-subtitle">I was an atheist before I was a Christian.</p>`,
+        `<p class="pre-lede">Weigh the case at your own pace. Push back anywhere.</p>`,
+        `<p><a href="/tools/test-the-case">Start with the first question</a></p>`,
+        track?.title ? `<p><a href="/tracks/skeptical">Or take the ${track.sessions.length}-session path: ${escapeHtml(track.title)}</a></p>` : "",
         sec("Test the Case", `<ul>\n${ARGUMENT_CASES.map((c) => `<li><a href="/tools/test-the-case?case=${escapeHtml(c.slug)}">${escapeHtml(c.title)}</a></li>`).join("\n")}\n</ul>`),
         sec("The first questions", `<ul>\n${first.map((a) => `<li><a href="/answers/${escapeHtml(a.slug)}">${escapeHtml(a.question)}</a></li>`).join("\n")}\n</ul>`),
         sec("Take longer", `<ul>\n<li><a href="/plans/skeptic">Eight Weeks for the Curious Skeptic</a></li>\n<li><a href="/topics">Hard questions</a></li>\n</ul>`),
@@ -1363,8 +1417,137 @@ const PAGE_BODIES = {
 /** A static route's own body and structured data, when it has one. */
 async function pageBody(routePath, title) {
   const make = PAGE_BODIES[routePath];
-  if (!make) return null;
+  // A page whose words live in its own component: the text the app itself
+  // renders there (scripts/lib/prerender-ssr.mjs), read once in main().
+  if (!make) return SSR_BODIES[routePath] ? { html: article([SSR_BODIES[routePath]]) } : null;
   try { return await make(title); } catch { return null; }
+}
+
+/**
+ * The pages whose words are written in their own components, not in a data
+ * file: About, the books, Study, Support, Subscribe, Contact, Find James and
+ * every tool. Their held text is the app's own render (prerender-ssr.mjs), so
+ * it cannot drift from the page. A page that did not render whole is left
+ * without text, as before, and listed when the script runs.
+ */
+let SSR_BODIES = {};
+
+// ---------------------------------------------------------------------------
+// Structured data read from the site's own data (the audit of 2026-12-02).
+// Nothing here is invented: no ISBN, no date a data file does not hold.
+
+/** "PT1M25S" from 85 seconds. */
+const isoDuration = (n) => `PT${Math.floor(n / 60) ? `${Math.floor(n / 60)}M` : ""}${n % 60}S`;
+
+/**
+ * A film as schema.org's VideoObject, from its own data. A film's data holds
+ * no date, so there is no uploadDate (Google's video results ask for one;
+ * schema.org does not).
+ */
+function videoSchema({ name, description, thumbnail, seconds, contentUrl, url }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name,
+    description,
+    thumbnailUrl: [thumbnail],
+    ...(seconds ? { duration: isoDuration(seconds) } : {}),
+    contentUrl,
+    url,
+    inLanguage: "en",
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
+}
+
+/** Each page that shows a narrated film, and the film's VideoObject (client/src/data/narrated-films.json, its line from the film library). */
+let FILM_SCHEMAS = null;
+function filmSchemas() {
+  if (FILM_SCHEMAS) return FILM_SCHEMAS;
+  FILM_SCHEMAS = new Map();
+  const films = readJsonSafe("client/src/data/narrated-films.json")?.films ?? [];
+  const lines = new Map((readJsonSafe("client/src/data/narrated-film-library.json")?.films ?? []).map((f) => [f.slug, f.line]));
+  for (const f of films) {
+    if (!f.page || !f.video || !f.poster || !f.title) continue;
+    const description = lines.get(f.slug) || f.lines?.[0]?.text;
+    if (!description) continue;
+    const page = f.page.split("#")[0];
+    const list = FILM_SCHEMAS.get(page) ?? [];
+    list.push(videoSchema({ name: f.title, description, thumbnail: f.poster, seconds: f.seconds, contentUrl: f.video, url: `${SITE_URL}${page}#film` }));
+    FILM_SCHEMAS.set(page, list);
+  }
+  return FILM_SCHEMAS;
+}
+
+/** A book on the shelf (client/src/lib/bookShelf.ts) as schema.org's Book, an ebook by James Bell. */
+let BOOK_SCHEMAS = null;
+async function loadBookSchemas() {
+  const { BOOK_SHELF = [] } = await loadTs("client/src/lib/bookShelf.ts");
+  BOOK_SCHEMAS = new Map(BOOK_SHELF.map((b) => [b.href, {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    name: b.title,
+    alternativeHeadline: b.sub,
+    description: b.blurb,
+    author: { "@type": "Person", name: AUTHOR_NAME, url: `${SITE_URL}/about` },
+    url: `${SITE_URL}${b.href}`,
+    image: `${SITE_URL}${b.cover}`,
+    bookFormat: "https://schema.org/EBook",
+    inLanguage: "en",
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  }]));
+}
+
+/**
+ * The hub pages' breadcrumbs, from where the catalogue puts each one
+ * (client/src/lib/pagePlace.ts trailFor, the line over the page's title).
+ */
+const HUB_PATHS = ["/study", "/topics", "/skeptics", "/family", "/tools", "/academy", "/books", "/downloads", "/help", "/writing"];
+let HUB_CRUMBS = new Map();
+async function loadHubCrumbs() {
+  const { trailFor } = await loadTs("client/src/lib/pagePlace.ts");
+  const { nameForHref } = await loadTs("client/src/lib/siteCatalog.ts");
+  const { BOOK_SHELF = [] } = await loadTs("client/src/lib/bookShelf.ts");
+  const own = { "/academy": "The LiveWell Academy" };
+  HUB_CRUMBS = new Map();
+  for (const p of [...HUB_PATHS, ...BOOK_SHELF.map((b) => b.href)]) {
+    const t = trailFor?.(p);
+    const name = own[p] ?? BOOK_SHELF.find((b) => b.href === p)?.title ?? nameForHref?.(p);
+    if (!name) continue;
+    const crumbs = [{ name: "Home", path: "" }];
+    if (t?.door && t.door.href !== p) crumbs.push({ name: t.door.name, path: t.door.href });
+    if (t?.room && t.room.href !== p && !t.room.href.includes("#")) crumbs.push({ name: t.room.name, path: t.room.href });
+    crumbs.push({ name, path: p });
+    HUB_CRUMBS.set(p, breadcrumbSchema(crumbs));
+  }
+}
+
+/** The subject a page belongs to, when the site has a main page for it (client/src/data/topic-clusters.json). */
+let CLUSTER_BY_PAGE = null;
+function clusterOf(routePath) {
+  if (!CLUSTER_BY_PAGE) {
+    const clusters = readJsonSafe("client/src/data/topic-clusters.json")?.clusters ?? [];
+    CLUSTER_BY_PAGE = new Map(clusters.flatMap((c) => c.pages.map((p) => [p, c])));
+  }
+  return CLUSTER_BY_PAGE.get(routePath);
+}
+
+/** A page's head with the structured data its address calls for, each type once. */
+function withRouteSchemas(head, routePath) {
+  const p = routePath || "/";
+  const has = (type) => head.includes(`"@type":"${type}"`);
+  const add = [
+    ...(has("VideoObject") ? [] : filmSchemas().get(p) ?? []),
+    ...(BOOK_SCHEMAS?.get(p) && !has("Book") ? [BOOK_SCHEMAS.get(p)] : []),
+    ...(HUB_CRUMBS.get(p) && !has("BreadcrumbList") ? [HUB_CRUMBS.get(p)] : []),
+  ];
+  return add.length ? `${head}\n    ${add.map((x) => `<script type="application/ld+json">${escapeJson(x)}</script>`).join("\n    ")}` : head;
+}
+async function ssrPaths() {
+  // Every tool page, those folded into another tool too (they still answer at their own address).
+  const { TOOL_LIST = [] } = await loadTs("client/src/lib/toolsList.ts");
+  const shelf = (await loadTs("client/src/lib/bookShelf.ts")).BOOK_SHELF ?? [];
+  const tools = TOOL_LIST.map((t) => t.href).filter((h) => typeof h === "string" && /^\/tools\/[a-z0-9-]+$/.test(h));
+  return [...new Set(["/about", "/books", ...shelf.map((b) => b.href), "/study", "/support", "/subscribe", "/contact", "/connect", ...tools])].filter((p) => !PAGE_BODIES[p]);
 }
 
 function readJsonSafe(rel) {
@@ -1708,6 +1891,13 @@ function writeRoute(template, route, head, bodyHtml = "") {
   // largest paint; the app fetches it when it starts, behind the held page.
   const opensOnPicture = /<img\b[^>]*\bfetchpriority="high"/.test(bodyHtml);
   const preloads = isHome || opensOnPicture ? "" : chunkPreloads(route.path, template);
+  // The structured data a page carries by its address, whichever writer made
+  // it: a narrated film's VideoObject, a book's Book, a hub's breadcrumbs.
+  head = withRouteSchemas(head, route.path);
+  // A page on a subject the site covers on many pages names the main one,
+  // as the page itself does at its end (client/src/data/topic-clusters.json).
+  const cluster = clusterOf(route.path);
+  if (bodyHtml && cluster) bodyHtml = `${bodyHtml}\n<p>The main page on ${escapeHtml(cluster.name)}: <a href="${escapeHtml(cluster.main)}">${escapeHtml(cluster.title)}</a></p>`;
   let html = rewriteIndexHtml(template, preloads ? `${head}\n    ${preloads}` : head);
   // The front page's head also carries the script that fills the hero's tonight slot, early (homeSlotScript).
   if (isHome) html = withSlotScript(html, homeSlotScript());
@@ -1761,6 +1951,7 @@ function shellBeforeRoot(html) {
  * crawlers, its introduction or study notes and (for a chapter) the Berean
  * Standard Bible text as plain HTML. The client replaces #root on mount.
  */
+let CHAPTER_HEAD = null;
 function prerenderStudyBible(template) {
   const BIBLE = path.join(REPO_ROOT, "client/public/bible");
   const read = (rel) => { try { return JSON.parse(fs.readFileSync(path.join(BIBLE, rel), "utf8")); } catch { return null; } };
@@ -1855,8 +2046,9 @@ function prerenderStudyBible(template) {
       ].join("\n");
       emit(
         `/study/bible/${b.slug}/${c}`,
-        note ? `${chName(b)} ${c} Study Notes \u2013 ${note.title}` : `${chName(b)} ${c} Study Notes, Hebrew and Greek`,
-        note ? trim(note.summary) : `${chName(b)} ${c} with study notes, cross-references, and the ${lang} beneath every word.`,
+        // One rule with the page (client/src/lib/chapterHead.ts): within 60 characters, and no ellipsis.
+        CHAPTER_HEAD.chapterSearchTitle(chName(b), c, note?.title),
+        CHAPTER_HEAD.chapterSearchDescription(chName(b), c, note, lang),
         [root, { name: b.name, path: `/study/bible/${b.slug}` }, { name: `${chName(b)} ${c}`, path: `/study/bible/${b.slug}/${c}` }],
         body,
         "article"
@@ -2006,6 +2198,13 @@ async function main() {
 
   const template = fs.readFileSync(indexPath, "utf8");
   let wrote = 0;
+
+  await loadBookSchemas();
+  await loadHubCrumbs();
+  const wanted = await ssrPaths();
+  SSR_BODIES = await renderedBodies(REPO_ROOT, wanted, SITE_URL);
+  const missed = wanted.filter((p) => !SSR_BODIES[p]);
+  console.log(`[prerender] ${Object.keys(SSR_BODIES).length} pages hold their own rendered text${missed.length ? `; without text: ${missed.join(", ")}` : ""}`);
 
   // Static pages
   // Support this work (/support) is written beside the curated pages, since
@@ -2224,7 +2423,15 @@ async function main() {
         url,
         image: ogImageUrl(a.question),
         type: "article",
-        schemas: [breadcrumbSchema([{ name: "Home", path: "" }, SECTION_BY_ROUTE["/answers/"], { name: a.question, path: route }])],
+        schemas: [
+          breadcrumbSchema([{ name: "Home", path: "" }, SECTION_BY_ROUTE["/answers/"], { name: a.question, path: route }]),
+          // The question and the answer's own opening, word for word (data/answers.ts).
+          ...((a.paragraphs ?? []).length ? [{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [{ "@type": "Question", name: a.question, acceptedAnswer: { "@type": "Answer", text: a.paragraphs.join("\n\n"), url } }],
+          }] : []),
+        ],
       });
       const prev = answers[i - 1];
       const next = answers[i + 1];
@@ -2523,7 +2730,17 @@ async function main() {
         url: `${SITE_URL}${route}`,
         image: `${d.host}/${f.slug}-poster.jpg`,
         type: "article",
-        schemas: [breadcrumbSchema([{ name: "Home", path: "" }, { name: "Bible films", path: "/study/films" }, { name: f.title, path: route }])],
+        schemas: [
+          breadcrumbSchema([{ name: "Home", path: "" }, { name: "Bible films", path: "/study/films" }, { name: f.title, path: route }]),
+          videoSchema({
+            name: f.title,
+            description: `${from(f)}, in James Bell's own words: a film of ${said(f.seconds)}, with every word written under it.`,
+            thumbnail: `${d.host}/${f.slug}-poster.jpg`,
+            seconds: f.seconds,
+            contentUrl: `${d.host}/${f.slug}.mp4`,
+            url: `${SITE_URL}${route}`,
+          }),
+        ],
       });
       const line = (l) => (l.ref ? `<blockquote>${escapeHtml(l.text)} <strong>${escapeHtml(l.ref)}</strong></blockquote>` : `<p>${escapeHtml(l.text)}</p>`);
       const body = article([
@@ -2543,6 +2760,7 @@ async function main() {
 
   wrote += prerenderQuestions(template);
 
+  CHAPTER_HEAD = await loadTs("client/src/lib/chapterHead.ts");
   const studyBible = prerenderStudyBible(template);
   wrote += studyBible;
   console.log(`[prerender] wrote ${studyBible} Study Bible pages (books, chapters, acts, doctrines)`);

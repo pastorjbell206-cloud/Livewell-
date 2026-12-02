@@ -258,8 +258,8 @@ export default function Downloads() {
   return (
     <Layout>
       <SEOMeta
-        title="Free Printable Bible Study Guides and PDFs"
-        description="Every printable in one place, free: study guides, Find Help guides and worksheets, plan booklets, Bible reading plans, workbooks, and Scripture cards."
+        title="Printable Bible Study Guides and PDFs"
+        description="Every printable in one place: study guides, Find Help guides and worksheets, plan booklets, Bible reading plans, workbooks, and Scripture cards."
         url="https://www.livewellbyjamesbell.co/downloads"
       />
 
@@ -407,7 +407,7 @@ export default function Downloads() {
                   const { id, thumb } = rowDownload(r.files);
                   return (
                   <div key={`${r.href}|${r.title}`} className="pr-card" style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)" }}>
-                    {thumb ? <img className="pr-thumb" src={thumb.src} alt="" width={thumb.width} height={thumb.height} loading="lazy" decoding="async" /> : <span />}
+                    {thumb ? <img className="pr-thumb" src={thumb.small ?? thumb.src} srcSet={thumb.small ? `${thumb.small} 112w, ${thumb.src} 400w` : undefined} sizes={thumb.small ? "56px" : undefined} alt="" width={thumb.width} height={thumb.height} loading="lazy" decoding="async" /> : <span />}
                     <div>
                     <h3 className="pr-title">{r.title}</h3>
                     {r.summary && <p className="pr-line">{r.summary}</p>}

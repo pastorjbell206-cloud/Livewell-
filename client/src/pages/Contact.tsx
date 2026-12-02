@@ -20,7 +20,7 @@ export default function Contact() {
   return (
     <Layout>
       <SEOMeta
-        title="Contact James Bell"
+        title="Contact James Bell | LiveWell"
         description="Write to James Bell. A message sent here is saved for him to read, and his address is on the page. To ask him to speak or preach, see the speaking page."
         url="https://www.livewellbyjamesbell.co/contact"
       />
@@ -51,6 +51,8 @@ export default function Contact() {
             </div>
           </div>
           <div className="contact-grid__form">
+            {/* Named for a screen reader, so the page steps h1, h2 before the footer's h3s (the audit of 2026-12-02). */}
+            <h2 className="sr-only">Send a message</h2>
             <ContactForm idPrefix="contact" />
           </div>
           {/* The other ways to follow him come after the form: on a phone the reader who came to write reaches the form sooner. */}

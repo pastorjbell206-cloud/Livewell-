@@ -104,7 +104,17 @@ export const MENU_DOORS: Door[] = [
     ],
     "house",
   ),
-  door("churches", "Churches", E("tools.groups"), ["tools.groups", "bible.tracks", "tools.plans", "tools.booklets", "tools.downloads", "about.speaking"].map(E), "letter"),
+  door(
+    "churches",
+    "Churches",
+    E("tools.groups"),
+    [
+      // The pastor as a person, not only as a leader of studies: his own Find Help page, by its own title.
+      { id: "churches.pastors", name: "For pastors", line: "When you're running on empty.", href: "/help/pastors", icon: "LifeBuoy" },
+      ...["tools.groups", "bible.tracks", "tools.plans", "tools.booklets", "tools.downloads", "about.speaking"].map(E),
+    ],
+    "letter",
+  ),
   door(
     "publishing",
     // "Essays and books" (James, 2026-12-02), once "Publishing"; the id stays.

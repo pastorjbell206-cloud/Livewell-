@@ -15,5 +15,5 @@ export const ROAD_CHIPS: { id: string; chip: string; href: string }[] = [
   { id: "stepped-back", chip: "I've stepped back from faith", href: "/start#stepped-back" },
   { id: "deeper", chip: "I want to go deeper", href: "/start#deeper" },
   { id: "family", chip: "I'm leading a family", href: "/start#family" },
-  { id: "leading", chip: "I'm a pastor or group leader", href: "/studyguides" },
+  { id: "leading", chip: "I'm a pastor or group leader", href: "/help/pastors" },
 ];

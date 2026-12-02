@@ -1,0 +1,63 @@
+{
+  "$comment": "One main page for each subject the site covers on many pages (the audit of 2026-12-02: anxiety, suffering, the Trinity, Christian nationalism). Each page in 'pages' shows a link to 'main' at the end of its content (components/ClusterMain.tsx, under Layout's main) and in its prerendered text (scripts/prerender-heads.mjs). 'title' is the main page's own title; topic-clusters.test.ts holds it to the page's data. No canonical changes: every page keeps its own.",
+  "clusters": [
+    {
+      "id": "anxiety",
+      "name": "anxiety",
+      "main": "/help/anxiety",
+      "title": "I can't stop worrying",
+      "pages": [
+        "/answers/what-does-the-bible-say-about-anxiety",
+        "/answers/is-anxiety-a-spiritual-failure",
+        "/writing/is-anxiety-a-sign-of-weak-faith",
+        "/wisdom/anxiety",
+        "/plans/anxiety",
+        "/pathways/anxiety",
+        "/studyguides/anxiety",
+        "/how-tos/sf-how-to-fight-anxiety-with-scripture",
+        "/family/devotions/fear-and-anxiety"
+      ]
+    },
+    {
+      "id": "suffering",
+      "name": "suffering",
+      "main": "/answers/if-god-is-good-why-suffering",
+      "title": "If God is good, why is there so much suffering?",
+      "pages": [
+        "/help/suffering",
+        "/writing/why-does-god-allow-suffering",
+        "/wisdom/suffering",
+        "/plans/suffering",
+        "/studyguides/suffering",
+        "/study/bible/doctrines/suffering",
+        "/life/suffering-and-the-silence-of-god",
+        "/family/devotions/suffering",
+        "/pathways/suffering-and-grief",
+        "/study/films/watch/suffering-and-the-kingdom"
+      ]
+    },
+    {
+      "id": "trinity",
+      "name": "the Trinity",
+      "main": "/theology/doctrine/trinity",
+      "title": "What Is the Trinity? One God in Three Persons",
+      "pages": [
+        "/theology/doctrine/god-and-trinity",
+        "/study/bible/doctrines/trinity",
+        "/family/devotions/the-trinity",
+        "/answers/how-can-god-be-three-and-one"
+      ]
+    },
+    {
+      "id": "christian-nationalism",
+      "name": "Christian nationalism",
+      "main": "/nation/christian-nationalism",
+      "title": "What Christian Nationalism Actually Is",
+      "pages": [
+        "/studyguides/christian-nationalism",
+        "/pathways/christian-nationalism",
+        "/questions/morality/is-christian-nationalism-christian"
+      ]
+    }
+  ]
+}

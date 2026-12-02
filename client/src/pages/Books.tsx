@@ -26,7 +26,7 @@ export default function Books() {
   return (
     <Layout>
       <SEOMeta
-        title="Books by James Bell"
+        title="Books by James Bell | LiveWell"
         description="The books James Bell wrote himself: A Higher Allegiance, Blind Spots, and Believe. Each is an ebook to download, as a PDF and an EPUB."
         image={ogImageUrl("Books by James Bell", "LiveWell")}
         url={`${SITE_URL}/books`}

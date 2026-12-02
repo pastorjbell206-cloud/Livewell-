@@ -65,7 +65,7 @@ describe("/explore", () => {
 
   it("reaches the question pages that no menu linked to before", () => {
     renderPage();
-    for (const href of ["/faq/does-god-exist", "/faq/can-science-and-faith-coexist", "/reading-paths/skeptic", "/justice/witnesses", "/nation"]) {
+    for (const href of ["/theology/questions", "/reading-paths/skeptic", "/justice/witnesses", "/nation"]) {
       expect(document.querySelector(`main a[href="${href}"]`), href).not.toBeNull();
     }
   });

@@ -78,7 +78,7 @@ export default function About() {
   return (
     <Layout>
       <SEOMeta
-        title="About James Bell"
+        title="About James Bell: Pastor, Writer, Former Atheist | LiveWell"
         description="Who James Bell is and why he writes: his story in his own words, the church he pastors, and how to reach him."
         image={ogImageUrl("About James Bell", "LiveWell")}
         type="website"

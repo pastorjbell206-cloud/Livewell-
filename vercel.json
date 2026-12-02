@@ -1260,6 +1260,56 @@
       "permanent": true
     },
     {
+      "source": "/faq/can-science-and-faith-coexist",
+      "destination": "/answers/do-i-have-to-choose-between-faith-and-science",
+      "permanent": true
+    },
+    {
+      "source": "/faq/does-god-exist",
+      "destination": "/answers/does-god-actually-exist",
+      "permanent": true
+    },
+    {
+      "source": "/faq/is-the-bible-historically-accurate",
+      "destination": "/answers/why-would-anyone-trust-the-bible",
+      "permanent": true
+    },
+    {
+      "source": "/faq/what-do-christians-believe-about-hell",
+      "destination": "/answers/is-hell-forever-or-does-it-end",
+      "permanent": true
+    },
+    {
+      "source": "/faq/what-is-deconstruction",
+      "destination": "/answers/what-happens-after-deconstruction",
+      "permanent": true
+    },
+    {
+      "source": "/faq/why-are-people-leaving-church",
+      "destination": "/answers/done-with-church-but-not-jesus",
+      "permanent": true
+    },
+    {
+      "source": "/faq/why-do-young-people-leave-church",
+      "destination": "/answers/when-your-teenager-says-they-dont-believe",
+      "permanent": true
+    },
+    {
+      "source": "/faq/what-denomination-should-i-join",
+      "destination": "/theology/traditions",
+      "permanent": true
+    },
+    {
+      "source": "/faq/catholic-vs-protestant",
+      "destination": "/theology/traditions",
+      "permanent": true
+    },
+    {
+      "source": "/faq/what-is-religious-trauma",
+      "destination": "/help/church-hurt",
+      "permanent": true
+    },
+    {
       "source": "/honest-questions",
       "destination": "/answers",
       "permanent": true
