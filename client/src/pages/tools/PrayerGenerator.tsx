@@ -263,56 +263,10 @@ export default function PrayerGenerator() {
         )}
       </InnerHead>
 
-      {/* Prayer of the Day */}
+      {/* The choices first, with the prayer chosen under them. */}
       <section style={{ padding: "36px 32px 0", background: "var(--paper)" }}>
         <div className="wrap" style={{ maxWidth: "800px" }}>
-          <div style={{
-            padding: "28px 32px",
-            background: "var(--card)",
-            border: "1px solid var(--border)",
-            borderRadius: "10px",
-            borderTop: "4px solid var(--gold)",
-          }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "14px" }}>
-              <Sun size={16} style={{ color: "var(--gold)" }} />
-              <h2 style={{ margin: 0, fontSize: "11px", fontWeight: 700, letterSpacing: "0.18em", color: "var(--mustard-text)", fontFamily: "var(--U)", textTransform: "uppercase" }}>
-                Prayer of the Day
-              </h2>
-            </div>
-            <div style={{ fontSize: "12px", fontWeight: 700, color: "var(--ink3)", fontFamily: "var(--U)", marginBottom: "12px", letterSpacing: "0.08em" }}>
-              {dailyPrayer.type.toUpperCase()}
-            </div>
-            <p style={{ fontSize: "16px", lineHeight: 1.9, color: "var(--ink)", fontFamily: "var(--B)", fontStyle: "italic", margin: 0 }}>
-              {dailyPrayer.text}
-            </p>
-            <div style={{ display: "flex", gap: "8px", marginTop: "16px" }}>
-              <button
-                onClick={handleDailyCopy}
-                aria-live="polite"
-                style={{ display: "flex", alignItems: "center", gap: "4px", minHeight: "44px", padding: "6px 14px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "4px", fontSize: "12px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--ink3)", cursor: "pointer" }}
-              >
-                {dailyCopied ? <><Check size={12} /> Copied</> : <><Copy size={12} /> Copy</>}
-              </button>
-              <button
-                onClick={handleDailyShare}
-                aria-live="polite"
-                style={{ display: "flex", alignItems: "center", gap: "4px", minHeight: "44px", padding: "6px 14px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "4px", fontSize: "12px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--ink3)", cursor: "pointer" }}
-              >
-                {dailyShared ? <><Check size={12} /> Copied</> : <><Share2 size={12} /> Share</>}
-              </button>
-            </div>
-            {dailyCopyFailed && (
-              <p role="status" style={{ fontFamily: "var(--U)", fontSize: "12px", color: "var(--ink3)", margin: "10px 0 0" }}>
-                Copy failed — select and copy manually.
-              </p>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section style={{ padding: "48px 32px", background: "var(--paper)" }}>
-        <div className="wrap" style={{ maxWidth: "800px" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: "12px", marginBottom: "40px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(180px, calc(50% - 6px)), 1fr))", gap: "12px" }}>
             {TYPES.map((type) => (
               <button
                 key={type}
@@ -339,7 +293,7 @@ export default function PrayerGenerator() {
           </div>
 
           {prayer && (
-            <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "12px", padding: "40px 32px", borderTop: "4px solid var(--gold)" }}>
+            <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "12px", padding: "40px 32px", borderTop: "4px solid var(--gold)", marginTop: "28px" }}>
               <div style={{ fontSize: "13px", fontWeight: 700, color: "var(--mustard-text)", fontFamily: "var(--U)", marginBottom: "20px", letterSpacing: "0.1em" }}>
                 {selected?.toUpperCase()}
               </div>
@@ -361,13 +315,13 @@ export default function PrayerGenerator() {
                   <div style={{ display: "flex", gap: "10px", marginTop: "16px" }}>
                     <button
                       onClick={togglePausePrayAlong}
-                      style={{ display: "flex", alignItems: "center", gap: "6px", padding: "8px 18px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "6px", fontSize: "13px", fontWeight: 600, fontFamily: "var(--U)", color: "var(--ink)", cursor: "pointer" }}
+                      style={{ display: "flex", alignItems: "center", gap: "6px", minHeight: "44px", padding: "8px 18px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "6px", fontSize: "13px", fontWeight: 600, fontFamily: "var(--U)", color: "var(--ink)", cursor: "pointer" }}
                     >
                       {prayAlongPaused ? <><Play size={14} /> Resume</> : <><Pause size={14} /> Pause</>}
                     </button>
                     <button
                       onClick={stopPrayAlong}
-                      style={{ display: "flex", alignItems: "center", gap: "6px", padding: "8px 18px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "6px", fontSize: "13px", fontWeight: 600, fontFamily: "var(--U)", color: "var(--ink)", cursor: "pointer" }}
+                      style={{ display: "flex", alignItems: "center", gap: "6px", minHeight: "44px", padding: "8px 18px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "6px", fontSize: "13px", fontWeight: 600, fontFamily: "var(--U)", color: "var(--ink)", cursor: "pointer" }}
                     >
                       <RotateCcw size={14} /> Exit
                     </button>
@@ -426,16 +380,60 @@ export default function PrayerGenerator() {
               )}
             </div>
           )}
+        </div>
+      </section>
 
-          {/* Where to go next, from the kind of prayer chosen (data/tool-next.json). */}
-          {selected && !prayAlongActive && <ResultNext steps={nextPagesFor("prayer-generator", selected)} />}
-
-          {!selected && (
-            <div style={{ textAlign: "center", padding: "40px", color: "var(--ink3)" }}>
-              <Heart size={48} style={{ margin: "0 auto 16px", opacity: 0.3 }} />
-              <p style={{ fontFamily: "var(--B)", fontSize: "16px" }}>Select a prayer type above</p>
+      {/* Prayer of the Day, under the choices */}
+      <section style={{ padding: "36px 32px 0", background: "var(--paper)" }}>
+        <div className="wrap" style={{ maxWidth: "800px" }}>
+          <div style={{
+            padding: "28px 32px",
+            background: "var(--card)",
+            border: "1px solid var(--border)",
+            borderRadius: "10px",
+            borderTop: "4px solid var(--gold)",
+          }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "14px" }}>
+              <Sun size={16} style={{ color: "var(--gold)" }} />
+              <h2 style={{ margin: 0, fontSize: "11px", fontWeight: 700, letterSpacing: "0.18em", color: "var(--mustard-text)", fontFamily: "var(--U)", textTransform: "uppercase" }}>
+                Prayer of the Day
+              </h2>
             </div>
-          )}
+            <div style={{ fontSize: "12px", fontWeight: 700, color: "var(--ink3)", fontFamily: "var(--U)", marginBottom: "12px", letterSpacing: "0.08em" }}>
+              {dailyPrayer.type.toUpperCase()}
+            </div>
+            <p style={{ fontSize: "16px", lineHeight: 1.9, color: "var(--ink)", fontFamily: "var(--B)", fontStyle: "italic", margin: 0 }}>
+              {dailyPrayer.text}
+            </p>
+            <div style={{ display: "flex", gap: "8px", marginTop: "16px" }}>
+              <button
+                onClick={handleDailyCopy}
+                aria-live="polite"
+                style={{ display: "flex", alignItems: "center", gap: "4px", minHeight: "44px", padding: "6px 14px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "4px", fontSize: "12px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--ink3)", cursor: "pointer" }}
+              >
+                {dailyCopied ? <><Check size={12} /> Copied</> : <><Copy size={12} /> Copy</>}
+              </button>
+              <button
+                onClick={handleDailyShare}
+                aria-live="polite"
+                style={{ display: "flex", alignItems: "center", gap: "4px", minHeight: "44px", padding: "6px 14px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "4px", fontSize: "12px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--ink3)", cursor: "pointer" }}
+              >
+                {dailyShared ? <><Check size={12} /> Copied</> : <><Share2 size={12} /> Share</>}
+              </button>
+            </div>
+            {dailyCopyFailed && (
+              <p role="status" style={{ fontFamily: "var(--U)", fontSize: "12px", color: "var(--ink3)", margin: "10px 0 0" }}>
+                Copy failed — select and copy manually.
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Where to go next, from the kind of prayer chosen, or the tool's own list before one is chosen (data/tool-next.json). */}
+      <section style={{ padding: "36px 32px 16px", background: "var(--paper)" }}>
+        <div className="wrap" style={{ maxWidth: "800px" }}>
+          {!prayAlongActive && <ResultNext steps={nextPagesFor("prayer-generator", selected)} />}
         </div>
       </section>
     </Layout>
