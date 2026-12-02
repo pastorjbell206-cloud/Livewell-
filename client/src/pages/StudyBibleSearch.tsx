@@ -17,6 +17,7 @@ import * as scriptureRef from "@/lib/scripture-ref";
 import { passageFor } from "@/lib/siteSearch";
 import { HitRow, useBibleSearch, worthSearching } from "@/pages/study-bible/BibleSearchResults";
 import { Credits, Hero, Lede, card, kicker, quietLink, wrap } from "@/pages/study-bible/shared";
+import "./study-bible-search.css";
 
 const PAGE = 40;
 type Part = "all" | "OT" | "NT";
@@ -44,7 +45,7 @@ export default function StudyBibleSearch() {
     if (window.location.pathname + window.location.search !== url) window.history.replaceState(window.history.state, "", url);
   }, [query]);
 
-  const { books, result, loading, failed, retry } = useBibleSearch(query);
+  const { books, result, mended, loading, failed, retry } = useBibleSearch(query, { mend: true });
   const passage = useMemo(() => (query.trim() ? passageFor(query, scriptureRef) : null), [query]);
 
   const inPart = useMemo(() => {
@@ -60,7 +61,9 @@ export default function StudyBibleSearch() {
   const visible = hits.slice(0, shown);
   const firstApart = visible.findIndex((h) => !h.phrase);
   const count = (p: Part) => (!result || !books ? 0 : p === "all" ? result.hits.length : result.hits.filter((h) => books[h.book]?.testament === p).length);
-  const q = query.trim();
+  const typed = query.trim();
+  // The words the verses below were found by: as typed, or with a spelling mended.
+  const q = mended ?? typed;
   const verses = (n: number) => `${n.toLocaleString("en-US")} verse${n === 1 ? "" : "s"}`;
 
   return (
@@ -103,20 +106,25 @@ export default function StudyBibleSearch() {
           ) : failed ? (
             <LoadFailed what="The Bible search" onRetry={retry} backHref="/study/bible" backLabel="Back to the Study Bible" />
           ) : loading || !result || !books ? (
-            <p role="status" style={{ fontFamily: "var(--B)", color: "var(--ink-muted)", margin: 0 }}>Opening the Bible…</p>
+            <div role="status" className="bs-wait">
+              <span className="bs-wait__bar" aria-hidden="true" />
+              <p>Opening the Bible to look for “{typed}”.</p>
+              <p className="bs-wait__more">The first search loads the Bible’s words, and that can take a few seconds. Every search after it is at once.</p>
+            </div>
           ) : result.hits.length === 0 ? (
             <div style={{ maxWidth: "62ch" }}>
               <p role="status" style={{ fontFamily: "var(--B)", fontSize: "17px", lineHeight: 1.7, color: "var(--ink)", margin: "0 0 10px" }}>
-                No verse in the {BIBLE_TRANSLATION} holds {result.words.length > 1 ? "all the words of " : ""}“{q}”.
+                No verse in the {BIBLE_TRANSLATION} holds {result.words.length > 1 ? "all the words of " : ""}“{typed}”.
               </p>
               <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "var(--ink-muted)", margin: 0 }}>
                 The search looks for whole words, so try fewer words or another form of the word. Other translations choose other words, too: a phrase you know from one of them may be worded differently here. You can also{" "}
-                <Link href={`/search?q=${encodeURIComponent(q)}`} style={quietLink}>search the rest of the site for it</Link>.
+                <Link href={`/search?q=${encodeURIComponent(typed)}`} style={quietLink}>search the rest of the site for it</Link>.
               </p>
             </div>
           ) : (
             <>
               <p role="status" style={{ fontFamily: "var(--B)", fontSize: "17px", lineHeight: 1.6, color: "var(--ink)", margin: "0 0 14px" }}>
+                {mended ? `Nothing for “${typed}”. Showing “${mended}”. ` : ""}
                 {result.words.length === 1
                   ? `“${q}” is in ${verses(result.hits.length)}.`
                   : result.phraseCount === result.hits.length
@@ -130,7 +138,7 @@ export default function StudyBibleSearch() {
                   {([["all", "The whole Bible"], ["OT", "Old Testament"], ["NT", "New Testament"]] as const).map(([p, label]) => {
                     const on = part === p;
                     return (
-                      <button key={p} type="button" aria-pressed={on} onClick={() => { setPart(p); setBookSlug(""); setShown(PAGE); }} style={{ minHeight: "40px", padding: "0 14px", borderRadius: "999px", border: `1px solid ${on ? "var(--ink)" : "var(--border)"}`, background: on ? "var(--ink)" : "var(--card)", color: on ? "var(--bone)" : "var(--ink)", cursor: "pointer", fontFamily: "var(--U)", fontSize: "13px", fontWeight: 600 }}>
+                      <button key={p} type="button" aria-pressed={on} onClick={() => { setPart(p); setBookSlug(""); setShown(PAGE); }} style={{ minHeight: "44px", padding: "0 14px", borderRadius: "999px", border: `1px solid ${on ? "var(--ink)" : "var(--border)"}`, background: on ? "var(--ink)" : "var(--card)", color: on ? "var(--bone)" : "var(--ink)", cursor: "pointer", fontFamily: "var(--U)", fontSize: "13px", fontWeight: 600 }}>
                         {label} ({count(p).toLocaleString("en-US")})
                       </button>
                     );
@@ -139,7 +147,7 @@ export default function StudyBibleSearch() {
                 {byBook.size > 1 && (
                   <>
                     <label htmlFor="bible-search-book" style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0,0,0,0)" }}>One book</label>
-                    <select id="bible-search-book" value={bookSlug} onChange={(e) => { setBookSlug(e.target.value); setShown(PAGE); }} style={{ minHeight: "40px", padding: "0 12px", border: "1px solid var(--border)", borderRadius: "999px", background: "var(--card)", color: "var(--ink)", fontFamily: "var(--U)", fontSize: "13px", fontWeight: 600 }}>
+                    <select id="bible-search-book" value={bookSlug} onChange={(e) => { setBookSlug(e.target.value); setShown(PAGE); }} style={{ minHeight: "44px", padding: "0 12px", border: "1px solid var(--border)", borderRadius: "999px", background: "var(--card)", color: "var(--ink)", fontFamily: "var(--U)", fontSize: "13px", fontWeight: 600 }}>
                       <option value="">Every book</option>
                       {books.filter((b) => byBook.has(b.slug)).map((b) => <option key={b.slug} value={b.slug}>{b.name} ({byBook.get(b.slug)})</option>)}
                     </select>
