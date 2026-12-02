@@ -1,0 +1,297 @@
+{
+ "length": 274.08,
+ "chapters": [
+  {
+   "id": "why",
+   "kicker": "Why this site exists",
+   "level": 0.2,
+   "start": 1.7,
+   "end": 20.2,
+   "lines": [
+    {
+     "text": "Most of us were handed a faith in pieces. A verse here. A sermon there. A hard question nobody wanted to hear.",
+     "start": 2.6,
+     "end": 9.64
+    },
+    {
+     "text": "LiveWell exists to put the pieces together, and it does that in three steps.",
+     "start": 10.36,
+     "end": 14.56
+    },
+    {
+     "text": "Know what you believe. Understand why. Learn to live it well.",
+     "start": 15.12,
+     "end": 19.3
+    }
+   ]
+  },
+  {
+   "id": "who",
+   "kicker": "Who it's for",
+   "level": 0.25,
+   "start": 19.4,
+   "end": 36.06,
+   "lines": [
+    {
+     "text": "It's for you if you've believed for years and want to go deeper. It's for you if you're new, or coming back.",
+     "start": 20.3,
+     "end": 26.66
+    },
+    {
+     "text": "And it's for you if you aren't sure any of this is true. You'll find your questions here in their strongest form, and no one will rush you.",
+     "start": 27.3,
+     "end": 35.16
+    }
+   ]
+  },
+  {
+   "id": "bible",
+   "kicker": "Know what you believe: the Bible",
+   "level": 0.35,
+   "start": 35.26,
+   "end": 74.6,
+   "lines": [
+    {
+     "text": "Start with the Bible itself. Open any chapter in the Study Bible and the notes sit beside the text.",
+     "start": 36.16,
+     "end": 41.72
+    },
+    {
+     "text": "Tap a verse to see what it meant to its first readers, the Hebrew or Greek word behind it, and other verses that speak to it.",
+     "start": 42.38,
+     "end": 49.06
+    },
+    {
+     "text": "Not sure where to begin? There's a page for every book, a timeline, an atlas, and a guide to the key chapters. You can search the whole Bible for a word or a phrase.",
+     "start": 49.68,
+     "end": 60.08
+    },
+    {
+     "text": "New to studying? A short guide teaches one method, and a guided walk takes you through any chapter in seven steps.",
+     "start": 60.68,
+     "end": 67.4
+    },
+    {
+     "text": "There's a plan to read the whole story in a year, and a tool that helps you memorize Scripture a verse at a time.",
+     "start": 68.06,
+     "end": 73.7
+    }
+   ]
+  },
+  {
+   "id": "doctrine",
+   "kicker": "Know what you believe: the faith",
+   "level": 0.4,
+   "start": 73.8,
+   "end": 99.52,
+   "lines": [
+    {
+     "text": "Then, what Christians believe. Each doctrine is set out from Scripture, with its history and the creeds.",
+     "start": 74.7,
+     "end": 81.12
+    },
+    {
+     "text": "Where faithful Christians differ, the page names the views fairly and doesn't pretend they agree.",
+     "start": 81.72,
+     "end": 86.82
+    },
+    {
+     "text": "A glossary puts theology's words in plain terms. And if you've wondered why there are so many churches, there's a guide to the traditions and where each came from.",
+     "start": 87.46,
+     "end": 98.62
+    }
+   ]
+  },
+  {
+   "id": "history",
+   "kicker": "The long story",
+   "level": 0.45,
+   "start": 98.72,
+   "end": 113.54,
+   "lines": [
+    {
+     "text": "You aren't the first to believe this. A course in fourteen lessons walks through the church's story, from the apostles to today: the councils, the wrong turns, and the people who paid a price for telling the truth.",
+     "start": 99.62,
+     "end": 112.64
+    }
+   ]
+  },
+  {
+   "id": "reasons",
+   "kicker": "Understand why",
+   "level": 0.5,
+   "start": 112.74,
+   "end": 143.4,
+   "lines": [
+    {
+     "text": "Step two. Understand why.",
+     "start": 113.64,
+     "end": 114.54
+    },
+    {
+     "text": "Does God exist? Did Jesus rise? Can the Bible be trusted? Why is there so much suffering?",
+     "start": 115.12,
+     "end": 120.2
+    },
+    {
+     "text": "Each answer gives the objection at its strongest, what is true in it, the evidence, and what remains unresolved. The sources are named, so you can check them.",
+     "start": 120.84,
+     "end": 130.16
+    },
+    {
+     "text": "Many questions also come with one-minute answers you can watch, and tools that let you argue the case from both sides.",
+     "start": 130.76,
+     "end": 137.12
+    },
+    {
+     "text": "If you're skeptical, there's a room made for you. Nobody there will ask you to pretend.",
+     "start": 137.72,
+     "end": 142.5
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "kicker": "Learn to live it well",
+   "level": 0.55,
+   "start": 142.6,
+   "end": 180.38,
+   "lines": [
+    {
+     "text": "Step three. Learn to live it well.",
+     "start": 143.5,
+     "end": 145.98
+    },
+    {
+     "text": "Belief that never reaches a Tuesday afternoon isn't finished. So there's help for prayer, rest, worry, work, marriage and parenting, with study guides and eight-week plans for hard seasons.",
+     "start": 146.56,
+     "end": 159.02
+    },
+    {
+     "text": "You can look up what the Bible says by subject, and take short, honest self-checks. None of them grades you.",
+     "start": 159.58,
+     "end": 165.7
+    },
+    {
+     "text": "For families, there's a devotion for every week of the year, with one ready tonight. Read, talk, do, pray. There's a catechism for children, and an illustrated Bible map for ages seven to sixteen.",
+     "start": 166.3,
+     "end": 179.48
+    }
+   ]
+  },
+  {
+   "id": "academy",
+   "kicker": "A path to follow: the Academy",
+   "level": 0.6,
+   "start": 179.58,
+   "end": 206.06,
+   "lines": [
+    {
+     "text": "If you'd like someone to set the order, the Academy does. Its programs are made of short sessions, about ten minutes each.",
+     "start": 180.48,
+     "end": 186.96
+    },
+    {
+     "text": "There are paths for exploring Christianity, for new believers, for the Old and New Testaments, for theology, for teenagers, and for faith at home.",
+     "start": 187.48,
+     "end": 196.46
+    },
+    {
+     "text": "Your place is kept on your own device. Finish a program and you can print a certificate. It's unaccredited: a record of your own study.",
+     "start": 197.1,
+     "end": 205.16
+    }
+   ]
+  },
+  {
+   "id": "films",
+   "kicker": "Watch",
+   "level": 0.6,
+   "start": 205.26,
+   "end": 224.66,
+   "lines": [
+    {
+     "text": "Prefer to watch? The film library holds more than a hundred short films: the Bible's story, every kind of book in it, what Christians believe, hard questions, and church history.",
+     "start": 206.16,
+     "end": 217.3
+    },
+    {
+     "text": "Every word is written under each film, with captions if you want them. Nothing plays until you press it.",
+     "start": 217.98,
+     "end": 223.76
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "kicker": "Essays and books",
+   "level": 0.5,
+   "start": 223.86,
+   "end": 232.12,
+   "lines": [
+    {
+     "text": "When you want to go further, there are essays and books on faith, culture, family, and the church in our time.",
+     "start": 224.76,
+     "end": 231.22
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "kicker": "How to use it",
+   "level": 0.45,
+   "start": 231.32,
+   "end": 253.0,
+   "lines": [
+    {
+     "text": "Here's how to use the site. On the home page there's one box. Type a verse, like John three sixteen, or a question in your own words.",
+     "start": 232.22,
+     "end": 240.38
+    },
+    {
+     "text": "Or open the menu and choose a door. If you're not sure, choose Start here and it will ask where you are.",
+     "start": 240.9,
+     "end": 247.06
+    },
+    {
+     "text": "And if you're in a hard place right now, Find Help is at the top of every page.",
+     "start": 247.64,
+     "end": 252.1
+    }
+   ]
+  },
+  {
+   "id": "promise",
+   "kicker": "What you won't find",
+   "level": 0.4,
+   "start": 252.2,
+   "end": 260.52,
+   "lines": [
+    {
+     "text": "There's no account to make and nothing to pay to read. No pop-ups. What you study stays on your own device.",
+     "start": 253.1,
+     "end": 259.62
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "kicker": "",
+   "level": 0.3,
+   "start": 259.72,
+   "end": 267.979,
+   "lines": [
+    {
+     "text": "Know what you believe. Understand why. Learn to live it well.",
+     "start": 260.62,
+     "end": 264.92
+    },
+    {
+     "text": "Start wherever you are.",
+     "start": 265.4,
+     "end": 267.079
+    }
+   ]
+  }
+ ]
+}

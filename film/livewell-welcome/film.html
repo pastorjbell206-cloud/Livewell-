@@ -1,0 +1,542 @@
+<!doctype html>
+<!-- "Welcome to LiveWell" (the five-minute welcome for the homepage). The film is about the site, not a person:
+     no portrait and no name on screen except the address on the end card.
+     The spine: three numbered steps (1 KNOW WHAT YOU BELIEVE, 2 UNDERSTAND WHY, 3 LEARN TO LIVE IT WELL) appear
+     large on one road in the first chapter, shrink to a small row under the kicker, stay there for the whole
+     film with the current step quietly lit, and come back large, all lit, at the close.
+     Scenes: scattered pieces gathered into one whole; three dots by different roads to one open door; the Study
+     Bible page with its notes, a tapped verse and three panels, the shelf of books, timeline, atlas, key chapters,
+     search, a seven-step walk, a year ring and a memory card; doctrine cards rising from an open Bible, a creed
+     scroll, equal views on a level beam, a glossary, a tree of traditions; fourteen lessons on a timeline; four
+     question cards, a balance with an open pan, sources, a one-minute frame, a table with two sides, a quiet
+     room with an open chair; a week with Tuesday marked, six small scenes, eight-week plans, a subject index, a
+     self-check with no grade, a house with a lit window, 52 weeks, a catechism, a map; the Academy's road; the
+     film library; essays and books; the one box, the menu's doors, Start here, Find Help; three absent things.
+     God is never drawn. People are plain ink dots, all alike. No faces. Scripture is never quoted: text is ruled lines.
+     Words and timing come from script.json and timeline.json. Open with ?t=42 to freeze on second 42. -->
+<html lang="en"><head><meta charset="utf-8"><title>Welcome to LiveWell</title></head><body>
+<script src="../lib/engine.js"></script>
+<script>
+Film.make((F) => {
+  const { el, txt, set, op, draw, line, move, clamp, ease, up, span, mix, S, E, world, INK, BONE, WARM, MUTED, STONE, MUSTARD, LINE } = F;
+  const SC = Object.fromEntries(window.SCRIPT.chapters.map((c) => [c.id, c])), END = F.VOICE_END, PAPER = "#FBF9F5";
+  const CH = Object.fromEntries(F.TL.chapters.map((c) => [c.id, c]));
+  // when a phrase inside line k of a chapter is spoken (by its place in the line)
+  const P = (id, k, ph) => { const l = CH[id].lines[k], i = l.text.indexOf(ph); if (i < 0) throw new Error("no phrase: " + ph); return l.start + (l.end - l.start) * i / l.text.length; };
+  const G = (p) => el("g", {}, p || world);
+  const dot = (p, x, y, r = 10) => el("circle", { cx: x, cy: y, r, fill: INK }, p);
+  const zoom = (g, k, cx = 640, cy = 350) => g.setAttribute("transform", `translate(${cx} ${cy}) scale(${k.toFixed(4)}) translate(${-cx} ${-cy})`);
+  const hinge = (g, k, x) => g.setAttribute("transform", `translate(${x} 0) scale(${k.toFixed(4)} 1) translate(${-x} 0)`);
+  const lab = (p, x, y, s, size = 14, extra) => txt(p, "lab", x, y, s, size, extra);
+  const ltxt = (p, cls, x, y, s, size, extra) => { const e = txt(p, cls, x, y, s, size, extra); e.style.textAnchor = "start"; return e; };
+  const card = (p, x, y, w, h, o) => el("rect", { x, y, width: w, height: h, rx: 3, fill: PAPER, stroke: INK, "stroke-width": 3, ...(o || {}) }, p);
+  const LEN = [1, 0.86, 0.95, 0.7, 1, 0.8, 0.92, 0.6];
+  const rows = (p, x0, x1, y0, n, gap, o) => [...Array(n)].map((_, i) => line(p, `M${x0} ${y0 + i * gap} H${mix(x0, x1, LEN[i % 8]).toFixed(0)}`, { stroke: STONE, "stroke-width": 2.5, ...(o || {}) }));
+  const drawRows = (rs, t, a, step = 0.1, d = 0.3) => rs.forEach((r, i) => draw(r, up(t, a + i * step, d)));
+  const wavy = (x0, x1, y) => { let d = `M${x0} ${y}`; for (let x = x0; x < x1 - 8; x += 16) d += " q4 -7 8 0 t8 0"; return d; };
+  const pop = (e, t, a, d = 0.45, dy = 12) => { const k = up(t, a, d); op(e, k); e.setAttribute("transform", `translate(0 ${(dy * (1 - k)).toFixed(1)})`); return k; };
+  // a scene: fades and eases in at a, is gone by b; returns true while it is on screen
+  const sc = (g, t, a, b, cx = 640, cy = 350) => { const i = up(t, a, 0.6), o = up(t, b - 0.5, 0.5), v = i * (1 - o); op(g, v); if (v > 0.002) zoom(g, mix(0.94, 1, i) * mix(1, 1.05, o), cx, cy); return v > 0.002; };
+  const hop = (t, on) => (on ? 4 * Math.abs(Math.sin(t * 7)) : 0);
+  const bz = (a, b, c, d, k) => { const m = 1 - k; return m * m * m * a + 3 * m * m * k * b + 3 * m * k * k * c + k * k * k * d; };
+  const type = (e, s, k) => { const v = s.slice(0, Math.round(s.length * clamp(k))); if (e.textContent !== v) e.textContent = v; };
+  // a plain engraved door: frame, light behind, a panel that swings on its left hinge
+  const door = (p, x, y, w, h) => { const g = G(p);
+    const light = el("rect", { x, y, width: w, height: h, fill: MUSTARD }, g);
+    const panelG = G(g); el("rect", { x, y, width: w, height: h, fill: WARM, stroke: INK, "stroke-width": 2.5 }, panelG);
+    el("rect", { x: x + w * 0.16, y: y + h * 0.1, width: w * 0.68, height: h * 0.32, fill: "none", stroke: LINE, "stroke-width": 2 }, panelG);
+    el("rect", { x: x + w * 0.16, y: y + h * 0.5, width: w * 0.68, height: h * 0.38, fill: "none", stroke: LINE, "stroke-width": 2 }, panelG);
+    el("rect", { x: x + w * 0.8, y: y + h * 0.47, width: w * 0.08, height: 4, rx: 2, fill: INK }, panelG);
+    el("path", { d: `M${x - 6} ${y + h} V${y - 6} H${x + w + 6} V${y + h}`, fill: "none", stroke: INK, "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round" }, g);
+    return { g, light, panel: panelG, x }; };
+  const openDoor = (d, k, glow = 0.32) => { hinge(d.panel, mix(1, 0.14, k), d.x); op(d.light, k * glow); };
+  // an open book with curved pages, spine at x, top at y
+  const book = (p, x, y, w, h) => { const g = G(p), c = w * 0.45, s = h * 0.07;
+    const LP = `M${x} ${y + s * 0.6} Q${x - c} ${y - s} ${x - w} ${y} V${y + h - s * 0.6} Q${x - c} ${y + h - s * 1.6} ${x} ${y + h} Z`;
+    const RP = `M${x} ${y + s * 0.6} Q${x + c} ${y - s} ${x + w} ${y} V${y + h - s * 0.6} Q${x + c} ${y + h - s * 1.6} ${x} ${y + h} Z`;
+    el("path", { d: LP, fill: PAPER, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, g);
+    el("path", { d: RP, fill: PAPER, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, g); return { g, RP }; };
+  // a small arrow pointer with its tip at 0,0
+  const pointer = (p) => { const g = G(p); el("path", { d: "M0 0 V24 L6 18 L11 29 L16 27 L11 16 H19 Z", fill: INK, stroke: PAPER, "stroke-width": 2, "stroke-linejoin": "round" }, g); return g; };
+  const draws = [];
+
+  // ================= the spine: three steps, large on one road, then a small row under the kicker =================
+  const STEP = [["1", "KNOW WHAT YOU BELIEVE", "KNOW"], ["2", "UNDERSTAND WHY", "WHY"], ["3", "LEARN TO LIVE IT WELL", "LIVE"]];
+  const BX = [300, 640, 980], BY = 380, RX = [526, 640, 754], RY = 116;
+  const gSteps = G();
+  const stepRoad = line(gSteps, "M180 455 H1100", { stroke: LINE, "stroke-width": 3 });
+  const big = STEP.map(([n, l]) => { const g = G(gSteps); txt(g, "disp", 0, 0, n, 96); lab(g, 0, 54, l, 15); const bar = el("rect", { x: -50, y: 72, width: 100, height: 6, rx: 3, fill: MUSTARD }, g); return { g, bar }; });
+  const gRow = G(gSteps);
+  const small = STEP.map(([n, , s], i) => { const g = G(gRow); const tx = lab(g, RX[i], RY, `${n}  ${s}`, 13, { fill: INK }); const bar = el("rect", { x: RX[i] - 28, y: RY + 9, width: 56, height: 3, rx: 1.5, fill: MUSTARD }, g); return { g, tx, bar }; });
+  [583, 697].forEach((x) => el("line", { x1: x - 9, x2: x + 9, y1: RY - 5, y2: RY - 5, stroke: LINE, "stroke-width": 2, "stroke-linecap": "round" }, gRow));
+  const endDoors = BX.map((x) => door(gSteps, x - 22, 490, 44, 66));
+  const tA = [P("why", 2, "Know"), P("why", 2, "Understand"), P("why", 2, "Learn")], tC = [P("close", 0, "Know"), P("close", 0, "Understand"), P("close", 0, "Learn")];
+  const litSpan = [["bible", "reasons"], ["reasons", "live"], ["live", "academy"]];
+  const drawSteps = (t) => {
+    const outAll = 1 - up(t, END + 0.55, 0.5);
+    const k = up(t, E("why") + 0.1, 0.9) * (1 - up(t, S("close") - 0.8, 0.9)), closing = t > S("close") - 1;
+    op(stepRoad, (1 - clamp(k * 2)) * outAll); draw(stepRoad, up(t, tA[0] - 0.4, 1.4));
+    big.forEach((b, i) => {
+      const ban = i === 1 ? span(t, S("reasons") - 0.75, S("reasons", 1) + 0.2, 0.4) : i === 2 ? span(t, S("live") - 0.75, S("live", 1) + 0.2, 0.4) : 0;
+      if (ban > 0.002) { op(b.g, ban); move(b.g, 640, 340 + 10 * (1 - ban), 1.3); op(b.bar, 1); return; }
+      op(b.g, up(t, tA[i] - 0.1, 0.5) * (1 - clamp(k * 1.5)) * outAll);
+      move(b.g, mix(BX[i], RX[i], k), mix(BY, RY - 6, k) + (closing ? 0 : 10 * (1 - up(t, tA[i] - 0.1, 0.6))), mix(1, 0.2, k));
+      op(b.bar, closing ? mix(0.18, 1, up(t, tC[i] - 0.1, 0.5)) : 1);
+    });
+    op(gRow, clamp((k - 0.55) / 0.45));
+    small.forEach((s, i) => { const lit = span(t, S(litSpan[i][0]) - 0.6, S(litSpan[i][1]) - 0.5, 0.5); s.tx.setAttribute("opacity", mix(0.42, 1, lit).toFixed(2)); op(s.bar, lit); });
+    const tD = P("close", 1, "Start");
+    endDoors.forEach((d, i) => { op(d.g, up(t, tD - 0.5 + i * 0.15, 0.45) * outAll); openDoor(d, up(t, tD - 0.1 + i * 0.22, 0.6), 0.3 + 0.04 * Math.sin(t * 2 + i)); });
+  };
+
+  // ================= 1 why: pieces drift apart, then are gathered into one whole =================
+  { const L0 = S("why", 0), tV = P("why", 0, "A verse"), tS = P("why", 0, "A sermon"), tQ = P("why", 0, "A hard question"), G0 = S("why", 1), tK = S("why", 2);
+    const g = G(), whole = G(g);
+    const shardD = ["M-30 -18 L26 -24 L34 14 L-22 22 Z", "M-24 -20 L30 -10 L18 24 L-28 16 Z", "M-34 -8 L10 -26 L32 12 L-12 24 Z", "M-20 -24 L28 -18 L24 20 L-30 12 Z", "M-28 -14 L22 -22 L30 18 L-18 24 Z"];
+    const shardTo = [[170, 200], [1110, 190], [470, 166], [860, 500], [330, 150]], shardHome = [[452, 196], [836, 196], [660, 404], [836, 404], [452, 404]];
+    const shards = shardD.map((d, i) => { const s = G(g); el("path", { d, fill: i % 2 ? WARM : PAPER, stroke: INK, "stroke-width": 2.5, "stroke-linejoin": "round" }, s); el("line", { x1: -14, x2: 12, y1: 0, y2: -2, stroke: LINE, "stroke-width": 2, "stroke-linecap": "round" }, s); return s; });
+    g.appendChild(whole); const frame = line(whole, "M416 166 H864 V434 H416 Z", { "stroke-width": 3 });
+    const vC = G(whole); card(vC, -100, -60, 200, 120); [-22, 0, 22, 44].forEach((y, i) => el("line", { x1: -78, x2: [78, 60, 78, 20][i], y1: y, y2: y, stroke: STONE, "stroke-width": 2.5, "stroke-linecap": "round" }, vC)); el("rect", { x: -78, y: -46, width: 40, height: 6, rx: 3, fill: MUSTARD }, vC); const vL = lab(vC, 0, 90, "A VERSE");
+    const sC = G(whole); card(sC, -85, -100, 170, 200, { fill: WARM }); [...Array(7)].forEach((_, i) => el("path", { d: wavy(-64, i === 6 ? 10 : 66, -68 + i * 24), fill: "none", stroke: INK, "stroke-width": 2.2, "stroke-linecap": "round" }, sC)); const sL = lab(sC, 0, 130, "A SERMON");
+    const qC = G(whole); txt(qC, "disp", 0, 36, "?", 110, { fill: STONE }); const qL = lab(qC, 0, 72, "A HARD QUESTION");
+    const piece = [[vC, vL, tV, [500, 300], [300, 280], [540, 250], -7], [sC, sL, tS, [780, 300], [990, 300], [750, 290], 6], [qC, qL, tQ, [640, 380], [640, 452], [540, 372], 3]];
+    draws.push((t) => {
+      const v = (1 - up(t, E("why") + 0.1, 0.7)); op(g, v); if (v <= 0.002) return;
+      const kg = up(t, G0 + 0.2, 2.4), ks = up(t, tK - 0.5, 0.9);
+      shards.forEach((s, i) => { const kd = ease((t - L0) / 7), x = mix(mix(640 + (i - 2) * 26, shardTo[i][0], kd), shardHome[i][0], kg), y = mix(mix(320 + (i % 2) * 20, shardTo[i][1], kd), shardHome[i][1], kg);
+        op(s, up(t, L0 + 0.1 + i * 0.15, 0.5) * (1 - kg)); move(s, x + 5 * Math.sin(t * 0.9 + i), y + 4 * Math.sin(t * 1.1 + i * 2), 1, (20 * Math.sin(t * 0.35 + i * 1.3) + i * 30) * (1 - kg)); });
+      piece.forEach(([c, l, ta, a, b, h, r], i) => { const kd = ease((t - ta) / 4.5), wob = 1 - kg;
+        op(c, up(t, ta - 0.1, 0.5)); op(l, up(t, ta + 0.1, 0.4) * (1 - up(t, G0 + 0.2, 0.6)));
+        move(c, mix(mix(a[0], b[0], kd), h[0], kg) + 4 * Math.sin(t * 0.8 + i) * wob, mix(mix(a[1], b[1], kd), h[1], kg) + 4 * Math.sin(t * 1.0 + i * 2) * wob, 1, (r * kd + 1.5 * Math.sin(t * 0.7 + i)) * wob); });
+      draw(frame, up(t, G0 + 2.5, 1.3));
+      whole.setAttribute("transform", `translate(640 ${(300 - 92 * ks).toFixed(1)}) scale(${mix(1, 0.56, ks).toFixed(4)}) translate(-640 -300)`);
+    }); }
+
+  // ================= 2 who: three dots, three roads, one open door =================
+  { const W0 = S("who", 0), W1 = S("who", 1), B0 = S("bible", 0), tB = P("who", 0, "It's for you if you're new"), tStrong = P("who", 1, "You'll find"), tRush = P("who", 1, "and no one");
+    const g = G(); const ground = line(g, "M-20 500 H1300", { "stroke-width": 3 });
+    const front = door(g, 594, 330, 92, 170);
+    const ptA = (k) => [mix(1250, 760, k), 489 - 170 * (1 - k) * (1 - k)];
+    const gA = G(g), roadA = line(gA, "M" + [...Array(30)].map((_, i) => ptA(i / 29).map((v) => v.toFixed(1)).join(" ")).join(" L"), { stroke: STONE, "stroke-width": 2.5 }); lab(gA, 1030, 350, "GOING DEEPER");
+    const gB = G(g), roadB = line(gB, "M70 250 C330 250 180 489 520 489", { stroke: STONE, "stroke-width": 2.5 }); lab(gB, 310, 214, "NEW, OR COMING BACK");
+    const dA = dot(g, 1250, 319), dB = dot(g, 70, 239);
+    const gN = G(g), qS = txt(gN, "disp", 0, 0, "?", 84, { fill: STONE }), qI = txt(gN, "disp", 0, 0, "?", 84); const nL = lab(gN, 0, 88, "NOT SURE"); const dC = dot(g, 250, 489);
+    draws.push((t) => {
+      const v = up(t, W0 - 0.5, 0.6) * (1 - up(t, B0 - 0.6, 0.5)); op(g, v); if (v <= 0.002) return;
+      zoom(g, mix(1, 3.4, up(t, B0 - 0.85, 0.8)), 640, 415);
+      draw(ground, up(t, W0 - 0.5, 1.2)); openDoor(front, up(t, W0 + 0.2, 0.9), 0.3 + 0.04 * Math.sin(t * 2));
+      op(gA, span(t, W0 - 0.1, W0 + 3.9, 0.5)); draw(roadA, up(t, W0, 1.0));
+      const ka = ease((t - W0 - 0.3) / 2.5), wa = up(t, W0 + 2.9, 0.9), [ax, ay] = ptA(ka);
+      set(dA, { cx: mix(ax, 640, wa).toFixed(1), cy: (ay - hop(t, (ka > 0.02 && ka < 0.98) || (wa > 0.02 && wa < 0.98))).toFixed(1) }); op(dA, up(t, W0 + 0.1, 0.4) * (1 - up(t, W0 + 3.6, 0.3)));
+      op(gB, span(t, tB - 0.3, W1 + 0.2, 0.5)); draw(roadB, up(t, tB - 0.2, 1.0));
+      const kb = ease((t - tB - 0.1) / 2.2), wb = up(t, tB + 2.3, 0.8), bx = bz(70, 330, 180, 520, kb), by = bz(250, 250, 489, 489, kb) - 11 * (1 - kb);
+      set(dB, { cx: mix(bx, 640, wb).toFixed(1), cy: (by - hop(t, (kb > 0.02 && kb < 0.98) || (wb > 0.02 && wb < 0.98))).toFixed(1) }); op(dB, up(t, tB - 0.1, 0.4) * (1 - up(t, tB + 2.9, 0.3)));
+      const step = up(t, tRush + 0.2, 2.2), cx = 250 + 46 * step, strong = up(t, tStrong, 0.9);
+      op(dC, up(t, W1 - 0.1, 0.5)); set(dC, { cx: cx.toFixed(1), cy: (489 - hop(t, step > 0.03 && step < 0.97) * 0.6).toFixed(1) });
+      op(gN, up(t, W1, 0.5)); move(gN, cx, 452 + 2.5 * Math.sin(t * 1.8)); op(qS, 1 - strong); op(qI, strong);
+      const s = mix(1, 1.3, strong); qS.setAttribute("transform", `scale(${s.toFixed(3)})`); qI.setAttribute("transform", `scale(${s.toFixed(3)})`);
+    }); }
+
+  // ================= 3 bible (step 1) =================
+  { const B0 = S("bible", 0), B1 = S("bible", 1), B2 = S("bible", 2), B3 = S("bible", 3), B4 = S("bible", 4), D0 = S("doctrine", 0);
+    // 3a the Study Bible: notes beside the text; a tapped verse and three panels
+    const gA = G(), bk = book(gA, 440, 206, 240, 282);
+    const rL = rows(bk.g, 226, 416, 246, 9, 26), rR = rows(bk.g, 464, 654, 246, 9, 26);
+    const hit = line(bk.g, `M464 350 H654`, { stroke: MUSTARD, "stroke-width": 5 });
+    const turn = el("path", { d: bk.RP, fill: PAPER, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, bk.g);
+    const gNotes = G(gA); card(gNotes, 720, 206, 170, 276, { "stroke-width": 2.5 }); lab(gNotes, 805, 236, "NOTES", 12);
+    const nR = rows(gNotes, 738, 872, 262, 9, 24), ties = [272, 324].map((y) => line(gNotes, `M660 ${y} H720`, { stroke: MUSTARD, "stroke-width": 3 }));
+    const labA = lab(gA, 545, 540, "THE STUDY BIBLE · NOTES BESIDE THE TEXT"), labTap = lab(gA, 440, 540, "TAP A VERSE");
+    const pan = [["WHAT IT MEANT", "what it meant"], ["THE HEBREW OR GREEK WORD", "the Hebrew"], ["OTHER VERSES", "and other verses"]].map(([s, ph], i) => { const y = 206 + i * 96, g = G(gA);
+      const link = line(gA, `M658 350 C700 350 700 ${y + 42} 740 ${y + 42}`, { stroke: MUSTARD, "stroke-width": 2.5 });
+      card(g, 740, y, 330, 84, { "stroke-width": 2.5 }); lab(g, 905, y + 28, s, 12); const r = rows(g, 762, 1048, y + 48, 2, 18); return { g, link, r, at: P("bible", 1, ph) }; });
+    const ptr = pointer(gA);
+    draws.push((t) => { if (!sc(gA, t, B0 - 0.35, B2 + 0.5, 600)) return;
+      const tf = up(t, P("bible", 0, "Open any"), 1.0); hinge(turn, mix(1, -1, tf), 440); op(turn, tf > 0.001 && tf < 0.999 ? 1 : 0);
+      drawRows(rL, t, B0 + 0.4, 0.08); drawRows(rR, t, P("bible", 0, "Open any") + 0.7, 0.08);
+      const tn = P("bible", 0, "and the notes"); op(gNotes, up(t, tn - 0.2, 0.5) * (1 - up(t, B1 - 0.3, 0.5))); gNotes.setAttribute("transform", `translate(${(40 * (1 - up(t, tn - 0.2, 0.7))).toFixed(1)} 0)`);
+      drawRows(nR, t, tn + 0.1, 0.1); ties.forEach((l, i) => draw(l, up(t, tn + 0.5 + i * 0.4, 0.4)));
+      op(labA, span(t, tn, B1 - 0.2, 0.4)); op(labTap, up(t, B1 + 0.1, 0.4));
+      const pk = up(t, B1 - 0.1, 0.9), tap = span(t, B1 + 0.8, B1 + 1.3, 0.2); op(ptr, pk * (1 - up(t, B1 + 3.2, 0.5))); move(ptr, mix(760, 560, pk), mix(560, 356, pk) + 2 * Math.sin(t * 2), 1 - 0.12 * tap);
+      draw(hit, up(t, B1 + 0.9, 0.5)); hit.setAttribute("stroke-width", (5 + 1.2 * Math.sin(t * 2.5)).toFixed(2));
+      pan.forEach((p) => { draw(p.link, up(t, p.at - 0.3, 0.5)); pop(p.g, t, p.at - 0.1, 0.5, 14); drawRows(p.r, t, p.at + 0.3, 0.2); });
+    });
+    // 3b a page for every book, a timeline, an atlas, key chapters
+    const gB = G(), shelf = line(gB, "M124 264 H1156", { "stroke-width": 4 });
+    const spines = [...Array(66)].map((_, i) => { const h = 52 + ((i * 37) % 7) * 5, x = 135 + i * 15 + (i >= 39 ? 20 : 0); return el("rect", { x, y: 262 - h, width: 11, height: h, rx: 1.5, fill: [PAPER, WARM, MUTED, STONE][(i * 5) % 4], stroke: INK, "stroke-width": 2 }, gB); });
+    const labBooks = lab(gB, 640, 298, "A PAGE FOR EVERY BOOK");
+    const gT = G(gB), tBase = line(gT, "M160 420 H440", { stroke: LINE, "stroke-width": 3 }), tFill = line(gT, "M160 420 H440", { stroke: MUSTARD, "stroke-width": 5 });
+    const tTicks = [...Array(8)].map((_, i) => el("line", { x1: 160 + i * 40, x2: 160 + i * 40, y1: 410, y2: 430, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, gT));
+    const tMarks = [1, 3, 4, 6].map((i, j) => el("rect", { x: 152 + i * 40, y: j % 2 ? 364 : 378, width: 16, height: 22, rx: 2, fill: PAPER, stroke: INK, "stroke-width": 2.5 }, gT)); lab(gT, 300, 512, "A TIMELINE");
+    const gM = G(gB); el("rect", { x: 490, y: 336, width: 300, height: 140, rx: 3, fill: WARM, stroke: INK, "stroke-width": 3 }, gM);
+    el("path", { d: "M560 336 Q534 372 556 404 Q578 440 548 476", fill: "none", stroke: STONE, "stroke-width": 2.5 }, gM);
+    const route = line(gM, "M586 446 Q620 366 664 410 Q704 450 730 384 Q742 356 766 366", { "stroke-width": 3, "stroke-dasharray": "0.03 0.018" });
+    const stops = [[586, 446], [664, 410], [766, 366]].map(([x, y]) => el("rect", { x: x - 7, y: y - 7, width: 14, height: 14, fill: MUSTARD, stroke: INK, "stroke-width": 2, transform: `rotate(45 ${x} ${y})` }, gM)); lab(gM, 640, 512, "AN ATLAS");
+    const gK = G(gB), keys = [];
+    [0, 1, 2, 3].forEach((r) => [...Array(12)].forEach((_, c) => { const key = c === [2, 7, 4, 10][r]; const e = el("rect", { x: 850 + c * 24, y: 346 + r * 34, width: 18, height: 22, rx: 2, fill: PAPER, stroke: key ? INK : LINE, "stroke-width": 2 }, gK); if (key) keys.push(e); })); lab(gK, 992, 512, "THE KEY CHAPTERS");
+    const tSearch = P("bible", 2, "You can search");
+    draws.push((t) => { if (!sc(gB, t, B2 - 0.1, tSearch + 0.25)) return;
+      draw(shelf, up(t, B2 - 0.1, 0.9)); const t0 = P("bible", 2, "There's a page") - 0.6;
+      spines.forEach((s, i) => { const k = up(t, t0 + i * 0.035, 0.4); op(s, k); s.setAttribute("transform", `translate(0 ${(-16 * (1 - k)).toFixed(1)})`); });
+      op(labBooks, up(t, t0 + 1.2, 0.4));
+      const tt = P("bible", 2, "a timeline"); pop(gT, t, tt - 0.25); draw(tBase, 1); draw(tFill, up(t, tt, 2.6)); tMarks.forEach((m, i) => op(m, up(t, tt + 0.3 + i * 0.4, 0.3)));
+      const ta = P("bible", 2, "an atlas"); pop(gM, t, ta - 0.25); draw(route, up(t, ta, 2.4)); stops.forEach((s, i) => op(s, up(t, ta + i * 0.9, 0.3)));
+      const tk = P("bible", 2, "and a guide"); pop(gK, t, tk - 0.25); keys.forEach((e, i) => e.setAttribute("fill", up(t, tk + 0.2 + i * 0.25, 0.3) > 0.5 ? MUSTARD : PAPER));
+    });
+    // 3c search the whole Bible
+    const gS = G(); el("rect", { x: 340, y: 220, width: 600, height: 76, rx: 10, fill: PAPER, stroke: INK, "stroke-width": 3.5 }, gS);
+    el("circle", { cx: 384, cy: 256, r: 12, fill: "none", stroke: INK, "stroke-width": 3 }, gS); el("line", { x1: 393, x2: 404, y1: 265, y2: 276, stroke: INK, "stroke-width": 3.5, "stroke-linecap": "round" }, gS);
+    const typed = ltxt(gS, "disp", 426, 270, "", 40), caret = el("rect", { x: 0, y: 238, width: 3, height: 40, fill: INK }, gS);
+    const res = [[0.18, 0.4], [0.5, 0.72], [0.08, 0.3], [0.56, 0.78]].map(([a, b], i) => { const y = 344 + i * 36, x0 = 360, x1 = 920 - (i % 2) * 90, g = G(gS);
+      el("line", { x1: x0, x2: mix(x0, x1, a) - 8, y1: y, y2: y, stroke: STONE, "stroke-width": 2.5, "stroke-linecap": "round" }, g); el("line", { x1: mix(x0, x1, a), x2: mix(x0, x1, b), y1: y, y2: y, stroke: MUSTARD, "stroke-width": 5, "stroke-linecap": "round" }, g);
+      el("line", { x1: mix(x0, x1, b) + 8, x2: x1, y1: y, y2: y, stroke: STONE, "stroke-width": 2.5, "stroke-linecap": "round" }, g); return g; });
+    lab(gS, 640, 520, "SEARCH THE WHOLE BIBLE");
+    draws.push((t) => { if (!sc(gS, t, tSearch - 0.15, B3 - 0.05)) return;
+      const k = clamp((t - tSearch - 0.5) / 1.5); type(typed, "living water", k); set(caret, { x: (430 + typed.getComputedTextLength()).toFixed(1) }); op(caret, Math.sin(t * 6) > -0.3 ? 1 : 0.15);
+      res.forEach((r, i) => pop(r, t, tSearch + 2.1 + i * 0.25, 0.35, 8));
+    });
+    // 3d one method; a guided walk in seven steps
+    const gW = G(), gGuide = G(gW); card(gGuide, 150, 240, 190, 210); lab(gGuide, 245, 272, "HOW TO STUDY", 12);
+    const gR = rows(gGuide, 172, 318, 318, 5, 24), one = line(gGuide, "M172 292 H318", { stroke: MUSTARD, "stroke-width": 4 }), labOne = lab(gW, 245, 486, "ONE METHOD");
+    const padX = (i) => 470 + i * 104, padY = (i) => 448 - i * 22;
+    const pads = [...Array(7)].map((_, i) => { const g = G(gW); const r = el("rect", { x: padX(i) - 36, y: padY(i), width: 72, height: 14, rx: 7, fill: WARM, stroke: INK, "stroke-width": 2.5 }, g); lab(g, padX(i), padY(i) + 40, String(i + 1), 13); return { g, r }; });
+    const walker = dot(gW, 0, 0), labWalk = lab(gW, 800, 540, "A GUIDED WALK · SEVEN STEPS");
+    draws.push((t) => { if (!sc(gW, t, B3 - 0.2, B4 - 0.1)) return;
+      const tg = P("bible", 3, "A short guide"), tm = P("bible", 3, "one method"), tw = P("bible", 3, "and a guided walk");
+      pop(gGuide, t, B3 - 0.1); drawRows(gR, t, tg, 0.15); draw(one, up(t, tm - 0.1, 0.6)); op(labOne, up(t, tm, 0.4));
+      pads.forEach((p, i) => pop(p.g, t, tw - 0.4 + i * 0.12, 0.4, 10));
+      const k = clamp((t - tw - 0.6) / (E("bible", 3) - tw - 0.9)) * 6, i = Math.min(5, Math.floor(k)), f = ease(k - i), done = k >= 6;
+      set(walker, { cx: (done ? padX(6) : mix(padX(i), padX(i + 1), f)).toFixed(1), cy: ((done ? padY(6) : mix(padY(i), padY(i + 1), f) - 20 * Math.sin(Math.PI * f)) - 11).toFixed(1) }); op(walker, up(t, tw + 0.2, 0.4));
+      pads.forEach((p, j) => p.r.setAttribute("fill", j <= k + 0.02 && t > tw + 0.5 ? MUSTARD : WARM)); op(labWalk, up(t, tw + 0.2, 0.4));
+    });
+    // 3e the Bible in a year; memorize Scripture
+    const gY = G(), ring = [...Array(52)].map((_, i) => { const a = (-90 + i * 360 / 52) * Math.PI / 180; return el("line", { x1: 380 + 92 * Math.cos(a), y1: 340 + 92 * Math.sin(a), x2: 380 + 124 * Math.cos(a), y2: 340 + 124 * Math.sin(a), "stroke-linecap": "round" }, gY); });
+    lab(gY, 380, 520, "THE BIBLE IN A YEAR");
+    const gMem = G(gY); card(gMem, 700, 236, 380, 210); const words = []; let wx = 730, wy = 284;
+    [70, 44, 96, 58, 30, 84, 52, 104, 40, 66, 90, 48, 76].forEach((w) => { if (wx + w > 1052) { wx = 730; wy += 40; } words.push(el("rect", { x: wx, y: wy, width: w, height: 12, rx: 6, fill: INK, stroke: LINE, "stroke-width": 1.5 }, gMem)); wx += w + 16; });
+    const labMem = lab(gY, 890, 520, "MEMORIZE SCRIPTURE");
+    draws.push((t) => { if (!sc(gY, t, B4 - 0.25, D0 - 0.3)) return;
+      const k = clamp((t - B4 - 0.2) / 2.4) * 52;
+      ring.forEach((r, i) => { const on = i < k; set(r, { stroke: on ? (i === Math.floor(k) - (k >= 52 ? 0 : 0) && i === Math.ceil(k) - 1 && k < 52 ? MUSTARD : INK) : LINE, "stroke-width": on ? 4 : 2.5 }); });
+      const tm = P("bible", 4, "and a tool"); pop(gMem, t, tm - 0.3); op(labMem, up(t, tm, 0.4));
+      const order = [3, 8, 1, 11, 5, 0, 9, 6, 12, 2]; words.forEach((w, i) => { const j = order.indexOf(i), f = j < 0 ? 0 : up(t, tm + 0.9 + j * 0.21, 0.35); w.setAttribute("fill-opacity", (1 - f).toFixed(2)); });
+    }); }
+
+  // ================= 4 doctrine (step 1) =================
+  { const D0 = S("doctrine", 0), D1 = S("doctrine", 1), D2 = S("doctrine", 2), H0 = S("history", 0);
+    // 4a doctrine cards rising from Scripture; its history; the creeds
+    const gA = G(), hist = line(gA, "M170 318 H740", { stroke: LINE, "stroke-width": 3 }), hTicks = [...Array(9)].map((_, i) => el("line", { x1: 190 + i * 66, x2: 190 + i * 66, y1: 310, y2: 326, stroke: STONE, "stroke-width": 2.5, "stroke-linecap": "round" }, gA)), labHist = lab(gA, 96, 323, "ITS HISTORY", 12);
+    const names = ["CREATION", "THE TRINITY", "JUSTIFICATION", "THE CHURCH"], cx = [150, 320, 490, 660];
+    const stems = cx.map((x) => line(gA, `M405 428 C405 360 ${x} 340 ${x} 262`, { stroke: LINE, "stroke-width": 2.5 }));
+    const bk = book(gA, 405, 428, 136, 92); rows(bk.g, 288, 388, 452, 3, 18).concat(rows(bk.g, 422, 522, 452, 3, 18)).forEach((r) => draw(r, 1));
+    const cards = names.map((n, i) => { const g = G(gA); card(g, cx[i] - 80, 200, 160, 62); lab(g, cx[i], 237, n, 12, { fill: INK }); return g; });
+    const labScr = lab(gA, 405, 556, "SET OUT FROM SCRIPTURE");
+    const gCr = G(gA), sheet = el("rect", { x: 870, y: 196, width: 250, fill: PAPER, stroke: INK, "stroke-width": 3 }, gCr), crT = lab(gCr, 995, 232, "THE CREEDS", 12), crR = rows(gCr, 896, 1094, 258, 10, 22);
+    el("rect", { x: 856, y: 184, width: 278, height: 14, rx: 7, fill: WARM, stroke: INK, "stroke-width": 3 }, gCr); const roll = el("rect", { x: 856, width: 278, height: 14, rx: 7, fill: WARM, stroke: INK, "stroke-width": 3 }, gCr);
+    draws.push((t) => { if (!sc(gA, t, D0 - 0.6, D1 - 0.05)) return;
+      const te = P("doctrine", 0, "Each doctrine"), th = P("doctrine", 0, "with its history"), tc = P("doctrine", 0, "and the creeds");
+      cards.forEach((c, i) => { const k = up(t, te - 0.2 + i * 0.45, 0.8); draw(stems[i], up(t, te - 0.4 + i * 0.45, 0.7)); op(c, clamp(k * 2)); c.setAttribute("transform", `translate(${((405 - cx[i]) * (1 - k)).toFixed(1)} ${(190 * (1 - k) + 2 * Math.sin(t * 1.4 + i)).toFixed(1)}) `); });
+      op(labScr, up(t, te + 0.4, 0.4)); draw(hist, up(t, th - 0.2, 1.0)); hTicks.forEach((k, i) => op(k, up(t, th + i * 0.09, 0.3))); op(labHist, up(t, th, 0.4));
+      const u = up(t, tc - 0.3, 1.4), h = 300 * u; op(gCr, up(t, tc - 0.4, 0.4)); set(sheet, { height: h.toFixed(1) }); set(roll, { y: (190 + h).toFixed(1) }); op(crT, up(t, tc + 0.1, 0.4));
+      crR.forEach((r, i) => draw(r, 258 + i * 22 < 196 + h - 12 ? up(t, tc + 0.1 + i * 0.1, 0.4) : 0));
+    });
+    // 4b where Christians differ: equal views on a level beam
+    const gB = G(), gBeam = G(gB);
+    el("path", { d: "M606 470 L640 412 L674 470 Z", fill: WARM, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, gB); el("line", { x1: 520, x2: 760, y1: 470, y2: 470, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, gB);
+    el("rect", { x: 340, y: 400, width: 600, height: 10, rx: 5, fill: INK }, gBeam);
+    const views = [["ONE VIEW", 440], ["ANOTHER", 640], ["ANOTHER", 840]].map(([s, x]) => { const g = G(gBeam), h = G(g); card(h, x - 70, 244, 140, 156); lab(h, x, 274, s, 12, { fill: INK }); const r = rows(h, x - 50, x + 50, 300, 4, 22); return { g, h, r, x }; });
+    lab(gB, 640, 520, "WHERE CHRISTIANS DIFFER");
+    draws.push((t) => { if (!sc(gB, t, D1 - 0.2, D2 - 0.05)) return;
+      gBeam.setAttribute("transform", `rotate(${(0.5 * Math.sin(t * 1.3)).toFixed(3)} 640 410)`);
+      const apart = up(t, P("doctrine", 1, "and doesn't"), 1.0);
+      views.forEach((v, i) => { const k = pop(v.h, t, D1 + 0.2 + i * 0.7, 0.5, -30); drawRows(v.r, t, D1 + 0.5 + i * 0.7, 0.12); v.g.setAttribute("transform", `translate(${((i - 1) * 16 * apart).toFixed(1)} 0)`); });
+    });
+    // 4c a glossary in plain terms; the traditions and where each came from
+    const gC = G(), gGl = G(gC); card(gGl, 110, 180, 330, 316); lab(gGl, 275, 214, "THEOLOGY GLOSSARY", 12);
+    const terms = [78, 56, 96, 64, 84, 50].map((w, i) => { const y = 250 + i * 40; return [line(gGl, `M136 ${y} h${w}`, { "stroke-width": 6 }), line(gGl, `M${150 + w} ${y} H${[410, 380, 414, 360, 400, 390][i]}`, { stroke: STONE, "stroke-width": 2.5 })]; });
+    const labGl = lab(gC, 275, 540, "IN PLAIN TERMS");
+    const gTr = G(gC), trunk = line(gTr, "M880 520 V440", { "stroke-width": 5 });
+    const NODE = { T: [880, 440], W: [850, 404], R: [900, 366], P: [1010, 338] };
+    const limbs = [["T", "W"], ["W", "R"], ["R", "P"]].map(([a, b]) => { const [x0, y0] = NODE[a], [x1, y1] = NODE[b]; return line(gTr, `M${x0} ${y0} C${x0} ${y0 - 20} ${x1 - (x1 - x0) * 0.5} ${y1 + 8} ${x1} ${y1}`, { "stroke-width": 3.5 }); });
+    const TIPS = [["ORTHODOX", "T"], ["CATHOLIC", "W"], ["LUTHERAN", "R"], ["REFORMED", "R"], ["ANGLICAN", "R"], ["BAPTIST", "P"], ["METHODIST", "P"], ["PENTECOSTAL", "P"]];
+    const tips = TIPS.map(([n, par], i) => { const x = 590 + 84 * i, y = 236, [px, py] = NODE[par]; const b = line(gTr, `M${px} ${py} C${px} ${py - 34} ${x} ${y + 60} ${x} ${y}`, { "stroke-width": 3 });
+      const l = lab(gTr, x, i % 2 ? y - 34 : y - 14, n, 13); const tick = el("rect", { x: x - 8, y: y + 6, width: 16, height: 4, rx: 2, fill: MUSTARD }, gTr); return { b, l, tick }; });
+    const labTr = lab(gC, 885, 556, "CHRISTIAN TRADITIONS · WHERE EACH CAME FROM", 13);
+    draws.push((t) => { if (!sc(gC, t, D2 - 0.2, H0 - 0.3)) return;
+      const tw = P("doctrine", 2, "And if you've"), tg = P("doctrine", 2, "there's a guide");
+      op(gGl, mix(1, 0.45, up(t, tw + 0.6, 0.8))); terms.forEach(([a, b], i) => { draw(a, up(t, D2 + 0.3 + i * 0.35, 0.3)); draw(b, up(t, D2 + 0.5 + i * 0.35, 0.5)); }); op(labGl, up(t, D2 + 1.6, 0.4) * mix(1, 0.45, up(t, tw + 0.6, 0.8)));
+      op(gTr, up(t, tw - 0.3, 0.4)); draw(trunk, up(t, tw - 0.2, 0.8)); limbs.forEach((l, i) => draw(l, up(t, tw + 0.6 + i * 0.7, 0.8)));
+      tips.forEach((p, i) => { const a = tw + 1.0 + i * 0.62; draw(p.b, up(t, a, 0.9)); op(p.l, up(t, a + 0.6, 0.4)); op(p.tick, up(t, a + 0.6, 0.4)); });
+      op(labTr, up(t, tg, 0.5));
+    }); }
+
+  // ================= 5 history (step 1): fourteen lessons from the apostles to today =================
+  { const H0 = S("history", 0), R0 = S("reasons", 0), HX = (i) => 160 + i * (960 / 13);
+    const g = G(), base = line(g, "M160 420 H1120", { stroke: LINE, "stroke-width": 3 }), fill = line(g, "M160 420 H1120", { stroke: MUSTARD, "stroke-width": 5 });
+    const ticks = [...Array(14)].map((_, i) => el("line", { x1: HX(i), x2: HX(i), y1: 411, y2: 429, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, g));
+    const lessons = [...Array(14)].map((_, i) => el("rect", { x: HX(i) - 11, y: i % 2 ? 342 : 352, width: 22, height: 28, rx: 2, fill: PAPER, stroke: INK, "stroke-width": 2.5 }, g));
+    const file = [...Array(25)].map((_, i) => el("circle", { cx: 1082 - i * 37, cy: 404, r: 5, fill: STONE }, g)); const you = dot(g, 1120, 399);
+    const lA = lab(g, 160, 466, "THE APOSTLES"), lT = lab(g, 1120, 466, "TODAY"), l14 = lab(g, 480, 290, "FOURTEEN LESSONS", 16);
+    const gCo = G(g); [2, 3, 5].forEach((i) => { const x = HX(i); el("rect", { x: x - 17, y: 456, width: 34, height: 5, rx: 2.5, fill: INK }, gCo); [-12, -4, 4, 12].forEach((d) => el("circle", { cx: x + d, cy: 449, r: 3, fill: INK }, gCo)); }); lab(gCo, HX(3.4), 500, "THE COUNCILS", 13);
+    const gWr = G(g), wrong = [7, 9].map((i) => line(gWr, `M${HX(i)} 420 q34 4 46 42 m-9 0 h18`, { stroke: STONE, "stroke-width": 3 })); lab(gWr, HX(8.4), 500, "THE WRONG TURNS", 13);
+    const gPr = G(g); dot(gPr, HX(11.5), 215); el("rect", { x: HX(11.5) - 20, y: 228, width: 40, height: 4, rx: 2, fill: MUSTARD }, gPr); const lPr = lab(gPr, HX(11.5), 262, "PEOPLE WHO PAID A PRICE", 12);
+    draws.push((t) => { if (!sc(g, t, H0 - 0.6, R0 - 0.45)) return;
+      const tc = P("history", 0, "A course"), ta = P("history", 0, "from the apostles"), tco = P("history", 0, "the councils"), tw = P("history", 0, "the wrong turns"), tp = P("history", 0, "and the people");
+      draw(base, up(t, H0 - 0.2, 1.0)); op(you, up(t, H0 - 0.1, 0.4)); file.forEach((d, i) => op(d, up(t, H0 + 0.3 + i * 0.06, 0.3) * 0.8)); you.setAttribute("cy", (399 - 1.5 * Math.sin(t * 2)).toFixed(1));
+      const hk = clamp((t - tc) / (tco - tc - 0.2)); draw(fill, hk); op(l14, up(t, tc, 0.5));
+      lessons.forEach((l, i) => { const a = clamp((hk * 13 - i + 0.6) / 0.6); op(l, a); l.setAttribute("transform", `translate(0 ${(14 * (1 - a)).toFixed(1)})`); });
+      op(lA, up(t, ta - 0.4, 0.4)); op(lT, up(t, ta + 0.6, 0.4));
+      pop(gCo, t, tco - 0.1, 0.5, -8); op(gWr, up(t, tw - 0.2, 0.3)); wrong.forEach((w, i) => draw(w, up(t, tw - 0.1 + i * 0.3, 0.7)));
+      op(gPr, up(t, tp, 0.8)); op(lPr, up(t, tp + 0.9, 0.5));
+    }); }
+
+  // ================= 6 reasons (step 2) =================
+  { const Q1 = S("reasons", 1), Q2 = S("reasons", 2), Q3 = S("reasons", 3), Q4 = S("reasons", 4), L0 = S("live", 0);
+    // 6b four questions
+    const gA = G();
+    const qs = [["Does God exist?", "Does God", 420, 250], ["Did Jesus rise?", "Did Jesus", 860, 250], ["Can the Bible be trusted?", "Can the Bible", 420, 390], ["Why is there so much suffering?", "Why is there", 860, 390]].map(([s, ph, x, y]) => { const g = G(gA), h = G(g);
+      card(h, -212, -50, 424, 100, { rx: 4 }); txt(h, "disp", 0, 10, s, 29); return { g, h, x, y, at: P("reasons", 1, ph) }; });
+    draws.push((t) => { if (!sc(gA, t, Q1 - 0.3, Q2 - 0.05)) return;
+      qs.forEach((q, i) => { move(q.g, q.x, q.y + 3 * Math.sin(t * 1.5 + i * 1.4)); pop(q.h, t, q.at - 0.15, 0.5, 18); }); });
+    // 6c the balance: objection, what is true in it, the evidence, and an open pan
+    const gB = G(), gBal = G(gB), X0 = 400, PY = 250, HALF = 190;
+    el("path", { d: `M${X0 - 50} 470 L${X0 - 30} 446 H${X0 + 30} L${X0 + 50} 470 Z`, fill: WARM, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, gBal);
+    el("line", { x1: X0, x2: X0, y1: 446, y2: PY + 6, stroke: INK, "stroke-width": 4, "stroke-linecap": "round" }, gBal); el("path", { d: `M${X0 - 12} ${PY} L${X0} ${PY - 16} L${X0 + 12} ${PY} Z`, fill: INK }, gBal);
+    const beam = el("line", { stroke: INK, "stroke-width": 5, "stroke-linecap": "round" }, gBal);
+    const pans = [0, 1].map(() => { const g = G(gBal); el("path", { d: "M0 0 L-46 110 M0 0 L46 110", stroke: STONE, "stroke-width": 2, fill: "none" }, g); el("path", { d: "M-64 110 H64 L52 124 H-52 Z", fill: WARM, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, g); return g; });
+    const weight = G(pans[0]); el("rect", { x: -40, y: 46, width: 80, height: 64, rx: 3, fill: INK }, weight); const truth = el("rect", { x: -28, y: 72, width: 26, height: 26, rx: 2, fill: MUSTARD, stroke: PAPER, "stroke-width": 2 }, weight);
+    const evid = [[-50, 86], [-16, 86], [18, 86], [-34, 62], [0, 62], [-17, 38]].map(([x, y]) => el("rect", { x, y, width: 30, height: 22, rx: 2, fill: PAPER, stroke: INK, "stroke-width": 2.5 }, pans[1]));
+    const lObj = lab(gB, 232, 545, "THE OBJECTION AT ITS STRONGEST", 13), lTrue = lab(gB, 232, 567, "WHAT IS TRUE IN IT", 13), lEv = lab(gB, 590, 545, "THE EVIDENCE", 13);
+    const gOpen = G(gB); el("path", { d: "M726 444 H854 L842 458 H738 Z", fill: "none", stroke: INK, "stroke-width": 3, "stroke-linejoin": "round", "stroke-dasharray": "7 6" }, gOpen); el("path", { d: "M790 458 V480 M762 480 H818", stroke: INK, "stroke-width": 3, "stroke-linecap": "round", fill: "none" }, gOpen);
+    lab(gOpen, 790, 514, "WHAT REMAINS", 13); lab(gOpen, 790, 534, "UNRESOLVED", 13);
+    const gSrc = G(gB); card(gSrc, 930, 206, 270, 250); lab(gSrc, 1065, 238, "SOURCES", 12); const sR = rows(gSrc, 990, 1176, 272, 5, 36);
+    const sT = [0, 1, 2, 3, 4].map((i) => line(gSrc, `M954 ${272 + i * 36} l6 7 l12 -15`, { stroke: MUSTARD, "stroke-width": 3.5 })), lSrc = lab(gB, 1065, 492, "NAMED, SO YOU CAN CHECK THEM", 12);
+    draws.push((t) => { if (!sc(gB, t, Q2 - 0.2, Q3 - 0.05)) return;
+      const to = P("reasons", 2, "the objection"), tt = P("reasons", 2, "what is true"), te = P("reasons", 2, "the evidence"), tr = P("reasons", 2, "and what remains"), ts = P("reasons", 2, "The sources");
+      const tip = up(t, to + 0.5, 0.7), back = up(t, te + 0.3, 1.3), sway = up(t, te + 1.2, 0.8);
+      const ang = (-11 * tip + 9 * back + 1.8 * Math.sin(t * 1.7) * sway) * Math.PI / 180;
+      const ends = [-1, 1].map((sg) => [X0 + sg * HALF * Math.cos(ang), PY + sg * HALF * Math.sin(ang)]);
+      set(beam, { x1: ends[0][0].toFixed(1), y1: ends[0][1].toFixed(1), x2: ends[1][0].toFixed(1), y2: ends[1][1].toFixed(1) }); pans.forEach((p, i) => move(p, ends[i][0], ends[i][1]));
+      const wd = up(t, to + 0.3, 0.5); op(weight, wd); weight.setAttribute("transform", `translate(0 ${(-60 * (1 - wd)).toFixed(1)})`); op(truth, up(t, tt, 0.5) * (0.85 + 0.15 * Math.sin(t * 2.5)));
+      evid.forEach((e, i) => { const k = up(t, te + i * 0.2, 0.4); op(e, k); e.setAttribute("transform", `translate(0 ${(-40 * (1 - k)).toFixed(1)})`); });
+      op(lObj, up(t, to + 0.5, 0.4)); op(lTrue, up(t, tt, 0.4)); op(lEv, up(t, te + 0.2, 0.4)); pop(gOpen, t, tr - 0.1, 0.6, 10);
+      pop(gSrc, t, ts - 0.4, 0.5); drawRows(sR, t, ts, 0.3, 0.4); sT.forEach((k, i) => draw(k, up(t, ts + 0.3 + i * 0.33, 0.3))); op(lSrc, up(t, ts + 0.6, 0.4));
+    });
+    // 6d one-minute answers; argue the case from both sides
+    const gC = G(), gPh = G(gC); el("rect", { x: 250, y: 168, width: 184, height: 326, rx: 22, fill: PAPER, stroke: INK, "stroke-width": 3 }, gPh); el("rect", { x: 264, y: 198, width: 156, height: 266, rx: 3, fill: WARM, stroke: LINE, "stroke-width": 2 }, gPh);
+    el("rect", { x: 322, y: 180, width: 40, height: 5, rx: 2.5, fill: INK }, gPh); el("path", { d: "M326 290 L364 312 L326 334 Z", fill: MUSTARD, stroke: INK, "stroke-width": 2.5, "stroke-linejoin": "round" }, gPh);
+    txt(gPh, "disp", 342, 412, "1:00", 34); el("rect", { x: 280, y: 436, width: 124, height: 5, rx: 2.5, fill: LINE }, gPh); const prog = el("rect", { x: 280, y: 436, height: 5, rx: 2.5, fill: INK }, gPh); lab(gPh, 342, 536, "ONE-MINUTE ANSWERS");
+    const gTb = G(gC); el("rect", { x: 620, y: 400, width: 460, height: 14, rx: 4, fill: WARM, stroke: INK, "stroke-width": 3 }, gTb); el("path", { d: "M654 414 V470 M1046 414 V470", stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, gTb);
+    el("line", { x1: 850, x2: 850, y1: 270, y2: 398, stroke: LINE, "stroke-width": 2.5, "stroke-dasharray": "5 8", "stroke-linecap": "round" }, gTb); el("line", { x1: 560, x2: 1140, y1: 470, y2: 470, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, gTb);
+    const slips = [0, 1].map((sd) => [0, 1, 2].map((i) => { const x = sd ? 890 + i * 8 : 690 + i * 8; return el("rect", { x, y: 384 - i * 26, width: 110, height: 22, rx: 2, fill: PAPER, stroke: INK, "stroke-width": 2.5 }, gTb); }));
+    const lS1 = lab(gTb, 750, 298, "ONE SIDE", 13), lS2 = lab(gTb, 950, 298, "THE OTHER", 13); const arguer = dot(gTb, 590, 459); lab(gTb, 850, 520, "ARGUE THE CASE FROM BOTH SIDES");
+    draws.push((t) => { if (!sc(gC, t, Q3 - 0.2, Q4 - 0.05)) return;
+      pop(gPh, t, Q3 - 0.1); set(prog, { width: (124 * clamp((t - Q3 - 0.8) / 5.2)).toFixed(1) });
+      const ta = P("reasons", 3, "and tools"); pop(gTb, t, ta - 0.4);
+      slips.forEach((s, sd) => s.forEach((e, i) => op(e, up(t, ta + (sd ? 1.5 : 0.1) + i * 0.25, 0.3)))); op(lS1, up(t, ta + 0.2, 0.4)); op(lS2, up(t, ta + 1.5, 0.4));
+      const w = up(t, ta + 0.9, 1.5); set(arguer, { cx: mix(590, 1110, w).toFixed(1), cy: (459 - hop(t, w > 0.02 && w < 0.98)).toFixed(1) });
+    });
+    // 6e a room made for you: one dot, an open chair
+    const gD = G(), room = line(gD, "M400 360 V200 H900 V480 H330", { "stroke-width": 3.5 });
+    const dr = door(gD, 356, 368, 44, 112); el("rect", { x: 560, y: 250, width: 130, height: 86, fill: WARM, stroke: INK, "stroke-width": 3 }, gD); el("path", { d: "M625 250 V336 M560 293 H690", stroke: INK, "stroke-width": 2.5 }, gD);
+    const chair = line(gD, "M800 480 V436 H754 V480 M800 436 V384", { "stroke-width": 4 });
+    const guest = dot(gD, 0, 469), gq = txt(gD, "disp", 0, 0, "?", 46, { fill: STONE }); lab(gD, 640, 528, "FOR SKEPTICS");
+    draws.push((t) => { if (!sc(gD, t, Q4 - 0.2, L0 - 0.4, 640, 380)) return;
+      draw(room, up(t, Q4 - 0.2, 1.2)); openDoor(dr, up(t, Q4, 0.7), 0.25); draw(chair, up(t, Q4 + 0.9, 0.9));
+      const w = up(t, Q4 + 0.8, 2.2), x = mix(300, 640, w); set(guest, { cx: x.toFixed(1), cy: (469 - hop(t, w > 0.02 && w < 0.98)).toFixed(1) }); op(guest, up(t, Q4 + 0.6, 0.4));
+      set(gq, { x: x.toFixed(1), y: (432 + 2 * Math.sin(t * 1.8)).toFixed(1) }); op(gq, up(t, Q4 + 0.8, 0.5));
+    }); }
+
+  // ================= 7 live (step 3) =================
+  { const L1 = S("live", 1), L2 = S("live", 2), L3 = S("live", 3), A0 = S("academy", 0);
+    // 7b a week with Tuesday marked; six kinds of help; study guides and eight-week plans
+    const gA = G(), gWk = G(gA), days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map((d, i) => { const x = 240 + i * 116, g = G(gWk); el("rect", { x, y: 160, width: 104, height: 56, rx: 3, fill: PAPER, stroke: i === 2 ? INK : LINE, "stroke-width": i === 2 ? 3 : 2.5 }, g); lab(g, x + 52, 195, d, 13); return g; });
+    const tue = el("rect", { x: 472 + 52, y: 162, width: 50, height: 52, fill: MUSTARD }, gWk), tueBar = el("rect", { x: 472, y: 224, width: 104, height: 4, rx: 2, fill: MUSTARD }, gWk); days[2].insertBefore(tue, days[2].lastChild);
+    const gPi = G(gA), PX = (i) => 190 + i * 180, sk = (g, d, o) => line(g, d, { "stroke-width": 3, ...(o || {}) });
+    const pic = ["PRAYER", "REST", "WORRY", "WORK", "MARRIAGE", "PARENTING"].map((n, i) => { const g = G(gPi); g.setAttribute("transform", `translate(${PX(i)} 330)`); const h = G(g); lab(h, 0, 84, n, 13); return { g, h, parts: [] }; });
+    { let h = pic[0].h; sk(h, "M-34 32 H34").setAttribute("stroke-dashoffset", 0); dot(h, 0, 21, 9); pic[0].parts = [-4, -22, -40].map((y) => sk(h, `M0 ${y} v-10`, { stroke: STONE }));
+      h = pic[1].h; sk(h, "M-44 32 H44 M-44 32 V4 M-8 20 H44").setAttribute("stroke-dashoffset", 0); dot(h, -26, 19, 9);
+      h = pic[2].h; sk(h, "M-34 32 H34").setAttribute("stroke-dashoffset", 0); dot(h, 0, 21, 9); pic[2].parts = [el("path", { d: "M-22 -16 q10 -22 20 -4 q8 16 -6 10 q-14 -8 4 -18 q16 -6 14 10 q-2 12 12 2", fill: "none", stroke: STONE, "stroke-width": 2.5, "stroke-linecap": "round" }, h), sk(h, "M-24 -14 H24", { stroke: STONE, "stroke-width": 2.5 })];
+      h = pic[3].h; sk(h, "M-50 32 H44 M-14 32 V10 M34 32 V10").setAttribute("stroke-dashoffset", 0); el("rect", { x: -22, y: 2, width: 64, height: 8, rx: 2, fill: WARM, stroke: INK, "stroke-width": 2.5 }, h); el("rect", { x: -2, y: -18, width: 24, height: 20, fill: MUTED, stroke: INK, "stroke-width": 2.5 }, h); dot(h, -40, 21, 9);
+      h = pic[4].h; pic[4].parts = [sk(h, "M-46 -4 C-20 -4 -16 14 6 14"), sk(h, "M-46 32 C-20 32 -16 14 6 14"), sk(h, "M6 14 H46", { "stroke-width": 4.5 })];
+      h = pic[5].h; sk(h, "M-36 32 H36").setAttribute("stroke-dashoffset", 0); dot(h, -12, 21, 10); dot(h, 14, 26, 5.5); }
+    const gPl = G(gA), gBkl = G(gPl); card(gBkl, 250, 470, 60, 78, { "stroke-width": 2.5 }); el("line", { x1: 262, x2: 262, y1: 470, y2: 548, stroke: LINE, "stroke-width": 2 }, gBkl); rows(gBkl, 272, 300, 492, 4, 12, { "stroke-width": 2 }).forEach((r) => draw(r, 1)); lab(gBkl, 392, 514, "STUDY GUIDES", 13);
+    const gW8 = G(gPl), w8 = [...Array(8)].map((_, i) => el("rect", { x: 530 + i * 46, y: 490, width: 38, height: 38, rx: 3, fill: PAPER, stroke: INK, "stroke-width": 2.5 }, gW8)); lab(gW8, 1010, 514, "EIGHT-WEEK PLANS", 13);
+    draws.push((t) => { if (!sc(gA, t, L1 - 0.2, L2 - 0.05)) return;
+      const tT = P("live", 1, "Tuesday"), tS = P("live", 1, "with study guides"), tE = P("live", 1, "eight-week");
+      days.forEach((d, i) => pop(d, t, L1 - 0.1 + i * 0.1, 0.4, 10)); op(tue, up(t, tT, 0.6) * (0.32 + 0.06 * Math.sin(t * 2.2))); op(tueBar, up(t, tT, 0.6));
+      op(gWk, mix(1, 0.45, up(t, P("live", 1, "prayer") - 0.2, 0.8)));
+      pic.forEach((p, i) => { const a = P("live", 1, ["prayer", "rest", "worry", "work", "marriage", "parenting"][i]); pop(p.h, t, a - 0.15, 0.5, 14);
+        if (i === 0) p.parts.forEach((l, j) => { const u = ((t - a) * 0.6 + j * 0.33) % 1; draw(l, 1); op(l, t > a ? Math.sin(Math.PI * clamp(u)) : 0); });
+        if (i === 2) { const u = up(t, a + 1.0, 1.4); op(p.parts[0], 1 - u); draw(p.parts[1], u); }
+        if (i === 4) { draw(p.parts[0], up(t, a, 0.6)); draw(p.parts[1], up(t, a, 0.6)); draw(p.parts[2], up(t, a + 0.5, 0.5)); } });
+      op(gPi, mix(1, 0.5, up(t, tS - 0.1, 0.8)));
+      pop(gBkl, t, tS - 0.1); pop(gW8, t, tE - 0.3); w8.forEach((w, i) => w.setAttribute("fill", t > tE + 0.2 + i * 0.3 ? (t > tE + 0.5 + i * 0.3 ? MUTED : MUSTARD) : PAPER));
+    });
+    // 7c what the Bible says, by subject; a self-check with no grade
+    const gB = G(), gIx = G(gB); card(gIx, 190, 180, 370, 300); lab(gIx, 375, 212, "WHAT THE BIBLE SAYS, BY SUBJECT", 13);
+    const ix = [60, 84, 48, 72, 96, 56].map((w, i) => { const y = 250 + i * 38; return [line(gIx, `M216 ${y} h${w}`, { "stroke-width": 5 }), line(gIx, `M${334} ${y} h46 m12 0 h46 m12 0 h${[46, 20, 46, 34, 10, 46][i]}`, { stroke: STONE, "stroke-width": 2.5 })]; });
+    const ixHi = el("rect", { x: 202, y: 313, width: 5, height: 26, rx: 2.5, fill: MUSTARD }, gIx);
+    const gCk = G(gB); card(gCk, 720, 180, 370, 300); lab(gCk, 905, 212, "A SHORT SELF-CHECK", 13);
+    const ck = [0, 1, 2].map((i) => { const y = 244 + i * 60; const q = line(gCk, `M748 ${y} H${[1040, 1000, 1060][i]}`, { stroke: STONE, "stroke-width": 2.5 }); const cells = [...Array(5)].map((_, c) => el("rect", { x: 748 + c * 30, y: y + 14, width: 18, height: 18, rx: 2, fill: PAPER, stroke: INK, "stroke-width": 2 }, gCk)); return { q, cells, pick: [3, 1, 2][i] }; });
+    const noGrade = el("rect", { x: 980, y: 424, width: 84, height: 38, rx: 3, fill: "none", stroke: LINE, "stroke-width": 2.5, "stroke-dasharray": "6 6" }, gCk), lNo = lab(gB, 905, 520, "NONE OF THEM GRADES YOU");
+    draws.push((t) => { if (!sc(gB, t, L2 - 0.2, L3 - 0.05)) return;
+      pop(gIx, t, L2 - 0.1); ix.forEach(([a, b], i) => { draw(a, up(t, L2 + 0.3 + i * 0.22, 0.3)); draw(b, up(t, L2 + 0.45 + i * 0.22, 0.5)); }); op(ixHi, up(t, L2 + 1.8, 0.4));
+      const tc = P("live", 2, "and take"), tn = P("live", 2, "None"); pop(gCk, t, tc - 0.3);
+      ck.forEach((r, i) => { draw(r.q, up(t, tc + 0.1 + i * 0.5, 0.4)); r.cells.forEach((c, j) => { op(c, up(t, tc + 0.3 + i * 0.5 + j * 0.04, 0.3)); c.setAttribute("fill", j === r.pick && t > tc + 0.8 + i * 0.5 ? INK : PAPER); }); });
+      op(noGrade, up(t, tn - 0.2, 0.5)); noGrade.setAttribute("stroke-dashoffset", (t * 6).toFixed(1)); op(lNo, up(t, tn, 0.4));
+    });
+    // 7d families: a lit window, a devotion for every week, read talk do pray, a catechism, a map
+    const gC = G(), gHouse = G(gC); card(gHouse, 110, 340, 230, 140); const roof = line(gHouse, "M92 344 L225 246 L358 344", { "stroke-width": 3.5 });
+    el("rect", { x: 150, y: 368, width: 150, height: 84, fill: WARM, stroke: INK, "stroke-width": 3 }, gHouse); const winLight = el("rect", { x: 152, y: 370, width: 146, height: 80, fill: MUSTARD }, gHouse);
+    el("line", { x1: 164, x2: 286, y1: 438, y2: 438, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, gHouse); const fam = [180, 208, 240, 268].map((x) => dot(gHouse, x, 426, 7));
+    const gCal = G(gC); lab(gCal, 784, 172, "A DEVOTION FOR EVERY WEEK OF THE YEAR", 13);
+    const weeks = [...Array(52)].map((_, i) => el("rect", { x: 420 + (i % 26) * 28, y: 190 + Math.floor(i / 26) * 26, width: 20, height: 18, rx: 2, fill: PAPER, stroke: LINE, "stroke-width": 2 }, gCal)); const NOW = 47, lNow = lab(gCal, 430 + (NOW % 26) * 28, 258, "TONIGHT", 12);
+    const four = ["Read", "Talk", "Do", "Pray"].map((s, i) => txt(gC, "disp", 560 + i * 150, 318, s, 38));
+    const gCat = G(gC); card(gCat, 430, 350, 220, 150); lab(gCat, 540, 382, "CATECHISM", 13); const catR = [0, 1, 2, 3].map((i) => line(gCat, `M${i % 2 ? 462 : 450} ${410 + i * 22} H${[610, 590, 620, 570][i]}`, { stroke: i % 2 ? STONE : INK, "stroke-width": 2.5 }));
+    const gMap = G(gC); el("rect", { x: 690, y: 350, width: 460, height: 150, rx: 3, fill: WARM, stroke: INK, "stroke-width": 3 }, gMap); el("path", { d: "M760 350 Q730 388 752 424 Q776 462 744 500", fill: "none", stroke: STONE, "stroke-width": 2.5 }, gMap);
+    const mRoute = line(gMap, "M790 470 Q840 370 900 430 Q960 490 1010 400 Q1050 340 1110 384", { "stroke-width": 3, "stroke-dasharray": "0.02 0.012" });
+    const mStops = [[790, 470], [900, 430], [1010, 400], [1110, 384]].map(([x, y]) => el("rect", { x: x - 7, y: y - 7, width: 14, height: 14, fill: MUSTARD, stroke: INK, "stroke-width": 2, transform: `rotate(45 ${x} ${y})` }, gMap)); const lMap = lab(gC, 920, 538, "AN ILLUSTRATED BIBLE MAP · AGES 7 TO 16", 13);
+    draws.push((t) => { if (!sc(gC, t, L3 - 0.2, A0 - 0.3)) return;
+      draw(roof, up(t, L3 - 0.1, 0.8)); op(winLight, up(t, L3 + 0.4, 0.7) * (0.28 + 0.05 * Math.sin(t * 2.1))); fam.forEach((d, i) => { op(d, up(t, L3 + 0.5 + i * 0.2, 0.3)); d.setAttribute("cy", (426 - 1.5 * Math.sin(t * 2 + i * 1.7)).toFixed(1)); });
+      const tw = P("live", 3, "there's a devotion"), tn = P("live", 3, "with one ready"); op(gCal, up(t, tw - 0.2, 0.5)); const wk = clamp((t - tw) / (tn - tw - 0.2)) * 52, now = up(t, tn, 0.4) > 0.5;
+      weeks.forEach((w, i) => set(w, { fill: i === NOW && now ? MUSTARD : i < wk ? MUTED : PAPER, stroke: i < wk ? INK : LINE })); op(lNow, up(t, tn + 0.1, 0.4));
+      four.forEach((f, i) => pop(f, t, P("live", 3, ["Read, talk", "talk,", "do,", "pray."][i]) - 0.1, 0.4, 10));
+      const tc = P("live", 3, "There's a catechism"), tm = P("live", 3, "and an illustrated"); pop(gCat, t, tc - 0.2, 0.5, 16); catR.forEach((r, i) => draw(r, up(t, tc + 0.2 + i * 0.2, 0.3)));
+      pop(gMap, t, tm - 0.3, 0.5, 16); draw(mRoute, up(t, tm, 3.0)); mStops.forEach((s, i) => op(s, up(t, tm + i * 0.8, 0.3))); op(lMap, up(t, tm + 0.4, 0.5));
+    }); }
+
+  // ================= 8 academy: a road of five rising levels, made of short sessions =================
+  { const A0 = S("academy", 0), A1 = S("academy", 1), A2 = S("academy", 2), F0 = S("films", 0);
+    const g = G(), nodes = []; let d = "M90 530", x = 90, y = 530;
+    for (let l = 0; l < 5; l++) { for (let s = 0; s < 3; s++) { nodes.push([x + 14, y]); d += " h28 v-12"; x += 28; y -= 12; } nodes.push([x + 30, y]); d += " h60"; x += 60; }
+    const road = line(g, d, { "stroke-width": 3.5 }); const lands = [...Array(5)].map((_, l) => el("rect", { x: 90 + l * 144 + 84 + 8, y: 530 - (l + 1) * 36 + 6, width: 44, height: 4, rx: 2, fill: MUSTARD }, g));
+    const climber = dot(g, 0, 0), lAc = lab(g, 250, 178, "THE ACADEMY", 17), lTen = lab(g, 470, 574, "SHORT SESSIONS · ABOUT 10 MINUTES", 13);
+    const paths = [["EXPLORING CHRISTIANITY", "exploring"], ["NEW TO FAITH", "new believers"], ["OLD TESTAMENT", "the Old"], ["NEW TESTAMENT", "the Old"], ["THEOLOGY", "theology"], ["TEENAGERS", "teenagers"], ["FAITH AT HOME", "faith at home"]].map(([s, ph], i) => ({ e: lab(g, 250, 214 + i * 25, s, 13), at: P("academy", 1, ph) + (i === 3 ? 0.8 : 0) }));
+    const gNames = G(g); paths.forEach((p) => gNames.appendChild(p.e));
+    const gDev = G(g); el("rect", { x: 890, y: 166, width: 250, height: 156, rx: 10, fill: PAPER, stroke: INK, "stroke-width": 3 }, gDev); el("rect", { x: 904, y: 180, width: 222, height: 128, rx: 3, fill: WARM, stroke: LINE, "stroke-width": 2 }, gDev);
+    el("path", { d: "M990 322 L980 344 H1050 L1040 322", fill: WARM, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, gDev); rows(gDev, 924, 1106, 206, 3, 20).forEach((r) => draw(r, 1));
+    el("rect", { x: 924, y: 280, width: 182, height: 6, rx: 3, fill: LINE }, gDev); const dProg = el("rect", { x: 924, y: 280, height: 6, rx: 3, fill: INK }, gDev), dMark = el("path", { d: "M-7 -22 H7 V2 L0 -5 L-7 2 Z", fill: MUSTARD, stroke: INK, "stroke-width": 2, "stroke-linejoin": "round" }, gDev);
+    const lDev = lab(g, 1015, 372, "KEPT ON YOUR OWN DEVICE", 12);
+    const gCert = G(g); card(gCert, 905, 398, 220, 112); el("rect", { x: 915, y: 408, width: 200, height: 92, fill: "none", stroke: LINE, "stroke-width": 2 }, gCert); txt(gCert, "ital", 1015, 444, "Certificate", 28);
+    [[955, 1075, 464], [975, 1055, 480]].forEach(([a, b, yy]) => el("line", { x1: a, x2: b, y1: yy, y2: yy, stroke: STONE, "stroke-width": 2.5, "stroke-linecap": "round" }, gCert));
+    const lCert = lab(g, 1010, 544, "UNACCREDITED · A RECORD OF YOUR OWN STUDY", 12);
+    draws.push((t) => { if (!sc(g, t, A0 - 0.6, F0 - 0.3)) return;
+      draw(road, up(t, A0 - 0.2, 3.0)); op(lAc, up(t, A0 + 1.2, 0.5)); const ts = P("academy", 0, "Its programs"); op(lTen, up(t, ts + 0.6, 0.5)); lands.forEach((l, i) => op(l, up(t, A0 + 0.6 + i * 0.5, 0.4)));
+      const k = clamp((t - A0 - 1.0) / (A2 - A0 - 0.6)) * (nodes.length - 1), i = Math.min(nodes.length - 2, Math.floor(k)), f = ease(k - i), end = k >= nodes.length - 1;
+      const [x0, y0] = nodes[i], [x1, y1] = nodes[i + 1]; set(climber, { cx: (end ? x1 : mix(x0, x1, f)).toFixed(1), cy: ((end ? y1 : mix(y0, y1, f) - 12 * Math.sin(Math.PI * f)) - 11).toFixed(1) }); op(climber, up(t, A0 + 0.8, 0.4));
+      paths.forEach((p) => { const a = up(t, p.at - 0.1, 0.5); op(p.e, a * 0.9); }); op(gNames, mix(1, 0.5, up(t, A2, 0.8)));
+      pop(gDev, t, A2 - 0.2); const pk = 0.2 + 0.42 * up(t, A2 + 0.2, 1.6); set(dProg, { width: (182 * pk).toFixed(1) }); move(dMark, 924 + 182 * pk, 276 + 1.5 * Math.sin(t * 2.2)); op(lDev, up(t, A2 + 0.6, 0.4));
+      const tf = P("academy", 2, "Finish"), tu = P("academy", 2, "It's unaccredited"); pop(gCert, t, tf + 0.3, 0.6, 18); op(lCert, up(t, tu - 0.1, 0.5));
+    }); }
+
+  // ================= 9 films: the library; every word underneath; nothing plays until pressed =================
+  { const F0 = S("films", 0), F1 = S("films", 1), R0 = S("reading", 0);
+    const gA = G(), gGrid = G(gA), frames = [];
+    for (let c = 0; c < 8; c++) for (let r = 0; r < 3; r++) { const g = G(gGrid), x = 170 + c * 118, y = 176 + r * 82;
+      el("rect", { x, y, width: 104, height: 64, rx: 3, fill: WARM, stroke: INK, "stroke-width": 2.5 }, g);
+      el("path", { d: `M${x + 10} ${y + 50} Q${x + 34} ${y + 26 + ((c * 7 + r * 3) % 5) * 3} ${x + 58} ${y + 44} T${x + 94} ${y + 40}`, fill: "none", stroke: STONE, "stroke-width": 2.5, "stroke-linecap": "round" }, g); frames.push({ g, c, r, x, y }); }
+    const star = frames.find((f) => f.c === 3 && f.r === 1); star.g.firstChild.setAttribute("stroke-width", 3.5);
+    const play = el("path", { d: `M${star.x + 42} ${star.y + 16} L${star.x + 68} ${star.y + 31} L${star.x + 42} ${star.y + 46} Z`, fill: MUSTARD, stroke: INK, "stroke-width": 2, "stroke-linejoin": "round" }, star.g), prog = el("rect", { x: star.x + 6, y: star.y + 56, height: 4, rx: 2, fill: INK }, star.g);
+    const lMore = lab(gA, 640, 452, "MORE THAN A HUNDRED SHORT FILMS");
+    const ser = [["THE BIBLE'S STORY", "the Bible's story"], ["EVERY KIND OF BOOK", "every kind"], ["WHAT CHRISTIANS BELIEVE", "what Christians"], ["HARD QUESTIONS", "hard questions"], ["CHURCH HISTORY", "and church history"]]; let sx = 96;
+    const series = ser.map(([s, ph]) => { const w = s.length * 10.6; const e = lab(gA, sx + w / 2, 512, s, 12); sx += w + 44; return { e, at: P("films", 0, ph) }; });
+    draws.push((t) => { if (!sc(gA, t, F0 - 0.6, F1 - 0.05)) return;
+      gGrid.setAttribute("transform", `translate(${(-14 * clamp((t - F0) / 11)).toFixed(1)} 0)`);
+      const tl = P("films", 0, "The film library"); frames.forEach((f) => { const a = up(t, F0 - 0.2 + (f.c + f.r) * 0.1, 0.4); op(f.g, a); });
+      op(play, up(t, tl + 0.8, 0.4)); set(prog, { width: (92 * clamp((t - tl - 1.0) / 7.5)).toFixed(1) }); op(lMore, up(t, tl + 0.5, 0.5));
+      series.forEach((s) => { const a = up(t, s.at - 0.1, 0.5); op(s.e, a); s.e.setAttribute("transform", `translate(${(-18 * clamp((t - s.at) / 6) + 14 * (1 - a)).toFixed(1)} 0)`); });
+    });
+    const gB = G(); el("rect", { x: 420, y: 160, width: 440, height: 248, rx: 4, fill: WARM, stroke: INK, "stroke-width": 3 }, gB);
+    el("path", { d: "M450 360 Q540 270 620 330 T830 300", fill: "none", stroke: STONE, "stroke-width": 3, "stroke-linecap": "round" }, gB); el("path", { d: "M616 250 L672 284 L616 318 Z", fill: MUSTARD, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, gB);
+    el("rect", { x: 440, y: 388, width: 400, height: 5, rx: 2.5, fill: LINE }, gB);
+    const hand = [0, 1, 2, 3].map((i) => line(gB, wavy(420, i === 3 ? 700 : 860, 446 + i * 26), { "stroke-width": 2.5 })), lWords = lab(gB, 250, 482, "EVERY WORD, UNDER THE FILM", 12);
+    const gCC = G(gB); el("rect", { x: 794, y: 346, width: 50, height: 30, rx: 5, fill: PAPER, stroke: INK, "stroke-width": 2.5 }, gCC); lab(gCC, 820, 367, "CC", 13, { fill: INK }); const lCC = lab(gB, 1040, 366, "CAPTIONS IF YOU WANT THEM", 12);
+    const lPress = lab(gB, 1040, 250, "NOTHING PLAYS", 12), lPress2 = lab(gB, 1040, 270, "UNTIL YOU PRESS IT", 12), ptr = pointer(gB);
+    draws.push((t) => { if (!sc(gB, t, F1 - 0.2, R0 - 0.3)) return;
+      hand.forEach((h, i) => draw(h, clamp((t - F1 - 0.3 - i * 0.5) / 0.6))); op(lWords, up(t, F1 + 0.6, 0.4));
+      const tc = P("films", 1, "with captions"), tn = P("films", 1, "Nothing plays"); pop(gCC, t, tc - 0.1, 0.4, 8); op(lCC, up(t, tc + 0.1, 0.4));
+      op(lPress, up(t, tn, 0.4)); op(lPress2, up(t, tn + 0.1, 0.4)); const pk = up(t, tn - 0.3, 1.0); op(ptr, pk); move(ptr, mix(900, 706, pk) + 4 * Math.sin(t * 1.4), mix(470, 318, pk) + 3 * Math.sin(t * 1.9));
+    }); }
+
+  // ================= 10 reading: a quill line; a shelf =================
+  { const R0 = S("reading", 0), U0 = S("use", 0);
+    const g = G(); card(g, 300, 180, 240, 250); const hand = [...Array(8)].map((_, i) => { const y = 216 + i * 26, x1 = i === 7 ? 430 : 514; return { p: line(g, wavy(326, x1, y), { "stroke-width": 2.5 }), y, x1 }; });
+    const quill = G(g); el("path", { d: "M0 0 L4 -12 Q30 -70 78 -112 Q58 -52 12 -8 Z", fill: WARM, stroke: INK, "stroke-width": 2.5, "stroke-linejoin": "round" }, quill); el("line", { x1: 2, x2: 60, y1: -4, y2: -90, stroke: INK, "stroke-width": 2 }, quill);
+    lab(g, 420, 472, "ESSAYS");
+    const shelf = line(g, "M700 430 H1010 M720 430 V450 M990 430 V450", { "stroke-width": 4 });
+    const spines = [[740, 44, 170, MUTED], [790, 52, 150, WARM], [848, 40, 186, STONE], [894, 48, 160, PAPER], [948, 36, 176, MUTED]].map(([x, w, h, fill]) => { const s = G(g); el("rect", { x, y: 430 - h, width: w, height: h, rx: 2, fill, stroke: INK, "stroke-width": 2.5 }, s); el("rect", { x: x + 6, y: 430 - h + 18, width: w - 12, height: 6, fill: fill === WARM ? MUSTARD : fill === PAPER ? STONE : PAPER }, s); return s; });
+    lab(g, 855, 472, "BOOKS");
+    const topics = [["FAITH", "faith,", 368], ["CULTURE", "culture", 486], ["FAMILY", "family", 608], ["THE CHURCH IN OUR TIME", "and the church", 818]].map(([s, ph, x]) => ({ e: lab(g, x, 536, s, 13), at: P("reading", 0, ph) }));
+    draws.push((t) => { if (!sc(g, t, R0 - 0.6, U0 - 0.3)) return;
+      const k = clamp((t - R0 + 0.1) / 5.6) * 8, i = Math.min(7, Math.floor(k)), f = k - i; hand.forEach((h, j) => draw(h.p, clamp(k - j)));
+      move(quill, k >= 8 ? hand[7].x1 : mix(326, hand[i].x1, f), hand[i].y + 2 * Math.sin(t * 14), 1, 3 * Math.sin(t * 7));
+      draw(shelf, up(t, R0, 0.7)); spines.forEach((s, j) => { const a = up(t, R0 + 0.8 + j * 0.45, 0.5); op(s, a); s.setAttribute("transform", `translate(0 ${(-40 * (1 - a)).toFixed(1)})`); });
+      topics.forEach((p) => op(p.e, up(t, p.at - 0.1, 0.4)));
+    }); }
+
+  // ================= 11 use: one box; the menu's doors; Start here; Find Help =================
+  { const U0 = S("use", 0), U1 = S("use", 1), U2 = S("use", 2), P0 = S("promise", 0);
+    const gA = G(), page = line(gA, "M200 150 H1080 V560 H200 Z M200 196 H1080", { "stroke-width": 3 });
+    [[230, 290], [860, 910], [930, 980], [1000, 1050]].forEach(([a, b]) => el("line", { x1: a, x2: b, y1: 174, y2: 174, stroke: LINE, "stroke-width": 3, "stroke-linecap": "round" }, gA));
+    [[470, 810, 246], [520, 760, 266]].forEach(([a, b, y]) => el("line", { x1: a, x2: b, y1: y, y2: y, stroke: LINE, "stroke-width": 3, "stroke-linecap": "round" }, gA));
+    const box = el("rect", { x: 330, y: 304, width: 620, height: 80, rx: 10, fill: PAPER, stroke: INK, "stroke-width": 3.5 }, gA);
+    const typed = ltxt(gA, "disp", 362, 358, "", 42), caret = el("rect", { x: 0, y: 322, width: 3, height: 44, fill: INK }, gA), boxLine = el("rect", { x: 330, y: 392, width: 620, height: 4, rx: 2, fill: MUSTARD }, gA);
+    const lBox = lab(gA, 640, 444, "ONE BOX"), lV = lab(gA, 640, 444, "A VERSE"), lQ = lab(gA, 640, 444, "OR A QUESTION IN YOUR OWN WORDS");
+    draws.push((t) => { if (!sc(gA, t, U0 - 0.6, U1 - 0.05)) return;
+      const tb = P("use", 0, "On the home page"), tv = P("use", 0, "Type a verse"), tq = P("use", 0, "or a question");
+      draw(page, up(t, U0 - 0.2, 1.4)); op(box, up(t, tb, 0.5)); op(boxLine, up(t, tb + 0.4, 0.5) * 0.9); set(boxLine, { width: (620 * up(t, tb + 0.4, 0.8)).toFixed(1) });
+      const verse = t < tq - 0.25; type(typed, verse ? "John 3:16" : "Is any of this true?", verse ? (t - tv - 0.5) / 1.1 : (t - tq - 0.05) / 1.5);
+      set(caret, { x: (366 + typed.getComputedTextLength()).toFixed(1) }); op(caret, t > tb + 0.3 && Math.sin(t * 6) > -0.3 ? 1 : 0);
+      op(lBox, span(t, tb + 0.3, tv, 0.3)); op(lV, span(t, tv + 0.1, tq - 0.2, 0.3)); op(lQ, up(t, tq, 0.3));
+    });
+    const gB = G(), gMenu = G(gB); [0, 1, 2].forEach((i) => el("line", { x1: 584, x2: 612, y1: 158 + i * 9, y2: 158 + i * 9, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, gMenu)); lab(gMenu, 656, 173, "MENU", 14);
+    const names = ["BIBLE", "HISTORY", "QUESTIONS", "FAMILY", "TOOLS", "ESSAYS", "ABOUT"];
+    const doors = names.map((n, i) => { const cx = 200 + i * (880 / 6), d = door(gB, cx - 36, 210, 72, 108); d.lab = lab(gB, cx, 348, n, 13); return d; });
+    const gSt = G(gB); el("rect", { x: 550, y: 376, width: 180, height: 40, rx: 20, fill: PAPER, stroke: INK, "stroke-width": 3 }, gSt); lab(gSt, 640, 402, "START HERE", 14, { fill: INK });
+    const ask = txt(gB, "ital", 640, 462, "Where are you?", 34);
+    const CHO = ["SKEPTICAL", "NEW, OR COMING BACK", "STEPPED BACK", "GOING DEEPER", "LEADING A FAMILY"]; let cx0 = 172;
+    const chips = CHO.map((s) => { const w = s.length * 10.4 + 30, g = G(gB); el("rect", { x: cx0, y: 490, width: w, height: 34, rx: 4, fill: PAPER, stroke: LINE, "stroke-width": 2.5 }, g); lab(g, cx0 + w / 2, 512, s, 12); const u = el("rect", { x: cx0 + 10, y: 529, width: w - 20, height: 3, rx: 1.5, fill: MUSTARD }, g); cx0 += w + 14; return { g, u }; });
+    draws.push((t) => { if (!sc(gB, t, U1 - 0.2, U2 - 0.05)) return;
+      const ts = P("use", 1, "If you're not sure"), ta = P("use", 1, "and it will ask");
+      doors.forEach((d, i) => { const a = up(t, U1 + 0.2 + i * 0.12, 0.45); op(d.g, a); op(d.lab, a); d.g.setAttribute("transform", `translate(0 ${(-18 * (1 - a)).toFixed(1)})`); openDoor(d, i === 0 ? up(t, U1 + 1.5, 0.7) : 0.1 * up(t, U1 + 0.6 + i * 0.12, 0.5), 0.3 + 0.04 * Math.sin(t * 2)); });
+      pop(gSt, t, ts + 0.5, 0.5, 10); pop(ask, t, ta - 0.2, 0.5, 8);
+      chips.forEach((c, i) => { pop(c.g, t, ta + 0.3 + i * 0.16, 0.4, 8); op(c.u, clamp(1.4 * Math.sin(Math.PI * clamp(((t - ta - 1.0) * 1.2 - i * 0.55) / 0.9)))); });
+    });
+    const gC = G(); el("clipPath", { id: "helpClip" }, gC).appendChild(el("rect", { x: 300, y: 202, width: 680, height: 336 }));
+    const scroll = G(gC); scroll.setAttribute("clip-path", "url(#helpClip)"); const sInner = G(scroll);
+    [...Array(26)].forEach((_, i) => { const y = 230 + i * 32, head = i % 6 === 0; el("line", { x1: 340, x2: head ? 600 : [940, 900, 930, 860, 920][i % 5], y1: y, y2: y, stroke: head ? INK : LINE, "stroke-width": head ? 5 : 3, "stroke-linecap": "round" }, sInner); });
+    const frameC = line(gC, "M300 150 H980 V540 H300 Z M300 200 H980", { "stroke-width": 3 }); el("line", { x1: 328, x2: 400, y1: 176, y2: 176, stroke: LINE, "stroke-width": 3, "stroke-linecap": "round" }, gC);
+    const help = G(gC); el("rect", { x: 812, y: 160, width: 148, height: 31, rx: 15.5, fill: PAPER, stroke: MUSTARD, "stroke-width": 3 }, help); lab(help, 886, 181, "FIND HELP", 13, { fill: INK });
+    const lHelp = lab(gC, 640, 572, "AT THE TOP OF EVERY PAGE");
+    draws.push((t) => { if (!sc(gC, t, U2 - 0.2, P0 - 0.3)) return;
+      draw(frameC, up(t, U2 - 0.2, 1.0)); sInner.setAttribute("transform", `translate(0 ${(-((t - U2) * 46) % 192 - 0).toFixed(1)})`); op(scroll, up(t, U2 + 0.2, 0.5));
+      op(help, up(t, U2 + 0.5, 0.5)); op(lHelp, up(t, P("use", 2, "Find Help") + 0.4, 0.5));
+    }); }
+
+  // ================= 12 promise: three things that are not here; what stays with you =================
+  { const P0 = S("promise", 0), C0 = S("close", 0);
+    const g = G(), X = [220, 500, 780, 1060], dash = { fill: "none", stroke: STONE, "stroke-width": 2.5, "stroke-dasharray": "6 6", "stroke-linejoin": "round" };
+    const item = (i, s, ph) => { const h = G(g); const l = lab(g, X[i], 446, s, 13); return { h, l, at: ph ? P("promise", 0, ph) : P0 - 0.3 }; };
+    const acc = item(0, "NO ACCOUNT"); el("rect", { x: 160, y: 250, width: 120, height: 140, rx: 4, ...dash }, acc.h); [286, 322].forEach((y) => el("rect", { x: 178, y, width: 84, height: 20, rx: 3, ...dash }, acc.h)); el("rect", { x: 196, y: 358, width: 48, height: 14, rx: 7, ...dash }, acc.h);
+    const pay = item(1, "NOTHING TO PAY TO READ", "and nothing"); el("path", { d: "M436 284 H530 L566 320 L530 356 H436 Z", ...dash }, pay.h); [310, 330].forEach((y, k) => el("line", { x1: 456, x2: k ? 496 : 516, y1: y, y2: y, ...dash }, pay.h));
+    const popu = item(2, "NO POP-UPS", "No pop-ups"); el("rect", { x: 712, y: 250, width: 136, height: 140, rx: 4, ...dash }, popu.h); el("rect", { x: 740, y: 290, width: 130, height: 84, rx: 4, ...dash, fill: BONE }, popu.h); el("path", { d: "M848 300 l10 10 m0 -10 l-10 10", ...dash, "stroke-dasharray": "none" }, popu.h);
+    const strikes = [[166, 384, 274, 256], [440, 362, 560, 278], [718, 384, 864, 256]].map(([a, b, c, d]) => line(g, `M${a} ${b} L${c} ${d}`, { "stroke-width": 4 }));
+    const dev = item(3, "STAYS ON YOUR OWN DEVICE", "What you study"); el("rect", { x: 990, y: 240, width: 140, height: 160, rx: 12, fill: PAPER, stroke: INK, "stroke-width": 3 }, dev.h); el("rect", { x: 1042, y: 250, width: 36, height: 5, rx: 2.5, fill: INK }, dev.h);
+    const dRows = rows(dev.h, 1010, 1086, 300, 4, 22), keep = el("path", { d: "M1096 262 H1116 V304 L1106 294 L1096 304 Z", fill: MUSTARD, stroke: INK, "stroke-width": 2.5, "stroke-linejoin": "round" }, dev.h);
+    const items = [acc, pay, popu, dev];
+    draws.push((t) => { if (!sc(g, t, P0 - 0.6, C0 - 0.4)) return;
+      items.forEach((it, i) => { pop(it.h, t, it.at - 0.2, 0.5, 12); op(it.l, up(t, it.at + 0.2, 0.4)); if (i < 3) { draw(strikes[i], up(t, it.at + 0.25, 0.5)); it.h.setAttribute("opacity", (up(t, it.at - 0.2, 0.5) * mix(1, 0.6, up(t, it.at + 0.5, 0.6))).toFixed(3)); } });
+      drawRows(dRows, t, dev.at + 0.1, 0.15); op(keep, up(t, dev.at + 0.6, 0.5)); keep.setAttribute("transform", `translate(0 ${(1.5 * Math.sin(t * 2.2)).toFixed(1)})`);
+    }); }
+
+  F.title(window.SCRIPT.title, 72);
+  F.endCard(SC.close.titleCard, END + 0.7);
+  // the closing line is long: set it on three rows, one sentence each (the engine only moves the text element, never rewrites it)
+  { const tc = SC.close.titleCard[0], cardT = [...document.querySelectorAll("text.disp")].find((e) => e.textContent === tc);
+    if (cardT) { const parts = tc.match(/[^.]+\./g).map((x) => x.trim()); cardT.textContent = ""; cardT.style.fontSize = "54px";
+      parts.forEach((x, i) => { const sp = el("tspan", { x: 640, dy: i ? 64 : -134 }, cardT); sp.textContent = x; }); } }
+  return (t) => { drawSteps(t); for (const d of draws) d(t); };
+});
+</script>
+</body></html>
