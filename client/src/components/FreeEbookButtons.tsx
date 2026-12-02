@@ -35,16 +35,16 @@ export function FreeEbookButtons({
   const main = `btn${tone}${sm}`;
   const quiet = `btn btn--quiet${tone}${sm}`;
   const giving = useGivingOpen();
-  const free = giving ? "" : " free";
   return (
     <div className="ebook-actions">
-      <a href={pdf} download className={main} aria-label={`Download ${title}${free}, as a PDF`}>
+      <a href={pdf} download className={main} aria-label={`${giving ? "Download" : "Download free"} PDF: ${title}`}>
         <Download size={18} strokeWidth={1.75} aria-hidden="true" />
-        <span>{giving ? "Download" : "Download free"}</span>
+        {/* The space is for the accessible text only (the button lays its parts out with a gap). */}
+        <span>{giving ? "Download" : "Download free"}</span>{" "}
         <span className="ebook-actions__fmt">PDF</span>
       </a>
       {epub && (
-        <a href={epub} download className={quiet} aria-label={`Download ${title}${free}, as an EPUB for e-readers`}>
+        <a href={epub} download className={quiet} aria-label={`Download EPUB: ${title}, for e-readers`}>
           <span>EPUB</span>
         </a>
       )}

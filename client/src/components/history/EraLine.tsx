@@ -29,6 +29,12 @@ import { AGE_SHORT, councilsOfAge, heresiesOfAge, lessonsOfAge, peopleOfAge } fr
 
 const EVENTS = 4;
 
+
+/** An age's button is named by the word it shows first, then the age in full (label in name). */
+function ageLabel(name: string, short: string | undefined, range: string): string {
+  return !short || name.toLowerCase().includes(short.toLowerCase()) ? `${name}, ${range}` : `${short}: ${name}, ${range}`;
+}
+
 export default function EraLine({
   eras,
   councils,
@@ -131,7 +137,7 @@ export default function EraLine({
                 className="hl-age"
                 aria-pressed={i === sel}
                 tabIndex={i === sel ? 0 : -1}
-                aria-label={`${e.name}, ${e.range}`}
+                aria-label={ageLabel(e.name, AGE_SHORT[e.id], e.range)}
                 onClick={() => choose(i)}
               >
                 <Roundel era={e.id} />

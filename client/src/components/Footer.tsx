@@ -94,6 +94,10 @@ export default function Footer() {
               .
             </p>
           )}
+          {/* A heading for the footer, heard and not seen, so the doors' own
+              headings follow a page's h1 in order (h1, h2, h3). Last in the
+              brand block, where it moves nothing the footer's rules place. */}
+          <h2 className="sr-only">Everything on LiveWell</h2>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: phone ? "1fr" : "repeat(auto-fit, minmax(min(140px, 100%), 1fr))", gap: phone ? 0 : "clamp(20px, 3vw, 32px)", marginBottom: "36px" }}>
           {DOORS.map((door) => {

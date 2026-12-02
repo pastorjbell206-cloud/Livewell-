@@ -24,6 +24,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent, type R
 import { Link } from "wouter";
 import { ArrowRight, ChevronDown, LifeBuoy } from "lucide-react";
 import Layout from "@/components/Layout";
+import { scrollBehavior } from "@/lib/motion";
 import { SEOMeta } from "@/components/SEOMeta";
 import Plate from "@/components/art/Plate";
 import PlateFrame from "@/components/art/PlateFrame";
@@ -221,7 +222,7 @@ function Atlas() {
       const i = DISCIPLINES.findIndex((d) => window.location.hash === `#atlas-${d.id}`);
       if (i >= 0) {
         setAt(i);
-        document.getElementById("explore")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+        document.getElementById("explore")?.scrollIntoView?.({ behavior: scrollBehavior(), block: "start" });
       }
     };
     fromHash();

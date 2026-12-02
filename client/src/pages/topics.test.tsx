@@ -157,7 +157,7 @@ describe("/topics/:slug", () => {
     renderAt("/topics/faith-politics-and-the-flag");
     const h1 = await screen.findByRole("heading", { level: 1, name: topic("faith-politics-and-the-flag").title });
     expect(h1).toBeTruthy();
-    const parts = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    const parts = screen.getAllByRole("heading", { level: 2 }).filter((h) => !h.closest("footer")).map((h) => h.textContent);
     expect(parts).toEqual([
       "Read this first",
       "What Scripture says, read in its world",
