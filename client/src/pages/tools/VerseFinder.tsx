@@ -226,7 +226,7 @@ export default function VerseFinder() {
       />
       <FoldedNote id="verse-finder" />
 
-      <InnerHead path="/tools/verse-finder" title="Bible Verse Finder" line={<>Select a topic and find Scripture for the season you are in. The line shown is the part that bears on the topic — tap any reference to read the whole passage in context. For the fuller treatment — the world a verse was written in and how the church has read it — see <Link href="/tools/wisdom-finder" >Wisdom for All of Life</Link>.</>} plate="book">
+      <InnerHead path="/tools/verse-finder" title="Bible Verse Finder" line={<>Select a topic and find Scripture for the season you are in. The line shown is the part that bears on the topic. Tap any reference to read the whole passage in context. For the fuller treatment, the world a verse was written in and how the church has read it, see <Link href="/tools/wisdom-finder" >Wisdom for All of Life</Link>.</>} plate="book">
         {favorites.length > 0 && (
           <p className="pg-head__lede">
             <Link href="/tools/saved" className="btn--text">

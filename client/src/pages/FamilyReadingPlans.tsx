@@ -15,6 +15,7 @@ import LoadFailed from "@/components/LoadFailed";
 import { RefText } from "@/components/VerseRef";
 import { fetchJson } from "@/lib/fetch-json";
 import { RemindMe } from "@/components/RemindMe";
+import AlsoIn from "@/components/art/AlsoIn";
 import { SAVE_FAILED } from "@/components/TakeItWithYou";
 import { localISODate } from "@/lib/familyYear";
 import { PLAN_TICKS_KEY, firstUnread, planDayOn, readPlanStarts, savePlanStarts, withPlanStart, withoutPlan, type PlanStarts } from "@/lib/familyPlans";
@@ -211,6 +212,9 @@ export default function FamilyReadingPlans() {
           )}
         </div>
       </section>
+
+      {/* The next step, from the catalogue: the rooms beside this one in Family. */}
+      <AlsoIn path="/family/reading-plans" />
     </Layout>
   );
 }
