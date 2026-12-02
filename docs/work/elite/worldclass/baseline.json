@@ -1,0 +1,2914 @@
+{
+ "measured": "2026-12-02, 17:45 to 18:45 UTC",
+ "site": "https://www.livewellbyjamesbell.co",
+ "tool": {
+  "browser": "Chromium (Playwright 1.63.0)",
+  "lighthouse": "13.6.0, default mobile settings, median of 3",
+  "axe": "axe-core 4.10.3, tags wcag2a/aa, wcag21a/aa, wcag22aa, best-practice, at 390x844 DPR 2"
+ },
+ "tasks": {
+  "phone": [
+   {
+    "task": "chapter",
+    "title": "Read a chapter with notes (John 3)",
+    "taps": 3,
+    "secondsToContent": 1.2,
+    "homeFirstContentMs": 95,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Type \"John 3\" in the home search and press Find",
+      "ms": 895,
+      "landedOn": "/study/bible/john/3",
+      "choicesInFirstScreen": 19,
+      "nextTapAt": {
+       "y": 648,
+       "h": 24,
+       "w": 26
+      }
+     },
+     {
+      "label": "Tap verse 3 to open its note",
+      "ms": 204,
+      "landedOn": "/study/bible/john/3",
+      "choicesInFirstScreen": 29,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "anxiety",
+    "title": "Find what the Bible says about anxiety",
+    "taps": 3,
+    "secondsToContent": 1.9,
+    "homeFirstContentMs": 84,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Type \"anxiety\" in the home search",
+      "ms": 918,
+      "landedOn": "/search?q=anxiety",
+      "choicesInFirstScreen": 12,
+      "nextTapAt": {
+       "y": 555,
+       "h": 129,
+       "w": 358
+      }
+     },
+     {
+      "label": "Tap \"Anxiety and Worry\" (What the Bible says)",
+      "ms": 910,
+      "landedOn": "/wisdom/anxiety",
+      "choicesInFirstScreen": 16,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "film",
+    "title": "Watch a film on a book (Mark)",
+    "taps": 6,
+    "secondsToContent": 2.5,
+    "homeFirstContentMs": 372,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Open the menu: Bible Tools",
+      "ms": 968,
+      "landedOn": "/",
+      "choicesInFirstScreen": 27,
+      "nextTapAt": {
+       "y": 536,
+       "h": 54,
+       "w": 320
+      }
+     },
+     {
+      "label": "Tap \"Bible films\"",
+      "ms": 507,
+      "landedOn": "/study/films",
+      "choicesInFirstScreen": 15,
+      "nextTapAt": {
+       "y": 348,
+       "h": 56,
+       "w": 358
+      }
+     },
+     {
+      "label": "Type \"Mark\" in the film search",
+      "ms": 64,
+      "landedOn": "/study/films",
+      "choicesInFirstScreen": 17,
+      "nextTapAt": {
+       "y": 737,
+       "h": 222,
+       "w": 171
+      }
+     },
+     {
+      "label": "Tap \"Mark: the story at a run\"",
+      "ms": 515,
+      "landedOn": "/study/explorer/watch/book-mark",
+      "choicesInFirstScreen": 6,
+      "nextTapAt": {
+       "y": 1742,
+       "h": 44,
+       "w": 91
+      }
+     },
+     {
+      "label": "Tap Play",
+      "ms": 64,
+      "landedOn": "/study/explorer/watch/book-mark",
+      "choicesInFirstScreen": 7,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "question",
+    "title": "Ask a hard question (\"Why does God allow suffering?\")",
+    "taps": 3,
+    "secondsToContent": 1.6,
+    "homeFirstContentMs": 114,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Type the question in the home search",
+      "ms": 998,
+      "landedOn": "/search?q=Why%20does%20God%20allow%20suffering%3F",
+      "choicesInFirstScreen": 12,
+      "nextTapAt": {
+       "y": 724,
+       "h": 153,
+       "w": 358
+      }
+     },
+     {
+      "label": "Tap the first answer",
+      "ms": 463,
+      "landedOn": "/answers/why-does-god-allow-natural-disasters",
+      "choicesInFirstScreen": 6,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "devotion",
+    "title": "Do tonight's family devotion",
+    "taps": 4,
+    "secondsToContent": 2.3,
+    "homeFirstContentMs": 88,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Open the menu: Families",
+      "ms": 926,
+      "landedOn": "/",
+      "choicesInFirstScreen": 28,
+      "nextTapAt": {
+       "y": 482,
+       "h": 54,
+       "w": 320
+      }
+     },
+     {
+      "label": "Tap \"Tonight's devotion\"",
+      "ms": 1227,
+      "landedOn": "/family/devotions/advent-2",
+      "choicesInFirstScreen": 8,
+      "nextTapAt": {
+       "y": 206,
+       "h": 48,
+       "w": 165
+      }
+     },
+     {
+      "label": "Tap \"Start at the table\"",
+      "ms": 47,
+      "landedOn": "/family/devotions/advent-2?mode=table",
+      "choicesInFirstScreen": 5,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "download",
+    "title": "Download a book (Believe)",
+    "taps": 6,
+    "secondsToContent": 2.6,
+    "homeFirstContentMs": 96,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Open the menu: Essays and books",
+      "ms": 934,
+      "landedOn": "/",
+      "choicesInFirstScreen": 28,
+      "nextTapAt": {
+       "y": 556,
+       "h": 54,
+       "w": 320
+      }
+     },
+     {
+      "label": "Tap \"Books\"",
+      "ms": 387,
+      "landedOn": "/books",
+      "choicesInFirstScreen": 6,
+      "nextTapAt": {
+       "y": 2463,
+       "h": 446,
+       "w": 356
+      }
+     },
+     {
+      "label": "Tap \"Believe\"",
+      "ms": 368,
+      "landedOn": "/books/believe",
+      "choicesInFirstScreen": 9,
+      "nextTapAt": {
+       "y": 737,
+       "h": 48,
+       "w": 178
+      }
+     },
+     {
+      "label": "Tap \"Download PDF\" (the suggested-gift sheet rises)",
+      "ms": 478,
+      "landedOn": "/books/believe",
+      "choicesInFirstScreen": 8,
+      "nextTapAt": {
+       "y": 623,
+       "h": 44,
+       "w": 189
+      }
+     },
+     {
+      "label": "Tap \"Download without giving\"",
+      "ms": 304,
+      "landedOn": "/books/believe",
+      "choicesInFirstScreen": 9,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "academy",
+    "title": "Start the Academy",
+    "taps": 5,
+    "secondsToContent": 2.4,
+    "homeFirstContentMs": 79,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Open the menu: Academy",
+      "ms": 949,
+      "landedOn": "/",
+      "choicesInFirstScreen": 28,
+      "nextTapAt": {
+       "y": 482,
+       "h": 54,
+       "w": 320
+      }
+     },
+     {
+      "label": "Tap \"Level 1: Start\"",
+      "ms": 531,
+      "landedOn": "/academy#level-1",
+      "choicesInFirstScreen": 6,
+      "nextTapAt": {
+       "y": 1730,
+       "h": 586,
+       "w": 279
+      }
+     },
+     {
+      "label": "Tap \"New to Faith\"",
+      "ms": 411,
+      "landedOn": "/academy/new-to-faith",
+      "choicesInFirstScreen": 8,
+      "nextTapAt": {
+       "y": 233,
+       "h": 48,
+       "w": 295
+      }
+     },
+     {
+      "label": "Tap \"Start: New to faith, or coming back\"",
+      "ms": 463,
+      "landedOn": "/tracks/new-to-this/1",
+      "choicesInFirstScreen": 9,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "crisis",
+    "title": "Find help in a crisis",
+    "taps": 1,
+    "secondsToContent": 0.7,
+    "homeFirstContentMs": 285,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Tap \"Find Help\" in the header",
+      "ms": 368,
+      "landedOn": "/help",
+      "choicesInFirstScreen": 14,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "verse",
+    "title": "Search for a verse (Romans 8:28)",
+    "taps": 2,
+    "secondsToContent": 1.4,
+    "homeFirstContentMs": 83,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Type \"Romans 8:28\" in the home search",
+      "ms": 1284,
+      "landedOn": "/study/bible/romans/8#v28",
+      "choicesInFirstScreen": 29,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "continue",
+    "title": "Continue where I left off (had read John 3 and started a track)",
+    "taps": 5,
+    "secondsToContent": 1.9,
+    "homeFirstContentMs": 98,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Look for a way back on the home page; open My Library from the menu",
+      "ms": 895,
+      "landedOn": "/my-library",
+      "choicesInFirstScreen": 7,
+      "nextTapAt": {
+       "y": 8,
+       "h": 44,
+       "w": 69
+      }
+     },
+     {
+      "label": "Nothing to continue there: fall back to the home search \"John 3\"",
+      "ms": 860,
+      "landedOn": "/study/bible/john/3",
+      "choicesInFirstScreen": 19,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "give",
+    "title": "Give",
+    "taps": 5,
+    "secondsToContent": 1.6,
+    "homeFirstContentMs": 91,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Open the menu: Essays and books",
+      "ms": 918,
+      "landedOn": "/",
+      "choicesInFirstScreen": 28,
+      "nextTapAt": {
+       "y": 826,
+       "h": 54,
+       "w": 320
+      }
+     },
+     {
+      "label": "Tap \"Support this work\"",
+      "ms": 497,
+      "landedOn": "/support",
+      "choicesInFirstScreen": 6,
+      "nextTapAt": {
+       "y": 868,
+       "h": 48,
+       "w": 154
+      }
+     },
+     {
+      "label": "Tap \"One time\"",
+      "ms": 62,
+      "landedOn": "/support",
+      "choicesInFirstScreen": 13,
+      "nextTapAt": {
+       "y": 733,
+       "h": 48,
+       "w": 316
+      }
+     },
+     {
+      "label": "The Give button is ready (not tapped: it would open a real Stripe checkout)",
+      "ms": 9,
+      "landedOn": "/support",
+      "choicesInFirstScreen": 13,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "contact",
+    "title": "Contact James",
+    "taps": 3,
+    "secondsToContent": 1.4,
+    "homeFirstContentMs": 103,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Open the menu: Essays and books",
+      "ms": 917,
+      "landedOn": "/",
+      "choicesInFirstScreen": 28,
+      "nextTapAt": {
+       "y": 772,
+       "h": 54,
+       "w": 320
+      }
+     },
+     {
+      "label": "Tap \"Contact\"",
+      "ms": 370,
+      "landedOn": "/contact",
+      "choicesInFirstScreen": 11,
+      "nextTapAt": null
+     }
+    ]
+   }
+  ],
+  "laptop": [
+   {
+    "task": "chapter",
+    "title": "Read a chapter with notes (John 3)",
+    "taps": 3,
+    "secondsToContent": 1.1,
+    "homeFirstContentMs": 112,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Type \"John 3\" in the home search and press Find",
+      "ms": 844,
+      "landedOn": "/study/bible/john/3",
+      "choicesInFirstScreen": 42,
+      "nextTapAt": {
+       "y": 885,
+       "h": 24,
+       "w": 26
+      }
+     },
+     {
+      "label": "Tap verse 3 to open its note",
+      "ms": 190,
+      "landedOn": "/study/bible/john/3",
+      "choicesInFirstScreen": 46,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "anxiety",
+    "title": "Find what the Bible says about anxiety",
+    "taps": 3,
+    "secondsToContent": 1.2,
+    "homeFirstContentMs": 100,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Type \"anxiety\" in the home search",
+      "ms": 622,
+      "landedOn": "/search?q=anxiety",
+      "choicesInFirstScreen": 17,
+      "nextTapAt": {
+       "y": 707,
+       "h": 129,
+       "w": 864
+      }
+     },
+     {
+      "label": "Tap \"Anxiety and Worry\" (What the Bible says)",
+      "ms": 488,
+      "landedOn": "/wisdom/anxiety",
+      "choicesInFirstScreen": 22,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "film",
+    "title": "Watch a film on a book (Mark)",
+    "taps": 5,
+    "secondsToContent": 1.9,
+    "homeFirstContentMs": 77,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Open the menu: Bible Tools",
+      "ms": 495,
+      "landedOn": "/",
+      "choicesInFirstScreen": 37,
+      "nextTapAt": {
+       "y": 79,
+       "h": 91,
+       "w": 300
+      }
+     },
+     {
+      "label": "Tap \"Bible films\"",
+      "ms": 403,
+      "landedOn": "/study/films",
+      "choicesInFirstScreen": 28,
+      "nextTapAt": {
+       "y": 373,
+       "h": 56,
+       "w": 640
+      }
+     },
+     {
+      "label": "Type \"Mark\" in the film search",
+      "ms": 65,
+      "landedOn": "/study/films",
+      "choicesInFirstScreen": 30,
+      "nextTapAt": {
+       "y": 752,
+       "h": 286,
+       "w": 277
+      }
+     },
+     {
+      "label": "Tap \"Mark: the story at a run\"",
+      "ms": 728,
+      "landedOn": "/study/explorer/watch/book-mark",
+      "choicesInFirstScreen": 11,
+      "nextTapAt": {
+       "y": 2248,
+       "h": 44,
+       "w": 122
+      }
+     },
+     {
+      "label": "Tap Play",
+      "ms": 114,
+      "landedOn": "/study/explorer/watch/book-mark",
+      "choicesInFirstScreen": 11,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "question",
+    "title": "Ask a hard question (\"Why does God allow suffering?\")",
+    "taps": 3,
+    "secondsToContent": 1.3,
+    "homeFirstContentMs": 228,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Type the question in the home search",
+      "ms": 702,
+      "landedOn": "/search?q=Why%20does%20God%20allow%20suffering%3F",
+      "choicesInFirstScreen": 17,
+      "nextTapAt": {
+       "y": 853,
+       "h": 129,
+       "w": 864
+      }
+     },
+     {
+      "label": "Tap the first answer",
+      "ms": 372,
+      "landedOn": "/answers/why-does-god-allow-natural-disasters",
+      "choicesInFirstScreen": 14,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "devotion",
+    "title": "Do tonight's family devotion",
+    "taps": 3,
+    "secondsToContent": 1.8,
+    "homeFirstContentMs": 109,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Open the menu: Families",
+      "ms": 533,
+      "landedOn": "/",
+      "choicesInFirstScreen": 35,
+      "nextTapAt": {
+       "y": 79,
+       "h": 73,
+       "w": 300
+      }
+     },
+     {
+      "label": "Tap \"Tonight's devotion\"",
+      "ms": 1101,
+      "landedOn": "/family/devotions/advent-2",
+      "choicesInFirstScreen": 14,
+      "nextTapAt": {
+       "y": 280,
+       "h": 48,
+       "w": 165
+      }
+     },
+     {
+      "label": "Tap \"Start at the table\"",
+      "ms": 78,
+      "landedOn": "/family/devotions/advent-2?mode=table",
+      "choicesInFirstScreen": 5,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "download",
+    "title": "Download a book (Believe)",
+    "taps": 5,
+    "secondsToContent": 2.1,
+    "homeFirstContentMs": 172,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Open the menu: Essays and books",
+      "ms": 487,
+      "landedOn": "/",
+      "choicesInFirstScreen": 36,
+      "nextTapAt": {
+       "y": 79,
+       "h": 70,
+       "w": 300
+      }
+     },
+     {
+      "label": "Tap \"Books\"",
+      "ms": 494,
+      "landedOn": "/books",
+      "choicesInFirstScreen": 11,
+      "nextTapAt": {
+       "y": 519,
+       "h": 446,
+       "w": 370
+      }
+     },
+     {
+      "label": "Tap \"Believe\"",
+      "ms": 415,
+      "landedOn": "/books/believe",
+      "choicesInFirstScreen": 14,
+      "nextTapAt": {
+       "y": 428,
+       "h": 48,
+       "w": 178
+      }
+     },
+     {
+      "label": "Tap \"Download PDF\" (the suggested-gift sheet rises)",
+      "ms": 414,
+      "landedOn": "/books/believe",
+      "choicesInFirstScreen": 8,
+      "nextTapAt": {
+       "y": 583,
+       "h": 44,
+       "w": 189
+      }
+     },
+     {
+      "label": "Tap \"Download without giving\"",
+      "ms": 93,
+      "landedOn": "/books/believe",
+      "choicesInFirstScreen": 14,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "academy",
+    "title": "Start the Academy",
+    "taps": 4,
+    "secondsToContent": 2.4,
+    "homeFirstContentMs": 190,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Open the menu: Academy",
+      "ms": 496,
+      "landedOn": "/",
+      "choicesInFirstScreen": 36,
+      "nextTapAt": {
+       "y": 79,
+       "h": 73,
+       "w": 300
+      }
+     },
+     {
+      "label": "Tap \"Level 1: Start\"",
+      "ms": 518,
+      "landedOn": "/academy#level-1",
+      "choicesInFirstScreen": 11,
+      "nextTapAt": {
+       "y": 1130,
+       "h": 600,
+       "w": 377
+      }
+     },
+     {
+      "label": "Tap \"New to Faith\"",
+      "ms": 416,
+      "landedOn": "/academy/new-to-faith",
+      "choicesInFirstScreen": 13,
+      "nextTapAt": {
+       "y": 280,
+       "h": 48,
+       "w": 295
+      }
+     },
+     {
+      "label": "Tap \"Start: New to faith, or coming back\"",
+      "ms": 796,
+      "landedOn": "/tracks/new-to-this/1",
+      "choicesInFirstScreen": 14,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "crisis",
+    "title": "Find help in a crisis",
+    "taps": 1,
+    "secondsToContent": 0.5,
+    "homeFirstContentMs": 89,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Tap \"Find Help\" in the header",
+      "ms": 387,
+      "landedOn": "/help",
+      "choicesInFirstScreen": 27,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "verse",
+    "title": "Search for a verse (Romans 8:28)",
+    "taps": 2,
+    "secondsToContent": 0.9,
+    "homeFirstContentMs": 112,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Type \"Romans 8:28\" in the home search",
+      "ms": 809,
+      "landedOn": "/study/bible/romans/8#v28",
+      "choicesInFirstScreen": 45,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "continue",
+    "title": "Continue where I left off (had read John 3 and started a track)",
+    "taps": 5,
+    "secondsToContent": 2.2,
+    "homeFirstContentMs": 92,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Look for a way back on the home page; open My Library from the menu",
+      "ms": 609,
+      "landedOn": "/my-library",
+      "choicesInFirstScreen": 12,
+      "nextTapAt": {
+       "y": 10,
+       "h": 49,
+       "w": 106
+      }
+     },
+     {
+      "label": "Nothing to continue there: fall back to the home search \"John 3\"",
+      "ms": 1480,
+      "landedOn": "/study/bible/john/3",
+      "choicesInFirstScreen": 42,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "give",
+    "title": "Give",
+    "taps": 4,
+    "secondsToContent": 1,
+    "homeFirstContentMs": 88,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Open the menu: Essays and books",
+      "ms": 482,
+      "landedOn": "/",
+      "choicesInFirstScreen": 36,
+      "nextTapAt": {
+       "y": 306,
+       "h": 73,
+       "w": 300
+      }
+     },
+     {
+      "label": "Tap \"Support this work\"",
+      "ms": 391,
+      "landedOn": "/support",
+      "choicesInFirstScreen": 11,
+      "nextTapAt": {
+       "y": 991,
+       "h": 48,
+       "w": 279
+      }
+     },
+     {
+      "label": "Tap \"One time\"",
+      "ms": 71,
+      "landedOn": "/support",
+      "choicesInFirstScreen": 20,
+      "nextTapAt": {
+       "y": 704,
+       "h": 48,
+       "w": 566
+      }
+     },
+     {
+      "label": "The Give button is ready (not tapped: it would open a real Stripe checkout)",
+      "ms": 8,
+      "landedOn": "/support",
+      "choicesInFirstScreen": 20,
+      "nextTapAt": null
+     }
+    ]
+   },
+   {
+    "task": "contact",
+    "title": "Contact James",
+    "taps": 2,
+    "secondsToContent": 1,
+    "homeFirstContentMs": 97,
+    "deadEnd": null,
+    "steps": [
+     {
+      "label": "Open the menu: Essays and books",
+      "ms": 479,
+      "landedOn": "/",
+      "choicesInFirstScreen": 36,
+      "nextTapAt": {
+       "y": 232,
+       "h": 70,
+       "w": 300
+      }
+     },
+     {
+      "label": "Tap \"Contact\"",
+      "ms": 390,
+      "landedOn": "/contact",
+      "choicesInFirstScreen": 25,
+      "nextTapAt": null
+     }
+    ]
+   }
+  ]
+ },
+ "lighthouse": {
+  "/": {
+   "runs": 3,
+   "performance": 100,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1086,
+   "lcpMs": 1086,
+   "tbtMs": 52,
+   "cls": 0,
+   "speedIndexMs": 1086,
+   "failingAudits": []
+  },
+  "/start": {
+   "runs": 3,
+   "performance": 100,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1105,
+   "lcpMs": 1106,
+   "tbtMs": 35,
+   "cls": 0,
+   "speedIndexMs": 1255,
+   "failingAudits": []
+  },
+  "/study": {
+   "runs": 3,
+   "performance": 89,
+   "accessibility": 100,
+   "bestPractices": 96,
+   "seo": 100,
+   "fcpMs": 1080,
+   "lcpMs": 3477,
+   "tbtMs": 160,
+   "cls": 0,
+   "speedIndexMs": 2138,
+   "failingAudits": [
+    "errors-in-console",
+    "landmark-one-main",
+    "link-in-text-block"
+   ]
+  },
+  "/study/bible/john": {
+   "runs": 3,
+   "performance": 97,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1230,
+   "lcpMs": 1230,
+   "tbtMs": 143,
+   "cls": 0,
+   "speedIndexMs": 1484,
+   "failingAudits": []
+  },
+  "/study/bible/john/3": {
+   "runs": 3,
+   "performance": 99,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1248,
+   "lcpMs": 1248,
+   "tbtMs": 92,
+   "cls": 0,
+   "speedIndexMs": 1605,
+   "failingAudits": []
+  },
+  "/study/films": {
+   "runs": 3,
+   "performance": 100,
+   "accessibility": 100,
+   "bestPractices": 96,
+   "seo": 100,
+   "fcpMs": 1236,
+   "lcpMs": 1236,
+   "tbtMs": 59,
+   "cls": 0,
+   "speedIndexMs": 1594,
+   "failingAudits": [
+    "errors-in-console"
+   ]
+  },
+  "/study/explorer/watch/book-mark": {
+   "runs": 3,
+   "performance": 100,
+   "accessibility": 100,
+   "bestPractices": 96,
+   "seo": 100,
+   "fcpMs": 1172,
+   "lcpMs": 1172,
+   "tbtMs": 38,
+   "cls": 0,
+   "speedIndexMs": 1934,
+   "failingAudits": [
+    "errors-in-console"
+   ]
+  },
+  "/topics": {
+   "runs": 3,
+   "performance": 100,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1116,
+   "lcpMs": 1116,
+   "tbtMs": 32,
+   "cls": 0,
+   "speedIndexMs": 1539,
+   "failingAudits": []
+  },
+  "/answers/is-faith-irrational": {
+   "runs": 3,
+   "performance": 100,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1100,
+   "lcpMs": 1100,
+   "tbtMs": 24,
+   "cls": 0,
+   "speedIndexMs": 1160,
+   "failingAudits": []
+  },
+  "/search?q=anxiety": {
+   "runs": 3,
+   "performance": 90,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1088,
+   "lcpMs": 1088,
+   "tbtMs": 409,
+   "cls": 0,
+   "speedIndexMs": 1673,
+   "failingAudits": []
+  },
+  "/wisdom/anxiety": {
+   "runs": 3,
+   "performance": 100,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1119,
+   "lcpMs": 1119,
+   "tbtMs": 44,
+   "cls": 0.008,
+   "speedIndexMs": 1433,
+   "failingAudits": []
+  },
+  "/family": {
+   "runs": 3,
+   "performance": 98,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1115,
+   "lcpMs": 1115,
+   "tbtMs": 175,
+   "cls": 0,
+   "speedIndexMs": 1493,
+   "failingAudits": []
+  },
+  "/family/tonight": {
+   "runs": 3,
+   "performance": 93,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 92,
+   "fcpMs": 1100,
+   "lcpMs": 3067,
+   "tbtMs": 101,
+   "cls": 0.031,
+   "speedIndexMs": 1398,
+   "failingAudits": [
+    "canonical"
+   ]
+  },
+  "/help": {
+   "runs": 3,
+   "performance": 100,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1100,
+   "lcpMs": 1100,
+   "tbtMs": 34,
+   "cls": 0,
+   "speedIndexMs": 1478,
+   "failingAudits": []
+  },
+  "/academy": {
+   "runs": 3,
+   "performance": 92,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1105,
+   "lcpMs": 2813,
+   "tbtMs": 205,
+   "cls": 0,
+   "speedIndexMs": 1415,
+   "failingAudits": []
+  },
+  "/tracks/new-to-this/1": {
+   "runs": 3,
+   "performance": 97,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1108,
+   "lcpMs": 1108,
+   "tbtMs": 206,
+   "cls": 0,
+   "speedIndexMs": 1432,
+   "failingAudits": []
+  },
+  "/books": {
+   "runs": 3,
+   "performance": 96,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1094,
+   "lcpMs": 2744,
+   "tbtMs": 51,
+   "cls": 0,
+   "speedIndexMs": 1432,
+   "failingAudits": []
+  },
+  "/downloads": {
+   "runs": 3,
+   "performance": 88,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1235,
+   "lcpMs": 3705,
+   "tbtMs": 153,
+   "cls": 0,
+   "speedIndexMs": 1674,
+   "failingAudits": []
+  },
+  "/writing": {
+   "runs": 3,
+   "performance": 100,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1083,
+   "lcpMs": 1083,
+   "tbtMs": 85,
+   "cls": 0,
+   "speedIndexMs": 1524,
+   "failingAudits": []
+  },
+  "/about": {
+   "runs": 3,
+   "performance": 92,
+   "accessibility": 100,
+   "bestPractices": 96,
+   "seo": 100,
+   "fcpMs": 1089,
+   "lcpMs": 3210,
+   "tbtMs": 113,
+   "cls": 0,
+   "speedIndexMs": 1633,
+   "failingAudits": [
+    "errors-in-console"
+   ]
+  }
+ },
+ "axe": {
+  "/": {
+   "violations": 0,
+   "needsReview": [
+    "aria-prohibited-attr:1",
+    "aria-valid-attr-value:1",
+    "color-contrast:3",
+    "video-caption:1"
+   ]
+  },
+  "/start": {
+   "violations": 0,
+   "needsReview": []
+  },
+  "/study": {
+   "violations": 0,
+   "needsReview": [
+    "color-contrast:4",
+    "target-size:66"
+   ]
+  },
+  "/study/bible/john": {
+   "violations": 0,
+   "needsReview": [
+    "target-size:3"
+   ]
+  },
+  "/study/bible/john/3": {
+   "violations": 0,
+   "needsReview": [
+    "color-contrast:6"
+   ]
+  },
+  "/study/films": {
+   "violations": 0,
+   "needsReview": [
+    "color-contrast:23",
+    "video-caption:1"
+   ]
+  },
+  "/study/explorer/watch/book-mark": {
+   "violations": 0,
+   "needsReview": [
+    "color-contrast:1"
+   ]
+  },
+  "/topics": {
+   "violations": 0,
+   "needsReview": [
+    "color-contrast:1"
+   ]
+  },
+  "/answers/is-faith-irrational": {
+   "violations": 0,
+   "needsReview": [
+    "color-contrast:7"
+   ]
+  },
+  "/search?q=anxiety": {
+   "violations": 0,
+   "needsReview": []
+  },
+  "/wisdom/anxiety": {
+   "violations": 0,
+   "needsReview": [
+    "color-contrast:1"
+   ]
+  },
+  "/family": {
+   "violations": 0,
+   "needsReview": [
+    "color-contrast:1"
+   ]
+  },
+  "/family/tonight": {
+   "violations": 0,
+   "needsReview": [
+    "color-contrast:3"
+   ]
+  },
+  "/help": {
+   "violations": 0,
+   "needsReview": []
+  },
+  "/academy": {
+   "violations": 0,
+   "needsReview": []
+  },
+  "/tracks/new-to-this/1": {
+   "violations": 0,
+   "needsReview": [
+    "color-contrast:1"
+   ]
+  },
+  "/books": {
+   "violations": 0,
+   "needsReview": [
+    "color-contrast:3"
+   ]
+  },
+  "/downloads": {
+   "violations": 0,
+   "needsReview": [
+    "color-contrast:18"
+   ]
+  },
+  "/writing": {
+   "violations": 0,
+   "needsReview": [
+    "color-contrast:1"
+   ]
+  },
+  "/about": {
+   "violations": 0,
+   "needsReview": [
+    "color-contrast:9"
+   ]
+  }
+ },
+ "firstScreen": [
+  {
+   "type": "Home",
+   "url": "/",
+   "width": 390,
+   "h1": "Know what you believe. Understand why. Learn to live it well.",
+   "choicesFirstScreen": 14,
+   "choicesFirstScreenInMain": 9,
+   "wordsBeforeFirstAction": 20,
+   "firstAction": "John 3:16, or your question",
+   "screens": 12.5,
+   "actionsInMain": 46
+  },
+  {
+   "type": "Start here",
+   "url": "/start",
+   "width": 390,
+   "h1": "Start where you are",
+   "choicesFirstScreen": 11,
+   "choicesFirstScreenInMain": 6,
+   "wordsBeforeFirstAction": 22,
+   "firstAction": "I'm skeptical Weigh the case first",
+   "screens": 2.9,
+   "actionsInMain": 8
+  },
+  {
+   "type": "Door: Bible",
+   "url": "/study",
+   "width": 390,
+   "h1": "Study the Bible",
+   "choicesFirstScreen": 7,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 15,
+   "firstAction": "Open the Study Bible",
+   "screens": 8.7,
+   "actionsInMain": 116
+  },
+  {
+   "type": "Door: History",
+   "url": "/theology/history",
+   "width": 390,
+   "h1": "Church history",
+   "choicesFirstScreen": 15,
+   "choicesFirstScreenInMain": 10,
+   "wordsBeforeFirstAction": 10,
+   "firstAction": "Start at lesson 1",
+   "screens": 8.3,
+   "actionsInMain": 57
+  },
+  {
+   "type": "Door: Questions",
+   "url": "/topics",
+   "width": 390,
+   "h1": "Hard questions",
+   "choicesFirstScreen": 10,
+   "choicesFirstScreenInMain": 5,
+   "wordsBeforeFirstAction": 11,
+   "firstAction": "All 35 Honest Answers",
+   "screens": 12,
+   "actionsInMain": 82
+  },
+  {
+   "type": "Door: Family",
+   "url": "/family",
+   "width": 390,
+   "h1": "Faith at the family table",
+   "choicesFirstScreen": 8,
+   "choicesFirstScreenInMain": 3,
+   "wordsBeforeFirstAction": 38,
+   "firstAction": "Start tonight's devotion",
+   "screens": 8.4,
+   "actionsInMain": 53
+  },
+  {
+   "type": "Door: Tools",
+   "url": "/tools",
+   "width": 390,
+   "h1": "Tools and resources",
+   "choicesFirstScreen": 9,
+   "choicesFirstScreenInMain": 4,
+   "wordsBeforeFirstAction": 15,
+   "firstAction": "Find a tool",
+   "screens": 11,
+   "actionsInMain": 51
+  },
+  {
+   "type": "Door: Essays",
+   "url": "/writing",
+   "width": 390,
+   "h1": "Essays",
+   "choicesFirstScreen": 12,
+   "choicesFirstScreenInMain": 7,
+   "wordsBeforeFirstAction": 21,
+   "firstAction": "Substack",
+   "screens": 14.4,
+   "actionsInMain": 101
+  },
+  {
+   "type": "Door: About",
+   "url": "/about",
+   "width": 390,
+   "h1": "James Bell",
+   "choicesFirstScreen": 6,
+   "choicesFirstScreenInMain": 1,
+   "wordsBeforeFirstAction": 15,
+   "firstAction": "ENDS (Ends of the Earth Initiative) (opens in a ne",
+   "screens": 10.6,
+   "actionsInMain": 22
+  },
+  {
+   "type": "Explore discipline",
+   "url": "/explore/bible",
+   "width": 390,
+   "h1": "Bible",
+   "choicesFirstScreen": 24,
+   "choicesFirstScreenInMain": 19,
+   "wordsBeforeFirstAction": 20,
+   "firstAction": "Start with Read the Study Bible",
+   "screens": 10.7,
+   "actionsInMain": 50
+  },
+  {
+   "type": "Everything on LiveWell",
+   "url": "/explore",
+   "width": 390,
+   "h1": "Everything on LiveWell",
+   "choicesFirstScreen": 14,
+   "choicesFirstScreenInMain": 9,
+   "wordsBeforeFirstAction": 21,
+   "firstAction": "Try: prayer, creeds, marriage",
+   "screens": 18.5,
+   "actionsInMain": 158
+  },
+  {
+   "type": "Bible book",
+   "url": "/study/bible/john",
+   "width": 390,
+   "h1": "John",
+   "choicesFirstScreen": 29,
+   "choicesFirstScreenInMain": 24,
+   "wordsBeforeFirstAction": 33,
+   "firstAction": "Act Nine, Christ, the Center",
+   "screens": 49.4,
+   "actionsInMain": 121
+  },
+  {
+   "type": "Bible chapter",
+   "url": "/study/bible/john/3",
+   "width": 390,
+   "h1": "John 3",
+   "choicesFirstScreen": 19,
+   "choicesFirstScreenInMain": 14,
+   "wordsBeforeFirstAction": 5,
+   "firstAction": "Read",
+   "screens": 15.2,
+   "actionsInMain": 429
+  },
+  {
+   "type": "Study Bible index",
+   "url": "/study/bible",
+   "width": 390,
+   "h1": "The Study Bible",
+   "choicesFirstScreen": 23,
+   "choicesFirstScreenInMain": 18,
+   "wordsBeforeFirstAction": 20,
+   "firstAction": "John 3:16, or a word to find",
+   "screens": 6.2,
+   "actionsInMain": 83
+  },
+  {
+   "type": "Film library",
+   "url": "/study/films",
+   "width": 390,
+   "h1": "Bible films",
+   "choicesFirstScreen": 23,
+   "choicesFirstScreenInMain": 18,
+   "wordsBeforeFirstAction": 47,
+   "firstAction": "Search titles and spoken words",
+   "screens": 13.4,
+   "actionsInMain": 78
+  },
+  {
+   "type": "Film page (Explorer)",
+   "url": "/study/explorer/watch/book-mark",
+   "width": 390,
+   "h1": "Mark: the story at a run",
+   "choicesFirstScreen": 8,
+   "choicesFirstScreenInMain": 3,
+   "wordsBeforeFirstAction": 80,
+   "firstAction": "Play the film",
+   "screens": 5.9,
+   "actionsInMain": 36
+  },
+  {
+   "type": "Honest Answer",
+   "url": "/answers/is-faith-irrational",
+   "width": 390,
+   "h1": "Is believing anything on faith irrational?",
+   "choicesFirstScreen": 6,
+   "choicesFirstScreenInMain": 1,
+   "wordsBeforeFirstAction": 2049,
+   "firstAction": "Faith: trusting the one who promised Faith is trus",
+   "screens": 15.8,
+   "actionsInMain": 16
+  },
+  {
+   "type": "Answers list",
+   "url": "/answers",
+   "width": 390,
+   "h1": "Honest answers to hard questions",
+   "choicesFirstScreen": 13,
+   "choicesFirstScreenInMain": 8,
+   "wordsBeforeFirstAction": 24,
+   "firstAction": "Find a question: suffering, hell",
+   "screens": 5.8,
+   "actionsInMain": 38
+  },
+  {
+   "type": "Case for the faith piece",
+   "url": "/questions/god/the-cosmological-argument",
+   "width": 390,
+   "h1": "Why is there something rather than nothing? Couldn't the universe simply exist w",
+   "choicesFirstScreen": 6,
+   "choicesFirstScreenInMain": 1,
+   "wordsBeforeFirstAction": 201,
+   "firstAction": "1:04 Why does something exist rather than nothing?",
+   "screens": 22.1,
+   "actionsInMain": 39
+  },
+  {
+   "type": "Wisdom topic",
+   "url": "/wisdom/anxiety",
+   "width": 390,
+   "h1": "Anxiety and Worry",
+   "choicesFirstScreen": 16,
+   "choicesFirstScreenInMain": 11,
+   "wordsBeforeFirstAction": 36,
+   "firstAction": "Fear, worry and the heavy mind",
+   "screens": 15.9,
+   "actionsInMain": 59
+  },
+  {
+   "type": "How-to guide",
+   "url": "/how-tos/dm-how-to-build-a-weekly-rhythm-you-can-actually-keep",
+   "width": 390,
+   "h1": "How to Build a Weekly Rhythm You Can Actually Keep",
+   "choicesFirstScreen": 7,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 1072,
+   "firstAction": "More on Following Jesus",
+   "screens": 9.3,
+   "actionsInMain": 5
+  },
+  {
+   "type": "Everyday-life guide",
+   "url": "/life/addiction-and-the-long-road-back",
+   "width": 390,
+   "h1": "Why Can't Willpower Alone Break an Addiction?",
+   "choicesFirstScreen": 7,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 5564,
+   "firstAction": "The Anxious Mind: Faith and Mental Health",
+   "screens": 36.4,
+   "actionsInMain": 20
+  },
+  {
+   "type": "Essay",
+   "url": "/writing/every-generation-was-sure-it-was",
+   "width": 390,
+   "h1": "Every Generation Was Sure It Was Right",
+   "choicesFirstScreen": 17,
+   "choicesFirstScreenInMain": 12,
+   "wordsBeforeFirstAction": 26,
+   "firstAction": "Listen",
+   "screens": 24.6,
+   "actionsInMain": 29
+  },
+  {
+   "type": "Family devotion",
+   "url": "/family/devotions/advent-2",
+   "width": 390,
+   "h1": "A Family for the World",
+   "choicesFirstScreen": 7,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 10,
+   "firstAction": "Start at the table",
+   "screens": 5,
+   "actionsInMain": 12
+  },
+  {
+   "type": "Tonight",
+   "url": "/family/tonight",
+   "width": 390,
+   "h1": "A Family for the World",
+   "choicesFirstScreen": 7,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 10,
+   "firstAction": "Start at the table",
+   "screens": 5,
+   "actionsInMain": 12
+  },
+  {
+   "type": "Catechism",
+   "url": "/family/catechism",
+   "width": 390,
+   "h1": "The Family Catechism",
+   "choicesFirstScreen": 8,
+   "choicesFirstScreenInMain": 3,
+   "wordsBeforeFirstAction": 11,
+   "firstAction": "New to this? How to use a family catechism",
+   "screens": 13.5,
+   "actionsInMain": 93
+  },
+  {
+   "type": "Tool",
+   "url": "/tools/wisdom-finder",
+   "width": 390,
+   "h1": "What Does the Bible Say About What I Am Facing?",
+   "choicesFirstScreen": 11,
+   "choicesFirstScreenInMain": 6,
+   "wordsBeforeFirstAction": 48,
+   "firstAction": "How long, and what this keeps",
+   "screens": 5.5,
+   "actionsInMain": 234
+  },
+  {
+   "type": "Assessment",
+   "url": "/tools/emotional-health",
+   "width": 390,
+   "h1": "Emotional Health Self-Check",
+   "choicesFirstScreen": 10,
+   "choicesFirstScreenInMain": 5,
+   "wordsBeforeFirstAction": 37,
+   "firstAction": "How long, and what this keeps",
+   "screens": 3.9,
+   "actionsInMain": 4
+  },
+  {
+   "type": "Academy",
+   "url": "/academy",
+   "width": 390,
+   "h1": "The LiveWell Academy",
+   "choicesFirstScreen": 6,
+   "choicesFirstScreenInMain": 1,
+   "wordsBeforeFirstAction": 40,
+   "firstAction": "Choose where to begin",
+   "screens": 10.3,
+   "actionsInMain": 21
+  },
+  {
+   "type": "Academy program",
+   "url": "/academy/new-to-faith",
+   "width": 390,
+   "h1": "New to Faith",
+   "choicesFirstScreen": 8,
+   "choicesFirstScreenInMain": 3,
+   "wordsBeforeFirstAction": 12,
+   "firstAction": "Start: New to faith, or coming back",
+   "screens": 5.5,
+   "actionsInMain": 19
+  },
+  {
+   "type": "Track",
+   "url": "/tracks/new-to-this",
+   "width": 390,
+   "h1": "New to faith, or coming back",
+   "choicesFirstScreen": 8,
+   "choicesFirstScreenInMain": 3,
+   "wordsBeforeFirstAction": 43,
+   "firstAction": "Start at session 1",
+   "screens": 5.5,
+   "actionsInMain": 21
+  },
+  {
+   "type": "Track session",
+   "url": "/tracks/new-to-this/1",
+   "width": 390,
+   "h1": "Who Jesus is",
+   "choicesFirstScreen": 9,
+   "choicesFirstScreenInMain": 4,
+   "wordsBeforeFirstAction": 3,
+   "firstAction": "New to faith, or coming back",
+   "screens": 6.7,
+   "actionsInMain": 17
+  },
+  {
+   "type": "History lesson",
+   "url": "/theology/history/the-apostolic-age",
+   "width": 390,
+   "h1": "The First Christians: From Pentecost to the Generation After the Apostles",
+   "choicesFirstScreen": 7,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 87,
+   "firstAction": "Play the film",
+   "screens": 15.1,
+   "actionsInMain": 14
+  },
+  {
+   "type": "Creed",
+   "url": "/resources/creeds/apostles-creed",
+   "width": 390,
+   "h1": "The Apostles' Creed",
+   "choicesFirstScreen": 6,
+   "choicesFirstScreenInMain": 1,
+   "wordsBeforeFirstAction": 586,
+   "firstAction": "1 Peter 3:19",
+   "screens": 7.1,
+   "actionsInMain": 6
+  },
+  {
+   "type": "Doctrine study",
+   "url": "/study/bible/doctrines",
+   "width": 390,
+   "h1": "The Doctrines of the Bible",
+   "choicesFirstScreen": 7,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 62,
+   "firstAction": "God Speaks: Revelation and Scripture God makes him",
+   "screens": 20.2,
+   "actionsInMain": 65
+  },
+  {
+   "type": "Find Help",
+   "url": "/help",
+   "width": 390,
+   "h1": "Find Help",
+   "choicesFirstScreen": 14,
+   "choicesFirstScreenInMain": 9,
+   "wordsBeforeFirstAction": 50,
+   "firstAction": "For example: I can't sleep because I'm worried",
+   "screens": 15,
+   "actionsInMain": 70
+  },
+  {
+   "type": "Care page",
+   "url": "/help/anxiety",
+   "width": 390,
+   "h1": "I can't stop worrying",
+   "choicesFirstScreen": 11,
+   "choicesFirstScreenInMain": 6,
+   "wordsBeforeFirstAction": 237,
+   "firstAction": "Call 988 (988 Suicide & Crisis Lifeline)",
+   "screens": 37.8,
+   "actionsInMain": 58
+  },
+  {
+   "type": "Study guide",
+   "url": "/studyguides/lament",
+   "width": 390,
+   "h1": "Lament: A Bible Study on Praying Your Pain",
+   "choicesFirstScreen": 9,
+   "choicesFirstScreenInMain": 4,
+   "wordsBeforeFirstAction": 37,
+   "firstAction": "Leader's Guide (PDF)",
+   "screens": 67.7,
+   "actionsInMain": 31
+  },
+  {
+   "type": "Context guide",
+   "url": "/resources/context",
+   "width": 390,
+   "h1": "The world the Bible was written in",
+   "choicesFirstScreen": 10,
+   "choicesFirstScreenInMain": 5,
+   "wordsBeforeFirstAction": 28,
+   "firstAction": "The Old Testament's world What it was like · 5 gui",
+   "screens": 8.5,
+   "actionsInMain": 57
+  },
+  {
+   "type": "Books",
+   "url": "/books",
+   "width": 390,
+   "h1": "Books by James Bell",
+   "choicesFirstScreen": 6,
+   "choicesFirstScreenInMain": 1,
+   "wordsBeforeFirstAction": 57,
+   "firstAction": "A Higher Allegiance",
+   "screens": 6.4,
+   "actionsInMain": 16
+  },
+  {
+   "type": "Book page",
+   "url": "/books/believe",
+   "width": 390,
+   "h1": "Believe",
+   "choicesFirstScreen": 9,
+   "choicesFirstScreenInMain": 4,
+   "wordsBeforeFirstAction": 9,
+   "firstAction": "Download PDF",
+   "screens": 7.1,
+   "actionsInMain": 11
+  },
+  {
+   "type": "Downloads",
+   "url": "/downloads",
+   "width": 390,
+   "h1": "Downloads",
+   "choicesFirstScreen": 7,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 107,
+   "firstAction": "Support this work",
+   "screens": 42.6,
+   "actionsInMain": 294
+  },
+  {
+   "type": "Search results",
+   "url": "/search?q=anxiety",
+   "width": 390,
+   "h1": "Search LiveWell",
+   "choicesFirstScreen": 12,
+   "choicesFirstScreenInMain": 7,
+   "wordsBeforeFirstAction": 5,
+   "firstAction": "Search the site, or look up a passage",
+   "screens": 6.4,
+   "actionsInMain": 31
+  },
+  {
+   "type": "Support",
+   "url": "/support",
+   "width": 390,
+   "h1": "Support this work",
+   "choicesFirstScreen": 6,
+   "choicesFirstScreenInMain": 1,
+   "wordsBeforeFirstAction": 79,
+   "firstAction": "Each month",
+   "screens": 5.3,
+   "actionsInMain": 15
+  },
+  {
+   "type": "Contact",
+   "url": "/contact",
+   "width": 390,
+   "h1": "Write to James",
+   "choicesFirstScreen": 11,
+   "choicesFirstScreenInMain": 6,
+   "wordsBeforeFirstAction": 23,
+   "firstAction": "Pastorjbell206@gmail.com",
+   "screens": 3.1,
+   "actionsInMain": 11
+  },
+  {
+   "type": "My Library",
+   "url": "/my-library",
+   "width": 390,
+   "h1": "My Library",
+   "choicesFirstScreen": 11,
+   "choicesFirstScreenInMain": 6,
+   "wordsBeforeFirstAction": 60,
+   "firstAction": "Find help for what you're facing",
+   "screens": 3.8,
+   "actionsInMain": 9
+  },
+  {
+   "type": "Not found",
+   "url": "/no-such-page-xyz",
+   "width": 390,
+   "h1": "There is no page here.",
+   "choicesFirstScreen": 8,
+   "choicesFirstScreenInMain": 3,
+   "wordsBeforeFirstAction": 29,
+   "firstAction": "Back to the front page",
+   "screens": 2.4,
+   "actionsInMain": 3
+  },
+  {
+   "type": "Home",
+   "url": "/",
+   "width": 1440,
+   "h1": "Know what you believe. Understand why. Learn to live it well.",
+   "choicesFirstScreen": 27,
+   "choicesFirstScreenInMain": 17,
+   "wordsBeforeFirstAction": 20,
+   "firstAction": "John 3:16, or your question",
+   "screens": 10.5,
+   "actionsInMain": 56
+  },
+  {
+   "type": "Start here",
+   "url": "/start",
+   "width": 1440,
+   "h1": "Start where you are",
+   "choicesFirstScreen": 17,
+   "choicesFirstScreenInMain": 7,
+   "wordsBeforeFirstAction": 22,
+   "firstAction": "I'm skeptical Weigh the case first",
+   "screens": 2.5,
+   "actionsInMain": 8
+  },
+  {
+   "type": "Door: Bible",
+   "url": "/study",
+   "width": 1440,
+   "h1": "Study the Bible",
+   "choicesFirstScreen": 12,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 15,
+   "firstAction": "Open the Study Bible",
+   "screens": 7.1,
+   "actionsInMain": 41
+  },
+  {
+   "type": "Door: History",
+   "url": "/theology/history",
+   "width": 1440,
+   "h1": "Church history",
+   "choicesFirstScreen": 18,
+   "choicesFirstScreenInMain": 8,
+   "wordsBeforeFirstAction": 10,
+   "firstAction": "Start at lesson 1",
+   "screens": 6.1,
+   "actionsInMain": 57
+  },
+  {
+   "type": "Door: Questions",
+   "url": "/topics",
+   "width": 1440,
+   "h1": "Hard questions",
+   "choicesFirstScreen": 15,
+   "choicesFirstScreenInMain": 5,
+   "wordsBeforeFirstAction": 11,
+   "firstAction": "All 35 Honest Answers",
+   "screens": 6.9,
+   "actionsInMain": 82
+  },
+  {
+   "type": "Door: Family",
+   "url": "/family",
+   "width": 1440,
+   "h1": "Faith at the family table",
+   "choicesFirstScreen": 12,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 38,
+   "firstAction": "Start tonight's devotion",
+   "screens": 6.5,
+   "actionsInMain": 53
+  },
+  {
+   "type": "Door: Tools",
+   "url": "/tools",
+   "width": 1440,
+   "h1": "Tools and resources",
+   "choicesFirstScreen": 12,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 15,
+   "firstAction": "Find a tool",
+   "screens": 7.6,
+   "actionsInMain": 51
+  },
+  {
+   "type": "Door: Essays",
+   "url": "/writing",
+   "width": 1440,
+   "h1": "Essays",
+   "choicesFirstScreen": 17,
+   "choicesFirstScreenInMain": 7,
+   "wordsBeforeFirstAction": 21,
+   "firstAction": "Substack",
+   "screens": 12,
+   "actionsInMain": 101
+  },
+  {
+   "type": "Door: About",
+   "url": "/about",
+   "width": 1440,
+   "h1": "James Bell",
+   "choicesFirstScreen": 20,
+   "choicesFirstScreenInMain": 10,
+   "wordsBeforeFirstAction": 15,
+   "firstAction": "ENDS (Ends of the Earth Initiative) (opens in a ne",
+   "screens": 6.6,
+   "actionsInMain": 22
+  },
+  {
+   "type": "Explore discipline",
+   "url": "/explore/bible",
+   "width": 1440,
+   "h1": "Bible",
+   "choicesFirstScreen": 34,
+   "choicesFirstScreenInMain": 24,
+   "wordsBeforeFirstAction": 20,
+   "firstAction": "Start with Read the Study Bible",
+   "screens": 7.2,
+   "actionsInMain": 127
+  },
+  {
+   "type": "Everything on LiveWell",
+   "url": "/explore",
+   "width": 1440,
+   "h1": "Everything on LiveWell",
+   "choicesFirstScreen": 15,
+   "choicesFirstScreenInMain": 5,
+   "wordsBeforeFirstAction": 21,
+   "firstAction": "Try: prayer, creeds, marriage",
+   "screens": 10.6,
+   "actionsInMain": 158
+  },
+  {
+   "type": "Bible book",
+   "url": "/study/bible/john",
+   "width": 1440,
+   "h1": "John",
+   "choicesFirstScreen": 37,
+   "choicesFirstScreenInMain": 27,
+   "wordsBeforeFirstAction": 33,
+   "firstAction": "Act Nine, Christ, the Center",
+   "screens": 27.9,
+   "actionsInMain": 121
+  },
+  {
+   "type": "Bible chapter",
+   "url": "/study/bible/john/3",
+   "width": 1440,
+   "h1": "John 3",
+   "choicesFirstScreen": 42,
+   "choicesFirstScreenInMain": 32,
+   "wordsBeforeFirstAction": 7,
+   "firstAction": "ESV",
+   "screens": 10.7,
+   "actionsInMain": 447
+  },
+  {
+   "type": "Study Bible index",
+   "url": "/study/bible",
+   "width": 1440,
+   "h1": "The Study Bible",
+   "choicesFirstScreen": 59,
+   "choicesFirstScreenInMain": 49,
+   "wordsBeforeFirstAction": 20,
+   "firstAction": "John 3:16, or a word to find",
+   "screens": 3.5,
+   "actionsInMain": 87
+  },
+  {
+   "type": "Film library",
+   "url": "/study/films",
+   "width": 1440,
+   "h1": "Bible films",
+   "choicesFirstScreen": 28,
+   "choicesFirstScreenInMain": 18,
+   "wordsBeforeFirstAction": 47,
+   "firstAction": "Search titles and spoken words",
+   "screens": 8.8,
+   "actionsInMain": 80
+  },
+  {
+   "type": "Film page (Explorer)",
+   "url": "/study/explorer/watch/book-mark",
+   "width": 1440,
+   "h1": "Mark: the story at a run",
+   "choicesFirstScreen": 12,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 80,
+   "firstAction": "Play the film",
+   "screens": 5.1,
+   "actionsInMain": 36
+  },
+  {
+   "type": "Honest Answer",
+   "url": "/answers/is-faith-irrational",
+   "width": 1440,
+   "h1": "Is believing anything on faith irrational?",
+   "choicesFirstScreen": 14,
+   "choicesFirstScreenInMain": 4,
+   "wordsBeforeFirstAction": 2049,
+   "firstAction": "Faith: trusting the one who promised Faith is trus",
+   "screens": 10.1,
+   "actionsInMain": 16
+  },
+  {
+   "type": "Answers list",
+   "url": "/answers",
+   "width": 1440,
+   "h1": "Honest answers to hard questions",
+   "choicesFirstScreen": 27,
+   "choicesFirstScreenInMain": 17,
+   "wordsBeforeFirstAction": 24,
+   "firstAction": "Find a question: suffering, hell",
+   "screens": 3.5,
+   "actionsInMain": 38
+  },
+  {
+   "type": "Case for the faith piece",
+   "url": "/questions/god/the-cosmological-argument",
+   "width": 1440,
+   "h1": "Why is there something rather than nothing? Couldn't the universe simply exist w",
+   "choicesFirstScreen": 11,
+   "choicesFirstScreenInMain": 1,
+   "wordsBeforeFirstAction": 201,
+   "firstAction": "1:04 Why does something exist rather than nothing?",
+   "screens": 15.3,
+   "actionsInMain": 39
+  },
+  {
+   "type": "Wisdom topic",
+   "url": "/wisdom/anxiety",
+   "width": 1440,
+   "h1": "Anxiety and Worry",
+   "choicesFirstScreen": 22,
+   "choicesFirstScreenInMain": 12,
+   "wordsBeforeFirstAction": 36,
+   "firstAction": "Fear, worry and the heavy mind",
+   "screens": 10.4,
+   "actionsInMain": 60
+  },
+  {
+   "type": "How-to guide",
+   "url": "/how-tos/dm-how-to-build-a-weekly-rhythm-you-can-actually-keep",
+   "width": 1440,
+   "h1": "How to Build a Weekly Rhythm You Can Actually Keep",
+   "choicesFirstScreen": 12,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 1072,
+   "firstAction": "More on Following Jesus",
+   "screens": 5.3,
+   "actionsInMain": 5
+  },
+  {
+   "type": "Everyday-life guide",
+   "url": "/life/addiction-and-the-long-road-back",
+   "width": 1440,
+   "h1": "Why Can't Willpower Alone Break an Addiction?",
+   "choicesFirstScreen": 12,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 5564,
+   "firstAction": "The Anxious Mind: Faith and Mental Health",
+   "screens": 16.2,
+   "actionsInMain": 20
+  },
+  {
+   "type": "Essay",
+   "url": "/writing/every-generation-was-sure-it-was",
+   "width": 1440,
+   "h1": "Every Generation Was Sure It Was Right",
+   "choicesFirstScreen": 22,
+   "choicesFirstScreenInMain": 12,
+   "wordsBeforeFirstAction": 26,
+   "firstAction": "Listen",
+   "screens": 17.3,
+   "actionsInMain": 29
+  },
+  {
+   "type": "Family devotion",
+   "url": "/family/devotions/advent-2",
+   "width": 1440,
+   "h1": "A Family for the World",
+   "choicesFirstScreen": 14,
+   "choicesFirstScreenInMain": 4,
+   "wordsBeforeFirstAction": 10,
+   "firstAction": "Start at the table",
+   "screens": 3.9,
+   "actionsInMain": 12
+  },
+  {
+   "type": "Tonight",
+   "url": "/family/tonight",
+   "width": 1440,
+   "h1": "A Family for the World",
+   "choicesFirstScreen": 14,
+   "choicesFirstScreenInMain": 4,
+   "wordsBeforeFirstAction": 10,
+   "firstAction": "Start at the table",
+   "screens": 3.9,
+   "actionsInMain": 12
+  },
+  {
+   "type": "Catechism",
+   "url": "/family/catechism",
+   "width": 1440,
+   "h1": "The Family Catechism",
+   "choicesFirstScreen": 13,
+   "choicesFirstScreenInMain": 3,
+   "wordsBeforeFirstAction": 11,
+   "firstAction": "New to this? How to use a family catechism",
+   "screens": 11.1,
+   "actionsInMain": 93
+  },
+  {
+   "type": "Tool",
+   "url": "/tools/wisdom-finder",
+   "width": 1440,
+   "h1": "What Does the Bible Say About What I Am Facing?",
+   "choicesFirstScreen": 22,
+   "choicesFirstScreenInMain": 12,
+   "wordsBeforeFirstAction": 48,
+   "firstAction": "How long, and what this keeps",
+   "screens": 4,
+   "actionsInMain": 234
+  },
+  {
+   "type": "Assessment",
+   "url": "/tools/emotional-health",
+   "width": 1440,
+   "h1": "Emotional Health Self-Check",
+   "choicesFirstScreen": 15,
+   "choicesFirstScreenInMain": 5,
+   "wordsBeforeFirstAction": 37,
+   "firstAction": "How long, and what this keeps",
+   "screens": 3.4,
+   "actionsInMain": 4
+  },
+  {
+   "type": "Academy",
+   "url": "/academy",
+   "width": 1440,
+   "h1": "The LiveWell Academy",
+   "choicesFirstScreen": 11,
+   "choicesFirstScreenInMain": 1,
+   "wordsBeforeFirstAction": 40,
+   "firstAction": "Choose where to begin",
+   "screens": 8.4,
+   "actionsInMain": 21
+  },
+  {
+   "type": "Academy program",
+   "url": "/academy/new-to-faith",
+   "width": 1440,
+   "h1": "New to Faith",
+   "choicesFirstScreen": 13,
+   "choicesFirstScreenInMain": 3,
+   "wordsBeforeFirstAction": 12,
+   "firstAction": "Start: New to faith, or coming back",
+   "screens": 4.3,
+   "actionsInMain": 19
+  },
+  {
+   "type": "Track",
+   "url": "/tracks/new-to-this",
+   "width": 1440,
+   "h1": "New to faith, or coming back",
+   "choicesFirstScreen": 13,
+   "choicesFirstScreenInMain": 3,
+   "wordsBeforeFirstAction": 43,
+   "firstAction": "Start at session 1",
+   "screens": 4.5,
+   "actionsInMain": 21
+  },
+  {
+   "type": "Track session",
+   "url": "/tracks/new-to-this/1",
+   "width": 1440,
+   "h1": "Who Jesus is",
+   "choicesFirstScreen": 14,
+   "choicesFirstScreenInMain": 4,
+   "wordsBeforeFirstAction": 3,
+   "firstAction": "New to faith, or coming back",
+   "screens": 5.1,
+   "actionsInMain": 17
+  },
+  {
+   "type": "History lesson",
+   "url": "/theology/history/the-apostolic-age",
+   "width": 1440,
+   "h1": "The First Christians: From Pentecost to the Generation After the Apostles",
+   "choicesFirstScreen": 13,
+   "choicesFirstScreenInMain": 3,
+   "wordsBeforeFirstAction": 87,
+   "firstAction": "Play the film",
+   "screens": 10.4,
+   "actionsInMain": 14
+  },
+  {
+   "type": "Creed",
+   "url": "/resources/creeds/apostles-creed",
+   "width": 1440,
+   "h1": "The Apostles' Creed",
+   "choicesFirstScreen": 12,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 586,
+   "firstAction": "1 Peter 3:19",
+   "screens": 4.8,
+   "actionsInMain": 7
+  },
+  {
+   "type": "Doctrine study",
+   "url": "/study/bible/doctrines",
+   "width": 1440,
+   "h1": "The Doctrines of the Bible",
+   "choicesFirstScreen": 14,
+   "choicesFirstScreenInMain": 4,
+   "wordsBeforeFirstAction": 62,
+   "firstAction": "God Speaks: Revelation and Scripture God makes him",
+   "screens": 10,
+   "actionsInMain": 65
+  },
+  {
+   "type": "Find Help",
+   "url": "/help",
+   "width": 1440,
+   "h1": "Find Help",
+   "choicesFirstScreen": 27,
+   "choicesFirstScreenInMain": 17,
+   "wordsBeforeFirstAction": 50,
+   "firstAction": "For example: I can't sleep because I'm worried",
+   "screens": 8.1,
+   "actionsInMain": 70
+  },
+  {
+   "type": "Care page",
+   "url": "/help/anxiety",
+   "width": 1440,
+   "h1": "I can't stop worrying",
+   "choicesFirstScreen": 21,
+   "choicesFirstScreenInMain": 11,
+   "wordsBeforeFirstAction": 237,
+   "firstAction": "Call 988 (988 Suicide & Crisis Lifeline)",
+   "screens": 22.1,
+   "actionsInMain": 58
+  },
+  {
+   "type": "Study guide",
+   "url": "/studyguides/lament",
+   "width": 1440,
+   "h1": "Lament: A Bible Study on Praying Your Pain",
+   "choicesFirstScreen": 14,
+   "choicesFirstScreenInMain": 4,
+   "wordsBeforeFirstAction": 37,
+   "firstAction": "Leader's Guide (PDF)",
+   "screens": 26.7,
+   "actionsInMain": 31
+  },
+  {
+   "type": "Context guide",
+   "url": "/resources/context",
+   "width": 1440,
+   "h1": "The world the Bible was written in",
+   "choicesFirstScreen": 14,
+   "choicesFirstScreenInMain": 4,
+   "wordsBeforeFirstAction": 28,
+   "firstAction": "The Old Testament's world What it was like · 5 gui",
+   "screens": 6.3,
+   "actionsInMain": 57
+  },
+  {
+   "type": "Books",
+   "url": "/books",
+   "width": 1440,
+   "h1": "Books by James Bell",
+   "choicesFirstScreen": 11,
+   "choicesFirstScreenInMain": 1,
+   "wordsBeforeFirstAction": 57,
+   "firstAction": "A Higher Allegiance",
+   "screens": 3.5,
+   "actionsInMain": 16
+  },
+  {
+   "type": "Book page",
+   "url": "/books/believe",
+   "width": 1440,
+   "h1": "Believe",
+   "choicesFirstScreen": 14,
+   "choicesFirstScreenInMain": 4,
+   "wordsBeforeFirstAction": 9,
+   "firstAction": "Download PDF",
+   "screens": 5,
+   "actionsInMain": 11
+  },
+  {
+   "type": "Downloads",
+   "url": "/downloads",
+   "width": 1440,
+   "h1": "Downloads",
+   "choicesFirstScreen": 12,
+   "choicesFirstScreenInMain": 2,
+   "wordsBeforeFirstAction": 107,
+   "firstAction": "Support this work",
+   "screens": 20.1,
+   "actionsInMain": 294
+  },
+  {
+   "type": "Search results",
+   "url": "/search?q=anxiety",
+   "width": 1440,
+   "h1": "Search LiveWell",
+   "choicesFirstScreen": 17,
+   "choicesFirstScreenInMain": 7,
+   "wordsBeforeFirstAction": 5,
+   "firstAction": "Search the site, or look up a passage",
+   "screens": 5.4,
+   "actionsInMain": 31
+  },
+  {
+   "type": "Support",
+   "url": "/support",
+   "width": 1440,
+   "h1": "Support this work",
+   "choicesFirstScreen": 11,
+   "choicesFirstScreenInMain": 1,
+   "wordsBeforeFirstAction": 79,
+   "firstAction": "Each month",
+   "screens": 4.3,
+   "actionsInMain": 15
+  },
+  {
+   "type": "Contact",
+   "url": "/contact",
+   "width": 1440,
+   "h1": "Write to James",
+   "choicesFirstScreen": 25,
+   "choicesFirstScreenInMain": 15,
+   "wordsBeforeFirstAction": 23,
+   "firstAction": "Pastorjbell206@gmail.com",
+   "screens": 2.2,
+   "actionsInMain": 11
+  },
+  {
+   "type": "My Library",
+   "url": "/my-library",
+   "width": 1440,
+   "h1": "My Library",
+   "choicesFirstScreen": 16,
+   "choicesFirstScreenInMain": 6,
+   "wordsBeforeFirstAction": 60,
+   "firstAction": "Find help for what you're facing",
+   "screens": 2.8,
+   "actionsInMain": 9
+  },
+  {
+   "type": "Not found",
+   "url": "/no-such-page-xyz",
+   "width": 1440,
+   "h1": "There is no page here.",
+   "choicesFirstScreen": 13,
+   "choicesFirstScreenInMain": 3,
+   "wordsBeforeFirstAction": 29,
+   "firstAction": "Back to the front page",
+   "screens": 2.1,
+   "actionsInMain": 3
+  }
+ ],
+ "phoneMenu": {
+  "doorsStartAtY": 925,
+  "screenHeight": 844,
+  "menuHeight": 1510,
+  "note": "eight Explore pictures come first; the six doors start below the first screen"
+ },
+ "names": {
+  "footer": {
+   "links": {
+    "https://endsinitiative.org": "ENDS (Ends of the Earth Initiative) (opens in a new tab)",
+    "/study": "Study the Bible",
+    "/study/films": "Bible films",
+    "/study/bible": "Read the Study Bible",
+    "/study/how-to-study": "How to study the Bible",
+    "/study/bible/search": "Search the Bible",
+    "/resources/context": "Bible background",
+    "/study/plans": "Reading plans",
+    "/theology/history": "Church history",
+    "/theology/history#course": "The course",
+    "/theology/history#timeline": "The timeline",
+    "/theology/history/people": "The people",
+    "/resources/creeds": "Creeds and confessions",
+    "/theology/traditions": "Christian traditions",
+    "/theology/reading-the-bible": "How culture reads the Bible",
+    "/topics": "Hard questions",
+    "/answers": "Honest Answers",
+    "/skeptics": "For skeptics",
+    "/questions": "The case for the faith",
+    "/study/bible/doctrines": "What Christians believe",
+    "/theology/compare": "Where Christians differ",
+    "/life": "Everyday life",
+    "/family": "Family",
+    "/family/tonight": "Tonight's devotion",
+    "/family/devotions": "All family devotions",
+    "/family/catechism": "The family catechism",
+    "/family/reading-plans": "Family reading plans",
+    "/tools": "Tools and resources",
+    "/tools#study": "Study",
+    "/tools#check-yourself": "Check yourself",
+    "/tools#pray-and-practise": "Pray and practice",
+    "/plans": "Eight-week plans",
+    "/studyguides": "Small group study guides",
+    "/downloads": "Downloads",
+    "/writing": "Essays",
+    "/about": "About James",
+    "/books": "Books",
+    "/speaking": "Speaking",
+    "/connect": "Find James",
+    "/contact": "Contact",
+    "/subscribe": "Subscribe",
+    "/support": "Support this work",
+    "https://substack.com/@jamesbell333289": "Substack",
+    "https://www.facebook.com/james.bell.609252": "Facebook",
+    "https://www.facebook.com/livewellbyjamesbell": "LiveWell on Facebook",
+    "https://www.youtube.com/@livewellbyjamesbell": "YouTube",
+    "/rss.xml": "RSS",
+    "/help": "Find Help",
+    "/my-library": "My Library",
+    "/explore": "Everything on LiveWell",
+    "/app": "LiveWell on your phone",
+    "/privacy": "Privacy",
+    "/terms": "Terms",
+    "/accessibility": "Accessibility"
+   },
+   "cols": [
+    "BIBLE",
+    "HISTORY",
+    "QUESTIONS",
+    "FAMILY",
+    "TOOLS",
+    "ESSAYS",
+    "ABOUT"
+   ]
+  },
+  "home": [
+   [
+    "/study/bible/doctrines",
+    "believe"
+   ],
+   [
+    "https://6tank2ikr2l6p1eo.public.blob.vercel-storage.com/films/livewell-welcome-2.mp4",
+    "Download the film"
+   ],
+   [
+    "/study/bible/doctrines",
+    "1 Know what you believe What Christians believe"
+   ],
+   [
+    "/theology/history",
+    "2 Understand why Church history"
+   ],
+   [
+    "/life",
+    "3 Learn to live it well Everyday life"
+   ],
+   [
+    "/family/devotions/advent-2",
+    "A Family for the World"
+   ],
+   [
+    "/start#skeptical",
+    "I'm skeptical"
+   ],
+   [
+    "/help/doubt",
+    "I have doubts"
+   ],
+   [
+    "/start#new",
+    "I'm new to this"
+   ],
+   [
+    "/start#stepped-back",
+    "I've stepped back from faith"
+   ],
+   [
+    "/start#deeper",
+    "I want to go deeper"
+   ],
+   [
+    "/start#family",
+    "I'm leading a family"
+   ],
+   [
+    "/studyguides",
+    "I'm a pastor or group leader"
+   ],
+   [
+    "/explore",
+    "See everything on LiveWell"
+   ],
+   [
+    "/explore/bible",
+    "Bible Every book with notes beside the text, the films, the "
+   ],
+   [
+    "/explore/theology",
+    "Theology What Christians confess, where faithful churches di"
+   ],
+   [
+    "/explore/history",
+    "Church history Two thousand years told in order, with the pe"
+   ],
+   [
+    "/explore/apologetics",
+    "Apologetics The case for the faith, weighed fairly, with the"
+   ],
+   [
+    "/explore/culture",
+    "Christianity and culture How every age and place has read th"
+   ],
+   [
+    "/explore/questions",
+    "Difficult questions Suffering, hell, doubt and the silence o"
+   ],
+   [
+    "/explore/living",
+    "Christian living Marriage, work, money, grief and prayer, by"
+   ],
+   [
+    "/explore/church",
+    "Church and leadership Group studies with leader guides, and "
+   ],
+   [
+    "/start",
+    "Start here Wherever you are"
+   ],
+   [
+    "/family",
+    "Family Tonight's devotion"
+   ],
+   [
+    "/tools",
+    "Tools"
+   ],
+   [
+    "/writing",
+    "Essays"
+   ],
+   [
+    "/books",
+    "Books"
+   ],
+   [
+    "/connect",
+    "Find James"
+   ],
+   [
+    "/study/films",
+    "Every film"
+   ],
+   [
+    "/study/bible",
+    "Open the Study Bible"
+   ],
+   [
+    "/theology/history",
+    "The whole course"
+   ],
+   [
+    "/writing",
+    "All the essays"
+   ],
+   [
+    "/writing/every-generation-was-sure-it-was",
+    "START WITH THIS ONE Every Generation Was Sure It Was Right"
+   ],
+   [
+    "/writing/can-a-christian-get-a-tattoo",
+    "November 26, 2026 Can a Christian Get a Tattoo?"
+   ],
+   [
+    "/writing/do-people-who-die-by-suicide-go-to-heaven",
+    "November 26, 2026 Do People Who Die by Suicide Go to Heaven?"
+   ],
+   [
+    "/writing/if-i-forgive-them-do-i-have-to-trust-them-again",
+    "November 26, 2026 If I Forgive Them, Do I Have to Trust Them"
+   ],
+   [
+    "/writing/is-anxiety-a-sign-of-weak-faith",
+    "November 26, 2026 Is Anxiety a Sign of Weak Faith?"
+   ],
+   [
+    "/writing/is-it-wrong-to-be-angry-at-god",
+    "November 26, 2026 Is It Wrong to Be Angry at God?"
+   ],
+   [
+    "/books/a-higher-allegiance",
+    ""
+   ],
+   [
+    "/books/blind-spots",
+    ""
+   ]
+  ],
+  "pages": {
+   "/study": {
+    "place": "BIBLE",
+    "h1": "Study the Bible",
+    "title": "Study the Bible and Church History | LiveWell",
+    "search": "BIBLE / Study the Bible"
+   },
+   "/study/bible": {
+    "place": "BIBLE",
+    "h1": "The Study Bible",
+    "title": "Free Online Study Bible: Notes on Every Chapter | LiveWell",
+    "search": "BIBLE / Read the Study Bible"
+   },
+   "/study/films": {
+    "place": "BIBLE",
+    "h1": "Bible films",
+    "title": "Bible Films: The Story, the Books and the Big Ideas | LiveWell",
+    "search": "BIBLE / Bible films"
+   },
+   "/study/how-to-study": {
+    "place": "BIBLE",
+    "h1": "How to study the Bible",
+    "title": "How to Study the Bible, in Seven Steps | LiveWell",
+    "search": "BIBLE / How to study the Bible"
+   },
+   "/study/plans": {
+    "place": "BIBLE",
+    "h1": "Bible reading plans",
+    "title": "Bible Reading Plans: Every Plan in One Place | LiveWell",
+    "search": "BIBLE / Reading plans"
+   },
+   "/resources/context": {
+    "place": "BIBLE",
+    "h1": "The world the Bible was written in",
+    "title": "Bible Background: The World Behind the Bible | LiveWell",
+    "search": "TOOLS / Bible background"
+   },
+   "/theology/history": {
+    "place": "HISTORY",
+    "h1": "Church history",
+    "title": "Church History, From the Apostles to Today | LiveWell",
+    "search": "HISTORY / Church history"
+   },
+   "/resources/creeds": {
+    "place": "HISTORY",
+    "h1": "The creeds and confessions of the church",
+    "title": "The Creeds and Confessions, With Plain Notes | LiveWell",
+    "search": "HISTORY / Creeds and confessions"
+   },
+   "/theology/traditions": {
+    "place": "HISTORY",
+    "h1": "Christian traditions",
+    "title": "Why Are There So Many Churches? | LiveWell",
+    "search": "HISTORY / Christian traditions"
+   },
+   "/topics": {
+    "place": "QUESTIONS",
+    "h1": "Hard questions",
+    "title": "Hard Questions About Faith, by Topic | LiveWell",
+    "search": "QUESTIONS / Hard questions"
+   },
+   "/answers": {
+    "place": "QUESTIONS",
+    "h1": "Honest answers to hard questions",
+    "title": "Hard Questions About Christianity, Answered | LiveWell",
+    "search": "QUESTIONS / Honest Answers"
+   },
+   "/questions": {
+    "place": "QUESTIONS",
+    "h1": "The case for the faith",
+    "title": "The case for the faith | LiveWell",
+    "search": "QUESTIONS / The case for the faith"
+   },
+   "/skeptics": {
+    "place": "QUESTIONS",
+    "h1": "For skeptics",
+    "title": "For Skeptics: Questions You Can Test | LiveWell",
+    "search": "QUESTIONS / For skeptics"
+   },
+   "/study/bible/doctrines": {
+    "place": "THE STUDY BIBLE",
+    "h1": "The Doctrines of the Bible",
+    "title": "What the Bible Teaches: 62 Doctrine Studies | LiveWell",
+    "search": "QUESTIONS / What Christians believe"
+   },
+   "/theology/compare": {
+    "place": "QUESTIONS",
+    "h1": "Where Christians differ",
+    "title": "Compare Christian Views on Disputed Doctrines | LiveWell",
+    "search": "QUESTIONS / Where Christians differ"
+   },
+   "/life": {
+    "place": "QUESTIONS",
+    "h1": "Everyday life",
+    "title": "Christian Living: Home, Work, Money, Body, Soul | LiveWell",
+    "search": "QUESTIONS / Everyday life"
+   },
+   "/wisdom": {
+    "place": "QUESTIONS · EVERYDAY LIFE | QUESTIONS | EVERYDAY LIFE",
+    "h1": "What the Bible says, by subject",
+    "title": "Bible Wisdom for Money, Work, Anger, Marriage | LiveWell",
+    "search": "EVERYDAY LIFE / What the Bible says, by subject"
+   },
+   "/family": {
+    "place": "FAMILY",
+    "h1": "Faith at the family table",
+    "title": "Family Devotions and Discipling Your Kids | LiveWell",
+    "search": "FAMILY / Family"
+   },
+   "/family/tonight": {
+    "place": "FAMILY · TONIGHT | FAMILY",
+    "h1": "A Family for the World",
+    "title": "A Family for the World: A Family Devotion | LiveWell",
+    "search": "FAMILY / Tonight's devotion"
+   },
+   "/family/devotions": {
+    "place": "FAMILY · DEVOTIONS | FAMILY",
+    "h1": "A devotion a week, together.",
+    "title": "Family Devotions for Every Week of the Year | LiveWell",
+    "search": "FAMILY / All family devotions"
+   },
+   "/family/catechism": {
+    "place": "FAMILY",
+    "h1": "The Family Catechism",
+    "title": "Family Catechism: 76 Questions and Answers | LiveWell",
+    "search": "FAMILY / The family catechism"
+   },
+   "/tools": {
+    "place": "TOOLS",
+    "h1": "Tools and resources",
+    "title": "Free Bible Study, Prayer, and Family Tools | LiveWell",
+    "search": "TOOLS / Tools and resources"
+   },
+   "/plans": {
+    "place": "TOOLS",
+    "h1": "Eight-week plans",
+    "title": "8-Week Plans for Anxiety, Grief, Marriage, Doubt | LiveWell",
+    "search": "TOOLS / Eight-week plans"
+   },
+   "/studyguides": {
+    "place": "TOOLS",
+    "h1": "Small group study guides",
+    "title": "Free Bible Study Guides for Small Groups | LiveWell",
+    "search": "TOOLS / Small group study guides"
+   },
+   "/downloads": {
+    "place": "TOOLS",
+    "h1": "Downloads",
+    "title": "Free Printable Bible Study Guides and PDFs | LiveWell",
+    "search": "TOOLS / Downloads"
+   },
+   "/academy": {
+    "place": "",
+    "h1": "The LiveWell Academy",
+    "title": "The LiveWell Academy: Learn the Bible from the Beginning",
+    "search": "The LiveWell Academy / A free Bible academy in five levels: from first opening the Bible to understanding it whole, knowing what Christians believe and why, and explaining it to others. Short sessions, your progress kept, certificates (unaccredited)."
+   },
+   "/tracks": {
+    "place": "BIBLE · HOW TO STUDY THE BIBLE | BIBLE | HOW TO STUDY THE BIBLE",
+    "h1": "Tracks",
+    "title": "Tracks: Short Sessions in Order, Step by Step | LiveWell",
+    "search": "HOW TO STUDY THE BIBLE / Tracks"
+   },
+   "/writing": {
+    "place": "ESSAYS",
+    "h1": "Essays",
+    "title": "Essays by James Bell",
+    "search": "ESSAYS / Essays"
+   },
+   "/books": {
+    "place": "ABOUT",
+    "h1": "Books by James Bell",
+    "title": "Books by James Bell",
+    "search": "ABOUT / Books"
+   },
+   "/about": {
+    "place": "ABOUT",
+    "h1": "James Bell",
+    "title": "About James Bell",
+    "search": "ABOUT / About James"
+   },
+   "/connect": {
+    "place": "ABOUT",
+    "h1": "Find James",
+    "title": "Find James Bell: Substack, Facebook, Essays, and Contact",
+    "search": "ABOUT / Find James"
+   },
+   "/contact": {
+    "place": "ABOUT",
+    "h1": "Write to James",
+    "title": "Contact James Bell",
+    "search": "ABOUT / Contact"
+   },
+   "/support": {
+    "place": "ABOUT",
+    "h1": "Support this work",
+    "title": "Support This Work | LiveWell",
+    "search": "ABOUT / Support this work"
+   },
+   "/help": {
+    "place": "988 | HOME to 741741 | 911 | More lines below",
+    "h1": "Find Help",
+    "title": "Find Help: Anxiety, Grief, Doubt, Marriage | LiveWell",
+    "search": "Find Help / Help for a hard season, starting from what you are facing."
+   },
+   "/start": {
+    "place": "START HERE",
+    "h1": "Start where you are",
+    "title": "New to Faith, or Coming Back: Where to Start | LiveWell",
+    "search": "New here? Start here / Where to begin if you are new to the faith or coming back to it."
+   },
+   "/explore": {
+    "place": "THE WHOLE SITE",
+    "h1": "Everything on LiveWell",
+    "title": "Everything on LiveWell",
+    "search": "Everything on LiveWell / Every door, room and tool on LiveWell, on one page."
+   },
+   "/my-library": {
+    "place": "TOOLS",
+    "h1": "My Library",
+    "title": "My Library: What You've Saved and Started on LiveWell",
+    "search": "My Library / What you have saved and started, kept on this device."
+   },
+   "/study/bible/john/3": {
+    "place": "THE STUDY BIBLE"
+   },
+   "/study/explorer/watch/book-mark": {
+    "place": "BIBLE EXPLORER"
+   },
+   "/answers/is-faith-irrational": {
+    "place": "HONEST ANSWERS"
+   },
+   "/wisdom/anxiety": {
+    "place": "QUESTIONS · WHAT THE BIBLE SAYS, BY SUBJECT | QUESTIONS | WHAT THE BIBLE SAYS, BY SUBJECT"
+   },
+   "/family/devotions/advent-2": {
+    "place": "FAMILY · TONIGHT | FAMILY"
+   },
+   "/tools/wisdom-finder": {
+    "place": "TOOLS · STUDY | TOOLS | STUDY"
+   },
+   "/tracks/new-to-this/1": {
+    "place": "BIBLE · TRACKS | BIBLE | TRACKS"
+   },
+   "/academy/new-to-faith": {
+    "place": "ACADEMY"
+   },
+   "/theology/history/the-apostolic-age": {
+    "place": "CHURCH HISTORY · LESSON 1 OF 14"
+   },
+   "/resources/creeds/apostles-creed": {
+    "place": "HISTORY · CREEDS AND CONFESSIONS · C. AD 200–700 | HISTORY | CREEDS AND CONFESSIONS"
+   },
+   "/help/anxiety": {
+    "place": "988 | HOME to 741741 | 911 | More help below | FIND HELP"
+   },
+   "/studyguides/lament": {
+    "place": "STUDY GUIDE FOR GROUPS"
+   },
+   "/books/believe": {
+    "place": "ABOUT · BOOKS · EBOOK | ABOUT | BOOKS"
+   },
+   "/life/addiction-and-the-long-road-back": {
+    "place": "QUESTIONS · EVERYDAY LIFE · THE SEASONS AND THE CRISES | QUESTIONS | EVERYDAY LIFE"
+   },
+   "/questions/god/the-cosmological-argument": {
+    "place": "GOD, FAITH AND REASON"
+   }
+  }
+ }
+}
