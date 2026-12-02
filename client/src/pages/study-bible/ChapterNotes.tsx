@@ -58,7 +58,7 @@ export function useStoryPlace(slug: string, chapter: number): Place | null | und
 }
 
 /** Above the text: the chapter's heading, summary, and place in the story. */
-export function ChapterHead({ note, place }: { note: ChapterNote | null | undefined; place: Place | null | undefined }) {
+export function ChapterHead({ note, place, shown }: { note: ChapterNote | null | undefined; place: Place | null | undefined; /** On a phone the head opens from a closed row; it is measured again when it does. */ shown?: boolean }) {
   // On a phone the summary shows its first three lines (index.css,
   // .sb-summary), so the chapter's first verse is on the first screen; the
   // rest is one tap away, and the tap is offered only when something is cut.
@@ -73,7 +73,7 @@ export function ChapterHead({ note, place }: { note: ChapterNote | null | undefi
   useLayoutEffect(() => {
     const el = summary.current;
     if (el && !whole) setCut(el.scrollHeight > el.clientHeight + 2);
-  }, [text, whole]);
+  }, [text, whole, shown]);
   if (!note) return null;
   const hard = hardQuestions(note).length;
   const jump: CSSProperties = { ...quietLink, display: "inline-flex", alignItems: "center", minHeight: "44px", fontFamily: "var(--U)", fontSize: "13.5px" };

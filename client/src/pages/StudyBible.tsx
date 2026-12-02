@@ -16,7 +16,7 @@
 import { Fragment, lazy, Suspense, useEffect, useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useRoute, useSearch } from "wouter";
 import { useLocationProperty } from "wouter/use-browser-location";
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, NotebookPen, PencilLine, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, NotebookPen, PencilLine, SlidersHorizontal, X } from "lucide-react";
 
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
@@ -222,6 +222,12 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
   const [chosen, setChosen] = useState(() => readView() !== null);
   const [viewSaveFailed, setViewSaveFailed] = useState(false);
   const [sizeOpen, setSizeOpen] = useState(false);
+  // On a phone the other translations, the language switch, the find box and
+  // the chapter's summary sit behind one row ("Summary and reading options"),
+  // so the text is on the first screen. The row and what it hides are CSS
+  // (.sb-optrow, .sb-opt in index.css): on a wide screen nothing is folded
+  // and the row is not drawn. Whether it is open is not kept anywhere.
+  const [optsOpen, setOptsOpen] = useState(false);
   const textSize = useTextSize();
   const [picked, setPicked] = useState<{ key: string; hash: string; sel: Selection } | null>(null);
   const [tall, setTall] = useState(false);
@@ -431,7 +437,7 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
           <p style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "0 12px", margin: "4px 0 0", fontFamily: "var(--U)", fontSize: "13px", lineHeight: 1.5, color: "var(--ink-muted)" }}>
             <span style={{ color: "var(--ink)", fontWeight: 600 }}>{BIBLE_TRANSLATION}</span>
             {!reading && (
-              <span>
+              <span id="sb-opt-also" className="sb-opt" data-open={optsOpen || undefined}>
                 Also in{" "}
                 {OTHER_TRANSLATIONS.map((t) => (
                   <a key={t.code} href={translationHref(book.name, chapter, t.code)} target="_blank" rel="noopener noreferrer" aria-label={`${book.name} ${chapter} in the ${t.name}, on another site`} style={{ ...quietLink, display: "inline-block", padding: "13px 6px", margin: "-13px -1px" }}>{t.name}</a>
@@ -467,7 +473,14 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
           )}
           {viewSaveFailed && <p role="alert" className="sb-marks__alert">Couldn't save to this browser — your work here will not survive a reload.</p>}
           {!reading && (
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "10px", marginTop: "8px" }}>
+            <button type="button" className="sb-optrow" aria-expanded={optsOpen} aria-controls="sb-opt-also sb-opt-text sb-opt-about" onClick={() => setOptsOpen((o) => !o)}>
+              <SlidersHorizontal size={16} strokeWidth={1.75} aria-hidden />
+              <span>Summary and reading options</span>
+              <ChevronDown className="sb-optrow__chev" size={18} strokeWidth={1.75} aria-hidden />
+            </button>
+          )}
+          {!reading && (
+            <div id="sb-opt-text" className="sb-opt" data-open={optsOpen || undefined} style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "10px", marginTop: "8px" }}>
               <div role="group" aria-label="How to show the text" style={{ display: "inline-flex", flex: "0 0 auto", border: "1px solid var(--border)", borderRadius: "999px", overflow: "hidden" }}>
                 {(["reading", "interlinear"] as Mode[]).map((m) => (
                   <button key={m} type="button" aria-pressed={mode === m} onClick={() => changeMode(m)} style={{ minHeight: "44px", padding: "0 16px", border: "none", cursor: "pointer", fontFamily: "var(--U)", fontSize: "13px", fontWeight: 600, background: mode === m ? "var(--ink)" : "var(--card)", color: mode === m ? "var(--bone)" : "var(--ink)" }}>
@@ -494,7 +507,11 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
                 number and rewrapped the lines after it. Read waits for the
                 words alone. */}
             {waiting && <span hidden data-lw-loading />}
-            {!reading && <ChapterHead note={note} place={place} />}
+            {!reading && (
+              <div id="sb-opt-about" className="sb-opt" data-open={optsOpen || undefined}>
+                <ChapterHead note={note} place={place} shown={optsOpen} />
+              </div>
+            )}
             {failed && !(reading ? readData : data) ? (
               <LoadFailed what={`${book.name} ${chapter}`} onRetry={() => { setFailedKey(null); setNonce((n) => n + 1); }} backHref={`/study/bible/${book.slug}`} backLabel={`All of ${book.name}`} />
             ) : reading ? (

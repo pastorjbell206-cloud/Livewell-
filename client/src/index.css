@@ -2147,6 +2147,16 @@ html.dark{--mark-a:#4A3C0E;--mark-b:#343B26;--mark-c:#22333C;--mark-line:#6A6252
 .sb-aa{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:46px;border:1px solid var(--borderdk);border-radius:999px;background:var(--card);color:var(--ink);font-family:var(--F);font-size:21px;line-height:1;cursor:pointer}
 .sb-aa[aria-expanded="true"]{border-color:var(--ink)}
 .sb-sizerow{margin-top:8px}
+/* On a phone, one row holds the other translations, the language switch, the
+ * find box and the chapter's summary (.sb-opt), so the text is on the first
+ * screen. On a wide screen nothing is folded and the row is not drawn. */
+.sb-optrow{display:none}
+@media (max-width:999px){
+  .sb-optrow{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;padding:0;border:0;background:none;color:var(--ink);font-family:var(--U);font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--borderdk);text-underline-offset:.22em}
+  .sb-optrow svg{flex:none;color:var(--ink-muted)}
+  .sb-optrow[aria-expanded="true"] .sb-optrow__chev{transform:rotate(180deg)}
+  .sb-opt:not([data-open]){display:none !important}
+}
 .sb-hint{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;padding:0 0 0 12px;border-left:2px solid var(--mustard);font-family:var(--U);font-size:13.5px;line-height:1.5;color:var(--ink-muted)}
 .sb-hint button:not(.sb-hint__x){border:0;padding:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:3px;cursor:pointer;min-height:24px}
 .sb-hint__x{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:var(--ink-muted);cursor:pointer}
