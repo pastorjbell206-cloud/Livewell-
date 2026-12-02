@@ -75,7 +75,7 @@ export const HOME_WHO =
 
 /** James's portrait, the same photograph /about and the author card use. */
 export const PORTRAIT_URL =
-  "https://d2xsxph8kpxj0f.cloudfront.net/310519663366638960/KoRED62UaUJB6FH9jFpuEG/IMG_4533_137f3486.jpeg";
+  "/images/james-bell-portrait.jpg";
 
 export const NEWSLETTER_PITCH_PASTORAL = {
   title: "The Pastor's Letter, Tuesday mornings",
