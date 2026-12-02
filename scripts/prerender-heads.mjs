@@ -222,19 +222,27 @@ function ogImageUrl(title, pillar) {
 /** The slugs on the /books shelf (client/src/lib/bookShelf.ts). */
 const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "believe"]);
 
+/**
+ * The live outside channels (client/src/lib/channels.ts, SAME_AS), read as text
+ * so the static head names the same profiles as the page's own schema.
+ */
+function sameAs() {
+  const src = fs.readFileSync(path.join(REPO_ROOT, "client/src/lib/channels.ts"), "utf8");
+  return Array.from(src.matchAll(/url: "(https:\/\/[^"]+)",[\s\S]*?live: (true|false)/g)).filter((m) => m[2] === "true").map((m) => m[1]);
+}
+
+// The same Person the About page gives (pages/About.tsx): his page is /about.
 function personSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     name: AUTHOR_NAME,
-    url: SITE_URL,
+    url: `${SITE_URL}/about`,
     jobTitle: "Pastor and writer",
     description:
       "James Bell pastors First Baptist Church of Fenton, Michigan, and writes. He came to faith from atheism, was raised without a father, and has five sons.",
-    sameAs: [
-      "https://substack.com/@jamesbell333289",
-      "https://www.facebook.com/james.bell.609252",
-    ],
+    worksFor: { "@type": "Organization", name: "First Baptist Church of Fenton" },
+    sameAs: sameAs(),
   };
 }
 
@@ -246,10 +254,7 @@ function orgSchema() {
     url: SITE_URL,
     description: "Connecting the depth of theology to the weight of everyday life.",
     founder: { "@type": "Person", name: AUTHOR_NAME, url: `${SITE_URL}/about` },
-    sameAs: [
-      "https://www.facebook.com/james.bell.609252",
-      "https://substack.com/@jamesbell333289",
-    ],
+    sameAs: sameAs(),
   };
 }
 
@@ -1320,7 +1325,26 @@ const PAGE_BODIES = {
       return `<li id="level-${l.n}"><p class="pre-eyebrow">Level ${l.n}</p><h3>${escapeHtml(l.title)}</h3><p>${escapeHtml(l.line)}</p>${programs ? `<ul>\n${programs}\n</ul>` : ""}</li>`;
     }).join("\n");
     const beside = d.programs.filter((p) => p.beside).map(card).join("\n");
+    // Each program as schema.org's Course, from programs.json: its title, what it gives, its page.
+    const courses = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      itemListElement: d.programs.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Course",
+          name: p.title,
+          description: p.outcome,
+          url: `${SITE_URL}/academy/${p.slug}`,
+          provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+          isAccessibleForFree: true,
+          inLanguage: "en",
+        },
+      })),
+    };
     return {
+      schemas: [courses],
       html: article([
         `<p class="pre-eyebrow"><a href="/tracks">Academy</a></p>`,
         `<h1>The LiveWell Academy</h1>`,
@@ -1407,6 +1431,107 @@ async function pageBody(routePath, title) {
  * without text, as before, and listed when the script runs.
  */
 let SSR_BODIES = {};
+
+// ---------------------------------------------------------------------------
+// Structured data read from the site's own data (the audit of 2026-12-02).
+// Nothing here is invented: no ISBN, no date a data file does not hold.
+
+/** "PT1M25S" from 85 seconds. */
+const isoDuration = (n) => `PT${Math.floor(n / 60) ? `${Math.floor(n / 60)}M` : ""}${n % 60}S`;
+
+/**
+ * A film as schema.org's VideoObject, from its own data. A film's data holds
+ * no date, so there is no uploadDate (Google's video results ask for one;
+ * schema.org does not).
+ */
+function videoSchema({ name, description, thumbnail, seconds, contentUrl, url }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name,
+    description,
+    thumbnailUrl: [thumbnail],
+    ...(seconds ? { duration: isoDuration(seconds) } : {}),
+    contentUrl,
+    url,
+    inLanguage: "en",
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
+}
+
+/** Each page that shows a narrated film, and the film's VideoObject (client/src/data/narrated-films.json, its line from the film library). */
+let FILM_SCHEMAS = null;
+function filmSchemas() {
+  if (FILM_SCHEMAS) return FILM_SCHEMAS;
+  FILM_SCHEMAS = new Map();
+  const films = readJsonSafe("client/src/data/narrated-films.json")?.films ?? [];
+  const lines = new Map((readJsonSafe("client/src/data/narrated-film-library.json")?.films ?? []).map((f) => [f.slug, f.line]));
+  for (const f of films) {
+    if (!f.page || !f.video || !f.poster || !f.title) continue;
+    const description = lines.get(f.slug) || f.lines?.[0]?.text;
+    if (!description) continue;
+    const page = f.page.split("#")[0];
+    const list = FILM_SCHEMAS.get(page) ?? [];
+    list.push(videoSchema({ name: f.title, description, thumbnail: f.poster, seconds: f.seconds, contentUrl: f.video, url: `${SITE_URL}${page}#film` }));
+    FILM_SCHEMAS.set(page, list);
+  }
+  return FILM_SCHEMAS;
+}
+
+/** A book on the shelf (client/src/lib/bookShelf.ts) as schema.org's Book, an ebook by James Bell. */
+let BOOK_SCHEMAS = null;
+async function loadBookSchemas() {
+  const { BOOK_SHELF = [] } = await loadTs("client/src/lib/bookShelf.ts");
+  BOOK_SCHEMAS = new Map(BOOK_SHELF.map((b) => [b.href, {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    name: b.title,
+    alternativeHeadline: b.sub,
+    description: b.blurb,
+    author: { "@type": "Person", name: AUTHOR_NAME, url: `${SITE_URL}/about` },
+    url: `${SITE_URL}${b.href}`,
+    image: `${SITE_URL}${b.cover}`,
+    bookFormat: "https://schema.org/EBook",
+    inLanguage: "en",
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  }]));
+}
+
+/**
+ * The hub pages' breadcrumbs, from where the catalogue puts each one
+ * (client/src/lib/pagePlace.ts trailFor, the line over the page's title).
+ */
+const HUB_PATHS = ["/study", "/topics", "/skeptics", "/family", "/tools", "/academy", "/books", "/downloads", "/help", "/writing"];
+let HUB_CRUMBS = new Map();
+async function loadHubCrumbs() {
+  const { trailFor } = await loadTs("client/src/lib/pagePlace.ts");
+  const { nameForHref } = await loadTs("client/src/lib/siteCatalog.ts");
+  const { BOOK_SHELF = [] } = await loadTs("client/src/lib/bookShelf.ts");
+  const own = { "/academy": "The LiveWell Academy" };
+  HUB_CRUMBS = new Map();
+  for (const p of [...HUB_PATHS, ...BOOK_SHELF.map((b) => b.href)]) {
+    const t = trailFor?.(p);
+    const name = own[p] ?? BOOK_SHELF.find((b) => b.href === p)?.title ?? nameForHref?.(p);
+    if (!name) continue;
+    const crumbs = [{ name: "Home", path: "" }];
+    if (t?.door && t.door.href !== p) crumbs.push({ name: t.door.name, path: t.door.href });
+    if (t?.room && t.room.href !== p && !t.room.href.includes("#")) crumbs.push({ name: t.room.name, path: t.room.href });
+    crumbs.push({ name, path: p });
+    HUB_CRUMBS.set(p, breadcrumbSchema(crumbs));
+  }
+}
+
+/** A page's head with the structured data its address calls for, each type once. */
+function withRouteSchemas(head, routePath) {
+  const p = routePath || "/";
+  const has = (type) => head.includes(`"@type":"${type}"`);
+  const add = [
+    ...(has("VideoObject") ? [] : filmSchemas().get(p) ?? []),
+    ...(BOOK_SCHEMAS?.get(p) && !has("Book") ? [BOOK_SCHEMAS.get(p)] : []),
+    ...(HUB_CRUMBS.get(p) && !has("BreadcrumbList") ? [HUB_CRUMBS.get(p)] : []),
+  ];
+  return add.length ? `${head}\n    ${add.map((x) => `<script type="application/ld+json">${escapeJson(x)}</script>`).join("\n    ")}` : head;
+}
 async function ssrPaths() {
   const { TOOLS = [] } = await loadTs("client/src/lib/toolsList.ts");
   const shelf = (await loadTs("client/src/lib/bookShelf.ts")).BOOK_SHELF ?? [];
@@ -1755,6 +1880,9 @@ function writeRoute(template, route, head, bodyHtml = "") {
   // largest paint; the app fetches it when it starts, behind the held page.
   const opensOnPicture = /<img\b[^>]*\bfetchpriority="high"/.test(bodyHtml);
   const preloads = isHome || opensOnPicture ? "" : chunkPreloads(route.path, template);
+  // The structured data a page carries by its address, whichever writer made
+  // it: a narrated film's VideoObject, a book's Book, a hub's breadcrumbs.
+  head = withRouteSchemas(head, route.path);
   let html = rewriteIndexHtml(template, preloads ? `${head}\n    ${preloads}` : head);
   // The front page's head also carries the script that fills the hero's tonight slot, early (homeSlotScript).
   if (isHome) html = withSlotScript(html, homeSlotScript());
@@ -2056,6 +2184,8 @@ async function main() {
   const template = fs.readFileSync(indexPath, "utf8");
   let wrote = 0;
 
+  await loadBookSchemas();
+  await loadHubCrumbs();
   const wanted = await ssrPaths();
   SSR_BODIES = await renderedBodies(REPO_ROOT, wanted, SITE_URL);
   const missed = wanted.filter((p) => !SSR_BODIES[p]);
@@ -2278,7 +2408,15 @@ async function main() {
         url,
         image: ogImageUrl(a.question),
         type: "article",
-        schemas: [breadcrumbSchema([{ name: "Home", path: "" }, SECTION_BY_ROUTE["/answers/"], { name: a.question, path: route }])],
+        schemas: [
+          breadcrumbSchema([{ name: "Home", path: "" }, SECTION_BY_ROUTE["/answers/"], { name: a.question, path: route }]),
+          // The question and the answer's own opening, word for word (data/answers.ts).
+          ...((a.paragraphs ?? []).length ? [{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [{ "@type": "Question", name: a.question, acceptedAnswer: { "@type": "Answer", text: a.paragraphs.join("\n\n"), url } }],
+          }] : []),
+        ],
       });
       const prev = answers[i - 1];
       const next = answers[i + 1];
@@ -2577,7 +2715,17 @@ async function main() {
         url: `${SITE_URL}${route}`,
         image: `${d.host}/${f.slug}-poster.jpg`,
         type: "article",
-        schemas: [breadcrumbSchema([{ name: "Home", path: "" }, { name: "Bible films", path: "/study/films" }, { name: f.title, path: route }])],
+        schemas: [
+          breadcrumbSchema([{ name: "Home", path: "" }, { name: "Bible films", path: "/study/films" }, { name: f.title, path: route }]),
+          videoSchema({
+            name: f.title,
+            description: `${from(f)}, in James Bell's own words: a film of ${said(f.seconds)}, with every word written under it.`,
+            thumbnail: `${d.host}/${f.slug}-poster.jpg`,
+            seconds: f.seconds,
+            contentUrl: `${d.host}/${f.slug}.mp4`,
+            url: `${SITE_URL}${route}`,
+          }),
+        ],
       });
       const line = (l) => (l.ref ? `<blockquote>${escapeHtml(l.text)} <strong>${escapeHtml(l.ref)}</strong></blockquote>` : `<p>${escapeHtml(l.text)}</p>`);
       const body = article([

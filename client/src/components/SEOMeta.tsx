@@ -11,6 +11,7 @@
  * first paint (and bots that ignore JS) gets something. When this component
  * mounts on a route, it overrides them.
  */
+import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { META_DESCRIPTION } from "@/lib/positioning";
 import { SITE_URL, SITE_NAME, AUTHOR_NAME, OG_DEFAULT_IMAGE } from "@/lib/site";
@@ -84,11 +85,22 @@ export function SEOMeta({
     : structuredData
       ? [structuredData]
       : [];
+  const schemaKey = schemas.map((s) => (s as { "@type"?: unknown })["@type"]).join(",");
+
+  // The prerendered head (scripts/prerender-heads.mjs) already holds this
+  // page's title, description, canonical and structured data; this page
+  // renders its own once the app runs. Each kind is said once: where the
+  // page renders its own, the static copy goes (the audit of 2026-12-02
+  // found every JSON-LD block twice). Static structured data of a kind the
+  // page does not render (a film's VideoObject, a hub's breadcrumbs) stays.
+  useEffect(() => {
+    dropStaticCopies(document);
+  }, [fullTitle, description, canonicalUrl, schemaKey]);
 
   return (
     <>
-      <title>{fullTitle}</title>
-      <meta name="description" content={description} />
+      <title data-lw-seo="">{fullTitle}</title>
+      <meta name="description" content={description} data-lw-seo="" />
       {keywords && <meta name="keywords" content={keywords} />}
       <meta name="author" content={author} />
       {/* "follow", matching the prerendered head (scripts/prerender-heads.mjs):
@@ -96,7 +108,7 @@ export function SEOMeta({
       {noindex && <meta name="robots" content="noindex, follow" />}
 
       {/* Canonical */}
-      <link rel="canonical" href={canonicalUrl} />
+      <link rel="canonical" href={canonicalUrl} data-lw-seo="" />
 
       {/* Open Graph */}
       <meta property="og:title" content={title} />
@@ -128,6 +140,7 @@ export function SEOMeta({
         <script
           key={i}
           type="application/ld+json"
+          data-lw-seo=""
           // Escape "<" so a literal "</script>" inside any field (article
           // bodies travel through here) can never close the tag early; it is
           // valid JSON and parses identically.
@@ -136,6 +149,30 @@ export function SEOMeta({
       ))}
     </>
   );
+}
+
+const LD = 'script[type="application/ld+json"]';
+const ldType = (el: Element): string => {
+  try {
+    return String((JSON.parse(el.textContent ?? "") as { "@type"?: unknown })["@type"] ?? "");
+  } catch {
+    return "";
+  }
+};
+
+/**
+ * Remove the static copy of each head tag this page renders itself (marked
+ * data-lw-seo): the title, description and canonical, and a JSON-LD block of
+ * a type the page renders. Exported for its test.
+ */
+export function dropStaticCopies(doc: Document): void {
+  for (const sel of ["title", 'meta[name="description"]', 'link[rel="canonical"]']) {
+    if (doc.querySelector(`${sel}[data-lw-seo]`)) doc.querySelectorAll(`${sel}:not([data-lw-seo])`).forEach((n) => n.remove());
+  }
+  const own = new Set(Array.from(doc.querySelectorAll(`${LD}[data-lw-seo]`)).map(ldType));
+  doc.querySelectorAll(`${LD}:not([data-lw-seo])`).forEach((n) => {
+    if (own.has(ldType(n))) n.remove();
+  });
 }
 
 // ─── Schema helpers ─────────────────────────────────────────────────────
