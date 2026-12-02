@@ -5,9 +5,11 @@
  * suffering, the Trinity or Christian nationalism leads to the one page that
  * holds the subject together. Read from the data, never typed on a page.
  */
+import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import data from "@/data/topic-clusters.json";
+import { pageIsReady } from "@/lib/prerender-hold";
 
 type Cluster = { id: string; name: string; main: string; title: string; pages: string[] };
 const CLUSTERS = (data as { clusters: Cluster[] }).clusters;
@@ -16,10 +18,46 @@ const BY_PAGE = new Map(CLUSTERS.flatMap((c) => c.pages.map((p) => [p, c] as con
 /** The cluster a page belongs to, when it is not the cluster's own main page. */
 export const clusterFor = (path: string): Cluster | undefined => BY_PAGE.get(path.split(/[?#]/)[0].replace(/\/$/, "") || "/");
 
+/**
+ * True once the page above has its heading and its main content (the same
+ * test the held prerendered text waits for) and has stopped growing for a
+ * moment. Drawn earlier, at the foot of a page still filling in, the link
+ * was pushed down the screen (a layout shift of 0.6 on /pathways/anxiety).
+ * Added once the page is still, it moves nothing but the footer, which
+ * starts below the screen.
+ */
+const STILL_MS = 600;
+function usePageSettled(on: boolean): boolean {
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    setSettled(false);
+    if (!on) return;
+    const main = document.getElementById("main");
+    if (!main) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const wait = () => {
+      clearTimeout(timer);
+      if (pageIsReady(main)) timer = setTimeout(() => setSettled(true), STILL_MS);
+    };
+    const changes = new MutationObserver(wait);
+    changes.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-lw-loading"] });
+    const sizes = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(wait);
+    sizes?.observe(main);
+    wait();
+    return () => {
+      clearTimeout(timer);
+      changes.disconnect();
+      sizes?.disconnect();
+    };
+  }, [on]);
+  return settled;
+}
+
 export default function ClusterMain() {
   const [path] = useLocation();
   const c = clusterFor(path);
-  if (!c) return null;
+  const settled = usePageSettled(Boolean(c));
+  if (!c || !settled) return null;
   return (
     <div style={{ background: "var(--bone)", padding: "0 var(--gutter) var(--s-5)" }}>
       <p className="lw-next" data-cluster={c.id}>

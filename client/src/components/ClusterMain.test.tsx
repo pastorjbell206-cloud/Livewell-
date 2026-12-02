@@ -46,20 +46,36 @@ describe("the subjects' main pages", () => {
     }
   });
 
-  it("leads a page on the subject to the main page, and shows nothing on the main page itself", () => {
+  it("leads a page on the subject to the main page, and shows nothing on the main page itself", async () => {
     const at = (p: string) => {
       const { hook } = memoryLocation({ path: p });
+      // As Layout has it: under the page's own content, inside main.
       return render(
         <Router hook={hook}>
-          <ClusterMain />
+          <main id="main">
+            <h1>A page</h1>
+            <ClusterMain />
+          </main>
         </Router>,
       );
     };
     const one = at("/pathways/suffering-and-grief");
-    expect(screen.getByRole("link", { name: "If God is good, why is there so much suffering?" }).getAttribute("href")).toBe("/answers/if-god-is-good-why-suffering");
+    expect((await screen.findByRole("link", { name: "If God is good, why is there so much suffering?" })).getAttribute("href")).toBe("/answers/if-god-is-good-why-suffering");
     expect(screen.getByText("The main page on suffering")).toBeTruthy();
     one.unmount();
+    // Not while the page is still loading: drawn then, it was pushed down the screen.
+    const { hook } = memoryLocation({ path: "/pathways/suffering-and-grief" });
+    const waiting = render(
+      <Router hook={hook}>
+        <main id="main">
+          <div data-lw-loading="" />
+          <ClusterMain />
+        </main>
+      </Router>,
+    );
+    expect(waiting.container.querySelector("[data-cluster]")).toBeNull();
+    waiting.unmount();
     const main = at("/answers/if-god-is-good-why-suffering");
-    expect(main.container.textContent).toBe("");
+    expect(main.container.textContent).toBe("A page");
   });
 });
