@@ -12,8 +12,18 @@
  * removed. Scrolled to before then, a section of a long page (/wisdom/money
  * #misread) landed about 540px below where its heading should sit. So the
  * scroll also waits until no held text remains.
+ *
+ * When the link leads to another page, the page being left may hold a part
+ * of the same name (every film block is #film). Found at once, that old part
+ * was scrolled to and then taken away with its page, and the reader was left
+ * at the top of the new one: "Next film" on /skeptics opened the next film's
+ * page 924px above its film. So a part that was already here when the link
+ * was pressed is passed over for a moment, until the new page has put its
+ * own in its place.
  */
 import { HELD_ID } from "./prerender-hold";
+
+const OLD_PART_WAIT = 1500;
 
 export function followHash(href: string): void {
   if (typeof window === "undefined") return;
@@ -23,6 +33,9 @@ export function followHash(href: string): void {
   if (!id) return;
   const started = Date.now();
   let told = false;
+  const path = href.slice(0, i).split("?")[0];
+  // The part of that name on the page being left, if the link leads elsewhere.
+  const leaving = path && path !== window.location.pathname ? document.getElementById(id) : null;
   const tick = () => {
     if (!told && window.location.hash === `#${id}`) {
       told = true;
@@ -33,7 +46,9 @@ export function followHash(href: string): void {
       }
     }
     const el = document.getElementById(id);
-    if (el && !document.getElementById(HELD_ID)) {
+    // Still the old page's part: wait for the new page (a page that keeps the same part is given a moment, then trusted).
+    const old = el !== null && el === leaving && Date.now() - started < OLD_PART_WAIT;
+    if (el && !old && !document.getElementById(HELD_ID)) {
       el.scrollIntoView({ block: "start" });
       return;
     }
