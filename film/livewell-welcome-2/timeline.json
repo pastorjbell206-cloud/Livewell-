@@ -1,0 +1,174 @@
+{
+ "length": 124.38,
+ "chapters": [
+  {
+   "id": "need",
+   "kicker": "Where do you start?",
+   "level": 0.2,
+   "start": 1.7,
+   "end": 20.38,
+   "lines": [
+    {
+     "text": "So many voices tell you what to believe. So many churches. So many belief systems. So many books.",
+     "start": 2.6,
+     "end": 9.74
+    },
+    {
+     "text": "Where do you start?",
+     "start": 10.24,
+     "end": 11.04
+    },
+    {
+     "text": "LiveWell is a place to start, and it takes three steps.",
+     "start": 11.66,
+     "end": 14.76
+    },
+    {
+     "text": "Know what you believe. Understand why. Learn to live it well.",
+     "start": 15.28,
+     "end": 19.48
+    }
+   ]
+  },
+  {
+   "id": "know",
+   "kicker": "Know what you believe",
+   "level": 0.35,
+   "start": 19.58,
+   "end": 42.36,
+   "lines": [
+    {
+     "text": "First, know what you believe.",
+     "start": 20.48,
+     "end": 22.08
+    },
+    {
+     "text": "Begin with the Bible itself. Every chapter has notes beside it. Tap a verse to see what it meant to its first readers.",
+     "start": 22.64,
+     "end": 29.12
+    },
+    {
+     "text": "Don't know which book to open? There's a page for every one, and a plan to read the whole story in a year.",
+     "start": 29.62,
+     "end": 35.38
+    },
+    {
+     "text": "Then what Christians believe, one doctrine at a time, set out from Scripture in plain words.",
+     "start": 35.92,
+     "end": 41.46
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "kicker": "Understand why",
+   "level": 0.45,
+   "start": 41.56,
+   "end": 68.56,
+   "lines": [
+    {
+     "text": "Second, understand why.",
+     "start": 42.46,
+     "end": 44.32
+    },
+    {
+     "text": "Where did these beliefs come from? Follow them to their roots: the Scriptures, the creeds, and the church's story, told in fourteen lessons from the apostles to today.",
+     "start": 44.76,
+     "end": 54.96
+    },
+    {
+     "text": "Why are there so many churches? A guide shows each tradition and where it came from.",
+     "start": 55.5,
+     "end": 60.12
+    },
+    {
+     "text": "And the hard questions get honest answers: the objection at its strongest, the evidence, and what remains unresolved.",
+     "start": 60.7,
+     "end": 67.66
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "kicker": "Learn to live it well",
+   "level": 0.55,
+   "start": 67.76,
+   "end": 87.3,
+   "lines": [
+    {
+     "text": "Third, learn to live it well.",
+     "start": 68.66,
+     "end": 70.62
+    },
+    {
+     "text": "Belief that never reaches a Tuesday afternoon isn't finished.",
+     "start": 71.12,
+     "end": 74.34
+    },
+    {
+     "text": "So there's help for prayer, rest, worry, work, marriage and parenting, and a devotion for your family every week of the year.",
+     "start": 74.86,
+     "end": 83.48
+    },
+    {
+     "text": "That's where the name comes from. Live well.",
+     "start": 84.12,
+     "end": 86.4
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "kicker": "How to use it",
+   "level": 0.45,
+   "start": 86.5,
+   "end": 110.88,
+   "lines": [
+    {
+     "text": "You can read, or you can watch. There are more than a hundred short films, with every word written out.",
+     "start": 87.4,
+     "end": 93.2
+    },
+    {
+     "text": "If you'd like someone to set the order, the Academy does, in sessions of about ten minutes.",
+     "start": 93.8,
+     "end": 98.66
+    },
+    {
+     "text": "When you want to go further, there are essays and books.",
+     "start": 99.24,
+     "end": 101.96
+    },
+    {
+     "text": "Not sure where to begin? Choose Start here, and it will ask where you are.",
+     "start": 102.48,
+     "end": 106.88
+    },
+    {
+     "text": "There's no account to make, and nothing to pay to read.",
+     "start": 107.46,
+     "end": 109.98
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "kicker": "",
+   "level": 0.3,
+   "start": 110.08,
+   "end": 118.284,
+   "lines": [
+    {
+     "text": "Know what you believe. Understand why. Learn to live it well.",
+     "start": 110.98,
+     "end": 115.24
+    },
+    {
+     "text": "Start wherever you are.",
+     "start": 115.68,
+     "end": 117.384
+    }
+   ]
+  }
+ ]
+}
