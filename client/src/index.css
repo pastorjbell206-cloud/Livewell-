@@ -2381,3 +2381,7 @@ aside .sb-tabs{margin-left:calc(var(--s-4) * -1);margin-right:calc(var(--s-4) * 
 .lw-tile:hover .lw-tile__icon,.lw-tile:focus-visible .lw-tile__icon{transform:none;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.lw-rooms .lw-door,.lw-rooms .lw-door .lw-frame__in svg,.lw-tile{transition:none}}
 @media (max-width:900px){.lw-rooms .lw-door:hover,.lw-tile:hover{transform:none}}
+
+/* AlsoIn.tsx: the next step at the foot of a page inside a room, read from the catalogue. */
+.lw-also{border-top:1px solid var(--border)}
+.lw-also .lw-sec-head{margin-bottom:var(--s-3)}

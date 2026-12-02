@@ -15,6 +15,7 @@ import { BookOpen } from "lucide-react";
 
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
+import AlsoIn from "@/components/art/AlsoIn";
 import InnerHead from "@/components/art/InnerHead";
 import { LoadFailed } from "@/components/LoadFailed";
 import { chapterBookName, chapterHref } from "@/lib/bible";
@@ -138,6 +139,7 @@ export default function KeyChapters() {
       )}
       {data === null && <LoadFailed what="The key chapters" onRetry={retry} backHref="/study" backLabel="Back to Study the Bible" />}
       {data && <KeyChaptersView data={data} />}
+      {data && <AlsoIn path="/study/key-chapters" />}
     </Layout>
   );
 }
