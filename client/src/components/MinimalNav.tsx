@@ -8,8 +8,9 @@
  * Explore is marked current on their pages. Each door but Essays opens a
  * compact panel of six rooms or fewer (an icon, the plain name, one line) and
  * a foot with "Everything in <door>" and "New here? Start here". On a phone
- * the menu button opens a full-screen sheet: the eight disciplines as picture
- * cards, then the same doors.
+ * the menu button opens a full-screen sheet: Start here, the same doors, Find
+ * Help and the other rows, all in its first screen, then the eight disciplines
+ * as picture cards.
  *
  * Keyboard: Tab moves through the bar; Enter or Space opens a door; Left and
  * Right move between doors; Down opens a door's panel at its first room; Up
@@ -626,20 +627,6 @@ export default function MinimalNav() {
                 </span>
               </Link>
 
-              <p className="sn-sheet-label">Explore</p>
-              <ul className="sn-sheet-ways">
-                {EXPLORE.rooms.map((room) => (
-                  <li key={room.id}>
-                    <Link href={room.href} className={`sn-sheet-way${location === room.href ? " is-current" : ""}`} onClick={closeAll}>
-                      <span className="sn-sheet-way__art" aria-hidden="true">
-                        <Plate name={PLATE_OF.get(room.href) ?? "compass"} decorative />
-                      </span>
-                      <span className="sn-sheet-way__name">{room.name}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-
               <ul className="sn-sheet-doors">
                 {BAR_DOORS.filter((d) => d !== EXPLORE).map((door) => {
                   const DoorIcon = ICONS[door.icon];
@@ -715,6 +702,24 @@ export default function MinimalNav() {
                   </Link>
                 </li>
               </ul>
+
+              {/* The eight subjects as pictures, under the doors and the rows, so every word of the
+                  menu is in its first screen on a phone (world-class 3.2; the pictures once came first
+                  and pushed the doors down to 925px). */}
+              <p className="sn-sheet-label">Explore</p>
+              <ul className="sn-sheet-ways">
+                {EXPLORE.rooms.map((room) => (
+                  <li key={room.id}>
+                    <Link href={room.href} className={`sn-sheet-way${location === room.href ? " is-current" : ""}`} onClick={closeAll}>
+                      <span className="sn-sheet-way__art" aria-hidden="true">
+                        <Plate name={PLATE_OF.get(room.href) ?? "compass"} decorative />
+                      </span>
+                      <span className="sn-sheet-way__name">{room.name}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
             </div>
           </div>
         )}
