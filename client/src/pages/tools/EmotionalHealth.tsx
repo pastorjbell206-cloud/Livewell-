@@ -680,6 +680,7 @@ export default function EmotionalHealth() {
         keeps="Your answers as you go, so a reload loses nothing, and the scores of each finished check, so the next one can show what has moved. All of it stays in this browser and is never sent anywhere."
         notDiagnosis="This is a self-check for reflection, not a test or a diagnosis, and your answers stay on this device."
         plate="compass"
+        result={showResults}
       />
 
       {!showResults ? (
