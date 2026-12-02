@@ -90,13 +90,17 @@ export default function TheologyQuiz() {
   if (isLoading || (questionsQuery.isError && questionsQuery.isFetching)) {
     return (
       <>
+        <a href="#main" className="skip-link">Skip to content</a>
         <MinimalNav />
+        <main id="main" tabIndex={-1}>
+        <QuizHead />
         <div style={{ minHeight: "60vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--paper)" }}>
           <div style={{ textAlign: "center" }}>
             <div style={{ width: "40px", height: "40px", border: "3px solid var(--bone-muted)", borderTop: "3px solid var(--mustard)", borderRadius: "50%", animation: "spin 1s linear infinite", margin: "0 auto 16px" }} />
             <p style={{ color: "var(--ink3)", fontFamily: "var(--F)" }} role="status">Loading your quiz…</p>
           </div>
         </div>
+        </main>
         <Footer />
       </>
     );
@@ -106,16 +110,29 @@ export default function TheologyQuiz() {
   if (questionsQuery.isError || questions.length === 0) {
     return (
       <>
+        <a href="#main" className="skip-link">Skip to content</a>
         <MinimalNav />
+        <main id="main" tabIndex={-1}>
+        <QuizHead />
         <div style={{ minHeight: "60vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--paper)" }}>
           <LoadFailed what="The quiz" onRetry={() => questionsQuery.refetch()} backHref="/tools" backLabel="Back to the tools" />
         </div>
+        </main>
         <Footer />
       </>
     );
   }
 
   return <TheologyQuizBody questions={questions} />;
+}
+
+/** The page's own top, the same while the questions load, if they fail, and once they are here. */
+function QuizHead() {
+  return (
+    <InnerHead path="/tools/theology-quiz" title="Where Do You Stand Theologically?" line="Answer plainly. At the end: the essays that meet you where your answers say you are." plate="compass">
+      <p className="pg-head__lede">Ten questions. About four minutes. No grade.</p>
+    </InnerHead>
+  );
 }
 
 /** The quiz itself — mounted only once the questions have loaded, so the
@@ -193,11 +210,11 @@ function TheologyQuizBody({ questions }: { questions: QuizQuestionView[] }) {
         keywords="theology quiz, faith assessment, James Bell, theological position"
         url={`${SITE_URL}/quiz`}
       />
+      <a href="#main" className="skip-link">Skip to content</a>
       <MinimalNav />
+      <main id="main" tabIndex={-1}>
 
-      <InnerHead path="/tools/theology-quiz" title="Where Do You Stand Theologically?" line="Answer plainly. At the end: the essays that meet you where your answers say you are." plate="compass">
-        <p className="pg-head__lede">Ten questions. About four minutes. No grade.</p>
-      </InnerHead>
+      <QuizHead />
 
       {/* Quiz Body */}
       <section style={{ background: "var(--paper)", padding: "60px 20px", minHeight: "60vh" }}>
@@ -373,6 +390,7 @@ function TheologyQuizBody({ questions }: { questions: QuizQuestionView[] }) {
         </div>
       </section>
 
+      </main>
       <Footer />
     </>
   );

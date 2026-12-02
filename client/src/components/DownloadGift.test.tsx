@@ -207,6 +207,15 @@ describe("open: the sheet", () => {
     await waitFor(() => expect(sheet()).toBeNull());
   });
 
+  it("closing the sheet puts the keyboard back on the link that raised it", async () => {
+    await ready();
+    expect(await click("Leader's guide")).toBe(true);
+    await screen.findByRole("dialog");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(sheet()).toBeNull());
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("link", { name: "Leader's guide" })));
+  });
+
   it("the same download does not ask twice, by either of its files", async () => {
     await ready();
     expect(await click("Leader's guide")).toBe(true);

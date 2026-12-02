@@ -173,7 +173,8 @@ export default function BookCase({ books, start = "john" }: { books: BibleBook[]
   return (
     <div className="bc">
       <div className="bc-tools">
-        <div className="hs-legend bc-legend" role="group" aria-label="Show one kind of writing">
+        {/* On a phone the row scrolls sideways; while the list is showing its chips are disabled, so the row itself takes the focus and the keys can scroll it. */}
+        <div className="hs-legend bc-legend" role="group" aria-label="Show one kind of writing" tabIndex={asList ? 0 : undefined}>
           {KINDS.map(({ kind: k, label }) => (
             <button
               key={k}

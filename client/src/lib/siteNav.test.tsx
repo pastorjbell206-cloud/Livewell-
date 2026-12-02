@@ -388,7 +388,7 @@ describe("the hubs", () => {
   it("/study is the Bible door: its page top, the shelf first, six rooms or fewer, then further in", () => {
     renderWithProviders(<Study />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Study the Bible");
-    const h2s = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    const h2s = Array.from(document.querySelectorAll("main h2")).map((h) => h.textContent); // the page's own, not the footer's
     // Between the rooms and "Go deeper": everything else in the door, from the catalogue (components/art/DoorInside).
     // The door's film comes first and holds its place from the first paint (components/NarratedFilmFrame.tsx), so its name is a heading at once.
     const film = (filmHeads as unknown as { films: Record<string, [string, number]> }).films[(filmPages as Record<string, string>)["/study"]]?.[0];
@@ -413,7 +413,7 @@ describe("the hubs", () => {
   it("/resources holds four short groups and reaches every tool through /tools", () => {
     vi.stubGlobal("fetch", offlineFetch());
     renderWithProviders(<Resources />);
-    const h2s = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    const h2s = Array.from(document.querySelectorAll("main h2")).map((h) => h.textContent); // the page's own, not the footer's
     expect(h2s).toEqual(["Downloads and PDFs", "Tools", "Help in a hard season", "For families"]);
     const hrefs = Array.from(document.querySelectorAll("main a[href^='/']")).map((a) => a.getAttribute("href")!);
     expect(hrefs.filter((h) => !isRoute(h))).toEqual([]);

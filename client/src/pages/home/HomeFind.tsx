@@ -59,11 +59,14 @@ export default function HomeFind() {
           <Search aria-hidden="true" strokeWidth={1.75} />
         </button>
       </div>
-      {typed && (
-        <Link href={typed.href} className="home-find__passage">
-          Open {typed.label} in the Study Bible
-        </Link>
-      )}
+      {/* Announced as it appears, so a screen reader hears the passage it found. */}
+      <div aria-live="polite">
+        {typed && (
+          <Link href={typed.href} className="home-find__passage">
+            Open {typed.label} in the Study Bible
+          </Link>
+        )}
+      </div>
     </form>
   );
 }

@@ -163,7 +163,7 @@ describe("/family, part two", () => {
 });
 
 /** The list's own headings: every H2 but the next step at the foot of the page (AlsoIn). */
-const themeHeads = () => screen.getAllByRole("heading", { level: 2 }).filter((h) => h.id !== "lw-also-title");
+const themeHeads = () => screen.getAllByRole("heading", { level: 2 }).filter((h) => h.id !== "lw-also-title" && !h.closest("footer"));
 
 describe("the library by strand and theme", () => {
   it("sets the Foundations out by theme, each under its own heading, in the library's order", async () => {

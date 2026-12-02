@@ -63,3 +63,61 @@ New test: `components/ThemeSwitch.test.tsx` (follows the device and its change; 
 ### Walked
 
 The front page, /about, the eight tools changed, a held book's thank-you page, John 3 and /family at 390 and 1440, light and dark (the device's setting): no page scrolls sideways, none throws, each shows the theme the device asked for. The gift sheet and the footer switch looked at in both.
+
+## 2. Accessible to everyone (3.8)
+
+### axe, before and after
+
+axe-core 4.14 (the copy Lighthouse 13.6.0 uses), every WCAG 2.0, 2.1 and 2.2 A and AA rule and the best-practice rules, on 59 addresses at 390 and at 1440 (118 page loads), each measured 2.5 seconds after the network went quiet. Run four pages at a time, some pages were caught half-way between their prerendered text and the app (an empty heading, a link with no name for a moment); those did not come back when the same page was run alone, so the table is from two at a time, where every finding repeated.
+
+| Rule | Before: pages × widths, places | After |
+|---|---|---|
+| Label in name (`label-content-name-mismatch`, serious) | 11 page loads, 55 places: the download buttons on /books, /downloads and a book's page; the welcome film's card on / and /study/films; three ages on the church-history timeline | 0 |
+| Heading order (moderate) | 14 page loads: the footer's door headings (h3) came straight after a page's h1 on pages with no h2 (/study/bible/search, a history lesson, /topics/prayer, a family devotion, Quotes, /contact, an Academy program) | 0 |
+| Contrast (serious) | 2 page loads, 18 places: Quotes' eyebrow and its "Conviction" labels in mustard on cream and white (1.9 and 2.4 to 1), and its chosen filter chip, white on mustard (2.4) | 0 |
+| A scrolling region with nothing to focus (serious) | /study/bible at 390: the row of kinds of writing scrolls sideways while its chips are disabled | 0 |
+| No main landmark, no h1 (moderate) | /tools/theology-quiz at both widths | main: 0. h1: 2, see below |
+| **All** | **32 rule × page findings, 92 places** | **0** (2 before the quiz's last change) |
+
+Dark mode, after: the same 59 addresses at 390 with `html.dark`: one finding, the same quiz h1.
+
+The two left were /tools/theology-quiz's h1: its questions come from the database, which a local build has none of, so it showed its failed-load state with no title. That state now carries the page's own top (below); axe run again on the quiz after that change, at both widths: 0 findings. On the live site the quiz loads.
+
+### What was fixed
+
+- **Label in name.** A control's spoken name now starts with, or contains, the words on it, so a voice-control user can say what they see. The download buttons: "Download free PDF: Blind Spots" (or "Download PDF: …" while giving is open), "Download EPUB: …, for e-readers" (was "Download Blind Spots free, as a PDF"). The welcome film: "Start here: Welcome to LiveWell, the whole site in two minutes. Play the welcome (2 minutes 4 seconds)" (was "Play the film: Welcome to LiveWell (…)"), in the app and in the prerendered hero alike. The three church-history ages whose short name differs from their full name: "Apostles: The Apostolic Age, …" and the like. A space now sits between the parts of each button and card in the code; they are laid out with a gap, so nothing moves on the screen, but a reader that strings the words together no longer reads "Download freePDF".
+- **Heading order.** The footer has a heading that is heard and not seen, "Everything on LiveWell" (h2), placed last in its brand block so no footer rule moves anything; the doors' h3s now follow a page's h1 through an h2. Three tests that counted a page's h2s now count those in the page, not the footer's (`siteNav.test.tsx`, `topics.test.tsx`, `family/table-two.test.tsx`).
+- **Contrast in light, on Quotes.** The eyebrow and the "Conviction" label use `--mustard-text` (the gold made for words); the chosen filter chip's words use `--on-light`. These are the only light-mode colour changes in this run.
+- **The kinds-of-writing row** on /study/bible takes the focus itself while its chips are disabled, so the keys can scroll it.
+- **The theology quiz** gets a skip link and a `main`, like every page built on `Layout`, and its page top (title, line, picture) shows while the questions load and if they fail, not only once they arrive.
+- **Search results heard.** The Ctrl-K palette says how many results its words found ("3 results"), in a status line a screen reader hears and nobody sees; the front page's find box announces the passage link it offers as you type ("Open John 3:16 in the Study Bible"). /search and every library finder already had this.
+
+### Keyboard only, and a screen-reader-like check
+
+A script walked the top tasks with Tab, Enter, Space and Escape only, at 390 (and at 1440 where the task is the same), on both builds:
+
+| Task | Before | After |
+|---|---|---|
+| First Tab is "Skip to content"; Enter puts focus on the page | yes | yes |
+| Menu: opens, focus inside, Escape closes, focus back on the menu button | yes | yes |
+| Menu: Tab stays on what is in view (the bar and the open sheet) | **no**: 40 of 60 Tabs went to the page hidden behind the sheet | yes: Tab goes round the bar and the sheet |
+| Search from the header: type "John 3:16", Enter, land on the verse | yes | yes |
+| A chapter's verse number opens its notes; Escape returns focus to the number | yes | yes |
+| A folded row opens with Enter and says so (`aria-expanded`) | yes | yes |
+| Gift sheet: opens on a download, focus inside, Tab stays inside | yes | yes |
+| Gift sheet: Escape closes it and the keyboard is back on the link | **no**: focus fell to the top of the page | yes |
+| The footer's Appearance switch by Tab and Space | (new) | yes |
+| Find Help within 3 Tabs of a page's top | yes | yes |
+| Every button, link, field and box named in the accessibility tree (12 pages of the top tasks) | 11 of 12 (one long search result's name is left out by the tree's snapshot) | 11 of 12, the same one |
+
+The search result: Playwright's snapshot of the accessibility tree leaves out the name of a result card whose line is very long. axe, which works out names itself, finds every result named, before and after. Giving the card a short name (its kind and title) made axe flag it for leaving the visible line out of the name, so that change was taken back and the card is as it was.
+
+New tests: `components/MinimalNav.sheet.test.tsx` (Tab and Shift+Tab go round the bar and the sheet; from the page behind, Tab comes back in; Escape closes and returns focus) and a case in `components/DownloadGift.test.tsx` (Escape puts focus back on the link).
+
+### Reduced motion
+
+With `prefers-reduced-motion: reduce`, nothing runs longer than 50ms or forever on the 59 addresses (each scrolled through so anything drawn on arrival is drawn), nor on three Bible Explorer pages, a film's watch page, the Prayer Generator, the preview of the front page and church history: 0 running animations or transitions. The global guard in `index.css` stops CSS motion; the films' player already checks the setting itself. Two scrolls that were smooth whatever the setting now ask `lib/motion.ts` (`scrollBehavior()`): "Start over" on a family reading plan, and the preview front page's "explore" jump.
+
+### Walked
+
+The front page, Quotes, the theology quiz, /downloads, /books, a book, church history, /study/bible, the film library, family reading plans, a search and /about at 390 and 1440, light and dark: no sideways scroll, no error. Light, pixel for pixel, on the 67 addresses again: the same noise as before, plus Quotes (the three colour changes, looked at) and the theology quiz's failed-load screen (its new page top).

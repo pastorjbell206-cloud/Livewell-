@@ -91,11 +91,12 @@ export default function HomeIntro() {
           <a href={intro.video}>Download the film</a>
         </video>
         {!started && (
-          <button type="button" className="home-film__play" onClick={play} aria-label={`Play the film: ${intro.title} (${label})`}>
+          <button type="button" className="home-film__play" onClick={play} aria-label={`Start here: ${intro.title}, the whole site in two minutes. Play the welcome (${label})`}>
             <span className="home-film__card" aria-hidden="true">
-              <span className="home-film__kicker">Start here</span>
-              <span className="home-film__title">{intro.title}</span>
-              <span className="home-film__sub">The whole site in two minutes</span>
+              {/* The spaces are for the accessible text only: the card is a flex column. */}
+              <span className="home-film__kicker">Start here</span>{" "}
+              <span className="home-film__title">{intro.title}</span>{" "}
+              <span className="home-film__sub">The whole site in two minutes</span>{" "}
               <span className="home-film__pill">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />

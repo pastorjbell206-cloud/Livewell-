@@ -1361,6 +1361,25 @@ const PAGE_BODIES = {
   },
 };
 
+// The three shelf books' own pages (client/src/lib/bookShelf.ts, the same
+// title, subtitle and 800-wide cover their pages show first). The cover is
+// the page's largest paint; drawn from the HTML, at least as large as the
+// page's own, it is on screen before the app's code has run, where it
+// waited 5 s on a phone before (docs/work/elite/worldclass/polish.md).
+async function shelfBookBody(slug) {
+  const { BOOK_SHELF = [] } = await loadTs("client/src/lib/bookShelf.ts");
+  const b = BOOK_SHELF.find((x) => x.slug === slug);
+  if (!b) return null;
+  const html = [
+    `<img class="pre-hero-cover" src="${escapeHtml(b.cover)}" alt="${escapeHtml(`Cover of ${b.title}`)}" width="800" height="1200" fetchpriority="high">`,
+    `<h1>${escapeHtml(b.title)}</h1>`,
+    `<p class="pre-book-sub">${escapeHtml(b.sub)}</p>`,
+    `<p class="pre-book-meta">James Bell</p>`,
+  ].join("\n");
+  return { html: article([html]), headExtra: `<link rel="preload" as="image" href="${escapeHtml(b.cover)}" fetchpriority="high">` };
+}
+for (const slug of ["a-higher-allegiance", "blind-spots", "believe"]) PAGE_BODIES[`/books/${slug}`] = async () => shelfBookBody(slug);
+
 /** A static route's own body and structured data, when it has one. */
 async function pageBody(routePath, title) {
   const make = PAGE_BODIES[routePath];
@@ -1607,7 +1626,7 @@ function homeFilmHtml(esc) {
   const words = (intro.lines || []).map((l) => `<li>${esc(l)}</li>`).join("");
   return `
           <div class="home-film" data-home-intro>
-            <div class="home-film__frame"><button type="button" class="home-film__play" aria-label="${esc(`Play the film: ${intro.title} (${label})`)}"><span class="home-film__card" aria-hidden="true"><span class="home-film__kicker">Start here</span><span class="home-film__title">${esc(intro.title)}</span><span class="home-film__sub">The whole site in two minutes</span><span class="home-film__pill"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>Play the welcome</span></span></button></div>
+            <div class="home-film__frame"><button type="button" class="home-film__play" aria-label="${esc(`Start here: ${intro.title}, the whole site in two minutes. Play the welcome (${label})`)}"><span class="home-film__card" aria-hidden="true"><span class="home-film__kicker">Start here</span> <span class="home-film__title">${esc(intro.title)}</span> <span class="home-film__sub">The whole site in two minutes</span> <span class="home-film__pill"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>Play the welcome</span></span></button></div>
             <div class="home-film__under"><p class="home-film__note">${esc(note)}</p><button type="button" class="home-film__cc" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2" ry="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg>Captions<span class="home-film__cc-state" aria-hidden="true">Off</span></button><details class="home-film__words"><summary>Read the words</summary><ol>${words}</ol></details></div>
           </div>`;
 }

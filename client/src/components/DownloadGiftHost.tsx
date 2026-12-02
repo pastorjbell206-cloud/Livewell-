@@ -29,6 +29,8 @@ export interface GiftAsk {
   /** Whether the link opened the file in a new tab, or saved it. */
   newTab: boolean;
   save: boolean;
+  /** The link that raised the sheet: focus goes back to it when the sheet closes. */
+  opener?: HTMLElement;
 }
 
 function Listening() {
@@ -46,7 +48,7 @@ function Listening() {
       if (!itemId || !shouldAsk(itemId)) return;
       e.preventDefault();
       markAsked(itemId);
-      setAsk({ itemId, href, newTab: link.target === "_blank", save: link.hasAttribute("download") });
+      setAsk({ itemId, href, newTab: link.target === "_blank", save: link.hasAttribute("download"), opener: link });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -59,7 +61,15 @@ function Listening() {
       <span hidden data-gift-listening="" />
       {ask && (
         <Suspense fallback={null}>
-          <DownloadGiftSheet ask={ask} onClose={() => setAsk(null)} />
+          <DownloadGiftSheet
+            ask={ask}
+            onClose={() => {
+              // A keyboard reader carries on from the link they chose, not from the top of the page.
+              const back = ask.opener;
+              setAsk(null);
+              if (back) window.setTimeout(() => back.isConnected && back.focus({ preventScroll: true }), 0);
+            }}
+          />
         </Suspense>
       )}
     </>
