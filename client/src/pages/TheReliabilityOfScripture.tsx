@@ -15,6 +15,7 @@ import { SEOMeta } from "@/components/SEOMeta";
 import { BookNextSteps } from "@/components/BookNextSteps";
 import { FreeEbookButtons } from "@/components/FreeEbookButtons";
 import { freeEbook } from "@/data/ebooks";
+import Place from "@/components/art/Place";
 import { EbookLabel, OfferLine, OfferMeta } from "@/components/BookOffer";
 import { SITE_URL } from "@/lib/site";
 import NarratedFilm from "@/components/NarratedFilm";
@@ -46,7 +47,7 @@ export default function TheReliabilityOfScripture() {
           <img src={COVER} alt="The Reliability of Scripture — cover" width={800} height={1200}
             style={{ width: "100%", height: "auto", borderRadius: "var(--radius-sm)", boxShadow: "0 16px 48px rgba(0,0,0,.45)" }} />
           <div>
-            <div style={{ ...eyebrow, color: "var(--mustard)" }}><EbookLabel /></div>
+            <Place path="/books/the-reliability-of-scripture" after={<EbookLabel />} dark style={{ margin: 0 }} />
             <h1 style={{ fontFamily: "var(--F)", fontSize: "clamp(32px, 4.6vw, 52px)", fontWeight: 400, lineHeight: 1.08, letterSpacing: "-0.02em", margin: "16px 0 12px" }}>
               The Reliability of Scripture
             </h1>

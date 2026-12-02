@@ -124,6 +124,7 @@ const actionButtonStyle = (active: boolean) =>
     border: "1px solid",
     borderColor: active ? "var(--ok)" : "var(--ink-muted)",
     borderRadius: "4px",
+    minHeight: "44px",
     padding: "0.35rem 0.75rem",
     cursor: "pointer",
     transition: "all 0.2s",
@@ -321,7 +322,7 @@ function QuoteCard({
             margin: 0,
           }}
         >
-          Copy failed — select and copy manually.
+          Copy failed. Select the words and copy them by hand.
         </p>
       )}
     </article>
@@ -414,7 +415,7 @@ export default function QuoteLibrary() {
       `}</style>
 
       <InnerHead path="/tools/quotes" title="Quotes from the essays and books" line="Words worth sharing." plate="quill">
-        <p className="pg-head__lede">The lines that stop you mid-scroll, taken word for word from the essays, books, and study guides — each one linked to the longer argument it came from.</p>
+        <p className="pg-head__lede">The lines that stop you mid-scroll, taken word for word from the essays, books, and study guides, each one linked to the longer argument it came from.</p>
         <p className="pg-head__lede">{SOCIAL_QUOTES.length} quotes from {SOURCE_COUNT} works</p>
       </InnerHead>
 
@@ -481,8 +482,9 @@ export default function QuoteLibrary() {
         </div>
       </section>
 
-      {/* Filters */}
+      {/* Filters. They follow the reader down a laptop screen; on a phone they stay at the top of the list (index.css). */}
       <section
+        className="ql-filters"
         style={{
           background: "var(--bone)",
           borderBottom: "1px solid rgba(0,0,0,0.06)",
@@ -524,6 +526,7 @@ export default function QuoteLibrary() {
                   fontFamily: "var(--U)",
                   fontSize: "0.8rem",
                   fontWeight: 500,
+                  minHeight: "44px",
                   padding: "0.35rem 0.85rem",
                   borderRadius: "4px",
                   border: "1px solid",
@@ -567,7 +570,8 @@ export default function QuoteLibrary() {
               style={{
                 width: "100%",
                 fontFamily: "var(--U)",
-                fontSize: "0.85rem",
+                fontSize: "16px",
+                minHeight: "44px",
                 padding: "0.45rem 0.75rem 0.45rem 2rem",
                 border: "1px solid rgba(0,0,0,0.12)",
                 borderRadius: "4px",
@@ -601,6 +605,7 @@ export default function QuoteLibrary() {
                   fontFamily: "var(--U)",
                   fontSize: "0.8rem",
                   fontWeight: 500,
+                  minHeight: "44px",
                   padding: "0.35rem 0.85rem",
                   borderRadius: "100px",
                   border: "1px solid",
@@ -632,6 +637,7 @@ export default function QuoteLibrary() {
                 fontFamily: "var(--U)",
                 fontSize: "0.8rem",
                 fontWeight: 500,
+                minHeight: "44px",
                 padding: "0.4rem 2rem 0.4rem 0.75rem",
                 border: "1px solid rgba(0,0,0,0.12)",
                 borderRadius: "4px",
@@ -732,7 +738,7 @@ export default function QuoteLibrary() {
                   color: "var(--ink-muted)",
                 }}
               >
-                Copy failed — select and copy manually.
+                Copy failed. Select the words and copy them by hand.
               </span>
             )}
           </div>
@@ -798,7 +804,7 @@ export default function QuoteLibrary() {
                       fontSize: "0.9rem",
                       fontWeight: 500,
                       padding: "0.75rem 2rem",
-                      background: "var(--charcoal)",
+                      background: "var(--ink)",
                       color: "var(--bone)",
                       border: "none",
                       borderRadius: "4px",
@@ -819,7 +825,7 @@ export default function QuoteLibrary() {
       <section
         style={{
           background: "var(--charcoal)",
-          color: "var(--bone)",
+          color: "var(--charcoal-fg)",
           padding: "3rem 1.5rem",
           textAlign: "center",
         }}
@@ -845,13 +851,13 @@ export default function QuoteLibrary() {
               fontWeight: 500,
               padding: "0.75rem 2rem",
               background: "var(--mustard)",
-              color: "var(--card)",
+              color: "var(--charcoal)",
               borderRadius: "4px",
               textDecoration: "none",
               display: "inline-block",
             }}
           >
-            Browse the Library
+            Read the essays
           </Link>
         </div>
       </section>

@@ -47,7 +47,7 @@
 .ex-tile__line{font-family:var(--U);font-size:14px;line-height:1.5;color:var(--ink-muted)}
 .ex-tile__count{align-self:flex-start;margin-top:4px;font-family:var(--U);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink-muted);border-bottom:1px solid var(--mustard)}
 .ex-inside{list-style:none;margin:0;padding:6px 16px 10px 74px;border-top:1px solid var(--border)}
-.ex-inside__link{display:flex;align-items:center;min-height:40px;padding:4px 0;font-family:var(--U);font-size:14px;line-height:1.35;color:var(--ink);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
+.ex-inside__link{display:flex;align-items:center;min-height:44px;padding:4px 0;font-family:var(--U);font-size:14px;line-height:1.35;color:var(--ink);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
 .ex-inside__link:hover,.ex-inside__link:focus-visible{text-decoration-color:var(--mustard)}
 
 /* ---- Every tool ---- */

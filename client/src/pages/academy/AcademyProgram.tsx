@@ -303,7 +303,7 @@ export default function AcademyProgram() {
                     </li>
                   </ul>
                   <p className="tk-p" style={{ marginTop: "var(--s-3)" }}>
-                    <Link href={ACADEMY_PATH}>
+                    <Link href={ACADEMY_PATH} style={{ display: "inline-flex", alignItems: "center", gap: "6px", minHeight: "44px" }}>
                       All the programs{" "}
                       <ArrowRight
                         aria-hidden="true"

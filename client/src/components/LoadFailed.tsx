@@ -49,7 +49,7 @@ export function LoadFailed({
           margin: "0 0 22px",
         }}
       >
-        A connection problem, most likely — not your device. Nothing you
+        A connection problem, most likely, and not your device. Nothing you
         entered is affected.
       </p>
       <div
@@ -87,9 +87,13 @@ export function LoadFailed({
               fontSize: "14px",
               fontWeight: 500,
               color: "var(--ink)",
-              textDecoration: "none",
-              borderBottom: "1px solid var(--mustard)",
-              paddingBottom: "2px",
+              display: "inline-flex",
+              alignItems: "center",
+              minHeight: "44px",
+              textDecoration: "underline",
+              textDecorationColor: "var(--mustard)",
+              textDecorationThickness: "1px",
+              textUnderlineOffset: "6px",
             }}
           >
             {backLabel ?? "Go back"}

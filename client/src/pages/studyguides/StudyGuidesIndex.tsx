@@ -70,7 +70,7 @@ export default function StudyGuidesIndex() {
         url="https://www.livewellbyjamesbell.co/studyguides"
       />
 
-      <InnerHead path="/studyguides" title="Small group study guides" line="Free Bible study guides for small groups" plate="table">
+      <InnerHead path="/studyguides" title="Small group study guides" line="Bible studies for a group, a class, or on your own." plate="table">
         <p className="pg-head__lede">Teach the hard things well.</p>
       </InnerHead>
 
@@ -90,10 +90,10 @@ export default function StudyGuidesIndex() {
 
       <section className="home-sec home-sec--warm" aria-labelledby="guides-kit-title">
         <div className="home-wrap">
-          <SectionHead icon={BookOpenText} label="What each guide holds" title="A full toolkit, free." id="guides-kit-title" />
+          <SectionHead icon={BookOpenText} label="What each guide holds" title="A full toolkit." id="guides-kit-title" />
           <div className="lw-prose-band__body">
             <p>
-              Each guide is a full toolkit for the person at the front of the room: a leader's guide with the answer behind every question, a participant handout, a facilitator script, and printable PDFs. Run a class on Sunday with no prep. Every guide runs as four, five, or eight weeks, for a group or for one person reading alone. Every guide is free, and the PDFs download right here.
+              Each guide is a full toolkit for the person at the front of the room: a leader's guide with the answer behind every question, a participant handout, a facilitator script, and printable PDFs. Run a class on Sunday with no prep. Every guide runs as four, five, or eight weeks, for a group or for one person reading alone. Every guide is here to read in full, and the PDFs download right here.
             </p>
             <p>
               More guides are on the way. The booklets, libraries, and tools for leaders live in the wider resource hub.

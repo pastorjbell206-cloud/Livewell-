@@ -89,7 +89,7 @@ export default function Resources() {
         door="Tools"
         doorHref="/tools"
         title="Resources"
-        line="Downloads, tools, help for a hard season, and things for home. All free."
+        line="Downloads, tools, help for a hard season, and things for home."
         plate="compass"
         action={
           <>

@@ -8,6 +8,9 @@ import { useEffect, useState } from "react";
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
+import AlsoIn from "@/components/art/AlsoIn";
+import { LoadFailed } from "@/components/LoadFailed";
+import { fetchJson } from "@/lib/fetch-json";
 import type { SectionConfig } from "@/lib/prophetic";
 
 interface Witness { name: string; dates: string; place: string; role: string; summary: string; whatTheyDid: string; honestNote: string; }
@@ -17,12 +20,16 @@ const wrap = { maxWidth: "var(--w-default)", margin: "0 auto" } as const;
 
 export default function PropheticWitnesses({ config }: { config: SectionConfig }) {
   const [data, setData] = useState<Data | null>(null);
+  // A file that does not come is said so, with a retry, never "Loading…" for good.
+  const [failed, setFailed] = useState(false);
+  const [nonce, setNonce] = useState(0);
   useEffect(() => {
-    fetch(`${config.base}/witnesses.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setData(d))
-      .catch(() => {});
-  }, [config.base]);
+    let live = true;
+    fetchJson<Data>(`${config.base}/witnesses.json`, (x): x is Data => !!x && Array.isArray((x as Data).witnesses) && typeof (x as Data).intro === "string")
+      .then((d) => { if (live) setData(d); })
+      .catch(() => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, [config.base, nonce]);
 
   // One component, two pages: each is named for the people it holds.
   const justice = config.base === "/justice";
@@ -38,7 +45,8 @@ export default function PropheticWitnesses({ config }: { config: SectionConfig }
 
       <section style={{ background: "var(--bone)", padding: "var(--s-5) var(--s-4) var(--s-7)" }}>
         <div style={{ ...wrap, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(300px, 100%), 1fr))", gap: "16px" }}>
-          {!data && <p style={{ fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center", padding: "var(--s-6) 0" }} role="status">Loading…</p>}
+          {!data && !failed && <p style={{ fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center", padding: "var(--s-6) 0" }} role="status">Loading…</p>}
+          {!data && failed && <LoadFailed what="This page" onRetry={() => { setFailed(false); setNonce((n) => n + 1); }} backHref="/theology/history" backLabel="Back to Church history" />}
           {data?.witnesses.map((w) => (
             <div key={w.name} style={{ background: "var(--card)", border: "1px solid var(--border)", borderTop: "2px solid var(--mustard)", borderRadius: "var(--radius-sm)", padding: "var(--s-4)" }}>
               <div style={{ fontFamily: "var(--F)", fontSize: "21px", fontWeight: 500, color: "var(--ink)" }}>{w.name}</div>
@@ -51,6 +59,9 @@ export default function PropheticWitnesses({ config }: { config: SectionConfig }
           ))}
         </div>
       </section>
+
+      {/* The next step, from the catalogue: the other page of people, and the way up. */}
+      <AlsoIn path={`${config.base}/witnesses`} />
     </Layout>
   );
 }

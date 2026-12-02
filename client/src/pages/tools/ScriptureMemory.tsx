@@ -96,6 +96,8 @@ function Stage({ l, today }: { l: Learning | undefined; today: string }) {
 export default function ScriptureMemory() {
   const [today] = useState(() => localDay());
   const [memory, setMemory] = useState<MemoryState>(() => readMemory(today, CORE_REFS));
+  // A reader with nothing begun finds the first set open. Fixed at arrival, so a set never shuts under a tap.
+  const [startOpen] = useState(() => Object.keys(memory.verses).length === 0);
   const [kept, setKept] = useState(true);
   // The open verse: whether it has been shown at the last step, the words peeked at, and how it was marked.
   const [shown, setShown] = useState(false);
@@ -357,7 +359,15 @@ export default function ScriptureMemory() {
               Today's review
             </h2>
             {learning.length === 0 ? (
-              <p className="sm-lede">Nothing yet. Choose one verse below and learn it today. One verse kept is worth more than ten begun.</p>
+              <>
+                <p className="sm-lede">Nothing yet. Choose one verse below and learn it today. One verse kept is worth more than ten begun.</p>
+                {/* The first thing to tap is in the first screen of a phone: straight to the verses, with the first set open. */}
+                <p style={{ margin: "var(--s-2) 0 0" }}>
+                  <a href="#sm-sets-h" className="btn">
+                    Choose a first verse
+                  </a>
+                </p>
+              </>
             ) : due.length === 0 ? (
               <p className="sm-lede">
                 Nothing is due today. You are learning {learning.length} {learning.length === 1 ? "verse" : "verses"}
@@ -394,8 +404,8 @@ export default function ScriptureMemory() {
               Forty key verses
             </h2>
             <p className="sm-lede">Eight sets of five. Every verse is the Berean Standard Bible, word for word.</p>
-            {SETS.map((set) => (
-              <details key={set.id} className="sm-set">
+            {SETS.map((set, i) => (
+              <details key={set.id} className="sm-set" open={i === 0 && startOpen ? true : undefined}>
                 <summary>
                   <span className="sm-set__name">{set.name}</span>
                   <span className="sm-set__count">

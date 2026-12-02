@@ -82,7 +82,7 @@ export default function Books() {
           <div style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
             <Link
               href="/writing"
-              style={{ fontFamily: "var(--U)", fontSize: "14px", fontWeight: 600, color: "var(--charcoal-fg)", textDecoration: "none", borderBottom: "1px solid var(--mustard)", paddingBottom: "2px" }}
+              style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontFamily: "var(--U)", fontSize: "14px", fontWeight: 600, color: "var(--charcoal-fg)", textDecoration: "underline", textDecorationColor: "var(--mustard)", textDecorationThickness: "1px", textUnderlineOffset: "6px" }}
             >
               Read the essays
             </Link>
