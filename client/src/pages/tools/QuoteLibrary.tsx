@@ -803,6 +803,7 @@ export default function QuoteLibrary() {
                       fontFamily: "var(--U)",
                       fontSize: "0.9rem",
                       fontWeight: 500,
+                      minHeight: "44px",
                       padding: "0.75rem 2rem",
                       background: "var(--ink)",
                       color: "var(--bone)",
