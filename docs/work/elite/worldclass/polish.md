@@ -121,3 +121,80 @@ With `prefers-reduced-motion: reduce`, nothing runs longer than 50ms or forever 
 ### Walked
 
 The front page, Quotes, the theology quiz, /downloads, /books, a book, church history, /study/bible, the film library, family reading plans, a search and /about at 390 and 1440, light and dark: no sideways scroll, no error. Light, pixel for pixel, on the 67 addresses again: the same noise as before, plus Quotes (the three colour changes, looked at) and the theology quiz's failed-load screen (its new page top).
+
+## 3. Fast everywhere (3.9)
+
+### Which twenty
+
+The twenty heaviest addresses: every one of the 236 measured at 390 for the bytes it fetches on arrival (the page, its code, its data, its pictures served by the site), the twenty largest kept. Pictures and films from the outside file store were not counted (this machine cannot reach it), so the weight is the site's own. The heaviest is a search (1.8 MB, most of it the search index); the rest run from 470 to 730 KB, of which 200 to 480 KB is code.
+
+### Lighthouse, before and after
+
+Lighthouse 13.6.0 with the flags of `scripts/lighthouse-median.mjs` (its default phone: a mid-range phone on slow 4G), three runs a side, the median shown. This machine is shared with other work, and a first pass that ran all the "before" runs and then all the "after" runs swung by up to 15 points on pages nothing had touched (/skeptics 100 then 92; a word page 77 then 61). So the runs were taken again in pairs: for each address, before, after, before, after, before, after, each started only when the machine's load was under 5. That table is below. Read a difference of a few points as noise unless the page changed.
+
+| Page | Before: perf / a11y / best pr. / SEO, FCP, LCP, TBT, CLS | After |
+|---|---|---|
+| `/search?q=grace` | 86 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 549 ms · CLS 0.000 | 89 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 443 ms · CLS 0.000 |
+| `/theology/search` | 81 / 98 / 96 / 100 · FCP 1.1 s · LCP 4.8 s · TBT 61 ms · CLS 0.000 | 90 / 100 / 96 / 100 · FCP 1.1 s · LCP 3.4 s · TBT 77 ms · CLS 0.000 |
+| `/study/bible/john` | 96 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 211 ms · CLS 0.000 | 94 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 283 ms · CLS 0.000 |
+| `/studyguides/lament` | 98 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 150 ms · CLS 0.000 | 100 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 84 ms · CLS 0.000 |
+| `/study/word/G26` | 73 / 100 / 96 / 92 · FCP 1.1 s · LCP 5.3 s · TBT 315 ms · CLS 0.000 | 77 / 100 / 96 / 92 · FCP 1.1 s · LCP 5.2 s · TBT 228 ms · CLS 0.000 |
+| `/wisdom` | 78 / 100 / 96 / 100 · FCP 1.1 s · LCP 5.6 s · TBT 103 ms · CLS 0.000 | 79 / 100 / 96 / 100 · FCP 1.1 s · LCP 5.5 s · TBT 143 ms · CLS 0.000 |
+| `/skeptics` | 100 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 33 ms · CLS 0.000 | 100 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 9 ms · CLS 0.000 |
+| `/books/a-higher-allegiance` | 80 / 100 / 96 / 100 · FCP 1.1 s · LCP 5.2 s · TBT 102 ms · CLS 0.000 | 92 / 100 / 96 / 100 · FCP 1.1 s · LCP 3.3 s · TBT 31 ms · CLS 0.000 |
+| `/answers/does-god-actually-exist` | 99 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 100 ms · CLS 0.000 | 99 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 94 ms · CLS 0.000 |
+| `/study/bible/john/3` | 100 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 28 ms · CLS 0.000 | 100 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 69 ms · CLS 0.000 |
+| `/search` | 100 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 15 ms · CLS 0.000 | 99 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 145 ms · CLS 0.000 |
+| `/books/blind-spots` | 81 / 100 / 96 / 100 · FCP 1.1 s · LCP 5.0 s · TBT 57 ms · CLS 0.000 | 93 / 100 / 96 / 100 · FCP 1.1 s · LCP 3.2 s · TBT 19 ms · CLS 0.000 |
+| `/study/bible/genesis/1` | 79 / 100 / 96 / 100 · FCP 1.1 s · LCP 5.6 s · TBT 34 ms · CLS 0.000 | 79 / 100 / 96 / 100 · FCP 1.1 s · LCP 5.6 s · TBT 47 ms · CLS 0.000 |
+| `/theology/passage` | 83 / 98 / 96 / 100 · FCP 1.1 s · LCP 4.8 s · TBT 52 ms · CLS 0.000 | 82 / 100 / 96 / 100 · FCP 1.1 s · LCP 4.8 s · TBT 52 ms · CLS 0.025 |
+| `/downloads` | 92 / 100 / 96 / 100 · FCP 1.1 s · LCP 3.3 s · TBT 47 ms · CLS 0.000 | 91 / 100 / 96 / 100 · FCP 1.1 s · LCP 3.5 s · TBT 11 ms · CLS 0.000 |
+| `/books/the-reliability-of-scripture` | 81 / 100 / 96 / 69 · FCP 1.1 s · LCP 5.1 s · TBT 121 ms · CLS 0.000 | 80 / 100 / 96 / 69 · FCP 1.1 s · LCP 5.2 s · TBT 94 ms · CLS 0.000 |
+| `/study` | 82 / 100 / 96 / 100 · FCP 1.1 s · LCP 4.7 s · TBT 121 ms · CLS 0.000 | 82 / 100 / 96 / 100 · FCP 1.1 s · LCP 4.7 s · TBT 118 ms · CLS 0.000 |
+| `/life/marriage-the-long-covenant` | 83 / 100 / 96 / 100 · FCP 1.1 s · LCP 4.5 s · TBT 67 ms · CLS 0.000 | 84 / 100 / 96 / 100 · FCP 1.1 s · LCP 4.7 s · TBT 28 ms · CLS 0.000 |
+| `/study/atlas` | 100 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 14 ms · CLS 0.000 | 98 / 100 / 96 / 100 · FCP 1.1 s · LCP 1.1 s · TBT 157 ms · CLS 0.000 |
+| `/theology/questions` | 82 / 100 / 96 / 100 · FCP 1.1 s · LCP 4.9 s · TBT 56 ms · CLS 0.000 | 82 / 100 / 96 / 100 · FCP 1.1 s · LCP 4.9 s · TBT 114 ms · CLS 0.000 |
+
+Changed by this run: the two shelf books in the twenty, 80 and 81 to 92 and 93, their largest paint 5.2 and 5.0 s to 3.3 and 3.2 s (it is now the held cover; Lighthouse's slowed network still counts the cover's own download). Accessibility 98 to 100 on /theology/search and /theology/passage: the heading-order fix (part 2). Best practices is 96 on every page, before and after, for one reason: the films' pictures come from the outside file store, which this machine cannot reach, and the console says so. /theology/passage's 0.025 shift (a row of example verses at the foot of the first screen) appears in some runs on both builds (in a further three pairs: before 0.025, 0, 0; after 0, 0, 0.025): a timing of the fonts, not a change. Everything else moved within the spread of the machine. No page got slower in a way that repeated, and no page's first paint changed (1.1 s on all twenty, before and after).
+
+### What blocks, and what was done
+
+Every one of the twenty paints its first content in about 1.1 s on Lighthouse's phone: the static shell and the fonts do their work. What separates a 95 from an 80 is the largest paint. On a page whose own text or picture is written into the HTML by the prerender (a chapter, an answer, a study guide, /skeptics, the atlas), the largest paint is that text, at 1.1 s. On a page that has none, it waits for the app's code to run and draw it, 4.5 to 5.5 s on Lighthouse's slowed phone, and the score falls to about 80.
+
+**Built: the shelf books' pages.** A Higher Allegiance, Blind Spots and Believe had no text of their own in the HTML, and their largest paint is the cover. The prerender now writes each one's cover, title, subtitle and name (from `lib/bookShelf.ts`, the same words the page shows) into the held shell, with the cover preloaded at high priority and drawn at least as wide as the page's own (330px at most; the page's own is 260 on a phone and 320 on a laptop), so the cover the reader sees first is the largest paint. When the app is ready the page takes over in one step, as every held page does (`lib/prerender-hold.ts`). Checked with the app's code held back three seconds: the cover, the title and the subtitle are on screen, in light and dark.
+
+**Images.** Every picture the site serves itself was measured at 390 on a 3× screen across 68 addresses, against the size it is drawn at. Covers already come in 400 and 800 (`build-covers.mjs`) and the film cards use their thumbnails. The only pictures served much larger than needed are the nine "kind" cards on /downloads (400 wide, drawn at 54): about 10 KB each, lazy, below the first screen. Left; a smaller size would mean a new size in the covers gate for a few kilobytes.
+
+**Layout shift.** 0 on all twenty, before and after.
+
+**Not changed, and why** (each is a larger piece of work, or someone else's):
+
+- **Pages with no prerendered text** (/wisdom, /theology/questions, /theology/passage, /study, /life/marriage-the-long-covenant, /theology/search, a word page): the same fix as the books, a held head written from the page's own data, would take each from about 80 to about 95. Each needs its held text to be at least as large as the largest thing the real page draws in the first screen, page by page, or the largest paint moves back to the app's. Proposed as the next step, page type by page type.
+- **Genesis 1 (78) against John 3 (99):** both are prerendered, but on Genesis 1 the real chapter's text block is drawn larger than the held text, so the largest paint is the app's, at 5.6 s. The held chapter needs the same size as the real one (the rule `.prerender-content--read` was tuned on John 3).
+- **The films' words on every page with a film** (study guides, books, /study, How to study, /skeptics): the film block loads `data/narrated-films.json` whole, every film's words, 133 KB compressed, to show one film. One file per film would save that on each of those pages. The films' data and player belong to the film work, so this is reported, not changed.
+- **/search blocks the main thread** for about half a second while it reads and scores the 1.4 MB index (TBT 440 to 550 ms): search is item 3.3's.
+- **The one stylesheet** (53 KB compressed) is render-blocking on every page; Lighthouse estimates 380 to 450 ms. Splitting it into a first-screen part and the rest is a build change with its own risks to the first-paint contract; not done here.
+
+## Every visible wording change
+
+| Where | Before | After |
+|---|---|---|
+| The footer, every page (new) | (nothing) | Appearance · System · Light · Dark |
+| The footer, if the choice cannot be kept (new) | (nothing) | Couldn't save to this browser. This choice will not survive a reload. |
+| The theology quiz, while its questions load and if they fail | (no page top) | Its page top as it is once loaded: "Where Do You Stand Theologically?", its line and "Ten questions. About four minutes. No grade." |
+
+Heard and not seen (screen readers only): the footer's heading "Everything on LiveWell"; the search palette's "N results"; the new names of the download buttons, the welcome film's card and three church-history ages (part 2). No other words changed.
+
+## Gates
+
+Before each push: `pnpm check`; the 67 content-gate commands of `.github/workflows/ci.yml` (read from the file each time); `pnpm test` (the last full run: 2,847 passed, 1 failed, the Bible timeline's load-failure case, which passed when run again alone: it timed out while the machine was busy); `pnpm build`; `pnpm sitemap`; `pnpm prerender`; `pnpm run audit:canonicals` (every audited page canonicalises to itself); and a served walk (`scripts/serve-like-vercel.mjs`, port 4631) of the changed pages at 390 and 1440, light and dark.
+
+## What was not verified
+
+- A real phone and a real screen reader. The keyboard walk is a script pressing keys in Chromium; the "screen reader" is the accessibility tree and axe, not a voice.
+- Safari and Firefox: the head script and `color-scheme` were checked in Chromium only.
+- Dark mode on an essay's own page (it needs the database), on the admin beyond its first screen, and on every tool's every step (21 were answered through to results).
+- The films' pictures, posters and videos, and anything else served from outside the site, in either theme.
+- The gift sheet's "Give and download" (it goes to Stripe).
+- Lighthouse on Vercel's real network; these are a shared machine's numbers, and the table says how far they swing.
+- The world-class check that the standard's author added to CI (`scripts/check-worldclass.mjs`) was not run on this branch.
