@@ -317,7 +317,7 @@ describe("the welcome film in Home's hero", () => {
     expect(hero.querySelector("track")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /^Play the film: Welcome to LiveWell/ }));
     const track = hero.querySelector("track")!;
-    expect(track.getAttribute("src")).toBe("/captions/films/livewell-welcome.vtt");
+    expect(track.getAttribute("src")).toBe("/captions/films/livewell-welcome-2.vtt");
     expect(track.getAttribute("kind")).toBe("captions");
     window.localStorage.removeItem("livewell-captions-v1");
     play.mockRestore();
