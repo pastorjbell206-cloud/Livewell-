@@ -12,6 +12,8 @@ import { Link } from "wouter";
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
+import { LoadFailed } from "@/components/LoadFailed";
+import { fetchJson } from "@/lib/fetch-json";
 
 interface Event { year: string; sortYear: number; era: string; title: string; category: string; summary: string; scale: string; theReckoning: string; }
 interface Data { intro: string; events: Event[]; closing: string; }
@@ -30,12 +32,16 @@ export default function PropheticTimeline() {
   const [data, setData] = useState<Data | null>(null);
   const [filter, setFilter] = useState<string>("all");
 
+  // A file that does not come is said so, with a retry, never "Loading…" for good.
+  const [failed, setFailed] = useState(false);
+  const [nonce, setNonce] = useState(0);
   useEffect(() => {
-    fetch("/justice/timeline.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setData(d))
-      .catch(() => {});
-  }, []);
+    let live = true;
+    fetchJson<Data>("/justice/timeline.json", (x): x is Data => !!x && Array.isArray((x as Data).events))
+      .then((d) => { if (live) setData(d); })
+      .catch(() => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, [nonce]);
 
   const events = useMemo(() => {
     const all = [...(data?.events ?? [])].sort((a, b) => a.sortYear - b.sortYear);
@@ -64,12 +70,12 @@ export default function PropheticTimeline() {
       <section style={{ background: "var(--bone)", padding: "var(--s-4) var(--s-4) 0" }}>
         <div style={{ ...wrap, display: "flex", flexWrap: "wrap", gap: "8px" }}>
           <button type="button" onClick={() => setFilter("all")} aria-pressed={filter === "all"}
-            style={{ fontFamily: "var(--U)", fontSize: "13px", fontWeight: 600, padding: "8px 14px", borderRadius: "999px", cursor: "pointer", border: `1px solid ${filter === "all" ? "var(--mustard)" : "var(--border)"}`, background: filter === "all" ? "var(--bone-warm)" : "transparent", color: "var(--ink)" }}>
+            style={{ fontFamily: "var(--U)", fontSize: "13px", fontWeight: 600, minHeight: "44px", padding: "8px 14px", borderRadius: "999px", cursor: "pointer", border: `1px solid ${filter === "all" ? "var(--mustard)" : "var(--border)"}`, background: filter === "all" ? "var(--bone-warm)" : "transparent", color: "var(--ink)" }}>
             All{data ? ` · ${data.events.length}` : ""}
           </button>
           {Object.entries(CATEGORIES).map(([id, c]) => counts[id] ? (
             <button key={id} type="button" onClick={() => setFilter(id)} aria-pressed={filter === id}
-              style={{ fontFamily: "var(--U)", fontSize: "13px", fontWeight: 600, padding: "8px 14px", borderRadius: "999px", cursor: "pointer", border: `1px solid ${filter === id ? c.color : "var(--border)"}`, background: filter === id ? c.color : "transparent", color: filter === id ? "var(--bone)" : "var(--ink)" }}>
+              style={{ fontFamily: "var(--U)", fontSize: "13px", fontWeight: 600, minHeight: "44px", padding: "8px 14px", borderRadius: "999px", cursor: "pointer", border: `1px solid ${filter === id ? c.color : "var(--border)"}`, background: filter === id ? c.color : "transparent", color: filter === id ? "var(--bone)" : "var(--ink)" }}>
               {c.label} · {counts[id]}
             </button>
           ) : null)}
@@ -79,7 +85,8 @@ export default function PropheticTimeline() {
       {/* TIMELINE */}
       <section style={{ background: "var(--bone)", padding: "var(--s-5) var(--s-4) var(--s-6)" }}>
         <div style={wrap}>
-          {!data && <p style={{ fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center", padding: "var(--s-6) 0" }} role="status">Loading the reckoning…</p>}
+          {!data && !failed && <p style={{ fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center", padding: "var(--s-6) 0" }} role="status">Loading the reckoning…</p>}
+          {!data && failed && <LoadFailed what="The timeline" onRetry={() => { setFailed(false); setNonce((n) => n + 1); }} backHref="/theology/history" backLabel="Back to Church history" />}
           <div style={{ borderLeft: "2px solid var(--border)", marginLeft: "8px", display: "flex", flexDirection: "column", gap: "16px", paddingLeft: "0" }}>
             {events.map((e, i) => {
               const cat = CATEGORIES[e.category] ?? { label: e.category, color: "var(--ink-muted)" };
@@ -109,9 +116,9 @@ export default function PropheticTimeline() {
           <div style={wrap}>
             <div className="eyebrow" style={{ color: "var(--mustard)", marginBottom: "10px" }}>The verdict</div>
             {data.closing.split("\n\n").map((p, i) => <p key={i} style={{ fontFamily: "var(--F)", fontSize: "clamp(20px, 2.8vw, 26px)", fontWeight: 400, lineHeight: 1.5, color: "var(--bone)", maxWidth: "60ch", marginBottom: "14px" }}>{p}</p>)}
-            <div style={{ marginTop: "var(--s-4)", display: "flex", flexWrap: "wrap", gap: "16px" }}>
-              <Link href="/justice/witnesses" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard)" }}>The witnesses →</Link>
-              <Link href="/theology/history" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard)" }}>The history of the church →</Link>
+            <div style={{ marginTop: "var(--s-4)", display: "flex", flexWrap: "wrap", gap: "4px 24px" }}>
+              <Link href="/justice/witnesses" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard)" }}>Christians who fought injustice →</Link>
+              <Link href="/theology/history" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard)" }}>Church history →</Link>
             </div>
           </div>
         </section>
