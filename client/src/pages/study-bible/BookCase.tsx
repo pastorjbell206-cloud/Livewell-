@@ -30,7 +30,9 @@ export default function BookCase({ books, start = "john" }: { books: BibleBook[]
   const [nonce, setNonce] = useState(0);
   const [kind, setKind] = useState<Kind | null>(null);
   const [chaptersOpen, setChaptersOpen] = useState(false);
-  const [asList, setAsList] = useState(false);
+  // On a narrow phone a spine is 5 to 13px wide, too thin to tap or to read:
+  // the case opens as the list there, and "As a shelf" is one tap away.
+  const [asList, setAsList] = useState(() => typeof window !== "undefined" && !!window.matchMedia?.("(max-width: 599px)").matches);
   const spines = useRef<(HTMLButtonElement | null)[]>([]);
   const drag = useRef(false);
 

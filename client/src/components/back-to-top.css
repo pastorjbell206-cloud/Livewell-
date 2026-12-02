@@ -7,3 +7,6 @@
 /* On the pages with Quick Exit (components/QuickExit.tsx, bottom right), stand above it. */
 body:has(button[aria-label^="Exit site"]) .lw-totop{bottom:calc(var(--lw-appbar-h,0px) + 72px)}
 .lw-main:focus{outline:none}
+
+/* The Study Bible's verse panel on a phone fills the foot of the screen: the button sat on its fourth tab. */
+body:has(.sb-panel) .lw-totop{display:none}
