@@ -77,11 +77,11 @@ axe-core 4.14 (the copy Lighthouse 13.6.0 uses), every WCAG 2.0, 2.1 and 2.2 A a
 | Contrast (serious) | 2 page loads, 18 places: Quotes' eyebrow and its "Conviction" labels in mustard on cream and white (1.9 and 2.4 to 1), and its chosen filter chip, white on mustard (2.4) | 0 |
 | A scrolling region with nothing to focus (serious) | /study/bible at 390: the row of kinds of writing scrolls sideways while its chips are disabled | 0 |
 | No main landmark, no h1 (moderate) | /tools/theology-quiz at both widths | main: 0. h1: 2, see below |
-| **All** | **32 rule × page findings, 92 places** | **2, 2 places** |
+| **All** | **32 rule × page findings, 92 places** | **0** (2 before the quiz's last change) |
 
 Dark mode, after: the same 59 addresses at 390 with `html.dark`: one finding, the same quiz h1.
 
-The two left: /tools/theology-quiz has no h1 *in this build* because its questions come from the database, which a local build has none of, so it shows its failed-load state. That state now carries the page's own top and title (below), but axe measured the build before that change was made in the run's last step; the h1 is there now (checked by eye and in the accessibility tree). On the live site the quiz loads.
+The two left were /tools/theology-quiz's h1: its questions come from the database, which a local build has none of, so it showed its failed-load state with no title. That state now carries the page's own top (below); axe run again on the quiz after that change, at both widths: 0 findings. On the live site the quiz loads.
 
 ### What was fixed
 
