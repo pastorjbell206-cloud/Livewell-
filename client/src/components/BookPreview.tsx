@@ -44,7 +44,8 @@ export default function BookPreview({
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto animate-in zoom-in-95 shadow-2xl"
+        className="rounded-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto animate-in zoom-in-95 shadow-2xl"
+        style={{ background: "var(--card)" }}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"

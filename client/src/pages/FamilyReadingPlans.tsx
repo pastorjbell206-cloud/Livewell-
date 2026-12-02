@@ -18,6 +18,7 @@ import { RemindMe } from "@/components/RemindMe";
 import AlsoIn from "@/components/art/AlsoIn";
 import { SAVE_FAILED } from "@/components/TakeItWithYou";
 import { localISODate } from "@/lib/familyYear";
+import { scrollBehavior } from "@/lib/motion";
 import { PLAN_TICKS_KEY, firstUnread, planDayOn, readPlanStarts, savePlanStarts, withPlanStart, withoutPlan, type PlanStarts } from "@/lib/familyPlans";
 
 interface Day { day: number; passage: string; prompt: string; }
@@ -175,7 +176,7 @@ export default function FamilyReadingPlans() {
                 </button>
                 {!starts.starts[plan.id] && (
                   <div style={{ padding: "0 var(--s-4) var(--s-4)" }}>
-                    <button type="button" className="pg-action pg-action--quiet" onClick={() => { keep(withPlanStart(starts, plan.id, today)); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+                    <button type="button" className="pg-action pg-action--quiet" onClick={() => { keep(withPlanStart(starts, plan.id, today)); window.scrollTo({ top: 0, behavior: scrollBehavior() }); }}>
                       Start today
                     </button>
                     {!startsKept && <p className="tb-line">{SAVE_FAILED}</p>}

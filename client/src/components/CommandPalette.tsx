@@ -180,6 +180,10 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
             />
           </div>
 
+          {/* Heard, not seen: how many results the words found, once they arrive. */}
+          <p className="sr-only" role="status" aria-live="polite">
+            {query.length > 1 && !searchQuery.isLoading ? `${results.length} ${results.length === 1 ? "result" : "results"}` : ""}
+          </p>
           <Command.List
             style={{
               maxHeight: 380,

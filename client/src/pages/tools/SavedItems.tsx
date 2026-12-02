@@ -76,7 +76,7 @@ export default function SavedItems() {
                   display: "flex", alignItems: "center", gap: "6px",
                   padding: "10px 20px", background: "var(--mustard)", border: "none",
                   borderRadius: "4px", fontSize: "13px", fontWeight: 600,
-                  fontFamily: "var(--U)", color: "var(--ink)", cursor: "pointer",
+                  fontFamily: "var(--U)", color: "var(--on-light)", cursor: "pointer",
                 }}
               >
                 {exportCopied ? <><Check size={14} /> Copied to Clipboard</> : <><Copy size={14} /> Export All</>}

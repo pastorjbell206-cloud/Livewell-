@@ -168,7 +168,7 @@ export function EmailResults({ toolName, resultsSummary }: EmailResultsProps) {
                 fontFamily: "var(--U)",
                 fontWeight: 600,
                 background: "var(--mustard)",
-                color: "var(--ink)",
+                color: "var(--on-light)",
                 border: "none",
                 borderRadius: "2px",
                 cursor: status === "sending" ? "default" : "pointer",

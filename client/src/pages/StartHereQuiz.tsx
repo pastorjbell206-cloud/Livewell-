@@ -391,7 +391,7 @@ export default function StartHereQuiz() {
                 disabled={!answers[QUESTIONS[currentStep].id]}
                 style={{
                   background: !answers[QUESTIONS[currentStep].id] ? "var(--line)" : "var(--gold)",
-                  color: "var(--ink)",
+                  color: !answers[QUESTIONS[currentStep].id] ? "var(--ink)" : "var(--on-light)",
                   border: "none",
                   padding: "14px 24px", minHeight: "44px",
                   fontSize: "14px",

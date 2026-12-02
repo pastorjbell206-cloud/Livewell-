@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { useTheme } from "@/contexts/ThemeContext";
-import { Sun, Moon } from "lucide-react";
+import ThemeSwitch from "@/components/ThemeSwitch";
 import { APP_ENTRY, DOORS, EVERYTHING_ENTRY, HELP_ENTRY, LEGAL_LINKS, LIBRARY_ENTRY, type CatalogEntry } from "@/lib/siteCatalog";
 import { channelUrl, liveChannels } from "@/lib/channels";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
@@ -75,7 +74,6 @@ function FooterLink({ entry }: { entry: CatalogEntry }) {
  * footer stays short.
  */
 export default function Footer() {
-  const { theme, toggleTheme } = useTheme();
   const phone = usePhoneWidth();
   return (
     // charcoal, not --ink: the footer stays a dark surface in BOTH themes (--ink flips light in dark mode).
@@ -96,6 +94,10 @@ export default function Footer() {
               .
             </p>
           )}
+          {/* A heading for the footer, heard and not seen, so the doors' own
+              headings follow a page's h1 in order (h1, h2, h3). Last in the
+              brand block, where it moves nothing the footer's rules place. */}
+          <h2 className="sr-only">Everything on LiveWell</h2>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: phone ? "1fr" : "repeat(auto-fit, minmax(min(140px, 100%), 1fr))", gap: phone ? 0 : "clamp(20px, 3vw, 32px)", marginBottom: "36px" }}>
           {DOORS.map((door) => {
@@ -137,13 +139,8 @@ export default function Footer() {
             {FOOT_LINE.map((l) => (
               <Link key={l.href} href={l.href} style={legalLink}>{l.name}</Link>
             ))}
-            {toggleTheme && (
-              <button onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} style={{ color: "rgba(255,255,255,0.75)", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", fontSize: "13px", minWidth: "44px", minHeight: "44px", background: "transparent", border: "none", cursor: "pointer" }} title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>
-                {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
-                {theme === "dark" ? "Light" : "Dark"}
-              </button>
-            )}
           </div>
+          <ThemeSwitch />
         </div>
       </div>
     </footer>

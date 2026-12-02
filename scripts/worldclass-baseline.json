@@ -1,0 +1,272 @@
+{
+  "_readme": "Today's failures of scripts/check-worldclass.mjs, route by route and rule by rule, as counts (docs/work/elite/worldclass/standard.md). A ratchet: the check fails only when a count rises or a route fails a rule it had no entry for. Lower it with `node scripts/check-worldclass.mjs --update` after fixing; never raise it by hand.",
+  "viewport": "390x844",
+  "failures": {
+    "/": {
+      "tap-target": 68
+    },
+    "/alone-in-a-crowded-church": {
+      "tap-target": 2
+    },
+    "/babylon": {
+      "tap-target": 2
+    },
+    "/be-true-to-yourself": {
+      "tap-target": 2
+    },
+    "/born-again-from-atheism": {
+      "tap-target": 2
+    },
+    "/consider-the-birds": {
+      "tap-target": 2
+    },
+    "/covenant": {
+      "tap-target": 2
+    },
+    "/explore/apologetics": {
+      "tap-target": 8
+    },
+    "/explore/bible": {
+      "tap-target": 76
+    },
+    "/explore/church": {
+      "tap-target": 8
+    },
+    "/explore/culture": {
+      "tap-target": 6
+    },
+    "/explore/history": {
+      "tap-target": 10
+    },
+    "/explore/living": {
+      "tap-target": 9
+    },
+    "/explore/questions": {
+      "tap-target": 8
+    },
+    "/explore/theology": {
+      "tap-target": 9
+    },
+    "/faith-after-deconstruction": {
+      "tap-target": 2
+    },
+    "/healwell": {
+      "tap-target": 2
+    },
+    "/heaven-is-not-your-reward": {
+      "tap-target": 2
+    },
+    "/how-to-read-the-bible": {
+      "tap-target": 2
+    },
+    "/how-tos/:slug": {
+      "tap-target": 1
+    },
+    "/life/:slug": {
+      "tap-target": 1
+    },
+    "/marriage-in-ministry": {
+      "tap-target": 2
+    },
+    "/nation": {
+      "tap-target": 2
+    },
+    "/nation/scorecard": {
+      "contrast-light": 1
+    },
+    "/ordinary-holiness": {
+      "tap-target": 2
+    },
+    "/prayer-in-the-dark": {
+      "tap-target": 2
+    },
+    "/preview/explore/:discipline": {
+      "tap-target": 76
+    },
+    "/preview/home": {
+      "tap-target": 68
+    },
+    "/privacy": {
+      "contrast-light": 1
+    },
+    "/prophetic-justice-101": {
+      "tap-target": 2
+    },
+    "/questions/:area": {
+      "tap-target": 1
+    },
+    "/questions/:area/:slug": {
+      "tap-target": 1
+    },
+    "/quiz": {
+      "tap-target": 1,
+      "h1": 1
+    },
+    "/resources/context/:slug": {
+      "tap-target": 4
+    },
+    "/rule-of-life": {
+      "tap-target": 2
+    },
+    "/sermon-on-the-mount-as-politics": {
+      "tap-target": 2
+    },
+    "/start/quiz": {
+      "tap-target": 7
+    },
+    "/study": {
+      "tap-target": 66
+    },
+    "/study/bible/:book": {
+      "tap-target": 8
+    },
+    "/study/bible/:book/:chapter": {
+      "tap-target": 105
+    },
+    "/study/bible/doctrines/:id": {
+      "tap-target": 17
+    },
+    "/study/bible/guides/:id": {
+      "tap-target": 27
+    },
+    "/study/bible/story/:act": {
+      "tap-target": 4
+    },
+    "/study/books-at-a-glance": {
+      "tap-target": 3
+    },
+    "/study/explorer/watch/:slug": {
+      "tap-target": 1
+    },
+    "/study/films": {
+      "tap-target": 1
+    },
+    "/study/films/watch/:slug": {
+      "tap-target": 68,
+      "contrast-light": 10
+    },
+    "/study/key-chapters": {
+      "tap-target": 4
+    },
+    "/study/themes": {
+      "tap-target": 1
+    },
+    "/studyguides/:slug": {
+      "tap-target": 3
+    },
+    "/terms": {
+      "contrast-light": 1
+    },
+    "/the-body-you-left": {
+      "tap-target": 2
+    },
+    "/the-god-who-is-not-nice": {
+      "tap-target": 2
+    },
+    "/the-loneliness-of-the-pastor": {
+      "tap-target": 2
+    },
+    "/the-scandal-of-the-cross": {
+      "tap-target": 2
+    },
+    "/theology/creeds": {
+      "next-step": 1
+    },
+    "/theology/doctrine/:slug": {
+      "tap-target": 29
+    },
+    "/theology/glossary": {
+      "tap-target": 389
+    },
+    "/theology/history/:slug": {
+      "tap-target": 3
+    },
+    "/theology/how-to-use": {
+      "tap-target": 1,
+      "contrast-light": 1
+    },
+    "/theology/passage": {
+      "tap-target": 3
+    },
+    "/theology/reading-the-bible": {
+      "tap-target": 1
+    },
+    "/tools": {
+      "tap-target": 2
+    },
+    "/tools/bible-on": {
+      "tap-target": 23
+    },
+    "/tools/connection-planner": {
+      "tap-target": 4
+    },
+    "/tools/deep-bible": {
+      "contrast-light": 2
+    },
+    "/tools/family-devotions": {
+      "contrast-light": 1,
+      "contrast-dark": 1
+    },
+    "/tools/glossary": {
+      "tap-target": 25,
+      "contrast-light": 7,
+      "contrast-dark": 7
+    },
+    "/tools/life-audit": {
+      "tap-target": 8
+    },
+    "/tools/marriage-assessment": {
+      "tap-target": 5
+    },
+    "/tools/parenting-verses": {
+      "tap-target": 17
+    },
+    "/tools/pray-the-psalms": {
+      "tap-target": 1
+    },
+    "/tools/proverbs-31": {
+      "tap-target": 4
+    },
+    "/tools/quotes": {
+      "contrast-light": 9
+    },
+    "/tools/rule-of-life": {
+      "tap-target": 3
+    },
+    "/tools/theology-quiz": {
+      "tap-target": 1,
+      "h1": 1
+    },
+    "/tools/verse-finder": {
+      "tap-target": 3,
+      "contrast-light": 2
+    },
+    "/tracks": {
+      "tap-target": 44
+    },
+    "/tracks/:slug": {
+      "tap-target": 11
+    },
+    "/tracks/:slug/leader": {
+      "tap-target": 12
+    },
+    "/tracks/:slug/print": {
+      "tap-target": 11
+    },
+    "/what-belongs-to-the-poor": {
+      "tap-target": 2
+    },
+    "/where-your-treasure-is": {
+      "tap-target": 2
+    },
+    "/why-not-what": {
+      "tap-target": 2
+    },
+    "/wisdom": {
+      "tap-target": 2
+    },
+    "/wisdom/:id": {
+      "tap-target": 3
+    }
+  }
+}

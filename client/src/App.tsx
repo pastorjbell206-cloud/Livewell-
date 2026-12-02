@@ -379,7 +379,7 @@ function PageFallback() {
           display: "flex",
           alignItems: "center",
           padding: "0 20px",
-          background: "rgba(245,240,230,0.97)",
+          background: "var(--nav-bg)",
           borderBottom: "1px solid var(--border)",
         }}
       >
@@ -869,17 +869,9 @@ function App() {
   }, []);
   return (
     <ErrorBoundary>
-      {/*
-        Dark mode is intentionally not `switchable` for now. The site-wide dark
-        palette is unfinished — many section heroes mix theme-flipping tokens
-        (--ink / --bone) with non-flipping ones (--charcoal / --charcoal-fg),
-        so under html.dark their text renders invisible (dark-on-dark or
-        light-on-light). Until those heroes are standardized on the correct
-        pairing, dark mode stays off: every visitor gets light mode, the Footer
-        toggle is hidden (toggleTheme is undefined when not switchable), and any
-        visitor whose localStorage still says "dark" is reset to light.
-      */}
-      <ThemeProvider defaultTheme="light">
+      {/* Light or dark: the device's setting unless the reader chose in the
+          footer (contexts/ThemeContext.tsx; index.html sets it before paint). */}
+      <ThemeProvider>
         <ToastProvider>
           <Suspense fallback={null}>
             <Toaster />

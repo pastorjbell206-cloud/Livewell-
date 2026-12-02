@@ -1264,7 +1264,7 @@ export default function LifeAudit() {
                               ? "var(--mustard)"
                               : "var(--bone)",
                             color: isSelected
-                              ? "var(--ink)"
+                              ? "var(--on-light)"
                               : "var(--ink-muted)",
                             border: isSelected
                               ? "1px solid var(--mustard)"
@@ -1343,7 +1343,7 @@ export default function LifeAudit() {
                   background: nextEnabled
                     ? "var(--mustard)"
                     : "var(--bone-muted)",
-                  color: nextEnabled ? "var(--ink)" : "var(--ink-muted)",
+                  color: nextEnabled ? "var(--on-light)" : "var(--ink-muted)",
                   border: "none",
                 }}
               >
@@ -1554,7 +1554,7 @@ export default function LifeAudit() {
                   minHeight: "44px",
                   padding: "12px 28px",
                   background: "var(--mustard)",
-                  color: "var(--ink)",
+                  color: "var(--on-light)",
                   borderRadius: "2px",
                   fontSize: "14px",
                   fontFamily: "var(--U)",

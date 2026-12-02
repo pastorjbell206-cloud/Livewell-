@@ -275,7 +275,7 @@ export default function PrayerGenerator() {
                 style={{
                   padding: "18px 16px",
                   background: selected === type ? "var(--gold)" : "var(--card)",
-                  color: selected === type ? "var(--ink)" : "var(--ink2)",
+                  color: selected === type ? "var(--on-light)" : "var(--ink2)",
                   border: `1px solid ${selected === type ? "var(--gold)" : "var(--border)"}`,
                   borderRadius: "6px",
                   fontSize: "14px",
@@ -369,7 +369,7 @@ export default function PrayerGenerator() {
                     <Play size={14} /> Pray Along
                   </button>
                 )}
-                <button onClick={handleAnother} style={{ display: "flex", alignItems: "center", gap: "6px", minHeight: "44px", padding: "10px 20px", background: "var(--gold)", border: "none", borderRadius: "6px", fontSize: "13px", fontWeight: 600, fontFamily: "var(--U)", color: "var(--ink)", cursor: "pointer" }}>
+                <button onClick={handleAnother} style={{ display: "flex", alignItems: "center", gap: "6px", minHeight: "44px", padding: "10px 20px", background: "var(--gold)", border: "none", borderRadius: "6px", fontSize: "13px", fontWeight: 600, fontFamily: "var(--U)", color: "var(--on-light)", cursor: "pointer" }}>
                   <RefreshCw size={14} /> Another Prayer
                 </button>
               </div>

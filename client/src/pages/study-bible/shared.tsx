@@ -35,7 +35,7 @@ export function Hero({ eyebrow, eyebrowHref, title, children, tone = "bone" }: {
 }
 
 export function Lede({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
-  return <p style={{ fontFamily: "var(--B)", fontSize: "1.1rem", lineHeight: 1.7, color: dark ? "var(--bone-muted)" : "var(--ink-muted)", maxWidth: "64ch", margin: 0 }}>{children}</p>;
+  return <p style={{ fontFamily: "var(--B)", fontSize: "1.1rem", lineHeight: 1.7, color: dark ? "var(--charcoal-fg-soft)" : "var(--ink-muted)", maxWidth: "64ch", margin: 0 }}>{children}</p>;
 }
 
 /** An authored field rendered as paragraphs. */

@@ -205,6 +205,33 @@ export default function MinimalNav() {
     searchOpener.current?.focus();
   };
 
+  // The menu sheet covers the page, so Tab goes round the bar and the sheet
+  // (both in view) and never onto the page hidden behind it.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const sheet = sheetRef.current;
+      const bar = sheet?.parentElement;
+      if (!sheet || !bar) return;
+      const stops = Array.from(bar.querySelectorAll<HTMLElement>("a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex='-1'])")).filter((el) => el.getClientRects().length > 0);
+      if (!stops.length) return;
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+      const at = document.activeElement;
+      const inside = !!at && bar.contains(at);
+      if (e.shiftKey && (at === first || !inside)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (at === last || !inside)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onTab);
+    return () => document.removeEventListener("keydown", onTab);
+  }, [mobileOpen]);
+
   useEffect(() => {
     if (!mobileOpen) return;
     const prev = document.body.style.overflow;

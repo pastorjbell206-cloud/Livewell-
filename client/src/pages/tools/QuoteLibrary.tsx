@@ -223,7 +223,7 @@ function QuoteCard({
             fontWeight: 500,
             textTransform: "uppercase",
             letterSpacing: "0.14em",
-            color: CATEGORY_COLORS[quote.category] || "var(--ink-muted)",
+            color: quote.category === "conviction" ? "var(--mustard-text)" : CATEGORY_COLORS[quote.category] || "var(--ink-muted)",
             border: `1px solid ${CATEGORY_COLORS[quote.category] || "var(--ink-muted)"}`,
             borderRadius: "3px",
             padding: "0.15rem 0.5rem",
@@ -435,7 +435,7 @@ export default function QuoteLibrary() {
               fontSize: "0.75rem",
               textTransform: "uppercase",
               letterSpacing: "0.18em",
-              color: "var(--mustard)",
+              color: "var(--mustard-text)",
               display: "block",
               marginBottom: "1.25rem",
             }}
@@ -614,7 +614,7 @@ export default function QuoteLibrary() {
                   background:
                     category === c.id ? "var(--mustard)" : "transparent",
                   color:
-                    category === c.id ? "var(--card)" : "var(--ink)",
+                    category === c.id ? "var(--on-light)" : "var(--ink)",
                   cursor: "pointer",
                   transition: "all 0.15s",
                 }}

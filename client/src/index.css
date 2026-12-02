@@ -60,6 +60,8 @@
   --charcoal-fg:#F5F0E6; /* text on FIXED-dark surfaces (charcoal heroes, footer) — stays light in both themes; --bone flips dark and becomes unreadable there */
   --charcoal-fg-muted:rgba(245,240,230,0.78); /* secondary text on fixed-dark surfaces; same in both themes */
   --charcoal-line:rgba(245,240,230,0.16); /* hairlines on fixed-dark surfaces; same in both themes */
+  --charcoal-fg-soft:#D9D3C4; /* the light theme's --border and --bone-muted, kept for hairlines and quiet words on fixed-dark surfaces; same in both themes */
+  --on-light:#14110C; /* words on a ground that stays light in both themes (mustard, gold): the light theme's --ink, kept; same in both themes */
 
   /*  Text  */
   --ink:#14110C;
@@ -277,7 +279,7 @@ html.dark{
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 html{scroll-behavior:smooth}
 body{background:var(--bone);color:var(--ink);font-family:var(--B);font-size:1rem;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--mustard);color:var(--ink)}
+::selection{background:var(--mustard);color:var(--on-light)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:0.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
 a{color:inherit;text-decoration:none}
 button{cursor:pointer;border:none;background:none;font-family:inherit}
@@ -342,6 +344,8 @@ img{display:block;max-width:100%}
 .prerender-content .pre-shelf li{margin:0}
 .prerender-content .pre-cover{display:block;width:100%;max-width:230px;height:auto;aspect-ratio:2 / 3;margin:0 0 var(--s-2)}
 .prerender-content .pre-shelf h4{margin:0 0 4px}
+/* A shelf book's own page, held: its cover as wide as the page's own cover will be, so the page's largest paint is this one (scripts/prerender-heads.mjs, shelfBookBody). */
+.prerender-content .pre-hero-cover{display:block;width:100%;max-width:330px;height:auto;aspect-ratio:2 / 3;margin:0 0 var(--s-3)}
 .prerender-content .pre-book-sub{margin:0 0 6px;font-family:var(--F);font-style:italic;font-size:17px;line-height:1.3}
 .prerender-content .pre-book-meta{margin:0 0 4px;font-family:var(--U);font-size:13px;line-height:1.5;color:var(--ink-muted)}
 /* While the prerendered text is held on screen the app renders underneath it,
@@ -2330,11 +2334,21 @@ aside .sb-tabs{margin-left:calc(var(--s-4) * -1);margin-right:calc(var(--s-4) * 
 .lw-chip[aria-pressed="true"] svg,.lw-chip[aria-current="true"] svg{color:var(--mustard)}
 .lw-chip__n{font-size:13px;color:var(--ink-muted)}
 .lw-chip[aria-pressed="true"] .lw-chip__n,.lw-chip[aria-current="true"] .lw-chip__n{color:var(--bone)}
-.home-sec--dark .lw-chip{border-color:var(--charcoal-line);color:var(--charcoal-fg)}
-.home-sec--dark .lw-chip svg{color:var(--mustard)}
-.home-sec--dark .lw-chip:hover{border-color:var(--mustard)}
+.home-sec--dark .lw-chip,.lw-footer .lw-chip{border-color:var(--charcoal-line);color:var(--charcoal-fg)}
+.home-sec--dark .lw-chip svg,.lw-footer .lw-chip svg{color:var(--mustard)}
+.home-sec--dark .lw-chip:hover,.lw-footer .lw-chip:hover{border-color:var(--mustard)}
 .home-sec--dark .lw-chip__n{color:var(--charcoal-fg-muted)}
-.home-sec--dark .lw-chip[aria-pressed="true"]{background:var(--charcoal-fg);border-color:var(--charcoal-fg);color:var(--charcoal)}
+.home-sec--dark .lw-chip[aria-pressed="true"],.lw-footer .lw-chip[aria-pressed="true"]{background:var(--charcoal-fg);border-color:var(--charcoal-fg);color:var(--charcoal)}
+.lw-footer .lw-chip[aria-pressed="true"] svg{color:var(--charcoal)}
+.lw-footer .lw-chip:focus-visible{outline-color:var(--charcoal-fg);box-shadow:none}
+/* The footer's light-or-dark switch (components/ThemeSwitch.tsx). */
+.lw-theme{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.lw-theme__label{font-size:12px;color:var(--charcoal-fg-muted)}
+.lw-theme__chips{display:flex;flex-wrap:wrap;gap:6px}
+.lw-theme .lw-chip{font-size:13px;padding:6px 12px;gap:6px}
+.lw-theme__note{flex-basis:100%;margin:0;font-size:12px;color:var(--charcoal-fg-muted)}
+/* On a phone the label sits over the chips, so the last chip stays clear of the back-to-top button. */
+@media (max-width:640px){.lw-theme__label{flex-basis:100%}}
 .home-sec--dark .lw-chip[aria-pressed="true"] .lw-chip__n{color:var(--charcoal)}
 
 /* An index of a library: icon cards in a grid, three across on a laptop. */

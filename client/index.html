@@ -7,6 +7,21 @@
     <title>Study the Bible, Church History, Family Devotions | LiveWell</title>
     <meta name="description" content="Study the Bible, church history, family devotions, and honest answers to hard questions, by James Bell." />
     <meta name="author" content="James Bell" />
+    <!-- Light or dark before the first paint: the reader's choice kept on this
+         device (contexts/ThemeContext.tsx, THEME_KEY), else the device's own
+         setting. Runs before any CSS or body, so no page shows light and then
+         dark. The admin stays light. -->
+    <script>
+      (function () {
+        try {
+          if (location.pathname.indexOf("/admin") === 0) return;
+          var c = null;
+          try { c = JSON.parse(localStorage.getItem("livewell-theme-v1")); } catch (e) {}
+          var dark = c === "dark" || (c !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) { document.documentElement.classList.add("dark"); document.documentElement.style.colorScheme = "dark"; }
+        } catch (e) { /* never block the page */ }
+      })();
+    </script>
   
 
     <!-- Fonts are self-hosted (client/public/fonts/, @font-face in index.css):
@@ -96,7 +111,7 @@
            slow phone shows the masthead instead of blank cream. React replaces
            it on mount. Tokens come from :root in the built CSS. -->
       <div id="lw-shell" style="min-height:100vh;background:var(--bone,#F5F0E6)">
-        <div class="lw-shell-bar" style="display:flex;align-items:center;padding:0 20px;background:rgba(245,240,230,.97);border-bottom:1px solid var(--border,#D9D3C4)">
+        <div class="lw-shell-bar" style="display:flex;align-items:center;padding:0 20px;background:var(--nav-bg,rgba(245,240,230,.97));border-bottom:1px solid var(--border,#D9D3C4)">
           <span style="font-family:var(--F,Georgia,serif);font-size:20px;color:var(--ink,#14110C)">LiveWell</span>
           <span class="lw-byline" style="font-family:var(--U,sans-serif);font-size:9px;letter-spacing:.18em;color:var(--ink-muted,#5A5448);margin-left:10px">BY JAMES BELL</span>
         </div>
