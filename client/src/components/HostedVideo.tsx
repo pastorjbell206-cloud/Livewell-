@@ -20,16 +20,36 @@
  *
  * `started` is for a video the reader has just chosen by pressing its card:
  * that press is the press of play.
+ *
+ * `posterSet` offers the picture before play in a smaller size as well
+ * (lib/filmThumbs.ts), so a phone need not load the full poster.
+ *
+ * `handle` and `onTime` are for the words under a film (components/
+ * FollowWords.tsx): `onTime` hears where the film is, and `handle.playFrom`
+ * plays it from a given second. Pressing a line is a press of play, so on a
+ * film not yet started it makes the video element as the play button does.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 import { Captions, Play } from "lucide-react";
 import { readCaptionsOn, saveCaptionsOn } from "@/lib/captions";
 import { clock, noteFilmProgress, readFilmProgress, spokenLength } from "@/lib/filmLibrary";
+import type { PosterSet } from "@/lib/filmThumbs";
 import "./hosted-video.css";
+
+/** Show or hide a captions track. */
+function setTrackMode(track: TextTrack, on: boolean): void {
+  track.mode = on ? "showing" : "disabled";
+}
+
+export interface HostedVideoHandle {
+  /** Play the film from this second. */
+  playFrom(seconds: number): void;
+}
 
 export default function HostedVideo({
   src,
   poster,
+  posterSet,
   title,
   seconds,
   progressKey,
@@ -40,9 +60,13 @@ export default function HostedVideo({
   after,
   onEnded,
   onSaved,
+  handle,
+  onTime,
 }: {
   src: string;
   poster: string;
+  /** Smaller copies of the poster, where the store holds them. */
+  posterSet?: PosterSet;
   title: string;
   seconds: number;
   progressKey: string;
@@ -57,6 +81,9 @@ export default function HostedVideo({
   onEnded?: () => void;
   /** Told whether the device kept the record (false in a private window, say). */
   onSaved?: (ok: boolean) => void;
+  handle?: Ref<HostedVideoHandle>;
+  /** Told where the film is, in seconds, as it plays and when it is moved. */
+  onTime?: (seconds: number) => void;
 }) {
   const [playing, setPlaying] = useState(started);
   // Where this device left the video (read once, when the player mounts).
@@ -69,6 +96,25 @@ export default function HostedVideo({
   const [ccKept, setCcKept] = useState(true);
   const video = useRef<HTMLVideoElement>(null);
   const noted = useRef(0);
+  /** A second asked for before the video element existed. */
+  const from = useRef<number | null>(null);
+  useImperativeHandle(
+    handle,
+    () => ({
+      playFrom(seconds: number) {
+        const v = video.current;
+        if (!v) {
+          from.current = seconds;
+          setPlaying(true);
+          return;
+        }
+        v.currentTime = seconds;
+        // Inside the press, so a phone allows it; if one refuses, the film's own controls are showing.
+        v.play()?.catch(() => {});
+      },
+    }),
+    [],
+  );
   const note = (v: HTMLVideoElement, done = false) => {
     noted.current = v.currentTime;
     onSaved?.(noteFilmProgress(progressKey, v.currentTime, done));
@@ -83,7 +129,7 @@ export default function HostedVideo({
     const tracks = video.current?.textTracks;
     const track = tracks?.[0];
     if (!tracks || !track) return;
-    track.mode = cc ? "showing" : "disabled";
+    setTrackMode(track, cc);
     const heard = () => {
       const on = track.mode === "showing";
       if (on !== cc) choose(on);
@@ -106,12 +152,16 @@ export default function HostedVideo({
             aria-label={title}
             onLoadedMetadata={(e) => {
               const v = e.currentTarget;
-              if (left && left < v.duration - 5) v.currentTime = left;
+              if (from.current !== null) v.currentTime = Math.min(from.current, Math.max(0, v.duration - 1));
+              else if (left && left < v.duration - 5) v.currentTime = left;
+              from.current = null;
             }}
             onTimeUpdate={(e) => {
               const v = e.currentTarget;
               if (Math.abs(v.currentTime - noted.current) >= 5) note(v);
+              onTime?.(v.currentTime);
             }}
+            onSeeked={(e) => onTime?.(e.currentTarget.currentTime)}
             onPause={(e) => {
               if (!e.currentTarget.ended) note(e.currentTarget);
             }}
@@ -128,7 +178,7 @@ export default function HostedVideo({
           </video>
         ) : (
           <button type="button" className="hv__start" onClick={() => setPlaying(true)} aria-label={left ? `${playLabel.replace(/^Play/, "Keep watching")} from ${clock(left)}: ${title}` : `${playLabel}: ${title} (${spokenLength(seconds)})`}>
-            <img src={poster} alt="" loading="lazy" decoding="async" width={vertical ? 720 : 1280} height={vertical ? 1280 : 720} />
+            <img src={poster} {...posterSet} alt="" loading="lazy" decoding="async" width={vertical ? 720 : 1280} height={vertical ? 1280 : 720} />
             <span className="hv__pill" aria-hidden="true">
               <Play size={18} fill="currentColor" />
               {left ? `Keep watching from ${clock(left)}` : playLabel}

@@ -153,6 +153,18 @@ const DEEPER = [
   },
 ];
 
+/** The parts of a book's guide, in the order the page shows them: each one's anchor and heading. */
+export function teachingContents(teaching: Teaching): { id: string; h: string }[] {
+  return [
+    ...teaching.parts.map(p => ({ id: p.id, h: p.h })),
+    { id: "hard-passages", h: "The hard passages" },
+    { id: "key-words", h: "Key words" },
+    { id: "timeline", h: "When it happened" },
+    { id: "map", h: "Where it happened" },
+    { id: "deeper", h: "Go deeper" },
+  ];
+}
+
 export default function BookTeaching({
   book,
   teaching,
@@ -161,14 +173,7 @@ export default function BookTeaching({
   teaching: Teaching;
 }) {
   const name = book.name;
-  const contents = [
-    ...teaching.parts.map(p => ({ id: p.id, h: p.h })),
-    { id: "hard-passages", h: "The hard passages" },
-    { id: "key-words", h: "Key words" },
-    { id: "timeline", h: "When it happened" },
-    { id: "map", h: "Where it happened" },
-    { id: "deeper", h: "Go deeper" },
-  ];
+  const contents = teachingContents(teaching);
 
   return (
     <div className="bk-learn">

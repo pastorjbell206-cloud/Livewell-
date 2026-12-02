@@ -31,17 +31,19 @@ export function narratedSlugFor(href: string): string | null {
 }
 
 export default function ChapterFilms({ slug, chapter, label }: { slug: string; chapter: number; label: string }) {
-  const [rows, setRows] = useState<PassageRow[]>([]);
+  // The rows are kept with the chapter they belong to, so the chapter before never shows under the next one.
+  const key = `${slug}/${chapter}`;
+  const [got, setGot] = useState<{ of: string; rows: PassageRow[] } | null>(null);
   useEffect(() => {
     let live = true;
-    setRows([]);
     fetchChapterIndex(slug, chapter)
-      .then((r) => live && setRows(r.filter((x) => x.k === "film")))
-      .catch(() => live && setRows([]));
+      .then((r) => live && setGot({ of: `${slug}/${chapter}`, rows: r.filter((x) => x.k === "film") }))
+      .catch(() => live && setGot(null));
     return () => {
       live = false;
     };
   }, [slug, chapter]);
+  const rows = got?.of === key ? got.rows : [];
   if (!rows.length) return null;
   return (
     <section className="chf" aria-labelledby={`chf-${slug}-${chapter}`}>

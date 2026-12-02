@@ -11,6 +11,7 @@
  * before. The player's own poster is always the full picture.
  */
 import data from "@/data/film-thumbs.json";
+import mid from "@/data/film-posters-960.json";
 
 export type ThumbKind = "films" | "shorts" | "remakes";
 
@@ -37,4 +38,31 @@ export interface CardPicture {
 export function cardPicture(kind: ThumbKind, id: string, full: string, tall = false): CardPicture {
   const size = tall ? { width: 360, height: 640 } : { width: 480, height: 270 };
   return { src: hasThumb(kind, id) ? full.replace(/-(poster|cover)\.jpg$/, "-thumb.jpg") : full, ...size };
+}
+
+/* ── The player's poster, half as wide ───────────────────────────────── */
+
+const MID = mid as { width: number; films: string[]; remakes: string[] };
+const MID_HAVE: Record<"films" | "remakes", Set<string>> = { films: new Set(MID.films), remakes: new Set(MID.remakes) };
+
+export interface PosterSet {
+  srcSet: string;
+  sizes: string;
+}
+
+/**
+ * What the player's poster picture offers beside its full 1920 picture: the
+ * copy half as wide, where the store holds one
+ * (client/src/data/film-posters-960.json, written by
+ * scripts/publish-posters-960.mjs from what the store answered for). A phone
+ * then loads the smaller picture. Undefined when there is no copy, and for a
+ * Short (its cover is already the right size): the full poster, as before.
+ */
+export function posterSet(kind: ThumbKind, id: string, full: string): PosterSet | undefined {
+  if (kind === "shorts" || !MID_HAVE[kind].has(id) || !/-poster\.jpg$/.test(full)) return undefined;
+  return {
+    srcSet: `${full.replace(/-poster\.jpg$/, `-poster-${MID.width}.jpg`)} ${MID.width}w, ${full} 1920w`,
+    // the player is as wide as the page's column, which is never wider than this on a large screen
+    sizes: "(min-width: 1000px) 960px, 100vw",
+  };
 }

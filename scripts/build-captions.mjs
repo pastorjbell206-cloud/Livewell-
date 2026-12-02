@@ -10,6 +10,9 @@
  *       .srt made with it
  *   client/public/captions/remakes/<slug>.vtt   every remade film, from its
  *       Captions.srt
+ *   client/public/captions/films/<the welcome film>.vtt   the front page's
+ *       film (client/src/data/site-intro.json), from its timeline.json like
+ *       any narrated film; it has its own player (pages/home/HomeIntro.tsx)
  *
  * Nothing is typed: the words are the films' own (scripts/lib/captions.mjs
  * has the rules, and how a long line is cut into captions without changing a
@@ -42,6 +45,8 @@ const plain = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const live = read("scripts/narrated-films-live.json");
 const shorts = read("client/src/data/shorts.json").shorts;
 const remakes = read("client/src/data/remakes.json").remakes;
+/** The front page's welcome film: not in the library, but a film of the same make. */
+const intro = read("client/src/data/site-intro.json");
 const HAVE_SRC = sourceExists();
 const bad = [];
 
@@ -50,7 +55,8 @@ const built = new Map();
 /** Every file there must be, whether or not it can be built here. */
 const wanted = new Set();
 
-for (const slug of live) {
+const fromTimeline = [...new Set([...live, intro.slug])];
+for (const slug of fromTimeline) {
   const timeline = read(`film/${slug}/timeline.json`);
   const vtt = toVtt(cuesFromTimeline(timeline));
   // every spoken word, in order, and nothing else
@@ -86,9 +92,15 @@ if (HAVE_SRC) {
   }
 }
 
+// The words under the welcome film are the words it speaks.
+{
+  const said = plain(vttWords(built.get(`films/${intro.slug}.vtt`)));
+  if (said !== plain(intro.lines.join(" "))) bad.push(`films/${intro.slug}: the words under the welcome film (site-intro.json) are not the words its timeline speaks`);
+}
+
 // A caption never runs past its film's end (the film's own length, as the site lists it).
 const lengthOf = new Map([
-  ...live.map((s) => [`films/${s}.vtt`, read(`film/${s}/timeline.json`).length]),
+  ...fromTimeline.map((s) => [`films/${s}.vtt`, read(`film/${s}/timeline.json`).length]),
   ...shorts.map((s) => [`shorts/${s.id}.vtt`, s.seconds]),
   ...remakes.map((r) => [`remakes/${r.slug}.vtt`, r.seconds]),
 ]);
@@ -158,4 +170,4 @@ if (bad.length) {
 }
 if (stale) process.exit(1);
 const where = HAVE_SRC ? "" : " (the videos' folder is not on this machine: the Shorts' and remade films' files were checked, not rebuilt)";
-console.log(`${wanted.size} caption files (${live.length} films, ${shorts.length} Shorts, ${remakes.length} remade films), ${(bytes / 1e6).toFixed(2)} MB${CHECK ? ", all current and sound" : `, ${wrote} written`}${where}`);
+console.log(`${wanted.size} caption files (${live.length} films, ${shorts.length} Shorts, ${remakes.length} remade films${live.includes(intro.slug) ? "" : ", the welcome film"}), ${(bytes / 1e6).toFixed(2)} MB${CHECK ? ", all current and sound" : `, ${wrote} written`}${where}`);

@@ -17,10 +17,11 @@
  * A link from the film library opens a Short ready to play:
  * /questions/...?short=<id>#short-answers.
  */
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
 import { Check, Play, X } from "lucide-react";
 import HostedVideo from "@/components/HostedVideo";
+import { PlayFrom, WordsDownload, useFollowWords } from "@/components/FollowWords";
 import UpNext from "@/components/UpNext";
 import { captionsFor } from "@/lib/captions";
 import { holdInView } from "@/lib/followHash";
@@ -45,6 +46,10 @@ export default function ShortAnswers({ page }: { page: string }) {
   const section = useRef<HTMLElement>(null);
   const name = useRef<HTMLHeadingElement>(null);
   const titleId = useId();
+  const [wordsOpen, setWordsOpen] = useState(false);
+  // The open Short's lines, once its words have loaded: marked as it plays, and each plays the Short from itself.
+  const spoken = useMemo(() => (active ? words?.[active]?.map((l) => l.text) : undefined), [words, active]);
+  const follow = useFollowWords(captionsFor("shorts", active ?? ""), spoken, wordsOpen && active !== null);
 
   // A link to another Short of this page, followed while the page is open: open that one, waiting.
   const [seen, setSeen] = useState(linked);
@@ -113,6 +118,8 @@ export default function ShortAnswers({ page }: { page: string }) {
             progressKey={shortKey(now.id)}
             captions={captionsFor("shorts", now.id)}
             onSaved={setSaved}
+            handle={follow.player}
+            onTime={follow.onTime}
             onEnded={() => setProgress(readFilmProgress())}
             after={
               !care && (
@@ -137,14 +144,22 @@ export default function ShortAnswers({ page }: { page: string }) {
               )}
             </p>
             {!saved && <p className="sa__meta">Couldn't save to this browser. What you have watched will not survive a reload.</p>}
-            <details className="sa__words" onToggle={(e) => e.currentTarget.open && wantWords()}>
+            <details
+              className="sa__words"
+              onToggle={(e) => {
+                setWordsOpen(e.currentTarget.open);
+                if (e.currentTarget.open) wantWords();
+              }}
+            >
               <summary>Read the words</summary>
+              {lines && <WordsDownload title={now.hookTitle} parts={[{ lines }]} />}
               {lines ? (
-                <ol>
+                <ol {...follow.box}>
                   {lines.map((l, i) => (
-                    <li key={i}>
+                    <li key={i} {...follow.line(i)}>
                       {l.ref ? `“${l.text}”` : l.text}
                       {l.ref && <span className="sa__ref"> ({l.ref})</span>}
+                      <PlayFrom follow={follow} i={i} text={l.text} />
                     </li>
                   ))}
                 </ol>

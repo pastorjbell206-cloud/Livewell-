@@ -15,6 +15,11 @@
  * What was watched, and where a film was left, is this device's own record
  * (livewell-progress-films-v1).
  *
+ * `?book=john` shows "Films on John": the films a chapter of that book
+ * already offers, the book's own film first (lib/bookFilms.ts, written with
+ * the passage index). A chip above the series names the book and takes the
+ * filter off. The list loads only when the address names a book.
+ *
  * Two more series sit in the same finder (lib/moreFilms.ts): the one-minute
  * answers, each opening on its question page with the Short ready to play,
  * and the films remade from James's essays and sermons, each with a watch
@@ -29,6 +34,7 @@ import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import HomeIntro from "@/pages/home/HomeIntro";
 import { followHash } from "@/lib/followHash";
+import { loadBookFilms, type BookFilmsIndex } from "@/lib/bookFilms";
 import { DOORS } from "@/lib/siteCatalog";
 import {
   FILM_COUNT,
@@ -174,7 +180,21 @@ export default function BibleFilms() {
   const [, navigate] = useLocation();
   const inAddress = useMemo(() => readFilter(search), [search]);
   const [q, setQ] = useState(inAddress.q);
-  const filter: FilmFilter = { series: inAddress.series, length: inAddress.length, q };
+  const filter: FilmFilter = { series: inAddress.series, length: inAddress.length, q, book: inAddress.book };
+  /** The films on each book: asked for only when the address names a book. undefined while loading, null if it could not be read. */
+  const [byBook, setByBook] = useState<BookFilmsIndex | null | undefined>(undefined);
+  useEffect(() => {
+    if (!inAddress.book) return;
+    let on = true;
+    loadBookFilms()
+      .then((b) => on && setByBook(b))
+      .catch(() => on && setByBook(null));
+    return () => {
+      on = false;
+    };
+  }, [inAddress.book]);
+  /** The book the address names, once it is known to be one. */
+  const book = filter.book ? (byBook?.[filter.book] ?? null) : null;
   /** One of the two series that are not narrated films, when the address names it. */
   const more = readMore(search);
   const [words, setWords] = useState<FilmWords | null | undefined>(undefined);
@@ -191,7 +211,7 @@ export default function BibleFilms() {
       const row = c.parentElement;
       if (row && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, c.offsetLeft - row.offsetLeft - 16);
     });
-  }, [inAddress.series, inAddress.length, more]);
+  }, [inAddress.series, inAddress.length, inAddress.book, more]);
 
   /** The spoken words are a large file, so they are fetched only once someone searches. */
   const wantWords = () => {
@@ -228,15 +248,17 @@ export default function BibleFilms() {
   }, [q]);
 
   const filtered = isFiltered(filter) || Boolean(more);
-  const hits = useMemo(() => (more ? [] : findFilms(filter, words)), [more, filter.series, filter.length, filter.q, words]); // eslint-disable-line react-hooks/exhaustive-deps
+  const hits = useMemo(() => (more ? [] : findFilms(filter, words, book?.films)), [more, filter.series, filter.length, filter.q, filter.book, book, words]); // eslint-disable-line react-hooks/exhaustive-deps
   // The one-minute answers and the remade films answer a search and a length too, unless one of the eight series is chosen.
-  const shortHits = useMemo(() => (filter.series || more === "remakes" ? [] : findShorts(filter, shortWords)), [more, filter.series, filter.length, filter.q, shortWords]); // eslint-disable-line react-hooks/exhaustive-deps
-  const remakeHits = useMemo(() => (filter.series || more === "shorts" ? [] : findRemakes(filter, remakeWords)), [more, filter.series, filter.length, filter.q, remakeWords]); // eslint-disable-line react-hooks/exhaustive-deps
+  // (Neither is filed against a book of the Bible, so a book filter leaves them out.)
+  const shortHits = useMemo(() => (filter.series || filter.book || more === "remakes" ? [] : findShorts(filter, shortWords)), [more, filter.series, filter.length, filter.q, filter.book, shortWords]); // eslint-disable-line react-hooks/exhaustive-deps
+  const remakeHits = useMemo(() => (filter.series || filter.book || more === "shorts" ? [] : findRemakes(filter, remakeWords)), [more, filter.series, filter.length, filter.q, filter.book, remakeWords]); // eslint-disable-line react-hooks/exhaustive-deps
   const chosen = moreById(more);
   const series = seriesById(filter.series);
   const length = FILM_LENGTHS.find((l) => l.id === filter.length);
   const searching = Boolean(q.trim());
-  const waiting = searching && (words === undefined || shortWords === undefined || remakeWords === undefined);
+  const findingBook = Boolean(filter.book) && !more && byBook === undefined;
+  const waiting = findingBook || (searching && (words === undefined || (!filter.book && (shortWords === undefined || remakeWords === undefined))));
   const watched = (slug: string) => Boolean(progress[slug]?.done);
   const unfinished = unfinishedFilms(progress);
   const unfinishedRemade = unfinishedRemakes(progress);
@@ -252,14 +274,16 @@ export default function BibleFilms() {
     box.current?.focus();
   };
 
-  const where = [series ? `in ${series.name}` : "", length ? `${length.name.toLowerCase().replace("min", "minutes")}` : "", searching ? `for “${q.trim()}”` : ""].filter(Boolean).join(", ");
+  const where = [book && !more ? `on ${book.name}` : "", series ? `in ${series.name}` : "", length ? `${length.name.toLowerCase().replace("min", "minutes")}` : "", searching ? `for “${q.trim()}”` : ""].filter(Boolean).join(", ");
   const stop = /[?”]$/.test(where) && !where.endsWith("”") ? "" : ".";
   const status = !filtered
     ? `${tally(FILM_COUNT, SHORTS.count, REMADE.count)} in the library.`
     : found
       ? `${chosen ? counted(chosen, found) : tally(hits.length, shortHits.length, remakeHits.length)} ${where || "in the library"}${stop}${waiting ? " Still reading the spoken words." : ""}`
       : waiting
-        ? "Reading the spoken words."
+        ? findingBook
+          ? "Finding the films on this book."
+          : "Reading the spoken words."
         : `${chosen ? `No ${chosen.one}` : "No film"} ${where}${stop}`;
 
   const beside = DOORS.flatMap((d) => d.rooms).find((r) => r.href === LIBRARY_PATH)?.inside ?? [];
@@ -313,6 +337,19 @@ export default function BibleFilms() {
             />
           </form>
 
+          {book && !more && (
+            <p className="fl-book">
+              <button type="button" className="fl-chip" aria-pressed="true" aria-label={`Films on ${book.name}: remove this filter`} onClick={() => go({ book: null })} data-book-filter={filter.book}>
+                Films on {book.name}
+                <X size={16} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+              <Link href={`/study/bible/${filter.book}`} className="fl-all">
+                The book of {book.name}
+                <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </p>
+          )}
+
           <div className="fl-chips" role="group" aria-label="Series">
             <button type="button" className="fl-chip" aria-pressed={!filter.series && !more} onClick={() => go({ series: null })}>
               All series
@@ -356,8 +393,11 @@ export default function BibleFilms() {
         <section className="fl-sec" aria-labelledby="fl-found-title">
           <div className="fl-wrap">
             <h2 id="fl-found-title" className="fl-h2">
-              {series ? series.name : chosen ? chosen.name : searching ? "Films found" : length ? `Films ${length.name.toLowerCase()}` : "Films"}
+              {book && !more ? `Films on ${book.name}` : series ? series.name : chosen ? chosen.name : searching ? "Films found" : length ? `Films ${length.name.toLowerCase()}` : "Films"}
             </h2>
+            {book && !more && hits.length > 0 && !series && !length && !searching && (
+              <p className="fl-line">{book.own ? `The film on the whole book first, then each film that quotes or reads from ${book.name}.` : `Each film that quotes or reads from ${book.name}.`}</p>
+            )}
             {series && <p className="fl-line">{series.line}</p>}
             {chosen && <p className="fl-line">{chosen.line}</p>}
             {hits.length > 0 && (
@@ -449,7 +489,13 @@ export default function BibleFilms() {
                   <p>
                     {searching
                       ? "Nothing matches those words with these filters on. Try one plain word, such as grace, exile or covenant, or clear the filters and search every film."
-                      : "Nothing here is that length. Choose another length, or clear the filters."}
+                      : filter.book && !more && !length && !series
+                        ? book
+                          ? `No film quotes or reads from ${book.name} yet. Every film is in the library.`
+                          : "That is not a book the library knows. Every film is in the library."
+                        : filter.book && !more
+                          ? "No film on this book fits those filters. Choose another, or clear the filters."
+                          : "Nothing here is that length. Choose another length, or clear the filters."}
                   </p>
                   <button type="button" className="btn btn--quiet" onClick={clear}>
                     Show every film

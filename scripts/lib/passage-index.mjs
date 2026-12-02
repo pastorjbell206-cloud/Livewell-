@@ -80,6 +80,12 @@ export const OUT_DIR = path.join(PUB, "index/chapters");
  * chapter with nothing is known without asking for a file that is not there.
  */
 export const LIST_FILE = path.join(PUB, "index/chapters.json");
+/**
+ * The films on each book of the Bible ({ "<book>": { name, own?, films: [slug, ...] } }):
+ * the narrated films among a book's chapters' "film" rows, for "Films on John"
+ * on a book's page and in the film library (/study/films?book=john).
+ */
+export const BOOK_FILMS_FILE = path.join(PUB, "index/book-films.json");
 
 /** The kinds, in the order a chapter lists them. */
 export const KIND_ORDER = ["film", "question", "doctrine", "history", "background", "guide", "devotion", "catechism", "care", "plan", "wisdom", "essay", "practice", "tool"];
@@ -427,7 +433,46 @@ export function renderList(files) {
   return JSON.stringify(list) + "\n";
 }
 
+/**
+ * The text of BOOK_FILMS_FILE: for every book, the live narrated films whose
+ * "film" rows fall in its chapters. Nothing is chosen here: a row is a film a
+ * chapter already offers (films(), narratedFilms()), and a row counts only
+ * when a narrated film is live for its address (narrated-film-pages.json, as
+ * components/ChapterFilms.tsx reads it). The film made for the whole book
+ * (an Explorer film's own "book") comes first, then the others in the order
+ * the book's chapters reach them.
+ */
+export function renderBookFilms(index = buildPassageIndex()) {
+  const pages = JSON.parse(fs.readFileSync(path.join(ROOT, "client/src/data/narrated-film-pages.json"), "utf8"));
+  const live = new Set(Object.values(pages));
+  const narrated = (href) => {
+    if (pages[href]) return pages[href];
+    const m = href.match(/^\/study\/explorer\/watch\/([a-z0-9-]+)$/);
+    return m && live.has(m[1]) ? m[1] : null;
+  };
+  const own = new Map();
+  for (const f of readJson("explorer/films.json").films) {
+    if (f.status !== "finished" || !exists(`explorer/films/${f.slug}.json`)) continue;
+    const book = readJson(`explorer/films/${f.slug}.json`).book;
+    const slug = narrated(`/study/explorer/watch/${f.slug}`);
+    if (book && slug && !own.has(book)) own.set(book, slug);
+  }
+  const out = {};
+  for (const book of readJson("bible/books.json")) {
+    const films = own.has(book.slug) ? [own.get(book.slug)] : [];
+    for (let n = 1; n <= book.chapters; n++) {
+      for (const row of index.get(`${book.slug}/${n}`) ?? []) {
+        const slug = row.k === "film" ? narrated(row.h) : null;
+        if (slug && !films.includes(slug)) films.push(slug);
+      }
+    }
+    out[book.slug] = { name: book.name, ...(own.has(book.slug) ? { own: own.get(book.slug) } : {}), films };
+  }
+  return JSON.stringify(out) + "\n";
+}
+
 const LIST_REL = path.relative(OUT_DIR, LIST_FILE);
+const BOOK_FILMS_REL = path.relative(OUT_DIR, BOOK_FILMS_FILE);
 const readText = (p) => (fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null);
 
 function listExisting(dir = OUT_DIR) {
@@ -442,7 +487,7 @@ function listExisting(dir = OUT_DIR) {
 }
 
 /** What --check reports: files that differ, are missing, or have nothing behind them. */
-export function passageIndexDrift(files = renderFiles()) {
+export function passageIndexDrift(files = renderFiles(), bookFilms = renderBookFilms()) {
   const existing = new Set(listExisting());
   const stale = [];
   const missing = [];
@@ -454,10 +499,13 @@ export function passageIndexDrift(files = renderFiles()) {
   const list = readText(LIST_FILE);
   if (list === null) missing.push(LIST_REL);
   else if (list !== renderList(files)) stale.push(LIST_REL);
+  const films = readText(BOOK_FILMS_FILE);
+  if (films === null) missing.push(BOOK_FILMS_REL);
+  else if (films !== bookFilms) stale.push(BOOK_FILMS_REL);
   return { count: files.size, stale, missing, extra: [...existing] };
 }
 
-export function writePassageIndex(files = renderFiles()) {
+export function writePassageIndex(files = renderFiles(), bookFilms = renderBookFilms()) {
   const keep = new Set(files.keys());
   let written = 0;
   let removed = 0;
@@ -476,6 +524,10 @@ export function writePassageIndex(files = renderFiles()) {
   const list = renderList(files);
   if (readText(LIST_FILE) !== list) {
     fs.writeFileSync(LIST_FILE, list);
+    written++;
+  }
+  if (readText(BOOK_FILMS_FILE) !== bookFilms) {
+    fs.writeFileSync(BOOK_FILMS_FILE, bookFilms);
     written++;
   }
   return { count: files.size, written, removed };

@@ -4,8 +4,9 @@
  */
 import { describe, expect, it } from "vitest";
 import thumbs from "@/data/film-thumbs.json";
+import posters from "@/data/film-posters-960.json";
 import held from "@/data/shorts.json";
-import { cardPicture, hasThumb } from "./filmThumbs";
+import { cardPicture, hasThumb, posterSet } from "./filmThumbs";
 import { FILMS, filmPicture, posterFor } from "./filmLibrary";
 import { REMAKES, remakePicture, remakePoster } from "./remakes";
 import { SHORTS, shortCover, shortPicture } from "./shorts";
@@ -35,5 +36,30 @@ describe("film card pictures", () => {
     expect(thumbs.shorts.filter((s: string) => !shorts.has(s))).toEqual([]);
     expect(thumbs.remakes.filter((s: string) => !remakes.has(s))).toEqual([]);
     expect(thumbs.host).toBe(held.host.replace(/\/shorts$/, ""));
+  });
+});
+
+describe("the player's poster at 960 wide", () => {
+  const wide = new Set<string>(posters.films);
+  const wideRemakes = new Set<string>(posters.remakes);
+
+  it("lists a copy only for a film the site shows whose poster is wider than tall", () => {
+    const films = new Set(FILMS.map((f) => f.slug));
+    const remakes = new Set(REMAKES.filter((r) => !r.vertical).map((r) => r.slug));
+    expect(posters.films.filter((s: string) => !films.has(s))).toEqual([]);
+    expect(posters.remakes.filter((s: string) => !remakes.has(s))).toEqual([]);
+    expect(posters.width).toBe(960);
+    expect(posters.host).toBe(thumbs.host);
+  });
+
+  it("offers the copy beside the full poster only where the list names it, and never for a Short", () => {
+    for (const f of FILMS) {
+      const set = posterSet("films", f.slug, posterFor(f.slug));
+      if (!wide.has(f.slug)) expect(set, f.slug).toBeUndefined();
+      else expect(set?.srcSet, f.slug).toBe(`${posterFor(f.slug).replace("-poster.jpg", "-poster-960.jpg")} 960w, ${posterFor(f.slug)} 1920w`);
+    }
+    for (const r of REMAKES) if (!wideRemakes.has(r.slug)) expect(posterSet("remakes", r.slug, remakePoster(r.slug)), r.slug).toBeUndefined();
+    for (const s of SHORTS.slice(0, 5)) expect(posterSet("shorts", s.id, shortCover(s.id))).toBeUndefined();
+    expect(posterSet("films", "no-such-film", "https://x.test/films/no-such-film-poster.jpg")).toBeUndefined();
   });
 });

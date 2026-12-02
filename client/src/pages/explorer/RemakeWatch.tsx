@@ -10,18 +10,20 @@
  * (components/HostedVideo.tsx): nothing is fetched until play is pressed.
  * scripts/prerender-heads.mjs writes each film's head from the same data.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useRoute } from "wouter";
 import { ArrowRight, Check } from "lucide-react";
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
 import HostedVideo from "@/components/HostedVideo";
+import { PlayFrom, WordsDownload, useFollowWords } from "@/components/FollowWords";
 import TurnNav from "@/components/TurnNav";
 import UpNext from "@/components/UpNext";
 import { captionsFor } from "@/lib/captions";
 import { LIBRARY_PATH, arrivedToPlay, playOnArrival, readFilmProgress } from "@/lib/filmLibrary";
 import { lengthLabel } from "@/lib/filmLength";
+import { posterSet } from "@/lib/filmThumbs";
 import { moreById, moreHref } from "@/lib/moreFilms";
 import { REMAKES, REMAKE_WATCH, loadRemakeWords, remakeBySlug, remakeHref, remakeKey, remakePicture, remakePoster, remakeVideo, sourceLine, watchedRemake, type Remake, type RemakeSection } from "@/lib/remakes";
 import "./film-library.css";
@@ -62,6 +64,11 @@ function Watch({ film }: { film: Remake }) {
     };
   }, [film.slug, tries]);
 
+  // Every line under the film in one run, and where each section's lines begin in it.
+  const spoken = useMemo(() => words?.flatMap((s) => s.lines.map((l) => l.text)), [words]);
+  const firstOf = useMemo(() => (words ?? []).map((_, i, all) => all.slice(0, i).reduce((n, s) => n + s.lines.length, 0)), [words]);
+  const follow = useFollowWords(captionsFor("remakes", film.slug), spoken, Boolean(words));
+
   const at = REMAKES.indexOf(film);
   const prev = at > 0 ? REMAKES[at - 1] : null;
   const next = at < REMAKES.length - 1 ? REMAKES[at + 1] : null;
@@ -85,11 +92,14 @@ function Watch({ film }: { film: Remake }) {
               vertical={film.vertical}
               src={remakeVideo(film.slug)}
               poster={remakePoster(film.slug)}
+              posterSet={film.vertical ? undefined : posterSet("remakes", film.slug, remakePoster(film.slug))}
               title={film.title}
               seconds={film.seconds}
               progressKey={remakeKey(film.slug)}
               captions={captionsFor("remakes", film.slug)}
               onSaved={setSaved}
+              handle={follow.player}
+              onTime={follow.onTime}
               onEnded={() => setWatched(true)}
               started={started}
               after={
@@ -121,21 +131,29 @@ function Watch({ film }: { film: Remake }) {
           )}
 
           <h2 className="fl-h2 rw__h2">Read the words</h2>
+          {words && <WordsDownload title={film.title} parts={words} />}
           {words ? (
-            <div className="rw__words">
+            <div className="rw__words" {...follow.box}>
               {words.map((s, i) => (
                 <section key={i} aria-label={s.title}>
                   <h3 className="eyebrow">{s.title}</h3>
-                  {s.lines.map((l, j) =>
-                    l.ref ? (
-                      <blockquote key={j}>
+                  {s.lines.map((l, j) => {
+                    const n = firstOf[i] + j;
+                    return l.ref ? (
+                      <blockquote key={j} {...follow.line(n)}>
                         <p>{l.text}</p>
-                        <footer>{l.ref}</footer>
+                        <footer>
+                          {l.ref}
+                          <PlayFrom follow={follow} i={n} text={l.text} />
+                        </footer>
                       </blockquote>
                     ) : (
-                      <p key={j}>{l.text}</p>
-                    ),
-                  )}
+                      <p key={j} {...follow.line(n)}>
+                        {l.text}
+                        <PlayFrom follow={follow} i={n} text={l.text} />
+                      </p>
+                    );
+                  })}
                 </section>
               ))}
             </div>
