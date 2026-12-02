@@ -15,7 +15,7 @@ page, moved, not rewritten.
 | Homepage, the line by the headline (`HOME_LINE`) | "This site is here to help you study the Bible in its context, learn the church's long history, and think through the hardest questions of our time with patience and depth." (under the headline) | "So many voices tell you what to believe. So many churches. So many belief systems. So many books. Where do you start?" (now before the headline: the need first) | Film, the first two lines | Decided: James chose the film's words (2026-12-02) |
 | Homepage headline (`HOME_HEADLINE`) | Know what you believe. Understand why. Learn to live it well. | unchanged | Headline | No |
 | Homepage step 1 | "Know what you believe" opens What Christians believe | unchanged | Headline, Catalogue | No |
-| Homepage step 2 | "Know why you believe it" opens The case for the faith | "Understand why" opens Church history (the course, the creeds, the traditions guide) | Headline, Catalogue | Yes: the roots or the case for the faith |
+| Homepage step 2 | "Know why you believe it" opens The case for the faith | "Understand why" opens Church history (the course, the creeds, the traditions guide) | Headline, Catalogue | Decided: James chose Church history (2026-12-02) |
 | Homepage step 3 | "Learn how to explain it" opens Honest Answers | "Learn to live it well" opens Everyday life | Headline, Catalogue | No (follows the headline and the film) |
 | Homepage welcome film | the three steps | unchanged | Film | No |
 | /start page top | "Start where you are" / "Pick the one that sounds like you." | "Start where you are" / "Know what you believe. Understand why. Learn to live it well." then "Pick the one that sounds like you" as the label over the roads | Headline, Existing | No |
