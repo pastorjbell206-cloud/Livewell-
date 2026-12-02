@@ -162,6 +162,10 @@ export default function SearchPage() {
     return () => clearTimeout(t);
   }, [query]);
   const bibleQuery = settledQuery.length >= 3 && settledQuery === query.trim() && parser && !passage ? settledQuery : "";
+  // The Bible's words (some 1.5 MB) load only when the reader asks to search
+  // the Bible (the audit of 2026-12-02: a search for "anxiety" on a phone
+  // fetched 1,924 KB). Once asked, later searches on this page include it.
+  const [bibleOn, setBibleOn] = useState(false);
 
   // The words as typed; failing that, a misspelling mended; failing that, the
   // nearest pages (lib/searchMend.ts), so a search does not end on nothing
@@ -258,9 +262,17 @@ export default function SearchPage() {
   // pushed a list the reader had started on down by a screen (shift 0.68).
   // Only when the site itself has no page do they come first.
   const verses = bibleQuery && crisisTopics.length === 0 && libraryLoaded && (
-    <Suspense fallback={null}>
-      <BibleMatchesPreview query={bibleQuery} />
-    </Suspense>
+    bibleOn ? (
+      <Suspense fallback={null}>
+        <BibleMatchesPreview query={bibleQuery} />
+      </Suspense>
+    ) : (
+      <p className="mb-12">
+        <button type="button" className="btn btn--quiet" onClick={() => setBibleOn(true)}>
+          Search the Bible for “{bibleQuery}”
+        </button>
+      </p>
+    )
   );
 
   return (

@@ -50,6 +50,22 @@ describe("Find on /search", () => {
     expect(screen.queryByText(/Nothing here for/)).toBeNull();
   });
 
+  it("asks the Bible only when the reader does: no word-search file before the button", async () => {
+    // The audit of 2026-12-02: a search fetched the Bible's 1.5 MB of words on its own.
+    const asked: string[] = [];
+    window.history.replaceState({}, "", "/search?q=anxiety");
+    const offline = serverSearch([]);
+    vi.stubGlobal("fetch", (async (input: RequestInfo | URL, init?: RequestInit) => {
+      asked.push(String(input instanceof Request ? input.url : input));
+      return offline(input, init);
+    }) as typeof fetch);
+    renderWithProviders(<Search />);
+    const button = await screen.findByRole("button", { name: "Search the Bible for “anxiety”" }, { timeout: 5000 });
+    expect(asked.some((u) => u.includes("/bible/search/") || u.includes("/bible/books.json"))).toBe(false);
+    button.click();
+    await vi.waitFor(() => expect(asked.some((u) => u.includes("/bible/"))).toBe(true), { timeout: 5000 });
+  });
+
   it("shows no passage for a plain question", async () => {
     searchFor("is america a christian nation");
     expect(await screen.findByText(/Nothing here for/)).toBeInTheDocument();
