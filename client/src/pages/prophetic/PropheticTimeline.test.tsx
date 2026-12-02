@@ -1,7 +1,8 @@
 /**
- * /justice/timeline: the data's own eras as rows that open in place. Every
- * event is still on the page once its era is open; a filter opens every era
- * it finds something in; "#<an event's id>" opens the era that holds it.
+ * The timeline of injustice (/justice/timeline) opens one era at a time: the
+ * first era is open, each row says how many events it holds, a filter opens
+ * every era it finds something in, and a #hash naming an event opens its era.
+ * Every event and every sentence of it is still on the page once its row is open.
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
@@ -9,69 +10,81 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { renderWithProviders } from "@/test/harness";
-import { openEveryRow } from "@/pages/bible-explore/open-rows";
-import PropheticTimeline, { byEra, eraId, eventId } from "./PropheticTimeline";
+import { openEveryRow } from "../bible-explore/open-rows";
+import PropheticTimeline, { TimelineEras, eraId, slugOf } from "./PropheticTimeline";
 
-type Ev = { title: string; era: string; sortYear: number; category: string; summary: string; theReckoning: string };
-const DATA: { events: Ev[]; closing: string } = JSON.parse(
-  fs.readFileSync(path.resolve(__dirname, "../../../../client/public/justice/timeline.json"), "utf8"),
-);
-const ROWS = byEra(DATA.events);
-const rowButtons = () => Array.from(document.querySelectorAll<HTMLButtonElement>(".bx-fold__h button"));
-const cards = () => document.querySelectorAll('[id^="event-"]').length;
+type Ev = { year: string; sortYear: number; era: string; title: string; category: string; summary: string; scale: string; theReckoning: string };
+const PUBLIC = path.resolve(__dirname, "../../../public");
+const DATA: { intro: string; events: Ev[]; closing: string } = JSON.parse(fs.readFileSync(path.join(PUBLIC, "justice/timeline.json"), "utf8"));
+const SORTED = [...DATA.events].sort((a, b) => a.sortYear - b.sortYear);
+const ERAS = Array.from(new Set(SORTED.map((e) => e.era)));
+const rows = () => Array.from(document.querySelectorAll<HTMLButtonElement>(".bx-fold__h button"));
+const shown = () => SORTED.filter((e) => document.getElementById(slugOf(e.title)));
 
-async function arrive() {
-  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(DATA), { status: 200, headers: { "content-type": "application/json" } })));
-  renderWithProviders(<PropheticTimeline />);
-  await waitFor(() => expect(rowButtons().length).toBe(ROWS.length));
-}
+afterEach(() => vi.unstubAllGlobals());
 
-afterEach(() => {
-  vi.unstubAllGlobals();
-  window.history.replaceState(null, "", "/");
+describe("the timeline of injustice, by era", () => {
+  it("gives every event its own address", () => {
+    expect(new Set(SORTED.map((e) => slugOf(e.title))).size).toBe(SORTED.length);
+  });
+
+  it("opens the first era only, and each row names its era and how many events it holds", () => {
+    renderWithProviders(<TimelineEras events={SORTED} />);
+    expect(rows().map((b) => b.getAttribute("aria-expanded"))).toEqual(ERAS.map((_, i) => String(i === 0)));
+    ERAS.forEach((era, i) => {
+      const n = SORTED.filter((e) => e.era === era).length;
+      expect(rows()[i].textContent).toBe(`${era}${n} ${n === 1 ? "event" : "events"}`);
+    });
+    expect(shown().map((e) => e.title)).toEqual(SORTED.filter((e) => e.era === ERAS[0]).map((e) => e.title));
+  });
+
+  it("keeps every event, in order of years, and every sentence of it, once the rows are open", () => {
+    renderWithProviders(<TimelineEras events={SORTED} />);
+    openEveryRow();
+    expect(shown()).toHaveLength(SORTED.length);
+    for (const e of SORTED) {
+      const card = document.getElementById(slugOf(e.title))!;
+      for (const words of [e.title, e.year, e.summary, e.theReckoning, e.scale].filter(Boolean)) expect(card.textContent, e.title).toContain(words);
+    }
+    // Within each era, the years run in order.
+    for (const era of ERAS) {
+      const inside = Array.from(document.getElementById(`${eraId(era)}-in`)!.querySelectorAll("[id]"), (el) => el.id);
+      expect(inside).toEqual(SORTED.filter((e) => e.era === era).map((e) => slugOf(e.title)));
+    }
+  });
+
+  it("opens the era a #hash names an event in, and lands on it", async () => {
+    const far = SORTED.find((e) => e.era !== ERAS[0] && e.era !== ERAS[1])!;
+    window.history.replaceState(null, "", `#${slugOf(far.title)}`);
+    try {
+      renderWithProviders(<TimelineEras events={SORTED} />);
+      await waitFor(() => expect(document.getElementById(slugOf(far.title))).toBeTruthy());
+      expect(document.getElementById(eraId(far.era))!.querySelector("button")!.getAttribute("aria-expanded")).toBe("true");
+    } finally {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  });
 });
 
-describe("the timeline of injustice", () => {
-  it("gives every event an address of its own and every era one row", () => {
-    expect(new Set(DATA.events.map(eventId)).size).toBe(DATA.events.length);
-    expect(ROWS.reduce((n, r) => n + r.events.length, 0)).toBe(DATA.events.length);
-    expect(new Set(ROWS.map((r) => r.era)).size).toBe(ROWS.length);
-    for (const r of ROWS) for (let i = 1; i < r.events.length; i++) expect(r.events[i].sortYear).toBeGreaterThanOrEqual(r.events[i - 1].sortYear);
-  });
-
-  it("opens the first era only, says how many events each row holds, and holds every event once all are open", async () => {
-    await arrive();
-    expect(rowButtons().map((b) => b.getAttribute("aria-expanded"))).toEqual(ROWS.map((_, i) => String(i === 0)));
-    ROWS.forEach((r, i) => expect(rowButtons()[i].textContent).toBe(`${r.era}${r.events.length} ${r.events.length === 1 ? "event" : "events"}`));
-    expect(cards()).toBe(ROWS[0].events.length);
-    openEveryRow();
-    expect(cards()).toBe(DATA.events.length);
-    for (const e of DATA.events) {
-      const card = document.getElementById(eventId(e))!;
-      expect(card.textContent).toContain(e.summary);
-      expect(card.textContent).toContain(e.theReckoning);
-    }
-    // The verdict and the two ways on are outside the rows.
-    expect(screen.getByText("The verdict")).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Christians who fought injustice/ }).getAttribute("href")).toBe("/justice/witnesses");
-    expect(screen.getByRole("link", { name: "Church history →" }).getAttribute("href")).toBe("/theology/history");
-  });
-
-  it("opens every era a filter finds something in", async () => {
-    await arrive();
-    const church = DATA.events.filter((e) => e.category === "church");
-    fireEvent.click(screen.getByRole("button", { name: new RegExp(`In the Name of Christ · ${church.length}`) }));
-    expect(rowButtons().every((b) => b.getAttribute("aria-expanded") === "true")).toBe(true);
-    expect(rowButtons().length).toBe(new Set(church.map((e) => e.era)).size);
-    expect(cards()).toBe(church.length);
-  });
-
-  it("opens the era that holds the event an address names", async () => {
-    const last = ROWS[ROWS.length - 1];
-    const target = last.events[last.events.length - 1];
-    window.history.replaceState(null, "", `/justice/timeline#${eventId(target)}`);
-    await arrive();
-    await waitFor(() => expect(document.getElementById(eventId(target))).toBeTruthy());
-    expect(document.getElementById(eraId(last.era))!.querySelector("button")!.getAttribute("aria-expanded")).toBe("true");
+describe("/justice/timeline", () => {
+  it("keeps James's two paragraphs and the 44px filters, and a filter opens every era it finds something in", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(DATA), { status: 200, headers: { "Content-Type": "application/json" } })));
+    renderWithProviders(<PropheticTimeline />);
+    await waitFor(() => expect(rows().length).toBe(ERAS.length));
+    for (const p of DATA.intro.split("\n\n")) expect(screen.getByText(p)).toBeTruthy();
+    const all = screen.getByRole("button", { name: `All · ${DATA.events.length}` });
+    expect(all.style.minHeight).toBe("44px");
+    const church = screen.getByRole("button", { name: /^In the Name of Christ · / });
+    expect(church.style.minHeight).toBe("44px");
+    fireEvent.click(church);
+    const mine = SORTED.filter((e) => e.category === "church");
+    const eras = Array.from(new Set(mine.map((e) => e.era)));
+    expect(rows()).toHaveLength(eras.length);
+    for (const b of rows()) expect(b.getAttribute("aria-expanded")).toBe("true");
+    expect(shown()).toEqual(mine);
+    fireEvent.click(all);
+    expect(rows()).toHaveLength(ERAS.length);
+    expect(rows().filter((b) => b.getAttribute("aria-expanded") === "true")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Christians who fought injustice →" }).getAttribute("href")).toBe("/justice/witnesses");
   });
 });

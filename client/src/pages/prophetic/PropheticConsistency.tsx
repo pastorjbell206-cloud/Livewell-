@@ -18,7 +18,6 @@ import { Check, Printer } from "lucide-react";
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
-import { onJump } from "@/pages/bible-explore/shared";
 import LoadFailed from "@/components/LoadFailed";
 import NextStep from "@/components/NextStep";
 import ScriptureNote from "@/components/ScriptureNote";
@@ -87,12 +86,10 @@ export default function PropheticConsistency({ config }: { config: SectionConfig
       <SEOMeta title="Do You Hold Your Own Side to the Same Standard?" description="A self-check on whether you defend truth selectively, with one standard for your side and another for your opponents. A mirror, not a weapon." url={`https://www.livewellbyjamesbell.co${config.base}/consistency`} />
       <div className="pc-page">
       <InnerHead path={`${config.base}/consistency`} title="Do you hold your own side to the same standard?" line="One standard, or two?" plate="arch">
-        {/* For a reader who has been here before: one tap to the first statement. The introduction stays as written. */}
+        {/* One tap to the first question for a reader who has read the introduction before; the introduction stays as it is. */}
         {data && (
-          <p className="pg-head__lede no-print" style={{ margin: 0 }}>
-            <a href="#the-test" onClick={onJump("the-test")} className="btn--text">
-              Go to the test
-            </a>
+          <p className="pg-head__actions">
+            <a href="#the-test" className="btn btn--quiet">Go to the test</a>
           </p>
         )}
         {data && data.intro.split("\n\n").map((p, i) => <p key={i} className="pg-head__lede">{p}</p>)}
@@ -113,7 +110,7 @@ export default function PropheticConsistency({ config }: { config: SectionConfig
             </div>
           </section>
 
-          <section id="the-test" tabIndex={-1} style={{ background: "var(--bone)", padding: "var(--s-5) var(--gutter) var(--s-6)", scrollMarginTop: "90px", outline: "none" }}>
+          <section id="the-test" style={{ background: "var(--bone)", padding: "var(--s-5) var(--gutter) var(--s-6)", scrollMarginTop: "90px" }}>
             <div style={{ ...wrap, display: "flex", flexDirection: "column", gap: "12px" }}>
               <p style={{ fontFamily: "var(--U)", fontSize: "14px", lineHeight: 1.6, color: "var(--ink-muted)", margin: 0 }}>
                 Mark the ones that land. Your marks stay on this device, so you can leave and come back.

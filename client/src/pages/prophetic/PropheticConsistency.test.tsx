@@ -89,6 +89,21 @@ describe("/disruption/consistency", () => {
     for (const p of nextPagesFor("consistency", "two-standards")) expect(hrefs).toContain(p.href);
   });
 
+  it("puts a link to the test under the title, before the introduction, which is unchanged", async () => {
+    renderWithProviders(<PropheticConsistency config={DISRUPTION} />);
+    await first();
+    const go = screen.getByRole("link", { name: "Go to the test" });
+    expect(go.getAttribute("href")).toBe("#the-test");
+    expect(go.className).toContain("btn");
+    const intro = DATA.intro.split("\n\n");
+    for (const p of intro) expect(screen.getByText(p)).toBeInTheDocument();
+    const h1 = screen.getByRole("heading", { level: 1 });
+    expect(h1.compareDocumentPosition(go) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(go.compareDocumentPosition(screen.getByText(intro[0])) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // It lands on the section that holds the first question.
+    expect(document.getElementById("the-test")!.contains(await first())).toBe(true);
+  });
+
   it("prints the examen and clears the marks when asked", async () => {
     const print = vi.fn();
     vi.stubGlobal("print", print);

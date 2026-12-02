@@ -7,10 +7,11 @@
  * church itself, is the kingdom of God. The cross judges them all. Filterable by
  * category, chronological. Data: /justice/timeline.json.
  *
- * Each of the data's own eras is a row that opens in place (the Bible lists'
- * Fold): its name and how many events it holds, the first one open. A filter
- * opens every era it finds something in, and "#<an event's id>" opens the era
- * that holds it. Every event is still here once its era is open.
+ * The events are grouped by the era each one names, and each era is a row
+ * that opens in place (bible-explore/shared.tsx, Fold and useFolds, as on the
+ * Bible's timeline): the first era is open, a filter opens every era it finds
+ * something in, and a "#hash" naming an event opens its era and lands on it.
+ * Every event, sentence and link is on the page once its row is open.
  */
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
@@ -19,11 +20,15 @@ import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import { LoadFailed } from "@/components/LoadFailed";
 import { fetchJson } from "@/lib/fetch-json";
-import { Fold, useFolds } from "@/pages/bible-explore/shared";
-import "@/pages/bible-explore/explore.css";
+import { Fold, useFolds } from "../bible-explore/shared";
+import "../bible-explore/explore.css";
 
 interface Event { year: string; sortYear: number; era: string; title: string; category: string; summary: string; scale: string; theReckoning: string; }
 interface Data { intro: string; events: Event[]; closing: string; }
+
+/** An address for an event or an era, from its own words ("the-sack-of-constantinople"). */
+export const slugOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const eraId = (era: string) => `era-${slugOf(era)}`;
 
 const CATEGORIES: Record<string, { label: string; color: string }> = {
   church: { label: "In the Name of Christ", color: "var(--accent-oxide)" },
@@ -35,26 +40,10 @@ const CATEGORIES: Record<string, { label: string; color: string }> = {
 
 const wrap = { maxWidth: "var(--w-default)", margin: "0 auto" } as const;
 
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-/** An era's row and an event's card each have an address a link can name. */
-export const eraId = (era: string) => `era-${slug(era)}`;
-export const eventId = (e: { title: string }) => `event-${slug(e.title)}`;
-
-/** The events in the order of time, gathered under the data's own eras, each era where its first event falls. */
-export function byEra<T extends { era: string; sortYear: number }>(events: T[]): { era: string; events: T[] }[] {
-  const rows: { era: string; events: T[] }[] = [];
-  for (const e of [...events].sort((a, b) => a.sortYear - b.sortYear)) {
-    const row = rows.find((r) => r.era === e.era);
-    if (row) row.events.push(e);
-    else rows.push({ era: e.era, events: [e] });
-  }
-  return rows;
-}
-
 function EventCard({ e }: { e: Event }) {
   const cat = CATEGORIES[e.category] ?? { label: e.category, color: "var(--ink-muted)" };
   return (
-    <div id={eventId(e)} tabIndex={-1} style={{ position: "relative", paddingLeft: "26px", scrollMarginTop: "90px", outline: "none" }}>
+    <div id={slugOf(e.title)} tabIndex={-1} style={{ position: "relative", paddingLeft: "26px", scrollMarginTop: "90px", outline: "none" }}>
       <span aria-hidden style={{ position: "absolute", left: "-7px", top: "8px", width: "12px", height: "12px", borderRadius: "50%", background: cat.color, border: "2px solid var(--bone)" }} />
       <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderLeft: `3px solid ${cat.color}`, borderRadius: "var(--radius-sm)", padding: "var(--s-4)" }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: "8px", marginBottom: "8px" }}>
@@ -70,20 +59,27 @@ function EventCard({ e }: { e: Event }) {
   );
 }
 
-/** The eras as rows. Drawn only once the file is here, so an address with "#..." finds its row when the page arrives. */
-function Eras({ all, filter }: { all: Event[]; filter: string }) {
-  const rows = useMemo(() => byEra(filter === "all" ? all : all.filter((e) => e.category === filter)), [all, filter]);
-  // Which era holds an event is asked of every event, so a link lands even when a filter hides its row.
-  const home = useMemo(() => new Map(all.map((e) => [eventId(e), eraId(e.era)])), [all]);
-  const folds = useFolds(rows.map((r) => eraId(r.era)), { openAll: filter !== "all", groupOf: (id) => home.get(id) });
+/**
+ * The events shown (already in order of years), one row an era, the eras in
+ * the order their first event comes. `narrowed` (a filter is on) opens every
+ * era that holds something.
+ */
+export function TimelineEras({ events, narrowed = false }: { events: Event[]; narrowed?: boolean }) {
+  const eras = useMemo(() => {
+    const m = new Map<string, Event[]>();
+    for (const e of events) m.set(e.era, [...(m.get(e.era) ?? []), e]);
+    return Array.from(m.entries());
+  }, [events]);
+  const eraOf = useMemo(() => new Map(events.map((e) => [slugOf(e.title), eraId(e.era)])), [events]);
+  const folds = useFolds(eras.map(([era]) => eraId(era)), { openAll: narrowed, groupOf: (id) => eraOf.get(id) });
   return (
     <div className="bx-folds">
-      {rows.map((r) => {
-        const id = eraId(r.era);
+      {eras.map(([era, list]) => {
+        const id = eraId(era);
         return (
-          <Fold key={id} id={id} title={r.era} count={`${r.events.length} ${r.events.length === 1 ? "event" : "events"}`} open={folds.isOpen(id)} onToggle={() => folds.toggle(id)}>
-            <div style={{ borderLeft: "2px solid var(--border)", margin: "8px 0 0 8px", display: "flex", flexDirection: "column", gap: "16px" }}>
-              {r.events.map((e) => <EventCard key={eventId(e)} e={e} />)}
+          <Fold key={id} id={id} title={era} count={`${list.length} ${list.length === 1 ? "event" : "events"}`} open={folds.isOpen(id)} onToggle={() => folds.toggle(id)}>
+            <div style={{ borderLeft: "2px solid var(--border)", marginLeft: "8px", display: "flex", flexDirection: "column", gap: "16px", paddingLeft: "0" }}>
+              {list.map((e) => <EventCard key={slugOf(e.title)} e={e} />)}
             </div>
           </Fold>
         );
@@ -106,6 +102,11 @@ export default function PropheticTimeline() {
       .catch(() => { if (live) setFailed(true); });
     return () => { live = false; };
   }, [nonce]);
+
+  const events = useMemo(() => {
+    const all = [...(data?.events ?? [])].sort((a, b) => a.sortYear - b.sortYear);
+    return filter === "all" ? all : all.filter((e) => e.category === filter);
+  }, [data, filter]);
 
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
@@ -146,7 +147,7 @@ export default function PropheticTimeline() {
         <div style={wrap}>
           {!data && !failed && <p style={{ fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center", padding: "var(--s-6) 0" }} role="status">Loading the reckoning…</p>}
           {!data && failed && <LoadFailed what="The timeline" onRetry={() => { setFailed(false); setNonce((n) => n + 1); }} backHref="/theology/history" backLabel="Back to Church history" />}
-          {data && <Eras all={data.events} filter={filter} />}
+          {data && <TimelineEras events={events} narrowed={filter !== "all"} />}
         </div>
       </section>
 

@@ -263,10 +263,10 @@ export default function PrayerGenerator() {
         )}
       </InnerHead>
 
-      {/* The choices first: the reader came to pick one. The prayer of the day follows them. */}
+      {/* The choices first, with the prayer chosen under them. */}
       <section style={{ padding: "36px 32px 0", background: "var(--paper)" }}>
         <div className="wrap" style={{ maxWidth: "800px" }}>
-          <div role="group" aria-label="Kinds of prayer" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(180px, 45%), 1fr))", gap: "12px", marginBottom: prayer ? "40px" : 0 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(180px, calc(50% - 6px)), 1fr))", gap: "12px" }}>
             {TYPES.map((type) => (
               <button
                 key={type}
@@ -293,7 +293,7 @@ export default function PrayerGenerator() {
           </div>
 
           {prayer && (
-            <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "12px", padding: "40px 32px", borderTop: "4px solid var(--gold)" }}>
+            <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "12px", padding: "40px 32px", borderTop: "4px solid var(--gold)", marginTop: "28px" }}>
               <div style={{ fontSize: "13px", fontWeight: 700, color: "var(--mustard-text)", fontFamily: "var(--U)", marginBottom: "20px", letterSpacing: "0.1em" }}>
                 {selected?.toUpperCase()}
               </div>
@@ -375,17 +375,16 @@ export default function PrayerGenerator() {
               </div>
               {copyFailed && (
                 <p role="status" style={{ fontFamily: "var(--U)", fontSize: "12px", color: "var(--ink3)", margin: "12px 0 0" }}>
-                  Copy failed — select and copy manually.
+                  Copy failed. Select the words and copy them by hand.
                 </p>
               )}
             </div>
           )}
-
         </div>
       </section>
 
-      {/* Prayer of the Day */}
-      <section style={{ padding: "36px 32px", background: "var(--paper)" }}>
+      {/* Prayer of the Day, under the choices */}
+      <section style={{ padding: "36px 32px 0", background: "var(--paper)" }}>
         <div className="wrap" style={{ maxWidth: "800px" }}>
           <div style={{
             padding: "28px 32px",
@@ -424,21 +423,19 @@ export default function PrayerGenerator() {
             </div>
             {dailyCopyFailed && (
               <p role="status" style={{ fontFamily: "var(--U)", fontSize: "12px", color: "var(--ink3)", margin: "10px 0 0" }}>
-                Copy failed — select and copy manually.
+                Copy failed. Select the words and copy them by hand.
               </p>
             )}
           </div>
         </div>
       </section>
 
-      {/* Where to go next: from the kind of prayer chosen, and the tool's own list before one is (data/tool-next.json). */}
-      {!prayAlongActive && (
-        <section style={{ padding: "0 32px 48px", background: "var(--paper)" }}>
-          <div className="wrap" style={{ maxWidth: "800px" }}>
-            <ResultNext steps={nextPagesFor("prayer-generator", selected)} />
-          </div>
-        </section>
-      )}
+      {/* Where to go next, from the kind of prayer chosen, or the tool's own list before one is chosen (data/tool-next.json). */}
+      <section style={{ padding: "36px 32px 16px", background: "var(--paper)" }}>
+        <div className="wrap" style={{ maxWidth: "800px" }}>
+          {!prayAlongActive && <ResultNext steps={nextPagesFor("prayer-generator", selected)} />}
+        </div>
+      </section>
     </Layout>
   );
 }
