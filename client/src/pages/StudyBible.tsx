@@ -206,6 +206,11 @@ function showVerse(n: number, always = false) {
   el.scrollIntoView({ block: phone ? "start" : "center" });
 }
 
+/** Puts focus back on a verse's number once the panel that covered its study has closed. */
+function focusVerseNumber(n: number) {
+  requestAnimationFrame(() => document.querySelector<HTMLElement>(`.sb-num[data-v="${n}"]`)?.focus({ preventScroll: true }));
+}
+
 function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook; chapter: number }) {
   // Each loaded chapter and each selection carries the chapter it belongs to,
   // so moving to another chapter shows nothing stale without resetting state
@@ -317,6 +322,33 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
     if (selVerse !== null) requestAnimationFrame(() => showVerse(selVerse));
   }, [selVerse, key]);
 
+  // A verse or a word the reader opens (not one a #v16 link opened with the
+  // page) takes focus to the panel's title, unless focus is already inside
+  // the panel (its arrows, its tabs). It took 52 presses of Tab to get there.
+  const pickedSel = picked?.key === key ? picked.sel : null;
+  useEffect(() => {
+    if (!pickedSel) return;
+    const at = document.activeElement;
+    if (at instanceof HTMLElement && at.closest(`#${PANEL_BODY_ID}`)) return;
+    document.getElementById(PANEL_TITLE_ID)?.focus({ preventScroll: true });
+  }, [pickedSel]);
+
+  // Escape closes the panel, unless something over the page is open and takes the key itself.
+  const panelOpen = sel !== null && !walking;
+  useEffect(() => {
+    if (!panelOpen || selVerse === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      const t = e.target;
+      if (t instanceof HTMLElement && t.matches("input, textarea, select")) return;
+      if (document.querySelector('[role="dialog"][aria-modal="true"], #mobile-nav-panel, .site-nav [aria-expanded="true"]')) return;
+      setPicked({ key, hash, sel: null });
+      focusVerseNumber(selVerse);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [panelOpen, selVerse, key, hash]);
+
   // A #notes link (from a doctrine page) lands on the notes once they exist.
   useEffect(() => {
     if (note && data && typeof window !== "undefined" && window.location.hash === "#notes")
@@ -367,6 +399,12 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
   }
 
   const onVerse = (v: BibleVerse) => setSel({ kind: "verse", verse: v });
+  // Closing the panel puts focus back on the number of the verse it was open on.
+  const closePanel = () => {
+    const n = sel?.verse.v;
+    setSel(null);
+    if (n !== undefined) focusVerseNumber(n);
+  };
   // The panel's arrows: the verse before or after the one open.
   const step = (by: -1 | 1) => {
     if (!data || !sel) return;
@@ -377,7 +415,7 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
   const panel = sel && data ? (
     <StudyPanel
       books={books} book={book} chapter={chapter} sel={sel} setSel={setSel} lang={lang} data={data} verseNotes={verseNotes ?? null}
-      onClose={() => setSel(null)}
+      onClose={closePanel}
       onStep={step} hasPrev={at > 0} hasNext={at >= 0 && at < data.verses.length - 1}
       tall={wide ? undefined : tall} onTall={() => setTall((t) => !t)}
       tab={tab} onTab={setTab}
@@ -542,7 +580,7 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
             {!reading && note && <ChapterNotesBody books={books} book={book} chapter={chapter} note={note} data={data} place={place} verseNotes={verseNotes ?? null} onWord={onWord} onVerse={onVerse} />}
           </div>
           {wide && !reading && (
-            <aside aria-label="Study panel" style={{ flex: "0 0 380px", position: "sticky", top: "88px", maxHeight: "calc(100vh - 110px)", overflowY: "auto", background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", padding: "var(--s-4)" }}>
+            <aside id={PANEL_ID} aria-label={panel ? undefined : "Study panel"} aria-labelledby={panel ? PANEL_TITLE_ID : undefined} style={{ flex: "0 0 380px", position: "sticky", top: "88px", maxHeight: "calc(100vh - 110px)", overflowY: "auto", background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", padding: "var(--s-4)" }}>
               {panel ?? (note ? <OutlinePanel note={note} data={data} onVerse={onVerse} /> : <p style={{ margin: 0, fontFamily: "var(--B)", fontSize: "15px", lineHeight: 1.6, color: "var(--ink-muted)" }}>Tap a verse or a word, and its study opens here.</p>)}
             </aside>
           )}
@@ -552,7 +590,7 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
       {!wide && panel && (
         // About two fifths of the screen (index.css, .sb-panel), so the verse
         // being studied stays readable above it; "taller" is one tap away.
-        <aside aria-label="Study panel" className="sb-panel" data-tall={tall || undefined} style={{ position: "fixed", left: 0, right: 0, bottom: "var(--lw-appbar-h, 0px)", zIndex: 60, overflowY: "auto", overscrollBehavior: "contain", background: "var(--card)", borderTop: "2px solid var(--mustard)", boxShadow: "var(--shadow-modal)", padding: "12px var(--s-3) var(--s-3)" }}>
+        <aside id={PANEL_ID} aria-labelledby={PANEL_TITLE_ID} className="sb-panel" data-tall={tall || undefined} style={{ position: "fixed", left: 0, right: 0, bottom: "var(--lw-appbar-h, 0px)", zIndex: 60, overflowY: "auto", overscrollBehavior: "contain", background: "var(--card)", borderTop: "2px solid var(--mustard)", boxShadow: "var(--shadow-modal)", padding: "12px var(--s-3) var(--s-3)" }}>
           {panel}
         </aside>
       )}
@@ -595,7 +633,7 @@ const verseNumStyle = (active: boolean): CSSProperties => ({
 function VerseNum({ v, active, noted, mine, onVerse }: { v: BibleVerse; active: boolean; noted: boolean; mine?: Mark; onVerse: (v: BibleVerse) => void }) {
   const yours = mine ? (mine.note ? ", with your note" : ", which you highlighted") : "";
   return (
-    <button type="button" className="sb-num" aria-label={`Study verse ${v.v}${noted ? ", which has notes" : ""}${yours}`} onClick={(e) => { e.stopPropagation(); onVerse(v); }} style={verseNumStyle(active)}>
+    <button type="button" className="sb-num" data-v={v.v} aria-expanded={active} aria-controls={active ? PANEL_ID : undefined} aria-label={`Study verse ${v.v}${noted ? ", which has notes" : ""}${yours}`} onClick={(e) => { e.stopPropagation(); onVerse(v); }} style={verseNumStyle(active)}>
       {v.v}{noted && <span className="sb-dot" aria-hidden />}{mine?.note && <PencilLine className="sb-pen" size={11} strokeWidth={1.75} aria-hidden />}
     </button>
   );
@@ -743,12 +781,18 @@ interface PanelProps {
   marksFailed: boolean;
 }
 
+/** The study panel and its title, named so a verse's number can say what it opens and focus can be sent there. */
+const PANEL_ID = "study-panel";
+const PANEL_TITLE_ID = "study-panel-title";
+const PANEL_BODY_ID = "study-panel-body";
+
 function StudyPanel(props: PanelProps) {
   const { sel, onClose, onStep, hasPrev, hasNext, tall, onTall } = props;
   return (
-    <div>
+    <div id={PANEL_BODY_ID}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
-        <div className="eyebrow" style={{ color: "var(--mustard-text)", minWidth: 0 }}>{props.book.name} {props.chapter}:{sel.verse.v}</div>
+        {/* Focus lands here when a verse or a word is opened, so a keyboard or a screen reader starts at the top of its study. */}
+        <h2 id={PANEL_TITLE_ID} tabIndex={-1} className="eyebrow" style={{ color: "var(--mustard-text)", minWidth: 0, margin: 0 }}>{props.book.name} {props.chapter}:{sel.verse.v}</h2>
         <div style={{ display: "inline-flex", flex: "0 0 auto", gap: "6px" }}>
           <button type="button" onClick={() => onStep(-1)} disabled={!hasPrev} aria-label="The verse before" style={{ ...roundBtn, opacity: hasPrev ? 1 : 0.4, cursor: hasPrev ? "pointer" : "default" }}><ChevronLeft size={16} /></button>
           <button type="button" onClick={() => onStep(1)} disabled={!hasNext} aria-label="The next verse" style={{ ...roundBtn, opacity: hasNext ? 1 : 0.4, cursor: hasNext ? "pointer" : "default" }}><ChevronRight size={16} /></button>

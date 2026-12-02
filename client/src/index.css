@@ -1205,6 +1205,12 @@ footer{background:var(--charcoal);color:var(--bone);padding:60px 0 40px}
 @media (hover: hover) { .sb-verse:hover { background: var(--bone-warm); } }
 .sb-dot { display: inline-block; width: 5px; height: 5px; margin-left: 3px; border-radius: 50%; background: currentColor; vertical-align: middle; }
 .sb-text--poetry .sb-verse { display: block; position: relative; padding-left: 2.2em; margin: 0 0 0.55em; line-height: 1.7; }
+/* A verse's number is 24px, as small as the type asks. Under a finger its
+   hit area is 44px square, centred on the number, and nothing looks different. */
+.sb-num { position: relative; }
+@media (pointer: coarse) {
+  .sb-num::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+}
 .sb-text--poetry .sb-num { position: absolute; left: 0; top: 0.35em; }
 .sb-text--poetry .sb-line { display: block; padding-left: 1.2em; text-indent: -1.2em; }
 .sb-text--poetry .sb-line + .sb-line { padding-left: 2.6em; }

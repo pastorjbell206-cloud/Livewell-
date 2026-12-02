@@ -117,6 +117,9 @@ export default function MinimalNav() {
   const doorsRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
+  const searchPanelRef = useRef<HTMLDivElement>(null);
+  // The button that opened the search panel, so closing it puts focus back there.
+  const searchOpener = useRef<HTMLElement | null>(null);
   // The door a mouse opened by hovering. The click that usually follows keeps
   // that panel open instead of folding it.
   const hoverOpened = useRef<NavId | null>(null);
@@ -168,13 +171,39 @@ export default function MinimalNav() {
       if (e.key !== "Escape") return;
       if (openDoor) document.getElementById(`sn-door-${openDoor}`)?.focus();
       if (mobileOpen) menuButtonRef.current?.focus();
+      if (searchOpen) searchOpener.current?.focus();
       setMobileOpen(false);
       setSearchOpen(false);
       setOpenDoor(null);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [openDoor, mobileOpen]);
+  }, [openDoor, mobileOpen, searchOpen]);
+
+  // The search panel covers the page, so Tab stays inside it until it is closed.
+  const keepTabInSearch = (e: React.KeyboardEvent) => {
+    if (e.key !== "Tab") return;
+    const stops = Array.from(searchPanelRef.current?.querySelectorAll<HTMLElement>("input,a[href],button") ?? []);
+    if (!stops.length) return;
+    const first = stops[0];
+    const last = stops[stops.length - 1];
+    const at = document.activeElement;
+    if (e.shiftKey && (at === first || !searchPanelRef.current?.contains(at))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (at === last || !searchPanelRef.current?.contains(at))) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+  const openSearch = (e: React.MouseEvent<HTMLElement>) => {
+    searchOpener.current = e.currentTarget;
+    setSearchOpen(true);
+  };
+  const closeSearch = () => {
+    setSearchOpen(false);
+    searchOpener.current?.focus();
+  };
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -237,10 +266,16 @@ export default function MinimalNav() {
       {/* Search Overlay */}
       {searchOpen && (
         <div
+          ref={searchPanelRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search LiveWell"
+          onKeyDown={keepTabInSearch}
           style={{
             position: "fixed",
             inset: 0,
-            background: "rgba(10,10,10,0.98)",
+            // Solid: at 98% the page's words ghosted through behind the field.
+            background: "var(--charcoal)",
             zIndex: 500,
             display: "flex",
             alignItems: "flex-start",
@@ -248,7 +283,7 @@ export default function MinimalNav() {
             paddingTop: "120px",
           }}
           onClick={e => {
-            if (e.target === e.currentTarget) setSearchOpen(false);
+            if (e.target === e.currentTarget) closeSearch();
           }}
         >
           <div style={{ width: "100%", maxWidth: "680px", padding: "0 32px" }}>
@@ -350,12 +385,15 @@ export default function MinimalNav() {
               ))}
             </div>
             <button
-              onClick={() => setSearchOpen(false)}
+              type="button"
+              onClick={closeSearch}
               aria-label="Close search"
               style={{
                 position: "fixed",
                 top: "32px",
                 right: "40px",
+                minWidth: "44px",
+                minHeight: "44px",
                 color: "rgba(245,240,230,0.45)",
                 fontSize: "30px",
                 background: "none",
@@ -370,14 +408,13 @@ export default function MinimalNav() {
         </div>
       )}
 
-      {/* Main Nav */}
+      {/* Main Nav, inside the page's banner. The banner is what sticks, so the bar stays at the top as before. */}
+      <header style={{ position: "sticky", top: 0, zIndex: 200, width: "100%" }}>
       <nav
         className="site-nav"
         aria-label="Main"
         style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 200,
+          position: "relative",
           background: "var(--nav-bg)",
           backdropFilter: "blur(16px)",
           borderBottom: "1px solid var(--border)",
@@ -536,7 +573,7 @@ export default function MinimalNav() {
             <button
               type="button"
               className="sn-search"
-              onClick={() => setSearchOpen(true)}
+              onClick={openSearch}
               aria-label="Search, or look up a passage"
               title="Search"
             >
@@ -553,7 +590,7 @@ export default function MinimalNav() {
             <Link href={HELP_ENTRY.href} className="sn-util" style={{ padding: "0 8px" }}>
               {HELP_ENTRY.name}
             </Link>
-            <button type="button" className="sn-search sn-search--phone" onClick={() => setSearchOpen(true)} aria-label="Search">
+            <button type="button" className="sn-search sn-search--phone" onClick={openSearch} aria-label="Search">
               <Search size={20} strokeWidth={ICON_STROKE} aria-hidden />
             </button>
             {/* Subscribe sits beside the menu button on a phone, so the
@@ -682,6 +719,7 @@ export default function MinimalNav() {
           </div>
         )}
       </nav>
+      </header>
     </>
   );
 }
