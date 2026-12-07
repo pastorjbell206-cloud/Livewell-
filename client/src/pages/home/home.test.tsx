@@ -293,7 +293,7 @@ describe("the welcome film in Home's hero", () => {
     // Before the tap the frame is a card drawn in type: no picture to download, and no poster on the film.
     // The only pictures in the hero are the steps' film stills, which wait until they are near.
     expect(hero.querySelector(".home-film img")).toBeNull();
-    for (const img of hero.querySelectorAll("img")) expect(img.closest(".hero-step__art") && img.getAttribute("loading")).toBe("lazy");
+    for (const img of Array.from(hero.querySelectorAll("img"))) expect(img.closest(".hero-step__art") && img.getAttribute("loading")).toBe("lazy");
     expect(video.getAttribute("poster")).toBeNull();
     expect(hero.querySelector(".home-film__title")?.textContent).toBe("Welcome to LiveWell");
     fireEvent.click(screen.getByRole("button", { name: /^Play the film: Welcome to LiveWell/ }));
