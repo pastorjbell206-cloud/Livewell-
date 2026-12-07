@@ -68,9 +68,11 @@ export default function AcademyMap({ data, progress }: { data: AcademyData; prog
             return (
               <li key={l.n} data-level={l.n} className={total && done >= total ? "is-done" : done ? "is-going" : ""}>
                 <a href={`#${levelAnchor(l.n)}`} className="ac-map__level">
-                  <Ring done={done} total={total} size={52} label={`Level ${l.n}: ${done} of ${total} sessions done`} />
-                  <span className="ac-map__n" aria-hidden="true">
-                    {l.n}
+                  <span className="ac-map__badge">
+                    <Ring done={done} total={total} size={52} label={`Level ${l.n}: ${done} of ${total} sessions done`} />
+                    <span className="ac-map__n" aria-hidden="true">
+                      {l.n}
+                    </span>
                   </span>
                   <span className="ac-map__name">{l.title}</span>
                 </a>
