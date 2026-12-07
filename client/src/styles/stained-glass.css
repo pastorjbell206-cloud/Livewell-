@@ -149,3 +149,7 @@ html.dark:root .hero-step__n{background:var(--step);color:var(--glass-ink)}
 /* Step colours are known only on each step's own <li>, so anything built from --step is set there. */
 html:root .hero-steps li{--step-card-bg:var(--step);--step-title:var(--on-fill-light);--step-art-bg:color-mix(in srgb,var(--step) 82%,black)}
 html.dark:root .hero-steps li{--step-card-bg:var(--card);--step-title:var(--step);--step-art-bg:var(--glass-ink)}
+
+/* Care pages stay calm: the sea grey alone, no strip of panes, no entrance. */
+html:root[data-area="help"] .pg-head::after,html:root[data-area="help"] .sb-head::after{display:none}
+html:root[data-area="help"] .pg-head,html:root[data-area="help"] .sb-head{padding-bottom:0}
