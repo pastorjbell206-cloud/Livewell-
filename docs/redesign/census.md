@@ -89,6 +89,7 @@ ae76e1a), before any redesign change. No code was changed for this round.
 | `/justice/timeline` | Layout shift 0.384 |
 | `/family/reading-plans` | Layout shift 0.108 |
 | `/writing/do-i-have-to-go-to-church-to-be-a-christian` | A file on the page answers 404 (console error) |
+| `/help/anxiety` | Largest paint 3.7 s on a throttled phone (live, 2026-12-07), over the 3-second budget |
 | 14 pages | Buttons or links under 44 px tall on the first screen: worst are `/tools/bible-on` (14), `/tools/parenting-verses` (11), `/tools/life-audit` (8), `/start/quiz` (7), Bible chapters (5 to 6) |
 
 ## Every template
