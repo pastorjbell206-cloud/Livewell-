@@ -14,11 +14,10 @@ import "./brand-override.css";
 import { captureInstallPrompt } from "@/lib/install";
 import { mountAfterStaticHero } from "@/lib/static-hero";
 import { holdPrerenderedPage } from "@/lib/prerender-hold";
-import { applyLook, markArea } from "@/lib/look";
-import "./styles/looks.css";
+import { markArea } from "@/lib/area";
+import "./styles/stained-glass.css";
 
-// The redesign previews (lib/look.ts): nothing happens on the live site.
-applyLook();
+// The page's part of the site, for its colour (lib/area.ts), before the first paint.
 markArea(window.location.pathname);
 
 // The browser offers to install the site only once, early; keep that offer

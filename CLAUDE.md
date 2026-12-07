@@ -316,20 +316,65 @@ high the numbers.
 
 ## Color Palette
 
+> **Stained glass** (James chose it on 2026-12-07, "C, Stained glass", from
+> three previews; see the Decision Log and `docs/redesign/directions.md`).
+> He had called the cream-and-black site "bland" and asked for colour,
+> distinction and life. The values live in `:root` and `html.dark` of
+> `client/src/index.css`; the rules that use them are
+> `client/src/styles/stained-glass.css`.
+
+**The room.** The page is still cream, and every word a reader reads at
+length (Scripture, essays, answers, devotions, history) stays on cream in
+ink.
+
 | Color | Hex | Role | Never used for |
 |-------|-----|------|----------------|
-| **Black** | `#1A1A1A` | Primary surface (hero, dark sections, footer), primary type on cream | Full-page background in bone-dominant layout |
 | **Cream** | `#F5F0E6` | Default page background, the room you read in | Cards that need to feel lifted (use white) |
 | **Cream warm** | `#EDE8DC` | Alternating section background | — |
-| **Mustard** | `#D4A017` | Accent only. CTAs, dividers, kicker labels, link underlines, the weight of important moments | Large background fills, body text, decorative use |
-| **White** | `#FFFFFF` | Cards that must feel set apart, input fields | Page background (always cream) |
-| **Ink** | `#14110C` | Body text on cream | Text on dark sections (use cream/white) |
+| **White** | `#FFFFFF` | Cards, input fields, and type on a colour field | Page background (always cream) |
+| **Ink** | `#14110C` | Body text on cream; text on gold | Text on a colour field (use white) |
 | **Ink muted** | `#5A5448` | Secondary text, captions, metadata | Primary body text |
+| **Black** | `#1A1A1A` | Dark sections, footer, the film's stage | Full-page background |
+| **Mustard** | `#D4A017` | The brand's own accent: dividers, underlines, small marks | Body text |
+
+**The glass.** Each of the three steps, and each part of the site, has its
+own colour. A page top is a field of its part's colour with white type
+(`data-area` on `<html>`, `client/src/lib/area.ts`), edged with a strip of
+the panes. Every pair below passes 4.5:1 with white type.
+
+| Token | Hex | For |
+|-------|-----|-----|
+| `--c-know` | `#2340A8` cobalt | Step 1, Know what you believe; the Bible and doctrine |
+| `--c-why` | `#B11F38` crimson | Step 2, Understand why; history, creeds, traditions |
+| `--c-live` | `#0D7350` emerald | Step 3, Learn to live it well; everyday life |
+| `--c-questions` | `#0B6777` teal | Questions and Honest Answers |
+| `--c-academy` | `#5E2FB3` violet | The Academy, tracks, Start, My Library |
+| `--c-family` | `#B9400B` rust | Family |
+| `--c-tools` | `#1C5872` slate | Tools |
+| `--c-essays` | `#7A5A00` bronze | Essays, books, About |
+| `--c-help` | `#3E6670` sea grey | Find Help and every care page: calm, never a step colour |
+| `--glass-gold` | `#F2B630` | The main button on a colour field and the film's play button, with ink text |
+| `--panes` | the five above in a strip | The leading under a page top and the film |
 
 **Rules:**
-- Mustard appears on less than 8% of any viewport. It is punctuation, not a paragraph.
-- Cream and black alternate as section backgrounds. No three consecutive sections share a background.
+- Colour is for the frame (page tops, the step cards, buttons, progress), not
+  for reading. Long text is ink on cream.
+- Care pages take the sea grey, nothing brighter, and no game elements.
+- Colour is never the only signal: every coloured thing also has words.
+- In dark mode the same set is lifted for contrast (`html.dark`); page tops
+  become a tint of the area's colour with the colour as the label.
 - Pure white (#FFFFFF) is never a page background. Cream is the room.
+- Corners are round (`--radius-sm` 14px, `--radius-md` 20px; buttons are pills).
+
+**Imagery.** The narrated films' own drawings are the illustration library.
+They are cream-and-mustard line drawings, so on a colour field they are shown
+as white lines (`--step-art-filter`), never recoloured by hand. No picture of
+God or of Jesus's face, no stock photograph, no AI image passed off as a
+photograph.
+
+**Motion.** One entrance (the homepage's step cards rise in), off under
+`prefers-reduced-motion`. Nothing plays by itself; the welcome film waits for a
+tap.
 
 ---
 
@@ -337,13 +382,13 @@ high the numbers.
 
 | Role | Family | Weight | Notes |
 |------|--------|--------|-------|
-| Display (H1) | Cormorant Garamond | 400 | `letter-spacing: -0.02em`. Size carries weight, not boldness. |
-| Section titles (H2) | Cormorant Garamond | 400 | — |
+| Display (H1) | Cormorant Garamond | 600 on page tops and the homepage (stained glass); 400 elsewhere | `letter-spacing: -0.02em`. |
+| Section titles (H2) | Cormorant Garamond | 400; 600 for the homepage and track titles | — |
 | Subheadings (H3) | Cormorant Garamond | 500 | — |
 | Reading (essays, Scripture, devotions, history, answers) | Source Serif 4 | 400, 400 italic, 600 | `--font-reading`, `--fs-read` (19 to 20px), `line-height: 1.6`, column `--w-read`. Never preloaded. |
 | Body (interface and short copy) | Inter | 400 | `line-height: 1.7`, `max-width: 68ch` |
 | UI / buttons | Inter | 500 | — |
-| Eyebrow labels | Inter | 500 | 0.75rem, uppercase, `letter-spacing: 0.18em`, mustard color |
+| Eyebrow labels | Inter | 600 | 14px, sentence case (stained glass, 2026-12-07), white on a colour field, the area's colour on cream |
 | Mono (code, ISBNs) | JetBrains Mono | 400 | Data labels only |
 
 **Justification:** Cormorant Garamond has the editorial gravitas of a hardcover spine and the confidence to carry a 7rem headline without becoming decorative. Inter is the most legible sans-serif at small sizes shipped to the web — it does not call attention to itself, which is exactly what body type should do.
@@ -612,8 +657,9 @@ Real failure modes here, each framed as a guardrail.
 
 - **The parity trap.** A procedure added to `server/routers.ts` works in dev and 404s in prod. Mirror it in `api/index.ts`; run `api-parity.test.ts`. If it needs per-user `ctx.user.id`, record it in `KNOWN_PROD_GAPS` rather than ship a half.
 - **Hardcoded hex.** Breaks dark mode, the admin light scope, and every future brand change. Reference the `:root` token; add the token first for a new value. `scripts/validate-design.mjs` fails CI when a file in `client/src` holds more hex than its entry in `scripts/design-baseline.json`; after paying debt down, lock the gain in with `--update`.
-- **Mustard creep.** Mustard is punctuation, under 8% of any viewport — never a background or body color.
-- **White page backgrounds.** Cream is the room; white is for cards and inputs that must feel lifted.
+- **Colour in the reading.** The glass colours frame the page; they are never the background of Scripture, an essay or an answer, and never body text.
+- **White page backgrounds.** Cream is the room; white is for cards, inputs and type on a colour field.
+- **Hand-picked colours.** A page's colour comes from its area (`lib/area.ts`), never from a hex chosen for that page.
 - **Bullet sludge.** Prose is the default; lists are for things that are genuinely a list.
 - **Verified-by-vibes.** "Tests pass" without running them. Run the gate, watch it, report the real result.
 - **Fabricated authority.** A quote, date, study, or scholar invented to make a paragraph land. Verifiable or gone — the one trap that ends trust, not just a build.
@@ -673,6 +719,23 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   `livewellbyjamesbell.co` 301s to it (`vercel.json` host redirect, verified
   against the Vercel project), and all code emits `www` canonicals (`SITE_URL`,
   sitemap, robots, `llms.txt`). The `.com` in older briefs is incorrect.
+- **Stained glass (James, 2026-12-07: "C, Stained glass")**: on 2026-12-07
+  James said the site looked "jumbled and wordy" and "bland with just the
+  black words and the cream", and asked for colour, interactive pictures and
+  visible progress, for teenagers and people new to faith, with the welcome
+  film the first thing a visitor sees. A census of all 358 live pages
+  (`docs/redesign/census.md`) measured the first phone screen at 72% cream and
+  1% colour. Three looks were previewed (`docs/redesign/directions.md`:
+  Daylight, Night reel, Stained glass) and he chose Stained glass. It
+  replaces the old palette rule (cream and black, mustard under 8% of a
+  viewport): page tops are fields of each area's colour with white type and
+  a strip of panes; the three steps have cobalt, crimson and emerald; gold is
+  the main button on a field; reading stays ink on cream; corners round.
+  Shipped with it: the welcome film first on the homepage (above the
+  headline), the three steps as coloured cards with a film still each, and
+  the Academy's road and levels as progress rings with one next-session
+  button (`pages/academy/AcademyMap.tsx`). Tokens are in `index.css`; rules
+  in `styles/stained-glass.css`; the area of a page in `lib/area.ts`.
 - **Tokens**: all brand values live in `:root` of `client/src/index.css`
   (light) and `html.dark` (dark). Components use inline styles referencing the
   CSS variables. The admin area is intentionally a light workspace and opts out
