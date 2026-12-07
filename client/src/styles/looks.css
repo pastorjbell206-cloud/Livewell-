@@ -284,3 +284,5 @@ html[data-look="d"] .ac-map__levels li.is-done .ac-map__level{color:#14110C}
 /* Care pages: charcoal, no gold line, nothing that glows. */
 html[data-look="d"][data-area="help"] .pg-head{box-shadow:none}
 html.dark[data-look="d"]{--bone:#14110C;--bone-warm:#1B1711;--card:#1E1A14;--ink:#F4F1EA;--ink-muted:#B4AEA2;--page-ink:#F4F1EA;--area-tint:#1B1711;--level-bg:#22201A}
+html[data-look="d"] .ac-map__go{background:#E3B23C;border-color:#E3B23C;border-bottom-color:#E3B23C;color:#14110C}
+@media (min-width:900px){html[data-look="d"] .home-film__card::before{width:min(100%,780px)}html[data-look="d"] .home-film__title{font-size:3.4rem}}
