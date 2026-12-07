@@ -20,6 +20,7 @@ import { GRADUATE_HREF, LEARNED_PATH, levelAnchor, programProgress, roadAsProgra
 import { trackToContinue } from "@/lib/tracks";
 import { ContinueLine, useTracksProgress } from "../tracks/parts";
 import { ProgramCard, Unaccredited, useAcademy } from "./parts";
+import AcademyMap from "./AcademyMap";
 import "../tracks/tracks.css";
 import "../preview/preview.css";
 import "./academy.css";
@@ -54,6 +55,8 @@ export default function Academy() {
             </a>
           }
         />
+
+        {data && <AcademyMap data={data} progress={progress} />}
 
         <section className="tk-sec" aria-labelledby="ac-how">
           <div className="tk-in">

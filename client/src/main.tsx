@@ -14,6 +14,12 @@ import "./brand-override.css";
 import { captureInstallPrompt } from "@/lib/install";
 import { mountAfterStaticHero } from "@/lib/static-hero";
 import { holdPrerenderedPage } from "@/lib/prerender-hold";
+import { applyLook, markArea } from "@/lib/look";
+import "./styles/looks.css";
+
+// The redesign previews (lib/look.ts): nothing happens on the live site.
+applyLook();
+markArea(window.location.pathname);
 
 // The browser offers to install the site only once, early; keep that offer
 // for the "Add to your home screen" card on My Library (lib/install).

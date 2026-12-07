@@ -216,6 +216,13 @@ export default function Home() {
           phone and a keyboard meet them in it. Mirrored by the static hero in prerender-heads.mjs. */}
       <section className="home-hero">
         <div className="home-hero__inner">
+          {/* The welcome film first (James, 2026-12-07: "when people open it, that's the first thing they see"). */}
+          <div className="home-hero__side">
+            <HomeIntro />
+            <PlateFrame className="home-hero__art" ratio={null} number="Plate I" title="The road">
+              <RoadPlate />
+            </PlateFrame>
+          </div>
           {/* Words first (James, 2026-12-01). */}
           <div className="home-hero__words">
             {/* The need first, in the welcome film's opening words; then the three steps. */}
@@ -226,12 +233,6 @@ export default function Home() {
               {headAfter}
             </h1>
             <HomeFind />
-          </div>
-          <div className="home-hero__side">
-            <HomeIntro />
-            <PlateFrame className="home-hero__art" ratio={null} number="Plate I" title="The road">
-              <RoadPlate />
-            </PlateFrame>
           </div>
           <div className="home-hero__more">
             {/* Know what you believe, understand why, learn to live it well: one room each. */}

@@ -324,14 +324,15 @@ describe("the home page", () => {
     // The headline is the film's three steps, word for word.
     expect(need[3]).toBe(HOME_HEADLINE);
     // The hero's picture is the drawn plate, never a photograph; the film's card is type.
-    expect(document.querySelector(".home-hero img")).toBeNull();
+    // No photograph: the only pictures are the steps' film stills, loaded when near (redesign, 2026-12-07).
+    expect(document.querySelector(".home-hero img:not(.hero-step__art img)")).toBeNull();
     expect(document.querySelector(".home-hero svg.lw-plate")).not.toBeNull();
-    // Words first (James, 2026-12-01): the headline, the sentence and Find, then the welcome film, then the steps.
+    // The welcome film first (James, 2026-12-07), then the sentence, the headline and Find, then the steps.
     const follows = (a: string, b: string) => !!(document.querySelector(a)!.compareDocumentPosition(document.querySelector(b)!) & Node.DOCUMENT_POSITION_FOLLOWING);
-    expect(Array.from(document.querySelector(".home-hero__inner")!.children).map((c) => c.className)).toEqual(["home-hero__words", "home-hero__side", "home-hero__more"]);
+    expect(Array.from(document.querySelector(".home-hero__inner")!.children).map((c) => c.className)).toEqual(["home-hero__side", "home-hero__words", "home-hero__more"]);
     expect(follows(".home-hero__line", ".home-find")).toBe(true);
-    expect(follows(".home-find", ".home-film")).toBe(true);
-    expect(follows(".home-film", ".hero-steps")).toBe(true);
+    expect(follows(".home-film", ".home-hero__line")).toBe(true);
+    expect(follows(".home-find", ".hero-steps")).toBe(true);
     // Three steps under the headline, in the headline's own words, each a room of the catalogue by its own name.
     const steps = Array.from(document.querySelectorAll(".hero-steps a"));
     expect(steps.map((a) => `${a.querySelector(".hero-step__t")?.textContent}.`).join(" ")).toBe(HOME_HEADLINE);
@@ -366,15 +367,15 @@ describe("the home page", () => {
       expect(src, cls).toContain(`class="${cls}"`);
     }
     // No photograph of James on the front page, in either copy.
-    const hero = src.slice(src.indexOf("function homeHeroHtml"), src.indexOf("function writeRoute"));
+    const hero = src.slice(src.indexOf("function homeHeroHtml"), src.indexOf("function writeRoute")).replace(/<span class="hero-step__art" aria-hidden="true"><img [^>]*loading="lazy"[^>]*><\/span>/g, "");
     expect(hero).not.toContain("<img");
     // The welcome film's card and the three steps, in the classes HomeIntro and HomeSteps draw.
     for (const cls of ["home-film", "home-film__play", "home-film__card", "home-film__title", "home-film__pill", "home-film__note", "hero-steps", "hero-step"]) {
       expect(hero, cls).toContain(`class="${cls}"`);
     }
-    // ...in Home's order: the words (the need, the headline, Find), the side (film, Plate I), then the steps and the rest.
+    // ...in Home's order: the side (film, Plate I) first (James, 2026-12-07), the words (the need, the headline, Find), then the steps and the rest.
     const tpl = hero.slice(hero.indexOf('<section class="home-hero">'), hero.indexOf("</section>"));
-    const at = ['class="home-hero__words"', 'class="home-hero__line"', 'class="home-hero__title"', 'class="home-find"', 'class="home-hero__side"', "homeFilmHtml(esc)", 'home-hero__art"', 'class="home-hero__more"', "homeStepsHtml(esc)", "home-tonight--slot"].map((m) => tpl.indexOf(m));
+    const at = ['class="home-hero__side"', "homeFilmHtml(esc)", 'home-hero__art"', 'class="home-hero__words"', 'class="home-hero__line"', 'class="home-hero__title"', 'class="home-find"', 'class="home-hero__more"', "homeStepsHtml(esc)", "home-tonight--slot"].map((m) => tpl.indexOf(m));
     expect(at.every((i) => i > -1), at.join()).toBe(true);
     expect(at).toEqual([...at].sort((a, b) => a - b));
   });

@@ -457,7 +457,7 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
         url={`https://www.livewellbyjamesbell.co/study/bible/${book.slug}/${chapter}`}
         type="article"
       />
-      <section style={{ background: "var(--bone)", padding: "var(--s-3) var(--gutter) var(--s-2)", borderBottom: "1px solid var(--border)" }}>
+      <section className="sb-head" style={{ background: "var(--bone)", padding: "var(--s-3) var(--gutter) var(--s-2)", borderBottom: "1px solid var(--border)" }}>
         <div style={frame}>
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "14px" }}>
             <div style={{ minWidth: 0 }}>

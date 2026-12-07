@@ -1741,6 +1741,9 @@ function homeHeroHtml() {
   return `
         <section class="home-hero">
           <div class="home-hero__inner">
+            <div class="home-hero__side">${homeFilmHtml(esc)}
+              <figure class="lw-frame-fig home-hero__art"><div class="lw-frame"><div class="lw-frame__in"></div></div><figcaption class="lw-cap"><span>Plate I</span><span>The road</span></figcaption></figure>
+            </div>
             <div class="home-hero__words">
 ${line ? `
               <p class="home-hero__line">${esc(line)}</p>` : ""}
@@ -1751,9 +1754,6 @@ ${line ? `
                   <button type="submit" class="home-find__go" aria-label="Find"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
                 </div>
               </form>
-            </div>
-            <div class="home-hero__side">${homeFilmHtml(esc)}
-              <figure class="lw-frame-fig home-hero__art"><div class="lw-frame"><div class="lw-frame__in"></div></div><figcaption class="lw-cap"><span>Plate I</span><span>The road</span></figcaption></figure>
             </div>
             <div class="home-hero__more">${homeStepsHtml(esc)}
               <div class="home-tonight home-tonight--slot" aria-hidden="true"></div>${roads}
@@ -1803,9 +1803,15 @@ function homeStepsHtml(esc) {
   if (!Array.isArray(steps) || !steps.length) return "";
   const catalog = fs.readFileSync(path.join(REPO_ROOT, "client/src/lib/siteCatalog.ts"), "utf8");
   const items = steps.map((s, i) => {
-    const m = catalog.match(new RegExp(`id: "${s.room.replace(/\./g, "\\.")}", name: "([^"]+)", line: "[^"]*", href: "([^"]+)"`));
+    const m = catalog.match(new RegExp(`id: "${s.room.replace(/\./g, "\\.")}", name: "([^"]+)", line: "([^"]*)", href: "([^"]+)"`));
     if (!m) throw new Error(`home-steps.json: no room "${s.room}" in siteCatalog.ts`);
-    return `<li><a href="${esc(m[2])}" class="hero-step"><span class="hero-step__n" aria-hidden="true">${i + 1}</span><span class="hero-step__body"><span class="hero-step__t">${esc(s.step)}</span><span class="hero-step__r">${esc(m[1])}</span></span></a></li>`;
+    // The film still, as HomeSteps.stepPicture: only when the film's small picture exists.
+    const thumbs = readJsonSafe("client/src/data/film-thumbs.json") || { films: [] };
+    const pic = s.film && thumbs.films.includes(s.film) ? `${thumbs.host}/films/${s.film}-thumb.jpg` : "";
+    const art = pic ? `<span class="hero-step__art" aria-hidden="true"><img src="${esc(pic)}" alt="" width="480" height="270" loading="lazy" decoding="async"></span>` : "";
+    const key = ["know", "why", "live"][i] || "know";
+    const line = m[2] ? `<span class="hero-step__l">${esc(m[2])}</span>` : "";
+    return `<li data-step="${key}"><a href="${esc(m[3])}" class="hero-step">${art}<span class="hero-step__n" aria-hidden="true">${i + 1}</span><span class="hero-step__body"><span class="hero-step__t">${esc(s.step)}</span><span class="hero-step__r">${esc(m[1])}</span>${line}</span></a></li>`;
   });
   return `
               <ol class="hero-steps">${items.join("")}</ol>`;

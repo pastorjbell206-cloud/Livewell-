@@ -1,5 +1,5 @@
 [
-  { "step": "Know what you believe", "room": "questions.believe" },
-  { "step": "Understand why", "room": "history" },
-  { "step": "Learn to live it well", "room": "questions.life" }
+  { "step": "Know what you believe", "room": "questions.believe", "film": "who-jesus-is" },
+  { "step": "Understand why", "room": "history", "film": "hist-the-great-councils" },
+  { "step": "Learn to live it well", "room": "questions.life", "film": "prayer" }
 ]

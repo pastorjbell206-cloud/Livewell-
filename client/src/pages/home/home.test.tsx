@@ -278,20 +278,22 @@ describe("Find on Home", () => {
 });
 
 describe("the welcome film in Home's hero", () => {
-  it("follows the headline and Find, loads nothing until asked, and starts inside the tap", () => {
+  it("comes first, loads nothing until asked, and starts inside the tap", () => {
     const play = vi.spyOn(window.HTMLMediaElement.prototype, "play").mockImplementation(() => Promise.resolve());
     renderHome();
     const hero = document.querySelector(".home-hero")!;
-    // Words first (James, 2026-12-01): the film comes after Find in the page, so a phone and a keyboard reach it third.
+    // The film first (James, 2026-12-07: "when people open it, that's the first thing they see"), then the headline and Find.
     const film = hero.querySelector(".home-film")!;
-    expect(hero.querySelector(".home-hero__title")!.compareDocumentPosition(film) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(hero.querySelector(".home-find")!.compareDocumentPosition(film) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(film.compareDocumentPosition(hero.querySelector(".home-hero__title")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(film.compareDocumentPosition(hero.querySelector(".home-find")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(film.compareDocumentPosition(hero.querySelector(".hero-steps")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const video = hero.querySelector("video")!;
     expect(video.getAttribute("preload")).toBe("none");
     expect(video.controls).toBe(false);
     // Before the tap the frame is a card drawn in type: no picture to download, and no poster on the film.
-    expect(hero.querySelector("img")).toBeNull();
+    // The only pictures in the hero are the steps' film stills, which wait until they are near.
+    expect(hero.querySelector(".home-film img")).toBeNull();
+    for (const img of hero.querySelectorAll("img")) expect(img.closest(".hero-step__art") && img.getAttribute("loading")).toBe("lazy");
     expect(video.getAttribute("poster")).toBeNull();
     expect(hero.querySelector(".home-film__title")?.textContent).toBe("Welcome to LiveWell");
     fireEvent.click(screen.getByRole("button", { name: /^Play the film: Welcome to LiveWell/ }));

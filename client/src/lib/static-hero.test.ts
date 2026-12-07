@@ -189,7 +189,8 @@ describe("the static hero the gate watches", () => {
 
     // The hero is text only (no photograph of James on the front page), so
     // the largest paint is the headline or the sentence under it.
-    const hero = prerender.slice(prerender.indexOf("function homeHeroHtml"), prerender.indexOf("function writeRoute"));
+    // The steps' small film stills load lazily, under the film, and are not photographs.
+    const hero = prerender.slice(prerender.indexOf("function homeHeroHtml"), prerender.indexOf("function writeRoute")).replace(/<span class="hero-step__art" aria-hidden="true"><img [^>]*loading="lazy"[^>]*><\/span>/g, "");
     expect(hero).not.toContain("<img");
     const home = read("client/src/pages/Home.tsx");
     expect(home.slice(home.indexOf('<section className="home-hero">'), home.indexOf("</section>"))).not.toContain("<img");

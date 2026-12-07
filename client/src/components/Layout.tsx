@@ -4,6 +4,7 @@ import Footer from "./Footer";
 import PersistentHelpTab from "@/components/PersistentHelpTab";
 import BackToTop from "./BackToTop";
 import ClusterMain from "./ClusterMain";
+import LookMark from "./LookMark";
 
 // The palette (and the cmdk dependency it drags in) loads on the first ⌘K /
 // Ctrl+K, not on every page. Until then this listener is the only cost.
@@ -26,6 +27,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <a href="#main" className="skip-link">Skip to content</a>
+      <LookMark />
       <MinimalNav />
       <main id="main" className="lw-main" tabIndex={-1} style={{ flex: 1 }}>
         {children}
