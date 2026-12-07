@@ -61,7 +61,7 @@ html[data-look] .home-film__video{background:var(--film-stage-solid)}
 html[data-look] .home-film__card{gap:0}
 html[data-look] .home-film__kicker,html[data-look] .home-film__sub{display:none}
 html[data-look] .home-film__title{order:1}
-html[data-look] .home-film__card::before{content:"";order:2;display:block;width:min(100%,640px);aspect-ratio:16/2.7;margin:10px auto 18px;background:url(https://6tank2ikr2l6p1eo.public.blob.vercel-storage.com/films/livewell-welcome-2-poster.jpg) center 54%/100% auto no-repeat;filter:var(--art-filter);mix-blend-mode:var(--art-blend)}
+html[data-look] .home-film__card::before{content:"";order:2;display:block;width:min(100%,640px);aspect-ratio:16/2.7;margin:10px auto 18px;background:url(/images/welcome-band.jpg) center/100% auto no-repeat;filter:var(--art-filter);mix-blend-mode:var(--art-blend)}
 html[data-look] .home-film__pill{order:3}
 @media (max-width:760px){html[data-look] .home-hero .home-film__frame{aspect-ratio:4/3}}
 html[data-look] .home-film__title{color:var(--film-ink);font-weight:var(--look-head-w);font-size:clamp(1.9rem,1.4rem + 2vw,3rem)}
