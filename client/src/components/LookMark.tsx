@@ -25,7 +25,7 @@ export default function LookMark() {
             setLook(l);
           }}
         >
-          <span aria-hidden="true">{l.toUpperCase()}</span>
+          <span aria-hidden="true">{l === "now" ? "Now" : l.toUpperCase()}</span>
           <span className="sr-only">{LOOK_NAMES[l]}</span>
         </button>
       ))}

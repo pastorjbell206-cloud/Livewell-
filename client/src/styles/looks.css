@@ -35,7 +35,7 @@ html[data-look][data-area="home"]{--area:var(--c-know)}
 
 /* The preview switch: bottom left, out of the way of Find Help. */
 .look-switch{display:none}
-html[data-look] .look-switch{position:fixed;left:10px;bottom:10px;z-index:60;display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--ink);color:var(--bone);box-shadow:0 6px 24px rgba(0,0,0,.25);font-family:var(--U);font-size:13px}
+html[data-look-choice] .look-switch{position:fixed;left:10px;bottom:10px;z-index:60;display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--ink);color:var(--bone);box-shadow:0 6px 24px rgba(0,0,0,.25);font-family:var(--U);font-size:13px}
 .look-switch__label{padding:0 6px 0 8px;opacity:.8}
 .look-switch button{min-width:44px;min-height:44px;border-radius:999px;border:0;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
 .look-switch button[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
@@ -238,3 +238,49 @@ html[data-look="a"] .hero-steps li{--step-title:var(--step);--step-art-bg:color-
 html[data-look="b"] .hero-steps li{--step-title:var(--step)}
 html[data-look="c"] .hero-steps li{--step-card-bg:var(--step);--step-title:#FFFFFF;--step-art-bg:color-mix(in srgb,var(--step) 82%,#000000)}
 html.dark[data-look="a"] .hero-steps li,html.dark[data-look="c"] .hero-steps li{--step-card-bg:#1E1A14;--step-title:var(--step);--step-art-bg:#14110C}
+
+/* ── D. Black and gold ─────────────────────────────────────────────────────
+ * The LiveWell James likes (cream, black, gold, Cormorant), made less plain by
+ * weight, scale and pictures rather than hue: heavy headings, page tops as
+ * black stages where the films' drawings glow, gold as the light (play,
+ * progress, the main button on black), no hairline boxes. No other colour. */
+html[data-look="d"]{
+  --bone:#F5F0E6;--bone-warm:#EDE6D6;--card:#FFFFFF;--ink:#14110C;--ink-muted:#5A5448;
+  --page-ink:#14110C;--on-fill:#14110C;--focus:#B08A12;
+  --stage:#16140F;--stage-2:#22201A;--stage-deep:#0E0D0A;--stage-ink:#F5F0E6;--stage-muted:#C9C1B0;--light:#E3B23C;
+  --c-know:var(--stage);--c-why:var(--stage);--c-live:var(--stage);--c-questions:var(--stage);--c-family:var(--stage);--c-academy:var(--stage);--c-tools:var(--stage);--c-essays:var(--stage);--c-help:#2A2A2A;
+  --area-tint:var(--bone-warm);
+  --look-r:16px;--look-r-sm:12px;--look-btn-r:999px;--look-head-w:600;--look-shadow:0 10px 30px rgba(20,17,12,.14);
+  --film-stage:radial-gradient(110% 85% at 50% 38%,#2A251A 0%,#16140F 62%,#0E0D0A 100%);--film-stage-solid:#0E0D0A;--film-ink:#F5F0E6;--film-ink-muted:#C9C1B0;--play-bg:#E3B23C;--play-ink:#14110C;
+  --art-filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(1.4);--art-blend:screen;
+  --step-card-bg:#16140F;--step-card-ink:#F5F0E6;--step-card-muted:#C9C1B0;--step-title:#F5F0E6;
+  --step-art-bg:#0E0D0A;--step-art-filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(1.3);--step-art-blend:screen;
+  --head-bg:#16140F;--head-ink:#F5F0E6;--head-muted:#C9C1B0;--head-kicker:#E3B23C;--head-art-bg:#0E0D0A;--head-art-filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(1.3);--head-art-blend:screen;
+  --map-bg:#16140F;--map-ink:#F5F0E6;--map-muted:#C9C1B0;--map-btn:#E3B23C;--map-btn-ink:#14110C;--ring-track:#2E2A22;--ring-fill:#E3B23C;--level-bg:#22201A;--level-ink:#F5F0E6;
+}
+/* Steps: told apart by number and picture, not by hue. */
+html[data-look="d"] .hero-steps li{--step:#E3B23C;--step-title:#F5F0E6;--step-art-bg:#0E0D0A}
+html[data-look="d"] .hero-step__n{background:#E3B23C;color:#14110C}
+html[data-look="d"] .hero-step__body{border-color:#E3B23C;border-width:3px}
+html[data-look="d"] .hero-step__r{color:#E3B23C}
+/* Page tops: black stage, a thin gold line beneath, big heavy title. */
+html[data-look="d"] .pg-head,html[data-look="d"] .sb-head{box-shadow:inset 0 -3px 0 #E3B23C}
+html[data-look="d"] .pg-head__title{font-size:clamp(2.4rem,1.6rem + 3vw,4rem);line-height:1.02}
+html[data-look="d"] .pg-head .btn{background:#E3B23C;border-color:#E3B23C;color:#14110C}
+html[data-look="d"] .pg-head a{color:inherit}
+html[data-look="d"] .sb-head{--ink:#F5F0E6}
+/* Buttons on cream: black pills, gold underline kept. */
+html[data-look="d"] .btn,html[data-look="d"] .pg-action{background:#14110C;border-color:#14110C;border-bottom-color:#E3B23C;color:#F5F0E6}
+/* The homepage words: larger and heavier, the need line quieter. */
+html[data-look="d"] .home-hero__title{font-size:clamp(2.6rem,1.8rem + 3.4vw,4.8rem);line-height:1.02;letter-spacing:-.025em}
+html[data-look="d"] .home-hero__line{font-size:15px;color:var(--ink-muted)}
+html[data-look="d"] .home-film__pill{box-shadow:0 0 0 0 rgba(227,178,60,.55)}
+@media (prefers-reduced-motion:no-preference){html[data-look="d"] .home-film__pill{animation:look-glow 2.8s ease-in-out 1s 3}}
+@keyframes look-glow{0%{box-shadow:0 0 0 0 rgba(227,178,60,.5)}70%{box-shadow:0 0 0 16px rgba(227,178,60,0)}100%{box-shadow:0 0 0 0 rgba(227,178,60,0)}}
+/* Fewer hairlines: cards lift by shadow, not outline. */
+html[data-look="d"] .ed-card,html[data-look="d"] .pv-pcard{border:0;box-shadow:0 2px 14px rgba(20,17,12,.07)}
+html[data-look="d"] .ac-map__levels li{--lv:#E3B23C}
+html[data-look="d"] .ac-map__levels li.is-done .ac-map__level{color:#14110C}
+/* Care pages: charcoal, no gold line, nothing that glows. */
+html[data-look="d"][data-area="help"] .pg-head{box-shadow:none}
+html.dark[data-look="d"]{--bone:#14110C;--bone-warm:#1B1711;--card:#1E1A14;--ink:#F4F1EA;--ink-muted:#B4AEA2;--page-ink:#F4F1EA;--area-tint:#1B1711;--level-bg:#22201A}

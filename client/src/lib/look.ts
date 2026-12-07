@@ -3,7 +3,7 @@
  *
  * A look is a set of tokens and a few rules in styles/looks.css, switched on by
  * `data-look` on <html>. Each preview branch writes its own look into
- * client/index.html; on a preview, `?look=a|b|c` shows another one for the rest
+ * client/index.html; on a preview, `?look=now|c|d` shows another one for the rest
  * of the visit, so all three can be compared on one phone. On the live site,
  * which has no `data-look`, none of this does anything.
  *
@@ -13,30 +13,38 @@
  */
 import { doorForPath } from "./siteCatalog";
 
-export const LOOKS = ["a", "b", "c"] as const;
+export const LOOKS = ["now", "c", "d"] as const;
 export type Look = (typeof LOOKS)[number];
-export const LOOK_NAMES: Record<Look, string> = { a: "Daylight", b: "Night reel", c: "Stained glass" };
+export const LOOK_NAMES: Record<Look, string> = { now: "Today's look", c: "Stained glass", d: "Black and gold" };
 const KEY = "livewell-look-preview";
 const isLook = (x: unknown): x is Look => typeof x === "string" && (LOOKS as readonly string[]).includes(x);
 
-/** Apply `?look=` (kept for the visit) over the branch's own look. */
+/** Apply `?look=` (kept for the visit) over the branch's own look. "now" is today's live look: no data-look at all. */
 export function applyLook(): void {
   if (typeof document === "undefined") return;
   const html = document.documentElement;
   if (!html.dataset.look) return; // the live site: no looks at all
+  html.dataset.lookChoice = html.dataset.look;
   try {
     const q = new URLSearchParams(window.location.search).get("look");
     if (isLook(q)) sessionStorage.setItem(KEY, q);
     const kept = sessionStorage.getItem(KEY);
-    if (isLook(kept)) html.dataset.look = kept;
+    if (isLook(kept)) setLook(kept);
   } catch {
     /* storage refused: the branch's own look stays */
   }
 }
 
+function setLook(l: Look): void {
+  const html = document.documentElement;
+  html.dataset.lookChoice = l;
+  if (l === "now") delete html.dataset.look;
+  else html.dataset.look = l;
+}
+
 export function currentLook(): Look | null {
   if (typeof document === "undefined") return null;
-  const l = document.documentElement.dataset.look;
+  const l = document.documentElement.dataset.lookChoice;
   return isLook(l) ? l : null;
 }
 
@@ -46,7 +54,7 @@ export function chooseLook(l: Look): void {
   } catch {
     /* the attribute still changes for this page */
   }
-  document.documentElement.dataset.look = l;
+  setLook(l);
 }
 
 const STARTS: [string, string][] = [
