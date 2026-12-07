@@ -159,7 +159,7 @@ html[data-look="a"]{
   --c-know:#1F4FA3;--c-why:#B3362B;--c-live:#23794A;--c-questions:#0E6E78;--c-family:#B5530F;--c-academy:#5B3BA6;--c-tools:#33566E;--c-essays:#7A6010;--c-help:#3F6670;
   --look-r:14px;--look-r-sm:10px;--look-btn-r:10px;--look-head-w:600;--look-shadow:0 2px 14px rgba(22,19,14,.08);
   --film-stage:color-mix(in srgb,var(--c-know) 9%,#FFFFFF);--film-ink:#16130E;--film-ink-muted:#5A5448;--play-bg:#1F4FA3;--play-ink:#FFFFFF;
-  --art-filter:none;--art-blend:multiply;--film-stage-solid:#EEF2F9;
+  --art-filter:brightness(1.09) contrast(1.25);--art-blend:multiply;--film-stage-solid:#EEF2F9;
   --step-card-bg:#FFFFFF;--step-card-ink:#16130E;--step-card-muted:#5A5448;--step-title:var(--step);
   --step-art-bg:color-mix(in srgb,var(--step) 16%,#FFFFFF);--step-art-filter:none;--step-art-blend:multiply;
   --head-bg:var(--area-tint);--head-ink:#16130E;--head-muted:#4A453B;--head-kicker:var(--area);--head-art-bg:color-mix(in srgb,var(--area) 18%,#FFFFFF);--head-art-filter:none;--head-art-blend:multiply;
@@ -181,7 +181,7 @@ html[data-look="b"]{
   --area-tint:color-mix(in srgb,var(--area) 14%,#0D1220);
   --look-r:16px;--look-r-sm:12px;--look-btn-r:999px;--look-head-w:500;--look-shadow:0 0 0 1px #2A3550,0 10px 30px rgba(0,0,0,.35);
   --film-stage:radial-gradient(120% 90% at 50% 40%,#1B2744 0%,#0D1220 70%);--film-ink:#F2EDE3;--film-ink-muted:#AEB5C6;--play-bg:#E2B93B;--play-ink:#0D1220;
-  --art-filter:invert(1) hue-rotate(180deg);--art-blend:screen;--film-stage-solid:#0D1220;
+  --art-filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(1.4);--art-blend:screen;--film-stage-solid:#0D1220;
   --step-card-bg:#172036;--step-card-ink:#F2EDE3;--step-card-muted:#AEB5C6;--step-title:var(--step);
   --step-art-bg:#0D1220;--step-art-filter:invert(1) hue-rotate(180deg) brightness(1.05);--step-art-blend:screen;
   --head-bg:var(--area-tint);--head-ink:#F2EDE3;--head-muted:#C3C8D4;--head-kicker:var(--area);--head-art-bg:#0D1220;--head-art-filter:invert(1) hue-rotate(180deg);--head-art-blend:screen;
