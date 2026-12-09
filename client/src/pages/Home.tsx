@@ -87,6 +87,8 @@ function Tonight() {
 const QuestionPicker = lazy(() => import("./home/QuestionPicker"));
 const TonightTable = lazy(() => import("./home/TonightTable"));
 const FilmReel = lazy(() => import("./preview/PreviewFilms"));
+/* Your path (the road picked on /start): its own chunk, read after mount, so the first paint never waits on it. */
+const PathCard = lazy(() => import("@/components/PathCard"));
 
 /** A box that holds the piece's height (home.css) until the piece arrives. */
 function Piece({ name, children }: { name: string; children: ReactNode }) {
@@ -187,6 +189,10 @@ export default function Home() {
           <div className="home-hero__more">
             {/* Know what you believe, understand why, learn to live it well: one room each. */}
             <HomeSteps />
+            {/* Your path, when this device has picked a road on /start (components/PathCard). */}
+            <Suspense fallback={null}>
+              <PathCard />
+            </Suspense>
             {/* Tonight's devotion, Continue, and the Advent line; empty when there is nothing to show. */}
             <Tonight />
             {/* The choices of /start, one chip each: five roads, and the doubter's and the pastor's page. */}

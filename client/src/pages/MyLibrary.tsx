@@ -28,6 +28,8 @@ import { SAVE_FAILED, SendButton, absoluteUrl } from "@/components/TakeItWithYou
 import { removeFromLibrary, useLibrary, type LibraryItem } from "@/lib/library";
 import { collectProgress, recentEssays, savedSnippetCount, type ProgressRow } from "@/lib/myProgress";
 import { isPublicEssay } from "@/lib/shelf";
+import PathCard from "@/components/PathCard";
+import { myCounts, type MyCounts } from "@/lib/myPath";
 
 const wrap: React.CSSProperties = { maxWidth: "var(--w-default)", margin: "0 auto" };
 const h2: React.CSSProperties = { fontFamily: "var(--F)", fontSize: "clamp(26px, 3.6vw, 36px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1.12, color: "var(--ink)", margin: "0 0 var(--s-3)" };
@@ -61,6 +63,29 @@ const ESSAY_PATH = /^\/writing\/([^/?#]+)$/;
 function isLiveSaved(item: LibraryItem): boolean {
   const m = item.href.match(ESSAY_PATH);
   return !m || isPublicEssay(decodeURIComponent(m[1]), item.date);
+}
+
+/** Small, kind counts of what this device has finished (lib/myPath). Nothing when nothing is finished. */
+function Counts() {
+  const [c] = useState<MyCounts | null>(() => (typeof window === "undefined" ? null : myCounts()));
+  if (!c) return null;
+  const tiles: [number, string][] = [
+    [c.sessions, c.sessions === 1 ? "Session finished" : "Sessions finished"],
+    [c.tracksFinished, c.tracksFinished === 1 ? "Track finished" : "Tracks finished"],
+    [c.steps, c.steps === 1 ? "Step ticked on Start here" : "Steps ticked on Start here"],
+    [c.essays, c.essays === 1 ? "Essay read to the end" : "Essays read to the end"],
+  ];
+  if (tiles.every(([n]) => n === 0)) return null;
+  return (
+    <ul className="lw-counts" aria-label="What you have finished">
+      {tiles.map(([n, label]) => (
+        <li key={label}>
+          <span className="lw-counts__n">{n}</span>
+          <span className="lw-counts__label">{label}</span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default function MyLibrary() {
@@ -124,6 +149,12 @@ export default function MyLibrary() {
           ) : undefined
         }
       />
+
+      {/* Your path and what you have finished: read from this device (lib/myPath). */}
+      <section style={{ background: "var(--bone)", padding: "var(--s-4) var(--gutter) 0" }} aria-label="Your progress">
+        <PathCard invite />
+        <Counts />
+      </section>
 
       {nothingYet && (
         <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--s-4)" }}>

@@ -22,6 +22,7 @@ import { devotionHref, seasonalId, tonightOn, tonightTitle, type Tonight } from 
 import type { FamilySetKey } from "@/lib/familyYear.generated";
 import { localISODate } from "@/lib/familyYear";
 import { continueHere, type ContinueItem } from "@/lib/myProgress";
+import { myPath } from "@/lib/myPath";
 
 /** A line that names a devotion: lead text, the title as the link, then the rest. */
 export interface TonightLine {
@@ -94,10 +95,17 @@ export function homeTonight(date: string): HomeTonightCopy {
   };
 }
 
+/** The Continue line, unless it opens the same page as the path card's button. */
+function sameAsPath(next: ContinueItem | null): ContinueItem | null {
+  if (!next) return null;
+  return myPath()?.next?.href === next.href ? null : next;
+}
+
 export default function HomeTonight() {
   const [{ copy, next }] = useState<{ copy: HomeTonightCopy; next: ContinueItem | null }>(() => ({
     copy: homeTonight(localISODate()),
-    next: continueHere(),
+    // Not when the Your path card above already offers the same next step (components/PathCard).
+    next: sameAsPath(continueHere()),
   }));
   const { tonight, advent } = copy;
   if (!tonight && !advent && !next) return null;

@@ -156,3 +156,37 @@ html:root .home-sec--stage .home-two__art .lw-frame,html:root .home-sec--stage .
 html:root .home-sec--stage .home-two__art svg{filter:var(--head-art-filter);mix-blend-mode:var(--head-art-blend)}
 html:root .home-p{font-family:var(--B);font-size:var(--fs-lede);line-height:1.6;color:var(--stage-muted);max-width:36em;margin:var(--s-2) 0 var(--s-3)}
 html:root .home-academy__go{background:var(--light);border-color:var(--light);border-bottom-color:var(--light);color:var(--on-light)}
+
+/* Your path (components/PathCard): the stage, a gold ring, one gold button. */
+.lw-path{display:flex;align-items:center;gap:var(--s-3);max-width:var(--w-default);margin:0 auto var(--s-3);padding:var(--s-3);border-radius:var(--lw-r);background:var(--stage);color:var(--stage-ink);box-shadow:var(--lw-shadow);text-align:left}
+.lw-path .ac-ring{flex:none}
+.lw-path .ac-ring__track{stroke:var(--ring-track)}
+.lw-path .ac-ring__fill{stroke:var(--light)}
+.lw-path__body{min-width:0}
+.lw-path__kicker{margin:0;font-family:var(--U);font-size:13px;font-weight:600;color:var(--light)}
+.lw-path__title{margin:2px 0 0;font-family:var(--F);font-weight:var(--lw-head-w);font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.1;color:var(--stage-ink)}
+.lw-path__title a{color:inherit;text-decoration:none}
+.lw-path__count{margin:6px 0 12px;font-family:var(--U);font-size:15px;color:var(--stage-muted)}
+html:root .lw-path__go{white-space:nowrap;background:var(--light);border-color:var(--light);border-bottom-color:var(--light);color:var(--on-light)}
+
+/* My Library: small, kind counts of what is finished. */
+.lw-counts{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:var(--w-default);margin:0 auto var(--s-4);padding:0}
+.lw-counts li{padding:var(--s-2);border-radius:var(--lw-r-sm);background:var(--card);box-shadow:0 2px 14px rgba(20,17,12,.07)}
+.lw-counts__n{display:block;font-family:var(--U);font-weight:600;font-size:2rem;line-height:1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.lw-counts__label{display:block;margin-top:6px;font-family:var(--U);font-size:14px;color:var(--ink-muted)}
+@media (max-width:760px){.lw-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.lw-path{align-items:flex-start}}
+
+/* /start: the choices as big tiles, each a card that lifts; the one picked is ringed in gold. */
+html:root .st-card{padding:12px;border-radius:var(--lw-r);background:var(--card);box-shadow:0 2px 14px rgba(20,17,12,.08);transition:transform .2s var(--motion-ease),box-shadow .2s var(--motion-ease)}
+html:root .st-card:hover,html:root .st-card:focus-visible{transform:translateY(-2px);box-shadow:var(--lw-shadow)}
+html:root .st-card .lw-frame,html:root .st-card:hover .lw-frame,html:root .st-card:focus-visible .lw-frame{transform:none;box-shadow:none;border-radius:var(--lw-r-sm);overflow:hidden}
+html:root .st-card[aria-current="true"]{box-shadow:0 0 0 3px var(--light),var(--lw-shadow)}
+html:root .st-card[aria-current="true"] .lw-frame{transform:none;box-shadow:none}
+html:root .st-card__name{font-weight:600}
+@media (max-width:760px){
+  html:root .st-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  html:root .st-card{flex-direction:column;align-items:stretch;gap:0}
+  html:root .st-card .lw-frame-fig,html:root .st-card .lw-frame{width:100%;flex:none}
+  html:root .st-card__name{font-size:1.25rem}
+  html:root .st-card__text{margin-top:10px}
+}
