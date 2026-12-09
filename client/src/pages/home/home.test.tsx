@@ -6,6 +6,7 @@
  * and one field that sends a reference to the verse and anything else to
  * /search, its parser loaded on focus.
  */
+import { ACADEMY_LINE } from "@/lib/academy";
 import { DISCIPLINES } from "../preview/disciplines";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { screen, fireEvent, waitFor, within } from "@testing-library/react";
@@ -156,44 +157,20 @@ describe("Home's tonight line", () => {
   });
 });
 
-describe("Home's doors", () => {
-  it("are the eight disciplines as picture cards, then six more ways in, each opening a real page", () => {
+describe("Home's five sections", () => {
+  it("are the hero, the films, the Academy, a hard question and tonight at the table, and nothing else", () => {
+    // Redesign Round 2 (2026-12-09): the doors, the shelf, the history strip, the desk and Find James
+    // each have their own page; the homepage keeps five sections.
     setToday(2026, 10, 27);
     renderHome();
-    const doors = screen.getByRole("region", { name: "Where to begin." });
-    // The section head offers the whole site first, then the eight disciplines, then six more.
-    expect(within(doors).getByRole("link", { name: "See everything on LiveWell" }).getAttribute("href")).toBe("/explore");
-    expect(within(doors).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([
-      "/explore",
-      ...DISCIPLINES.map((d) => `/explore/${d.id}`),
-      "/start",
-      "/family",
-      "/tools",
-      "/writing",
-      "/books",
-      "/connect",
-    ]);
-    expect(within(doors).getByRole("link", { name: /Find James/ }).getAttribute("href")).toBe("/connect");
-    // Every way in carries its picture; the pictures themselves are decorative.
-    expect(doors.querySelectorAll(".pv-pcard__art")).toHaveLength(8);
-    expect(doors.querySelectorAll(".lw-door .lw-frame")).toHaveLength(6);
-  });
-
-  it("never count themselves as the menu's doors", () => {
-    // The walk of 2026-11-23, finding 3: "Ten doors" beside a menu of seven.
-    setToday(2026, 10, 27);
-    renderHome();
-    const doors = screen.getByRole("region", { name: "Where to begin." });
-    expect(doors).toHaveTextContent("Eight ways in");
-    expect(doors).not.toHaveTextContent(/doors/i);
-  });
-
-  it("offer Start here to every reader, not only someone new", () => {
-    // The walk of 2026-11-23, finding 24: the card said "New, or coming back".
-    setToday(2026, 10, 27);
-    renderHome();
-    const doors = screen.getByRole("region", { name: "Where to begin." });
-    expect(within(doors).getByRole("link", { name: /Start here/ })).toHaveTextContent("Wherever you are");
+    const sections = Array.from(document.querySelectorAll("main > section, main section.home-sec, main section.home-hero"));
+    const names = sections.map((sec) => sec.className.match(/home-(hero|sec--\w+|sec)\b/)?.[0]);
+    expect(sections).toHaveLength(5);
+    expect(names[0]).toBe("home-hero");
+    expect(screen.queryByRole("region", { name: "Where to begin." })).toBeNull();
+    const academy = screen.getByRole("region", { name: "Five levels, one road." });
+    expect(academy).toHaveTextContent(ACADEMY_LINE);
+    expect(within(academy).getByRole("link", { name: "Open the Academy" }).getAttribute("href")).toBe("/academy");
   });
 });
 
@@ -225,16 +202,6 @@ describe("Home's latest writing", () => {
     expect(longDate(at("2026-10-27T00:00:00.000Z"))).toBe("October 27, 2026");
   });
 
-  it("shows the rewritten essays with their dates when the listing never answers", async () => {
-    renderHome();
-    const committed = committedLatest();
-    expect(committed.length).toBeGreaterThan(0);
-    for (const e of committed) expect(isPublicEssay(e.slug), e.slug).toBe(true);
-    const row = await screen.findByTestId("home-latest");
-    expect(within(row).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(committed.map((e) => `/writing/${e.slug}`));
-    expect(within(row).getAllByText(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/)).toHaveLength(committed.length);
-    expect(screen.getByRole("heading", { name: "Latest writing" })).toBeTruthy();
-  });
 });
 
 describe("Find on Home", () => {

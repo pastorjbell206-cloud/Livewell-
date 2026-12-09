@@ -316,20 +316,48 @@ high the numbers.
 
 ## Color Palette
 
+> **Black and gold** (James chose it on 2026-12-09, "Yes, build it out", after
+> previews of four looks; see the Decision Log and
+> `docs/redesign/consulting-brief.md`). He keeps the cleanness of LiveWell,
+> "the black, the yellow, the font", and found added hues "too much"; the
+> plainness is answered with weight, scale and pictures, not colour. Values
+> live in `:root` and `html.dark` of `client/src/index.css`; the rules that
+> use them are `client/src/styles/black-and-gold.css`.
+
 | Color | Hex | Role | Never used for |
 |-------|-----|------|----------------|
-| **Black** | `#1A1A1A` | Primary surface (hero, dark sections, footer), primary type on cream | Full-page background in bone-dominant layout |
 | **Cream** | `#F5F0E6` | Default page background, the room you read in | Cards that need to feel lifted (use white) |
 | **Cream warm** | `#EDE8DC` | Alternating section background | — |
-| **Mustard** | `#D4A017` | Accent only. CTAs, dividers, kicker labels, link underlines, the weight of important moments | Large background fills, body text, decorative use |
-| **White** | `#FFFFFF` | Cards that must feel set apart, input fields | Page background (always cream) |
-| **Ink** | `#14110C` | Body text on cream | Text on dark sections (use cream/white) |
+| **White** | `#FFFFFF` | Cards and input fields | Page background (always cream) |
+| **Ink** | `#14110C` | Body text on cream; text on gold | Text on the stage (use cream) |
 | **Ink muted** | `#5A5448` | Secondary text, captions, metadata | Primary body text |
+| **Stage** | `#16140F` (deep `#0E0D0A`, raised `#22201A`) | Page tops, the welcome film, the three step cards, the Academy panel, the footer | Behind long reading |
+| **Stage ink** | `#F5F0E6` (muted `#C9C1B0`) | Type on the stage | Type on cream |
+| **Gold (light)** | `#E3B23C` | The light on the stage: the play button, progress rings, the main button on black, the line under a page top, labels on black | Body text, large fills on cream |
+| **Mustard** | `#D4A017` | The brand's own accent on cream: underlines, dividers, small marks | Body text |
+| **Charcoal (calm)** | `#2A2A2A` | Page tops on Find Help and every care page | Anything that should glow |
 
 **Rules:**
-- Mustard appears on less than 8% of any viewport. It is punctuation, not a paragraph.
-- Cream and black alternate as section backgrounds. No three consecutive sections share a background.
+- No other hue. Parts of the site are told apart by their pictures and their
+  names, never by colour.
+- Gold is light: one bright thing on a dark stage, not a paragraph and not a
+  background on cream.
+- Long reading (Scripture, essays, answers, devotions, history) is ink on
+  cream, always.
+- Care pages take the calm charcoal, no gold line, nothing that glows, no game
+  elements.
+- Cards lift by shadow, not by hairline outlines. Corners are soft
+  (`--radius-sm` 12px, `--radius-md` 16px; buttons are pills).
 - Pure white (#FFFFFF) is never a page background. Cream is the room.
+
+**Imagery.** The narrated films' own drawings are the illustration library.
+On the stage they are shown as light lines (`--head-art-filter`), large, never
+in an empty frame. No picture of God or of Jesus's face, no stock photograph,
+no AI image passed off as a photograph.
+
+**Motion.** The homepage's step cards rise in once; the play button glows
+three times and stops. Both are off under `prefers-reduced-motion`. Nothing
+plays by itself; the welcome film waits for a tap.
 
 ---
 
@@ -337,8 +365,8 @@ high the numbers.
 
 | Role | Family | Weight | Notes |
 |------|--------|--------|-------|
-| Display (H1) | Cormorant Garamond | 400 | `letter-spacing: -0.02em`. Size carries weight, not boldness. |
-| Section titles (H2) | Cormorant Garamond | 400 | — |
+| Display (H1) | Cormorant Garamond | 600 on page tops and the homepage (black and gold, 2026-12-09) | `letter-spacing: -0.02em`. Large: up to 4rem on a page top, 4.8rem on the homepage. A hairline 400 at phone sizes read as plain. |
+| Section titles (H2) | Cormorant Garamond | 400; 600 for homepage and track titles | — |
 | Subheadings (H3) | Cormorant Garamond | 500 | — |
 | Reading (essays, Scripture, devotions, history, answers) | Source Serif 4 | 400, 400 italic, 600 | `--font-reading`, `--fs-read` (19 to 20px), `line-height: 1.6`, column `--w-read`. Never preloaded. |
 | Body (interface and short copy) | Inter | 400 | `line-height: 1.7`, `max-width: 68ch` |
@@ -612,7 +640,8 @@ Real failure modes here, each framed as a guardrail.
 
 - **The parity trap.** A procedure added to `server/routers.ts` works in dev and 404s in prod. Mirror it in `api/index.ts`; run `api-parity.test.ts`. If it needs per-user `ctx.user.id`, record it in `KNOWN_PROD_GAPS` rather than ship a half.
 - **Hardcoded hex.** Breaks dark mode, the admin light scope, and every future brand change. Reference the `:root` token; add the token first for a new value. `scripts/validate-design.mjs` fails CI when a file in `client/src` holds more hex than its entry in `scripts/design-baseline.json`; after paying debt down, lock the gain in with `--update`.
-- **Mustard creep.** Mustard is punctuation, under 8% of any viewport — never a background or body color.
+- **Gold creep.** Gold is the light on the stage and a mark on cream; never a background on cream, never body text.
+- **Hue creep.** No blues, reds or greens to tell parts of the site apart (James, 2026-12-07: "it's too much").
 - **White page backgrounds.** Cream is the room; white is for cards and inputs that must feel lifted.
 - **Bullet sludge.** Prose is the default; lists are for things that are genuinely a list.
 - **Verified-by-vibes.** "Tests pass" without running them. Run the gate, watch it, report the real result.
@@ -673,6 +702,25 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   `livewellbyjamesbell.co` 301s to it (`vercel.json` host redirect, verified
   against the Vercel project), and all code emits `www` canonicals (`SITE_URL`,
   sitemap, robots, `llms.txt`). The `.com` in older briefs is incorrect.
+- **Black and gold (James, 2026-12-09: "Yes, build it out")**: on 2026-12-07
+  James said the site looked "jumbled and wordy" and "bland with just the
+  black words and the cream", and asked for an elite, interactive site for
+  teenagers and people new to faith, with visible progress and the welcome
+  film first. A census of all 358 live pages (`docs/redesign/census.md`)
+  measured the first phone screen at 72% cream, 1% colour and 99 words.
+  Three colourful looks (`docs/redesign/directions.md`) did not suit him:
+  "I like the cleanness of LiveWell. I like the black, the yellow, the font,
+  but sometimes it looks too plain. But when you add like the blue, the red,
+  the greens, it's too much." A benchmark of BibleProject, Hallow, YouVersion,
+  Apple, Duolingo and others (`docs/redesign/consulting-brief.md`) found that
+  the plainness came from weight, scale, density, hairlines and small
+  pictures, not from the palette. He chose the fourth look, black and gold:
+  the palette rule above replaces "mustard under 8% of a viewport"; page
+  tops are black stages with heavy titles and glowing film drawings; gold is
+  the light. Shipped with it: the welcome film first on the homepage, the
+  three steps as black cards with a film still each, and the Academy's road
+  and levels as progress rings with one next-session button
+  (`pages/academy/AcademyMap.tsx`). The stained-glass branch was set aside.
 - **Tokens**: all brand values live in `:root` of `client/src/index.css`
   (light) and `html.dark` (dark). Components use inline styles referencing the
   CSS variables. The admin area is intentionally a light workspace and opts out

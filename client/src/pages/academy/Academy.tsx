@@ -16,7 +16,7 @@ import Layout from "@/components/Layout";
 import LoadFailed from "@/components/LoadFailed";
 import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
-import { GRADUATE_HREF, LEARNED_PATH, levelAnchor, programProgress, roadAsProgram } from "@/lib/academy";
+import { ACADEMY_LINE, GRADUATE_HREF, LEARNED_PATH, levelAnchor, programProgress, roadAsProgram } from "@/lib/academy";
 import { trackToContinue } from "@/lib/tracks";
 import { ContinueLine, useTracksProgress } from "../tracks/parts";
 import { ProgramCard, Unaccredited, useAcademy } from "./parts";
@@ -47,7 +47,7 @@ export default function Academy() {
         <InnerHead
           path="/academy"
           title="The LiveWell Academy"
-          line="From first opening the Bible to understanding it whole, knowing what we believe and why, and being able to explain it to others. Free, at your own pace, a session of about ten minutes at a time."
+          line={ACADEMY_LINE}
           plate="lectern"
           action={
             <a href="#programs" className="btn">

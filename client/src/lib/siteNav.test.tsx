@@ -342,19 +342,11 @@ describe("the home page", () => {
       expect(a.querySelector(".hero-step__r")?.textContent).toBe(nameForHref(href));
     }
 
-    const doors = screen.getByRole("region", { name: "Where to begin." });
-    for (const a of within(doors).getAllByRole("link")) expect(isRoute(a.getAttribute("href") ?? ""), a.getAttribute("href") ?? "").toBe(true);
-    for (const [name, href] of [[/^Bible/, "/explore/bible"], [/Essays/, "/writing"], [/Books/, "/books"]] as const) {
-      expect(within(doors).getByRole("link", { name }).getAttribute("href")).toBe(href);
-    }
-
-    const lead = START_WITH.find((s) => isPublicEssay(s));
-    expect(lead).toBeTruthy();
-    expect(document.querySelector(`a[href="/writing/${lead}"]`), lead).not.toBeNull();
-    for (const b of BOOK_SHELF) expect(document.querySelector(`main a[href="${b.href}"]`), b.href).not.toBeNull();
-    expect(screen.getByRole("link", { name: "Find help for what you are facing" }).getAttribute("href")).toBe("/help");
-    // The follow row (Substack, Facebook, RSS, every way to find James) stays on Home.
-    expect(document.querySelector("main .follow-row")).not.toBeNull();
+    // Five sections (redesign Round 2, 2026-12-09): the doors, the desk and Find James moved to their own pages.
+    expect(screen.queryByRole("region", { name: "Where to begin." })).toBeNull();
+    expect(screen.getByRole("region", { name: "Five levels, one road." })).toBeTruthy();
+    // Find Help stays one tap away in the header on every page.
+    expect(document.querySelector('header a[href="/help"]')).not.toBeNull();
   });
 
   it("mirrors the hero strings in the prerendered HTML", () => {

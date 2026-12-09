@@ -1,55 +1,42 @@
 /**
- * Home: the front door, drawn as a gallery.
+ * Home: the front door, five sections (redesign Round 2, 2026-12-09; James,
+ * 2026-12-07: "jumbled and wordy ... I like the video at the very top").
  *
- * The first screen is words first (James, 2026-12-01): his headline, the one
- * sentence that says what the site is for, and Find (one field: a passage or
- * a question), with the one-minute welcome film smaller beside them and Plate
- * I (the road) under the film. On a phone the film follows Find and the plate
- * steps aside. Then the three steps, tonight's family devotion and the roads
- * of /start. Then the eight disciplines as
- * picture cards with six more ways in beneath, the Bible films playing in
- * place, and the things a visitor can touch: a hard question asked straight,
- * the 66 books on one shelf, tonight at the table, and two thousand years of
- * church history on one line. Then the latest writing and the
- * books, and the ways to find James, with Find Help beside them. No
- * photograph of James here (his standing note); /about has it.
+ * 1. The welcome film first, on a black stage; then the need, the headline,
+ *    Find, the three steps as black cards with a film still each, tonight's
+ *    line (and Continue, when this device has something to pick up) and the
+ *    choices of /start.
+ * 2. The Bible films, playing in place.
+ * 3. The Academy: five levels, one road.
+ * 4. A hard question, asked straight.
+ * 5. Tonight at the table.
  *
- * Everything in the first screen is committed data (positioning.ts, the
- * Road plate), so the page paints without waiting on the API. The pictures
- * below it come from one lazy module (components/art/plates.tsx) into frames
- * that already hold their size, and each interactive piece is its own lazy
- * chunk (React.lazy) in a box that holds its height (home.css), so nothing
- * moves while they arrive and the entry script carries none of them.
- *
- * The hero's markup and classes (index.css, .home-hero*) are mirrored by the
- * static hero scripts/prerender-heads.mjs writes into "/", so the first paint
- * is the real hero and React's mount moves nothing.
+ * Everything that used to follow (the eight doors, the Bible shelf, the
+ * history strip, the latest writing and books, Find James) has its own page
+ * and stays in the menu and the footer. The hero's markup and classes are
+ * mirrored by the static hero scripts/prerender-heads.mjs writes into "/", so
+ * the first paint is the real hero and React's mount moves nothing; each
+ * interactive piece below is its own lazy chunk in a box that holds its
+ * height (home.css). No photograph of James here; /about has it.
  */
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { Link } from "wouter";
-import { ArrowRight, Globe, LifeBuoy, Mail, Mic, Smartphone, UserRound } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import Layout from "@/components/Layout";
-import FollowRow from "@/components/FollowRow";
-import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { SEOMeta, getOrganizationSchema, getWebSiteSchema } from "@/components/SEOMeta";
 import RoadPlate from "@/components/art/RoadPlate";
 import PlateFrame from "@/components/art/PlateFrame";
-import Plate, { type PlateName } from "@/components/art/Plate";
-import DoorCard from "@/components/art/DoorCard";
+import Plate from "@/components/art/Plate";
 import { useNear } from "@/components/art/useNear";
-import { BOOK_SHELF } from "@/lib/bookShelf";
-import { liveChannels } from "@/lib/channels";
-import { HOME_HEADLINE, HOME_LINE, HOME_WHO, HOME_LINKED_HREF, HOME_LINKED_WORD, META_DESCRIPTION } from "@/lib/positioning";
-import { START_WITH, isPublicEssay, overrideMeta, shelfEntry } from "@/lib/shelf";
+import { ACADEMY_LINE } from "@/lib/academy";
+import { HOME_HEADLINE, HOME_LINE, HOME_LINKED_HREF, HOME_LINKED_WORD, META_DESCRIPTION } from "@/lib/positioning";
 import { followHash } from "@/lib/followHash";
 import HomeFind from "./home/HomeFind";
 import TonightSlot, { readShellLines } from "./home/TonightSlot";
 import { ROAD_CHIPS } from "./home/roadChips";
-import HomeLatest from "./home/HomeLatest";
 import HomeIntro from "./home/HomeIntro";
 import HomeSteps from "./home/HomeSteps";
-import DisciplineCards from "./explore/DisciplineCards";
 import "./home/home.css";
 
 /*
@@ -97,10 +84,8 @@ function Tonight() {
 }
 
 /* The things to touch, each its own chunk. */
-const BibleShelf = lazy(() => import("./home/BibleShelf"));
 const QuestionPicker = lazy(() => import("./home/QuestionPicker"));
 const TonightTable = lazy(() => import("./home/TonightTable"));
-const HistoryStrip = lazy(() => import("./home/HistoryStrip"));
 const FilmReel = lazy(() => import("./preview/PreviewFilms"));
 
 /** A box that holds the piece's height (home.css) until the piece arrives. */
@@ -114,27 +99,7 @@ function Piece({ name, children }: { name: string; children: ReactNode }) {
   );
 }
 
-interface Door {
-  title: string;
-  href: string;
-  plate: PlateName;
-  note?: string;
-}
 
-/**
- * Beside the eight disciplines (pages/explore/DisciplineCards, James,
- * 2026-11-27: "this is how I want the homepage as well"), the six other ways
- * in, small. Start here, for every reader (the walk of 2026-11-23, finding
- * 24); Family; and the four the menu's other doors hold.
- */
-const MORE_DOORS: Door[] = [
-  { title: "Start here", href: "/start", plate: "tree", note: "Wherever you are" },
-  { title: "Family", href: "/family", plate: "house", note: "Tonight's devotion" },
-  { title: "Tools", href: "/tools", plate: "compass" },
-  { title: "Essays", href: "/writing", plate: "quill" },
-  { title: "Books", href: "/books", plate: "books" },
-  { title: "Find James", href: "/connect", plate: "letter" },
-];
 
 /**
  * "Start where you are": the choices of /start as one quiet row of chips
@@ -160,13 +125,6 @@ function RoadChips() {
   );
 }
 
-/** The first public essay the shelf says to start with, for the desk. */
-function leadEssay() {
-  const slug = START_WITH.find((s) => isPublicEssay(s));
-  if (!slug) return null;
-  const rewrite = overrideMeta(slug);
-  return { slug, title: rewrite?.title ?? shelfEntry(slug)?.title ?? slug };
-}
 
 function SectionHead({ eyebrow, title, link, id }: { eyebrow: string; title: string; link?: { href: string; label: string }; id: string }) {
   return (
@@ -186,17 +144,9 @@ function SectionHead({ eyebrow, title, link, id }: { eyebrow: string; title: str
   );
 }
 
-const WAYS = [
-  { href: "/contact", label: "Write to James", Icon: Mail },
-  { href: "/speaking", label: "Speaking", Icon: Mic },
-  { href: "/about", label: "About James", Icon: UserRound },
-];
 
-/** ENDS, as lib/channels.ts names and describes it. Absent when the channel is not live. */
-const ENDS = liveChannels().find((c) => c.id === "ends");
 
 export default function Home() {
-  const lead = leadEssay();
   // "believe" in the headline opens the page that explains it.
   // A dash keeps to the word before it, so no line of the headline opens on one.
   const [headBefore, headAfter = ""] = HOME_HEADLINE.replace(/ \u2014/g, "\u00A0\u2014").split(HOME_LINKED_WORD);
@@ -245,21 +195,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* EIGHT WAYS IN: the disciplines, each its own page (/explore/<discipline>), then six more. */}
-      <section className="home-sec home-sec--doors" aria-labelledby="home-doors-title">
-        <div className="home-wrap">
-          <SectionHead id="home-doors-title" eyebrow="Eight ways in" title="Where to begin." link={{ href: "/explore", label: "See everything on LiveWell" }} />
-          <DisciplineCards />
-          <ul className="home-doors-more">
-            {MORE_DOORS.map((d) => (
-              <li key={d.href}>
-                <DoorCard {...d} variant="row" />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* THE FILMS: one group at a time, playing in place. */}
       <section className="home-sec home-sec--dark" aria-labelledby="home-films-title">
         <div className="home-wrap">
@@ -267,6 +202,25 @@ export default function Home() {
           <Piece name="reel">
             <FilmReel start="story" />
           </Piece>
+        </div>
+      </section>
+
+      {/* THE ACADEMY: the road from first opening the Bible to explaining it (redesign, 2026-12-09). */}
+      <section className="home-sec home-sec--stage" aria-labelledby="home-academy-title">
+        <div className="home-wrap home-two">
+          <PlateFrame className="home-two__art">
+            <Plate name="lectern" />
+          </PlateFrame>
+          <div>
+            <p className="home-eyebrow">The Academy</p>
+            <h2 id="home-academy-title" className="home-h2">
+              Five levels, one road.
+            </h2>
+            <p className="home-p">{ACADEMY_LINE}</p>
+            <Link href="/academy" className="btn home-academy__go">
+              Open the Academy
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -288,21 +242,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* THE STUDY BIBLE: all 66 books on one shelf. */}
-      <section className="home-sec home-sec--dark" aria-labelledby="home-shelf-title">
-        <div className="home-wrap">
-          <SectionHead
-            id="home-shelf-title"
-            eyebrow="The Study Bible"
-            title="The whole Bible on one shelf."
-            link={{ href: "/study/bible", label: "Open the Study Bible" }}
-          />
-          <Piece name="shelf">
-            <BibleShelf />
-          </Piece>
-        </div>
-      </section>
-
       {/* TONIGHT AT THE TABLE */}
       <section className="home-sec home-sec--warm" aria-labelledby="home-table-title">
         <div className="home-wrap home-two home-two--flip">
@@ -318,121 +257,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CHURCH HISTORY: two thousand years on one line. */}
-      <section className="home-sec home-sec--dark" aria-labelledby="home-history-title">
-        <div className="home-wrap">
-          <SectionHead
-            id="home-history-title"
-            eyebrow="Church history"
-            title="Two thousand years on one line."
-            link={{ href: "/theology/history", label: "The whole course" }}
-          />
-          <Piece name="history">
-            <HistoryStrip />
-          </Piece>
-        </div>
-      </section>
-
-      {/* THE DESK: one essay to start with, the latest with dates, and the books. */}
-      <section className="home-sec" aria-labelledby="home-desk-title">
-        <div className="home-wrap">
-          <SectionHead
-            id="home-desk-title"
-            eyebrow="Essays and books"
-            title="From the desk."
-            link={{ href: "/writing", label: "All the essays" }}
-          />
-          <div className="home-desk">
-            {lead && (
-              <Link href={`/writing/${lead.slug}`} className="home-desk__lead">
-                <PlateFrame ratio="16 / 9">
-                  <Plate name="arch" decorative />
-                </PlateFrame>
-                <span className="home-eyebrow home-desk__kind">Start with this one</span>
-                <span className="home-desk__title">{lead.title}</span>
-              </Link>
-            )}
-            <div>
-              <h3 className="eyebrow home-h3">Latest writing</h3>
-              <HomeLatest />
-            </div>
-          </div>
-          <ul className="home-books">
-            {BOOK_SHELF.map((b) => (
-              <li key={b.slug}>
-                <Link href={b.href} className="home-book">
-                  <img src={b.thumb} alt={b.title} width={150} height={225} loading="lazy" decoding="async" className="home-book__cover" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* FIND JAMES, and help in a hard season. */}
-      <section className="home-sec home-sec--warm" aria-labelledby="home-james-title">
-        <div className="home-wrap home-james">
-          <PlateFrame className="home-james__art">
-            <Plate name="letter" />
-          </PlateFrame>
-          <div>
-            <p className="home-eyebrow">Find James</p>
-            <h2 id="home-james-title" className="home-h2">
-              Where he writes. How to reach him.
-            </h2>
-            {/* Who is writing, in James's own confirmed words (positioning.ts). */}
-            <p className="home-who">{HOME_WHO}</p>
-            <ul className="home-ways">
-              {WAYS.map(({ href, label, Icon }) => (
-                <li key={href}>
-                  <Link href={href} className="home-way">
-                    <Icon aria-hidden="true" size={22} strokeWidth={1.5} />
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            {/* Where else James writes: links only (lib/channels.ts). */}
-            <FollowRow style={{ marginTop: "var(--s-2)" }} />
-            {/* The one real signup (the footer's form), where a reader has just met James. */}
-            <div className="home-signup">
-              <p className="home-signup__label">Essays by email (Substack)</p>
-              <NewsletterSignup variant="minimal" source="home-find-james" />
-            </div>
-            <p className="home-helpbar">
-              <LifeBuoy aria-hidden="true" size={22} strokeWidth={1.5} />
-              <span>
-                In a hard season?{" "}
-                <Link href="/help" className="home-helpbar__link">
-                  Find help for what you are facing
-                </Link>
-              </span>
-            </p>
-            {/* The mission work, linked home page only: LiveWell sends no one to give (lib/channels.ts). */}
-            {ENDS && (
-              <p className="home-appline home-endsline">
-                <Globe aria-hidden="true" size={20} strokeWidth={1.75} />
-                <span>
-                  <a href={ENDS.url} target="_blank" rel="noopener noreferrer" className="home-helpbar__link">
-                    {ENDS.label}
-                  </a>
-                  . {ENDS.blurb}
-                </span>
-              </p>
-            )}
-            {/* One quiet line: LiveWell from an icon (/app). */}
-            <p className="home-appline">
-              <Smartphone aria-hidden="true" size={20} strokeWidth={1.75} />
-              <span>
-                Reading on a phone?{" "}
-                <Link href="/app" className="home-helpbar__link">
-                  Put LiveWell on your phone or computer
-                </Link>
-              </span>
-            </p>
-          </div>
-        </div>
-      </section>
     </Layout>
   );
 }

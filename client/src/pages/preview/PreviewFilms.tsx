@@ -15,6 +15,7 @@ import { ArrowRight, Play, X } from "lucide-react";
 import { fetchExplorerIndex, fetchFilm, filmHref, type Film, type FilmSummary } from "@/lib/explorer";
 import { useLoad } from "../study-bible/shared";
 import { FilmMark } from "../explorer/Watch";
+import "./preview.css";
 
 const FilmPlayer = lazy(() => import("../explorer/films/FilmPlayer"));
 

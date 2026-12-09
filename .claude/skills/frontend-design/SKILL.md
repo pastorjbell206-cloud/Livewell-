@@ -5,16 +5,18 @@ license: Complete terms in LICENSE.txt
 ---
 
 > **LiveWell note (modified from Anthropic's frontend-design skill, Apache 2.0; see LICENSE.txt).**
-> On this site the brief is already fixed: the palette, typography, and voice
-> contract in `CLAUDE.md` (cream `#F5F0E6` page, black sections, mustard
-> accent under 8% of a viewport, Cormorant Garamond display, Inter body,
-> uppercase mustard eyebrow labels) and the tokens in `client/src/index.css`.
-> Those are deliberate brand choices, not generic defaults, so where the
-> guidance below calls a cream background, a serif display, or caps labels a
-> "tell", the brand wins. Use this skill for everything the brand leaves open:
-> layout, hierarchy, the one memorable element per page, motion restraint,
-> accessibility floor, and interface copy. Never hardcode hex in components;
-> reference the `:root` tokens.
+> On this site the brief is already fixed: the black-and-gold palette chosen by
+> James on 2026-12-09 (cream page for reading, black stages for page tops and
+> feature cards, gold as the light, no other hue), Cormorant Garamond display
+> at weight 600, Inter body, and the voice contract, all in `CLAUDE.md`, with
+> the tokens in `client/src/index.css` and the rules in
+> `client/src/styles/black-and-gold.css`. Those are deliberate brand choices,
+> not generic defaults, so where the guidance below calls a cream background,
+> a serif display or a dark stage with one accent a "tell", the brand wins.
+> Use this skill for everything the brand leaves open: layout, hierarchy, the
+> one memorable element per page, motion restraint, accessibility floor, and
+> interface copy. Never hardcode hex in components; reference the `:root`
+> tokens.
 
 # Frontend Design
 

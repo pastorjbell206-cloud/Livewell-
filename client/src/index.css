@@ -146,7 +146,7 @@
   --w-read:38.5rem;
 
   /*  Shape  */
-  --radius-sm:2px;--radius-md:2px;--radius-pill:999px;
+  --radius-sm:12px;--radius-md:16px; /* softened for black and gold, 2026-12-09 */--radius-pill:999px;
 
   /*  Shadow (hairlines beat shadows - shadow only on hover/float)  */
   --shadow-card:0 2px 8px rgba(20,17,12,0.06);
@@ -166,8 +166,24 @@
 
   /*  Container  */
   --w-prose:680px;--w-content:880px;--w-default:1180px;--w-wide:1440px;
+
+  /*  Black and gold (James, 2026-12-09; styles/black-and-gold.css). Only cream,
+      black and gold: the stage is the black of page tops, step cards and the
+      film; gold is the light (play, progress, the main button on black). */
+  --stage:#16140F;--stage-2:#22201A;--stage-deep:#0E0D0A;--stage-ink:#F5F0E6;--stage-muted:#C9C1B0;
+  --light:#E3B23C;--on-light:#14110C;--page-ink:#14110C;--focus:#B08A12;
+  --lw-r:16px;--lw-r-sm:12px;--lw-btn-r:999px;--lw-head-w:600;--lw-shadow:0 10px 30px rgba(20,17,12,.14);
+  --film-stage:radial-gradient(110% 85% at 50% 38%,#2A251A 0%,#16140F 62%,#0E0D0A 100%);--film-stage-solid:#0E0D0A;--film-ink:#F5F0E6;--film-ink-muted:#C9C1B0;--play-bg:#E3B23C;--play-ink:#14110C;
+  --art-filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(1.4);--art-blend:screen;
+  --step-card-bg:#16140F;--step-card-ink:#F5F0E6;--step-card-muted:#C9C1B0;--step-title:#F5F0E6;
+  --step-art-bg:#0E0D0A;--step-art-filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(1.3);--step-art-blend:screen;
+  --head-bg:#16140F;--head-ink:#F5F0E6;--head-muted:#C9C1B0;--head-kicker:#E3B23C;--head-art-bg:#0E0D0A;--head-art-filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(1.3);--head-art-blend:screen;
+  --head-calm:#2A2A2A;
+  --map-bg:#16140F;--map-ink:#F5F0E6;--map-muted:#C9C1B0;--map-btn:#E3B23C;--map-btn-ink:#14110C;--ring-track:#2E2A22;--ring-fill:#E3B23C;--level-bg:#22201A;--level-ink:#F5F0E6;
 }
 html.dark{
+  /* Black and gold in a dark room. */
+  --page-ink:#F4F1EA;--level-bg:#22201A;
   /* Surface */
   --charcoal:#0F0F0F;--charcoal-deep:#070707;--charcoal-soft:#1A1A1A;
   --bone:#14110C;--bone-warm:#1A1608;--bone-muted:#2A2418;

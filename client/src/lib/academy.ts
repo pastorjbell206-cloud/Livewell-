@@ -74,6 +74,9 @@ export const fetchPrograms = () =>
   fetchJson<Programs>("/academy/programs.json", isPrograms);
 
 export const ACADEMY_PATH = "/academy";
+/** The Academy's own line (its page top, and the homepage's Academy section). */
+export const ACADEMY_LINE =
+  "From first opening the Bible to understanding it whole, knowing what we believe and why, and being able to explain it to others. Free, at your own pace, a session of about ten minutes at a time.";
 export const LEARNED_PATH = "/academy/learned";
 export const programHref = (slug: string) => `/academy/${slug}`;
 export const certificateHref = (
