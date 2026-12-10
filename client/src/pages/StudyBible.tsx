@@ -70,6 +70,7 @@ import { Credits, Gloss, useLoad } from "@/pages/study-bible/shared";
 import { ChapterHead, ChapterNotesBody, OutlinePanel, useStoryPlace } from "@/pages/study-bible/ChapterNotes";
 import { VerseEntry } from "@/pages/study-bible/VerseNotes";
 import { GoToPassage } from "@/pages/study-bible/GoToPassage";
+import ChapterPicker from "@/pages/study-bible/ChapterPicker";
 import { SCRIPTURE_BOOKS } from "@/lib/scripture-ref";
 import { LATER_LINE_STYLE, laterMarks, laterPassageOf, type LaterMarks } from "@/lib/later-passages";
 import { TextSize, useTextSize } from "@/components/TextSize";
@@ -467,6 +468,7 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
               <h1 style={{ fontFamily: "var(--F)", fontSize: "var(--fs-h1)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1.05, color: "var(--ink)", margin: 0 }}>
                 <Link href={`/study/bible/${book.slug}`} style={{ color: "inherit", textDecoration: "none", backgroundImage: "none" }}>{chapterBookName(book)}</Link> {chapter}
               </h1>
+              <ChapterPicker books={books} book={book} chapter={chapter} />
             </div>
             <nav aria-label="Chapters" style={{ display: "inline-flex", flex: "0 0 auto", gap: "6px" }}>
               {prev ? <NavBtn href={chapterHref(prev.slug, prev.ch)} label="Previous chapter"><ChevronLeft size={18} /></NavBtn> : null}

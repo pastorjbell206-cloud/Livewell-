@@ -60,7 +60,8 @@ export default function Academy() {
 
         <section className="tk-sec" aria-labelledby="ac-how">
           <div className="tk-in">
-            {next && <ContinueLine next={next} />}
+            {/* The map carries the next session once the programs have loaded. */}
+            {next && !data && <ContinueLine next={next} />}
             <h2 id="ac-how" className="sr-only">
               How the Academy works
             </h2>

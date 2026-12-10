@@ -22,10 +22,10 @@ export default function PathCard({ invite = false }: { invite?: boolean }) {
             Your path
           </h2>
           <p className="lw-path__count">Pick the road that sounds like you, and your place on it shows here.</p>
-          <Link href="/start" className="btn lw-path__go">
-            Start here
-          </Link>
         </div>
+        <Link href="/start" className="btn lw-path__go">
+          Start here
+        </Link>
       </section>
     );
   }
@@ -41,12 +41,12 @@ export default function PathCard({ invite = false }: { invite?: boolean }) {
         <p className="lw-path__count">
           {path.done === path.total ? `All ${path.total} ${unit} done` : `${path.done} of ${path.total} ${unit} done`}
         </p>
-        {path.next && (
-          <Link href={path.next.href} className="btn lw-path__go">
-            {path.next.label}
-          </Link>
-        )}
       </div>
+      {path.next && (
+        <Link href={path.next.href} className="btn lw-path__go">
+          {path.next.label}
+        </Link>
+      )}
     </section>
   );
 }

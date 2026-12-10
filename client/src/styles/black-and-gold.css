@@ -70,7 +70,9 @@ html:root .hero-step__l{display:block;margin-top:4px;font-family:var(--U);font-s
 @keyframes lw-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* Page tops: the area's colour, so a reader always knows which part they are in. */
-html:root .pg-head{background:var(--head-bg);color:var(--head-ink)}
+html:root .pg-head{background:var(--head-bg);color:var(--head-ink);--ink:var(--head-ink);--ink-muted:var(--head-muted);--mustard-text:var(--head-kicker)}
+/* Fields and cards set inside a page top keep the page's own ink. */
+html:root .pg-head :is(input,textarea,select,.ed-card){--ink:var(--page-ink);--ink-muted:var(--page-muted);--mustard-text:var(--mustard-deep)}
 html:root .pg-head__inner{border-bottom:0}
 html:root .pg-head .eyebrow,html:root .pg-head__eyebrow{color:var(--head-kicker)}
 html:root .pg-head .eyebrow::before{background:var(--head-kicker)}
@@ -107,6 +109,9 @@ html:root .ac-map__badge{position:relative;display:inline-grid;place-items:cente
 html:root .ac-map__badge .ac-ring{position:absolute;inset:0}
 html:root .ac-map__n{font-family:var(--U);font-size:18px;font-weight:600;color:var(--level-ink)}
 html:root .ac-map__name{font-family:var(--U);font-size:14px;font-weight:600;line-height:1.35}
+html:root .ac-map__text{display:flex;flex-direction:column;gap:2px;min-width:0}
+html:root .ac-map__meta{font-family:var(--U);font-size:13px;font-weight:400;line-height:1.35;color:var(--map-muted);font-variant-numeric:lining-nums}
+html:root .ac-map__levels li.is-done .ac-map__meta{color:inherit}
 html:root .ac-map__levels li.is-done .ac-map__level{background:var(--lv);color:var(--on-fill)}
 html:root .ac-map__levels li.is-done .ac-map__n{color:var(--on-fill)}
 @media (max-width:760px){
@@ -126,7 +131,7 @@ html:root .hero-step__r{color:var(--light)}
 /* Page tops: black stage, a thin gold line beneath, big heavy title. */
 html:root .pg-head,html:root .sb-head{box-shadow:inset 0 -3px 0 var(--light)}
 html:root .pg-head__title{font-size:clamp(2.4rem,1.6rem + 3vw,4rem);line-height:1.02}
-html:root .pg-head .btn{background:var(--light);border-color:var(--light);color:var(--on-light)}
+html:root .pg-head .btn{background:var(--light);border-color:var(--light);color:var(--on-light);--ink:var(--on-light);--ink-muted:var(--on-light)}
 html:root .pg-head a{color:inherit}
 html:root .sb-head{--ink:var(--stage-ink)}
 /* Buttons on cream: black pills, gold underline kept. */
@@ -158,23 +163,24 @@ html:root .home-p{font-family:var(--B);font-size:var(--fs-lede);line-height:1.6;
 html:root .home-academy__go{background:var(--light);border-color:var(--light);border-bottom-color:var(--light);color:var(--on-light)}
 
 /* Your path (components/PathCard): the stage, a gold ring, one gold button. */
-.lw-path{display:flex;align-items:center;gap:var(--s-3);max-width:var(--w-default);margin:0 auto var(--s-3);padding:var(--s-3);border-radius:var(--lw-r);background:var(--stage);color:var(--stage-ink);box-shadow:var(--lw-shadow);text-align:left}
+.lw-path{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3);max-width:var(--w-default);margin:0 auto var(--s-3);padding:var(--s-3);border-radius:var(--lw-r);background:var(--stage);color:var(--stage-ink);box-shadow:var(--lw-shadow);text-align:left}
 .lw-path .ac-ring{flex:none}
 .lw-path .ac-ring__track{stroke:var(--ring-track)}
 .lw-path .ac-ring__fill{stroke:var(--light)}
-.lw-path__body{min-width:0}
+.lw-path__body{flex:1 1 220px;min-width:0}
+.lw-path__go{flex:none}
 .lw-path__kicker{margin:0;font-family:var(--U);font-size:13px;font-weight:600;color:var(--light)}
 .lw-path__title{margin:2px 0 0;font-family:var(--F);font-weight:var(--lw-head-w);font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.1;color:var(--stage-ink)}
 .lw-path__title a{color:inherit;text-decoration:none}
-.lw-path__count{margin:6px 0 12px;font-family:var(--U);font-size:15px;color:var(--stage-muted)}
+.lw-path__count{margin:6px 0 0;font-family:var(--U);font-size:15px;color:var(--stage-muted)}
 html:root .lw-path__go{white-space:nowrap;background:var(--light);border-color:var(--light);border-bottom-color:var(--light);color:var(--on-light)}
 
 /* My Library: small, kind counts of what is finished. */
-.lw-counts{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:var(--w-default);margin:0 auto var(--s-4);padding:0}
+.lw-counts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:var(--w-default);margin:0 auto var(--s-4);padding:0}
 .lw-counts li{padding:var(--s-2);border-radius:var(--lw-r-sm);background:var(--card);box-shadow:0 2px 14px rgba(20,17,12,.07)}
 .lw-counts__n{display:block;font-family:var(--U);font-weight:600;font-size:2rem;line-height:1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
 .lw-counts__label{display:block;margin-top:6px;font-family:var(--U);font-size:14px;color:var(--ink-muted)}
-@media (max-width:760px){.lw-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.lw-path{align-items:flex-start}}
+@media (max-width:760px){.lw-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.lw-path{align-items:center}.lw-path .ac-ring{width:64px;height:64px}.lw-path__body{flex-basis:0}html:root .lw-path__go{flex:1 0 100%;justify-content:center;text-align:center}}
 
 /* /start: the choices as big tiles, each a card that lifts; the one picked is ringed in gold. */
 html:root .st-card{padding:12px;border-radius:var(--lw-r);background:var(--card);box-shadow:0 2px 14px rgba(20,17,12,.08);transition:transform .2s var(--motion-ease),box-shadow .2s var(--motion-ease)}
@@ -190,3 +196,8 @@ html:root .st-card__name{font-weight:600}
   html:root .st-card__name{font-size:1.25rem}
   html:root .st-card__text{margin-top:10px}
 }
+
+/* The Study Bible's Go button inside a black page top: gold, so it shows. */
+html:root .pg-head .home-btn{background:var(--light);color:var(--on-light);border-bottom-color:var(--light)}
+html:root .pg-head .gtp-go{background:var(--light)!important;color:var(--on-light)!important}
+@media (max-width:760px){html:root .ac-map__go{display:flex;width:100%;justify-content:center;text-align:center;line-height:1.3;padding-top:12px;padding-bottom:12px;height:auto}}

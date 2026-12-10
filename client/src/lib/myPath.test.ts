@@ -41,9 +41,15 @@ describe("what you have finished", () => {
   beforeEach(() => window.localStorage.clear());
 
   it("adds up sessions, finished tracks and ticked steps, and never invents any", () => {
-    expect(myCounts(NO_PROGRESS, NO_TRACKS)).toEqual({ sessions: 0, tracksFinished: 0, steps: 0, essays: 0 });
+    expect(myCounts(NO_PROGRESS, NO_TRACKS)).toEqual({ sessions: 0, tracksFinished: 0, steps: 0, essays: 0, chapters: 0, verses: 0 });
     const tracks: TracksProgress = { v: 1, tracks: { ...track("a", 2, [1, 2]).tracks, ...track("b", 5, [1]).tracks } };
     const road: RoadProgress = { v: 1, road: "new", done: { new: ["/x", "/y"] } };
     expect(myCounts(road, tracks)).toMatchObject({ sessions: 3, tracksFinished: 1, steps: 2 });
+  });
+
+  it("counts chapters marked read and verses being learned, from their own keys", () => {
+    window.localStorage.setItem("livewell-progress-bible", JSON.stringify(["john/1", "john/3", "john/3"]));
+    window.localStorage.setItem("livewell-progress-scripture-memory-v2", JSON.stringify({ v: 2, verses: { "JHN 3:16": {}, "PSA 23:1": {} }, at: null }));
+    expect(myCounts(NO_PROGRESS, NO_TRACKS)).toMatchObject({ chapters: 2, verses: 2 });
   });
 });

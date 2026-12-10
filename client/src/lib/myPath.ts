@@ -8,6 +8,7 @@
 import { nextStep, readRoadProgress, roadById, type RoadProgress } from "./startRoads";
 import { nextSession, readTracks, sessionHref, trackHref, trackToContinue, type TracksProgress } from "./tracks";
 import { getReadEssays } from "./readProgress";
+import { isArrayOf, readStoredJSON } from "./storage";
 
 export interface MyPath {
   /** The road's own title ("If you're skeptical"), or the track's. */
@@ -67,7 +68,15 @@ export interface MyCounts {
   tracksFinished: number;
   steps: number;
   essays: number;
+  /** Study Bible chapters marked read (key livewell-progress-bible, lib/bible-notes). */
+  chapters: number;
+  /** Verses being learned in Memorize Scripture (key livewell-progress-scripture-memory-v2). */
+  verses: number;
 }
+
+const isString = (x: unknown): x is string => typeof x === "string";
+const hasVerses = (x: unknown): x is { verses: Record<string, unknown> } =>
+  !!x && typeof x === "object" && !!(x as { verses?: unknown }).verses && typeof (x as { verses?: unknown }).verses === "object";
 
 /** Small, kind counts of what this device has finished. No streaks, nothing that resets. */
 export function myCounts(road: RoadProgress = readRoadProgress(), tracks: TracksProgress = readTracks()): MyCounts {
@@ -77,5 +86,8 @@ export function myCounts(road: RoadProgress = readRoadProgress(), tracks: Tracks
     tracksFinished: entries.filter((e) => e.total > 0 && e.done.length >= e.total).length,
     steps: Object.values(road.done).reduce((n, d) => n + d.length, 0),
     essays: getReadEssays().size,
+    // Read by key here rather than through their libraries, so Home's card stays small.
+    chapters: new Set(readStoredJSON<string[]>("livewell-progress-bible", isArrayOf(isString), [])).size,
+    verses: Object.keys(readStoredJSON<{ verses: Record<string, unknown> } | null>("livewell-progress-scripture-memory-v2", (x): x is { verses: Record<string, unknown> } | null => x === null || hasVerses(x), null)?.verses ?? {}).length,
   };
 }

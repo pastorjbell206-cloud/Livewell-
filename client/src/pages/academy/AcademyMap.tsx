@@ -6,8 +6,8 @@
  */
 import { Link } from "wouter";
 import ProgressRing from "@/components/ProgressRing";
-import { programProgress, roadAsProgram, levelAnchor, type Program } from "@/lib/academy";
-import type { TracksProgress } from "@/lib/tracks";
+import { hoursLabel, programMinutes, programProgress, roadAsProgram, levelAnchor, type Program } from "@/lib/academy";
+import { trackToContinue, type TracksProgress } from "@/lib/tracks";
 import { programResume, type AcademyData } from "./parts";
 
 
@@ -17,7 +17,9 @@ export default function AcademyMap({ data, progress }: { data: AcademyData; prog
   const road = programProgress(roadAsProgram(all), data.briefs, progress);
   const roadPrograms = all.filter((p) => !p.beside).sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
   const nextProgram = roadPrograms.find((p) => !programProgress(p, data.briefs, progress).complete) ?? roadPrograms[0];
-  const resume = nextProgram ? programResume(nextProgram, data, progress) : null;
+  // The track the reader last touched leads; with none, the road's first unfinished program.
+  const last = trackToContinue(progress);
+  const resume = last ? { href: last.href, label: `Continue: ${last.title}, session ${last.n}` } : nextProgram ? programResume(nextProgram, data, progress) : null;
   const pct = road.total ? Math.round((road.done / road.total) * 100) : 0;
 
   return (
@@ -45,6 +47,7 @@ export default function AcademyMap({ data, progress }: { data: AcademyData; prog
             const prs = ps.map((p) => programProgress(p, data.briefs, progress));
             const done = prs.reduce((n, x) => n + x.done, 0);
             const total = prs.reduce((n, x) => n + x.total, 0);
+            const minutes = ps.reduce((m, p) => m + programMinutes(p, data.briefs), 0);
             return (
               <li key={l.n} data-level={l.n} className={total && done >= total ? "is-done" : done ? "is-going" : ""}>
                 <a href={`#${levelAnchor(l.n)}`} className="ac-map__level">
@@ -54,7 +57,13 @@ export default function AcademyMap({ data, progress }: { data: AcademyData; prog
                       {l.n}
                     </span>
                   </span>
-                  <span className="ac-map__name">{l.title}</span>
+                  <span className="ac-map__text">
+                    <span className="ac-map__name">{l.title}</span>
+                    <span className="ac-map__meta">
+                      {total && done >= total ? `All ${total} sessions done` : done ? `${done} of ${total} sessions done` : `${total} sessions`}
+                      {minutes ? `, ${hoursLabel(minutes).toLowerCase()}` : ""}
+                    </span>
+                  </span>
                 </a>
               </li>
             );

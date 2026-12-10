@@ -29,7 +29,7 @@ import { removeFromLibrary, useLibrary, type LibraryItem } from "@/lib/library";
 import { collectProgress, recentEssays, savedSnippetCount, type ProgressRow } from "@/lib/myProgress";
 import { isPublicEssay } from "@/lib/shelf";
 import PathCard from "@/components/PathCard";
-import { myCounts, type MyCounts } from "@/lib/myPath";
+import { myCounts, myPath, type MyCounts } from "@/lib/myPath";
 
 const wrap: React.CSSProperties = { maxWidth: "var(--w-default)", margin: "0 auto" };
 const h2: React.CSSProperties = { fontFamily: "var(--F)", fontSize: "clamp(26px, 3.6vw, 36px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1.12, color: "var(--ink)", margin: "0 0 var(--s-3)" };
@@ -69,13 +69,16 @@ function isLiveSaved(item: LibraryItem): boolean {
 function Counts() {
   const [c] = useState<MyCounts | null>(() => (typeof window === "undefined" ? null : myCounts()));
   if (!c) return null;
-  const tiles: [number, string][] = [
+  // Only what has been done shows: no row of zeros, nothing that resets.
+  const tiles = ([
     [c.sessions, c.sessions === 1 ? "Session finished" : "Sessions finished"],
     [c.tracksFinished, c.tracksFinished === 1 ? "Track finished" : "Tracks finished"],
+    [c.chapters, c.chapters === 1 ? "Bible chapter marked read" : "Bible chapters marked read"],
+    [c.verses, c.verses === 1 ? "Verse you're learning" : "Verses you're learning"],
     [c.steps, c.steps === 1 ? "Step ticked on Start here" : "Steps ticked on Start here"],
     [c.essays, c.essays === 1 ? "Essay read to the end" : "Essays read to the end"],
-  ];
-  if (tiles.every(([n]) => n === 0)) return null;
+  ] as [number, string][]).filter(([n]) => n > 0);
+  if (!tiles.length) return null;
   return (
     <ul className="lw-counts" aria-label="What you have finished">
       {tiles.map(([n, label]) => (
@@ -93,7 +96,11 @@ export default function MyLibrary() {
   const [planTitles, setPlanTitles] = useState<Record<string, string>>({});
   // Read from this browser as the page renders; plan titles arrive later and
   // only rename the rows they belong to.
-  const progress = useMemo<ProgressRow[]>(() => collectProgress(planTitles), [planTitles]);
+  // The track "Your path" already offers is not listed a second time under it.
+  const progress = useMemo<ProgressRow[]>(() => {
+    const pathNext = typeof window === "undefined" ? undefined : myPath()?.next?.href;
+    return collectProgress(planTitles).filter((r) => !(r.kind === "Track" && r.href === pathNext));
+  }, [planTitles]);
   const [recent] = useState(() => recentEssays());
   const [snippets] = useState(() => savedSnippetCount());
   const [removeFailed, setRemoveFailed] = useState(false);
