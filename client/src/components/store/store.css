@@ -1,0 +1,25 @@
+/* The store (components/store/*, pages/Store.tsx, pages/StoreThanks.tsx). Tokens only; black and gold. */
+.store-buy-wrap{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.store-buy{gap:10px}
+.store-buy[disabled]{opacity:.7;cursor:progress}
+.store-buy-error{margin:0;font-family:var(--U);font-size:14px;line-height:1.5;color:var(--page-ink)}
+
+.store-facts{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-family:var(--U);font-size:14px;line-height:1.5;color:var(--ink-muted)}
+.store-facts__price{font-size:20px;font-weight:600;color:var(--ink)}
+.store-facts__print{font-weight:500;color:var(--ink)}
+.store-facts--on-dark{color:var(--stage-muted)}
+.store-facts--on-dark .store-facts__price,.store-facts--on-dark .store-facts__print{color:var(--stage-ink)}
+
+.store-group{margin:0 0 var(--s-6)}
+.store-group:last-child{margin-bottom:0}
+.store-group__head{margin:0 0 var(--s-3)}
+.store-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s-3);margin:0;padding:0;list-style:none}
+.store-help li{padding:var(--s-3);background:var(--card);border-radius:var(--radius-md);box-shadow:var(--shadow-card)}
+.store-help h3{margin:0 0 6px;font-family:var(--F);font-size:21px;font-weight:500;color:var(--ink)}
+.store-help p{margin:0;font-family:var(--U);font-size:15px;line-height:1.6;color:var(--ink-muted)}
+
+.store-thanks{max-width:640px;margin:0 auto;padding:var(--s-4);background:var(--card);border-radius:var(--radius-md);box-shadow:var(--shadow-card)}
+.store-thanks h2{margin:0 0 10px;font-family:var(--F);font-size:30px;font-weight:500;line-height:1.15;color:var(--ink)}
+.store-thanks p{margin:0 0 14px;font-family:var(--U);font-size:16px;line-height:1.65;color:var(--ink)}
+.store-thanks .ebook-actions{margin:var(--s-3) 0}
+.store-thanks__note{font-size:14px;color:var(--ink-muted)}

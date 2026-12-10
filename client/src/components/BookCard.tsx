@@ -10,6 +10,8 @@ import { FreeEbookButtons, formerlyLine } from "@/components/FreeEbookButtons";
 import { useGivingOpen } from "@/lib/downloadGift";
 import { formatLine, type ShelfItem } from "@/lib/shelfItems";
 import { asksForGift, formatUsd, suggestedCents } from "@shared/downloads";
+import { productForFile } from "@shared/store";
+import OfferFacts from "@/components/store/OfferFacts";
 import "./bookshelf.css";
 
 export function SuggestedGift({ id, className = "bk-gift" }: { id: string; className?: string }) {
@@ -37,6 +39,8 @@ export default function BookCard({
   moreLabel?: string;
 }) {
   const H = `h${headingLevel}` as "h2" | "h3" | "h4";
+  // In the store (James, 2026-12-09): the price and what the buyer gets, then the buy button.
+  const product = productForFile(item.pdf);
   const cover = <img className="bk-cover" src={item.cover.src} alt={item.cover.alt} width={item.cover.width} height={item.cover.height} loading={eager ? "eager" : "lazy"} decoding="async" />;
   return (
     <article className="ed-card bk-card" aria-labelledby={`bk-${item.folder}`}>
@@ -55,8 +59,8 @@ export default function BookCard({
         <p className="bk-sub">{item.subtitle}</p>
         <p className="bk-line">{line ?? item.line}</p>
         {item.formerly && <p className="bk-meta">{formerlyLine(item.formerly)}</p>}
-        <p className="bk-meta">{formatLine(item)}</p>
-        <SuggestedGift id={item.id} />
+        {product ? <OfferFacts product={product} /> : <p className="bk-meta">{formatLine(item)}</p>}
+        {!product && <SuggestedGift id={item.id} />}
         <FreeEbookButtons title={item.title} pdf={item.pdf} epub={item.epub} size="sm" />
         {moreLabel && item.page && (
           <p className="bk-more">

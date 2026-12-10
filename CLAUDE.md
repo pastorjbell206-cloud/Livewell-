@@ -391,7 +391,8 @@ Not warm in the coffee-shop sense. Not dark in the luxury-brand sense. The feeli
 ## Strategic Reminders
 
 - The Pastors Connection Network stays outside this site (James, 2026-11-17): no link to it, no ask to support it, no redirect that leaves for it. Pastors are still readers here (`/help/pastors`).
-- No membership fee (James, 2026-11-17). No one is charged or blocked: every ebook, the three shelf books included, is a plain download listed in `client/src/data/ebooks.ts` and shown on `/downloads`. The ebooks and the printables are how the work is supported (James, 2026-11-22): each download carries a suggested gift the reader can change or skip ("Download without giving"), on everything downloadable except the Find Help printables and the care plans. The amounts are one data file, `shared/downloads.ts`; it sits behind the giving switch, which James opened on 2026-11-25; with the switch off every download is the plain free link it was. Say "Suggested gift", never "price"; never call a download free beside the ask. The seven whose files name the Pastors Connection Network wait in `content/held-downloads/` for his corrected files. The sixteen older titles he took down to rewrite in his own hand stay there too, off the site and unlisted (James, 2026-11-18: "Keep them off for now").
+- **The store (James, 2026-12-09, replacing the free ebooks below): every listed ebook and booklet is sold, "Paid: buy, then download".** One list, `shared/store.ts`, reads the products from `data/ebooks.ts` and `data/booklets.ts` and prices them at the amounts already on the ladder in `shared/downloads.ts`. The files live in `content/store-files/` (never public; `/ebook/*` redirects to `/store`) and reach a buyer through `/api/download` after Stripe says the session is paid. Every card and book page says the price and "Ebook (EPUB and PDF), delivered instantly", plus "Paperback coming soon" for Love Your Country, Worship Your King. `/store` holds them all; `/store/thanks` gives both files. The printables below keep their suggested gift. What follows in this bullet is the earlier rule, kept for the printables.
+- No membership fee (James, 2026-11-17). Until 2026-12-09 no one was charged or blocked: every ebook, the three shelf books included, was a plain download listed in `client/src/data/ebooks.ts` and shown on `/downloads`. The ebooks and the printables are how the work is supported (James, 2026-11-22): each download carries a suggested gift the reader can change or skip ("Download without giving"), on everything downloadable except the Find Help printables and the care plans. The amounts are one data file, `shared/downloads.ts`; it sits behind the giving switch, which James opened on 2026-11-25; with the switch off every download is the plain free link it was. Say "Suggested gift", never "price"; never call a download free beside the ask. The seven whose files name the Pastors Connection Network wait in `content/held-downloads/` for his corrected files. The sixteen older titles he took down to rewrite in his own hand stay there too, off the site and unlisted (James, 2026-11-18: "Keep them off for now").
 - The homepage is strong; inner pages need the same design system applied.
 - Facebook following (facebook.com/james.bell.609252) is the existing audience. Substack is the newsletter channel, and is called Substack by name. Both are linked from `/connect`, never imported or embedded; the one list of outside channels is `client/src/lib/channels.ts`.
 - Contact forms save to `contact_messages` for James to read; nothing is emailed until a mail sender exists.
@@ -799,9 +800,10 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   `docs/work/elite/bookshelf.md` has the ladder, the wording and the steps.
 - **Support this work, opened 2026-11-25 (James: the Stripe key is set;
   gifts still come to him personally, and all beyond what LiveWell costs to
-  run goes to planting churches around the world through the Ends Initiative
-  and Gather Church; that sentence is `recipientLine` in `giving.json` and
-  is the only place the two names are written). Built 2026-11-21 (James: "let's do the
+  run goes to planting churches around the world through the Ends Initiative;
+  that sentence is `recipientLine` in `giving.json` and is the only place
+  the name is written. "And Gather Church" was dropped on 2026-12-09 at his
+  word). Built 2026-11-21 (James: "let's do the
   Bible Project way"; "gifts go to keep the work going"; "gifts go to me
   personally")**: `/support` takes a one-time or monthly gift through Stripe
   Checkout (`giving.status`, `giving.createCheckout` in both runtimes; one
@@ -810,6 +812,21 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   noindex, until `STRIPE_SECRET_KEY` is set in Vercel; then one switch opens
   it, `open` in `client/src/lib/giving.json`, followed by
   `pnpm run search:index`. `docs/work/elite/giving.md` has the steps.
+- **The store, and the book's current title (James, 2026-12-09)**: asked
+  to choose, he picked "Love Your Country (Recommended)": When God Bless
+  America Replaces Thy Kingdom Come, renamed A Higher Allegiance on
+  2026-11-22, is sold as **Love Your Country, Worship Your King:
+  Christian Patriotism Without Political Idolatry**
+  (`/books/love-your-country-worship-your-king`; both earlier addresses
+  301 there), the title of the KDP edition. Its files are that edition:
+  the KDP interior PDF and an EPUB built from the same text by the
+  launch package's own builder (outside this repo, in his
+  10-Books folder, `11-SITE-EDITION-2026-12-09`); the A Higher
+  Allegiance files are gone. Its page shows no earlier name. He also
+  picked "Paid: buy, then download" (see Strategic Reminders, "The
+  store") and "Drop Gather, add monthly": the giving line no longer
+  names Gather Church; one-time and monthly gifts stay on `/support`,
+  and `/give` goes there.
 - **Two books renamed (James, 2026-11-22)**: The Monster in the Mirror is
   **Blind Spots** (`/books/blind-spots`); When God Bless America Replaces
   Thy Kingdom Come is **A Higher Allegiance**, subtitle "Reclaiming Jesus

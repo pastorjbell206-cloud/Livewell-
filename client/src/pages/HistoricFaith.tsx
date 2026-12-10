@@ -29,10 +29,10 @@ const LENSES: Item[] = [
     href: "/books/blind-spots",
   },
   {
-    title: "A Higher Allegiance",
+    title: "Love Your Country, Worship Your King",
     blurb:
       "How patriotism became a practical savior. Civil religion is idolatry with a flag for a shroud, and America is not Israel.",
-    href: "/books/a-higher-allegiance",
+    href: "/books/love-your-country-worship-your-king",
   },
   {
     title: "The Body You Left",

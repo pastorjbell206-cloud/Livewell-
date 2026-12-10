@@ -706,8 +706,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "conscience-outsourced-to-party",
     essayTitle: "Should a Christian Follow a Political Party?",
-    bookTitle: "A Higher Allegiance",
-    bookHref: "/books/a-higher-allegiance",
+    bookTitle: "Love Your Country, Worship Your King",
+    bookHref: "/books/love-your-country-worship-your-king",
   },
   {
     slug: "what-does-the-bible-say-about-money",

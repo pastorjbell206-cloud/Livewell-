@@ -29,13 +29,13 @@ import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import SectionHead from "@/components/art/SectionHead";
+import { STORE_PATH } from "@shared/store";
 import { LoadFailed } from "@/components/LoadFailed";
 import { fetchCatalogue, formatBytes, kindRank, type Catalogue, type CatalogueFile, type CatalogueItem } from "@/lib/catalogue";
 import { SendButton } from "@/components/TakeItWithYou";
 import BookCard from "@/components/BookCard";
 import { kindCover } from "@/lib/covers";
 import { useGivingOpen } from "@/lib/downloadGift";
-import { ADVICE_LINE, GIVING, SUPPORT_PATH, SUPPORT_ROOM } from "@/lib/giving";
 import ITEMS from "@shared/download-items.json";
 import { SHELF_GROUPS, SHELF_ITEMS } from "@/lib/shelfItems";
 import { asksForGift, downloadIdForHref, formatUsd, suggestedCents } from "@shared/downloads";
@@ -267,8 +267,8 @@ export default function Downloads() {
         <p className="pg-head__lede">
           {giving
             ? fileCount > 0
-              ? `${EBOOK_COUNT} books and booklets and ${fileCount} files. Nothing is gated. Print them, hand them out, teach from them.`
-              : "Books, study guides, Find Help printables, plan booklets, and more. Nothing is gated."
+              ? `${EBOOK_COUNT} books and booklets in the store, and ${fileCount} printables to download. Print them, hand them out, teach from them.`
+              : "Books, study guides, Find Help printables, plan booklets, and more."
             : fileCount > 0
               ? `${EBOOK_COUNT} ebooks and ${fileCount} files, free, nothing gated. Print them, hand them out, teach from them.`
               : "Study guides, Find Help printables, plan booklets, and more. Free, and nothing is gated."}
@@ -278,21 +278,16 @@ export default function Downloads() {
       {/* FIRST: the bookshelf. */}
       <section id="ebooks" className="home-sec home-sec--warm" aria-labelledby="dl-ebooks-title" style={{ scrollMarginTop: "80px" }}>
         <div className="home-wrap">
-          <SectionHead icon={BookMarked} label={giving ? `${EBOOK_COUNT} books and booklets` : `${EBOOK_COUNT} ebooks, all free`} title={giving ? "Books and booklets" : "Free ebooks"} id="dl-ebooks-title" />
-          {giving ? (
-            <>
-              <p className="bk-note" style={{ marginBottom: "4px" }}>
-                Each download carries a suggested gift. You can change the amount or skip it: no account, and no one is turned away. {GIVING.recipientLine} {GIVING.taxLine} {ADVICE_LINE} The PDF reads anywhere; the EPUB is for e-readers.
-              </p>
-              <p className="bk-note">
-                <Link href={SUPPORT_PATH} className="btn--text">
-                  {SUPPORT_ROOM.name}
-                </Link>
-              </p>
-            </>
-          ) : (
-            <p className="bk-note">Every ebook on the site is free to download. No email, no checkout. The PDF reads anywhere; the EPUB is for e-readers.</p>
-          )}
+          <SectionHead icon={BookMarked} label={`${EBOOK_COUNT} books and booklets`} title="Books and booklets" id="dl-ebooks-title" />
+          {/* The books and booklets are sold (James, 2026-12-09: "Paid: buy, then download"); shared/store.ts. */}
+          <p className="bk-note" style={{ marginBottom: "4px" }}>
+            Each book is an ebook: an EPUB for e-readers and a PDF for everything else, ready to download as soon as you pay.
+          </p>
+          <p className="bk-note">
+            <Link href={STORE_PATH} className="btn--text">
+              See them all in the store
+            </Link>
+          </p>
           <BookShelf shelf={FIRST_SHELF} eager />
           <p className="bk-note" style={{ marginBottom: 0 }}>
             More books, further down:{" "}
@@ -311,7 +306,7 @@ export default function Downloads() {
       {/* THEN: find a book or a printable. */}
       <section className="home-sec home-sec--dark lw-band-tight" aria-labelledby="dl-find-title">
         <div className="home-wrap">
-          <SectionHead dark icon={Search} label={giving ? "Nothing gated" : "Free, nothing gated"} title="What are you looking for?" id="dl-find-title" />
+          <SectionHead dark icon={Search} label={giving ? "Printables" : "Free printables"} title="What are you looking for?" id="dl-find-title" />
           <div className="lw-find" role="search">
             <label htmlFor="dl-find" className="lw-find__label">
               Find a book or a printable

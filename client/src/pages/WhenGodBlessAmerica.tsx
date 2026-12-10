@@ -1,15 +1,15 @@
 /**
- * When God Bless America: the book's own page, with its free download (James,
- * 2026-11-18: every ebook is free). The PDF and EPUB are static files under
- * /ebook/when-god-bless-america/ (the folder keeps its name; the files were rebuilt under the new title on
- * 2026-11-23 and their old names redirect), listed in data/ebooks.ts. The old Stripe link and its
- * /thank-you page are gone; the thank-you address redirects to /downloads.
+ * Love Your Country, Worship Your King: the book's own page (James,
+ * 2026-12-09: the current title, sold as an ebook, the paperback coming).
+ * The folder under /ebook/ keeps its first name. The files are the current
+ * edition (the KDP interior and an EPUB built from the same text) and are
+ * sold through the store (shared/store.ts); they are not public.
  */
 import Layout from "@/components/Layout";
 import Place from "@/components/art/Place";
 import { SEOMeta } from "@/components/SEOMeta";
 import { BookNextSteps } from "@/components/BookNextSteps";
-import { FreeEbookButtons, earlierLine } from "@/components/FreeEbookButtons";
+import { FreeEbookButtons } from "@/components/FreeEbookButtons";
 import { freeEbook } from "@/data/ebooks";
 import { OfferLine, OfferMeta, useEbookLabel } from "@/components/BookOffer";
 import { AUTHOR_BIO, SITE_URL } from "@/lib/site";
@@ -18,8 +18,9 @@ import RemakesHere from "@/components/RemakesHere";
 
 const COVER = "/covers/when-god-bless-america-800.webp";
 const SHARE = "/covers/when-god-bless-america.jpg";
-const EBOOK = freeEbook("a-higher-allegiance")!;
-const EARLIER = earlierLine(EBOOK);
+const EBOOK = freeEbook("love-your-country-worship-your-king")!;
+// James, 2026-12-09: the book is sold under its current title only; no earlier name on its page.
+const EARLIER: string | null = null;
 
 const CHAPTERS: [string, string][] = [
   ["Introduction", "Not Persecuted—Seduced"],
@@ -28,7 +29,7 @@ const CHAPTERS: [string, string][] = [
   ["Three", "The Messiah You Want vs. the Messiah You Need"],
   ["Four", "“Jesus Is Lord”—The Most Dangerous Sentence in the Empire"],
   ["Five", "Civil Religion: When a Nation Borrows Sacred Words"],
-  ["Six", "How Christian Nationalism Quietly Rewrites Doctrine"],
+  ["Six", "How Christian Nationalism Rewrites Doctrine"],
   ["Seven", "Constantine’s Bargain: Protection and Its Price"],
   ["Eight", "Germany’s Warning: Baptized Nationalism and Moral Catastrophe"],
   ["Nine", "The Generational Cost: When Hypocrisy Makes the Gospel Unbelievable"],
@@ -47,10 +48,10 @@ export default function WhenGodBlessAmerica() {
   return (
     <Layout>
       <SEOMeta
-        title="A Higher Allegiance"
+        title="Love Your Country, Worship Your King"
         description="A pastor's critique of political idolatry in the American church, drawn from Scripture, from church history, and from inside the sanctuary. Available now as an ebook."
         image={`${SITE_URL}${SHARE}`}
-        url={`${SITE_URL}/books/a-higher-allegiance`}
+        url={`${SITE_URL}/books/love-your-country-worship-your-king`}
         type="book"
       />
 
@@ -62,17 +63,17 @@ export default function WhenGodBlessAmerica() {
             // Shown at most 320px wide (260px on a phone): the 400px copy where that is enough.
             srcSet={`${COVER.replace("-800.", "-400.")} 400w, ${COVER} 800w`}
             sizes="(max-width: 640px) 260px, 320px"
-            alt="Cover of A Higher Allegiance"
+            alt="Cover of Love Your Country, Worship Your King"
             width={800} height={1200}
             style={{ width: "100%", height: "auto", borderRadius: "var(--radius-sm)", boxShadow: "0 16px 48px rgba(0,0,0,.45)" }}
           />
           <div>
-            <Place path="/books/a-higher-allegiance" after={ebookLabel} dark style={{ margin: 0 }} />
+            <Place path="/books/love-your-country-worship-your-king" after={ebookLabel} dark style={{ margin: 0 }} />
             <h1 style={{ fontFamily: "var(--F)", fontSize: "clamp(32px, 4.6vw, 52px)", fontWeight: 400, lineHeight: 1.08, letterSpacing: "-0.02em", margin: "16px 0 12px" }}>
-              A Higher Allegiance
+              Love Your Country, Worship Your King
             </h1>
             <p style={{ fontFamily: "var(--F)", fontSize: "20px", fontStyle: "italic", color: "rgba(245,240,230,.82)", margin: "0 0 8px" }}>
-              Reclaiming Jesus from American Politics
+              Christian Patriotism Without Political Idolatry
             </p>
             <p style={{ fontFamily: "var(--U)", fontSize: "13px", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(245,240,230,.7)", margin: "0 0 12px" }}>
               James Bell
@@ -90,8 +91,8 @@ export default function WhenGodBlessAmerica() {
         </div>
       </section>
 
-      <NarratedFilm page="/books/a-higher-allegiance" band="warm" />
-      <RemakesHere page="/books/a-higher-allegiance" />
+      <NarratedFilm page="/books/love-your-country-worship-your-king" band="warm" />
+      <RemakesHere page="/books/love-your-country-worship-your-king" />
 
       {/* PITCH */}
       <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--s-4)" }}>
@@ -104,7 +105,7 @@ export default function WhenGodBlessAmerica() {
               Many believers have quietly begun to place their practical trust in power, policy, and national strength rather than in Christ. The language of faith is still there, and so are the rituals and the worship, but the heart has moved.
             </p>
             <p style={{ margin: "0 0 1.2em" }}>
-              In <em>A Higher Allegiance</em>, James Bell writes to the church in America as a pastor inside it, drawing on Scripture, church history, and what he has watched happen in his own sanctuary. He exposes how patriotism can become practical salvation, how fear can rewrite doctrine, and how the cross confronts every attempt to turn Jesus into a mascot for political power.
+              In <em>Love Your Country, Worship Your King</em>, James Bell writes to the church in America as a pastor inside it, drawing on Scripture, church history, and what he has watched happen in his own sanctuary. He exposes how patriotism can become practical salvation, how fear can rewrite doctrine, and how the cross confronts every attempt to turn Jesus into a mascot for political power.
             </p>
             <p style={{ margin: 0, fontWeight: 600 }}>
               This book won't tell you who to vote for. It asks who you worship.
@@ -137,10 +138,10 @@ export default function WhenGodBlessAmerica() {
       <section style={{ background: "var(--charcoal)", color: "var(--charcoal-fg)", padding: "var(--s-6) var(--s-4)" }}>
         <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto", textAlign: "center" }}>
           <h2 style={{ fontFamily: "var(--F)", fontSize: "30px", fontWeight: 400, margin: "0 0 14px" }}>
-            Read it now
+            Get the ebook
           </h2>
           <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "rgba(245,240,230,.8)", maxWidth: "52ch", margin: "0 auto 28px" }}>
-            <OfferLine />
+            <OfferLine pdf={EBOOK.pdf} />
           </p>
           <div style={{ display: "flex", justifyContent: "center" }}>
             <FreeEbookButtons title={EBOOK.title} pdf={EBOOK.pdf} epub={EBOOK.epub} band="charcoal" />
@@ -152,7 +153,7 @@ export default function WhenGodBlessAmerica() {
       </section>
 
       <BookNextSteps
-        slug="a-higher-allegiance"
+        slug="love-your-country-worship-your-king"
         related={[
           { href: "/books/blind-spots", title: "Blind Spots" },
           { href: "/books/critical-race-theory-biblical", title: "Is Critical Race Theory Biblical?" },

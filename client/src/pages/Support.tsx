@@ -36,6 +36,7 @@ import SectionHead from "@/components/art/SectionHead";
 import IconTile from "@/components/art/IconTile";
 import { trpc } from "@/lib/trpc";
 import { ADVICE_LINE, GIVING, HELD_NOTE, SUPPORT_PATH, type GivingFacts } from "@/lib/giving";
+import { STORE_PATH } from "@shared/store";
 import { entryById } from "@/lib/siteCatalog";
 import {
   GIFT_MAX_USD,
@@ -297,7 +298,8 @@ export function SupportPage({ facts = GIVING }: { facts?: GivingFacts }) {
         <div className="sp-wrap">
           <SectionHead icon={BookOpen} label="Free" title="Free to read, and it stays free." id="sp-free-title" />
           <div className="sp-prose">
-            <p>Everything on LiveWell is free: the Study Bible, the tools, the essays and the ebooks. There is no membership, no paywall and no account to open.</p>
+            <p>LiveWell is here to help you know what you believe, understand why, and learn to live it well.</p>
+            <p>Every page on LiveWell is free: the Study Bible, the tools, the essays and the printables. There is no membership, no paywall and no account to open. James's books are sold in the <Link href={STORE_PATH}>store</Link>.</p>
             <p>A gift buys nothing. Every page is already open to you, and it stays open whether you give or not.</p>
           </div>
         </div>
@@ -317,7 +319,7 @@ export function SupportPage({ facts = GIVING }: { facts?: GivingFacts }) {
             <p>Gifts go to keep the work going. That is the pages below and the rest of the site, and the hosting that keeps all of it online. What is left after those costs goes to planting churches around the world.</p>
 {facts.open && (
                         <p>
-                You can also give when you take a book or a printable. Each download carries a suggested gift, which you can change or skip. <Link href="/downloads">See the books and downloads</Link>.
+                You can also give when you take a printable. Each one carries a suggested gift, which you can change or skip. <Link href="/downloads">See the downloads</Link>, or buy a book in the <Link href={STORE_PATH}>store</Link>.
               </p>
             )}
           </div>

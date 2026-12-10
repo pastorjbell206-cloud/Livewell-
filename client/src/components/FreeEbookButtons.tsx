@@ -1,5 +1,9 @@
 /**
- * The two buttons every ebook gets. The PDF is the main button; the EPUB,
+ * The buy button, for every book and booklet in the store (shared/store.ts,
+ * James, 2026-12-09: "Paid: buy, then download"). Anything else that is an
+ * ebook-shaped download keeps the two buttons below.
+ *
+ * The two buttons every ebook got before the store. The PDF is the main button; the EPUB,
  * where the book has one, sits beside it as the quiet one. Plain links to the
  * static files: no email asked for, no account. One button family (`.btn`).
  *
@@ -14,6 +18,9 @@ import { Link } from "wouter";
 import type { Ebook } from "@/data/ebooks";
 import NAMES from "@/data/book-names.json";
 import { useGivingOpen } from "@/lib/downloadGift";
+import { productForFile } from "@shared/store";
+import BuyButton from "@/components/store/BuyButton";
+import OfferFacts from "@/components/store/OfferFacts";
 
 export function FreeEbookButtons({
   title,
@@ -35,6 +42,10 @@ export function FreeEbookButtons({
   const main = `btn${tone}${sm}`;
   const quiet = `btn btn--quiet${tone}${sm}`;
   const giving = useGivingOpen();
+  // A book or booklet in the store is bought, then downloaded (James,
+  // 2026-12-09): the one buy button stands where the download links were.
+  const product = productForFile(pdf);
+  if (product) return <BuyButton product={product} band={band} size={size} />;
   const free = giving ? "" : " free";
   return (
     <div className="ebook-actions">
@@ -82,6 +93,7 @@ export function EbookCard({ book, headingLevel = 4 }: { book: Ebook; headingLeve
         </H>
         <p className="ebook-card__line">{book.line}</p>
         {book.formerly && <p className="ebook-card__formerly">{formerlyLine(book.formerly)}</p>}
+        {productForFile(book.pdf) && <OfferFacts product={productForFile(book.pdf)!} />}
         <FreeEbookButtons title={book.title} pdf={book.pdf} epub={book.epub} size="sm" />
       </div>
     </article>

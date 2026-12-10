@@ -84,7 +84,7 @@ const STATIC_PAGES = [
   {
     path: "/books",
     title: "Books by James Bell | LiveWell",
-    description: "The books James Bell wrote himself: A Higher Allegiance, Blind Spots, and Believe. Each is an ebook to download, as a PDF and an EPUB.",
+    description: "The books James Bell wrote himself: Love Your Country, Worship Your King, Blind Spots, and Believe. Each is an ebook to download, as a PDF and an EPUB.",
     type: "website",
     get image() { return ogImageUrl("Books by James Bell", "LiveWell"); },
   },
@@ -220,7 +220,7 @@ function ogImageUrl(title, pillar) {
 }
 
 /** The slugs on the /books shelf (client/src/lib/bookShelf.ts). */
-const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "believe"]);
+const SHELF_BOOK_SLUGS = new Set(["love-your-country-worship-your-king", "blind-spots", "believe"]);
 
 /**
  * The live outside channels (client/src/lib/channels.ts, SAME_AS), read as text
@@ -530,7 +530,7 @@ const HUB_LISTINGS = {
     });
   } },
   "/books": { label: "Books", cap: 10, load: () => [
-    { title: "A Higher Allegiance", href: "/books/a-higher-allegiance", blurb: "A pastor's critique of political idolatry in the American church." },
+    { title: "Love Your Country, Worship Your King", href: "/books/love-your-country-worship-your-king", blurb: "A pastor's critique of political idolatry in the American church." },
     { title: "Blind Spots", href: "/books/blind-spots", blurb: "Why every generation gets the Bible wrong, and what to do about ours." },
     { title: "Believe", href: "/books/believe", blurb: "Rational answers to the hardest questions skeptics ask, from a former atheist." },
   ] },
@@ -1547,7 +1547,7 @@ async function ssrPaths() {
   const { TOOL_LIST = [] } = await loadTs("client/src/lib/toolsList.ts");
   const shelf = (await loadTs("client/src/lib/bookShelf.ts")).BOOK_SHELF ?? [];
   const tools = TOOL_LIST.map((t) => t.href).filter((h) => typeof h === "string" && /^\/tools\/[a-z0-9-]+$/.test(h));
-  return [...new Set(["/about", "/books", ...shelf.map((b) => b.href), "/study", "/support", "/subscribe", "/contact", "/connect", ...tools])].filter((p) => !PAGE_BODIES[p]);
+  return [...new Set(["/about", "/books", ...shelf.map((b) => b.href), "/study", "/store", "/support", "/subscribe", "/contact", "/connect", ...tools])].filter((p) => !PAGE_BODIES[p]);
 }
 
 function readJsonSafe(rel) {

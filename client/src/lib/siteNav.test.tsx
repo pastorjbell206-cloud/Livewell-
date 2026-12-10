@@ -296,10 +296,10 @@ describe("book links", () => {
       const book = bookFor({ slug: e.slug, pillar: null });
       if (book) expect(isShelfBookHref(book.href), e.slug).toBe(true);
     }
-    expect(bookFor({ slug: "when-the-church-married-empire" })?.slug).toBe("a-higher-allegiance");
+    expect(bookFor({ slug: "when-the-church-married-empire" })?.slug).toBe("love-your-country-worship-your-king");
     expect(bookFor({ slug: "the-monster-is-never-the-one-in-the" })?.slug).toBe("blind-spots");
     expect(bookFor({ slug: "does-god-actually-exist" })?.slug).toBe("believe");
-    expect(bookFor({ slug: "conscience-outsourced-to-party", pillar: "politics" })?.slug).toBe("a-higher-allegiance");
+    expect(bookFor({ slug: "conscience-outsourced-to-party", pillar: "politics" })?.slug).toBe("love-your-country-worship-your-king");
     expect(bookFor({ slug: "a-marriage-essay", pillar: "marriage" })).toBeNull();
     expect(bookFor({ slug: "some-essay", pillar: null })).toBeNull();
   });

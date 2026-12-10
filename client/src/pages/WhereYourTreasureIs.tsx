@@ -211,7 +211,7 @@ export default function WhereYourTreasureIs() {
         slug={SLUG}
         related={[
           { href: "/consider-the-birds", title: "Consider the Birds" },
-          { href: "/books/a-higher-allegiance", title: "A Higher Allegiance" },
+          { href: "/books/love-your-country-worship-your-king", title: "Love Your Country, Worship Your King" },
           { href: "/books/raising-believers", title: "Raising Believers" },
         ]}
       />
