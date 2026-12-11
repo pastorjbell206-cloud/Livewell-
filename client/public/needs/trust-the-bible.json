@@ -213,7 +213,20 @@
     },
     {
       "q": "What does inerrancy mean, and do I have to believe it?",
-      "a": "Christians across the traditions, Catholic, Orthodox, and Protestant, confess that God has spoken in Scripture and that it carries his authority. How far its truthfulness reaches into every detail is debated among faithful Christians; the question divides churches, not the faith. Inerrancy holds that Scripture, in its original writings and rightly interpreted, is without error in all it affirms, history included, because God cannot lie. Its defenders point to Jesus' words that “the Scripture cannot be broken” (John 10:35), and its comfort is that you can trust every part. Infallibility holds that Scripture never fails or misleads in what it was given to teach, the way of salvation and the life of faith, while its incidental details use the ordinary language of their time. Its defenders point to its stated purpose, to make a person “wise for salvation through faith in Christ Jesus” (2 Timothy 3:15), and its comfort is that faith doesn't hang on settling every detail. The Chicago Statement of 1978, the best-known defense of inerrancy, calls confessing it vital and warns that rejecting it has grave consequences, while denying that it is necessary for salvation. The page stands without it. Two linked library pages already tell a version of this in the first person and need his confirmation before anything here leans on them: the Test the Case intro (/tools/test-the-case? (/writing/why-trust-the-bible, dropped from this kit in review) narrates his unbelief at length."
+      "a": "Christians across the traditions, Catholic, Orthodox, and Protestant, confess that God has spoken in Scripture and that it carries his authority. How far its truthfulness reaches into every detail is debated among faithful Christians; the question divides churches, not the faith. Inerrancy holds that Scripture, in its original writings and rightly interpreted, is without error in all it affirms, history included, because God cannot lie. Its defenders point to Jesus' words that “the Scripture cannot be broken” (John 10:35), and its comfort is that you can trust every part. Infallibility holds that Scripture never fails or misleads in what it was given to teach, the way of salvation and the life of faith, while its incidental details use the ordinary language of their time. Its defenders point to its stated purpose, to make a person “wise for salvation through faith in Christ Jesus” (2 Timothy 3:15), and its comfort is that faith doesn't hang on settling every detail. The Chicago Statement of 1978, the best-known defense of inerrancy, calls confessing it vital and warns that rejecting it has grave consequences, while denying that it is necessary for salvation."
+    }
+  ],
+  "related": [
+    "doubt",
+    "reading-the-bible",
+    "deconstructing",
+    "curious",
+    "church-hurt"
+  ],
+  "slots": [
+    {
+      "section": "whyHard",
+      "note": "If he chooses to, he could add in his own words what he found when he examined the Bible for himself, beside the closing of the happening section. The page does not say what he believed before he believed."
     },
     {
       "section": "faq",
