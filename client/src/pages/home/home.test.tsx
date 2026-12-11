@@ -19,6 +19,8 @@ import { homeTonight } from "./HomeTonight";
 import { LATEST_COUNT, committedLatest, latestFrom, longDate } from "./HomeLatest";
 import { LATEST_CUTOFF, SHELF_ESSAYS, isPublicEssay } from "@/lib/shelf";
 import { devotionHref, tonightOn } from "@/lib/familyTable";
+import { BOOK_SHELF, shelfBook } from "@/lib/bookShelf";
+import { HOME_BOOK_ORDER } from "./HomeBooks";
 
 /** Noon on a calendar day in the reader's own time zone. */
 function setToday(y: number, m: number, d: number) {
@@ -158,17 +160,18 @@ describe("Home's tonight line", () => {
 });
 
 describe("Home's sections", () => {
-  it("are the hero, the email field, the films, the Academy, a hard question and tonight at the table", () => {
-    // Redesign Round 2 (2026-12-09) kept five sections. The email band sits under the hero
-    // and above the films; the hero itself is unchanged.
+  it("are the hero, the email field, the books, the films, the Academy, a hard question and tonight at the table", () => {
+    // The email band sits under the hero, then the books, then the films. The hero itself is unchanged.
     setToday(2026, 10, 27);
     const fetch = renderHome();
     const sections = Array.from(document.querySelectorAll("main > section, main section.home-sec, main section.home-hero"));
-    expect(sections).toHaveLength(6);
+    expect(sections).toHaveLength(7);
     expect(sections[0].classList.contains("home-hero")).toBe(true);
     const signup = screen.getByRole("region", { name: "New essays, sent to you." });
     expect(sections[1]).toBe(signup);
-    expect(sections[2]).toBe(screen.getByRole("region", { name: "Press play on the whole story." }));
+    const books = screen.getByRole("region", { name: "Books by James Bell" });
+    expect(sections[2]).toBe(books);
+    expect(sections[3]).toBe(screen.getByRole("region", { name: "Press play on the whole story." }));
     expect(signup.querySelector(".home-hero")).toBeNull();
     const form = signup.querySelector("form.ss-form") as HTMLFormElement;
     expect(form.method).toBe("post");
@@ -183,10 +186,31 @@ describe("Home's sections", () => {
     fireEvent.submit(form);
     const urls = fetch.mock.calls.map(([url]) => String(url));
     expect(urls.some((u) => u.includes("subscribers.subscribe"))).toBe(false);
+    expect(books).toHaveTextContent(shelfBook("blind-spots").sub);
+    const covers = within(books).getAllByRole("link").filter((a) => a.querySelector("img"));
+    expect(covers.map((a) => a.getAttribute("href"))).toEqual([
+      "/books/blind-spots",
+      "/books/a-higher-allegiance",
+      "/books/believe",
+    ]);
+    expect(covers.map((a) => a.textContent)).toEqual(["Blind Spots", "A Higher Allegiance", "Believe"]);
+    for (const img of covers.map((a) => a.querySelector("img")!)) {
+      expect(img.getAttribute("alt")).toBe("");
+      expect(img.getAttribute("loading")).toBe("lazy");
+      expect(img.getAttribute("width")).toBe("400");
+      expect(img.getAttribute("height")).toBe("600");
+    }
+    expect(within(books).getByRole("link", { name: "Read Blind Spots" }).getAttribute("href")).toBe("/books/blind-spots");
+    expect(within(books).getByRole("link", { name: "All books" }).getAttribute("href")).toBe("/books");
     expect(screen.queryByRole("region", { name: "Where to begin." })).toBeNull();
     const academy = screen.getByRole("region", { name: "Five levels, one road." });
     expect(academy).toHaveTextContent(ACADEMY_LINE);
     expect(within(academy).getByRole("link", { name: "Open the Academy" }).getAttribute("href")).toBe("/academy");
+  });
+
+  it("lists every shelf book once, and no title that is not on the shelf", () => {
+    expect(new Set(HOME_BOOK_ORDER)).toEqual(new Set(BOOK_SHELF.map((b) => b.slug)));
+    for (const slug of HOME_BOOK_ORDER) expect(shelfBook(slug).href).toBe(`/books/${slug}`);
   });
 });
 

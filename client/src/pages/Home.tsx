@@ -7,10 +7,11 @@
  *    line (and Continue, when this device has something to pick up) and the
  *    choices of /start.
  * 2. One email field. Substack sends the essays. Nothing pops up.
- * 3. The Bible films, playing in place.
- * 4. The Academy: five levels, one road.
- * 5. A hard question, asked straight.
- * 6. Tonight at the table.
+ * 3. The three books, Blind Spots first.
+ * 4. The Bible films, playing in place.
+ * 5. The Academy: five levels, one road.
+ * 6. A hard question, asked straight.
+ * 7. Tonight at the table.
  *
  * Everything that used to follow (the eight doors, the Bible shelf, the
  * history strip, the latest writing and books, Find James) has its own page
@@ -41,6 +42,7 @@ import TonightSlot, { readShellLines } from "./home/TonightSlot";
 import { ROAD_CHIPS } from "./home/roadChips";
 import HomeIntro from "./home/HomeIntro";
 import HomeSteps from "./home/HomeSteps";
+import HomeBooks from "./home/HomeBooks";
 import "./home/home.css";
 
 /*
@@ -228,6 +230,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* THE BOOKS: Blind Spots first, then the other two on the shelf. */}
+      <HomeBooks />
 
       {/* THE FILMS: one group at a time, playing in place. */}
       <section className="home-sec home-sec--dark" aria-labelledby="home-films-title">
