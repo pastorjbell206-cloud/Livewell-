@@ -244,7 +244,6 @@ function personSchema() {
     jobTitle: "Pastor and writer",
     description:
       "James Bell is a pastor and a writer. He was raised without a father, and has five sons.",
-    worksFor: { "@type": "Organization", name: "First Baptist Church of Fenton" },
     sameAs: sameAs(),
   };
 }

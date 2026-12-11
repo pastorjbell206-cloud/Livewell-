@@ -89,10 +89,6 @@ export default function About() {
           url: `${SITE_URL}/about`,
           jobTitle: "Pastor and writer",
           description: "James Bell is a pastor and a writer. He was raised without a father, and has five sons.",
-          worksFor: {
-            "@type": "Organization",
-            name: "First Baptist Church of Fenton",
-          },
           sameAs: SAME_AS,
         }}
       />
@@ -113,7 +109,7 @@ export default function About() {
         }
       >
         <p className="about-roles">
-          Pastor, First Baptist Church of Fenton, Michigan<br />
+          Pastor and author<br />
           A pastor for 16 years<br />
           Founder,{" "}
           <a href="https://endsinitiative.org" target="_blank" rel="noopener noreferrer" className="about-roles__ends">
@@ -171,7 +167,7 @@ export default function About() {
 
       <Band tone="dark" title="The church and the ends of the earth" id="about-church">
         <p>
-          I pastor First Baptist Church of Fenton, Michigan, and that's the room where everything here gets tested. These essays weren't written in a quiet study with the commentaries open and the whole afternoon free. They were written around hospital visits and budget meetings, after funerals, in the days on either side of the counseling appointments where what a person believes about God either holds or it comes apart. Years in that room will take the abstraction out of almost anyone.
+          I pastor, and that's the room where everything here gets tested. These essays weren't written in a quiet study with the commentaries open and the whole afternoon free. They were written around hospital visits and budget meetings, after funerals, in the days on either side of the counseling appointments where what a person believes about God either holds or it comes apart. Years in that room will take the abstraction out of almost anyone.
         </p>
         <p>
           I also founded ENDS, which equips pastors in remote regions around the world. The aim isn't to send Americans to do their work for them or to hand them a translated version of our assumptions. It's to put training in the hands of the men already there, who know the language and the terrain and the cost, and who will still be there long after any visitor has gone home.
