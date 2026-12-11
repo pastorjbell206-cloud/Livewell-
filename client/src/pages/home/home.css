@@ -52,8 +52,12 @@
 .home-latest__link:hover .home-latest__title,.home-latest__link:focus-visible .home-latest__title{text-decoration:underline;text-decoration-color:var(--mustard);text-decoration-thickness:1px;text-underline-offset:.16em}
 .home-books{list-style:none;margin:var(--s-6) 0 0;padding:var(--s-4) 0 0;border-top:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4)}
 .home-books{justify-items:center}
-.home-book{display:block;color:var(--ink);text-decoration:none}
-.home-book__cover{width:150px;height:auto;display:block;box-shadow:6px 6px 0 var(--art-clay);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.home-books>li{min-width:0;max-width:100%}
+.home-book{display:block;max-width:100%;color:var(--ink);text-decoration:none;text-align:center}
+.home-book__cover{width:150px;max-width:100%;height:auto;margin:0 auto;display:block;box-shadow:6px 6px 0 var(--art-clay);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.home-book__title{display:block;margin-top:12px;font-family:var(--F);font-weight:400;font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.home-books__links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:var(--s-4) 0 0}
+html:root .home-sec--books .home-p{color:var(--ink);max-width:46em}
 .home-book:hover .home-book__cover,.home-book:focus-visible .home-book__cover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--art-clay)}
 /* Find James. */
 .home-james{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s-6);align-items:center}
