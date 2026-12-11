@@ -16,8 +16,7 @@ re-run the case that they are.
 ## Audience
 
 Individuals. Primarily the skeptic and the questioning newcomer; written warm
-and inviting, never insider-smug. James writes from inside the question, having
-come to faith from atheism.
+and inviting, never insider-smug. 
 
 ## The five essays
 

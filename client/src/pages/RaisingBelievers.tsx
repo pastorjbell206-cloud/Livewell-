@@ -117,7 +117,7 @@ export default function RaisingBelievers() {
             <StripeBuyButton paymentLink={PAYMENT_LINK} />
           </div>
           <p style={{ fontFamily: "var(--B)", fontSize: "14px", lineHeight: 1.7, color: "rgba(245,240,230,.6)", maxWidth: "56ch", margin: "44px auto 0", borderTop: "1px solid rgba(245,240,230,.18)", paddingTop: "28px" }}>
-            James Bell is a pastor and a writer. He came to faith from atheism, and he writes for the reader whose faith has outgrown the answers they were given.
+            James Bell is a pastor and a writer. He writes for the reader whose faith has outgrown the answers they were given.
           </p>
         </div>
       </section>

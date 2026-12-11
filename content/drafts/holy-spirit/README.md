@@ -13,7 +13,7 @@ the real one.
 **Register:** modern and accessible (Comer-adjacent), Keller architecture —
 open in the real question, state a bold thesis early and bold it, then build.
 Warm and inviting, never insider-smug. Self-implication is welcome and earned:
-James came to faith from atheism, so the blurred, forgotten Spirit is one he
+
 once nodded past himself.
 
 Technical terms (*Paraclete*, *ruach*, indwelling, sanctification, regeneration,
@@ -70,7 +70,7 @@ brings.
 - Each opens with one `> [PERSONAL STORY — James to supply]` placeholder near
   the top, with a specific prompt for the moment to drop in.
 - No invented private family scenes. Public biographical facts only
-  (came to faith from atheism); everything else is observation or placeholder.
+
 - On contested matters (cessationism vs. continuationism, the gifts) the
   cluster is irenic and represents the main views fairly.
 

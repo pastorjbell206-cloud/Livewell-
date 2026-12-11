@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 13
 excerpt: "The question arrives uninvited, usually at night: what if the whole thing is a story we told ourselves? A faith that cannot survive the question was never faith. It was shelter."
-meta_description: "What if Christianity is wrong? A pastor and former atheist takes the hardest doubt seriously — the empty tomb, the borrowed morality of the secular age, and why the question is not the end of faith."
+meta_description: "What if Christianity is wrong? A pastor takes the hardest doubt seriously — the empty tomb, the borrowed morality of the secular age, and why the question is not the end of faith."
 seo_keywords: "what if christianity is wrong, is christianity true, what if the resurrection didn't happen, doubt and faith, deconstruction, is the resurrection true, intellectual doubt, is my faith real"
 ---
 
@@ -15,7 +15,7 @@ The question does not knock. It is already in the room.
 
 You are driving, or you are awake at two in the morning, or you are halfway through a hymn you have sung a thousand times, and it surfaces with no warning and no mercy. *What if we are wrong.* What if the whole thing is a beautiful, two-thousand-year-old story that frightened people told themselves so they could bear the dark. What if the building you have given your life to was built on nothing, and everyone inside it is too invested to say so out loud. The question does not feel like temptation. It feels like clarity, like a curtain pulled back, like the one honest thought in a life of performed certainty. That is what makes it terrifying. And it is the exact phrase a believer types into the search bar when the house is asleep — what if Christianity is wrong — half hoping for an argument strong enough to make it stop.
 
-I want to say something most pastors will not say from a stage. I have asked it. I came to faith from atheism, so the question is not a foreign army to me; it is my own first language, and it never fully leaves. There are mornings I wake and for a few seconds the whole edifice looks like wishful thinking, an elaborate consolation built over a void, and I have learned not to panic at those seconds. A faith that has never met the question has not been tested. It has only been sheltered, and sheltered faith breaks the first time the weather turns — usually at a funeral, usually too late to find out it was never load-bearing. So let us actually ask it, all the way down, without flinching. What if we are wrong.
+I want to say something most pastors will not say from a stage. I have asked it. The question is not a foreign army to me; it is my own first language, and it never fully leaves. There are mornings I wake and for a few seconds the whole edifice looks like wishful thinking, an elaborate consolation built over a void, and I have learned not to panic at those seconds. A faith that has never met the question has not been tested. It has only been sheltered, and sheltered faith breaks the first time the weather turns — usually at a funeral, usually too late to find out it was never load-bearing. So let us actually ask it, all the way down, without flinching. What if we are wrong.
 
 ## The doubt is not the neutral position
 

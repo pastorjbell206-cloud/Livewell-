@@ -78,7 +78,7 @@ export default function About() {
   return (
     <Layout>
       <SEOMeta
-        title="About James Bell: Pastor, Writer, Former Atheist | LiveWell"
+        title="About James Bell: Pastor, Writer | LiveWell"
         description="Who James Bell is and why he writes: his story in his own words, the church he pastors, and how to reach him."
         image={ogImageUrl("About James Bell", "LiveWell")}
         type="website"
@@ -88,7 +88,7 @@ export default function About() {
           name: "James Bell",
           url: `${SITE_URL}/about`,
           jobTitle: "Pastor and writer",
-          description: "James Bell pastors First Baptist Church of Fenton, Michigan, and writes. He came to faith from atheism, was raised without a father, and has five sons.",
+          description: "James Bell is a pastor and a writer. He was raised without a father, and has five sons.",
           worksFor: {
             "@type": "Organization",
             name: "First Baptist Church of Fenton",
@@ -133,17 +133,17 @@ export default function About() {
       </section>
 
       {/*
-        MY STORY IN MY OWN WORDS. The place for James's story, atheism to
-        faith, in his own words. Only James writes it; never generate it.
-        These are the paragraphs he already wrote for this page. When the
-        long version, the essay "the-atheist-in-the-pulpit", is on the shelf
-        (status "live" in client/src/lib/shelf.json, or a rewrite in
-        client/public/essays/), the link below appears on its own.
+        MY STORY IN MY OWN WORDS. Only James writes it; never generate it.
+        These are the paragraphs he already wrote for this page, with the
+        sentence he asked removed on 2026-12-11. When the long version, the
+        essay "the-atheist-in-the-pulpit", is on the shelf (status "live" in
+        client/src/lib/shelf.json, or a rewrite in client/public/essays/),
+        the link below appears on its own.
       */}
       <Band tone="bone" title="My story in my own words" id="about-story">
         <p>I pastor a church in Fenton, Michigan, and I write. Most weeks that is the whole job description.</p>
         <p>
-          I was an atheist before I was a Christian. I bring it up because it changed how I write and not because I want to build a personality on it. Mostly it means I know what the objections sound like from the inside, and I am not willing to answer them with something thin. If you do not believe any of this, I am not going to pretend your reasons are stupid.
+          I am not willing to answer objections with something thin. If you do not believe any of this, I am not going to pretend your reasons are stupid.
         </p>
         <p>
           The rest is fairly ordinary. I have five sons. I have been at the same church long enough to have buried people I loved and married their children. Almost everything I write started as something I had to figure out for an actual person sitting across from me, usually on a week when I did not feel qualified to answer.

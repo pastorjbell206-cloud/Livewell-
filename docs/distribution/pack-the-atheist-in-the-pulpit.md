@@ -1,24 +1,15 @@
-# Pack 1 — The Atheist in the Pulpit
+# Pack 1 — The questions that actually matter
 
 > Essay: `/writing/the-atheist-in-the-pulpit` · Audience: the skeptic (lead)
-> · Funnels to: *Born Again From Atheism* (`/born-again-from-atheism`)
+> · Funnels to: ** (`/born-again-from-atheism`)
 > All quoted lines are verbatim from the essay.
 
----
-
-## Substack issue — Tuesday
-
-**Subject:** There is an atheist in my pulpit every Sunday
-
-**Body:**
-
-He is not a visitor slipping in at the back. He is me — the man I was for
+ He is me — the man I was for
 most of my life, whose reasons I can still recite without notes.
 
 Most conversion stories kill the earlier man off by the second paragraph. He
 becomes a cartoon, a set-up, a before picture. I have never been able to do
-that to him, because he was not a fool. His atheism was not a wound he was
-nursing. It was a conviction he held the way serious people hold serious
+that to him, because he was not a fool.  It was a conviction he held the way serious people hold serious
 things, and some of you reading this hold it now, and you can smell a setup
 from a long way off.
 
@@ -34,14 +25,8 @@ The whole essay is here: [link]
 Grace and peace,
 James
 
-*This essay is part of the argument of* Born Again From Atheism. *The opening
-chapters are free.*
-
----
-
-## Facebook post 1 — Wednesday (the confession)
-
-There is an atheist in my pulpit every Sunday morning.
+*This essay is part of the argument of*. *The opening
+chapters are free.
 
 He is not a visitor. He is me — the man I was for most of my life, whose
 reasons I can still recite without notes, standing inside the man who now
@@ -62,11 +47,7 @@ than he has been this:
 you. Mine were."
 
 Nobody was ever loved into anything by a checkmate. I do not think you are
-stupid, and the pressure you are braced for is not coming. [link]
-
-## Facebook post 3 — Sunday evening (the pastoral turn)
-
-I did not hold my atheism as a wound. I held it as maturity. After a
+stupid, and the pressure you are braced for is not coming.  I held it as maturity. After a
 childhood built around a promise that was not kept, a universe that made no
 promises felt like the first honest thing anyone had offered me.
 

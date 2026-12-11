@@ -1,7 +1,7 @@
 # Why Believe — Apologetics for the Post-Christian
 
 A cluster of long-form essays written for the skeptic and the curious outsider.
-James Bell came to faith from atheism, and these essays are written from inside
+
 that memory — honoring the doubt, steel-manning the objection, never cheap-shotting
 unbelief. The posture is Keller's architecture (state the doubt at full strength,
 make a bold but honest thesis early, build to an earned conclusion) in a modern,
@@ -51,7 +51,7 @@ placeholder near the top, before the thesis)
 
 Forbidden words and phrases per CLAUDE.md apply. No signposting, no
 reader-directives, no announced honesty, no exclamation marks. Structural moves:
-short-long-short rhythm, self-implication (the former atheist is always inside the
+short-long-short rhythm, self-implication (the is always inside the
 question), verdicts not summaries, endings that leave weight.
 
 ## Fact-check notes for editors

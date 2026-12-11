@@ -1,5 +1,5 @@
 /**
- * Born Again From Atheism (/born-again-from-atheism). The ebook sales page: cover, pitch, a free sample
+ * (/born-again-from-atheism). The ebook sales page: cover, pitch, a free sample
  * (the opening, served from /books/born-again-from-atheism-sample.md), and a Buy button. The
  * full book is delivered as a gated PDF via /api/checkout -> /api/download
  * after payment.
@@ -12,8 +12,8 @@ import { SITE_URL } from "@/lib/site";
 import { BuyEbookButton } from "@/components/BuyEbookButton";
 
 const SLUG = "born-again-from-atheism";
-const TITLE = "Born Again From Atheism";
-const SUBTITLE = "How an Unbeliever Came to Faith, and What He Found There";
+const TITLE = "";
+const SUBTITLE = "";
 const prose = { maxWidth: "var(--w-prose)", margin: "0 auto" } as const;
 
 export default function BornAgainFromAtheism() {
@@ -30,7 +30,7 @@ export default function BornAgainFromAtheism() {
     <Layout>
       <SEOMeta
         title={`${TITLE} — An Ebook by James Bell`}
-        description={"A first-person account of coming to faith from atheism as an adult, braided with a serious answer to suffering, science, and God's hiddenness."}
+        description={"A serious answer to suffering, science, and God's hiddenness."}
         url={`${SITE_URL}/${SLUG}`}
         structuredData={{
           "@context": "https://schema.org",
@@ -76,10 +76,10 @@ export default function BornAgainFromAtheism() {
       <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--s-4) var(--s-4)" }}>
         <div style={prose}>
           <p style={{ fontFamily: "var(--B)", fontSize: "19px", lineHeight: 1.8, color: "var(--ink)" }}>
-            I was an atheist, and I remember what an atheist actually wants. This is the account of how I came to faith as a grown man, and what I found on the other side that I did not expect. Not the smug apologetics that treats the skeptic as a fool. The honest story of the doubts taken at full strength, the arguments that did not settle it, and the strange, unrelenting approach of the God I most wanted not to meet.
+            This is the account of how I came to faith as a grown man, and what I found on the other side that I did not expect. Not the smug apologetics that treats the skeptic as a fool. The honest story of the doubts taken at full strength, the arguments that did not settle it, and the strange, unrelenting approach of the God I most wanted not to meet.
           </p>
           <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "var(--ink-muted)" }}>
-            By James Bell, who came to faith from atheism and has been writing toward the skeptic ever since. Read the opening below, free.
+            By James Bell, who has been writing toward the skeptic ever since. Read the opening below, free.
           </p>
         </div>
       </section>

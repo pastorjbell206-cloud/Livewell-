@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 13
 excerpt: "I owned the books. I underlined them, I argued from them, and I would have followed all four horsemen off a cliff. This is the honest account of where they were right, where they overreached, and the one thing they got wrong that I could not see until I had stopped being one of them."
-meta_description: "A former atheist pastor takes the New Atheists at full strength: what Dawkins, Hitchens, Harris and Dennett got right about the church, and where the argument overreaches."
+meta_description: "A pastor takes the New Atheists at full strength: what Dawkins, Hitchens, Harris and Dennett got right about the church, and where the argument overreaches."
 seo_keywords: "new atheists, Richard Dawkins, Christopher Hitchens religion poisons everything, Sam Harris, response to new atheism, what atheists get right about religion, four horsemen atheism"
 ---
 

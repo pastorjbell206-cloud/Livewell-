@@ -26,9 +26,7 @@ something. I am not going to do that.
 Here is what this is. One serious essay a week, written slow, for the reader
 whose faith has outgrown the answers they were given — whose marriage needs more
 than tips, whose doubt deserves more than a platitude. Not a newsletter in the
-coffee-shop sense. Closer to a letter from a working pastor who came to faith
-from atheism, was raised without a father, is raising five sons, and has no
-interest in wasting your Tuesday.
+coffee-shop sense.
 
 Start here: **[essay: /writing/a-whole-life]**. It is the thesis of the whole
 thing — that God does not sit in the religious corner of your week while the

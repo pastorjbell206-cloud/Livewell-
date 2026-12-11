@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 12
 excerpt: "Two Christians read the same Sermon on the Mount. One picks up a rifle to stop a slaughter. One lays the rifle down and lets them kill him first. The church has produced both, called both faithful, and never resolved it. Neither will I."
-meta_description: "Can Christians fight in a just war, or does Jesus forbid the sword? A former atheist pastor steelmans both Christian pacifism and just war theory and holds the question open."
+meta_description: "Can Christians fight in a just war, or does Jesus forbid the sword? A pastor steelmans both Christian pacifism and just war theory and holds the question open."
 seo_keywords: "can Christians fight in war, Christian pacifism, just war theory, should Christians serve in the military, turn the other cheek meaning, Christians and violence, just war vs pacifism"
 ---
 

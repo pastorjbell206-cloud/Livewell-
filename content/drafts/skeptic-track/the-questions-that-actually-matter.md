@@ -11,7 +11,7 @@ excerpt: "Most defenses of Christianity answer questions skeptics aren't asking.
 
 The questions apologetics answers are not the questions I was asking.
 
-I know this because I spent six years as an atheist, and then I spent fifteen years as a pastor watching Christians answer the atheist I never was. Someone would hand me a book, and it would be four hundred pages proving that the universe had a first cause, that the fine-tuning of the constants was improbable, that a Galilean tomb was likely empty on a Sunday morning in the spring of a year around AD 30. Good arguments, some of them. Careful. And every one of them aimed at a man standing three feet to the left of where I was actually standing.
+ Someone would hand me a book, and it would be four hundred pages proving that the universe had a first cause, that the fine-tuning of the constants was improbable, that a Galilean tomb was likely empty on a Sunday morning in the spring of a year around AD 30. Good arguments, some of them. Careful. And every one of them aimed at a man standing three feet to the left of where I was actually standing.
 
 Let me concede the strongest version of the skeptic's complaint first, because I lived inside it. Most of what gets sold as a defense of Christianity is a defense against objections the believer imagines the unbeliever has. It is a war game played against a cardboard opponent. The apologist decides in advance that my problem is intellectual, that I have simply not seen the syllogism yet, and then he wins the syllogism and looks up expecting me to convert, and cannot understand why I have quietly left the room. I did not leave because the argument failed. I left because the argument was answering a question I had stopped asking, if I ever asked it at all.
 

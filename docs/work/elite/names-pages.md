@@ -74,7 +74,7 @@ Shared files touched: `client/src/lib/siteNav.ts` (labels in place, one line add
 
 - Seven /nation essays have a plainer search title than their headline (for example "Was Old Testament Israel a Theocracy?" for "What an Old Testament Theocracy Actually Was"). Each is one line in `client/src/lib/searchTitles.json`; delete a line to go back.
 - The tool names in table 5.11 are the audit's wording, not his. Each is one line in `ToolsHub.tsx`.
-- "Honest answers ... from a pastor who was an atheist first" is in the /answers description, as it was before.
+- "Honest answers... from a pastor" is in the /answers description, as it was before.
 - Whether the door stays "Topics" (decision 16) and whether "the table" is a phrase he wants taught (decision 17).
 
 ## Decision Log lines to add

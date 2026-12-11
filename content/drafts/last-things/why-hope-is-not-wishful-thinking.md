@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 14
 excerpt: "Hope has a bad reputation among honest people — it sounds like the polite word for refusing to face facts, a coat of paint over the void. But Christian hope is not optimism, and it is not the power of positive thinking. It rests on a claim about something that did or did not happen on a Sunday morning."
-meta_description: "Why Christian hope is not wishful thinking. A former atheist pastor distinguishes hope from optimism — it rests on the resurrection, not a positive outlook — with N.T. Wright and Jürgen Moltmann's Theology of Hope."
+meta_description: "Why Christian hope is not wishful thinking. A pastor distinguishes hope from optimism — it rests on the resurrection, not a positive outlook — with N.T. Wright and Jürgen Moltmann's Theology of Hope."
 seo_keywords: "Christian hope not wishful thinking, difference between hope and optimism, is Christian hope rational, resurrection hope, Jürgen Moltmann Theology of Hope, living hope 1 Peter, what is biblical hope, hope vs positive thinking"
 ---
 
