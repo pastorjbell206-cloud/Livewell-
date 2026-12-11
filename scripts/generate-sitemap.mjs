@@ -14,6 +14,7 @@ import dotenv from "dotenv";
 import { essayDate, loadEssayShelf, loadTakenDown } from "./lib/shelf.mjs";
 import { liveQuestionPaths } from "./lib/questions.mjs";
 import { supportSitemapPages } from "./lib/giving.mjs";
+import { assignDates } from "./lib/content-dates.mjs";
 
 dotenv.config();
 
@@ -402,14 +403,13 @@ function manifestPages() {
   return pages;
 }
 
-function urlEntry(loc, lastmod, changefreq, priority) {
-  let entry = "  <url>\n";
-  entry += `    <loc>${loc}</loc>\n`;
-  if (lastmod) entry += `    <lastmod>${lastmod}</lastmod>\n`;
-  entry += `    <changefreq>${changefreq}</changefreq>\n`;
-  entry += `    <priority>${priority}</priority>\n`;
-  entry += "  </url>\n";
-  return entry;
+let DATE_FOR = new Map();
+
+function urlEntry(loc) {
+  const pathname = new URL(loc).pathname.replace(/\/+$/, "") || "/";
+  const lastmod = DATE_FOR.get(pathname);
+  if (!lastmod) throw new Error(`[sitemap] no lastmod for ${pathname}`);
+  return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n`;
 }
 
 const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "believe"]);
@@ -434,30 +434,17 @@ function buildXml(staticPages, articles, books, readingPaths) {
     }
     return true;
   };
+  const dated = [
+    ...allStatic.filter((page) => advertisable(page.url)).map((page) => page.url),
+    ...articles.filter((a) => advertisable(`/writing/${a.slug}`)).map((a) => `/writing/${a.slug}`),
+    ...books.filter((b) => SHELF_BOOK_SLUGS.has(b.slug) && advertisable(`/books/${b.slug}`)).map((b) => `/books/${b.slug}`),
+    ...readingPaths.filter((p) => advertisable(`/reading-paths/${p.slug}`)).map((p) => `/reading-paths/${p.slug}`),
+  ];
+  DATE_FOR = assignDates(dated);
+
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
   xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
-  for (const page of allStatic) {
-    if (!advertisable(page.url)) continue;
-    xml += urlEntry(`${BASE_URL}${page.url}`, null, page.changefreq, page.priority);
-  }
-  for (const a of articles) {
-    if (!advertisable(`/writing/${a.slug}`)) continue;
-    const when = a.updatedAt ? new Date(a.updatedAt) : null;
-    const lastmod = when && !Number.isNaN(when.getTime()) ? when.toISOString().split("T")[0] : null;
-    xml += urlEntry(`${BASE_URL}/writing/${a.slug}`, lastmod, "monthly", "0.8");
-  }
-  for (const b of books) {
-    // Database books that are not on the /books shelf are noindex pages.
-    if (!SHELF_BOOK_SLUGS.has(b.slug)) continue;
-    const lastmod = new Date(b.updatedAt).toISOString().split("T")[0];
-    if (!advertisable(`/books/${b.slug}`)) continue;
-    xml += urlEntry(`${BASE_URL}/books/${b.slug}`, lastmod, "monthly", "0.7");
-  }
-  for (const p of readingPaths) {
-    const lastmod = new Date(p.updatedAt).toISOString().split("T")[0];
-    if (!advertisable(`/reading-paths/${p.slug}`)) continue;
-    xml += urlEntry(`${BASE_URL}/reading-paths/${p.slug}`, lastmod, "monthly", "0.7");
-  }
+  for (const pathname of dated) xml += urlEntry(`${BASE_URL}${pathname}`);
   if (excluded > 0) console.log(`[sitemap] excluded ${excluded} redirect-source or query-string URLs`);
   xml += "</urlset>\n";
   return xml;
