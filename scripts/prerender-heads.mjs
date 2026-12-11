@@ -30,6 +30,7 @@ import { slotData, slotScript, withSlotScript } from "./lib/home-tonight-slot.mj
 import { renderedBodies } from "./lib/prerender-ssr.mjs";
 import { bylineHtml, inline } from "./lib/prerender-inline.mjs";
 import { relatedHtml } from "./lib/essay-related.mjs";
+import { installLibraries } from "./lib/prerender-libraries.mjs";
 
 dotenv.config();
 
@@ -905,7 +906,9 @@ const PAGE_BODIES = {
   // nothing typed into a held copy is lost.
   "/help": async () => {
     const chips = readJsonSafe("client/src/data/help-chips.json") ?? [];
+    const needs = (readJsonSafe("client/public/needs/index.json")?.needs ?? []).filter((n) => n.page);
     if (!chips.length) return null;
+    const rest = needs.filter((n) => !chips.some((c) => c.slug === n.slug));
     return {
       html: article([
         `<p>In danger or thinking about ending your life? Call or text <a class="crisis-tap" href="tel:988">988</a>, text <a class="crisis-tap" href="sms:741741?&amp;body=HOME">HOME to 741741</a>, or call <a class="crisis-tap" href="tel:911">911</a>. <a href="#help-now">More lines below</a></p>`,
@@ -913,6 +916,7 @@ const PAGE_BODIES = {
         `<p class="pre-subtitle">What are you facing?</p>`,
         `<p class="pre-lede">Say it the way you would say it to a friend. Each page here starts with what you are carrying, reads Scripture in context, and ends with something you can do this week and people who can help.</p>`,
         `<section><h2 class="pre-kicker">What people bring most</h2>\n<ul>\n${chips.map((c) => `<li><a href="/help/${escapeHtml(c.slug)}">${escapeHtml(c.title)}</a></li>`).join("\n")}\n</ul></section>`,
+        rest.length ? `<section><h2>Every page</h2>\n<ul>\n${rest.map((n) => `<li><a href="/help/${escapeHtml(n.slug)}">${escapeHtml(n.title)}</a></li>`).join("\n")}\n</ul></section>` : "",
       ]),
     };
   },
@@ -1550,7 +1554,20 @@ async function ssrPaths() {
   const { TOOL_LIST = [] } = await loadTs("client/src/lib/toolsList.ts");
   const shelf = (await loadTs("client/src/lib/bookShelf.ts")).BOOK_SHELF ?? [];
   const tools = TOOL_LIST.map((t) => t.href).filter((h) => typeof h === "string" && /^\/tools\/[a-z0-9-]+$/.test(h));
-  return [...new Set(["/about", "/books", ...shelf.map((b) => b.href), "/study", "/support", "/subscribe", "/contact", "/connect", ...tools])].filter((p) => !PAGE_BODIES[p]);
+  const componentPages = [
+    "/speaking", "/app", "/privacy", "/terms", "/accessibility", "/diagnostic", "/assessments",
+    "/life/assessment", "/start/quiz", "/theology/how-to-use", "/theology/which-view",
+    "/tools/theology-quiz", "/disruption/consistency",
+    "/compare/baptist-vs-methodist", "/compare/calvinism-vs-arminianism", "/compare/catholic-vs-protestant",
+    "/compare/evangelical-vs-mainline", "/compare/liturgical-vs-contemporary", "/compare/orthodox-vs-catholic",
+    "/theology/compare",
+    "/explore/bible", "/explore/theology", "/explore/history", "/explore/apologetics",
+    "/explore/culture", "/explore/questions", "/explore/living", "/explore/church",
+    "/study/bible/doctrines", "/study/bible/guides", "/study/bible/search", "/study/bible/story",
+    "/resources", "/justice/timeline", "/justice/witnesses", "/disruption/witnesses",
+    "/theology/glossary", "/theology/creeds", "/theology/traditions",
+  ];
+  return [...new Set(["/about", "/books", ...shelf.map((b) => b.href), "/study", "/support", "/subscribe", "/contact", "/connect", ...tools, ...componentPages])].filter((p) => !PAGE_BODIES[p]);
 }
 
 function readJsonSafe(rel) {
@@ -2256,6 +2273,7 @@ async function loadDb() {
 }
 
 async function main() {
+  installLibraries({ PAGE_BODIES, HUB_LISTINGS, escapeHtml, mdToHtml, article, readJson: readJsonSafe, root: REPO_ROOT });
   if (!fs.existsSync(DIST_DIR)) {
     console.warn(`[prerender] ${DIST_DIR} does not exist — run vite build first`);
     return;
@@ -2459,7 +2477,10 @@ async function main() {
       }
       const head = buildHead({ title: headTitle, description, url, image, type: src.type || "article", schemas });
       let bodyHtml = "";
-      if (src.body) {
+      const fromPage = await pageBody(`${src.route}${slug}`.replace(/\/$/, ""), title);
+      if (fromPage?.html) bodyHtml = fromPage.html;
+      if (bodyHtml) withBody++;
+      else if (src.body) {
         try {
           bodyHtml = src.body(e) || "";
           if (bodyHtml) withBody++;
