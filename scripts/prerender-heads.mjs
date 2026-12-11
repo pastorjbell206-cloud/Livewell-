@@ -1884,6 +1884,34 @@ function chunkPreloads(routePath, template) {
   return html;
 }
 
+/**
+ * The app shell for an address Vercel does not know. Served as dist/public/404.html
+ * with status 404. No home hero, no canonical, noindex. The sentence is in the
+ * HTML so a crawler sees it; the app then draws the same NotFound screen.
+ */
+function write404(template) {
+  let html = template.replace(
+    HOME_HERO_MARKER,
+    `\n        <p class="nf__title">There is no page here.</p>\n        <p class="nf__text">The address may have changed, or the link was wrong.</p>`,
+  );
+  html = html.replace(/<title>[\s\S]*?<\/title>/gi, "");
+  html = html.replace(/<meta\s+name="description"[\s\S]*?>/gi, "");
+  html = html.replace(/<meta\s+name="robots"[\s\S]*?>/gi, "");
+  html = html.replace(/<link\s+rel="canonical"[\s\S]*?>/gi, "");
+  html = html.replace(/<meta\s+property="og:[^"]+"[\s\S]*?>/gi, "");
+  html = html.replace(/<meta\s+name="twitter:[^"]+"[\s\S]*?>/gi, "");
+  html = html.replace(/<meta\s+property="article:[^"]+"[\s\S]*?>/gi, "");
+  html = html.replace(/<script\s+type="application\/ld\+json"[\s\S]*?<\/script>/gi, "");
+  const head = [
+    "<title>Page not found | LiveWell</title>",
+    '<meta name="description" content="There is no page at this address." />',
+    '<meta name="robots" content="noindex,follow" />',
+  ].join("\n    ");
+  html = html.replace("</head>", `    ${head}\n  </head>`);
+  fs.writeFileSync(path.join(DIST_DIR, "404.html"), html);
+  console.log("[prerender] wrote 404.html");
+}
+
 function writeRoute(template, route, head, bodyHtml = "") {
   const isHome = route.path === "" || route.path === "/";
   const target = isHome
@@ -3101,6 +3129,7 @@ async function main() {
   }
   if (shelfWrote) console.log(`[prerender] shelf: ${shelfWrote} essays written from the shelf (no database or static row)`);
 
+  write404(template);
   console.log(`[prerender] wrote ${wrote} per-route HTML files into ${DIST_DIR}`);
   // llms.txt names the Support page only once giving is open; the committed file never does.
   if (writeBuiltLlms(DIST_DIR)) console.log("[prerender] added the Support page to llms.txt (giving is open)");
