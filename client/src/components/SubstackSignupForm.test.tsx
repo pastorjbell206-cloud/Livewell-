@@ -44,7 +44,13 @@ describe("SubstackSignupForm", () => {
     form.addEventListener("submit", (e) => e.preventDefault());
     fireEvent.submit(form);
 
+    expect(mockedTrack).toHaveBeenCalledTimes(1);
     expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup_started", { source: "home" });
+    expect(mockedTrack.mock.calls.some((call) => call[0] === "newsletter_signup")).toBe(false);
+    for (const call of mockedTrack.mock.calls) {
+      const props = call[1] && typeof call[1] === "object" ? Object.values(call[1] as Record<string, unknown>) : [];
+      for (const value of props) expect(String(value)).not.toContain("@");
+    }
     const urls = fetch.mock.calls.map(([url]) => String(url));
     expect(urls.some((u) => u.includes("subscribers.subscribe"))).toBe(false);
     expect(urls.some((u) => u.includes("/api/trpc"))).toBe(false);

@@ -10,6 +10,7 @@
 .ss-form--dark .ss-form__field{background:var(--stage-2);color:var(--stage-ink);border-color:color-mix(in srgb, var(--stage-ink) 40%, transparent)}
 .ss-form--dark .ss-form__field::placeholder{color:var(--stage-muted)}
 .ss-note{margin:12px 0 0;font-family:var(--U);font-size:14px;line-height:1.5;color:var(--ink-muted)}
+.ss-note--dark{color:var(--charcoal-fg)}
 .ss-note a{color:inherit;text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:.2em}
 @media (max-width:420px){
   .ss-form{flex-direction:column;align-items:stretch}
