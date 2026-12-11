@@ -6,7 +6,7 @@ describe("prerender inline links", () => {
   it("drops a javascript link, keeps a site path, and makes an absolute site URL local", () => {
     expect(inline("[a](javascript:alert(1))")).toBe("a");
     expect(inline("[a](/writing/x)")).toBe('<a href="/writing/x">a</a>');
-    expect(inline("[a](https://www.livewellbyjamesbell.co/b)")).toBe('<a href="/b">a</a>');
+    expect(inline("[a](https://www.livewellbyjamesbell.co/about)")).toBe('<a href="/about">a</a>');
   });
 
   it("omits Updated when the two dates are the same day", () => {
