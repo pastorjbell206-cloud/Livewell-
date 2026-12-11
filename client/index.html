@@ -97,8 +97,13 @@
            it on mount. Tokens come from :root in the built CSS. -->
       <div id="lw-shell" style="min-height:100vh;background:var(--bone,#F5F0E6)">
         <div class="lw-shell-bar" style="display:flex;align-items:center;padding:0 20px;background:rgba(245,240,230,.97);border-bottom:1px solid var(--border,#D9D3C4)">
-          <span style="font-family:var(--F,Georgia,serif);font-size:20px;color:var(--ink,#14110C)">LiveWell</span>
+          <a href="/" class="lw-shell-home" style="font-family:var(--F,Georgia,serif);font-size:20px;color:var(--ink,#14110C);text-decoration:none">LiveWell</a>
           <span class="lw-byline" style="font-family:var(--U,sans-serif);font-size:9px;letter-spacing:.18em;color:var(--ink-muted,#5A5448);margin-left:10px">BY JAMES BELL</span>
+          <nav aria-label="Main" class="lw-shell-nav">
+            <a href="/explore">Explore</a> <a href="/study/bible">Bible</a> <a href="/writing">Essays</a>
+            <a href="/answers">Answers</a> <a href="/family">Family</a> <a href="/tools">Tools</a>
+            <a href="/books">Books</a> <a href="/speaking">Speaking</a> <a href="/about">About</a> <a href="/subscribe">Subscribe</a>
+          </nav>
         </div>
         <!-- For a browser that blocks or cannot run the site's code: say so
              under the masthead, where it is seen, and say what still works. -->
@@ -115,6 +120,7 @@
              largest paint on the front page is in the HTML rather than
              waiting on the JS bundle. Every other route gets the marker
              stripped. -->
+        <!-- prerender:shell-foot -->
       </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>

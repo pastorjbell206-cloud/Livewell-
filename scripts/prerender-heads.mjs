@@ -28,6 +28,8 @@ import { loadQuestions } from "./lib/questions.mjs";
 import { SUPPORT_HEAD, givingOpen, supportNoindex, writeBuiltLlms } from "./lib/giving.mjs";
 import { slotData, slotScript, withSlotScript } from "./lib/home-tonight-slot.mjs";
 import { renderedBodies } from "./lib/prerender-ssr.mjs";
+import { bylineHtml, inline } from "./lib/prerender-inline.mjs";
+import { relatedHtml } from "./lib/essay-related.mjs";
 
 dotenv.config();
 
@@ -336,18 +338,16 @@ function mdToHtml(md) {
   return out.join("\n");
 }
 
-/** Inline formatting on already-block-split text: bold/italic kept, links →
- *  text, then HTML-escaped. */
-function inline(text) {
-  let t = String(text ?? "")
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")     // links → text
-    .replace(/`([^`]+)`/g, "$1");                 // inline code
-  t = escapeHtml(t);
-  t = t
-    .replace(/(\*\*|__)(.+?)\1/g, "<strong>$2</strong>")
-    .replace(/(\*|_)(.+?)\1/g, "<em>$2</em>");
-  return t;
-}
+/** The hubs a crawler can follow from every prerendered page. */
+const SHELL_FOOTER = `
+<nav class="lw-shell-foot" aria-label="Sections">
+  <a href="/study">Bible</a> <a href="/theology">Theology</a> <a href="/theology/history">Church history</a>
+  <a href="/questions">Questions</a> <a href="/answers">Answers</a> <a href="/help">Find Help</a>
+  <a href="/wisdom">Wisdom</a> <a href="/how-tos">How-tos</a> <a href="/plans">Plans</a>
+  <a href="/life">Life</a> <a href="/family">Family</a> <a href="/topics">Topics</a>
+  <a href="/academy">Academy</a> <a href="/downloads">Downloads</a> <a href="/books">Books</a>
+  <a href="/about">About</a> <a href="/contact">Contact</a> <a href="/connect">Find James</a> <a href="/privacy">Privacy</a>
+</nav>`;
 
 /** Recursively collect prose from an arbitrary content-JSON object, in order.
  *  Handles the varied library shapes (single `body`, `sections[].body`,
@@ -394,23 +394,26 @@ function safeProseHtml(html) {
       if (!ALLOWED.has(level)) return "";
       if (level === "a" && !close) {
         const href = (attrs.match(/href="([^"]*)"/i) || [])[1] || "";
-        return /^(https?:|\/|#|mailto:)/i.test(href) ? `<a href="${href}">` : "<a>";
+        const ok = /^(https?:\/\/|\/(?!\/)|mailto:)/i.test(href) && !/^javascript:/i.test(href);
+        const local = ok ? href.replace(/^https?:\/\/(www\.)?livewellbyjamesbell\.co/i, "") || "/" : "";
+        return local ? `<a href="${escapeHtml(local)}">` : "";
       }
       return `<${close}${level}>`;
     });
 }
 
 /** Build the crawlable <article> body block for #root. */
-function renderArticleBody({ title, subtitle, contentHtml, sectionLabel }) {
+function renderArticleBody({ title, subtitle, contentHtml, sectionLabel, published, modified, related }) {
   const parts = [
     `<article itemscope itemtype="https://schema.org/Article">`,
     sectionLabel ? `<p class="pre-eyebrow">${escapeHtml(sectionLabel)}</p>` : "",
     `<h1 itemprop="headline">${escapeHtml(title)}</h1>`,
     subtitle ? `<p class="pre-subtitle">${escapeHtml(subtitle)}</p>` : "",
-    `<p class="pre-byline">By <span itemprop="author">${escapeHtml(AUTHOR_NAME)}</span></p>`,
+    bylineHtml(AUTHOR_NAME, published, modified),
     `<div itemprop="articleBody">`,
     contentHtml,
     `</div>`,
+    related || "",
     `</article>`,
   ];
   // writeRoute wraps this in .prerender-content (styled in index.css).
@@ -418,7 +421,7 @@ function renderArticleBody({ title, subtitle, contentHtml, sectionLabel }) {
 }
 
 /** Turn a content object (or raw markdown) into the injected body HTML. */
-function bodyFromContent({ title, subtitle, sectionLabel, markdown, contentObj }) {
+function bodyFromContent({ title, subtitle, sectionLabel, markdown, contentObj, published, modified, related }) {
   let contentHtml = "";
   if (markdown) {
     contentHtml = isHtmlBody(markdown) ? safeProseHtml(markdown) : mdToHtml(markdown);
@@ -426,8 +429,8 @@ function bodyFromContent({ title, subtitle, sectionLabel, markdown, contentObj }
     const paras = extractReadableText(contentObj);
     contentHtml = paras.map((p) => mdToHtml(p)).filter(Boolean).join("\n");
   }
-  if (!contentHtml) return "";
-  return renderArticleBody({ title, subtitle, contentHtml, sectionLabel });
+  if (!contentHtml && !related) return "";
+  return renderArticleBody({ title, subtitle, contentHtml, sectionLabel, published, modified, related });
 }
 
 function articleSchema(post, url, image) {
@@ -1908,8 +1911,38 @@ function write404(template) {
     '<meta name="robots" content="noindex,follow" />',
   ].join("\n    ");
   html = html.replace("</head>", `    ${head}\n  </head>`);
+  html = withShellFooter(html);
   fs.writeFileSync(path.join(DIST_DIR, "404.html"), html);
   console.log("[prerender] wrote 404.html");
+}
+
+let LIVE_SHELF = null;
+function liveShelf() {
+  LIVE_SHELF ??= loadEssayShelf(REPO_ROOT).liveEssays();
+  return LIVE_SHELF;
+}
+
+function visibleCrumbs(head) {
+  const re = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
+  for (const match of String(head ?? "").matchAll(re)) {
+    let json;
+    try { json = JSON.parse(match[1].replace(/\\u003c/g, "<")); } catch { continue; }
+    if (json["@type"] !== "BreadcrumbList") continue;
+    const lis = (json.itemListElement || []).map((it) => {
+      const item = typeof it.item === "string" ? it.item : "";
+      const href = item.replace(SITE_URL, "") || "/";
+      return `<li><a href="${escapeHtml(href)}">${escapeHtml(it.name)}</a></li>`;
+    }).join("");
+    if (!lis) return "";
+    return `<nav aria-label="Breadcrumb"><ol>${lis}</ol></nav>`;
+  }
+  return "";
+}
+
+function withShellFooter(html) {
+  if (html.includes("lw-shell-foot")) return html;
+  if (html.includes("prerender:shell-foot")) return html.replace(/\s*<!--\s*prerender:shell-foot\s*-->/, `\n${SHELL_FOOTER}`);
+  return html.replace(/(<div id="lw-shell"\b[^>]*>[\s\S]*)\n(\s*)<\/div>/, `$1\n${SHELL_FOOTER}\n$2</div>`);
 }
 
 function writeRoute(template, route, head, bodyHtml = "") {
@@ -1930,6 +1963,8 @@ function writeRoute(template, route, head, bodyHtml = "") {
   head = withRouteSchemas(head, route.path);
   // A page on a subject the site covers on many pages names the main one,
   // as the page itself does at its end (client/src/data/topic-clusters.json).
+  const crumbs = visibleCrumbs(head);
+  if (bodyHtml && crumbs) bodyHtml = `${crumbs}\n${bodyHtml}`;
   const cluster = clusterOf(route.path);
   if (bodyHtml && cluster) bodyHtml = `${bodyHtml}\n<p>The main page on ${escapeHtml(cluster.name)}: <a href="${escapeHtml(cluster.main)}">${escapeHtml(cluster.title)}</a></p>`;
   let html = rewriteIndexHtml(template, preloads ? `${head}\n    ${preloads}` : head);
@@ -1954,6 +1989,7 @@ function writeRoute(template, route, head, bodyHtml = "") {
     html = html.replace('<div id="root">', () => `<div id="root">${body}`);
   }
   if (body && !isHome) html = shellBeforeRoot(html);
+  html = withShellFooter(html);
   fs.writeFileSync(target, html);
   return target;
 }
@@ -2967,7 +3003,7 @@ async function main() {
             articleSchema(post, url, image),
             breadcrumbSchema([
               { name: "Home", path: "" },
-              { name: "Writing", path: "/writing" },
+              { name: "Essays", path: "/writing" },
               { name: post.title, path: `/writing/${post.slug}` },
             ]),
           ],
@@ -2977,6 +3013,9 @@ async function main() {
           subtitle: post.excerpt || "",
           sectionLabel: post.pillar || "",
           markdown: post.body || "",
+          published: publishedIso,
+          modified: modifiedIso,
+          related: relatedHtml(post.slug, liveShelf()),
         });
         writeRoute(template, { path: `/writing/${post.slug}` }, head, bodyHtml);
         wrote++;
@@ -3078,13 +3117,23 @@ async function main() {
         type: "article",
         publishedDate: publishedIso,
         modifiedDate: modifiedIso,
-        schemas: [articleSchema(rec, url, image)],
+        schemas: [
+          articleSchema(rec, url, image),
+          breadcrumbSchema([
+            { name: "Home", path: "" },
+            { name: "Essays", path: "/writing" },
+            { name: rec.title, path: `/writing/${rec.slug}` },
+          ]),
+        ],
       });
       const bodyHtml = bodyFromContent({
         title: rec.title,
         subtitle: rec.excerpt || "",
         sectionLabel: rec.pillar || "",
         markdown: rec.body || "",
+        published: publishedIso,
+        modified: modifiedIso,
+        related: relatedHtml(rec.slug, liveShelf()),
       });
       writeRoute(template, { path: `/writing/${rec.slug}` }, head, bodyHtml);
       wrote++;
@@ -3119,9 +3168,34 @@ async function main() {
       type: "article",
       publishedDate: rec ? new Date(rec.publishedAt).toISOString() : undefined,
       modifiedDate: rec ? new Date(rec.updatedAt).toISOString() : undefined,
-      schemas: rec ? [articleSchema(rec, url, image)] : [],
+      schemas: rec
+        ? [
+            articleSchema(rec, url, image),
+            breadcrumbSchema([
+              { name: "Home", path: "" },
+              { name: "Essays", path: "/writing" },
+              { name: title, path: `/writing/${e.slug}` },
+            ]),
+          ]
+        : [
+            breadcrumbSchema([
+              { name: "Home", path: "" },
+              { name: "Essays", path: "/writing" },
+              { name: title, path: `/writing/${e.slug}` },
+            ]),
+          ],
     });
-    const bodyHtml = rec ? bodyFromContent({ title, subtitle: rec.excerpt, sectionLabel: "", markdown: rec.body }) : "";
+    const bodyHtml = rec
+      ? bodyFromContent({
+          title,
+          subtitle: rec.excerpt,
+          sectionLabel: "",
+          markdown: rec.body,
+          published: rec.publishedAt,
+          modified: rec.updatedAt,
+          related: relatedHtml(e.slug, liveShelf()),
+        })
+      : "";
     writeRoute(template, { path: `/writing/${e.slug}` }, head, bodyHtml);
     wrote++;
     shelfWrote++;

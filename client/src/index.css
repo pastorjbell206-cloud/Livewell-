@@ -321,6 +321,10 @@ img{display:block;max-width:100%}
 /* The static shell's masthead (index.html) matches the header's height, so
    the swap to React moves nothing below it. */
 .lw-shell-bar{height:70px;box-sizing:border-box}
+.lw-shell-nav{display:flex;gap:4px 14px;margin-left:auto;min-width:0;overflow:auto}
+.lw-shell-nav a{font-family:var(--U);font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.lw-shell-foot{display:flex;flex-wrap:wrap;gap:8px 16px;padding:28px 20px 40px;border-top:1px solid var(--border)}
+.lw-shell-foot a{font-family:var(--U);font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:.2em;min-height:44px;display:inline-flex;align-items:center}
 /* On a narrow phone the byline gives its room to Subscribe in the header;
    the static shell (index.html) hides it too, so nothing shifts on mount. */
 @media (max-width:480px){.lw-byline{display:none}}
