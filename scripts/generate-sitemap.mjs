@@ -182,7 +182,7 @@ const STATIC_PAGES = [
   // off-shelf book pages stay reachable but are noindex and not listed.
   { url: "/books/believe", priority: "0.8", changefreq: "monthly" },
   { url: "/books/blind-spots", priority: "0.8", changefreq: "monthly" },
-  { url: "/books/a-higher-allegiance", priority: "0.8", changefreq: "monthly" },
+  { url: "/books/love-your-country-worship-your-king", priority: "0.8", changefreq: "monthly" },
   // Justice / Disruption / Nation hubs
   { url: "/disruption/consistency", priority: "0.7", changefreq: "monthly" },
   // Church history James kept (linked from /study's church-history group).
@@ -240,6 +240,7 @@ const STATIC_PAGES = [
   { url: "/tools/which-lens", priority: "0.8", changefreq: "monthly" },
   { url: "/tools/test-the-case", priority: "0.8", changefreq: "monthly" },
   { url: "/downloads", priority: "0.75", changefreq: "weekly" },
+  { url: "/store", priority: "0.8", changefreq: "weekly" },
   { url: "/study/bible", priority: "0.9", changefreq: "monthly" },
   { url: "/study/plans", priority: "0.8", changefreq: "monthly" },
   { url: "/academy", priority: "0.9", changefreq: "monthly" },
@@ -412,7 +413,7 @@ function urlEntry(loc) {
   return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n`;
 }
 
-const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "believe"]);
+const SHELF_BOOK_SLUGS = new Set(["love-your-country-worship-your-king", "blind-spots", "believe"]);
 
 function buildXml(staticPages, articles, books, readingPaths) {
   // De-duplicate by URL (a few study-guide slugs appear in both STATIC_PAGES and

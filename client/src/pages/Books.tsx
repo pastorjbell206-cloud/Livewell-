@@ -15,19 +15,17 @@ import PageHead from "@/components/art/PageHead";
 import { SITE_URL, ogImageUrl } from "@/lib/site";
 import { BOOK_SHELF } from "@/lib/bookShelf";
 import BookCard from "@/components/BookCard";
-import { useGivingOpen } from "@/lib/downloadGift";
 import { SHELF_ITEMS, shelfItemBySlug } from "@/lib/shelfItems";
 import SupportNote from "@/components/SupportNote";
 
 const BOOKS = BOOK_SHELF;
 
 export default function Books() {
-  const giving = useGivingOpen();
   return (
     <Layout>
       <SEOMeta
         title="Books by James Bell | LiveWell"
-        description="The books James Bell wrote himself: A Higher Allegiance, Blind Spots, and Believe. Each is an ebook to download, as a PDF and an EPUB."
+        description="The books James Bell wrote himself: Love Your Country, Worship Your King, Blind Spots, and Believe. Each is an ebook, a PDF and an EPUB, delivered instantly."
         image={ogImageUrl("Books by James Bell", "LiveWell")}
         url={`${SITE_URL}/books`}
       />
@@ -36,7 +34,7 @@ export default function Books() {
         <p className="pg-head__lede">
           I write about the church and the country, about reading the Bible without
           flattering ourselves, and about whether any of this holds up under honest
-          questions. Each one is {giving ? "an ebook" : "a free ebook"}: a PDF to read anywhere and an EPUB for e-readers.
+          questions. Each one is an ebook: a PDF to read anywhere and an EPUB for e-readers, ready the moment you buy it.
         </p>
       </PageHead>
 
@@ -54,7 +52,7 @@ export default function Books() {
             })}
           </ul>
           <SupportNote facts>
-            <Link href="/downloads#ebooks" className="btn--text">
+            <Link href="/store" className="btn--text">
               All {SHELF_ITEMS.length} books and booklets
             </Link>
           </SupportNote>

@@ -38,7 +38,12 @@ describe("the renamed books", () => {
   it("James's two renames are the names in use", () => {
     const byId = new Map(NAMES.books.map((b) => [b.id, b]));
     expect(byId.get("the-monster-in-the-mirror")).toMatchObject({ slug: "blind-spots", title: "Blind Spots" });
-    expect(byId.get("when-god-bless-america")).toMatchObject({ slug: "a-higher-allegiance", title: "A Higher Allegiance", subtitle: "Reclaiming Jesus from American Politics" });
+    // James, 2026-12-09: "Love Your Country (Recommended)", the title of the KDP edition.
+    expect(byId.get("when-god-bless-america")).toMatchObject({
+      slug: "love-your-country-worship-your-king",
+      title: "Love Your Country, Worship Your King",
+      subtitle: "Christian Patriotism Without Political Idolatry",
+    });
   });
 
   it.each(NAMES.books)("$title: on its page, the shelf and the downloads", (book) => {
@@ -80,20 +85,25 @@ describe("the renamed books", () => {
     expect(earlierLine({ slug: "believe" })).toBeNull();
   });
 
-  it.each(NAMES.books)("$title: its files are served under its name, and the old file names go there in one hop", (book) => {
+  // Since 2026-12-09 the books are sold (shared/store.ts): the files sit in
+  // content/store-files/, never in a public folder, and every old file
+  // address goes to the store in one hop. Love Your Country, Worship Your
+  // King is the KDP edition, so its file names are its own, not books-src's.
+  it.each(NAMES.books)("$title: its files are in the store under its name, and the old file names go to the store", (book) => {
     const ebook = freeEbook(book.slug)!;
     const meta = JSON.parse(read(`content/books-src/${book.id}/book.json`));
+    const fileStem = book.title.replace(/[^A-Za-z0-9 ]/g, "").trim().replace(/ +/g, "-");
+    const ebookRule = RULES.find((r) => r.source === "/ebook/:path*");
+    expect(ebookRule?.destination).toBe("/store");
     for (const kind of ["pdf", "epub"] as const) {
-      const served = ebook[kind]!;
-      expect(served).toBe(`/ebook/${book.id}/${meta.files[kind]}`);
-      expect(fs.existsSync(path.join(ROOT, "client/public", served)), served).toBe(true);
+      const sold = ebook[kind]!;
+      expect(sold).toBe(`/ebook/${book.id}/${fileStem}.${kind}`);
+      expect(fs.existsSync(path.join(ROOT, "content/store-files", sold)), sold).toBe(true);
+      expect(fs.existsSync(path.join(ROOT, "client/public", sold)), sold).toBe(false);
       const old = `/ebook/${book.id}/${meta.original[kind]}`;
-      expect(old).not.toBe(served);
-      expect(fs.existsSync(path.join(ROOT, "client/public", old)), old).toBe(false);
-      const rules = RULES.filter((r) => r.source === old);
-      expect(rules, old).toHaveLength(1);
-      expect(rules[0].destination).toBe(served);
-      expect(RULES.some((r) => r.source === served)).toBe(false);
+      expect(old).not.toBe(sold);
+      expect(fs.existsSync(path.join(ROOT, "content/store-files", old)), old).toBe(false);
+      expect(RULES.some((r) => r.source === old)).toBe(false);
       // The original file is kept, outside the served folder.
       expect(fs.existsSync(path.join(ROOT, "content/held-downloads/originals", meta.original[kind])), meta.original[kind]).toBe(true);
     }

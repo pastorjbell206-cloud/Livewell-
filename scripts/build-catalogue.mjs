@@ -239,23 +239,24 @@ function essayItems(dbRows, staticRows) {
  * free (James, 2026-11-18), so each lists its PDF and EPUB from data/ebooks.ts.
  */
 export const BOOKS = [
-  ["a-higher-allegiance", "A Higher Allegiance", "A pastor's critique of political idolatry in the American church, drawn from Scripture, from church history, and from inside the sanctuary."],
+  ["love-your-country-worship-your-king", "Love Your Country, Worship Your King", "A pastor's critique of political idolatry in the American church, drawn from Scripture, from church history, and from inside the sanctuary."],
   ["blind-spots", "Blind Spots", "Why every generation gets the Bible wrong, why yours is no different, and what to do about it. A pastoral reckoning with our own blind spots."],
   ["believe", "Believe: The Rational Case for Christian Faith", "Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell, from a pastor who was once an atheist."],
 ];
 
-const ebookFiles = (e) => (e ? [file("PDF", e.pdf), ...(e.epub ? [file("EPUB", e.epub)] : [])] : []);
+// Sold since 2026-12-09 (James: "Paid: buy, then download"; shared/store.ts): the files are not public, so none is listed; the item points at its page or the store.
+const ebookFiles = () => [];
 
 function bookItems() {
   return BOOKS.map(([slug, title, summary]) =>
-    item({ kind: "Book", title, summary: clip(summary), href: `/books/${slug}`, files: ebookFiles(FREE_EBOOKS.find((e) => e.slug === slug)), access: "free" })
+    item({ kind: "Book", title, summary: clip(summary), href: `/books/${slug}`, files: ebookFiles(), access: "paid" })
   );
 }
 
 /** Every other free ebook: its own page where it has one, else the free ebooks on /downloads. */
 function ebookItems() {
   return FREE_EBOOKS.filter((e) => e.group !== "james").map((e) =>
-    item({ kind: "Ebook", title: e.title, summary: clip(e.line), href: e.page ?? "/downloads", files: ebookFiles(e), access: "free" })
+    item({ kind: "Ebook", title: e.title, summary: clip(e.line), href: e.page ?? "/store", files: ebookFiles(), access: "paid" })
   );
 }
 
@@ -267,8 +268,7 @@ function bookletItems() {
       summary: clip(b.subtitle),
       href: "/resources/hard-issues-series",
       group: b.group === "eldership" ? "Eldership" : "Church governance",
-      files: [file("PDF", b.pdf), file("EPUB", b.epub)],
-      access: "free",
+      access: "paid",
     })
   );
 }

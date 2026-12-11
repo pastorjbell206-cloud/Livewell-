@@ -14,7 +14,8 @@ import { useGivingOpen } from "@/lib/downloadGift";
 import { ADVICE_LINE, GIVING, SUPPORT_PATH, SUPPORT_ROOM } from "@/lib/giving";
 import "./bookshelf.css";
 
-export const SUPPORT_NOTE = "Every download carries a suggested gift, which you can change or skip. No account, no email, and no one is turned away. If you would rather give without a download, you can do that too.";
+// Since 2026-12-09 the books are sold (shared/store.ts), so the note no longer speaks of a gift on a book download.
+export const SUPPORT_NOTE = "Every page on LiveWell is free to read. If you want to help keep it going, you can give once or every month.";
 
 export default function SupportNote({
   band = "page",

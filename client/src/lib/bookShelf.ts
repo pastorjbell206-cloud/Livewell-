@@ -22,12 +22,12 @@ export interface ShelfBook {
 
 export const BOOK_SHELF: ShelfBook[] = [
   {
-    slug: "a-higher-allegiance",
-    href: "/books/a-higher-allegiance",
+    slug: "love-your-country-worship-your-king",
+    href: "/books/love-your-country-worship-your-king",
     cover: "/covers/when-god-bless-america-800.webp",
     thumb: "/covers/when-god-bless-america-400.webp",
-    title: "A Higher Allegiance",
-    sub: "Reclaiming Jesus from American Politics",
+    title: "Love Your Country, Worship Your King",
+    sub: "Christian Patriotism Without Political Idolatry",
     kicker: "Politics and the church",
     blurb:
       "A pastor's critique of political idolatry in the American church, drawn from Scripture, from church history, and from inside the sanctuary. Not a case for the other party. A case for the kingdom that does not run for office.",

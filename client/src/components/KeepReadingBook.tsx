@@ -18,7 +18,7 @@ interface PostLike {
 /** Slug-keyword rules: first match wins; most specific rules first. */
 const SLUG_BOOK_RULES: Array<{ keywords: string[]; book: string }> = [
   { keywords: ["monster", "mirror", "blind-spot", "cultural-lens", "gets-the-bible-wrong", "every-generation"], book: "blind-spots" },
-  { keywords: ["god-bless-america", "nationalis", "civil-religion", "patriot", "empire", "christendom"], book: "a-higher-allegiance" },
+  { keywords: ["god-bless-america", "nationalis", "civil-religion", "patriot", "empire", "christendom"], book: "love-your-country-worship-your-king" },
   {
     keywords: [
       "atheis", "skeptic", "unbelie", "apologetic", "resurrection", "god-exist", "god-actually-exist",
@@ -39,13 +39,13 @@ export function bookFor(post: PostLike): ShelfBook | null {
   }
 
   const track = resolveTrack(post.pillar ?? null)?.slug;
-  if (track === "politics" || track === "after-christendom") return shelfBook("a-higher-allegiance");
+  if (track === "politics" || track === "after-christendom") return shelfBook("love-your-country-worship-your-king");
   if (track === "american-church" || track === "theology") return shelfBook("blind-spots");
   if (track === "doubt") return shelfBook("believe");
   if (track) return null;
 
   const id = pillarForPost(post)?.id;
-  if (id === 1 || id === 2 || id === 4) return shelfBook("a-higher-allegiance");
+  if (id === 1 || id === 2 || id === 4) return shelfBook("love-your-country-worship-your-king");
   if (id === 3) return shelfBook("blind-spots");
   return null;
 }

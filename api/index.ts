@@ -30,6 +30,8 @@ import GIVING_FACTS from "../client/src/lib/giving.json" with { type: "json" };
 // (shared with the dev router), and the list of what can be downloaded.
 import { checkDownloadGift, downloadGiftCheckoutParams } from "../shared/downloads.js";
 import DOWNLOAD_ITEMS from "../shared/download-items.json" with { type: "json" };
+// The store (James, 2026-12-09): every listed ebook and booklet, paid then downloaded.
+import { productById, productCheckoutParams, fileName, type FileFormat } from "../shared/store.js";
 import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import Stripe from "stripe";
@@ -3329,6 +3331,16 @@ async function ebookCheckout(req: VercelRequest, res: VercelResponse) {
   if (!stripe) return json(res, 503, { error: "Checkout is not configured yet." });
   try {
     const body = await readBody(req);
+    // The store (James, 2026-12-09: "Paid: buy, then download"). Only the
+    // product id is taken from the page; the price, the name and the return
+    // address come from shared/store.ts and the request.
+    const productId = String(body?.product || "");
+    if (productId) {
+      const product = productById(productId);
+      if (!product) return json(res, 400, { error: "Unknown book." });
+      const session = await stripe.checkout.sessions.create(productCheckoutParams(product, siteOrigin(req)));
+      return json(res, 200, { url: session.url });
+    }
     const slug = String(body?.slug || "");
     const book = EBOOKS[slug];
     if (!book) return json(res, 400, { error: "Unknown book." });
@@ -3362,6 +3374,7 @@ async function ebookDownload(req: VercelRequest, res: VercelResponse) {
   if (!sessionId) return json(res, 400, { error: "missing session_id", paid: false, ok: false });
   try {
     const session = await stripe.checkout.sessions.retrieve(sessionId);
+    if (session.metadata?.kind === "store") return storeDownload(req, res, session, check);
     const slug = String(session.metadata?.slug || "");
     const book = EBOOKS[slug];
     const paid = (session.payment_status === "paid" || session.status === "complete") && Boolean(book);
@@ -3383,13 +3396,42 @@ async function ebookDownload(req: VercelRequest, res: VercelResponse) {
   }
 }
 
+// A store purchase: the paid session names the product, and the buyer takes
+// the EPUB or the PDF (?format=epub|pdf) from content/store-files/, as often
+// as they need, with the session id Stripe gave the thank-you page.
+async function storeDownload(req: VercelRequest, res: VercelResponse, session: Stripe.Checkout.Session, check: boolean) {
+  const product = productById(String(session.metadata?.product || ""));
+  const paid = session.payment_status === "paid" && Boolean(product);
+  if (paid) { try { await recordPurchase(session); } catch { /* best-effort */ } }
+  if (check) {
+    return json(res, 200, {
+      ok: true,
+      paid,
+      product: product?.id || null,
+      title: product?.title || null,
+      formats: product ? (Object.keys(product.files) as FileFormat[]) : [],
+    });
+  }
+  if (!paid || !product) return json(res, 402, { error: "payment not completed" });
+  const format: FileFormat = req.query.format === "epub" ? "epub" : "pdf";
+  const href = product.files[format];
+  const name = fileName(product, format);
+  if (!href || !name) return json(res, 404, { error: "no such file" });
+  const data = readFileSync(new URL(`../content/store-files${href}`, import.meta.url));
+  res.setHeader("Content-Type", format === "epub" ? "application/epub+zip" : "application/pdf");
+  res.setHeader("Content-Disposition", `attachment; filename="${name}"`);
+  res.setHeader("Cache-Control", "private, no-store");
+  return res.status(200).send(data);
+}
+
 // Durable record of a completed ebook purchase. Authenticity is guaranteed by
 // re-retrieving the checkout session from Stripe (a forged webhook body cannot
 // fabricate a paid session), so this does not depend on raw-body signature
 // verification, which a shared catch-all serverless function cannot obtain cleanly.
 async function recordPurchase(session: Stripe.Checkout.Session): Promise<void> {
-  const slug = String(session.metadata?.slug || "");
-  if (!slug || !EBOOKS[slug]) return;
+  const store = session.metadata?.kind === "store";
+  const slug = String((store ? session.metadata?.product : session.metadata?.slug) || "");
+  if (!slug || (store ? !productById(slug) : !EBOOKS[slug])) return;
   const email = session.customer_details?.email || session.customer_email || null;
   const amount = session.amount_total ?? null;
   const currency = session.currency ?? null;

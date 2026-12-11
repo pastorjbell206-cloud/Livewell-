@@ -61,15 +61,15 @@ export const EBOOK_GROUPS: { id: EbookGroup; label: string }[] = [
 export const FREE_EBOOKS: Ebook[] = [
   {
     group: "james",
-    slug: "a-higher-allegiance",
-    title: "A Higher Allegiance",
-    sub: "Reclaiming Jesus from American Politics",
+    slug: "love-your-country-worship-your-king",
+    title: "Love Your Country, Worship Your King",
+    sub: "Christian Patriotism Without Political Idolatry",
     line: "A pastor's critique of political idolatry in the American church, drawn from Scripture, from church history, and from inside the sanctuary.",
-    pages: 209,
+    pages: 246,
     cover: "/covers/when-god-bless-america-400.webp",
-    pdf: "/ebook/when-god-bless-america/A-Higher-Allegiance.pdf",
-    epub: "/ebook/when-god-bless-america/A-Higher-Allegiance.epub",
-    page: "/books/a-higher-allegiance",
+    pdf: "/ebook/when-god-bless-america/Love-Your-Country-Worship-Your-King.pdf",
+    epub: "/ebook/when-god-bless-america/Love-Your-Country-Worship-Your-King.epub",
+    page: "/books/love-your-country-worship-your-king",
   },
   {
     group: "james",

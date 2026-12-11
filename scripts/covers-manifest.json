@@ -1,7 +1,7 @@
 {
   "_about": "Written by scripts/build-covers.mjs: the fingerprint of each cover's drawing. `--check` compares these with what the data draws today.",
   "covers": {
-    "when-god-bless-america": "531f00f3c7d30c9e6997fc14",
+    "when-god-bless-america": "99882e2b385bc4ceb51c2ef6",
     "the-monster-in-the-mirror": "b766a91ad1d9bd2b40c14e3f",
     "believe": "f46c6fca205b5b962885dc77",
     "deconstruction-of-faith": "fb1579ca904304bd8e2d4810",
