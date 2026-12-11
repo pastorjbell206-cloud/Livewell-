@@ -27,6 +27,9 @@
  *                                    ("We did this tonight").
  *   - "topic_lead_open"            — a reader opened a topic page's lead
  *                                    (its essay, or the stand-in it shows).
+ *   - "newsletter_signup"          — the site's own subscribe call was accepted.
+ *   - "newsletter_signup_started"  — the reader submitted the Substack form.
+ *                                    Intent only. The address is never sent.
  */
 import { track as vercelTrack } from "@vercel/analytics";
 
@@ -148,4 +151,15 @@ export function trackReturnReaderOnce(): void {
 export function trackNewsletterSignup(source?: string, audienceType?: string): void {
   const src = source || "unknown";
   track("newsletter_signup", audienceType ? { source: src, audienceType } : { source: src });
+}
+
+/**
+ * A reader submitted the form that posts to Substack. This is intent, not a
+ * subscription the site confirmed: the browser leaves for Substack and we
+ * never see the result. Keep it distinct from `newsletter_signup`, which
+ * means our own server accepted the address. Source only, never the email.
+ * Event: "newsletter_signup_started".
+ */
+export function trackNewsletterSignupStarted(source?: string): void {
+  track("newsletter_signup_started", { source: source || "unknown" });
 }
