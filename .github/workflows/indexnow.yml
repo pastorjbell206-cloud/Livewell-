@@ -1,0 +1,23 @@
+name: IndexNow
+
+on:
+  deployment_status:
+
+jobs:
+  ping:
+    # Production only, and only once the deploy has succeeded. Preview
+    # deploys do not ping. The first run sends the core pages and essays.
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/cache@v4
+        with:
+          path: .indexnow-cache.json
+          key: indexnow-${{ github.repository }}
+          restore-keys: indexnow-
+      - name: Submit changed URLs
+        run: node scripts/indexnow.mjs
