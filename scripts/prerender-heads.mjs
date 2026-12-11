@@ -404,12 +404,13 @@ function safeProseHtml(html) {
 }
 
 /** Build the crawlable <article> body block for #root. */
-function renderArticleBody({ title, subtitle, contentHtml, sectionLabel, published, modified, related }) {
+function renderArticleBody({ title, subtitle, contentHtml, sectionLabel, published, modified, related, summary }) {
   const parts = [
     `<article itemscope itemtype="https://schema.org/Article">`,
     sectionLabel ? `<p class="pre-eyebrow">${escapeHtml(sectionLabel)}</p>` : "",
     `<h1 itemprop="headline">${escapeHtml(title)}</h1>`,
     subtitle ? `<p class="pre-subtitle">${escapeHtml(subtitle)}</p>` : "",
+    summary ? `<aside aria-label="In short"><p class="pre-eyebrow">In short</p><p>${escapeHtml(summary)}</p></aside>` : "",
     bylineHtml(AUTHOR_NAME, published, modified),
     `<div itemprop="articleBody">`,
     contentHtml,
@@ -422,7 +423,19 @@ function renderArticleBody({ title, subtitle, contentHtml, sectionLabel, publish
 }
 
 /** Turn a content object (or raw markdown) into the injected body HTML. */
-function bodyFromContent({ title, subtitle, sectionLabel, markdown, contentObj, published, modified, related }) {
+function essaySummary(post) {
+  return typeof post?.summary === "string" ? post.summary.trim() : "";
+}
+
+/** A teenager essay keeps its own title on the page. The search title says
+ *  who it is for, so it does not share a title with the longer essay. */
+function essaySearchTitle(slug, title) {
+  if (typeof slug === "string" && slug.startsWith("teen-") && !/teen/i.test(title)) return `${title}, for teenagers`;
+  if (slug === "what-the-bible-actually-says-about-money-and-wealth") return "What the Bible Actually Says About Money and Wealth";
+  return title;
+}
+
+function bodyFromContent({ title, subtitle, sectionLabel, markdown, contentObj, published, modified, related, summary }) {
   let contentHtml = "";
   if (markdown) {
     contentHtml = isHtmlBody(markdown) ? safeProseHtml(markdown) : mdToHtml(markdown);
@@ -431,7 +444,7 @@ function bodyFromContent({ title, subtitle, sectionLabel, markdown, contentObj, 
     contentHtml = paras.map((p) => mdToHtml(p)).filter(Boolean).join("\n");
   }
   if (!contentHtml && !related) return "";
-  return renderArticleBody({ title, subtitle, contentHtml, sectionLabel, published, modified, related });
+  return renderArticleBody({ title, subtitle, contentHtml, sectionLabel, published, modified, related, summary: summary || "" });
 }
 
 function articleSchema(post, url, image) {
@@ -440,7 +453,8 @@ function articleSchema(post, url, image) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
-    description: post.excerpt || post.title,
+    description: essaySummary(post) || post.excerpt || post.title,
+    ...(essaySummary(post) ? { abstract: essaySummary(post) } : {}),
     image: image || OG_DEFAULT,
     url,
     inLanguage: "en",
@@ -1627,8 +1641,11 @@ function capDescription(text, max = 155) {
 // Build the head block for one route. Returns string of <meta>/<link>/<script>.
 function buildHead({ title, description: rawDescription, url, image, type, publishedDate, modifiedDate, schemas = [], noindex = false }) {
   // Brand-once, mirroring SEOMeta.tsx.
+  const bareTitle = String(title).trim();
   const fullTitle =
-    title.includes("James Bell") || title.includes("LiveWell") ? title : `${title} | ${TITLE_SUFFIX}`;
+    bareTitle.includes("James Bell") || bareTitle.includes("LiveWell") || bareTitle.length > 55
+      ? bareTitle
+      : `${bareTitle} | ${TITLE_SUFFIX}`;
   const description = capDescription(rawDescription);
   const lines = [
     `<title>${escapeHtml(fullTitle)}</title>`,
@@ -2343,7 +2360,7 @@ async function main() {
     { file: "client/public/plans/plans-index.json", key: "plans", route: "/plans/", ogPrefix: "plans", desc: "blurb", contentDir: "client/public/plans" },
     // The contested-doctrine pages (/theology/doctrine/:slug) — manifest
     // from scripts/build-theology-index.mjs; subtitle is the description.
-    { file: "client/public/theology/index.json", key: "docs", route: "/theology/doctrine/", ogPrefix: "theology-doctrine", desc: "subtitle", body: doctrineBody },
+    { file: "client/public/theology/index.json", key: "docs", route: "/theology/doctrine/", ogPrefix: "theology-doctrine", desc: "subtitle", body: doctrineBody, titleFn: (t) => (String(t).includes("Theological Depth") ? t : `${t} — Theological Depth`) },
     // Sermon series for all 66 books of the Bible. The manifest keys the entry
     // by `id`/`name` (not slug/title), so map them; content files are arrays of
     // markdown sermons, so the body injects at full depth.
@@ -2352,7 +2369,7 @@ async function main() {
     // The 208 wisdom topics (/wisdom/:id). Manifest keys by id/label; the
     // framing is the description, and the title matches the page's own
     // "{label} — What the Bible Says" so scrapers see the same head.
-    { file: "client/public/wisdom/topics.json", key: "topics", route: "/wisdom/", ogPrefix: "wisdom", slugField: "id", titleField: "label", desc: "framing", titleFn: (t) => (/^(When|Why)\b/.test(t) ? `${t}: What the Bible Says` : `What the Bible Says About ${t}`), body: wisdomBody },
+    { file: "client/public/wisdom/topics.json", key: "topics", route: "/wisdom/", ogPrefix: "wisdom", slugField: "id", titleField: "label", desc: "framing", titleFn: (t, e) => { const label = e?.id === "caregiving" ? "Caregiving" : t; return /^(When|Why)\b/.test(label) ? `${label}: What the Bible Says` : `What the Bible Says About ${label}`; }, body: wisdomBody },
     // The 13 guided reading pathways (/pathways/:slug) and the 4 formation
     // guides (/leadership/guides/:slug). Both are param routes, so the route
     // table extractor skips them by design and only a manifest pass reaches
@@ -2409,7 +2426,7 @@ async function main() {
       const slug = e.slug || (src.slugField ? e[src.slugField] : undefined);
       const rawTitle = (src.preferTitleField && e[src.titleField]) || e.title || (src.titleField ? e[src.titleField] : undefined);
       if (!slug || !rawTitle) continue;
-      const title = src.titleFn ? src.titleFn(rawTitle) : src.titleTemplate ? src.titleTemplate.replace(/\{title\}/g, rawTitle) : rawTitle;
+      const title = src.titleFn ? src.titleFn(rawTitle, e) : src.titleTemplate ? src.titleTemplate.replace(/\{title\}/g, rawTitle) : rawTitle;
       const url = `${SITE_URL}${src.route}${slug}`;
       const ogRel = `client/public/og/${src.ogPrefix}-${slug}.png`;
       const image = fs.existsSync(path.join(REPO_ROOT, ogRel))
@@ -2988,7 +3005,7 @@ async function main() {
         for (const r of hidden) if (r?.slug) unpublishedSlugs.add(r.slug);
       } catch { /* legacy schema: nothing to hold back */ }
       const [posts] = await conn.query(
-        `SELECT ${await selectList(conn, "posts", ["slug", "title", "excerpt", "pillar", "body", "coverImage", "publishedAt", "updatedAt", "createdAt"])} FROM posts WHERE published = true`
+        `SELECT ${await selectList(conn, "posts", ["slug", "title", "excerpt", "summary", "pillar", "body", "coverImage", "publishedAt", "updatedAt", "createdAt"])} FROM posts WHERE published = true`
       );
       for (const row of posts) {
         const visibility = SHELF.visibility(row.slug, essayDate(row));
@@ -3005,7 +3022,7 @@ async function main() {
         // branded card from its title (+ pillar) via the dynamic OG endpoint.
         const image =
           post.coverImage || ogImageUrl(post.title, post.pillar || undefined);
-        const description = post.excerpt || post.title;
+        const description = essaySummary(post) || post.excerpt || post.title;
         const publishedIso = post.publishedAt
           ? new Date(post.publishedAt).toISOString()
           : new Date(post.createdAt).toISOString();
@@ -3013,7 +3030,7 @@ async function main() {
           ? new Date(post.updatedAt).toISOString()
           : publishedIso;
         const head = buildHead({
-          title: post.title,
+          title: essaySearchTitle(post.slug, post.title),
           description,
           url,
           image,
@@ -3037,6 +3054,7 @@ async function main() {
           published: publishedIso,
           modified: modifiedIso,
           related: relatedHtml(post.slug, liveShelf()),
+          summary: essaySummary(post),
         });
         writeRoute(template, { path: `/writing/${post.slug}` }, head, bodyHtml);
         wrote++;
@@ -3125,13 +3143,13 @@ async function main() {
       const rec = withRewrite(raw);
       const url = `${SITE_URL}/writing/${rec.slug}`;
       const image = rec.coverImage || ogImageUrl(rec.title, rec.pillar || undefined);
-      const description = rec.excerpt || rec.title;
+      const description = essaySummary(rec) || rec.excerpt || rec.title;
       const publishedIso = rec.publishedAt
         ? new Date(rec.publishedAt).toISOString()
         : new Date(rec.createdAt || Date.parse("2026-01-01")).toISOString();
       const modifiedIso = rec.updatedAt ? new Date(rec.updatedAt).toISOString() : publishedIso;
       const head = buildHead({
-        title: rec.title,
+        title: essaySearchTitle(rec.slug, rec.title),
         description,
         url,
         image,
@@ -3155,6 +3173,7 @@ async function main() {
         published: publishedIso,
         modified: modifiedIso,
         related: relatedHtml(rec.slug, liveShelf()),
+        summary: essaySummary(rec),
       });
       writeRoute(template, { path: `/writing/${rec.slug}` }, head, bodyHtml);
       wrote++;
@@ -3176,13 +3195,13 @@ async function main() {
     const rewrite = SHELF.overrideRecords.get(e.slug);
     const url = `${SITE_URL}/writing/${e.slug}`;
     const title = rewrite?.title || e.title;
-    const description = (rewrite ? rewrite.excerpt : e.blurb) || title;
+    const description = essaySummary(rewrite) || (rewrite ? rewrite.excerpt : e.blurb) || title;
     const image = ogImageUrl(title);
     const rec = rewrite
       ? { slug: e.slug, title, excerpt: rewrite.excerpt, body: rewrite.body, publishedAt: rewrite.updated, createdAt: rewrite.updated, updatedAt: rewrite.updated }
       : null;
     const head = buildHead({
-      title,
+      title: essaySearchTitle(e.slug, title),
       description,
       url,
       image,
@@ -3215,6 +3234,7 @@ async function main() {
           published: rec.publishedAt,
           modified: rec.updatedAt,
           related: relatedHtml(e.slug, liveShelf()),
+          summary: essaySummary(rewrite),
         })
       : "";
     writeRoute(template, { path: `/writing/${e.slug}` }, head, bodyHtml);

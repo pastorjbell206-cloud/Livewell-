@@ -7,7 +7,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { capDescription } from "@/components/SEOMeta";
+import { capDescription, searchTitle } from "@/components/SEOMeta";
 import SEARCH_TITLES from "./searchTitles.json";
 
 const ROOT = path.resolve(__dirname, "../../..");
@@ -46,10 +46,10 @@ describe("page titles", () => {
     // search title from lib/searchTitles.json instead.
     for (const m of prerender.matchAll(/path: "([^"]*)",\s*title: "([^"]+)",/g)) {
       const title = (SEARCH_TITLES as Record<string, string>)[m[1]] ?? m[2];
-      const full = /James Bell|LiveWell/.test(title) ? title : `${title} | LiveWell`;
+      const full = searchTitle(title);
       expect(full.length, full).toBeLessThanOrEqual(60);
     }
-    for (const title of Object.values(SEARCH_TITLES)) expect(`${title} | LiveWell`.length, title).toBeLessThanOrEqual(60);
+    for (const title of Object.values(SEARCH_TITLES)) expect(searchTitle(title).length, title).toBeLessThanOrEqual(60);
   });
 
   it("ends every search title with the short name, in both head builders", () => {
