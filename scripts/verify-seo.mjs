@@ -72,9 +72,54 @@ for (const r of routes) {
   }
 }
 
+// Every indexable prerendered page. Duplicate titles fail. A title over 60
+// characters, or a description under 70, is a warning.
+const redirectSources = new Set();
+try {
+  const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
+  for (const rule of vercel.redirects || []) {
+    if (typeof rule.source === "string" && !rule.source.includes("(") && !rule.source.includes(":")) redirectSources.add(rule.source.replace(/\/$/, "") || "/");
+  }
+} catch { /* no redirect list */ }
+
+const byTitle = new Map();
+const warnings = [];
+let scanned = 0;
+function walk(dir, rel) {
+  for (const name of fs.readdirSync(dir)) {
+    const abs = path.join(dir, name);
+    if (fs.statSync(abs).isDirectory()) walk(abs, `${rel}/${name}`);
+    else if (name === "index.html") {
+      const route = rel || "/";
+      if (redirectSources.has(route)) continue;
+      const html = fs.readFileSync(abs, "utf8");
+      if (/name="robots"\s+content="[^"]*noindex/i.test(html)) continue;
+      scanned++;
+      const title = ((html.match(/<title>([^<]*)<\/title>/) || [])[1] || "").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
+      const desc = (html.match(/<meta\s+name="description"\s+content="([^"]*)"/) || [])[1] || "";
+      if (title) {
+        const list = byTitle.get(title) || [];
+        list.push(route);
+        byTitle.set(title, list);
+      }
+      if (title.length > 60) warnings.push(`${route}: title is ${title.length} characters`);
+      if (desc && desc.length < 70) warnings.push(`${route}: description is ${desc.length} characters`);
+    }
+  }
+}
+if (fs.existsSync(DIST)) walk(DIST, "");
+for (const [title, routes] of byTitle) {
+  if (routes.length > 1) problems.push(`duplicate title "${title}" on ${routes.join(", ")}`);
+}
+if (warnings.length) {
+  console.warn(`[verify-seo] ${warnings.length} title/description warning(s) across ${scanned} indexable pages`);
+  for (const w of warnings.slice(0, 15)) console.warn(`  - ${w}`);
+  if (warnings.length > 15) console.warn(`  - … ${warnings.length - 15} more`);
+}
+
 if (problems.length) {
   console.error(`[verify-seo] ${problems.length} problem(s) across ${checked} checked routes:`);
   for (const p of problems.slice(0, 40)) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log(`[verify-seo] clean: ${checked} routes prerendered with real title, description, canonical, OG, and Article JSON-LD.`);
+console.log(`[verify-seo] clean: ${checked} routes prerendered with real title, description, canonical, OG, and Article JSON-LD. ${scanned} indexable pages, no duplicate titles.`);

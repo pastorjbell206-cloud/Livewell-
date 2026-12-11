@@ -155,7 +155,8 @@ export default function WisdomTopic() {
 
   // "What the Bible Says About Anxiety and Worry"; a label that is already a
   // clause ("When You Are Afraid") keeps its own order. The prerender matches.
-  const title = /^(When|Why)\b/.test(entry.label) ? `${entry.label}: What the Bible Says` : `What the Bible Says About ${entry.label}`;
+  const searchLabel = entry.id === "caregiving" ? "Caregiving" : entry.label;
+  const title = /^(When|Why)\b/.test(searchLabel) ? `${searchLabel}: What the Bible Says` : `What the Bible Says About ${searchLabel}`;
   const description = entry.framing.length > 155 ? entry.framing.slice(0, 152).trimEnd() + "…" : entry.framing;
   const canonical = `https://www.livewellbyjamesbell.co/wisdom/${entry.id}`;
   const articleSchema = {

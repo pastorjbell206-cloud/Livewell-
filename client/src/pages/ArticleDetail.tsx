@@ -501,6 +501,8 @@ interface EssayView {
   slug: string;
   title: string;
   excerpt: string | null;
+  /** Present only when an editor has written one. Never invented here. */
+  summary?: string | null;
   body: string | null;
   pillar: string | null;
   coverImage: string | null;
@@ -724,7 +726,8 @@ export default function ArticleDetail() {
     ),
   };
   const esvNotice = owesEsvNotice(bodyMarkdown, { rewrite: Boolean(rewritten) });
-  const description = post.excerpt || post.title;
+  const inShort = typeof post.summary === "string" ? post.summary.trim() : "";
+  const description = inShort || post.excerpt || post.title;
   const ogImage = post.coverImage || OG_DEFAULT_IMAGE;
   const publishedIso = String(post.publishedAt || post.createdAt || "");
   const author = ARTICLE_AUTHORS[post.slug] ?? "James Bell";
@@ -742,7 +745,13 @@ export default function ArticleDetail() {
         <ReadingProgressBar />
       </div>
       <SEOMeta
-        title={post.title}
+        title={
+          post.slug.startsWith("teen-") && !/teen/i.test(post.title)
+            ? `${post.title}, for teenagers`
+            : post.slug === "what-the-bible-actually-says-about-money-and-wealth"
+              ? "What the Bible Actually Says About Money and Wealth"
+              : post.title
+        }
         description={description}
         image={ogImage}
         url={canonical}
@@ -761,7 +770,8 @@ export default function ArticleDetail() {
             undefined,
             undefined,
             undefined,
-            author
+            author,
+            inShort || undefined
           ),
           getBreadcrumbSchema([
             { name: "Home", url: SITE_URL },
@@ -837,6 +847,12 @@ export default function ArticleDetail() {
               >
                 {smartQuotes(post.excerpt)}
               </p>
+            )}
+            {inShort && (
+              <aside aria-label="In short" style={{ margin: "1.25rem 0 0", maxWidth: "36em" }}>
+                <p className="eyebrow">In short</p>
+                <p style={{ fontFamily: "var(--font-reading)", color: "var(--ink)", margin: "0.4rem 0 0" }}>{smartQuotes(inShort)}</p>
+              </aside>
             )}
 
             {/* Mustard rule */}

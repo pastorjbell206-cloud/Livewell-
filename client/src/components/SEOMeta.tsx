@@ -36,6 +36,14 @@ interface SEOMetaProps {
  *  og:site_name and on the pages that are about James himself. */
 const TITLE_SUFFIX = "LiveWell";
 
+/** Search title. The site name is left off when the page title already names
+ *  the site, or when the page title is already longer than 55 characters. */
+export function searchTitle(title: string): string {
+  const bare = title.trim();
+  if (bare.includes("James Bell") || bare.includes("LiveWell") || bare.length > 55) return bare;
+  return `${bare} | ${TITLE_SUFFIX}`;
+}
+
 /**
  * A search description of about 155 characters. A longer one is cut back to
  * its last whole sentence that fits, or to a whole word with an ellipsis.
@@ -67,8 +75,7 @@ export function SEOMeta({
   // Brand-once: append the site name only when the title doesn't already carry
   // the brand. Matching the full SITE_NAME missed titles ending "| LiveWell" or
   // "— by James Bell", which then shipped doubled.
-  const fullTitle =
-    title.includes("James Bell") || title.includes("LiveWell") ? title : `${title} | ${TITLE_SUFFIX}`;
+  const fullTitle = searchTitle(title);
   const description = capDescription(rawDescription);
   // Canonical: an explicit `url` always wins. Otherwise derive it from the
   // current route so each page self-canonicalizes — without this, every page
@@ -219,7 +226,8 @@ export function getArticleSchema(
   articleBody?: string,
   wordCount?: number,
   articleSection?: string,
-  authorName?: string
+  authorName?: string,
+  abstractText?: string
 ) {
   return {
     "@context": "https://schema.org",
@@ -232,6 +240,7 @@ export function getArticleSchema(
     dateModified: modifiedDate ?? publishedDate,
     inLanguage: "en",
     ...(articleSection ? { articleSection } : {}),
+    ...(abstractText ? { abstract: abstractText } : {}),
     ...(articleBody ? { articleBody } : {}),
     ...(wordCount ? { wordCount } : {}),
     author: {
