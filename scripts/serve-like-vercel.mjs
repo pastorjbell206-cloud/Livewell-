@@ -21,6 +21,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
+import { isUnknownSlug } from "./lib/slug-guard.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (name, fallback) => {
@@ -173,9 +174,18 @@ export function createServer() {
     if (direct) return send(req, res, 200, direct);
     const own = fileAt(path.join(clean, "index.html"));
     if (own) return send(req, res, 200, own);
+    // A known first segment, but a slug the content indexes do not have.
+    // Same answer for every user agent.
+    const lookup = clean || "/";
+    if (isUnknownSlug(lookup)) {
+      const missing = fileAt("404.html");
+      if (missing) return send(req, res, 404, missing);
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Not found");
+      return;
+    }
     // Known first segments only. A path with a dot never matches, so a
     // missing file stays a 404. Unknown segments fall through to 404.html.
-    const lookup = clean || "/";
     if (spaRewrites.some((rule) => rule.re.test(lookup))) {
       return send(req, res, 200, path.join(DIR, "index.html"));
     }
