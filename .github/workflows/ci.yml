@@ -89,6 +89,7 @@ jobs:
           node scripts/build-family-films.mjs --check
           node scripts/build-memory-verses.mjs --check
           node scripts/route-segments.mjs --check
+          node scripts/build-known-paths.mjs --check
           node scripts/build-tracks-index.mjs --check
           node scripts/validate-tracks.mjs
           node scripts/validate-academy.mjs
