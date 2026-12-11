@@ -31,9 +31,13 @@ export const GUARDED_PREFIXES = [
   "/resources/creeds/",
   "/nation/",
   "/compare/",
+  "/preview/",
+  "/study/word/",
 ];
 
-const FAIL_OPEN = [/^\/admin(?:\/|$)/, /^\/preview(?:\/|$)/, /^\/study\/word(?:\/|$)/, /^\/academy\/certificate(?:\/|$)/];
+// Admin ids are rows in the database, not a content index. A certificate
+// name is whatever the reader types. Neither is a closed set of slugs.
+const FAIL_OPEN = [/^\/admin(?:\/|$)/, /^\/academy\/certificate(?:\/|$)/];
 
 export function normalizePath(pathname) {
   const pathOnly = String(pathname ?? "/").split("?")[0].split("#")[0];

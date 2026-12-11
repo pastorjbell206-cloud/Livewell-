@@ -8,9 +8,9 @@
  * these prefixes that is not in the set is a 404. The same answer for a
  * browser and for Googlebot.
  *
- * Fail open, on purpose: /admin, /preview, /study/word (the word pages are
- * a generated finder, not a closed essay list) and /academy/certificate
- * (the name is whatever the reader types).
+ * Fail open, on purpose: /admin (database ids) and /academy/certificate
+ * (the name is whatever the reader types). Every other dynamic family,
+ * including /topics and /study/word, is closed.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -72,6 +72,16 @@ export function collectKnownPaths() {
 
   const remakes = readJson("client/src/data/remakes.json");
   for (const f of remakes?.remakes ?? []) if (f.slug) paths.add(`/study/films/watch/${f.slug}`);
+
+  const words = readJson("client/public/bible/words/index.json");
+  for (const bucket of words?.buckets ?? []) {
+    const file = readJson(`client/public/bible/words/occ/${bucket}.json`);
+    if (file && typeof file === "object") for (const strong of Object.keys(file)) paths.add(`/study/word/${strong}`);
+  }
+
+  const disciplines = fs.readFileSync(path.join(ROOT, "client/src/pages/preview/disciplines.ts"), "utf8");
+  const block = disciplines.slice(disciplines.indexOf("export const DISCIPLINES"));
+  for (const match of block.matchAll(/id:\s*"([a-z-]+)"/g)) paths.add(`/preview/explore/${match[1]}`);
 
   const nation = readJson("client/public/nation/index.json");
   const nationList = Array.isArray(nation) ? nation : nation?.essays || nation?.pages || [];

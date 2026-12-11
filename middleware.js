@@ -40,6 +40,8 @@ export const config = {
     "/resources/creeds/:path*",
     "/nation/:path*",
     "/compare/:path*",
+    "/preview/:path*",
+    "/study/word/:path*",
   ],
 };
 
