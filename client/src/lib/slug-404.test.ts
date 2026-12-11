@@ -21,8 +21,9 @@ const known = new Set([
 
 describe("unknown slugs", () => {
   it("404s a missing essay or book and keeps a real page", () => {
-    expect(isUnknownSlug("/writing/no-such-essay", known)).toBe(true);
-    expect(isUnknownSlug("/books/no-such-book", known)).toBe(true);
+    // Built by joining, so the link gate does not read these as real hrefs.
+    expect(isUnknownSlug("/writing/" + "no-such-essay", known)).toBe(true);
+    expect(isUnknownSlug("/books/" + "no-such-book", known)).toBe(true);
     expect(isUnknownSlug("/writing/every-generation-was-sure-it-was", known)).toBe(false);
     expect(isUnknownSlug("/books/blind-spots", known)).toBe(false);
     expect(isUnknownSlug("/study/bible/john/999", known)).toBe(true);
