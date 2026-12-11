@@ -7,6 +7,8 @@ import {
   trackReturnReader,
   trackBookClick,
   trackReturnReaderOnce,
+  trackNewsletterSignup,
+  trackNewsletterSignupStarted,
 } from "./telemetry";
 
 // Replace the real Vercel Web Analytics module with a spy: tests observe
@@ -113,5 +115,17 @@ describe("trackReturnReaderOnce records first-ever, counts every later load", ()
     vi.stubGlobal("window", undefined);
     expect(() => trackReturnReaderOnce()).not.toThrow();
     expect(mockedTrack).not.toHaveBeenCalled();
+  });
+});
+
+describe("newsletter events stay distinct and carry no address", () => {
+  it("trackNewsletterSignup is the server-accepted event", () => {
+    trackNewsletterSignup("footer", "pastor");
+    expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup", { source: "footer", audienceType: "pastor" });
+  });
+
+  it("trackNewsletterSignupStarted is intent, source only", () => {
+    trackNewsletterSignupStarted("home");
+    expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup_started", { source: "home" });
   });
 });

@@ -63,8 +63,12 @@
 .home-way svg{flex:none;color:var(--ink-muted)}
 .home-way:hover{text-decoration:underline;text-decoration-color:var(--mustard);text-decoration-thickness:1px;text-underline-offset:.16em}
 .home-who{margin:0 0 var(--s-4);max-width:62ch;font-family:var(--B);font-size:18px;line-height:1.6;color:var(--ink)}
-.home-signup{margin:var(--s-3) 0 0}
-.home-signup__label{margin:0 0 8px;font-family:var(--U);font-size:14px;font-weight:600;line-height:1.4;color:var(--ink)}
+/* Email band under the hero. .home-p is stage-muted for the Academy; here the room is cream. */
+section.home-signup{margin:0}
+.home-signup__inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(16rem,0.85fr);gap:var(--s-5);align-items:end}
+html:root .home-signup .home-p{color:var(--ink);max-width:40em}
+.home-signup__note{margin:12px 0 0;max-width:42ch;font-family:var(--U);font-size:14px;line-height:1.5;color:var(--ink-muted)}
+.home-signup__note a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:.2em}
 .home-endsline{align-items:flex-start}
 .home-endsline svg{margin-top:12px}
 .home-helpbar{display:flex;align-items:center;gap:12px;margin:var(--s-4) 0 0;padding:12px 16px;border:1.5px solid var(--mustard);font-family:var(--U);font-size:16px;line-height:1.4;color:var(--ink)}
@@ -200,7 +204,8 @@
   .home-doors-more .lw-frame{padding:3px}
   .home-doors-more .lw-door__text{margin-top:0}
   .home-doors-more .lw-door__t{font-size:22px}
-  .home-two,.home-two--flip,.home-desk,.home-james{grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
+  .home-two,.home-two--flip,.home-desk,.home-james,.home-signup__inner{grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
+  .home-signup__inner{align-items:start}
   .home-two--flip .home-two__art{order:-1}
   .home-two__art{max-width:520px}
   .home-james__art{max-width:240px}

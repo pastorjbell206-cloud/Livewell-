@@ -157,16 +157,32 @@ describe("Home's tonight line", () => {
   });
 });
 
-describe("Home's five sections", () => {
-  it("are the hero, the films, the Academy, a hard question and tonight at the table, and nothing else", () => {
-    // Redesign Round 2 (2026-12-09): the doors, the shelf, the history strip, the desk and Find James
-    // each have their own page; the homepage keeps five sections.
+describe("Home's sections", () => {
+  it("are the hero, the email field, the films, the Academy, a hard question and tonight at the table", () => {
+    // Redesign Round 2 (2026-12-09) kept five sections. The email band sits under the hero
+    // and above the films; the hero itself is unchanged.
     setToday(2026, 10, 27);
-    renderHome();
+    const fetch = renderHome();
     const sections = Array.from(document.querySelectorAll("main > section, main section.home-sec, main section.home-hero"));
-    const names = sections.map((sec) => sec.className.match(/home-(hero|sec--\w+|sec)\b/)?.[0]);
-    expect(sections).toHaveLength(5);
-    expect(names[0]).toBe("home-hero");
+    expect(sections).toHaveLength(6);
+    expect(sections[0].classList.contains("home-hero")).toBe(true);
+    const signup = screen.getByRole("region", { name: "New essays, sent to you." });
+    expect(sections[1]).toBe(signup);
+    expect(sections[2]).toBe(screen.getByRole("region", { name: "Press play on the whole story." }));
+    expect(signup.querySelector(".home-hero")).toBeNull();
+    const form = signup.querySelector("form.ss-form") as HTMLFormElement;
+    expect(form.method).toBe("post");
+    expect(form.getAttribute("action")).toBe("https://jamesbell333289.substack.com/api/v1/free?nojs=true");
+    const email = form.querySelector('input[name="email"]') as HTMLInputElement;
+    expect(email.type).toBe("email");
+    expect(email.required).toBe(true);
+    expect(within(signup).getByRole("link", { name: "Read on Substack first" }).getAttribute("href")).toBe("https://substack.com/@jamesbell333289");
+    expect(within(signup).getByRole("link", { name: "Read on Substack first" }).getAttribute("target")).toBe("_blank");
+    form.addEventListener("submit", (e) => e.preventDefault());
+    email.value = "reader@example.com";
+    fireEvent.submit(form);
+    const urls = fetch.mock.calls.map(([url]) => String(url));
+    expect(urls.some((u) => u.includes("subscribers.subscribe"))).toBe(false);
     expect(screen.queryByRole("region", { name: "Where to begin." })).toBeNull();
     const academy = screen.getByRole("region", { name: "Five levels, one road." });
     expect(academy).toHaveTextContent(ACADEMY_LINE);

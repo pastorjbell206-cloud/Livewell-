@@ -6,10 +6,11 @@
  *    Find, the three steps as black cards with a film still each, tonight's
  *    line (and Continue, when this device has something to pick up) and the
  *    choices of /start.
- * 2. The Bible films, playing in place.
- * 3. The Academy: five levels, one road.
- * 4. A hard question, asked straight.
- * 5. Tonight at the table.
+ * 2. One email field. Substack sends the essays. Nothing pops up.
+ * 3. The Bible films, playing in place.
+ * 4. The Academy: five levels, one road.
+ * 5. A hard question, asked straight.
+ * 6. Tonight at the table.
  *
  * Everything that used to follow (the eight doors, the Bible shelf, the
  * history strip, the latest writing and books, Find James) has its own page
@@ -32,6 +33,9 @@ import { useNear } from "@/components/art/useNear";
 import { ACADEMY_LINE } from "@/lib/academy";
 import { HOME_HEADLINE, HOME_LINE, HOME_LINKED_HREF, HOME_LINKED_WORD, META_DESCRIPTION } from "@/lib/positioning";
 import { followHash } from "@/lib/followHash";
+import { channelUrl } from "@/lib/channels";
+import { SUBSTACK_URL } from "@/lib/site";
+import { SubstackSignupForm } from "@/components/SubstackSignupForm";
 import HomeFind from "./home/HomeFind";
 import TonightSlot, { readShellLines } from "./home/TonightSlot";
 import { ROAD_CHIPS } from "./home/roadChips";
@@ -197,6 +201,30 @@ export default function Home() {
             <Tonight />
             {/* The choices of /start, one chip each: five roads, and the doubter's and the pastor's page. */}
             <RoadChips />
+          </div>
+        </div>
+      </section>
+
+      {/* EMAIL: one field, directly under the hero. No popup, no timer. */}
+      <section className="home-sec home-sec--warm home-signup" aria-labelledby="home-signup-title">
+        <div className="home-wrap home-signup__inner">
+          <div>
+            <p className="home-eyebrow">By email</p>
+            <h2 id="home-signup-title" className="home-h2">
+              New essays, sent to you.
+            </h2>
+            <p className="home-p">
+              Serious writing on what Christians believe, why it holds, and how to live it. Sent from Substack. Leave whenever you like.
+            </p>
+          </div>
+          <div>
+            <SubstackSignupForm source="home" />
+            <p className="home-signup__note">
+              Substack will email you a link to confirm.{" "}
+              <a href={channelUrl("substack") ?? SUBSTACK_URL} target="_blank" rel="noopener noreferrer">
+                Read on Substack first
+              </a>
+            </p>
           </div>
         </div>
       </section>

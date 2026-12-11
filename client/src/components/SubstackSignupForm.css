@@ -1,0 +1,18 @@
+/*
+ * The Substack email field, shared by the homepage band and /subscribe.
+ * Tokens only. 16px type so a phone does not zoom the page on focus.
+ * The button uses the site's .btn (a pill). The field matches its height.
+ */
+.ss-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.ss-form__field{flex:1 1 14rem;width:auto;min-width:0;height:48px;min-height:48px;max-height:48px;padding:0 16px;border:1.5px solid var(--ink);border-radius:var(--lw-btn-r);background:var(--card);color:var(--ink);font-family:var(--U);font-size:16px;line-height:1.3}
+.ss-form__field::placeholder{color:var(--ink-muted);opacity:1}
+.ss-form__go{flex:0 0 auto;height:48px;min-height:48px}
+.ss-form--dark .ss-form__field{background:var(--stage-2);color:var(--stage-ink);border-color:color-mix(in srgb, var(--stage-ink) 40%, transparent)}
+.ss-form--dark .ss-form__field::placeholder{color:var(--stage-muted)}
+.ss-note{margin:12px 0 0;font-family:var(--U);font-size:14px;line-height:1.5;color:var(--ink-muted)}
+.ss-note a{color:inherit;text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:.2em}
+@media (max-width:420px){
+  .ss-form{flex-direction:column;align-items:stretch}
+  .ss-form__field{flex:0 0 auto;width:100%}
+  .ss-form__go{width:100%}
+}
