@@ -117,8 +117,14 @@ jobs:
       # Unknown first segments are a real 404. Known pages, including every
       # sitemap URL, stay 200. This is the blocking check; the Lighthouse job
       # below does not gate the pull request.
+      # sitemap runs after vite build, so the file is in client/public and not
+      # yet in dist. Production's build:vercel generates it before vite, and
+      # the file is part of the deploy. Copy it into the output the emulator
+      # serves, or the sweep looks up a sitemap the build never copied.
       - name: HTTP status (unknown URLs 404, sitemap URLs 200)
-        run: node scripts/verify-status.mjs --local --sitemap
+        run: |
+          cp client/public/sitemap.xml dist/public/sitemap.xml
+          node scripts/verify-status.mjs --local --sitemap
 
   quality:
     # Lighthouse + axe against the built site, in a runner where Chrome exists.
