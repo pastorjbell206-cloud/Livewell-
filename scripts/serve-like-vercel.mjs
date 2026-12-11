@@ -7,7 +7,8 @@
  * how a Study Bible chapter sat at 43 for performance while the home page
  * read 100 (docs/work/audit-2026-11/technical.md, T13). This server follows
  * vercel.json instead: the redirects first, then the file at the address,
- * then the address's own prerendered index.html, then the app shell.
+ * then the address's own prerendered index.html, then a rewrite to the
+ * app shell for a known first path segment, then 404.html with status 404.
  *
  * There is no database here. /api/trpc/* answers with empty data so a page
  * shows its no-data state at once instead of waiting on a refused connection;
@@ -60,8 +61,23 @@ export function sourceToRegExp(source) {
   return new RegExp(`^${pattern}/?$`);
 }
 
+function loadConfig() {
+  return JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "vercel.json"), "utf8"));
+}
+
+/**
+ * SPA rewrites only. Each source is a raw anchored regex, the same string
+ * Vercel receives. sourceToRegExp cannot read these (it rewrites groups).
+ * API rewrites are skipped: this server has no function behind them.
+ */
+export function loadSpaRewrites(config = loadConfig()) {
+  return (config.rewrites ?? [])
+    .filter((rule) => rule.destination === "/index.html")
+    .map((rule) => ({ re: new RegExp(`^${rule.source}$`) }));
+}
+
 function loadRedirects() {
-  const config = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "vercel.json"), "utf8"));
+  const config = loadConfig();
   return (config.redirects ?? [])
     // Host rules (the apex to www redirect) have no meaning on localhost.
     .filter((r) => !r.has)
@@ -121,6 +137,7 @@ function send(req, res, status, file) {
 
 export function createServer() {
   const redirects = loadRedirects();
+  const spaRewrites = loadSpaRewrites();
   return http.createServer((req, res) => {
     const url = new URL(req.url ?? "/", "http://localhost");
     let pathname;
@@ -154,15 +171,18 @@ export function createServer() {
     const clean = pathname.replace(/\/+$/, "");
     const direct = clean && fileAt(clean);
     if (direct) return send(req, res, 200, direct);
-    // A missing file with an extension is a real 404 on Vercel (the catch-all
-    // rewrite skips any path with a dot in it).
-    if (/\.[A-Za-z0-9]+$/.test(clean)) {
-      res.writeHead(404, { "Content-Type": "text/plain" });
-      res.end("Not found");
-      return;
-    }
     const own = fileAt(path.join(clean, "index.html"));
-    send(req, res, 200, own ?? path.join(DIR, "index.html"));
+    if (own) return send(req, res, 200, own);
+    // Known first segments only. A path with a dot never matches, so a
+    // missing file stays a 404. Unknown segments fall through to 404.html.
+    const lookup = clean || "/";
+    if (spaRewrites.some((rule) => rule.re.test(lookup))) {
+      return send(req, res, 200, path.join(DIR, "index.html"));
+    }
+    const notFound = fileAt("404.html");
+    if (notFound) return send(req, res, 404, notFound);
+    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Not found");
   });
 }
 

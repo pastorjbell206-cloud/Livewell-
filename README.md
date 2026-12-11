@@ -56,6 +56,16 @@ Or use the **Import All Content** button on the admin dashboard.
 
 ---
 
+## How to add a page
+
+Add the route in `client/src/App.tsx`. A new top-level path (the first segment, such as `/notes`) is not answered by the app shell until `vercel.json` names it. After adding the route, run:
+
+```
+node scripts/route-segments.mjs --write
+```
+
+Commit `vercel.json` with the route. `node scripts/route-segments.mjs --check` fails when the two lists drift. A path that is not in the list returns 404.
+
 ## What to test before publishing
 
 1. Hard refresh the live site after deploy (`Ctrl+Shift+R`)
