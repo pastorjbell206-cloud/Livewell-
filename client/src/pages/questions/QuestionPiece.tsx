@@ -20,6 +20,8 @@ import { ArrowLeft, ArrowRight, ArrowUp, BookOpen, MessageCircleQuestion } from 
 import Layout from "@/components/Layout";
 import PushBack from "@/components/PushBack";
 import { SEOMeta } from "@/components/SEOMeta";
+import { InShortFor } from "@/components/InShortBox";
+import { answerBoxFor } from "@/data/answerBoxes";
 import PageHead from "@/components/art/PageHead";
 import { LoadFailed } from "@/components/LoadFailed";
 import { SCRIPTURE_BOOKS } from "@/lib/scripture-ref";
@@ -106,10 +108,15 @@ export default function QuestionPiece() {
 
   return (
     <Layout>
-      {p && <SEOMeta title={p.question} description={p.shortAnswer} url={`${SITE}${pieceHref(area, slug)}`} type="article" noindex={pending} />}
+      {p && <SEOMeta title={p.question} description={answerBoxFor(pieceHref(area, slug))?.description || p.shortAnswer} url={`${SITE}${pieceHref(area, slug)}`} type="article" noindex={pending} />}
       <Waiting when={!failed && !p} />
       <PageHead door={entry?.title ?? "The case for the faith"} doorHref={entry ? areaHref(area) : QUESTIONS_ROOM} title={listed?.question ?? "Opening the question…"} width="var(--w-read)" />
       {listed && pending && <ReviewLine width="var(--w-read)" />}
+      {p && (
+        <div style={{ background: "var(--bone)", padding: "0 var(--gutter)" }}>
+          <InShortFor path={pieceHref(area, slug)} />
+        </div>
+      )}
       {p && <NarratedFilm page={`/questions/${area}/${slug}`} />}
 
       {failed ? (

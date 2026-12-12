@@ -10,6 +10,8 @@ import Layout from "@/components/Layout";
 import Place from "@/components/art/Place";
 import { Prose } from "@/lib/prose";
 import { SEOMeta, getArticleSchema, getBreadcrumbSchema } from "@/components/SEOMeta";
+import { InShortFor } from "@/components/InShortBox";
+import { answerBoxFor } from "@/data/answerBoxes";
 import ArticleProgress from "@/components/ArticleProgress";
 import { AudienceShare } from "@/components/AudienceShare";
 import { useEssayCompletion } from "@/lib/useEssayCompletion";
@@ -73,7 +75,7 @@ export default function NationEssay({ slug }: { slug: string }) {
 
   return (
     <Layout>
-      <SEOMeta title={(SEARCH_TITLES as Record<string, string>)[`/nation/${slug}`] ?? e?.title ?? "The Bible and American Politics"} description={e?.subtitle ?? ""} url={url} image={e ? ogImageUrl(e.title, "Christ and the Nation") : undefined} structuredData={structuredData} />
+      <SEOMeta title={(SEARCH_TITLES as Record<string, string>)[`/nation/${slug}`] ?? e?.title ?? "The Bible and American Politics"} description={answerBoxFor(`/nation/${slug}`)?.description || e?.subtitle || ""} url={url} image={e ? ogImageUrl(e.title, "Christ and the Nation") : undefined} structuredData={structuredData} />
       {e && <ArticleProgress readTime={readTime} />}
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
@@ -83,6 +85,14 @@ export default function NationEssay({ slug }: { slug: string }) {
           {e?.subtitle && <p style={{ fontFamily: "var(--B)", fontSize: "18px", lineHeight: 1.7, color: "rgba(245,240,230,0.78)", maxWidth: "62ch" }}>{e.subtitle}</p>}
         </div>
       </section>
+
+      {e && (
+        <div style={{ background: "var(--bone)", padding: "var(--s-4) var(--s-4) 0" }}>
+          <div style={wrap}>
+            <InShortFor path={`/nation/${slug}`} />
+          </div>
+        </div>
+      )}
 
       {e?.sections.map((s, i) => (
         <section key={s.id} style={{ background: i % 2 ? "var(--bone-warm)" : "var(--bone)", padding: "var(--s-5) var(--s-4)" }}>

@@ -6,6 +6,8 @@ import InnerHead from "@/components/art/InnerHead";
 import { S } from "./compareStyles";
 import { SITE_URL } from "@/lib/site";
 import { isPublicEssayHref } from "@/lib/shelf";
+import { InShortFor } from "@/components/InShortBox";
+import { answerBoxFaq } from "@/data/answerBoxes";
 
 /* ── data ─────────────────────────────────────────────────────────── */
 
@@ -43,7 +45,7 @@ const COMPARISONS = [
 ];
 
 const SHARED_GROUND = [
-  "The Nicene Creed (325 AD) — both affirm the Trinity, the incarnation, the resurrection, and the return of Christ.",
+  `The Nicene Creed, in the longer form associated with the Council of Constantinople in 381: both affirm the Trinity, the incarnation, the resurrection, and the return of Christ. Western churches recite it with the later addition "and the Son" (the filioque), added in the West by degrees (Toledo, 589; Rome, about 1014).`,
   "The authority of Scripture — the disagreement is over whether Scripture stands alone or alongside Sacred Tradition.",
   "The centrality of grace — Catholics and Protestants agree that salvation is by grace. The dispute is over how grace operates.",
   "The moral law — the Ten Commandments, the Sermon on the Mount, the call to love God and neighbor.",
@@ -87,18 +89,21 @@ const FAQ_ITEMS = [
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQ_ITEMS.map((item) => ({
+  mainEntity: [
+    answerBoxFaq("/compare/catholic-vs-protestant"),
+    ...FAQ_ITEMS.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: { "@type": "Answer", text: item.answer },
   })),
+  ],
 };
 
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "Catholic vs. Protestant: What's the Difference?",
-  description: "An honest, detailed comparison of Catholic and Protestant Christianity — authority, salvation, sacraments, worship, and the ground they share.",
+  description: "Catholics and Protestants share the Trinity and salvation by grace, and differ on final authority and on how a sinner is justified.",
   url: "https://www.livewellbyjamesbell.co/compare/catholic-vs-protestant",
   author: { "@type": "Person", name: "James Bell", url: `${SITE_URL}/about` },
   publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
@@ -116,12 +121,14 @@ export default function CatholicVsProtestant() {
     <Layout>
       <SEOMeta
         title="Catholic vs. Protestant: What's the Difference? | LiveWell"
-        description="An honest, detailed comparison of Catholic and Protestant Christianity — authority, salvation, sacraments, worship, and the ground they share."
+        description="Catholics and Protestants share the Trinity and salvation by grace, and differ on final authority and on how a sinner is justified."
         keywords="Catholic vs Protestant, Catholicism, Protestantism, Reformation, sacraments, Sola Scriptura, Sola Fide, Catholic Protestant differences"
         structuredData={[faqSchema, webPageSchema]}
       />
 
       <InnerHead path="/compare/catholic-vs-protestant" title="Catholic vs. Protestant" line="The division that split Western Christianity in 1517 and never healed. The differences are real, and no honest account pretends otherwise. The shared ground still runs deeper than most people on either side admit." plate="arch" />
+
+      <InShortFor path="/compare/catholic-vs-protestant" />
 
       {/* Comparison Table */}
       <section style={S.sectionBone}>

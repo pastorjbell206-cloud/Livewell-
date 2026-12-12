@@ -1355,6 +1355,10 @@ h1, h2, h3 { text-wrap: balance; }
 .essay-title{margin-bottom:20px;text-wrap:balance}
 .essay-title--alone{margin-bottom:28px}
 .essay-dek{font-size:var(--fs-h3);line-height:1.4;margin:0 auto 28px;text-wrap:pretty}
+/* The "In short" answer box: one question, one paragraph, the same block on every page. */
+aside.in-short{box-sizing:border-box;margin:var(--s-4) auto 0;max-width:var(--w-read);padding:var(--s-3) var(--s-4);background:var(--card);border:1px solid var(--border);border-top:3px solid var(--mustard);border-radius:var(--radius-sm);text-align:left}
+aside.in-short > h2{font-family:var(--F);font-weight:500;font-size:var(--fs-h3);line-height:1.25;letter-spacing:-0.01em;color:var(--ink);margin:0 0 var(--s-2)}
+aside.in-short > p{font-family:var(--font-reading);font-size:var(--fs-read);line-height:var(--lh-read);color:var(--ink);margin:0}
 .essay-rule{margin:0 auto 20px}
 .essay-main{padding:0 var(--gutter) var(--s-6)}
 .essay-tools{margin:0 auto;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}

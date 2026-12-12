@@ -6,6 +6,8 @@ import InnerHead from "@/components/art/InnerHead";
 import { S } from "./compareStyles";
 import { SITE_URL } from "@/lib/site";
 import { isPublicEssayHref } from "@/lib/shelf";
+import { InShortFor } from "@/components/InShortBox";
+import { answerBoxFaq } from "@/data/answerBoxes";
 
 /* ── data ─────────────────────────────────────────────────────────── */
 
@@ -48,7 +50,7 @@ const HISTORICAL_TIMELINE = [
   { year: "589", label: "The Filioque", desc: "The Council of Toledo adds 'and the Son' to the Creed. Rome eventually adopts it. Constantinople never does." },
   { year: "1054", label: "The Great Schism", desc: "Cardinal Humbert excommunicates the Patriarch of Constantinople. The Patriarch excommunicates the papal legates. The break is official." },
   { year: "1204", label: "The Fourth Crusade", desc: "Western crusaders sack Constantinople — a Christian city. They loot the churches, desecrate the altars, and install a Latin patriarch. The Orthodox have never forgotten this. Nor should they." },
-  { year: "1964", label: "The Lifting of Anathemas", desc: "Pope Paul VI and Patriarch Athenagoras mutually lift the excommunications of 1054. A gesture. Not a reunion." },
+  { year: "1965", label: "The Lifting of Anathemas", desc: "On December 7, 1965, Pope Paul VI and Patriarch Athenagoras I mutually lift the excommunications of 1054. A gesture. Not a reunion." },
 ];
 
 const SHARED_GROUND = [
@@ -96,18 +98,21 @@ const FAQ_ITEMS = [
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQ_ITEMS.map((item) => ({
+  mainEntity: [
+    answerBoxFaq("/compare/orthodox-vs-catholic"),
+    ...FAQ_ITEMS.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: { "@type": "Answer", text: item.answer },
   })),
+  ],
 };
 
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "Orthodox vs. Catholic: What's the Difference?",
-  description: "A detailed comparison of Eastern Orthodox and Roman Catholic Christianity — the Filioque, papal authority, theosis, icons, and the 1054 schism that divided the Christian world.",
+  description: "Orthodox and Catholic Christians differ mainly on authority: seven ecumenical councils for the Orthodox, universal papal jurisdiction for Catholics.",
   url: "https://www.livewellbyjamesbell.co/compare/orthodox-vs-catholic",
   author: { "@type": "Person", name: "James Bell", url: `${SITE_URL}/about` },
   publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
@@ -125,12 +130,14 @@ export default function OrthodoxVsCatholic() {
     <Layout>
       <SEOMeta
         title="Orthodox vs. Catholic: What's the Difference? | LiveWell"
-        description="A detailed comparison of Eastern Orthodox and Roman Catholic Christianity — the Filioque, papal authority, theosis, icons, and the 1054 schism that divided the Christian world."
+        description="Orthodox and Catholic Christians differ mainly on authority: seven ecumenical councils for the Orthodox, universal papal jurisdiction for Catholics."
         keywords="Orthodox vs Catholic, Eastern Orthodox, Roman Catholic, Great Schism, Filioque, theosis, papal authority, icons, Divine Liturgy, 1054"
         structuredData={[faqSchema, webPageSchema]}
       />
 
       <InnerHead path="/compare/orthodox-vs-catholic" title="Orthodox vs. Catholic" line="One church became two in 1054. The theological differences are real but narrow. The historical wound is deep and unhealed. The sack of Constantinople in 1204 made sure of that." plate="arch" />
+
+      <InShortFor path="/compare/orthodox-vs-catholic" />
 
       {/* Comparison Table */}
       <section style={S.sectionBone}>

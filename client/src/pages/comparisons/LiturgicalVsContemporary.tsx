@@ -5,6 +5,8 @@ import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import { S } from "./compareStyles";
 import { isPublicEssayHref } from "@/lib/shelf";
+import { InShortFor } from "@/components/InShortBox";
+import { answerBoxFaq } from "@/data/answerBoxes";
 
 /* ── data ─────────────────────────────────────────────────────────── */
 
@@ -96,18 +98,21 @@ const FAQ_ITEMS = [
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQ_ITEMS.map((item) => ({
+  mainEntity: [
+    answerBoxFaq("/compare/liturgical-vs-contemporary"),
+    ...FAQ_ITEMS.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: { "@type": "Answer", text: item.answer },
   })),
+  ],
 };
 
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "Liturgical vs. Contemporary Worship: What's the Difference?",
-  description: "A detailed comparison of liturgical and contemporary worship — what each offers, what each costs, the worship wars, and why young people are moving toward liturgy.",
+  description: "Liturgical worship follows a fixed order and forms by repetition. Contemporary worship follows a flexible order and forms by encounter.",
   url: "https://www.livewellbyjamesbell.co/compare/liturgical-vs-contemporary",
   author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
   publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
@@ -125,12 +130,14 @@ export default function LiturgicalVsContemporary() {
     <Layout>
       <SEOMeta
         title="Liturgical vs. Contemporary Worship: What's the Difference? | LiveWell"
-        description="A detailed comparison of liturgical and contemporary worship — what each offers, what each costs, the worship wars, and why young people are moving toward liturgy."
+        description="Liturgical worship follows a fixed order and forms by repetition. Contemporary worship follows a flexible order and forms by encounter."
         keywords="liturgical vs contemporary worship, worship wars, traditional worship, modern worship, hymns vs praise songs, liturgy, Eucharist, worship style, church music"
         structuredData={[faqSchema, webPageSchema]}
       />
 
       <InnerHead path="/compare/liturgical-vs-contemporary" title="Liturgical vs. Contemporary Worship" line="One tradition hands you a prayer book. The other hands you a setlist. The question is not which one you prefer. The question is what kind of Christian each one produces over thirty years." plate="arch" />
+
+      <InShortFor path="/compare/liturgical-vs-contemporary" />
 
       {/* Comparison Table */}
       <section style={S.sectionBone}>
