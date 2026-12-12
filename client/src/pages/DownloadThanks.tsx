@@ -102,7 +102,7 @@ export default function DownloadThanks() {
               Back to Downloads
             </Link>
             <Link href="/books" className="btn--text">
-              Books by James Bell
+              Books by James C. Bell
             </Link>
             <Link href="/subscribe" className="btn--text">
               New essays by email

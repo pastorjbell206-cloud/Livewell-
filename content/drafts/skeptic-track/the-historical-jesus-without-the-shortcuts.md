@@ -9,7 +9,7 @@ read_time_minutes: 9
 excerpt: "What you can defend historically. What you can't. Why the discipline is structurally tilted against ever proving a resurrection, and what still changes if it happened."
 ---
 
-There is a version of me that would have skimmed this essay for the trick. I spent years as an atheist, and I had learned where the sleight of hand usually hides in a Christian argument, the place where a modest claim quietly swaps itself for an enormous one and hopes you do not notice the exchange. So let me do the opposite. Let me show you my hands.
+There is a version of me that would have skimmed this essay for the trick. So let me do the opposite. Let me show you my hands.
 
 Here is what I will not do. I will not tell you that history proves the resurrection. It does not. It cannot. And a Christianity that needs it to is standing on ground that will not hold.
 

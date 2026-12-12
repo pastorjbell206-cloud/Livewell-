@@ -27,7 +27,7 @@ import { BOOKLETS, HELD_BOOKLETS } from "./booklets";
 import { BOOK_SHELF } from "@/lib/bookShelf";
 import { SHELF_ITEMS } from "@/lib/shelfItems";
 import { DOWNLOAD_KINDS } from "@shared/downloads";
-import { earlierLine, formerlyLine } from "@/components/FreeEbookButtons";
+import { earlierLine } from "@/components/FreeEbookButtons";
 
 const ROOT = path.resolve(__dirname, "../../..");
 const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -35,15 +35,17 @@ const RULES: { source: string; destination: string }[] = JSON.parse(read("vercel
 const APP = read("client/src/App.tsx");
 
 describe("the renamed books", () => {
-  it("James's two renames are the names in use", () => {
+  it("the LiveWell Press titles are the names in use", () => {
     const byId = new Map(NAMES.books.map((b) => [b.id, b]));
-    expect(byId.get("the-monster-in-the-mirror")).toMatchObject({ slug: "blind-spots", title: "Blind Spots" });
-    expect(byId.get("when-god-bless-america")).toMatchObject({ slug: "a-higher-allegiance", title: "A Higher Allegiance", subtitle: "Reclaiming Jesus from American Politics" });
+    expect(byId.get("the-monster-in-the-mirror")).toMatchObject({ slug: "blind-spots", title: "Blind Spots", subtitle: "How Christians Misread the Bible and How to See Clearly" });
+    expect(byId.get("when-god-bless-america")).toMatchObject({ slug: "a-higher-allegiance", title: "A Higher Allegiance", subtitle: "Reclaiming Jesus from Political Idolatry" });
+    expect(byId.get("believe")).toMatchObject({ slug: "why-believe", title: "Why Believe?", subtitle: "Honest Answers to the Hard Questions About God" });
   });
 
   it.each(NAMES.books)("$title: on its page, the shelf and the downloads", (book) => {
     const ebook = freeEbook(book.slug);
     expect(ebook?.title).toBe(book.title);
+    expect(ebook?.download).toBe(false);
     expect(ebook?.page).toBe(`/books/${book.slug}`);
     expect(ebook?.pdf.startsWith(`/ebook/${book.id}/`)).toBe(true);
     expect(BOOK_SHELF.find((b) => b.slug === book.slug)).toMatchObject({ title: book.title, sub: book.subtitle, href: `/books/${book.slug}` });
@@ -64,20 +66,15 @@ describe("the renamed books", () => {
     expect(APP).toContain(`redirectTo("${to}")`);
   });
 
-  it("the old title is said only as \"Published earlier as\": on the card only while the file still carries it", () => {
+  it("a retired title is not printed on the card or the page", () => {
     for (const book of NAMES.books) {
       const ebook = freeEbook(book.slug)!;
-      if (book.fileTitle !== book.title) expect(ebook.formerly).toBe(book.fileTitle);
-      else expect(ebook.formerly).toBeUndefined();
-      const item = SHELF_ITEMS.find((i) => i.folder === book.id)!;
-      expect(item.formerly).toBe(ebook.formerly);
-      // The book's own page always names the title it had before.
-      const was = book.was[book.was.length - 1].title;
-      expect(earlierLine(ebook)).toBe(ebook.formerly ? formerlyLine(ebook.formerly) : `Published earlier as ${was}.`);
+      expect(ebook.formerly).toBeUndefined();
+      expect(earlierLine(ebook)).toBeNull();
+      expect(SHELF_ITEMS.find((i) => i.folder === book.id)).toBeUndefined();
     }
-    // Both files now carry the new titles (rebuilt 2026-11-23), so no card says otherwise.
     expect(NAMES.books.every((b) => b.fileTitle === b.title)).toBe(true);
-    expect(earlierLine({ slug: "believe" })).toBeNull();
+    expect(earlierLine({ slug: "why-believe" })).toBeNull();
   });
 
   it.each(NAMES.books)("$title: its files are served under its name, and the old file names go there in one hop", (book) => {
@@ -88,7 +85,10 @@ describe("the renamed books", () => {
       expect(served).toBe(`/ebook/${book.id}/${meta.files[kind]}`);
       expect(fs.existsSync(path.join(ROOT, "client/public", served)), served).toBe(true);
       const old = `/ebook/${book.id}/${meta.original[kind]}`;
-      expect(old).not.toBe(served);
+      if (old === served) {
+        expect(fs.existsSync(path.join(ROOT, "client/public", served)), served).toBe(true);
+        continue;
+      }
       expect(fs.existsSync(path.join(ROOT, "client/public", old)), old).toBe(false);
       const rules = RULES.filter((r) => r.source === old);
       expect(rules, old).toHaveLength(1);

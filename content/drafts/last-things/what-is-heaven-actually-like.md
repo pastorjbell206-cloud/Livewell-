@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 14
 excerpt: "Ask most people to picture heaven and they get clouds, harps, and an endless church service — a vision so boring that even believers half-dread it. That picture is not in the Bible. What the Bible promises is louder, greener, and far more physical than that."
-meta_description: "What is heaven actually like? Not clouds and harps — the Bible promises resurrection bodies and a renewed earth. A former atheist pastor on the new creation, with N.T. Wright and Randy Alcorn."
+meta_description: "What is heaven actually like? Not clouds and harps — the Bible promises resurrection bodies and a renewed earth. A pastor on the new creation, with N.T. Wright and Randy Alcorn."
 seo_keywords: "what is heaven actually like, what does the Bible say about heaven, new earth, is heaven boring, resurrection body, new creation, N.T. Wright heaven, Randy Alcorn Heaven, will there be a new earth"
 ---
 

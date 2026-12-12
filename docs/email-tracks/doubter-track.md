@@ -23,7 +23,7 @@
 
 You signed up as a Christian with questions, and this is the first of six letters written for exactly that person. The covenant on my end: no guilt, no attendance checks, no timeline — your questions taken as seriously as you have been carrying them.
 
-I came to faith from atheism, and I expected the universe to make more sense once God was in it. What I found instead was a God who would not be solved. This week's essay is about the equation most of us were handed — faithfulness in, blessing out — and about the book God left in the canon to break it. Job's friends run the math for thirty-some chapters, careful men, orthodox men, defending God's logic against the evidence of their friend's body. God rebukes them. The man who shouted at heaven and demanded an accounting is the man God commends.
+I expected the universe to make more sense once God was in it. What I found instead was a God who would not be solved. This week's essay is about the equation most of us were handed — faithfulness in, blessing out — and about the book God left in the canon to break it. Job's friends run the math for thirty-some chapters, careful men, orthodox men, defending God's logic against the evidence of their friend's body. God rebukes them. The man who shouted at heaven and demanded an accounting is the man God commends.
 
 And when the answer finally comes out of the whirlwind, it is not an answer. "He did not get the answer. He got the Answerer." Those are not the same thing, and if your faith is currently caught in the gap between them, you are not losing it. You are standing where Job stood, and the book was left there for you on purpose.
 

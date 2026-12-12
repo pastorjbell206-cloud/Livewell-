@@ -269,7 +269,7 @@ const MAIN_PAGES = [
   { title: "The family catechism", href: "/family/catechism", blurb: "Questions and answers for teaching the faith at home.", keywords: "catechism questions answers kids children memorize teach" },
   { title: "Family reading plans", href: "/family/reading-plans", blurb: "Plans for reading the Bible together as a family.", keywords: "family bible reading plan kids children" },
   { title: "Essays", href: "/writing", blurb: "The essays of James Bell.", keywords: "essays articles writing blog posts james bell" },
-  { title: "Books", href: "/books", blurb: "The books of James Bell.", keywords: "books author james bell book ebook free download" },
+  { title: "Books", href: "/books", blurb: "Three books by James C. Bell, from LiveWell Press. Coming soon.", keywords: "books author james bell james c bell book" },
   { title: "About James", href: "/about", blurb: "Who James Bell is, and why he writes.", keywords: "about james bell author bio who is" },
   { title: "Contact", href: "/contact", blurb: "Write to James.", keywords: "contact email message reach get in touch james bell" },
   { title: "Find James", href: "/connect", blurb: "Everything James does, in one place: ENDS (Ends of the Earth Initiative), his Substack, Facebook, his books, speaking, and how to write to him.", keywords: "connect follow social media facebook substack ends initiative ends of the earth missions shepherds books speaking contact find james bell" },

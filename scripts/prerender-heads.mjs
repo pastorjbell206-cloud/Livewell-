@@ -70,7 +70,7 @@ const STATIC_PAGES = [
   },
   {
     path: "/about",
-    title: "About James Bell: Pastor, Writer, Former Atheist | LiveWell",
+    title: "About James Bell: Pastor, Writer | LiveWell",
     description: "Who James Bell is and why he writes: his story in his own words, the church he pastors, and how to reach him.",
     type: "profile",
     // Its own share card, so a link to About unfurls as About (lazy: ogImageUrl is declared below).
@@ -86,10 +86,10 @@ const STATIC_PAGES = [
   },
   {
     path: "/books",
-    title: "Books by James Bell | LiveWell",
-    description: "The books James Bell wrote himself: A Higher Allegiance, Blind Spots, and Believe. Each is an ebook to download, as a PDF and an EPUB.",
+    title: "Books by James C. Bell | LiveWell",
+    description: "Three books by James C. Bell, from LiveWell Press: Blind Spots, Why Believe?, and A Higher Allegiance. Coming soon.",
     type: "website",
-    get image() { return ogImageUrl("Books by James Bell", "LiveWell"); },
+    get image() { return ogImageUrl("Books by James C. Bell", "LiveWell"); },
   },
   {
     path: "/connect",
@@ -108,7 +108,7 @@ const STATIC_PAGES = [
   {
     path: "/skeptic-track",
     title: "For Skeptics: Start Here",
-    description: "Seven essays in argument order. Written for skeptics first by a pastor who came to faith from atheism. No conversion bait.",
+    description: "Seven essays in argument order. Written for skeptics first by a pastor. No conversion bait.",
     type: "website",
   },
   {
@@ -223,7 +223,7 @@ function ogImageUrl(title, pillar) {
 }
 
 /** The slugs on the /books shelf (client/src/lib/bookShelf.ts). */
-const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "believe"]);
+const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "why-believe"]);
 
 /**
  * The live outside channels (client/src/lib/channels.ts, SAME_AS), read as text
@@ -243,8 +243,7 @@ function personSchema() {
     url: `${SITE_URL}/about`,
     jobTitle: "Pastor and writer",
     description:
-      "James Bell pastors First Baptist Church of Fenton, Michigan, and writes. He came to faith from atheism, was raised without a father, and has five sons.",
-    worksFor: { "@type": "Organization", name: "First Baptist Church of Fenton" },
+      "James Bell is a pastor and a writer.",
     sameAs: sameAs(),
   };
 }
@@ -549,8 +548,8 @@ const HUB_LISTINGS = {
   } },
   "/books": { label: "Books", cap: 10, load: () => [
     { title: "A Higher Allegiance", href: "/books/a-higher-allegiance", blurb: "A pastor's critique of political idolatry in the American church." },
-    { title: "Blind Spots", href: "/books/blind-spots", blurb: "Why every generation gets the Bible wrong, and what to do about ours." },
-    { title: "Believe", href: "/books/believe", blurb: "Rational answers to the hardest questions skeptics ask, from a former atheist." },
+    { title: "Blind Spots", href: "/books/blind-spots", blurb: "How Christians misread the Bible, and how to read it with humility." },
+    { title: "Why Believe?", href: "/books/why-believe", blurb: "Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell." },
   ] },
   // The five roads on /start, each step by step, the two readers' pages, then where the road for someone new goes on.
   "/start": { label: "Start where you are", cap: 42, load: () => {
@@ -1388,7 +1387,6 @@ const PAGE_BODIES = {
       html: article([
         `<p class="pre-eyebrow"><a href="/topics">Questions</a></p>`,
         `<h1>For skeptics</h1>`,
-        `<p class="pre-subtitle">I was an atheist before I was a Christian.</p>`,
         `<p class="pre-lede">Weigh the case at your own pace. Push back anywhere.</p>`,
         `<p><a href="/tools/test-the-case">Start with the first question</a></p>`,
         track?.title ? `<p><a href="/tracks/skeptical">Or take the ${track.sessions.length}-session path: ${escapeHtml(track.title)}</a></p>` : "",
@@ -1502,20 +1500,8 @@ function filmSchemas() {
 /** A book on the shelf (client/src/lib/bookShelf.ts) as schema.org's Book, an ebook by James Bell. */
 let BOOK_SCHEMAS = null;
 async function loadBookSchemas() {
-  const { BOOK_SHELF = [] } = await loadTs("client/src/lib/bookShelf.ts");
-  BOOK_SCHEMAS = new Map(BOOK_SHELF.map((b) => [b.href, {
-    "@context": "https://schema.org",
-    "@type": "Book",
-    name: b.title,
-    alternativeHeadline: b.sub,
-    description: b.blurb,
-    author: { "@type": "Person", name: AUTHOR_NAME, url: `${SITE_URL}/about` },
-    url: `${SITE_URL}${b.href}`,
-    image: `${SITE_URL}${b.cover}`,
-    bookFormat: "https://schema.org/EBook",
-    inLanguage: "en",
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-  }]));
+  const { PRESS_BOOKS = {}, pressBookSchema } = await loadTs("client/src/lib/pressBooks.ts");
+  BOOK_SCHEMAS = new Map(Object.values(PRESS_BOOKS).map((b) => [`/books/${b.slug}`, pressBookSchema(b)]));
 }
 
 /**
@@ -1588,7 +1574,6 @@ function readJsonSafe(rel) {
   try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), rel), "utf8")); }
   catch { return null; }
 }
-
 
 function familyDevotionLinks() {
   const index = readJsonSafe("client/public/family/index.json");
@@ -2967,12 +2952,17 @@ async function main() {
     }
     const url = `${SITE_URL}${routePath}`;
     const own = await pageBody(routePath, title);
+    const pressOg = {
+      "/books/blind-spots": "/covers/press/blind-spots-og.jpg",
+      "/books/why-believe": "/covers/press/why-believe-og.jpg",
+      "/books/a-higher-allegiance": "/covers/press/a-higher-allegiance-og.jpg",
+    }[routePath];
     const head = buildHead({
       title,
       description,
       url,
-      image: ogImageUrl(title),
-      type: "website",
+      image: pressOg ? `${SITE_URL}${pressOg}` : ogImageUrl(title),
+      type: pressOg ? "book" : "website",
       noindex: pageNoindex,
       schemas: own?.schemas ?? [],
     });

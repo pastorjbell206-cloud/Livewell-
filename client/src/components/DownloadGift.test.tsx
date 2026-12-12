@@ -370,7 +370,7 @@ describe("/downloads/thanks", () => {
   it("offers a way onward: the Downloads page, the books, the essays by email", async () => {
     arrive("?item=ebook%3Abelieve");
     expect(await screen.findByRole("link", { name: "Back to Downloads" })).toHaveAttribute("href", "/downloads");
-    expect(screen.getByRole("link", { name: "Books by James Bell" })).toHaveAttribute("href", "/books");
+    expect(screen.getByRole("link", { name: "Books by James C. Bell" })).toHaveAttribute("href", "/books");
     expect(screen.getByRole("link", { name: "New essays by email" })).toHaveAttribute("href", "/subscribe");
   });
 

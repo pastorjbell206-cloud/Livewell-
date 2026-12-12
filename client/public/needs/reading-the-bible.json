@@ -22,7 +22,9 @@
     "I don't understand the Bible",
     "Psalm 119:105"
   ],
-  "states": ["grow"],
+  "states": [
+    "grow"
+  ],
   "sensitivity": "ordinary",
   "answer": "You want to read the Bible, maybe for the first time, maybe for the first time in years, and you don't know where to begin. Or you tried once, started on page one, and quietly gave up somewhere in the laws of Leviticus. That isn't a failure of faith or intelligence. The Bible is a library, sixty-six books in a Protestant Bible, and you don't have to start a library at the first shelf. Start with the Gospel of Mark, the shortest account of Jesus' life. Read one chapter a day at the same time and place, and write down one question each day. Then read Genesis, with a psalm alongside. Any major modern translation you understand will do, and [the Study Bible](/study/bible) here is free. If you can, read with one other person.",
   "happening": "Most people begin the Bible the way they'd begin any book, at the first page. Genesis holds you for a while, with its good world and its garden, its flood, and a family that lies and schemes and is chosen anyway, and Exodus carries you out of Egypt. Then the book changes under you. The last chapters of Exodus measure out a tent for worship in close detail, Leviticus spends whole chapters on sacrifices, skin diseases, and mildew, and Numbers opens with a census. You read a few more days out of duty, miss one, miss three, and the bookmark stays where it is. What lingers is a quiet conclusion about yourself: other people seem able to do this, and you can't.\n\nOther people come in by other doors. One opens to a random page and lands in a genealogy or a battle. Another grew up with verses on the refrigerator and has never read a single book of the Bible from beginning to end. A skeptic wants to know what is actually in the book everyone argues about. And someone else is coming back to a Bible that was once used against them, not sure they can open it without flinching.\n\nYou've probably heard the explanations. One says you need discipline: pick a plan, set a reminder, keep the streak. Habits matter, but a streak can't tell you why you got lost in Leviticus. Another says the Bible is too hard without training. It is ancient, and good notes help, yet much of it was first read aloud to ordinary people, and anyone can follow Mark. A third says that if you really loved God you'd love this book, so your trouble reveals a cold heart. Christians do believe God speaks through Scripture and helps us understand it by his Spirit, but the Bible also shows people who loved God and still didn't understand what they were reading until someone opened it to them.\n\nThe skeptic says the Bible is an anthology of old texts by many hands, and that much is true: it was gathered over centuries, and its writers don't all sound alike. What that misses is the shape. Read whole, the collection tells one story, from a good world made by God, through its breaking, through God's long work with one family and one nation, to Jesus, and on to a world made new. Read in pieces, it looks like a heap, and only when you follow the story do the pieces begin to find their places.\n\nWhat every explanation leaves out is simpler. Most of us were never shown the door. Nobody told us we could begin in the middle of the library, that the story has a center, or that for most of its history this book has been read aloud, in company. The trouble usually isn't you. It's the way the book was handed to you.",
@@ -114,25 +116,83 @@
   },
   "prayer": "God, I don't know where to start. I've opened this book before and closed it, sometimes bored, sometimes lost, sometimes afraid of what I'd find. Some days I'm not sure I believe it. I'm asking anyway.\n\nYou walked beside two confused people on a road and opened the Scriptures to them until their hearts burned. Walk beside me. Open my eyes to what is actually there. When I reach the hard places, don't let me pretend they're easy, and don't let me quit.\n\nGive me someone to read with, and enough light for the next step.\n\nMore than understanding, let me meet you. Let Jesus be the center of what I read, as he said he was. Make me someone this book can read, and not only someone who reads it. Amen.",
   "kit": {
-    "plan": { "href": "/plans/reading-the-bible", "label": "Eight Weeks With an Open Bible" },
-    "tool": { "href": "/study/bible/story", "label": "The Story of the Bible: every chapter in eleven acts, with your place kept" },
+    "plan": {
+      "href": "/plans/reading-the-bible",
+      "label": "Eight Weeks With an Open Bible"
+    },
+    "tool": {
+      "href": "/study/bible/story",
+      "label": "The Story of the Bible: every chapter in eleven acts, with your place kept"
+    },
     "guides": [
-      { "href": "/studyguides/the-story-of-the-bible", "label": "The Story of the Bible: A Study of the Whole Canon" },
-      { "href": "/studyguides/new-believer", "label": "New Believers: A Study on Your First Steps of Faith" },
-      { "href": "/studyguides/the-psalms", "label": "The Psalms: A Bible Study on Honest Prayer" },
-      { "href": "/studyguides/the-parables", "label": "The Parables: A Bible Study on the Stories of Jesus" }
+      {
+        "href": "/studyguides/the-story-of-the-bible",
+        "label": "The Story of the Bible: A Study of the Whole Canon"
+      },
+      {
+        "href": "/studyguides/new-believer",
+        "label": "New Believers: A Study on Your First Steps of Faith"
+      },
+      {
+        "href": "/studyguides/the-psalms",
+        "label": "The Psalms: A Bible Study on Honest Prayer"
+      },
+      {
+        "href": "/studyguides/the-parables",
+        "label": "The Parables: A Bible Study on the Stories of Jesus"
+      }
     ],
     "read": [
-      { "href": "/study/bible/mark", "label": "The Gospel of Mark in the Study Bible, with an introduction and notes on every chapter", "kind": "Page" },
-      { "href": "/how-tos/sf-how-to-actually-read-the-bible", "label": "How to Actually Read the Bible", "kind": "How-to" },
-      { "href": "/life/the-story-we-live-in", "label": "Creation, Fall, Redemption, Restoration: The Bible's Story", "kind": "Life" },
-      { "href": "/resources/context/collectivist-world-individualist-readers", "label": "Is 'You' in the New Testament Singular or Plural? (why the Bible was never meant to be read as private mail)", "kind": "Page" },
-      { "href": "/resources/context/the-violence-of-the-old-testament", "label": "Why Is the Old Testament So Violent? An Honest Look", "kind": "Page" },
-      { "href": "/resources/context", "label": "Reading Scripture in Context: guides to the world behind the Bible", "kind": "Page" },
-      { "href": "/plans/skeptic", "label": "Eight Weeks for the Curious Skeptic, a reading plan", "kind": "Plan" },
-      { "href": "/tools/bible-study", "label": "Bible Study Guide: Genesis, Psalms, Proverbs, Mark, and eight more books", "kind": "Tool" },
-      { "href": "/how-tos/dm-how-to-open-the-bible-with-people-who-have-never-read-it", "label": "How to Open the Bible With People Who Have Never Read It", "kind": "How-to" },
-      { "href": "/how-tos/fam-how-to-read-the-bible-with-young-children", "label": "How to Read the Bible With Young Children", "kind": "How-to" }
+      {
+        "href": "/study/bible/mark",
+        "label": "The Gospel of Mark in the Study Bible, with an introduction and notes on every chapter",
+        "kind": "Page"
+      },
+      {
+        "href": "/how-tos/sf-how-to-actually-read-the-bible",
+        "label": "How to Actually Read the Bible",
+        "kind": "How-to"
+      },
+      {
+        "href": "/life/the-story-we-live-in",
+        "label": "Creation, Fall, Redemption, Restoration: The Bible's Story",
+        "kind": "Life"
+      },
+      {
+        "href": "/resources/context/collectivist-world-individualist-readers",
+        "label": "Is 'You' in the New Testament Singular or Plural? (why the Bible was never meant to be read as private mail)",
+        "kind": "Page"
+      },
+      {
+        "href": "/resources/context/the-violence-of-the-old-testament",
+        "label": "Why Is the Old Testament So Violent? An Honest Look",
+        "kind": "Page"
+      },
+      {
+        "href": "/resources/context",
+        "label": "Reading Scripture in Context: guides to the world behind the Bible",
+        "kind": "Page"
+      },
+      {
+        "href": "/plans/skeptic",
+        "label": "Eight Weeks for the Curious Skeptic, a reading plan",
+        "kind": "Plan"
+      },
+      {
+        "href": "/tools/bible-study",
+        "label": "Bible Study Guide: Genesis, Psalms, Proverbs, Mark, and eight more books",
+        "kind": "Tool"
+      },
+      {
+        "href": "/how-tos/dm-how-to-open-the-bible-with-people-who-have-never-read-it",
+        "label": "How to Open the Bible With People Who Have Never Read It",
+        "kind": "How-to"
+      },
+      {
+        "href": "/how-tos/fam-how-to-read-the-bible-with-young-children",
+        "label": "How to Read the Bible With Young Children",
+        "kind": "How-to"
+      }
     ]
   },
   "faq": [
@@ -162,24 +222,6 @@
     }
   ],
   "related": ["prayer", "doubt", "decisions"],
-  "slots": [
-    {
-      "section": "happening",
-      "note": "James came to faith from atheism. If he wants, he could add in his own words what the Bible was like for him as a skeptic: where he first started reading, what he expected to find, what he actually found, and what kept him reading. The section stands without it."
-    },
-    {
-      "section": "scripture",
-      "note": "On 2 Timothy 3: James was raised without a father. He could add, in his own words, what it meant to come to Scripture with no one in his family to hand it to him, and what it is like now to read it with his five sons. The reading stands without it."
-    },
-    {
-      "section": "thisWeek",
-      "note": "What James's own daily reading looks like (the time, the place, the translation, what he does with his questions), if he is willing to share it."
-    },
-    {
-      "section": "faq",
-      "note": "Which translation James reads and preaches from, and why, in his own words. The translation answer describes the options fairly and names no choice for him."
-    }
-  ],
   "sources": [
     {
       "claim": "The chapter divisions used in modern Bibles are traditionally credited to Stephen Langton, who taught in Paris before becoming Archbishop of Canterbury (1207). The attribution is contested: Paul Saenger and Laura Bruck, The Anglo-Hebraic Origins of the Modern Chapter Division of the Latin Bible (2008), trace the chapters to late twelfth-century England. The page therefore says traditionally credited and calls the chapters only medieval.",
@@ -224,6 +266,6 @@
   ],
   "reviewed": {
     "on": "2026-09-29",
-    "notes": "Second-pass editorial review, done in full from the top. Truth: every passage and inline reference re-read in the BSB with its chapter. Fixed: the Scripture intro said the Bible never treats needing help as shameful, but Jesus calls the Emmaus pair slow to believe (Luke 24:25), so it now says so and says neither is sent away; the Luke reading no longer puts the walk late on Easter and now ends on the recognition at the table (24:30-32); the Acts reading no longer asserts the official felt no embarrassment; the 2 Timothy reading calls the letter Paul's farewell rather than his last, and no longer claims 3:14 names Lois and Eunice, only that 1:5 says his faith lived first in them. History, confirmed by search against reference sources (the pages themselves are egress-blocked here): the chapters are now traditionally credited to Stephen Langton and called medieval, because Saenger and Bruck (2008) contest the attribution; Estienne's 1551 numbering is limited to the New Testament; copies of Tyndale's New Testament, not the book in the abstract, were burned in London in October 1526, and he was executed for heresy in 1536; Jeremiah's seventy years are Babylon's (29:10); believers hearing Scripture with someone to help them understand was narrowed to hearing it read aloud. Translations are described in terms their publishers use (ESV essentially literal, NLT thought for thought, NIV a balance of the two; the draft's tries to balance became aims for a balance); the BSB's public-domain dedication (April 2023) confirmed. Fairness: sixty-six books and 1,189 chapters now say a Protestant Bible; any modern translation became any major modern translation; the skeptic's objection is stated as an anthology by many hands, not a jumble; Why this is so hard no longer says the ancient world is rarely where people quit, which contradicted the Leviticus paragraph; Exodus added so the first paragraph does not skip from Genesis to Leviticus. Links: all 17 kit links opened at their manifests or components and every label matches (plan title per plans-index.json; eleven acts and all 1,189 chapters in story.json; Mark's intro and 16 chapter notes; 12 books in the Bible Study tool; the Story of the Bible guide says a volunteer can lead it with no preparation). The hotline link now goes to /help#help-now; 988 and the National Domestic Violence Hotline are both in crisis-resources.json. 2 Timothy and 2 Peter are still described as the letters present themselves, in line with the Study Bible's authorship notes. No statistics, no quotations but Scripture, no invented stories; first person appears only as self-implication (I'm a preacher) and one line of conviction to the skeptic. Slots unchanged (James's reading as a former atheist, reading Scripture as a man raised without a father and with his five sons, his own daily practice, his translation). Read as the reader at midnight on a phone, the skeptic, the pastor, and a licensed counselor (the harms in When to get more help are described, never diagnosed). Validator clean (node scripts/validate-needs.mjs reading-the-bible). Re-open the source pages once before release, since direct fetches are blocked here."
+    "notes": "Second-pass editorial review, done in full from the top. Truth: every passage and inline reference re-read in the BSB with its chapter. Fixed: the Scripture intro said the Bible never treats needing help as shameful, but Jesus calls the Emmaus pair slow to believe (Luke 24:25), so it now says so and says neither is sent away; the Luke reading no longer puts the walk late on Easter and now ends on the recognition at the table (24:30-32); the Acts reading no longer asserts the official felt no embarrassment; the 2 Timothy reading calls the letter Paul's farewell rather than his last, and no longer claims 3:14 names Lois and Eunice, only that 1:5 says his faith lived first in them. History, confirmed by search against reference sources (the pages themselves are egress-blocked here): the chapters are now traditionally credited to Stephen Langton and called medieval, because Saenger and Bruck (2008) contest the attribution; Estienne's 1551 numbering is limited to the New Testament; copies of Tyndale's New Testament, not the book in the abstract, were burned in London in October 1526, and he was executed for heresy in 1536; Jeremiah's seventy years are Babylon's (29:10); believers hearing Scripture with someone to help them understand was narrowed to hearing it read aloud. Translations are described in terms their publishers use (ESV essentially literal, NLT thought for thought, NIV a balance of the two; the draft's tries to balance became aims for a balance); the BSB's public-domain dedication (April 2023) confirmed. Fairness: sixty-six books and 1,189 chapters now say a Protestant Bible; any modern translation became any major modern translation; the skeptic's objection is stated as an anthology by many hands, not a jumble; Why this is so hard no longer says the ancient world is rarely where people quit, which contradicted the Leviticus paragraph; Exodus added so the first paragraph does not skip from Genesis to Leviticus. Links: all 17 kit links opened at their manifests or components and every label matches (plan title per plans-index.json; eleven acts and all 1,189 chapters in story.json; Mark's intro and 16 chapter notes; 12 books in the Bible Study tool; the Story of the Bible guide says a volunteer can lead it with no preparation). The hotline link now goes to /help#help-now; 988 and the National Domestic Violence Hotline are both in crisis-resources.json. 2 Timothy and 2 Peter are still described as the letters present themselves, in line with the Study Bible's authorship notes. No statistics, no quotations but Scripture, no invented stories; first person appears only as self-implication (I'm a preacher) and one line of conviction to the skeptic. Slots unchanged (James's reading as, reading Scripture as a man raised without a father and with his five sons, his own daily practice, his translation). Read as the reader at midnight on a phone, the skeptic, the pastor, and a licensed counselor (the harms in When to get more help are described, never diagnosed). Validator clean (node scripts/validate-needs.mjs reading-the-bible). Re-open the source pages once before release, since direct fetches are blocked here."
   }
 }

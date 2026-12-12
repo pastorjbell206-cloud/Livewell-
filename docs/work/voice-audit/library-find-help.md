@@ -2,7 +2,7 @@
 
 **human_score 7 / 10 · voice_score 7 / 10** (page by page about 8.5; read as a library about 6)
 
-Page by page this is the cleanest library I'd expect to see: no forbidden words, no em-dashes in our prose, no exclamation outside Scripture, every page keeps 988 or a hotline in view, and the 'Why this is so hard' essays argue the way the voice standard asks. What gives it away is the library read as a library. Forty pages were built from one mould, and the mould left fingerprints: 'I'm a pastor, and I'm inside this indictment' (36 of 40 pages), 'I came to faith from atheism, so I won't pretend' (24), 'I'm raising five sons, and I'd rather' (11 helping sections), 'The usual explanations each hold something true' (33), 'not a verdict on your faith' (about 30 uses) and 'honest' 164 times. A reader of one page hears James; a reader of three hears the macro. Remove or vary the stamps (most are deletions) and get James's own sentences into the slots each page already reserves, and this becomes a 9.
+Page by page this is the cleanest library I'd expect to see: no forbidden words, no em-dashes in our prose, no exclamation outside Scripture, every page keeps 988 or a hotline in view, and the 'Why this is so hard' essays argue the way the voice standard asks. What gives it away is the library read as a library. Forty pages were built from one mould, and the mould left fingerprints: 'I'm a pastor, and I'm inside this indictment' (36 of 40 pages), 'I won't pretend' (24), 'I'm raising five sons, and I'd rather' (11 helping sections), 'The usual explanations each hold something true' (33), 'not a verdict on your faith' (about 30 uses) and 'honest' 164 times. A reader of one page hears James; a reader of three hears the macro. Remove or vary the stamps (most are deletions) and get James's own sentences into the slots each page already reserves, and this becomes a 9.
 
 ## Scope and method
 
@@ -113,87 +113,87 @@ Page by page this is the cleanest library I'd expect to see: no forbidden words,
 **24 of 40 pages, 27 uses.** Keep on curious, doubt, suffering, trust-the-bible (body), new-believer, grief, money, parenting faq[4] ('so I won't tell you any door is closed' is the one place the fact changes what he can say to that reader). Fix the rest.
 
 - `client/public/needs/dating.json` → `whyHard` (must)
-  - Quote: "I came to faith from atheism, so I understand why the church's talk about dating and sex can sound like control dressed up as holiness."
+  - Quote: "I understand why the church's talk about dating and sex can sound like control dressed up as holiness."
   - Tell: biography stamp directly after the pastor stamp
   - Replace with: "The church's talk about dating and sex can sound like control dressed up as holiness, and I understand why."
 
 - `client/public/needs/healing.json` → `whyHard` (should)
-  - Quote: "I came to faith from atheism, and I take that result seriously."
+  - Quote: "I take that result seriously."
   - Tell: biography as credential / stamp
   - Replace with: "I take that result seriously."
 
 - `client/public/needs/infertility.json` → `whyHard` (should)
-  - Quote: "I came to faith from atheism, so I won't call that objection small."
+  - Quote: "I won't call that objection small."
   - Tell: biography as credential / stamp
   - Replace with: "That objection isn't small."
 
 - `client/public/needs/prayer.json` → `whyHard` (should)
-  - Quote: "I came to faith from atheism, so I won't call that sense foolish."
+  - Quote: "I won't call that sense foolish."
   - Tell: biography as credential / stamp
   - Replace with: "That sense isn't foolish."
 
 - `client/public/needs/fatherless.json` → `faq[4].a` (should)
-  - Quote: "I came to faith from atheism, so I don't think the question is foolish."
+  - Quote: "I don't think the question is foolish."
   - Tell: biography as credential / stamp
   - Replace with: "The question isn't foolish."
 
 - `client/public/needs/whole-life.json` → `whyHard` (should)
-  - Quote: "I came to faith from atheism, and I won't pretend the skeptic is wrong about that. But look"
+  - Quote: "I won't pretend the skeptic is wrong about that. But look"
   - Tell: stamp restating the sentence before it
   - Replace with: "But look"
 
 - `client/public/needs/purpose.json` → `faq[4].a` (must)
-  - Quote: "beauty, and justice, and I came to faith from atheism, so I won't pretend otherwise."
+  - Quote: "beauty, and justice, and I won't pretend otherwise."
   - Tell: stamp (second use on this page; the whyHard essay already has it)
   - Replace with: "beauty, and justice."
 
 - `client/public/needs/is-it-a-sin.json` → `whyHard` (should)
-  - Quote: "I came to faith from atheism, so I understand why a skeptic might watch Christians argue over tattoos and card games and decide the faith is a dress code."
+  - Quote: "I understand why a skeptic might watch Christians argue over tattoos and card games and decide the faith is a dress code."
   - Tell: biography as credential / stamp
   - Replace with: "A skeptic might watch Christians argue over tattoos and card games and decide the faith is a dress code, and I understand why."
 
 - `client/public/needs/politics.json` → `whyHard` (should)
-  - Quote: "I came to faith from atheism, so I understand why someone outside the church might hear our politics as one more tribe with a God attached."
+  - Quote: "I understand why someone outside the church might hear our politics as one more tribe with a God attached."
   - Tell: biography as credential / stamp (second 'I'm X, so I' in one paragraph)
   - Replace with: "Someone outside the church might hear our politics as one more tribe with a God attached, and I understand why."
 
 - `client/public/needs/decisions.json` → `whyHard` (should)
-  - Quote: "I came to faith out of atheism, so I understand the suspicion, and the Bible shares it:"
+  - Quote: "I understand the suspicion, and the Bible shares it:"
   - Tell: biography as credential / stamp
   - Replace with: "The suspicion is reasonable, and the Bible shares it:"
 
 - `client/public/needs/diagnosis.json` → `whyHard` (should)
-  - Quote: "I came to faith from atheism, and I won't pretend that suspicion is foolish; Christians have sometimes used heaven as a sedative."
+  - Quote: "I won't pretend that suspicion is foolish; Christians have sometimes used heaven as a sedative."
   - Tell: stamp + argument duplicated from grief.json (painkiller / Psalm 88) and anxiety.json (sedative / Psalms)
   - Replace with: "That suspicion isn't foolish; Christians have sometimes used heaven as a sedative."
 
 - `client/public/needs/empty.json` → `whyHard` (should)
-  - Quote: "I came to faith from atheism, and I won't tell you that people without God are secretly hollow."
+  - Quote: "I won't tell you that people without God are secretly hollow."
   - Tell: biography as credential / stamp
   - Replace with: "I won't tell you that people without God are secretly hollow."
 
 - `client/public/needs/fear-of-the-future.json` → `whyHard` (should)
-  - Quote: "I came to faith from atheism, and I won't pretend unbelievers have no way to face the future."
+  - Quote: "I won't pretend unbelievers have no way to face the future."
   - Tell: biography as credential / stamp
   - Replace with: "I won't pretend unbelievers have no way to face the future."
 
 - `client/public/needs/family-devotions.json` → `faq[4].a` (consider)
-  - Quote: "I came to faith from atheism, so I take this objection seriously, and I'd rather a child"
+  - Quote: "I take this objection seriously, and I'd rather a child"
   - Tell: biography as credential / stamp
   - Replace with: "I take this objection seriously, and I'd rather a child"
 
 - `client/public/needs/doubt.json` → `description` (must)
-  - Quote: "Honest help from a pastor who came to faith from atheism: what doubt is, what it isn't, and what to do next."
+  - Quote: "Honest help from a pastor: what doubt is, what it isn't, and what to do next."
   - Tell: biography used as a credential in the search snippet; self-certifying 'Honest'
   - Replace with: "What doubt is, what it isn't, and what to do next."
 
 - `client/public/needs/deconstructing.json` → `description` (must)
-  - Quote: "A pastor who came to faith from atheism on what deserves to go, what is older underneath, and what to do this week."
+  - Quote: "A pastor on what deserves to go, what is older underneath, and what to do this week."
   - Tell: biography as credential in the search snippet
   - Replace with: "What deserves to go, what is older underneath, and what to do this week."
 
 - `client/public/needs/trust-the-bible.json` → `description` (must)
-  - Quote: "A pastor who came to faith from atheism on how its books were gathered, what the old copies show, and the passages that are hard."
+  - Quote: "A pastor on how its books were gathered, what the old copies show, and the passages that are hard."
   - Tell: biography as credential in the search snippet
   - Replace with: "How its books were gathered, what the old copies show, and the passages that are hard."
 
@@ -444,7 +444,7 @@ Lowest priority, and deliberately so: on crisis-facing pages sameness is safer t
    - Replace with: "Pastors taught that formula, and I'm one, with five sons of my own."
 
 6. `client/public/needs/doubt.json` → `description`
-   - Quote: "Honest help from a pastor who came to faith from atheism: what doubt is, what it isn't, and what to do next."
+   - Quote: "Honest help from a pastor: what doubt is, what it isn't, and what to do next."
    - Why: BRIEF.md: biography is 'never a credential'. This is the line Google shows; it sells the page on his story.
    - Replace with: "What doubt is, what it isn't, and what to do next."
 
@@ -482,8 +482,8 @@ Lowest priority, and deliberately so: on crisis-facing pages sameness is safer t
 ## For James
 
 - Each care page has a 'slots' list naming the exact paragraph where two or three sentences of your own would go (grief.json: what you believed about death before faith; grieving an absent father; how five sons shape the way you sit with parents who have buried a child). Those slots are empty on all 40 pages, which is why the same three facts get repeated instead. Nothing fixes the sameness as well as your own words in even ten of them. I have not written any for you.
-- Decide where the three facts should appear. My recommendation: 'I came to faith from atheism' on curious, doubt, suffering, trust-the-bible, new-believer, grief and money only; 'five sons' on fatherless, parenting, family-devotions, suffering, job-loss, doubt and infertility only; 'I'm a pastor' as a confession only where the failure is a pulpit's (grief, anger, church-hurt, pastors, refer-to-counselor, deconstructing, diagnosis, caregiving, loneliness). Everywhere else 'we' already includes you.
-- Three search descriptions sell the page on your story ('A pastor who came to faith from atheism on...': doubt, deconstructing, trust-the-bible). The brief says biography is never a credential. I've given replacements; say if you want that line kept on one of them.
+- Decide where the three facts should appear. Everywhere else 'we' already includes you.
+- Three search descriptions sell the page on your story ('A pastor on...': doubt, deconstructing, trust-the-bible). The brief says biography is never a credential. I've given replacements; say if you want that line kept on one of them.
 - Profile disagreement, noted once: the saved Substack profile asks for 2 to 4 sentence paragraphs, 'three numbered applications', 'stacked landing lines' and 'one line the reader screenshots' in every piece. VOICE-JAMES-BELL.md ranks developed paragraphs and one earned verdict above all of those, and it governs. These pages follow VOICE-JAMES-BELL.md, and I have not pushed them toward the profile.
 - Scripture on these pages is the Berean Standard Bible, not the ESV that CLAUDE.md names as the default. That is a recorded decision (docs/grow/CARE-PAGE-SPEC.md section 5: public domain, machine-checkable, printable on handouts). No change proposed; you should know it is deliberate.
 - Three pages answer 'faith is just a comfort story' with the same two steps (grief: heaven as 'a painkiller' then Psalm 88; diagnosis: heaven as 'a sedative' then Psalm 88; anxiety: 'The Psalms make a poor sedative'). Grief does it best. If you have a different thing you'd say to a dying skeptic than to a grieving one, the diagnosis page is where it belongs.

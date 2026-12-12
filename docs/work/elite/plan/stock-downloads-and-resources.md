@@ -307,7 +307,7 @@ The four merges rest on session titles and summaries, not on a full read of all 
 
 | File (`/downloads/reading-paths/<slug>.pdf`) | Title inside | Linked from | Flag | Verdict |
 |---|---|---|---|---|
-| `skeptic` | The Skeptic's Reading Path | `/skeptic-track`, behind the sign-up form | Sign-up gate. Called "reading list" on the page and "reading path" in the file. The file says "I came to faith from atheism at twenty-four", a fact about James the site has not been cleared to state. Points to the guide `skeptic`, which section 3.1 folds into `believe` | rewrite: put the four steps on `/skeptic-track` itself as open links, keep one open PDF, and cut or confirm the age |
+| `skeptic` | The Skeptic's Reading Path | `/skeptic-track`, behind the sign-up form | Sign-up gate. Called "reading list" on the page and "reading path" in the file. Points to the guide `skeptic`, which section 3.1 folds into `believe` | rewrite: put the four steps on `/skeptic-track` itself as open links, keep one open PDF, and cut or confirm the age |
 | `doubt` | When Faith Has Questions | Nothing | Orphan | retire; the address sends to `/answers` |
 | `marriage` | The Marriage Reading Path | Nothing | Orphan | retire; the address sends to `/help/marriage` |
 | `parenting` | The Parenting Reading Path | Nothing | Orphan | retire; the address sends to `/family` |
@@ -453,7 +453,7 @@ The Decision Log says the page files of folded hubs stay in the repository. The 
 
 **Names a book not on the three-book shelf.** Ten study guides (twenty PDFs): `after-christendom`, `alone-in-a-crowded-church`, `anxiety` (Consider the Birds), `character-before-competence`, `deep-roots`, `mishpat`, `money` (Where Your Treasure Is), `raising-believers`, `the-captive-church`, `the-undivided-life`. Six open book file pairs, 23 held-back PDFs, 20 samples. The ten booklets are themselves titles off the shelf.
 
-**States a fact about James that is not cleared.** The skeptic reading list: "I came to faith from atheism at twenty-four."
+**States a fact about James that is not cleared."
 
 **Asks for a sign-up.** Every study guide page (136 files) and `/skeptic-track` (1 file).
 
@@ -502,7 +502,7 @@ One row is one item (a guide, a kit, a booklet, a page), not one file.
 4. The eight study guides that say "drawn from James Bell's book …" for a book off the shelf: drop the line, or keep it because the book is coming back?
 5. The four study guide merges (suffering, parenting, church and politics, skeptics): yes or no on each, after he has seen the pairs side by side.
 6. The nine renames in section 3 (six plan titles, one study guide, one card set, one workbook): his wording or ours? The title prints on the cover.
-7. The skeptic reading list says he came to faith from atheism at twenty-four. May the site state that?
+7. May the site state that?
 8. May the sign-up form come off the study guides, knowing it is one of the ways people join the newsletter list today?
 9. Has he uploaded any files through the admin that belong in this inventory? The database could not be read here.
 10. New printables that carry doctrine wording (the catechism booklet and cards, the creeds) print the text exactly as it stands on the site. He should see one sample of each before it ships.

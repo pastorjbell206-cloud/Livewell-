@@ -81,7 +81,7 @@ Off the five roads: the four reading paths under Tools (Small group study guides
 Sorted by how much it matters. Merged from every unit note; duplicates removed.
 
 1. One set of facts the site may state about you (title, years, book count), or the word to state none.
-2. Are these true as written: "I built an atheism at nineteen", "For most of my life I was an atheist", "They were right about the church I was leaving", and the first-person lines in the history essays ("I was one of the ones", "I was trained inside this era", "The Baptist church I pastor is congregational...")?
+2...")?
 3. Is your church part of the Southern Baptist Convention (so "my convention" can return to the American history essay)?
 4. A few sentences of your own: the marked places on every Find Help page, a remembered moment in the plans, four or five devotions, and the endings of four history essays.
 5. Contact messages are saved to the admin inbox and not emailed: do you read that inbox, or should a mail service be set up?

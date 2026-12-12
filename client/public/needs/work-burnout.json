@@ -102,7 +102,7 @@
     "cost": "Cost shouldn't be the reason you wait. A visit to your regular doctor is often covered by insurance, and many employers offer an employee assistance program with a few free counseling sessions. Counselors may offer sliding-scale fees, and community mental health centers and university training clinics often charge less. Some churches keep a fund for needs like this. If money is part of the weight, start with [Money is a weight on me](/help/money)."
   },
   "helping": {
-    "body": "If someone you love is burning out, you may see it before they'll admit it: a shorter temper, dread on Sunday night, the flat voice when work comes up. They may defend the job even while it wears them down, because admitting how tired they are can feel like failing. Skip the lecture about balance, and help with the load in ways they can accept: take something off their plate at home, guard their sleep, and don't become one more voice asking things of them this week. If it's your grown child, tell them what I want my five sons to hear from me: they were loved before they accomplished anything, and they still are.\n\nIf you manage people, you can do more than a friend can. Ask your people what they're carrying, protect their time off, and don't send the late-night message that makes rest impossible. The Sabbath was never only for the one in charge (Deuteronomy 5:14). If you serve on a church board, that includes your pastor.",
+    "body": "If someone you love is burning out, you may see it before they'll admit it: a shorter temper, dread on Sunday night, the flat voice when work comes up. They may defend the job even while it wears them down, because admitting how tired they are can feel like failing. Skip the lecture about balance, and help with the load in ways they can accept: take something off their plate at home, guard their sleep, and don't become one more voice asking things of them this week. If it's your grown child, tell them this: they were loved before they accomplished anything, and they still are.\n\nIf you manage people, you can do more than a friend can. Ask your people what they're carrying, protect their time off, and don't send the late-night message that makes rest impossible. The Sabbath was never only for the one in charge (Deuteronomy 5:14). If you serve on a church board, that includes your pastor.",
     "say": [
       "You seem worn down. How are you, really?",
       "What can I take off your plate this week?",
@@ -232,24 +232,6 @@
     "pastors",
     "money",
     "anxiety"
-  ],
-  "slots": [
-    {
-      "section": "whyHard",
-      "note": "James was raised without a father and came to faith from atheism. If he wants it told, a few sentences in his own words on whether either shaped how he learned to tie work to worth would strengthen the paragraph on identity (the one that names Byung-Chul Han). The section stands without it."
-    },
-    {
-      "section": "faq",
-      "note": "The pastor's answer says only that James is a pastor writing to himself as much as to other pastors. He could add, in his own words, what rest actually looks like in his week, or a season when ministry wore him down. No story has been written for him."
-    },
-    {
-      "section": "faq",
-      "note": "Where James lands on whether and how Christians keep the Sabbath. The answer states three views (a Lord's Day Sabbath, the Sabbath fulfilled in Christ, the seventh day itself) with a verse and a comfort for each and lands on none; step three says only that Christians disagree. If he wants his own landing, it belongs in his words, in one place."
-    },
-    {
-      "section": "helping",
-      "note": "The line about his five sons is conviction only (what he wants them to hear from him). He could add, in his own words, how he talks with his sons about work and worth."
-    }
   ],
   "sources": [
     {

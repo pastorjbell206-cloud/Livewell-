@@ -34,9 +34,14 @@ export interface Ebook {
   /** The subtitle: the one on the file's title page, or the newer one of a renamed book (data/book-names.json). */
   sub: string;
   line: string;
-  /** Pages in the PDF. */
+  /** Pages in the PDF. Omitted from the page when the book is not a download. */
   pages: number;
-  /** The cover, 400 by 600 (client/public/covers/, drawn by scripts/build-covers.mjs; named by the book's folder under /ebook/). */
+  /**
+   * When false, the PDF and EPUB stay in the repo and are not linked from
+   * any public page. The three LiveWell Press books are coming soon.
+   */
+  download?: boolean;
+  /** The cover, 400 wide. Press books use the v4 front in client/public/covers/press/. */
   cover: string;
   pdf: string;
   epub?: string;
@@ -63,10 +68,11 @@ export const FREE_EBOOKS: Ebook[] = [
     group: "james",
     slug: "a-higher-allegiance",
     title: "A Higher Allegiance",
-    sub: "Reclaiming Jesus from American Politics",
+    sub: "Reclaiming Jesus from Political Idolatry",
     line: "A pastor's critique of political idolatry in the American church, drawn from Scripture, from church history, and from inside the sanctuary.",
     pages: 209,
-    cover: "/covers/when-god-bless-america-400.webp",
+    download: false,
+    cover: "/covers/press/a-higher-allegiance-400.webp",
     pdf: "/ebook/when-god-bless-america/A-Higher-Allegiance.pdf",
     epub: "/ebook/when-god-bless-america/A-Higher-Allegiance.epub",
     page: "/books/a-higher-allegiance",
@@ -75,25 +81,27 @@ export const FREE_EBOOKS: Ebook[] = [
     group: "james",
     slug: "blind-spots",
     title: "Blind Spots",
-    sub: "Why Every Generation Gets the Bible Wrong, Why Yours Is No Different, and What to Do About It",
-    line: "Why every generation gets the Bible wrong, why yours is no different, and what to do about it. A pastoral reckoning with our own blind spots.",
+    sub: "How Christians Misread the Bible and How to See Clearly",
+    line: "Why sincere Christians in every generation misread the Bible, and how to read it with humility.",
     pages: 246,
-    cover: "/covers/the-monster-in-the-mirror-400.webp",
+    download: false,
+    cover: "/covers/press/blind-spots-400.webp",
     pdf: "/ebook/the-monster-in-the-mirror/Blind-Spots.pdf",
     epub: "/ebook/the-monster-in-the-mirror/Blind-Spots.epub",
     page: "/books/blind-spots",
   },
   {
     group: "james",
-    slug: "believe",
-    title: "Believe: The Rational Case for Christian Faith",
-    sub: "The Rational Case for Christian Faith",
-    line: "Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell, from a pastor who was once an atheist.",
+    slug: "why-believe",
+    title: "Why Believe?",
+    sub: "Honest Answers to the Hard Questions About God",
+    line: "Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell.",
     pages: 195,
-    cover: "/covers/believe-400.webp",
+    download: false,
+    cover: "/covers/press/why-believe-400.webp",
     pdf: "/ebook/believe/Believe.pdf",
     epub: "/ebook/believe/Believe.epub",
-    page: "/books/believe",
+    page: "/books/why-believe",
   },
   {
     group: "questions",
@@ -160,7 +168,7 @@ export const FREE_EBOOKS: Ebook[] = [
     slug: "raising-believers",
     title: "Raising Believers: Christian Parenting in a Post-Christian World",
     sub: "Christian Parenting and the Costly Work of Forming Faith in a Post-Christian World",
-    line: "A pastor and father of five sons on what it actually takes to form faith in children: in the home, in the church, and over the long obedience of years.",
+    line: "A pastor on what it actually takes to form faith in children: in the home, in the church, and over the long obedience of years.",
     pages: 161,
     cover: "/covers/raising-believers-400.webp",
     pdf: "/ebook/raising-believers/Raising-Believers.pdf",
@@ -178,7 +186,7 @@ export const HELD_EBOOKS: { slug: string; title: string }[] = [
   { slug: "the-loneliness-of-the-pastor", title: "The Loneliness of the Pastor" },
   { slug: "where-your-treasure-is", title: "Where Your Treasure Is" },
   { slug: "babylon", title: "Babylon" },
-  { slug: "born-again-from-atheism", title: "Born Again From Atheism" },
+  { slug: "born-again-from-atheism", title: "" },
   { slug: "faith-after-deconstruction", title: "Faith After Deconstruction" },
   { slug: "how-to-read-the-bible", title: "How to Read the Bible" },
   { slug: "why-not-what", title: "Why Not What" },

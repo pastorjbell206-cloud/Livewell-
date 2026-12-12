@@ -14,7 +14,7 @@ A script compared every essay before and after: every quotation, Scripture refer
 
 ## What only you can give
 
-The prompts ask for writing that sounds like someone who went through it. In three places a true detail from you would do more than any edit: what the pull to protect the church's name has looked like for you ("I lead one, and I feel that pull too"); which of your own sermons wouldn't survive your sons' questions ("Which of mine would?"); and whether to say more after the sentence about growing up without a father. And an earlier reader cut a line about your coming to faith out of atheism from the essay on God's silence. That fact is confirmed now. Whether to put it back is your call.
+The prompts ask for writing that sounds like someone who went through it. In three places a true detail from you would do more than any edit: what the pull to protect the church's name has looked like for you ("I lead one, and I feel that pull too"); which of your own sermons wouldn't survive your sons' questions ("Which of mine would?"); and whether to say more after the sentence about growing up without a father. And an earlier reader cut a line about from the essay on God's silence. That fact is confirmed now. Whether to put it back is your call.
 
 ## What was run
 

@@ -1,21 +1,16 @@
 /**
- * Believe: the book's own page, with its free download (James,
- * 2026-11-18: every ebook is free). The PDF and EPUB are static files under
- * /ebook/believe/, listed in data/ebooks.ts. The old Stripe link and its
- * /thank-you page are gone; the thank-you address redirects to /downloads.
+ * Why Believe?, LiveWell Press. The description is the page's earlier text,
+ * retitled. The PDF and EPUB stay in the repo and are not linked.
  */
 import Layout from "@/components/Layout";
 import Place from "@/components/art/Place";
-import { SEOMeta } from "@/components/SEOMeta";
+import { SEOMeta, getBreadcrumbSchema } from "@/components/SEOMeta";
 import { BookNextSteps } from "@/components/BookNextSteps";
-import { FreeEbookButtons } from "@/components/FreeEbookButtons";
-import { freeEbook } from "@/data/ebooks";
-import { OfferLine, OfferMeta, useEbookLabel } from "@/components/BookOffer";
+import { PressBookCta } from "@/components/PressBookCta";
+import { PRESS_AUTHOR, PRESS_BIO, PRESS_BOOKS, PRESS_PUBLISHER, pressBookSchema } from "@/lib/pressBooks";
 import { SITE_URL } from "@/lib/site";
 
-const COVER = "/covers/believe-800.webp";
-const SHARE = "/covers/believe.jpg";
-const EBOOK = freeEbook("believe")!;
+const BOOK = PRESS_BOOKS["why-believe"];
 
 const CHAPTERS: [string, string][] = [
   ["1", "Why Is There Something Rather Than Nothing?"],
@@ -38,58 +33,69 @@ const eyebrow: React.CSSProperties = {
 };
 
 export default function Believe() {
-  const ebookLabel = useEbookLabel();
   return (
     <Layout>
       <SEOMeta
-        title="Believe: The Rational Case for Christian Faith"
-        description="Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell, from a pastor who was once an atheist."
-        image={`${SITE_URL}${SHARE}`}
-        url={`${SITE_URL}/books/believe`}
+        title="Why Believe? Honest Answers to the Hard Questions About God"
+        description="Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell. A book by James C. Bell, from LiveWell Press."
+        image={`${SITE_URL}${BOOK.ogImage}`}
+        url={`${SITE_URL}/books/why-believe`}
         type="book"
+        author="James C. Bell"
+        structuredData={[
+          pressBookSchema(BOOK),
+          getBreadcrumbSchema([
+            { name: "Home", url: SITE_URL },
+            { name: "Books", url: `${SITE_URL}/books` },
+            { name: "Why Believe?", url: `${SITE_URL}/books/why-believe` },
+          ]),
+        ]}
       />
 
-      {/* HERO */}
       <section style={{ background: "var(--charcoal)", color: "var(--charcoal-fg)", padding: "var(--s-6) var(--s-4)" }}>
         <div className="book-detail-hero" style={{ maxWidth: "var(--w-content)", margin: "0 auto", display: "grid", gap: "var(--s-5)", alignItems: "center" }}>
-          <img src={COVER} srcSet={`${COVER.replace("-800.", "-400.")} 400w, ${COVER} 800w`} sizes="(max-width: 640px) 260px, 320px" alt="Cover of Believe" width={800} height={1200}
-            style={{ width: "100%", height: "auto", borderRadius: "var(--radius-sm)", boxShadow: "0 16px 48px rgba(0,0,0,.45)" }} />
+          <img
+            src={BOOK.cover800}
+            srcSet={`${BOOK.cover400} 400w, ${BOOK.cover800} 800w`}
+            sizes="(max-width: 640px) 260px, 320px"
+            alt={BOOK.alt}
+            width={800}
+            height={1280}
+            style={{ width: "100%", height: "auto", borderRadius: "var(--radius-sm)" }}
+          />
           <div>
-            <Place path="/books/believe" after={ebookLabel} dark style={{ margin: 0 }} />
+            <Place path="/books/why-believe" dark style={{ margin: 0 }} />
             <h1 style={{ fontFamily: "var(--F)", fontSize: "clamp(32px, 4.6vw, 52px)", fontWeight: 400, lineHeight: 1.08, letterSpacing: "-0.02em", margin: "16px 0 12px" }}>
-              Believe
+              Why Believe?
             </h1>
-            <p style={{ fontFamily: "var(--F)", fontSize: "20px", fontStyle: "italic", color: "rgba(245,240,230,.82)", margin: "0 0 8px" }}>
-              The Rational Case for Christian Faith
+            <p style={{ fontFamily: "var(--F)", fontSize: "20px", fontStyle: "italic", color: "var(--charcoal-fg)", margin: "0 0 8px" }}>
+              Honest Answers to the Hard Questions About God
             </p>
-            <p style={{ fontFamily: "var(--U)", fontSize: "13px", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(245,240,230,.7)", margin: "0 0 28px" }}>
-              James Bell
+            <p style={{ fontFamily: "var(--U)", fontSize: "13px", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--charcoal-fg-muted)", margin: "0 0 4px" }}>
+              {PRESS_AUTHOR}
             </p>
-            <div style={{ display: "flex", alignItems: "center", gap: "18px", flexWrap: "wrap" }}>
-              <FreeEbookButtons title={EBOOK.title} pdf={EBOOK.pdf} epub={EBOOK.epub} band="charcoal" />
-              <span style={{ fontFamily: "var(--U)", fontSize: "13px", color: "rgba(245,240,230,.65)" }}>
-                <OfferMeta pdf={EBOOK.pdf} />
-              </span>
-            </div>
+            <p style={{ fontFamily: "var(--U)", fontSize: "12px", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--mustard)", margin: "0 0 28px" }}>
+              {PRESS_PUBLISHER}
+            </p>
+            <PressBookCta book={BOOK} />
           </div>
         </div>
       </section>
 
-      {/* PITCH */}
       <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--s-4)" }}>
         <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
-          <p style={{ fontFamily: "var(--F)", fontSize: "26px", lineHeight: 1.4, color: "var(--ink)", margin: "0 0 28px" }}>
-            He came to faith from atheism. He did not arrive by feeling his way there.
-          </p>
           <div style={{ fontFamily: "var(--B)", fontSize: "18px", lineHeight: 1.75, color: "var(--ink)" }}>
-            <p style={{ margin: "0 0 1.2em" }}>Believe is for the reader whose questions have outgrown the answers they were handed in church, and for the skeptic who suspects Christianity can't survive an honest cross-examination. James Bell takes the hardest questions one at a time: why there is something rather than nothing, whether the Bible can be trusted, who Jesus thought he was, whether the resurrection happened, why a good God allows suffering, and how anyone could speak of hell.</p>
-            <p style={{ margin: "0 0 1.2em" }}>Every objection is stated the way the people who hold it would state it, and the atheists are quoted at their strongest. The book was written by a man who was an atheist before he was a Christian and still remembers how the objections sound from that side.</p>
+            <p style={{ margin: "0 0 1.2em" }}>
+              Why Believe? is for the reader whose questions have outgrown the answers they were handed in church, and for the skeptic who suspects Christianity can't survive an honest cross-examination. James C. Bell takes the hardest questions one at a time: why there is something rather than nothing, whether the Bible can be trusted, who Jesus thought he was, whether the resurrection happened, why a good God allows suffering, and how anyone could speak of hell.
+            </p>
+            <p style={{ margin: "0 0 1.2em" }}>
+              Every objection is stated the way the people who hold it would state it, and the atheists are quoted at their strongest.
+            </p>
             <p style={{ margin: 0, fontWeight: 600 }}>It doesn't ask you to stop thinking. It asks you to keep going.</p>
           </div>
         </div>
       </section>
 
-      {/* CONTENTS */}
       <section style={{ background: "var(--bone-warm)", padding: "var(--s-6) var(--s-4)" }}>
         <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
           <div style={eyebrow}>What's Inside</div>
@@ -109,30 +115,18 @@ export default function Believe() {
         </div>
       </section>
 
-      {/* BUY + BIO */}
-      <section style={{ background: "var(--charcoal)", color: "var(--charcoal-fg)", padding: "var(--s-6) var(--s-4)" }}>
-        <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto", textAlign: "center" }}>
-          <h2 style={{ fontFamily: "var(--F)", fontSize: "30px", fontWeight: 400, margin: "0 0 14px" }}>Read it now</h2>
-          <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "rgba(245,240,230,.8)", maxWidth: "52ch", margin: "0 auto 28px" }}>
-            <OfferLine />
-          </p>
-          <div style={{ display: "flex", justifyContent: "center" }}>
-            <FreeEbookButtons title={EBOOK.title} pdf={EBOOK.pdf} epub={EBOOK.epub} band="charcoal" />
-          </div>
-          <p style={{ fontFamily: "var(--B)", fontSize: "14px", lineHeight: 1.7, color: "rgba(245,240,230,.6)", maxWidth: "56ch", margin: "44px auto 0", borderTop: "1px solid rgba(245,240,230,.18)", paddingTop: "28px" }}>
-            James Bell is a pastor and a writer. He came to faith from atheism, and he writes for the reader whose faith has outgrown the answers they were given.
+      <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--s-4)" }}>
+        <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
+          <h2 style={{ fontFamily: "var(--F)", fontSize: "30px", fontWeight: 500, color: "var(--ink)", margin: "0 0 12px" }}>
+            About the author
+          </h2>
+          <p style={{ fontFamily: "var(--B)", fontSize: "18px", lineHeight: 1.7, color: "var(--ink)", margin: 0 }}>
+            {PRESS_BIO}
           </p>
         </div>
       </section>
 
-      <BookNextSteps
-        slug="believe"
-        related={[
-          { href: "/books/the-reliability-of-scripture", title: "The Reliability of Scripture" },
-          { href: "/books/deconstruction-of-faith", title: "The Deconstruction of Faith" },
-          { href: "/books/blind-spots", title: "Blind Spots" },
-        ]}
-      />
+      <BookNextSteps slug="why-believe" showNewsletter={false} showSupport={false} />
     </Layout>
   );
 }

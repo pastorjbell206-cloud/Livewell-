@@ -9,7 +9,7 @@ import { Link } from "wouter";
 import { shelfBook } from "@/lib/bookShelf";
 
 /** Blind Spots leads. The other two follow. */
-export const HOME_BOOK_ORDER = ["blind-spots", "a-higher-allegiance", "believe"] as const;
+export const HOME_BOOK_ORDER = ["blind-spots", "a-higher-allegiance", "why-believe"] as const;
 
 export default function HomeBooks() {
   const lead = shelfBook("blind-spots");
@@ -18,7 +18,7 @@ export default function HomeBooks() {
       <div className="home-wrap">
         <p className="home-eyebrow">Books</p>
         <h2 id="home-books-title" className="home-h2">
-          Books by James Bell
+          Books by James C. Bell
         </h2>
         <p className="home-p">{lead.sub}</p>
         <ul className="home-books">
@@ -31,8 +31,8 @@ export default function HomeBooks() {
                     className="home-book__cover"
                     src={book.thumb}
                     width={400}
-                    height={600}
-                    alt=""
+                    height={640}
+                    alt={book.alt}
                     loading="lazy"
                     decoding="async"
                   />

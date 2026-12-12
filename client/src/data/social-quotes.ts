@@ -811,13 +811,6 @@ export const SOCIAL_QUOTES: SocialQuote[] = [
   // 32. Consumerism Is a Spiritual Formation
   // ─────────────────────────────────────────────────────────────
   {
-    text: "My sons can tell the difference between two phones I cannot see a difference between. They were not taught this in any class. They absorbed it the way I absorbed my father's absence.",
-    articleSlug: "consumerism-is-a-spiritual-formation",
-    articleTitle: "Consumerism Is a Spiritual Formation",
-    pillar: "Prophetic Disruption",
-    category: "conviction",
-  },
-  {
     text: "We assume that what makes us who we are is what we believe. State the doctrine, win the mind, and the life follows. But we are not brains on sticks. We are bodies trained by repetition.",
     articleSlug: "consumerism-is-a-spiritual-formation",
     articleTitle: "Consumerism Is a Spiritual Formation",
@@ -1099,14 +1092,6 @@ export const SOCIAL_QUOTES: SocialQuote[] = [
     pillar: "Integrated Life",
     category: "challenge",
   },
-  {
-    text: "I was raised without a father. I know what the absence costs. And I have learned that showing up is necessary and not sufficient.",
-    articleSlug: "what-fatherhood-requires",
-    articleTitle: "What Fatherhood Requires",
-    pillar: "Integrated Life",
-    category: "comfort",
-  },
-
   // ─────────────────────────────────────────────────────────────
   // 44. Protecting Your Marriage From the Demands of Work
   // ─────────────────────────────────────────────────────────────
@@ -1538,7 +1523,7 @@ export const SOCIAL_QUOTES: SocialQuote[] = [
   {
     text: "The church's failures are not a misunderstanding the skeptic needs corrected; they are facts the believer needs to carry.",
     articleSlug: "the-atheist-in-the-pulpit",
-    articleTitle: "The Atheist in the Pulpit",
+    articleTitle: "The questions that actually matter",
     pillar: "Doubt & Faith",
     category: "conviction",
     sourceType: "essay",
@@ -1547,7 +1532,7 @@ export const SOCIAL_QUOTES: SocialQuote[] = [
   {
     text: "If you are waiting for the argument that got me, there was no argument. There was an erosion, and it took years, and for most of those years I did not know it was happening.",
     articleSlug: "the-atheist-in-the-pulpit",
-    articleTitle: "The Atheist in the Pulpit",
+    articleTitle: "The questions that actually matter",
     pillar: "Doubt & Faith",
     category: "wisdom",
     sourceType: "essay",
@@ -1556,7 +1541,7 @@ export const SOCIAL_QUOTES: SocialQuote[] = [
   {
     text: "Unbelief asks less. Anyone who tells you otherwise is selling something.",
     articleSlug: "the-atheist-in-the-pulpit",
-    articleTitle: "The Atheist in the Pulpit",
+    articleTitle: "The questions that actually matter",
     pillar: "Doubt & Faith",
     category: "conviction",
     sourceType: "essay",
@@ -1565,7 +1550,7 @@ export const SOCIAL_QUOTES: SocialQuote[] = [
   {
     text: "I was, for years, standing in the clean cold, certain of one thing above all the others: that no one was coming. Somebody was watching the road.",
     articleSlug: "the-atheist-in-the-pulpit",
-    articleTitle: "The Atheist in the Pulpit",
+    articleTitle: "The questions that actually matter",
     pillar: "Doubt & Faith",
     category: "comfort",
     sourceType: "essay",
@@ -2435,18 +2420,9 @@ export const SOCIAL_QUOTES: SocialQuote[] = [
   // Mined from the book manuscripts (chapter verdicts)
   // ─────────────────────────────────────────────────────────────
   {
-    text: "If belief in God can be a wish fulfilled, so can belief in his absence.",
+    text: "If belief in God can be a wish fulfilled, so can belief in his absence. They took my immunity.",
     articleSlug: "born-again-from-atheism",
-    articleTitle: "Born Again From Atheism",
-    pillar: "After Christendom",
-    category: "wisdom",
-    sourceType: "book",
-    author: "James Bell",
-  },
-  {
-    text: "They did not take my atheism. They took my immunity.",
-    articleSlug: "born-again-from-atheism",
-    articleTitle: "Born Again From Atheism",
+    articleTitle: "",
     pillar: "After Christendom",
     category: "wisdom",
     sourceType: "book",
@@ -2455,7 +2431,7 @@ export const SOCIAL_QUOTES: SocialQuote[] = [
   {
     text: "I did not find God. I ran out of ways to avoid being found.",
     articleSlug: "born-again-from-atheism",
-    articleTitle: "Born Again From Atheism",
+    articleTitle: "",
     pillar: "After Christendom",
     category: "comfort",
     sourceType: "book",
@@ -2464,7 +2440,7 @@ export const SOCIAL_QUOTES: SocialQuote[] = [
   {
     text: "Nothing was fixed. Everything was addressed.",
     articleSlug: "born-again-from-atheism",
-    articleTitle: "Born Again From Atheism",
+    articleTitle: "",
     pillar: "After Christendom",
     category: "comfort",
     sourceType: "book",

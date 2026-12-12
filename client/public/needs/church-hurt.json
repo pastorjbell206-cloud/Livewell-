@@ -13,11 +13,9 @@
     "signs of spiritual abuse",
     "my pastor hurt me",
     "I'm done with church",
-    "is it okay to leave my church",
     "can I love Jesus and not go to church",
     "church trauma",
     "religious trauma",
-    "leaving church",
     "abuse in the church",
     "What does the Bible say about spiritual abuse?",
     "Bible verses about church hurt"
@@ -104,7 +102,7 @@
       "What happened to you was wrong.",
       "Are you safe right now?",
       "You don't have to decide anything about church or God tonight.",
-      "Leaving a church that hurt you isn't leaving God.",
+      "A church that hurt you is not the same as God.",
       "I'm not going anywhere."
     ],
     "dontSay": [
@@ -172,8 +170,8 @@
   },
   "faq": [
     {
-      "q": "Is it okay to leave my church?",
-      "a": "Yes. If a church is abusive, leaving can be the faithful choice, and leaving a congregation isn't leaving Christ. You don't owe anyone a final meeting; if you're afraid of the leaders, you don't have to meet them at all, and a short letter or no explanation is enough. A crime can be reported whether you stay or go. If the hurt came from ordinary conflict, an honest conversation may be worth having before you leave. Abuse is different. Jesus said his sheep \"will never follow a stranger; in fact, they will flee from him because they do not recognize his voice\" (John 10:5), and he said it just after religious leaders had thrown a man out (John 9:34). Leaving a voice that isn't his is what sheep do."
+      "q": "What if my church isn't safe?",
+      "a": "Your safety comes first. If a church is abusive, you do not have to keep putting yourself in harm's way, and a congregation is not the same as Christ. If you're afraid of the leaders, you don't have to meet them alone or at all. A crime can be reported to the police at any time. If the hurt came from ordinary conflict, an honest conversation may be worth having. Abuse is different. Jesus said his sheep \"will never follow a stranger; in fact, they will flee from him because they do not recognize his voice\" (John 10:5), and he said it just after religious leaders had thrown a man out (John 9:34). Fleeing a voice that isn't his is what sheep do."
     },
     {
       "q": "Can I love Jesus and not go to church?",
@@ -198,20 +196,6 @@
     "deconstructing",
     "loneliness",
     "suffering"
-  ],
-  "slots": [
-    {
-      "section": "whyHard",
-      "note": "After the paragraph that begins I'm a pastor: if James wants to, a few sentences in his own words on how he keeps his own pastoral authority answerable to others, or what he has learned about the pull to protect a ministry's name. Nothing that could identify anyone. The page stands without it."
-    },
-    {
-      "section": "whyHard",
-      "note": "After the skeptic paragraph: James came to faith from atheism. If he wants to, a sentence or two on how the church's failures looked to him from outside, and what helped him tell Christ apart from people who represented him badly, only as he tells it."
-    },
-    {
-      "section": "helping",
-      "note": "At the end of the part for leaders: a sentence of pastoral conviction from James, as a pastor, on what a church owes someone who discloses abuse. If he wishes, he can also name organizations he trusts to train churches or to investigate independently (the old /church-hurt landing listed GRACE; it now redirects to this page), and any local counselors or survivor groups he would recommend (Grow prompt Section 12)."
-    }
   ],
   "sources": [
     {

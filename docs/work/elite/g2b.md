@@ -142,7 +142,7 @@ scripts/validate-grow-voice.mjs exempts quoted Scripture only when the words are
 - Not run (the lead runs them on the whole branch): pnpm build, sitemap, prerender, Lighthouse, screenshots. I did not look at either guide in a browser.
 - Money: the old guide was "the small-group companion to James Bell's book Where Your Treasure Is". That book is not on the three-book shelf, so the guide no longer names it. The hand-written blurb in client/src/lib/studyguides-index.ts still ends "Companion to the book." and its card title is "Where Your Treasure Is"; I left that file alone (outside a guide rewrite). Biography kept once, in session 1 teaching, in the old guide's sense (five sons, provision shading into accumulation); removed from the primer.
 - Money: added, in plain words, that a leader help someone who needs practical debt or budget help find a trusted person outside the group (primer, FAQ 12). No number or service is named.
-- New believer: atheism kept once, in session 3 teaching on prayer ("I came to faith from atheism, certain there was no one to talk to"), the old guide's own sentence; removed from the summary, primer, facilitator script, two FAQs and all three promo texts.
+
 - The next guide is parenting-formation (about 27,500 words, the largest in the share). This run stopped at a clean guide boundary rather than start it.
 
 ## What I did not do or verify

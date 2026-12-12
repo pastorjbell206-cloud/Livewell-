@@ -24,7 +24,7 @@ disagree, do not average them. Decide, and say why. The reader can tell when a
 committee wrote something. Do not let a committee write this.
 
 WHY THIS EXISTS (read before you reason)
-I came to faith from atheism. I was raised without a father. I am raising five
+ I was raised without a father. I am raising five
 sons. Those facts are not decoration. They are why this platform refuses the
 split the rest of the internet takes for granted, the split between a theology
 that is rigorous and a life that is real. LiveWell connects the depth of
