@@ -3017,6 +3017,11 @@ async function main() {
           continue;
         }
         const post = withRewrite(row);
+        // Galatians 2:2, ESV. The database essay quotes a paraphrase.
+        // shared/galatiansQuote.ts is the same replacement for the API.
+        if (post.slug === "the-bible-assumes-you-will-be-wrong" && typeof post.body === "string") {
+          post.body = post.body.split("in case I was running or had run in vain").join("in order to make sure I was not running or had not run in vain");
+        }
         const url = `${SITE_URL}/writing/${post.slug}`;
         // Use the essay's own cover when present; otherwise render a per-essay
         // branded card from its title (+ pillar) via the dynamic OG endpoint.
