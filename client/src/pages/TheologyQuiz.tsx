@@ -195,6 +195,7 @@ function TheologyQuizBody({ questions }: { questions: QuizQuestionView[] }) {
       />
       <MinimalNav />
 
+      <main id="main">
       <InnerHead path="/tools/theology-quiz" title="Where Do You Stand Theologically?" line="Answer plainly. At the end: the essays that meet you where your answers say you are." plate="compass">
         <p className="pg-head__lede">Ten questions. About four minutes. No grade.</p>
       </InnerHead>
@@ -372,6 +373,7 @@ function TheologyQuizBody({ questions }: { questions: QuizQuestionView[] }) {
           )}
         </div>
       </section>
+      </main>
 
       <Footer />
     </>
