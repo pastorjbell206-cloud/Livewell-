@@ -74,7 +74,7 @@ function FooterLink({ entry }: { entry: CatalogEntry }) {
  * every page. On a phone each door is one closed row that opens, so the
  * footer stays short.
  */
-export default function Footer() {
+export default function Footer({ hideSignup = false }: { hideSignup?: boolean }) {
   const { theme, toggleTheme } = useTheme();
   const phone = usePhoneWidth();
   return (
@@ -115,7 +115,7 @@ export default function Footer() {
                 )}
                 {/* The one real signup form, on every page that carries the
                     footer. Anchored under About. */}
-                {door.id === "about" && (
+                {door.id === "about" && !hideSignup && (
                   <div style={{ marginTop: "18px" }}>
                     <NewsletterSignup variant="footer" source="footer" title="Essays by email (Substack)" />
                   </div>

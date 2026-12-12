@@ -1557,13 +1557,15 @@ async function ssrPaths() {
   const componentPages = [
     "/speaking", "/app", "/privacy", "/terms", "/accessibility", "/diagnostic", "/assessments",
     "/life/assessment", "/start/quiz", "/theology/how-to-use", "/theology/which-view",
-    "/tools/theology-quiz", "/disruption/consistency",
+    // /tools/theology-quiz, /disruption/consistency, /study/bible/doctrines,
+    // /study/bible/guides and /study/bible/story wait on data, so a server
+    // render has no text. Their bodies are PAGE_BODIES in prerender-libraries.mjs.
     "/compare/baptist-vs-methodist", "/compare/calvinism-vs-arminianism", "/compare/catholic-vs-protestant",
     "/compare/evangelical-vs-mainline", "/compare/liturgical-vs-contemporary", "/compare/orthodox-vs-catholic",
     "/theology/compare",
     "/explore/bible", "/explore/theology", "/explore/history", "/explore/apologetics",
     "/explore/culture", "/explore/questions", "/explore/living", "/explore/church",
-    "/study/bible/doctrines", "/study/bible/guides", "/study/bible/search", "/study/bible/story",
+    "/study/bible/search",
     "/resources", "/justice/timeline", "/justice/witnesses", "/disruption/witnesses",
     "/theology/glossary", "/theology/creeds", "/theology/traditions",
   ];

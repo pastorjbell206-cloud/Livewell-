@@ -18,6 +18,7 @@ import { Link, useLocation, useSearch } from "wouter";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 
 import Layout from "@/components/Layout";
+import { BibleYearSignup } from "@/components/BibleYearSignup";
 import { SEOMeta } from "@/components/SEOMeta";
 import { LoadFailed } from "@/components/LoadFailed";
 import { RemindMe } from "@/components/RemindMe";
@@ -48,7 +49,7 @@ import { Status, useLoad } from "@/pages/study-bible/shared";
 export default function StudyBibleYear() {
   const { data, retry } = useLoad("story-plan", fetchStoryPlan);
   return (
-    <Layout>
+    <Layout hideFooterSignup>
       <SEOMeta
         title="Read the Bible in a Year: The 2027 Plan"
         description="A daily Bible reading plan for 2027: all 1,189 chapters in a year, in the order the story happened, with your place kept on this device."
@@ -64,6 +65,7 @@ export default function StudyBibleYear() {
         lede="Every chapter of the Bible in a year, in the order the story happened. Ten to fifteen minutes a day."
         width="var(--w-prose)"
       />
+      <BibleYearSignup headingLevel={2} />
       {data === null ? (
         <div style={{ padding: "var(--s-6) var(--s-4)" }}>
           <LoadFailed
