@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 13
 excerpt: "It sounds like a math problem the church flunked: one God, three persons. It was never math. It is the church's best attempt to say everything true about a God who showed up in person."
-meta_description: "How can God be three and one? The Trinity explained plainly for a newcomer — the Council of Nicaea, the Cappadocian Fathers, and why it isn't a math problem, from a former atheist pastor."
+meta_description: "How can God be three and one? The Trinity explained plainly for a newcomer — the Council of Nicaea, the Cappadocian Fathers, and why it isn't a math problem, from a pastor."
 seo_keywords: "how can God be three and one, what is the Trinity, Trinity explained simply, is the Trinity in the Bible, Father Son and Holy Spirit explained, Council of Nicaea Trinity, does the Trinity make sense"
 ---
 

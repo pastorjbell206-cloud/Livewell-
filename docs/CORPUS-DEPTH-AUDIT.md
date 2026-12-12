@@ -72,7 +72,7 @@ A page is CHEESY when it could have been written by any competent Christian blog
 dies on the page; the clean four-step application turn; the comfortable closing;
 the platitude that relieves the reader instead of forming him; the tribe-flattering
 line that makes one side cheer. If you cannot hear the difference between a
-sentence only a man who came to faith from atheism, was raised without a father,
+sentence only a man who was raised without a father,
 and is raising five sons could have written, and a sentence anyone could have
 written, you are not ready to audit this.
 

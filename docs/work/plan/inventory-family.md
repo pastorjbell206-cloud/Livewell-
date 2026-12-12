@@ -267,7 +267,7 @@ The family material passes the mechanical tests (no forbidden words, Scripture
 verbatim and referenced, no exclamation outside quotation). It mostly fails the
 harder test in CLAUDE.md: "if the flat version could have been written by any
 competent Christian blogger." The weekly devotions are kind, clear, and usable,
-and generic. Nothing in them sounds like a man who came to faith from atheism,
+and generic. Nothing in them sounds like a man who 
 was raised without a father, and is raising five sons, and nothing in them knows
 what year it is. The writing that does carry weight sits in other places: the
 catechism's parent notes, the Builder's teen bands, the Parenting Stage Guide,

@@ -206,7 +206,7 @@ Clean on: Forbidden Language (literal search, zero; 'blessed' at line 329 is the
 
 ## For James
 
-- Biography to confirm, because I could not check it and would not invent around it: 'I built an atheism at nineteen' (what-happens-after-deconstruction); 'For most of my life I was an atheist' and 'a man who spent most of his life certain no one was there' (is-jesus-the-only-way, does-god-actually-exist); 'They were right about the church I was leaving' (what-did-the-new-atheists-get-right), which implies you were inside a church before you believed; 'on a night when I was the thing that had broken' (can-life-mean-anything-without-god); 'I have watched the anger last into the tenth year' (is-it-okay-to-be-angry-at-god); 'You are describing my inbox' (is-faith-just-wishful-thinking). If any of these is not literally true, tell us and we cut it.
+- Biography to confirm, because I could not check it and would not invent around it: 'I built an atheism at nineteen' (what-happens-after-deconstruction); 'For most of my life ' and 'a man who spent most of his life certain no one was there' (is-jesus-the-only-way, does-god-actually-exist); 'They were right about the church I was leaving' (what-did-the-new-atheists-get-right), which implies you were inside a church before you believed; 'on a night when I was the thing that had broken' (can-life-mean-anything-without-god); 'I have watched the anger last into the tenth year' (is-it-okay-to-be-angry-at-god); 'You are describing my inbox' (is-faith-just-wishful-thinking). If any of these is not literally true, tell us and we cut it.
 - Your atheist past appears in about twenty of the thirty-six answers, nearly always opening the third paragraph. Each one is fine alone; together it becomes a formula and starts working as a credential. Pick the eight or ten answers where it is doing real work (wishful thinking, slavery, genocide, does God exist, good without God are the strongest) and let us plain-state the rest.
 - should-a-christian-follow-a-political-party: the right gets a date and a mechanism ('After 1979 a voter guide functioned as a catechism'); the left gets only a metaphor ('the same lie in a different accent'). The essay presumably names the left's version as concretely. Give us the one sentence you would use so the instrument is the same in both directions.
 - The two anxiety answers pull against each other. what-does-the-bible-say-about-anxiety calls worry 'a quiet declaration that he is not there' and 'a practical atheism'; is-anxiety-a-spiritual-failure says 'Anxiety is not a verdict on your faith, and the person who told you it was did you real harm.' A reader with an anxiety disorder who lands on the first one gets no help line and something close to the pietist answer the second one rejects. Decide whether the first should say it is about ordinary worry, and point to the second.
@@ -831,9 +831,9 @@ Clean on: Forbidden Language (literal search, zero; 'blessed' at line 329 is the
 
 **HA-092** (line 415, must, biography as credential, or beyond the confirmed facts)
 
-- Quote: As a former atheist I can tell you the science was a real barrier
-- Replace with: When I was an atheist the science was a real barrier
-- Why: 'As a former atheist I can tell you' presents the biography as a credential. The fact stays; the credentialing goes.
+- Quote: As I can tell you the science was a real barrier
+
+- Why: 'As I can tell you' presents the biography as a credential. The fact stays; the credentialing goes.
 
 **HA-093** (line 415, should, symmetrical pillow closer)
 

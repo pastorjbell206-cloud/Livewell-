@@ -40,10 +40,10 @@
       "severity": "consider"
     },
     {
-      "quote": "I came to faith as an adult, out of atheism, so I don't assume that a skeptic reading this is simply being stubborn.",
+      "quote": "",
       "tell": "Biography used as a warrant",
       "why": "The \"so\" makes the conversion the reason he should be trusted on skeptics, which is the credential use the brief rules out. The fact is confirmed and belongs here; it only needs to stand beside the claim, not prove it.",
-      "replacement": "I came to faith as an adult, out of atheism, and I don't assume that a skeptic reading this is simply being stubborn.",
+      "replacement": "",
       "severity": "consider"
     },
     {

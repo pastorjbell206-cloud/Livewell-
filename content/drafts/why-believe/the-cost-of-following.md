@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 12
 excerpt: "Every invitation to believe you have ever received was trying to sell you something, and you were right to smell it. So here is the opposite of a pitch. Here is the bill, itemized, before you decide anything."
-meta_description: "What does it actually cost to follow Jesus? A former atheist pastor refuses the soft sell and itemizes the cost of discipleship: autonomy, money, self, standing."
+meta_description: "What does it actually cost to follow Jesus? A pastor refuses the soft sell and itemizes the cost of discipleship: autonomy, money, self, standing."
 seo_keywords: "cost of following Jesus, counting the cost, cost of discipleship, what does it cost to be a Christian, take up your cross, cheap grace Bonhoeffer, is Christianity worth it"
 ---
 

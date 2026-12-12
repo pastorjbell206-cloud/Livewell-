@@ -35,7 +35,7 @@
 3. Twenty-one ebooks with working funnels and no catalog-level cross-sell logic beyond `KeepReadingBook`: a buyer of one book is never systematically introduced to the shelf.
 
 **Skeptic-Audience Editor.**
-1. The skeptic path (`/skeptic-track`, *Born Again From Atheism*, the hard questions) is genuinely strong — the rarest thing on this board's desk. But it is buried: "Start here if you're a skeptic" is one underlined line on the homepage; the hardest reader deserves a first-class door.
+1. The skeptic path (`/skeptic-track`, **, the hard questions) is genuinely strong — the rarest thing on this board's desk. But it is buried: "Start here if you're a skeptic" is one underlined line on the homepage; the hardest reader deserves a first-class door.
 2. `/theology/questions` must never resolve too fast. As the library expands (per the commission), every hard question needs the strongest unbeliever quoted fairly, or the skeptic smells the thumb on the scale.
 3. The compare-views surface is the single best trust artifact for this reader — "they show me the other side's best case" — and it covers too few doctrines to prove the habit.
 
@@ -111,7 +111,7 @@ completion memory, which is engineering, not editorial dilution.
 3. **Congregation packs** — per-cornerstone print PDF + discussion questions. *Reader:* pastor. *Effort:* M. *First step:* template one pack from an existing cornerstone. *PCN:* this *is* the PCN play.
 4. **Depth telemetry** — finished-essay rate, path completion, return readers (privacy-light, Vercel Analytics events). *Effort:* S–M. *First step:* define the three events; instrument ArticleDetail.
 5. **The membership offer** — name it before selling it (early library access + quarterly print is the board's candidate). *Effort:* S to define, M to ship. *First step:* one page of copy the Ethics Advisor signs.
-6. **The skeptic front door** — `/skeptic-track` into the header's Start-here flow; *Born Again From Atheism* as its spine. *Effort:* S. *First step:* one nav line + hub placement.
+6. **The skeptic front door** — `/skeptic-track` into the header's Start-here flow; ** as its spine. *Effort:* S. *First step:* one nav line + hub placement.
 7. **Path completion memory** — HS-5 storage marks path progress; "next essay" surfaced on return. *Effort:* M.
 8. **Search over the reference layer** — glossary/questions/compare/library entries into Search.tsx. *Effort:* M.
 9. **Catalog cross-sell honesty** — post-purchase "next book"; KeepReadingBook coverage audit to all 21+. *Effort:* S.

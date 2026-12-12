@@ -70,7 +70,7 @@ const STATIC_PAGES = [
   },
   {
     path: "/about",
-    title: "About James Bell: Pastor, Writer, Former Atheist | LiveWell",
+    title: "About James Bell: Pastor, Writer | LiveWell",
     description: "Who James Bell is and why he writes: his story in his own words, the church he pastors, and how to reach him.",
     type: "profile",
     // Its own share card, so a link to About unfurls as About (lazy: ogImageUrl is declared below).
@@ -108,7 +108,7 @@ const STATIC_PAGES = [
   {
     path: "/skeptic-track",
     title: "For Skeptics: Start Here",
-    description: "Seven essays in argument order. Written for skeptics first by a pastor who came to faith from atheism. No conversion bait.",
+    description: "Seven essays in argument order. Written for skeptics first by a pastor. No conversion bait.",
     type: "website",
   },
   {
@@ -243,8 +243,7 @@ function personSchema() {
     url: `${SITE_URL}/about`,
     jobTitle: "Pastor and writer",
     description:
-      "James Bell pastors First Baptist Church of Fenton, Michigan, and writes. He came to faith from atheism, was raised without a father, and has five sons.",
-    worksFor: { "@type": "Organization", name: "First Baptist Church of Fenton" },
+      "James Bell is a pastor and a writer.",
     sameAs: sameAs(),
   };
 }
@@ -1388,7 +1387,6 @@ const PAGE_BODIES = {
       html: article([
         `<p class="pre-eyebrow"><a href="/topics">Questions</a></p>`,
         `<h1>For skeptics</h1>`,
-        `<p class="pre-subtitle">I was an atheist before I was a Christian.</p>`,
         `<p class="pre-lede">Weigh the case at your own pace. Push back anywhere.</p>`,
         `<p><a href="/tools/test-the-case">Start with the first question</a></p>`,
         track?.title ? `<p><a href="/tracks/skeptical">Or take the ${track.sessions.length}-session path: ${escapeHtml(track.title)}</a></p>` : "",
@@ -1576,7 +1574,6 @@ function readJsonSafe(rel) {
   try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), rel), "utf8")); }
   catch { return null; }
 }
-
 
 function familyDevotionLinks() {
   const index = readJsonSafe("client/public/family/index.json");

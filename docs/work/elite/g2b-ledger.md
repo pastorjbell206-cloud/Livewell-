@@ -6,7 +6,7 @@ Every quotation of a person (other than Scripture), every book, date and biograp
 
 | Claim | How checked | Result |
 |---|---|---|
-| Biography stamp ("came to faith from atheism and was raised without a father") in summary, primer, script, FAQ | Confirmed facts used as a credential | Removed everywhere |
+
 | "Paul, so full of the Spirit that his shadow is said to heal" (s4 teaching) | Scripture: it is Peter's shadow (Acts 5:15) | Cut (fact corrected) |
 | "Jesus, seeing their faith, healed him" (Mark 2) | Scripture: Jesus first forgives, then heals (Mark 2:5-11) | Corrected |
 | Philippians 4:7 memory verse "guard your hearts and minds" | ESV reads "your hearts and your minds" | Restored |
@@ -91,7 +91,7 @@ Every quotation of a person (other than Scripture), every book, date and biograp
 
 | Claim | How checked | Result |
 |---|---|---|
-| Biography stamp ("came to faith from atheism and was raised without a father") in summary, primer, script, three FAQs; pulpit announcement "I have measured my worth by the room" | Credential use; a memory scripted for whoever reads it | Removed; one general line kept in session 1 ("for anyone who grew up without a father") because it does work in a teaching about inherited names |
+
 | Genesis dated "circa 1446 BC" | Not checkable | "Date unknown" |
 | Taylor, A Secular Age (2007), immanent frame, buffered and porous self | Known | Kept, described; noted that the porous self was open to spirits as well as God |
 | Bellah et al., Habits of the Heart (1985), expressive individualism | Known | Kept; "Leader to confirm" removed |
@@ -109,7 +109,7 @@ Every quotation of a person (other than Scripture), every book, date and biograp
 
 | Claim | How checked | Result |
 |---|---|---|
-| Biography stamp ("James Bell came to faith out of atheism", "raised without a father") in summary, primer, script, three FAQs, session teachings, pulpit announcement | Credential use | Removed everywhere |
+
 | Contested doctrine (final punishment) | Old guide held eternal conscious punishment and conditionalism open, judged universalism to overreach | Kept exactly that landing; added "you can land on either and remain my brother or sister" |
 | Lewis, "the door of hell locked from the inside" attributed to The Great Divorce | Known: the line is in The Problem of Pain (1940) | Corrected attribution |
 | The Great Divorce "1946" | Known: published 1945 | Corrected |
@@ -134,7 +134,7 @@ Every quotation of a person (other than Scripture), every book, date and biograp
 
 | Claim | How checked | Result |
 |---|---|---|
-| Biography stamp ("raised without a father... came to God from atheism") in summary, primer, FAQ, objections | Confirmed facts used as a credential | Removed; one first-person "I was raised without a father" kept in session 1 teaching, where the session is about the word Father |
+| Biography stamp ("raised without a father...
 | "Bell says / Bell takes the strong form" in summaries, questions, objections | Narrator calling him "Bell" | Removed; teaching in first person |
 | "Tim Keller used to say" that fatherhood without heaven gives sentimentality and heaven without fatherhood gives terror | Not verified as his wording | Cut as a saying; replaced with the verifiable subtitle of his 2014 book (Experiencing Awe and Intimacy with God) and the idea in plain words, unattributed |
 | Manna "circa 1446 BC" | Exodus date is debated | "Date debated" |
@@ -275,7 +275,7 @@ Every quotation of a person (other than Scripture), every book, date and biograp
 
 | Claim | How checked | Result |
 |---|---|---|
-| Biography stamp (atheism) in summary, FAQ x3, facilitator script, closing prayer, primer | Credential use | Kept once, in session 2 teaching, in the first person ("I came to faith from atheism, and I can't take credit for it"), where the new-birth argument needs it; removed everywhere else. FAQ "Why does the writer keep bringing up his own atheism?" reframed as "Why does the study say no one can simply be argued into new life?" |
+| Biography stamp (atheism) in summary, FAQ x3, facilitator script, closing prayer, primer | Credential use | Kept once, in session 2 teaching, in the first person ("I can't take credit for it"), where the new-birth argument needs it; removed everywhere else. FAQ "Why does the writer keep bringing up his own atheism?" reframed as "Why does the study say no one can simply be argued into new life?" |
 | "Bell takes the strong form / Bell grants / Bell will not break the tie" throughout | Narrator calling him "Bell" | Removed; teaching in first person |
 | 1 Corinthians 13:1 "clanging gong" (old guide, several places) | ESV reads "a noisy gong or a clanging cymbal" | Corrected everywhere, including the quote card |
 | Bibliography "Surprised by the Spirit", N. T. Wright | No such Wright title; Wright's book on new-creation hope is Surprised by Hope (2008) ("Surprised by the Power of the Spirit" is Jack Deere's) | Made Surprised by Hope; "Leader to confirm" removed |
@@ -446,7 +446,7 @@ Every quotation of a person (other than Scripture), every book, date and biograp
 
 | Claim | How checked | Result |
 |---|---|---|
-| "Bell came to faith from atheism" (summary, primer, script, FAQ 7 and 9, bulletin, pulpit, invite caption, s2 and s3 objections) | Confirmed biography used as a credential and as the study's "method" | Kept once, in session 3 teaching, in the old guide's words ("I came to faith from atheism, certain there was no one to talk to"); removed everywhere else. FAQ 9 ("Why does the study keep bringing up that the writer was an atheist?") rewritten as a plain question about why the study explains every church word |
+ FAQ 9 ("Why does the study keep bringing up that the writer was an atheist?") rewritten as a plain question about why the study explains every church word |
 | "Bell will not pretend he has arrived" (s5) | Stated in the old guide, in his first person | Kept, first person |
 | s4 objection: "this study even points you to a tool for thinking clearly about a congregation's health" | No such tool in client/src/lib/toolsList.ts | Cut |
 | FAQ 2: "the study even points you to a plain step-by-step way to read and a tool for looking up any passage" | The sessions point to no such thing | Cut |

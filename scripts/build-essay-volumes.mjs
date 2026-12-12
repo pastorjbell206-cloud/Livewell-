@@ -71,7 +71,7 @@ const VOLUMES = [
     kw: ["prodigal","child doubts","doubts or walks","comes out","calls you a hypocrite","special needs","single parenting","digital age","screen and phone","screens","sex and identity","daughters","death, grief","adoption theology","parenting through divorce","youth pastor who stopped","homeschool","education decision"] },
   { slug: "essays-manhood", title: "On Manhood", pillar: "Integrated Life",
     subtitle: "Anger, provision, and being a man who stays",
-    blurb: "Essays on manhood from a man raised without a father and raising five sons — anger, provision, presence, crisis, and the men the church forgot to form.",
+    blurb: "Essays on manhood — anger, provision, presence, crisis, and the men the church forgot to form.",
     kw: ["manhood","masculin","men and anger","men in crisis","the provider","fatherhood","raising sons","being a man","a man who","father wound","pornography","male friendship","the man who doesn't","man who doesn't go"] },
   { slug: "essays-womanhood", title: "On Womanhood", pillar: "Integrated Life",
     subtitle: "Identity, calling, and worth beyond the roles",

@@ -123,7 +123,7 @@ export const TRACKS: Track[] = [
     title: "Parenting",
     kicker: "Parenting",
     description:
-      "Five sons in. Formation over performance, presence over advice. The long work of forming people inside a household.",
+      "Formation over performance, presence over advice. The long work of forming people inside a household.",
     group: "everyday",
     navPrimary: true,
   },

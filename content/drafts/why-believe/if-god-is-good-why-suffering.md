@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 15
 excerpt: "The strongest argument against God is not made by philosophers. It is made by a suffering child, and Dostoevsky put it better than any atheist since. Here is the problem of evil taken at full strength — no glib answers, no comfort that isn't earned."
-meta_description: "If God is good, why is there so much suffering? A former atheist pastor engages the intellectual problem of evil honestly — Dostoevsky's challenge, the free-will defense, and why the argument is harder for atheism than skeptics admit."
+meta_description: "If God is good, why is there so much suffering? A pastor engages the intellectual problem of evil honestly — Dostoevsky's challenge, the free-will defense, and why the argument is harder for atheism than skeptics admit."
 seo_keywords: "if God is good why is there suffering, problem of evil argument, why does God allow suffering, does suffering disprove God, free will defense, Dostoevsky problem of evil, intellectual problem of evil atheism"
 ---
 

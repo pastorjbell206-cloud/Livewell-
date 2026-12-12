@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 14
 excerpt: "The polite modern verdict on Jesus is that he was a great moral teacher, nothing more. C.S. Lewis said that was the one thing he never left open to us. The trilemma gets attacked — fairly — so here it is pressure-tested against the best objections."
-meta_description: "Was Jesus just a good moral teacher? A former atheist pastor examines C.S. Lewis's trilemma honestly, the strongest objections to it, and what the historical evidence shows about whether Jesus claimed to be God."
+meta_description: "Was Jesus just a good moral teacher? A pastor examines C.S. Lewis's trilemma honestly, the strongest objections to it, and what the historical evidence shows about whether Jesus claimed to be God."
 seo_keywords: "was Jesus just a good teacher, C.S. Lewis trilemma, did Jesus claim to be God, liar lunatic or lord, was Jesus God or just a man, did Jesus think he was divine, mere Christianity trilemma"
 ---
 

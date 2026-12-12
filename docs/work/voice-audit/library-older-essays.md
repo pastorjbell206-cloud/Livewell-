@@ -228,7 +228,6 @@ Count: about 12 in strongman-theology, about 9 in when-fear-rewrites-theology, 6
 
 Quotes and replacements are JSON-escaped strings (\n is a line break, \" is a quotation mark) so they can be applied exactly. In the Markdown drafts, *asterisks* are the file's own italics. An empty replacement means delete the quoted words. The same change must be made in each mirror listed above.
 
-
 ### /home/user/Livewell-/content/drafts/capture-right/strongman-theology.md
 
 **S01** [should] `strongman-theology`. announced turn
@@ -411,7 +410,6 @@ Quotes and replacements are JSON-escaped strings (\n is a line break, \" is a qu
 - Replacement: "the Lord (Samuel was not bluffing) does not always answer in that day."
 - Why: Every remaining U+2014 in this file takes the same treatment: comma, parentheses, colon or a period. Lines 14, 22, 26, 32, 36, 42, 44, 46, 52, 54, 62, 64 of the file each hold at least one.
 
-
 ### /home/user/Livewell-/content/drafts/faith-crisis/when-fear-rewrites-theology.md
 
 **F01** [must] `when-fear-rewrites-theology`. search-engine language in the prose; em-dash; 'honest' as self-certifying; personification closer
@@ -570,15 +568,14 @@ Quotes and replacements are JSON-escaped strings (\n is a line break, \" is a qu
 - Why: The essay ends on a callback to a psychology metaphor instead of on Christ or Scripture, and 'That is not God' is a flat verdict on the faith of a frightened reader. The replacement uses only what the essay already established.
 
 **F32** [should] `when-fear-rewrites-theology`. biography used as a credential; literary phrasing
-- Quote: "I came to faith out of atheism, which means I know what it is to build a god out of nothing and call it nature, to assemble a universe with no one home in it and learn to live in the cold of that."
-- Replacement: "I came to faith out of atheism, so I know what it is to live in a universe with no one home in it."
+- Quote: "I know what it is to build a god out of nothing and call it nature, to assemble a universe with no one home in it and learn to live in the cold of that."
+- Replacement: "I know what it is to live in a universe with no one home in it."
 - Why: The fact is confirmed, but 'which means I know' turns it into a credential, and the rest is decoration added to it.
 
 **F33** [must] `when-fear-rewrites-theology`. remaining em-dashes
 - Quote: "It is felt and named and brought into the light, and the God on the other side of it is not the elephant's god but the real one,"
 - Replacement: "It is felt and named and brought into the light, and the God on the other side of it is the real one,"
 - Why: Antithesis again; and every remaining U+2014 in this file (lines 18, 24, 28, 34, 52, 58, 60 hold them) takes a comma, colon, parentheses or a period.
-
 
 ### /home/user/Livewell-/content/archive/free-library/essays-womanhood.json
 
@@ -671,7 +668,6 @@ Quotes and replacements are JSON-escaped strings (\n is a line break, \" is a qu
 - Quote: "what a later church quietly declined to pass on."
 - Replacement: "what a later church did not pass on."
 - Why: 'Quietly declined', 'quietly lost', 'a quieter version': the word is doing the same work three times.
-
 
 ### /home/user/Livewell-/client/src/lib/shelf.json
 

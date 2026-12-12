@@ -36,7 +36,7 @@ Lesslie Newbigin, writing after decades as a missionary in India and watching th
 
 That is not the church Jesus prayed for in John 17. That is not the community that Acts 2 describes — a community that cut across every national and ethnic line, that had no nation to protect because its Lord had already been executed by the most powerful nation in the world, and whose hope was not the preservation of an existing order but the coming of a new one.
 
-I came to faith from atheism. I had no inherited loyalty to any version of Christian nationalism; I came in as an outsider, and I can still see the shape of the thing when I stand back from it. What I see is a church that has let the flag and the cross become confused — not through bad intention, but through the long, slow substitution of a proximate good for the ultimate one.
+ I had no inherited loyalty to any version of Christian nationalism; I came in as an outsider, and I can still see the shape of the thing when I stand back from it. What I see is a church that has let the flag and the cross become confused — not through bad intention, but through the long, slow substitution of a proximate good for the ultimate one.
 
 The Kingdom of God does not need America. America, like every nation, needs the Kingdom. Not to be blessed by it in the sense of preserved and prospered — but to be judged by it, corrected by it, and called, at least in its best moments, toward the justice and mercy that are not American values first and Christian values second but the character of the God who made every nation and will outlast them all.
 
