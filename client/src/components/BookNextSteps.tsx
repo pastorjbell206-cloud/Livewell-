@@ -20,6 +20,8 @@ export interface RelatedBookLink {
 
 export function BookNextSteps({
   slug,
+  showNewsletter = true,
+  showSupport = true,
 }: {
   /** The book's route slug; recorded as `book-<slug>` on the subscriber row. */
   slug: string;
@@ -28,38 +30,44 @@ export function BookNextSteps({
    * book, so no book page can point a reader at a title that left the shelf.
    */
   related?: RelatedBookLink[];
+  /** False when the page already has its one email field. */
+  showNewsletter?: boolean;
+  /** False on a book page that does not carry the giving note. */
+  showSupport?: boolean;
 }) {
   const shelf: RelatedBookLink[] = BOOK_SHELF.filter((b) => b.slug !== slug).map((b) => ({ href: b.href, title: b.title }));
   return (
     <>
-      {/* SUPPORT: the two ways to give, and the rest of the shelf. Nothing while giving is held but the shelf link. */}
-      <section style={{ background: "var(--bone)", padding: "0 var(--s-4) var(--s-5)" }}>
-        <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
-          <SupportNote facts>
-            <Link href="/downloads#ebooks" className="btn--text">
-              All books and booklets
-            </Link>
-          </SupportNote>
-        </div>
-      </section>
+      {showSupport && (
+        <section style={{ background: "var(--bone)", padding: "0 var(--s-4) var(--s-5)" }}>
+          <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
+            <SupportNote facts>
+              <Link href="/downloads#ebooks" className="btn--text">
+                All books and booklets
+              </Link>
+            </SupportNote>
+          </div>
+        </section>
+      )}
 
-      {/* NEWSLETTER — same pitch as BookDetail so the copy stays one variant */}
-      <section style={{ background: "var(--bone-warm)", padding: "var(--s-6) var(--s-4)" }}>
-        <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
-          <NewsletterSignup
-            variant="inline"
-            title="If this book is your kind of reading"
-            description="New essays in the same vein, by email through Substack. Leave your email here and finish there."
-            source={`book-${slug}`}
-          />
-        </div>
-      </section>
+      {showNewsletter && (
+        <section style={{ background: "var(--bone-warm)", padding: "var(--s-6) var(--s-4)" }}>
+          <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
+            <NewsletterSignup
+              variant="inline"
+              title="If this book is your kind of reading"
+              description="New essays in the same vein, by email through Substack. Leave your email here and finish there."
+              source={`book-${slug}`}
+            />
+          </div>
+        </section>
+      )}
 
-      {/* MORE FROM JAMES BELL — a small shelf, not a banner */}
+      {/* The other books on the shelf. */}
       <section style={{ background: "var(--bone)", padding: "var(--s-5) var(--s-4)" }}>
         <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
           <h2 style={{ fontFamily: "var(--F)", fontSize: "24px", fontWeight: 500, letterSpacing: "-0.01em", color: "var(--ink)", margin: "0 0 4px" }}>
-            More from James Bell
+            More from James C. Bell
           </h2>
           <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
             {shelf.map(book => (

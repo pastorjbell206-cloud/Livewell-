@@ -1,9 +1,9 @@
 {
   "_about": "Written by scripts/build-covers.mjs: the fingerprint of each cover's drawing. `--check` compares these with what the data draws today.",
   "covers": {
-    "when-god-bless-america": "531f00f3c7d30c9e6997fc14",
-    "the-monster-in-the-mirror": "b766a91ad1d9bd2b40c14e3f",
-    "believe": "f46c6fca205b5b962885dc77",
+    "when-god-bless-america": "8a0bfac73858238454f70d1a",
+    "the-monster-in-the-mirror": "0e332cd5f45b31e502394aef",
+    "believe": "ba5367def02030701d4f75f6",
     "deconstruction-of-faith": "fb1579ca904304bd8e2d4810",
     "the-reliability-of-scripture": "65c2e9f49358510cddacf10f",
     "bible-and-homosexuality": "d1153f571360d322be6949b9",

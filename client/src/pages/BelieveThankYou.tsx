@@ -38,7 +38,7 @@ export default function BelieveThankYou() {
           <p style={{ fontFamily: "var(--B)", fontSize: "14px", color: "var(--ink-muted)", marginTop: "40px" }}>
             Trouble downloading, or didn't mean to land here?{" "}
             <a href="mailto:Pastorjbell206@gmail.com" style={{ color: "var(--ink)", borderBottom: "1px solid var(--mustard)" }}>Email us</a>{" "}
-            and we'll send your files directly. <Link href="/books/believe" style={{ color: "var(--ink)", borderBottom: "1px solid var(--mustard)" }}>Back to the book</Link>.
+            and we'll send your files directly. <Link href="/books/why-believe" style={{ color: "var(--ink)", borderBottom: "1px solid var(--mustard)" }}>Back to the book</Link>.
           </p>
         </div>
       </section>

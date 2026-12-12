@@ -12,7 +12,6 @@
 import { Download } from "lucide-react";
 import { Link } from "wouter";
 import type { Ebook } from "@/data/ebooks";
-import NAMES from "@/data/book-names.json";
 import { useGivingOpen } from "@/lib/downloadGift";
 
 export function FreeEbookButtons({
@@ -58,16 +57,12 @@ export function formerlyLine(formerly: string): string {
 }
 
 /**
- * On a renamed book's own page: "Published earlier as <its last title>." (from
- * data/book-names.json), or the line above while its file still carries that
- * title. Nothing for a book that was never renamed. The cards carry only the
- * line above.
+ * A line only while the file itself still carries an earlier title (`formerly`).
+ * Retired titles are not printed. They stay in book-names.json and the redirects.
  */
 export function earlierLine(book: Pick<Ebook, "slug" | "formerly">): string | null {
   if (book.formerly) return formerlyLine(book.formerly);
-  const named = NAMES.books.find((b) => b.slug === book.slug);
-  const was = named?.was[named.was.length - 1];
-  return was ? `Published earlier as ${was.title}.` : null;
+  return null;
 }
 
 /** One free ebook as a card: cover, title (linked to its page when it has one), its line, the buttons. */

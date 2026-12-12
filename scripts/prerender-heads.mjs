@@ -86,10 +86,10 @@ const STATIC_PAGES = [
   },
   {
     path: "/books",
-    title: "Books by James Bell | LiveWell",
-    description: "The books James Bell wrote himself: A Higher Allegiance, Blind Spots, and Believe. Each is an ebook to download, as a PDF and an EPUB.",
+    title: "Books by James C. Bell | LiveWell",
+    description: "Three books by James C. Bell, from LiveWell Press: Blind Spots, Why Believe?, and A Higher Allegiance. Coming soon.",
     type: "website",
-    get image() { return ogImageUrl("Books by James Bell", "LiveWell"); },
+    get image() { return ogImageUrl("Books by James C. Bell", "LiveWell"); },
   },
   {
     path: "/connect",
@@ -223,7 +223,7 @@ function ogImageUrl(title, pillar) {
 }
 
 /** The slugs on the /books shelf (client/src/lib/bookShelf.ts). */
-const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "believe"]);
+const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "why-believe"]);
 
 /**
  * The live outside channels (client/src/lib/channels.ts, SAME_AS), read as text
@@ -548,8 +548,8 @@ const HUB_LISTINGS = {
   } },
   "/books": { label: "Books", cap: 10, load: () => [
     { title: "A Higher Allegiance", href: "/books/a-higher-allegiance", blurb: "A pastor's critique of political idolatry in the American church." },
-    { title: "Blind Spots", href: "/books/blind-spots", blurb: "Why every generation gets the Bible wrong, and what to do about ours." },
-    { title: "Believe", href: "/books/believe", blurb: "Rational answers to the hardest questions skeptics ask." },
+    { title: "Blind Spots", href: "/books/blind-spots", blurb: "How Christians misread the Bible, and how to read it with humility." },
+    { title: "Why Believe?", href: "/books/why-believe", blurb: "Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell." },
   ] },
   // The five roads on /start, each step by step, the two readers' pages, then where the road for someone new goes on.
   "/start": { label: "Start where you are", cap: 42, load: () => {
@@ -1500,20 +1500,8 @@ function filmSchemas() {
 /** A book on the shelf (client/src/lib/bookShelf.ts) as schema.org's Book, an ebook by James Bell. */
 let BOOK_SCHEMAS = null;
 async function loadBookSchemas() {
-  const { BOOK_SHELF = [] } = await loadTs("client/src/lib/bookShelf.ts");
-  BOOK_SCHEMAS = new Map(BOOK_SHELF.map((b) => [b.href, {
-    "@context": "https://schema.org",
-    "@type": "Book",
-    name: b.title,
-    alternativeHeadline: b.sub,
-    description: b.blurb,
-    author: { "@type": "Person", name: AUTHOR_NAME, url: `${SITE_URL}/about` },
-    url: `${SITE_URL}${b.href}`,
-    image: `${SITE_URL}${b.cover}`,
-    bookFormat: "https://schema.org/EBook",
-    inLanguage: "en",
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-  }]));
+  const { PRESS_BOOKS = {}, pressBookSchema } = await loadTs("client/src/lib/pressBooks.ts");
+  BOOK_SCHEMAS = new Map(Object.values(PRESS_BOOKS).map((b) => [`/books/${b.slug}`, pressBookSchema(b)]));
 }
 
 /**
@@ -2966,12 +2954,17 @@ async function main() {
     }
     const url = `${SITE_URL}${routePath}`;
     const own = await pageBody(routePath, title);
+    const pressOg = {
+      "/books/blind-spots": "/covers/press/blind-spots-og.jpg",
+      "/books/why-believe": "/covers/press/why-believe-og.jpg",
+      "/books/a-higher-allegiance": "/covers/press/a-higher-allegiance-og.jpg",
+    }[routePath];
     const head = buildHead({
       title,
       description,
       url,
-      image: ogImageUrl(title),
-      type: "website",
+      image: pressOg ? `${SITE_URL}${pressOg}` : ogImageUrl(title),
+      type: pressOg ? "book" : "website",
       noindex: pageNoindex,
       schemas: own?.schemas ?? [],
     });

@@ -945,6 +945,11 @@
       "permanent": true
     },
     {
+      "source": "/books/believe",
+      "destination": "/books/why-believe",
+      "permanent": true
+    },
+    {
       "source": "/books/when-god-bless-america",
       "destination": "/books/a-higher-allegiance",
       "permanent": true
@@ -961,12 +966,12 @@
     },
     {
       "source": "/books/when-god-bless-america/thank-you",
-      "destination": "/downloads",
+      "destination": "/books/a-higher-allegiance",
       "permanent": true
     },
     {
       "source": "/books/believe/thank-you",
-      "destination": "/downloads",
+      "destination": "/books/why-believe",
       "permanent": true
     },
     {
@@ -981,7 +986,7 @@
     },
     {
       "source": "/books/the-monster-in-the-mirror/thank-you",
-      "destination": "/downloads",
+      "destination": "/books/blind-spots",
       "permanent": true
     },
     {
