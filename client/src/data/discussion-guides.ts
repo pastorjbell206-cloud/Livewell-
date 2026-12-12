@@ -1569,7 +1569,7 @@ export const DISCUSSION_GUIDES: Record<string, DiscussionGuide> = {
     articleTitle: "Is Faith Just Wishful Thinking?",
     personalReflection: [
       "The essay concedes that much of what gets called faith really is projection, a god assembled from a person's fears and preferences. Where has your picture of God been suspiciously convenient?",
-      "James names a boy raised without a father who found relief in a sky with no Father in it. What do you want to be true, and how might that wanting be shaping what you believe?",
+      "The piece describes a boy who found relief in a sky with no Father in it. What do you want to be true, and how might that wanting be shaping what you believe?",
       "A wish-god does not bleed. What does it mean that the God at the center of this faith makes demands you cannot meet and dies a criminal's death?"
     ],
     groupDiscussion: [

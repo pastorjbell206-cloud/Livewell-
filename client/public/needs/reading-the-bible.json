@@ -221,29 +221,7 @@
       "a": "Yes. Read it the way you'd read any serious ancient book: carefully and without pretending. You don't have to pray first or agree with anything, and I'd rather you read it as an honest skeptic than as a pretend believer. Start with Mark, write your objections down, and look up a passage's setting before you make up your mind. The Bereans in Acts are commended for examining the Scriptures every day to see whether what they heard was true (Acts 17:11). The site's plan for skeptics, [Eight Weeks for the Curious Skeptic](/plans/skeptic), was written for exactly this."
     }
   ],
-  "related": [
-    "prayer",
-    "doubt",
-    "decisions"
-  ],
-  "slots": [
-    {
-      "section": "happening",
-      "note": " If he wants, he could add in his own words what the Bible was like for him as a skeptic: where he first started reading, what he expected to find, what he actually found, and what kept him reading. The section stands without it."
-    },
-    {
-      "section": "scripture",
-      "note": "On 2 Timothy 3: James was raised without a father. He could add, in his own words, what it meant to come to Scripture with no one in his family to hand it to him, and what it is like now to read it with his five sons. The reading stands without it."
-    },
-    {
-      "section": "thisWeek",
-      "note": "What James's own daily reading looks like (the time, the place, the translation, what he does with his questions), if he is willing to share it."
-    },
-    {
-      "section": "faq",
-      "note": "Which translation James reads and preaches from, and why, in his own words. The translation answer describes the options fairly and names no choice for him."
-    }
-  ],
+  "related": ["prayer", "doubt", "decisions"],
   "sources": [
     {
       "claim": "The chapter divisions used in modern Bibles are traditionally credited to Stephen Langton, who taught in Paris before becoming Archbishop of Canterbury (1207). The attribution is contested: Paul Saenger and Laura Bruck, The Anglo-Hebraic Origins of the Modern Chapter Division of the Latin Bible (2008), trace the chapters to late twelfth-century England. The page therefore says traditionally credited and calls the chapters only medieval.",

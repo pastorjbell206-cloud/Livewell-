@@ -83,7 +83,7 @@ export default function Speaking() {
               <a href={`mailto:${CONTACT_EMAIL}`} className="speak-link">
                 {CONTACT_EMAIL}
               </a>
-              . James is in Fenton, Michigan.
+              .
             </p>
           </div>
           <div id="speaking-form">

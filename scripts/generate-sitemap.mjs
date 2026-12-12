@@ -182,6 +182,7 @@ const STATIC_PAGES = [
   // off-shelf book pages stay reachable but are noindex and not listed.
   { url: "/books/why-believe", priority: "0.8", changefreq: "monthly" },
   { url: "/books/blind-spots", priority: "0.8", changefreq: "monthly" },
+  { url: "/books/blind-spots-kit", priority: "0.7", changefreq: "monthly" },
   { url: "/books/a-higher-allegiance", priority: "0.8", changefreq: "monthly" },
   // Justice / Disruption / Nation hubs
   { url: "/disruption/consistency", priority: "0.7", changefreq: "monthly" },

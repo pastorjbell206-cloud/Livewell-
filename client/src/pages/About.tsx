@@ -137,7 +137,7 @@ export default function About() {
         the link below appears on its own.
       */}
       <Band tone="bone" title="My story in my own words" id="about-story">
-        <p>I pastor a church in Fenton, Michigan, and I write. Most weeks that is the whole job description.</p>
+        <p>I am a pastor, and I write. Most weeks that is the whole job description.</p>
         <p>
           I am not willing to answer objections with something thin. If you do not believe any of this, I am not going to pretend your reasons are stupid.
         </p>

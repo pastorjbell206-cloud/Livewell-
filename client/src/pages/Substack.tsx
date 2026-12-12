@@ -65,7 +65,7 @@ export default function SubstackPage() {
                   From inside the room
                 </h3>
                 <p className="font-body" style={{ color: "var(--ink-muted)" }}>
-                  Not commentary from a safe distance. A working pastor writing around hospital visits and funerals, from a church in Fenton, Michigan.
+                  Not commentary from a safe distance. A working pastor writing around hospital visits and funerals.
                 </p>
               </div>
 
