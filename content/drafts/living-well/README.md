@@ -38,7 +38,7 @@ newcomer-legible.
 ## Anti-fabrication
 
 No invented private family scenes. Public facts about James Bell only (lead
-pastor, PCN founder, 25 books, five sons, came to faith from atheism, raised
+
 without a father). Everything personal and specific is left as a bracketed
 `[PERSONAL STORY — James to supply]` placeholder.
 

@@ -51,7 +51,7 @@
 
 ## The skeptic's paragraph
 
-Met — with one watch-point. The skeptic reading this piece is the teenager, and the piece treats them with more respect than the genre ever does: their objections may be right ("a hypocrisy they spotted... a question nobody would let them ask"), their demolition may be necessary, and the parent is forbidden to weaponize grief against their honesty. The confession that arguments lose "even when they win" is precisely what a former atheist would know and a skeptic would verify. The watch-point: "rarely reporting the conclusion of a careful philosophical inquiry" could read, alone, as patronizing teenage doubt into a developmental phase — the deconstruction section substantially repairs this ("pulling on the beams to see what holds"), but a sharp seventeen-year-old will notice the first framing before reaching the repair.
+Met — with one watch-point. The skeptic reading this piece is the teenager, and the piece treats them with more respect than the genre ever does: their objections may be right ("a hypocrisy they spotted... a question nobody would let them ask"), their demolition may be necessary, and the parent is forbidden to weaponize grief against their honesty. The confession that arguments lose "even when they win" is precisely what would know and a skeptic would verify. The watch-point: "rarely reporting the conclusion of a careful philosophical inquiry" could read, alone, as patronizing teenage doubt into a developmental phase — the deconstruction section substantially repairs this ("pulling on the beams to see what holds"), but a sharp seventeen-year-old will notice the first framing before reaching the repair.
 
 ## The seeker standard
 
@@ -63,4 +63,4 @@ PASS. This is a crisis-facing page and it behaves like one. It validates the par
 
 ## Note toward FLAGSHIP
 
-Fails FLAGSHIP only on check 8. One pass — thin the "Not X. Y." stack to one per movement, retitle "## The verdict" (the verdict should land, not announce itself), and consider one true sentence of the author inside the parent's failure, not only the child's flight — and this is a 12/12 candidate. The last line already passes the authorship test: only a man who came to faith from atheism could end it there.
+Fails FLAGSHIP only on check 8. One pass — thin the "Not X. Y." stack to one per movement, retitle "## The verdict" (the verdict should land, not announce itself), and consider one true sentence of the author inside the parent's failure, not only the child's flight — and this is a 12/12 candidate. The last line already passes the authorship test: only a man could end it there.

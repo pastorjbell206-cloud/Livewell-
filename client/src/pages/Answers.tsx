@@ -39,7 +39,7 @@ export default function Answers() {
     <Layout>
       <SEOMeta
         title="Hard Questions About Christianity, Answered"
-        description="Did the resurrection happen? Can you trust the Bible? Why does God allow suffering? Straight answers from a pastor who was an atheist first."
+        description="Did the resurrection happen? Can you trust the Bible? Why does God allow suffering? Straight answers from a pastor."
         url="https://www.livewellbyjamesbell.co/answers"
       />
 

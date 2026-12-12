@@ -11,7 +11,7 @@ inherited a flattened picture and never got the real one.
 **Register:** modern and accessible (Comer-adjacent), Keller architecture —
 open in the real question, state a bold thesis early and bold it, then build.
 Warm and inviting, never insider-smug. Self-implication is welcome and earned:
-James came to faith from atheism, so the cartoon God being dismantled is one he
+
 once rejected himself.
 
 Technical terms (impassibility, *deus absconditus*, aseity, *tota simul*,
@@ -61,7 +61,6 @@ plain questions a newcomer actually asks.
 - Each opens with one `> [PERSONAL STORY — James to supply]` placeholder near
   the top, with a specific prompt for the moment to drop in.
 - No invented private family scenes. Public biographical facts only
-  (came to faith from atheism); everything else is observation or placeholder.
 
 ## Voice gate (from CLAUDE.md — non-negotiable)
 

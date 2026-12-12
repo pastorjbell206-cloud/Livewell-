@@ -4,13 +4,7 @@
 > verified against the repo or the live Vercel project. Deeper sources:
 > `CLAUDE.md` (voice/palette/engineering contract), `docs/ARCHITECTURE.md`
 > (system map), `docs/EDITORIAL-CONSTITUTION.md` (editorial mission),
-> `docs/site-audit.md` + `docs/roadmap.md` (current state and plan).
-
-## Mission
-
-The digital home of James Bell — Lead Pastor of First Baptist Church of Fenton
-(Michigan), founder of the Pastors Connection Network, author of 21 books; came
-to faith from atheism, raised without a father, raising five sons. Tagline:
+> `docs/site-audit.md` + `docs/roadmap.md` (current state and plan). Tagline:
 **"Connecting the depth of theology to the weight of everyday life."** Depth is
 the product; reach is downstream of depth, never the reverse.
 
@@ -76,11 +70,11 @@ Scripture. Never fabricate a quote, date, scholar, study, or statistic.
 ## Content sources (where the words actually live)
 
 - **DB (MySQL via Drizzle)** — essays (`posts`), books, reading paths; mirrored
-  in `client/src/data/content-data.json` (admin tooling only — lazy,
-  admin-gated chunk; readers get content via tRPC).
+ in `client/src/data/content-data.json` (admin tooling only — lazy,
+ admin-gated chunk; readers get content via tRPC).
 - **Content-as-data JSON libraries** in `client/public/*` (leadership,
-  context, creeds, history, life, table, how-tos, studyguides, pathways, books)
-  with generated manifests and CI validators.
+ context, creeds, history, life, table, how-tos, studyguides, pathways, books)
+ with generated manifests and CI validators.
 - **Filing an essay** = one line in `client/src/lib/pillar-assignments.ts`.
 
 ## Technical stack (as built — do not migrate)
@@ -103,11 +97,11 @@ no PII, no cookie.
 ## Unresolved questions (owner-gated)
 
 - Stripe activation: set `stripeMembershipPriceId` (and optionally the annual
-  price id) in Admin → Site Settings; do one live annual test purchase.
+ price id) in Admin → Site Settings; do one live annual test purchase.
 - `/start` vs `/start-here`: two onboarding experiences, one intent — canonical
-  choice still open.
+ choice still open.
 - `DATABASE_URL` in the Vercel **build** env (sitemap + DB prerender heads
-  silently degrade without it).
+ silently degrade without it).
 - Founder photography for the `Figure` slots; Mailchimp email tracks (deferred
-  by owner); browser-verified P2s (mobile-drawer focus trap,
-  FamilyDevotionBuilder dark-mode cards).
+ by owner); browser-verified P2s (mobile-drawer focus trap,
+ FamilyDevotionBuilder dark-mode cards).

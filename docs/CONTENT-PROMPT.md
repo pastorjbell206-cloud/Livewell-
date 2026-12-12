@@ -114,7 +114,7 @@ side or smaller than their certainty, it has failed, however clean the prose.
 ## Quick Prompt (paste at the top of a single chat)
 
 ```
-Write in James Bell's voice: a pastor who came to faith from atheism, raised
+Write in James Bell's voice: a pastor who raised
 without a father, raising five sons. Prophetic and pastoral at once, always
 inside the indictment ("we," "I"), never lecturing from outside.
 

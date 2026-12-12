@@ -9,7 +9,7 @@
       "id": "they-are-there",
       "kicker": "Start Here",
       "title": "Assume the Doubter Is Listening",
-      "body": "Someone in your room does not believe a word of it. Preach as though you know that, because you should.\n\nThe dragged-along spouse. The college student home for the weekend who lost his faith in the fall. The grieving father who came because his wife asked and is sitting there furious at a God he is not sure exists. The lifelong member who has never told a soul that the whole thing went hollow years ago. They are all in the room, and most preaching acts as if they are not, as if everyone present already shares the assumptions, already grants the premises, already says amen on cue. That preaching is a conversation among insiders, overheard by outsiders who conclude, correctly, that it was not meant for them.\n\nI came to faith out of atheism. I remember exactly what it was to sit in a church and feel like a tourist in someone else's certainty. The preacher who forgets that listener is preaching to the converted and wondering why the lost never stay."
+      "body": "Someone in your room does not believe a word of it. Preach as though you know that, because you should.\n\nThe dragged-along spouse. The college student home for the weekend who lost his faith in the fall. The grieving father who came because his wife asked and is sitting there furious at a God he is not sure exists. The lifelong member who has never told a soul that the whole thing went hollow years ago. They are all in the room, and most preaching acts as if they are not, as if everyone present already shares the assumptions, already grants the premises, already says amen on cue. That preaching is a conversation among insiders, overheard by outsiders who conclude, correctly, that it was not meant for them. I remember exactly what it was to sit in a church and feel like a tourist in someone else's certainty. The preacher who forgets that listener is preaching to the converted and wondering why the lost never stay."
     },
     {
       "id": "honor-the-doubt",
@@ -36,9 +36,19 @@
       "body": "The aim is not to win the argument on Sunday. It is to make the faith credible enough that the skeptic comes back.\n\nNo one is reasoned into the kingdom in a single sermon, and the preacher who treats the doubter as a deal to close will only push him away. Your job is smaller and more patient than conversion. Your job is to remove the false reasons for unbelief, to show the skeptic that the faith is not what he thought, that it can face his hardest question without panic, that the people who hold it are not fools. You are clearing the ground so that the real question, the question of the heart and not just the head, can finally be asked. The Spirit converts. You commend.\n\nSo preach the skeptic a faith big enough to doubt and strong enough to hold. Send him home unable to dismiss it as easily as he came. That is not failure. That is the long, slow work of opening a closed door. Leave it open."
     }
   ],
-  "keyTexts": ["1 Corinthians 1:23-24", "Acts 17:22-31", "1 Peter 3:15"],
+  "keyTexts": [
+    "1 Corinthians 1:23-24",
+    "Acts 17:22-31",
+    "1 Peter 3:15"
+  ],
   "furtherReading": [
-    { "title": "Preaching", "author": "Timothy Keller" },
-    { "title": "Fool's Talk", "author": "Os Guinness" }
+    {
+      "title": "Preaching",
+      "author": "Timothy Keller"
+    },
+    {
+      "title": "Fool's Talk",
+      "author": "Os Guinness"
+    }
   ]
 }

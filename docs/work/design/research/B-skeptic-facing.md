@@ -176,7 +176,7 @@ CPX product.
 
 **Who it serves.** Christians wrestling with science, and the scientists and
 pastors around them; founded by Francis Collins, who led the Human Genome
-Project and came to faith from atheism **(secondary)**. Its posture is
+ Its posture is
 "evolutionary creation."
 
 **Information architecture.** The **Common Questions** began, by press
@@ -477,7 +477,7 @@ adults and then to teenagers.
 ### 1.11 Cold-Case Christianity (J. Warner Wallace)
 
 **Who it serves.** Christians who want evidence-based confidence, and
-skeptics who respect investigation. Wallace is a former atheist and Los
+skeptics who respect investigation. Wallace is and Los
 Angeles County homicide detective **(own words, publisher)**.
 
 **Format.** *Cold-Case Christianity* teaches ten principles of cold-case

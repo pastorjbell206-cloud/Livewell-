@@ -84,8 +84,7 @@ export default function Covenant() {
             people when the feeling cannot, modeled on a God who keeps faith with people who break theirs.
           </p>
           <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "var(--ink-muted)" }}>
-            By James Bell, who came to faith from atheism, was raised without a father, and is teaching five sons to
-            keep a promise he was never shown. Read the opening below, free.
+            By James Bell. Read the opening below, free.
           </p>
         </div>
       </section>

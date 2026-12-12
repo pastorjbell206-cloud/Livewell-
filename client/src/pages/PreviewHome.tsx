@@ -329,7 +329,7 @@ export default function PreviewHome() {
         <div className="pv-hero__inner">
           <div className="pv-hero__words">
             <p className="pv-hero__line">
-              The Bible, theology, church history and life's hardest questions, taught carefully and honestly by a pastor who came to faith from atheism. Free to read, with nothing to sign up for.
+              The Bible, theology, church history and life's hardest questions, taught carefully and honestly by a pastor. Free to read, with nothing to sign up for.
             </p>
             <HomeFind />
             <nav className="home-roads" aria-labelledby="pv-roads-label">
@@ -564,7 +564,7 @@ export default function PreviewHome() {
               Free to read, and it stays free.
             </h2>
             <p className="pv-close__line">
-              LiveWell is the teaching of James Bell, a pastor who came to faith from atheism, written for the skeptic, the doubting Christian, the pastor and anyone trying to live well. There is no account to open and nothing behind a paywall.
+              LiveWell is the teaching of James Bell, a pastor who written for the skeptic, the doubting Christian, the pastor and anyone trying to live well. There is no account to open and nothing behind a paywall.
             </p>
             <div className="pv-signup">
               <p className="pv-signup__label">Essays by email (Substack)</p>

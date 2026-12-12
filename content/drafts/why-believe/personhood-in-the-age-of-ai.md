@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 12
 excerpt: "The machine can now do most of what I once called the mark of a mind. It can talk, reason, even say it feels. So I have to say honestly what in me it can never be, and why that is not the thing I would have guessed."
-meta_description: "What makes us human when a machine can talk, reason, and say it feels? A former atheist pastor on personhood, the image of God, and what AI can never be."
+meta_description: "What makes us human when a machine can talk, reason, and say it feels? A pastor on personhood, the image of God, and what AI can never be."
 seo_keywords: "what makes us human, AI and the soul, can AI be a person, are humans just machines, image of God and artificial intelligence, transhumanism Christianity, personhood and AI"
 ---
 
@@ -15,7 +15,7 @@ I typed a question to a machine last week and it answered me with more patience 
 
 That small experience is now common enough to be boring, and it should not be. For most of human history the question of what a person is could stay comfortably abstract, because nothing else in the room could hold up its end of a conversation. That is over. We have built machines that talk back, that reason across a page, that write poems some readers cannot tell from ours, that will, if you ask, describe their inner lives in the first person. The question of what makes us human is not a seminar topic anymore. It is standing in the room, and it is fluent.
 
-I want to take the hardest version of the challenge seriously, because I spent most of my life on the side that would have made it. I was an atheist, and a convinced one, and the account I held then has a clean answer to all of this that I can still state without flinching.
+I want to take the hardest version of the challenge seriously, because I spent most of my life on the side that would have made it.
 
 ## The strongest case for the machine
 

@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 14
 excerpt: "Everything in Christianity hangs on one event that either happened or didn't. Here is the historical case for the resurrection, handled the way a skeptic deserves — without the shortcuts, without the pressure, with the strongest version of the doubt left standing."
-meta_description: "Did Jesus really rise from the dead? A former atheist pastor lays out the historical evidence for the resurrection honestly — the minimal facts, the scholarship of N.T. Wright and Gary Habermas, and what the case can and cannot prove."
+meta_description: "Did Jesus really rise from the dead? A pastor lays out the historical evidence for the resurrection honestly — the minimal facts, the scholarship of N.T. Wright and Gary Habermas, and what the case can and cannot prove."
 seo_keywords: "did the resurrection happen, evidence for the resurrection of Jesus, is the resurrection real, historical proof Jesus rose from the dead, minimal facts argument, N.T. Wright resurrection, did Jesus rise from the dead historically"
 ---
 

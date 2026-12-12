@@ -68,11 +68,11 @@ chapter 1 in voice. The first three are the load-bearing ones.
 ## Book 3 — *The Christian and the Skeptic*
 
 **Slug:** `the-christian-and-the-skeptic`
-**Subtitle:** *Honest Apologetics from a Former Atheist*
+**Subtitle:** *Honest Apologetics from *
 **Track:** `doubt` · **Audience:** `individuals` · **Length target:** 65,000 words / 9 chapters
 **Status:** Full manuscript in OneDrive. Needs editorial pass + cover + framing as memoir-apologetics rather than apologetics-against-atheism.
 
-**Positioning:** Your unique credibility book. No other writer in the popular Christian space has the "I was an atheist at twenty-four" position you have. The book has to be framed as *from one former skeptic to another* — not as a refutation of atheism. The reader is a deconstructing evangelical, a thoughtful agnostic, a former Christian, a serious atheist. The Skeptic Track on the site funnels here.
+**Positioning:** Your unique credibility book. The book has to be framed as *from one former skeptic to another* — not as a refutation of atheism. The reader is a deconstructing evangelical, a thoughtful agnostic, a former Christian, a serious atheist. The Skeptic Track on the site funnels here.
 
 **Argument arc:**
 1. The Atheism I Believed and Why I Left It
@@ -86,7 +86,7 @@ chapter 1 in voice. The first three are the load-bearing ones.
 9. The Faith I Have Now and What It Cost Me
 
 **Opening of chapter 1 — in voice:**
-"I was an atheist at twenty. I was a thoughtful one. I had read enough — Russell, Dawkins, Hitchens — to feel I was not missing anything important. The Christians I knew confirmed the impression; their arguments were thinner than mine and they had not engaged the strongest version of mine in any way I could see. I assumed I had won the question and could move on. I had not won the question. I had not yet asked the right one. The right one took me four years to find and another two to act on, and the path was longer and stranger than any of my reading at twenty had prepared me for. This book is the path. I am writing it to the version of me that was twenty, and to anyone now standing where he was. I am not going to argue you into faith. I am going to tell you what I found when I was honest enough to look."
+ I was a thoughtful one. I had read enough — Russell, Dawkins, Hitchens — to feel I was not missing anything important. The Christians I knew confirmed the impression; their arguments were thinner than mine and they had not engaged the strongest version of mine in any way I could see. I assumed I had won the question and could move on. I had not won the question. I had not yet asked the right one. The right one took me four years to find and another two to act on, and the path was longer and stranger than any of my reading at twenty had prepared me for. This book is the path. I am writing it to the version of me that was twenty, and to anyone now standing where he was. I am not going to argue you into faith. I am going to tell you what I found when I was honest enough to look."
 
 **Sources:** Charles Taylor (*A Secular Age*); Alvin Plantinga (*Warranted Christian Belief*); Tim Keller (*The Reason for God*; *Making Sense of God*); David Bentley Hart (*The Experience of God*); C.S. Lewis (*Surprised by Joy*); G.K. Chesterton (*Orthodoxy*); N.T. Wright; Iris Murdoch (for the moral-realism argument from a non-believer).
 
@@ -197,7 +197,7 @@ chapter 1 in voice. The first three are the load-bearing ones.
 9. The Faith on the Other Side
 
 **Opening of chapter 1 — in voice:**
-"I want to be honest with you in a way most books on deconstruction have not been. I do not think you are in rebellion. I do not think you have a sin problem. I do not think you need to recover the conviction you had at seventeen. Most of what you are tearing down deserves to come down, and the tearing down is, on the whole, the first responsible thing many of you have done in your faith life. This book is for the readers who have torn down most of an inheritance they were given as children and cannot quite figure out what is left. I am writing as a former atheist, current pastor, and ongoing skeptic. I am not going to ask you to rebuild what you tore down. I am going to ask you to consider what survives, and whether the surviving thing is enough to live on. For me it has been. I want to tell you what I found."
+"I want to be honest with you in a way most books on deconstruction have not been. I do not think you are in rebellion. I do not think you have a sin problem. I do not think you need to recover the conviction you had at seventeen. Most of what you are tearing down deserves to come down, and the tearing down is, on the whole, the first responsible thing many of you have done in your faith life. This book is for the readers who have torn down most of an inheritance they were given as children and cannot quite figure out what is left. I am writing as, current pastor, and ongoing skeptic. I am not going to ask you to rebuild what you tore down. I am going to ask you to consider what survives, and whether the surviving thing is enough to live on. For me it has been. I want to tell you what I found."
 
 **Sources:** Pete Enns (*The Bible Tells Me So*; *How the Bible Actually Works*); Sarah Bessey; Rachel Held Evans (cite respectfully); A.J. Swoboda (*After Doubt*); Beth Allison Barr; Lecrae's recent work; David Brooks (for the secular case for religious return); Charles Taylor.
 

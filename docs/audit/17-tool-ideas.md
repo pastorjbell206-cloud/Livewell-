@@ -59,7 +59,7 @@ counted once, in the ranking.
    with an altar call. He does not want to be persuaded. He wants to know
    whether Christianity can state *his* argument better than he can, and
    answer it without flinching.
-2. **Why this platform.** Bell came to faith *from* atheism — he has stood on
+2. **Why this platform.** Bell — he has stood on
    the reader's side of this table. The house method (steelman before verdict,
    concede what is true in the objection, "leave them able to disagree and
    keep reading") is exactly what this reader cannot find anywhere else. A

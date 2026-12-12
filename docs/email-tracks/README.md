@@ -9,7 +9,7 @@
 
 - `skeptic-track.md` — for the "skeptic" segment. Arc: the table-setter →
   the wager → the resurrection → the Bible → suffering → faith & science.
-  Ends at *Born Again From Atheism* and /answers.
+  Ends at ** and /answers.
 - `welcome-sequence.md` — the DEFAULT on-ramp for any new subscriber (before
   they pick a segment). Five weekly emails: the thesis (a whole life) → the
   diagnosis (what forms you) → the wisdom (the hour that forms the week) → doubt

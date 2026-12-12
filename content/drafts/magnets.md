@@ -19,7 +19,7 @@ ship them in this order over the next twelve months.
 **Positioning:** The skeptic on-ramp. Seven essays in argument order, designed for one-sitting reading. The "From One Former Skeptic to Another" framing. Points the reader at Book 3 (*The Christian and the Skeptic*) and at the seven essays still going up at `/skeptic-track`.
 
 **Contents:**
-- Preface (1 page): one paragraph from Bell on why he is writing to the skeptic specifically. The "I came to faith from atheism at twenty-four" hook.
+- Preface (1 page): one paragraph from Bell on why he is writing to the skeptic specifically.
 - Essay 1: The Questions That Actually Matter (5 pages)
 - Essay 2: What Secular Explanations Still Have to Explain (5 pages)
 - Essay 3: The Problem of Suffering, Honestly (5 pages)
@@ -29,7 +29,7 @@ ship them in this order over the next twelve months.
 - Essay 7: What Following This Actually Costs (3 pages)
 - One-page reading list at the back: 12 books to read next, with one sentence each on why.
 
-**Welcome sequence:** 5 emails over 4 weeks. Day 0: confirmation + link. Day 3: "Did you read essay 1? Here is the line that has mattered most to me." Day 7: essay 2 follow-up + Q&A invitation. Day 14: "Bell's path from atheism — a personal note." Day 28: book pitch for *The Christian and the Skeptic*.
+**Welcome sequence:** 5 emails over 4 weeks. Day 0: confirmation + link. Day 3: "Did you read essay 1? Here is the line that has mattered most to me." Day 7: essay 2 follow-up + Q&A invitation." Day 28: book pitch for *The Christian and the Skeptic*.
 
 ---
 

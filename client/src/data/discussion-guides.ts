@@ -1431,7 +1431,7 @@ export const DISCUSSION_GUIDES: Record<string, DiscussionGuide> = {
     articleTitle: "Is Jesus Really the Only Way?",
     personalReflection: [
       "The essay says this question rarely arrives as a doctrine. It arrives as a face across the table, someone grieving a person who prayed to another God. Whose face do you see when you think about this question?",
-      "James writes that as an atheist he found this claim not merely improbable but obscene. Which Christian claim do you find hardest to say out loud in mixed company, and what does that reluctance tell you?",
+      "Which Christian claim do you find hardest to say out loud in mixed company, and what does that reluctance tell you?",
       "The essay argues that pluralism does not refuse the total claim, it makes one and calls the refusal humility. Where have you mistaken a confident position for a neutral one, in yourself?"
     ],
     groupDiscussion: [
@@ -1455,7 +1455,7 @@ export const DISCUSSION_GUIDES: Record<string, DiscussionGuide> = {
     personalReflection: [
       "The essay says nobody talks themselves out of God the way debates pretend, that unbelief happens the way weather happens. What formed the air you breathed growing up, and how much of your belief or unbelief came from argument at all?",
       "Charles Taylor's immanent frame names the sense that the world is a closed system with no window in the ceiling. Where do you notice that frame operating in your own instincts, even as a believer?",
-      "James writes that his atheism could be stated but not inhabited. Where is the gap between what you say you believe and how you actually live?"
+      "Where is the gap between what you say you believe and how you actually live?"
     ],
     groupDiscussion: [
       "Take the strongest objection in the essay seriously first: Schellenberg's argument that a perfectly loving God would not leave the honest seeker in silence. Has anyone in the group lived that silence? What did you do with it?",
@@ -1715,7 +1715,7 @@ export const DISCUSSION_GUIDES: Record<string, DiscussionGuide> = {
     personalReflection: [
       "The essay refuses two lazy moves: that the two faiths are basically the same, and that they have nothing in common. Which of the two have you been more likely to make, and why was it convenient?",
       "Islam honors Jesus as prophet and messiah, born of the virgin Mary. Did you know that before reading, and what does it change about the conversation you thought you were having?",
-      "James says that as an atheist he lumped every religion together, and that this kept all of them at arm's length. Where do you use a category to avoid actually engaging something?"
+      "Where do you use a category to avoid actually engaging something?"
     ],
     groupDiscussion: [
       "State tawhid, the absolute oneness of God, as a devout Muslim would state it, and then say why the Trinity sounds to that person like an assault on God's greatness rather than a puzzle. Can your group do it without caricature?",
@@ -1853,7 +1853,7 @@ export const DISCUSSION_GUIDES: Record<string, DiscussionGuide> = {
     personalReflection: [
       "The essay separates what is binding, that God created and that humanity bears his image, from what is open, the age of the earth and the mode of creation. Which of those had you fused together?",
       "Did anyone ever teach you that a particular reading of Genesis 1 was the test of whether you took the Bible seriously? What did that do to you?",
-      "James says the science was a real barrier for him as an atheist, and that learning the church held several faithful readings mattered. Who might need to hear that from you?"
+      "Who might need to hear that from you?"
     ],
     groupDiscussion: [
       "Have three people each state one reading at its strongest: young-earth, old-earth or framework, and evolutionary creation. The rest of the group should not be able to tell which one the speaker actually holds.",

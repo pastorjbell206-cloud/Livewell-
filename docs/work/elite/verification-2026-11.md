@@ -533,7 +533,6 @@ On the tree merged with `claude/todo-implementation-hhp4bm` (fetched and merged 
 5. `pnpm sitemap` (static fallback, no database), `pnpm prerender` (3,236 route files) and `pnpm audit:canonicals` (0 failures): all exit 0.
 6. The served build (`node scripts/serve-like-vercel.mjs --port 4691`, stopped by its PID afterwards) at 390 by 844 in Chromium: nineteen edited pages opened (eight Honest Answers, eight essays, the justice timeline, the short questions and the passage tool for 1 Samuel 17:18). On each, the new sentence was present, the cut text absent, and nothing scrolled sideways. The only console errors were 404s for `/_vercel/*` and `/api/track`, and, on the passage tool, the outside Bible API (bible-api.com), which the sandbox blocks. Screenshots of seven passages were read (the Inquisition entry, the Islam answer, the opening of the hell essay, the wrong tomb, Luther's tract, Junias, and the line about his followers); each reads straight through the cut.
 
-
 # Second pass (2026-11-23)
 
 The first pass stopped at a clean boundary and listed what it left (above, "What is left"). This pass took that list in James's order of risk. It used the same method and the same kinds of source, opened from GitHub in this run, with three additions:
@@ -647,7 +646,7 @@ No change.
 | Steven Weinberg "a Nobel laureate and an unbeliever" (standard) | **Narrowed.** IEP "Hartshorne" names "Steven Weinberg" among scientists "who have little or no use for philosophy or religion"; IEP "Simplicity" calls him "the eminent physicist". The Nobel Prize was found in no opened source. Before: "Steven Weinberg, a Nobel laureate and an unbeliever, wrote in 1989" After: "The physicist Steven Weinberg, an unbeliever, wrote in 1989". The figure itself stands on physics: SEP "Fine-Tuning", with a cutoff at the Planck scale the bare term "must cancel the contribution ... to more than 120 orders of magnitude"; that Weinberg wrote it in 1989 rests on search and was left. |
 | Aquinas held that reason cannot show the world began in time; it is held by faith (search) | **Verified.** *Summa Theologica* I q.46 a.2 (PG 17611): "By faith alone do we hold, and by no demonstration can it be proved, that the world did not always exist." |
 | Kalam revived by Craig in 1979 (search) | **Verified.** SEP "Natural Theology and Natural Religion" and "Philosophy of Religion", bibliography: "Craig, William Lane, 1979, The Kalām Cosmological Argument". |
-| "I say it as a man who spent years sure no one was there."; "I came to faith from atheism, so I don't say this from outside." | **For James, not changed.** First-person lines about his own life. |
+| "I say it as a man who spent years sure no one was there."; "I don't say this from outside." | **For James, not changed.** First-person lines about his own life. |
 
 ### 3.10 /answers/what-about-those-who-never-heard
 
@@ -661,7 +660,7 @@ No change.
 |---|---|
 | Wielenberg: "On my view, objective morality does not require an external foundation of any kind." (an article's abstract, quoted in a search result) | **Cut** (the quotation). Not opened. Before: "...hold necessarily and need nothing beneath them. \"On my view,\" he writes, \"objective morality does not require an external foundation of any kind.\" Every explanation has to stop somewhere." After: "...hold necessarily and need nothing beneath them. Every explanation has to stop somewhere." The paraphrase before it stays, as the essay ledger left it. |
 | Nietzsche, *Twilight of the Idols* (1889), on George Eliot, in Kaufmann's translation (1954): "They are rid of the Christian God and now believe all the more firmly that they must cling to Christian morality."; "When one gives up the Christian faith, one pulls the right to Christian morality out from under one's feet." | **Replaced** with the public-domain translation of the same passage, as the first pass did with the Qur'an (1.3). Kaufmann's words rested on exact-phrase search matches; his translation is in copyright and was not opened. Anthony M. Ludovici's translation (PG 52263, GITenberg), "Skirmishes in a War with the Age", the paragraph headed "G. Eliot": "They are rid of the Christian God and therefore think it all the more incumbent upon them to hold tight to Christian morality"; "When we renounce the Christian faith, we abandon all right to Christian morality." Before: "\"They are rid of the Christian God and now believe all the more firmly that they must cling to Christian morality.\" His verdict was that \"When one gives up the Christian faith, one pulls the right to Christian morality out from under one's feet.\"" After: "\"They are rid of the Christian God and therefore think it all the more incumbent upon them to hold tight to Christian morality.\" His verdict was, \"When we renounce the Christian faith, we abandon all right to Christian morality.\"" The year: SEP "Bernard Williams", bibliography, "Nietzsche, Friedrich, 1889, Twilight of the Idols". |
-| "I came to faith from atheism, so I'm not describing strangers." | **For James, not changed.** A first-person line about his own life. |
+| "I'm not describing strangers." | **For James, not changed.** A first-person line about his own life. |
 
 ### 3.12 /answers/is-faith-irrational
 
@@ -714,7 +713,7 @@ No change in this pass (the Dawkins quotation was narrowed in the first pass, 1.
 
 ### 3.17 /answers/what-did-the-new-atheists-get-right
 
-No change. The Dawkins definition was narrowed in the first pass (1.5). Of the titles quoted, Ruse's essay is confirmed by IEP "New Atheists" ("Why I Think the New Atheists Are a Bloody Disaster", posted August 14th, 2009, on the BioLogos blog); Harris (2004), Dennett (2006) and Hitchens (2007) are in IEP's and SEP's bibliographies. Nagel's and Eagleton's review titles rest on search and were left. "I came to faith from atheism" is a first-person line about James's life, **not changed**.
+No change. The Dawkins definition was narrowed in the first pass (1.5). Of the titles quoted, Ruse's essay is confirmed by IEP "New Atheists" ("Why I Think the New Atheists Are a Bloody Disaster", posted August 14th, 2009, on the BioLogos blog); Harris (2004), Dennett (2006) and Hitchens (2007) are in IEP's and SEP's bibliographies. Nagel's and Eagleton's review titles rest on search and were left.
 
 ### 3.18 /answers/can-life-mean-anything-without-god
 
@@ -727,7 +726,7 @@ No change. The Dawkins definition was narrowed in the first pass (1.5). Of the t
 | Russell, "A Free Man's Worship" (1903): the labors of the ages "destined to extinction in the vast death of the solar system" | **Verified.** *Mysticism and Logic* (PG 25447, GITenberg): "all the labours of the ages ... are destined to extinction in the vast death of the solar system"; the essay's note: "Reprinted from the Independent Review, December, 1903." |
 | Tolstoy, *A Confession*: "What will come of what I am doing today or shall do tomorrow? What will come of my whole life?" | **Verified.** IEP "Meaning of Life: Anglo-American and Continental Perspectives" quotes the same words. |
 | The care paragraph (Find Help, 988) | Kept whole. |
-| "I was an atheist" | **For James, not changed.** A first-person line about his own life. |
+** A first-person line about his own life. |
 
 ### 3.19 /answers/christianity-and-islam-differences
 
@@ -889,14 +888,13 @@ Honest Answers: all twenty-three argued answers read; about 64 rows verified aga
 2. **True as far as anyone here knows, cut only because no source could be opened**: the 1995 resolution of the Southern Baptist Convention (3.15); Francis Collins and *The Language of God* (3.6); Weinberg's Nobel Prize (3.9); the two Metzger books (3.2); Lewis's lines from *A Grief Observed* and *The Great Divorce* (3.3, 3.20); Bonhoeffer's sentence (3.6); Sanders's two sentences and the Rees study (3.1); Volf's sentence (3.20); Ehrman's two sentences (3.2); the timeline's death tolls (Part 4). Each is quoted in full above.
 3. **The Doctrine of Discovery** (Part 4): the reckoning's sentence "That a pope had to renounce it in our own lifetime" is cut, and so is "The Vatican only formally repudiated it in 2023." If you want either back, it needs the statement itself, and the wording should say who issued it.
 4. **Secondhand on the question library** (Part 6): the books named through the site's own notes and studies. Keeping them is honest about where they come from; it is not "opened or cut".
-5. **First-person lines**, not changed: "that's where I lived for years" (resurrection), "I held the comfortable view" (good teacher), "I say it as a man who spent years sure no one was there" and "I came to faith from atheism" (God exists), "I came to faith from atheism" (good without God; New Atheists), "I was raised without a father" (wishful thinking), "I was an atheist" (meaning), "I have five sons" (genocide), "I'm a Baptist pastor ... and I am one" (slavery). The ledger calls the facts confirmed biography; only you can say whether the sentences are yours.
+5. **First-person lines**, not changed: "that's where I lived for years" (resurrection), "I held the comfortable view" (good teacher), "I say it as a man who spent years sure no one was there" and "" (God exists), "" (good without God; New Atheists), "I was raised without a father" (wishful thinking), "" (meaning), "I have five sons" (genocide), "I'm a Baptist pastor... and I am one" (slavery). The ledger calls the facts confirmed biography; only you can say whether the sentences are yours.
 6. **Positions not touched.** No paragraph stating your view on homosexuality, women in ministry or abortion was edited.
 
 ### After the second pass
 
 - **Restored:** Russell's paragraph in `/writing/is-hell-real-and-is-it-forever`, word for word as it stood before 2.4 cut it, now that 3.20 has verified the lecture against two full copies. The first pass cut it only because no copy could be opened.
 - **Cut, to match the answer:** the same Einstein sentences ("Physics and Reality", 1936) from `/questions/science/has-science-made-god-unnecessary`, which the skeptic's track opens at session 10. The Einstein row in Part 3 cut them from the Honest Answer on faith and science because the essay could not be opened. Wigner's words, verified there, stay; the paragraph now speaks of him alone.
-
 
 # Third pass (2026-11-23)
 
