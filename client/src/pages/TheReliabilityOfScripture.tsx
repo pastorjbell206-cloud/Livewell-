@@ -102,7 +102,7 @@ export default function TheReliabilityOfScripture() {
       <BookNextSteps
         slug="the-reliability-of-scripture"
         related={[
-          { href: "/books/believe", title: "Believe: The Rational Case for Christian Faith" },
+          { href: "/books/why-believe", title: "Why Believe?" },
           { href: "/books/blind-spots", title: "Blind Spots" },
           { href: "/books/deconstruction-of-faith", title: "The Deconstruction of Faith" },
         ]}

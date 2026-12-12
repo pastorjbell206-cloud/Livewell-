@@ -97,7 +97,7 @@ describe("every entry", () => {
   it("files a page under the door that holds it", () => {
     expect(doorForPath("/resources/creeds")).toBe("history");
     expect(doorForPath("/study/bible/john/3")).toBe("bible");
-    expect(doorForPath("/books/believe")).toBe("about");
+    expect(doorForPath("/books/why-believe")).toBe("about");
     expect(doorForPath("/theology/questions")).toBe("questions");
     expect(doorForPath("/help")).toBeNull();
     expect(nameForHref("/resources/context")).toBe("Bible background");

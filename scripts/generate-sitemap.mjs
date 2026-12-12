@@ -180,7 +180,7 @@ const STATIC_PAGES = [
   { url: "/compare/orthodox-vs-catholic", priority: "0.8", changefreq: "monthly" },
   // The three books on the /books shelf (client/src/lib/bookShelf.ts). The
   // off-shelf book pages stay reachable but are noindex and not listed.
-  { url: "/books/believe", priority: "0.8", changefreq: "monthly" },
+  { url: "/books/why-believe", priority: "0.8", changefreq: "monthly" },
   { url: "/books/blind-spots", priority: "0.8", changefreq: "monthly" },
   { url: "/books/a-higher-allegiance", priority: "0.8", changefreq: "monthly" },
   // Justice / Disruption / Nation hubs
@@ -412,7 +412,7 @@ function urlEntry(loc) {
   return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n`;
 }
 
-const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "believe"]);
+const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "why-believe"]);
 
 function buildXml(staticPages, articles, books, readingPaths) {
   // De-duplicate by URL (a few study-guide slugs appear in both STATIC_PAGES and

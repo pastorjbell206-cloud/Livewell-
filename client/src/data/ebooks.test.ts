@@ -60,11 +60,18 @@ describe("free ebooks", () => {
     expect(read("client/src/pages/Books.tsx")).not.toMatch(/older versions are free/);
   });
 
-  it("sends a free book's old thank-you address to /downloads", () => {
+  it("sends a free book's old thank-you address to /downloads, and a press book's to its page", () => {
+    const press = {
+      believe: "/books/why-believe",
+      "the-monster-in-the-mirror": "/books/blind-spots",
+      "when-god-bless-america": "/books/a-higher-allegiance",
+    };
     for (const b of FREE_EBOOKS) {
       // The address a buyer was given, under the book's first name: its folder under /ebook/, which a rename never changes.
-      const thanks = `/books/${b.pdf.split("/")[2]}/thank-you`;
-      expect(RULES.find((r) => r.source === thanks)?.destination, thanks).toBe("/downloads");
+      const folder = b.pdf.split("/")[2];
+      const thanks = `/books/${folder}/thank-you`;
+      const dest = press[folder as keyof typeof press] ?? "/downloads";
+      expect(RULES.find((r) => r.source === thanks)?.destination, thanks).toBe(dest);
     }
   });
 

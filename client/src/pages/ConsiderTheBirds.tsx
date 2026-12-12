@@ -212,7 +212,7 @@ export default function ConsiderTheBirds() {
         related={[
           { href: "/where-your-treasure-is", title: "Where Your Treasure Is" },
           { href: "/books/raising-believers", title: "Raising Believers" },
-          { href: "/books/believe", title: "Believe: The Rational Case for Christian Faith" },
+          { href: "/books/why-believe", title: "Why Believe?" },
         ]}
       />
     </Layout>

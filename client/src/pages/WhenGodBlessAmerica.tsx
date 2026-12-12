@@ -1,25 +1,19 @@
 /**
- * When God Bless America: the book's own page, with its free download (James,
- * 2026-11-18: every ebook is free). The PDF and EPUB are static files under
- * /ebook/when-god-bless-america/ (the folder keeps its name; the files were rebuilt under the new title on
- * 2026-11-23 and their old names redirect), listed in data/ebooks.ts. The old Stripe link and its
- * /thank-you page are gone; the thank-you address redirects to /downloads.
+ * A Higher Allegiance, LiveWell Press. The description is the page's earlier
+ * text, retitled. The PDF and EPUB stay in the repo and are not linked.
+ * The folder id under /ebook/ does not change.
  */
 import Layout from "@/components/Layout";
 import Place from "@/components/art/Place";
-import { SEOMeta } from "@/components/SEOMeta";
+import { SEOMeta, getBreadcrumbSchema } from "@/components/SEOMeta";
 import { BookNextSteps } from "@/components/BookNextSteps";
-import { FreeEbookButtons, earlierLine } from "@/components/FreeEbookButtons";
-import { freeEbook } from "@/data/ebooks";
-import { OfferLine, OfferMeta, useEbookLabel } from "@/components/BookOffer";
-import { AUTHOR_BIO, SITE_URL } from "@/lib/site";
+import { PressBookCta } from "@/components/PressBookCta";
+import { PRESS_AUTHOR, PRESS_BIO, PRESS_BOOKS, PRESS_PUBLISHER, pressBookSchema } from "@/lib/pressBooks";
+import { SITE_URL } from "@/lib/site";
 import NarratedFilm from "@/components/NarratedFilm";
 import RemakesHere from "@/components/RemakesHere";
 
-const COVER = "/covers/when-god-bless-america-800.webp";
-const SHARE = "/covers/when-god-bless-america.jpg";
-const EBOOK = freeEbook("a-higher-allegiance")!;
-const EARLIER = earlierLine(EBOOK);
+const BOOK = PRESS_BOOKS["a-higher-allegiance"];
 
 const CHAPTERS: [string, string][] = [
   ["Introduction", "Not Persecuted—Seduced"],
@@ -43,49 +37,52 @@ const eyebrow: React.CSSProperties = {
 };
 
 export default function WhenGodBlessAmerica() {
-  const ebookLabel = useEbookLabel();
   return (
     <Layout>
       <SEOMeta
-        title="A Higher Allegiance"
-        description="A pastor's critique of political idolatry in the American church, drawn from Scripture, from church history, and from inside the sanctuary. Available now as an ebook."
-        image={`${SITE_URL}${SHARE}`}
+        title="A Higher Allegiance: Reclaiming Jesus from Political Idolatry"
+        description="A pastor's critique of political idolatry in the American church, drawn from Scripture, from church history, and from inside the sanctuary. A book by James C. Bell, from LiveWell Press."
+        image={`${SITE_URL}${BOOK.ogImage}`}
         url={`${SITE_URL}/books/a-higher-allegiance`}
         type="book"
+        author="James C. Bell"
+        structuredData={[
+          pressBookSchema(BOOK),
+          getBreadcrumbSchema([
+            { name: "Home", url: SITE_URL },
+            { name: "Books", url: `${SITE_URL}/books` },
+            { name: "A Higher Allegiance", url: `${SITE_URL}/books/a-higher-allegiance` },
+          ]),
+        ]}
       />
 
       {/* HERO */}
       <section style={{ background: "var(--charcoal)", color: "var(--charcoal-fg)", padding: "var(--s-6) var(--s-4)" }}>
         <div className="book-detail-hero" style={{ maxWidth: "var(--w-content)", margin: "0 auto", display: "grid", gap: "var(--s-5)", alignItems: "center" }}>
           <img
-            src={COVER}
-            // Shown at most 320px wide (260px on a phone): the 400px copy where that is enough.
-            srcSet={`${COVER.replace("-800.", "-400.")} 400w, ${COVER} 800w`}
+            src={BOOK.cover800}
+            srcSet={`${BOOK.cover400} 400w, ${BOOK.cover800} 800w`}
             sizes="(max-width: 640px) 260px, 320px"
-            alt="Cover of A Higher Allegiance"
-            width={800} height={1200}
-            style={{ width: "100%", height: "auto", borderRadius: "var(--radius-sm)", boxShadow: "0 16px 48px rgba(0,0,0,.45)" }}
+            alt={BOOK.alt}
+            width={800}
+            height={1280}
+            style={{ width: "100%", height: "auto", borderRadius: "var(--radius-sm)" }}
           />
           <div>
-            <Place path="/books/a-higher-allegiance" after={ebookLabel} dark style={{ margin: 0 }} />
+            <Place path="/books/a-higher-allegiance" dark style={{ margin: 0 }} />
             <h1 style={{ fontFamily: "var(--F)", fontSize: "clamp(32px, 4.6vw, 52px)", fontWeight: 400, lineHeight: 1.08, letterSpacing: "-0.02em", margin: "16px 0 12px" }}>
               A Higher Allegiance
             </h1>
-            <p style={{ fontFamily: "var(--F)", fontSize: "20px", fontStyle: "italic", color: "rgba(245,240,230,.82)", margin: "0 0 8px" }}>
-              Reclaiming Jesus from American Politics
+            <p style={{ fontFamily: "var(--F)", fontSize: "20px", fontStyle: "italic", color: "var(--charcoal-fg)", margin: "0 0 8px" }}>
+              Reclaiming Jesus from Political Idolatry
             </p>
-            <p style={{ fontFamily: "var(--U)", fontSize: "13px", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(245,240,230,.7)", margin: "0 0 12px" }}>
-              James Bell
+            <p style={{ fontFamily: "var(--U)", fontSize: "13px", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--charcoal-fg-muted)", margin: "0 0 4px" }}>
+              {PRESS_AUTHOR}
             </p>
-            {EARLIER && (
-              <p style={{ fontFamily: "var(--B)", fontSize: "14px", color: "var(--charcoal-fg-muted)", margin: "0 0 28px" }}>{EARLIER}</p>
-            )}
-            <div style={{ display: "flex", alignItems: "center", gap: "18px", flexWrap: "wrap" }}>
-              <FreeEbookButtons title={EBOOK.title} pdf={EBOOK.pdf} epub={EBOOK.epub} band="charcoal" />
-              <span style={{ fontFamily: "var(--U)", fontSize: "13px", color: "rgba(245,240,230,.65)" }}>
-                <OfferMeta pdf={EBOOK.pdf} />
-              </span>
-            </div>
+            <p style={{ fontFamily: "var(--U)", fontSize: "12px", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--mustard)", margin: "0 0 28px" }}>
+              {PRESS_PUBLISHER}
+            </p>
+            <PressBookCta book={BOOK} />
           </div>
         </div>
       </section>
@@ -104,7 +101,7 @@ export default function WhenGodBlessAmerica() {
               Many believers have quietly begun to place their practical trust in power, policy, and national strength rather than in Christ. The language of faith is still there, and so are the rituals and the worship, but the heart has moved.
             </p>
             <p style={{ margin: "0 0 1.2em" }}>
-              In <em>A Higher Allegiance</em>, James Bell writes to the church in America as a pastor inside it, drawing on Scripture, church history, and what he has watched happen in his own sanctuary. He exposes how patriotism can become practical salvation, how fear can rewrite doctrine, and how the cross confronts every attempt to turn Jesus into a mascot for political power.
+              In <em>A Higher Allegiance</em>, James C. Bell writes to the church in America as a pastor inside it, drawing on Scripture, church history, and what he has watched happen in his own sanctuary. He exposes how patriotism can become practical salvation, how fear can rewrite doctrine, and how the cross confronts every attempt to turn Jesus into a mascot for political power.
             </p>
             <p style={{ margin: 0, fontWeight: 600 }}>
               This book won't tell you who to vote for. It asks who you worship.
@@ -133,32 +130,18 @@ export default function WhenGodBlessAmerica() {
         </div>
       </section>
 
-      {/* BUY + BIO */}
-      <section style={{ background: "var(--charcoal)", color: "var(--charcoal-fg)", padding: "var(--s-6) var(--s-4)" }}>
-        <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto", textAlign: "center" }}>
-          <h2 style={{ fontFamily: "var(--F)", fontSize: "30px", fontWeight: 400, margin: "0 0 14px" }}>
-            Read it now
+      <section style={{ background: "var(--bone)", padding: "0 var(--s-4) var(--s-6)" }}>
+        <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
+          <h2 style={{ fontFamily: "var(--F)", fontSize: "30px", fontWeight: 500, color: "var(--ink)", margin: "0 0 12px" }}>
+            About the author
           </h2>
-          <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "rgba(245,240,230,.8)", maxWidth: "52ch", margin: "0 auto 28px" }}>
-            <OfferLine />
-          </p>
-          <div style={{ display: "flex", justifyContent: "center" }}>
-            <FreeEbookButtons title={EBOOK.title} pdf={EBOOK.pdf} epub={EBOOK.epub} band="charcoal" />
-          </div>
-          <p style={{ fontFamily: "var(--B)", fontSize: "14px", lineHeight: 1.7, color: "rgba(245,240,230,.6)", maxWidth: "56ch", margin: "44px auto 0", borderTop: "1px solid rgba(245,240,230,.18)", paddingTop: "28px" }}>
-            {AUTHOR_BIO}
+          <p style={{ fontFamily: "var(--B)", fontSize: "18px", lineHeight: 1.7, color: "var(--ink)", margin: 0 }}>
+            {PRESS_BIO}
           </p>
         </div>
       </section>
 
-      <BookNextSteps
-        slug="a-higher-allegiance"
-        related={[
-          { href: "/books/blind-spots", title: "Blind Spots" },
-          { href: "/books/critical-race-theory-biblical", title: "Is Critical Race Theory Biblical?" },
-          { href: "/books/deconstruction-of-faith", title: "The Deconstruction of Faith" },
-        ]}
-      />
+      <BookNextSteps slug="a-higher-allegiance" showNewsletter={false} showSupport={false} />
     </Layout>
   );
 }

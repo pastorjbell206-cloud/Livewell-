@@ -240,15 +240,16 @@ function essayItems(dbRows, staticRows) {
  */
 export const BOOKS = [
   ["a-higher-allegiance", "A Higher Allegiance", "A pastor's critique of political idolatry in the American church, drawn from Scripture, from church history, and from inside the sanctuary."],
-  ["blind-spots", "Blind Spots", "Why every generation gets the Bible wrong, why yours is no different, and what to do about it. A pastoral reckoning with our own blind spots."],
-  ["believe", "Believe: The Rational Case for Christian Faith", "Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell, from a pastor who was once an atheist."],
+  ["blind-spots", "Blind Spots", "Why sincere Christians in every generation misread the Bible, and how to read it with humility."],
+  ["why-believe", "Why Believe?", "Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell."],
 ];
 
 const ebookFiles = (e) => (e ? [file("PDF", e.pdf), ...(e.epub ? [file("EPUB", e.epub)] : [])] : []);
 
 function bookItems() {
+  // The three press books are coming soon. Their files stay in the repo and are not linked.
   return BOOKS.map(([slug, title, summary]) =>
-    item({ kind: "Book", title, summary: clip(summary), href: `/books/${slug}`, files: ebookFiles(FREE_EBOOKS.find((e) => e.slug === slug)), access: "free" })
+    item({ kind: "Book", title, summary: clip(summary), href: `/books/${slug}` })
   );
 }
 

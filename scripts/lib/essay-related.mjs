@@ -6,7 +6,7 @@
 const BOOK_RULES = [
   { keywords: ["monster", "mirror", "blind-spot", "cultural-lens", "gets-the-bible-wrong", "every-generation"], href: "/books/blind-spots", title: "Blind Spots" },
   { keywords: ["god-bless-america", "nationalis", "civil-religion", "patriot", "empire", "christendom"], href: "/books/a-higher-allegiance", title: "A Higher Allegiance" },
-  { keywords: ["atheis", "skeptic", "unbelie", "apologetic", "resurrection", "god-exist", "god-actually-exist", "suffering", "miracle", "trust-the-bible", "reliability", "is-the-bible", "never-heard", "only-way", "is-hell", "about-hell"], href: "/books/believe", title: "Believe" },
+  { keywords: ["atheis", "skeptic", "unbelie", "apologetic", "resurrection", "god-exist", "god-actually-exist", "suffering", "miracle", "trust-the-bible", "reliability", "is-the-bible", "never-heard", "only-way", "is-hell", "about-hell"], href: "/books/why-believe", title: "Why Believe?" },
 ];
 
 export function bookForSlug(slug) {
