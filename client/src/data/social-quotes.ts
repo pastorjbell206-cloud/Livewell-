@@ -811,13 +811,6 @@ export const SOCIAL_QUOTES: SocialQuote[] = [
   // 32. Consumerism Is a Spiritual Formation
   // ─────────────────────────────────────────────────────────────
   {
-    text: "My sons can tell the difference between two phones I cannot see a difference between. They were not taught this in any class. They absorbed it the way I absorbed my father's absence.",
-    articleSlug: "consumerism-is-a-spiritual-formation",
-    articleTitle: "Consumerism Is a Spiritual Formation",
-    pillar: "Prophetic Disruption",
-    category: "conviction",
-  },
-  {
     text: "We assume that what makes us who we are is what we believe. State the doctrine, win the mind, and the life follows. But we are not brains on sticks. We are bodies trained by repetition.",
     articleSlug: "consumerism-is-a-spiritual-formation",
     articleTitle: "Consumerism Is a Spiritual Formation",
@@ -1099,14 +1092,6 @@ export const SOCIAL_QUOTES: SocialQuote[] = [
     pillar: "Integrated Life",
     category: "challenge",
   },
-  {
-    text: "I was raised without a father. I know what the absence costs. And I have learned that showing up is necessary and not sufficient.",
-    articleSlug: "what-fatherhood-requires",
-    articleTitle: "What Fatherhood Requires",
-    pillar: "Integrated Life",
-    category: "comfort",
-  },
-
   // ─────────────────────────────────────────────────────────────
   // 44. Protecting Your Marriage From the Demands of Work
   // ─────────────────────────────────────────────────────────────

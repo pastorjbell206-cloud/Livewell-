@@ -88,7 +88,7 @@ export default function About() {
           name: "James Bell",
           url: `${SITE_URL}/about`,
           jobTitle: "Pastor and writer",
-          description: "James Bell is a pastor and a writer. He was raised without a father, and has five sons.",
+          description: "James Bell is a pastor and a writer.",
           sameAs: SAME_AS,
         }}
       />
@@ -142,7 +142,7 @@ export default function About() {
           I am not willing to answer objections with something thin. If you do not believe any of this, I am not going to pretend your reasons are stupid.
         </p>
         <p>
-          The rest is fairly ordinary. I have five sons. I have been at the same church long enough to have buried people I loved and married their children. Almost everything I write started as something I had to figure out for an actual person sitting across from me, usually on a week when I did not feel qualified to answer.
+          The rest is fairly ordinary. I have been at the same church long enough to have buried people I loved and married their children. Almost everything I write started as something I had to figure out for an actual person sitting across from me, usually on a week when I did not feel qualified to answer.
         </p>
         {storyOnShelf && storyTitle && (
           <p>
@@ -158,7 +158,7 @@ export default function About() {
           LiveWell is for the person whose faith has grown larger than the answers they were handed as a child. It's for the pastor who is quietly running on empty, for the husband and wife still keeping a promise they're no longer sure they understand, and for the skeptic who keeps reading the words of a faith they haven't decided to trust.
         </p>
         <p>
-          America isn't the churched country it used to be, and I don't spend much energy grieving that. The old assumptions are gone. Nobody owes Christianity a hearing anymore, which means the faith has to be commended the old way. It has to be argued, lived where people can see it, and offered without pressure. That's the world my sons are inheriting, and the world my church opens its doors into every Sunday, and I'd rather meet it plainly than pretend it's 1955.
+          America isn't the churched country it used to be, and I don't spend much energy grieving that. The old assumptions are gone. Nobody owes Christianity a hearing anymore, which means the faith has to be commended the old way. It has to be argued, lived where people can see it, and offered without pressure. That's the world my church opens its doors into every Sunday, and I'd rather meet it plainly than pretend it's 1955.
         </p>
         <p>
           What I want is simple to say. I want the historic faith (the creed, the cross, the resurrection, the kingdom) held out in ordinary language to people who have every cultural permission to ignore it. I don't mean a Christianity bent to fit American politics, or the self-help shelf, or whatever the culture is anxious about this year. I mean the older thing underneath, what the church has confessed for two thousand years, put back in the same room as a Tuesday afternoon. I want the skeptic to find the argument honest even if they walk away. I want the tired Christian to find something sturdier than the last twenty years of American church life. And I'm trying, unevenly, to be the kind of man who can commend it because it's visibly holding him up, not because it's his product.
@@ -190,7 +190,7 @@ export default function About() {
           </div>
         ))}
         <p>
-          LiveWell isn't therapy and it isn't Christian self-help. It won't hand you something to think so you can stop thinking. It's closer to a writing desk, where a pastor with years of mistakes behind him and five sons in front of him tries to think out loud about what it means to follow Jesus in a country that has mostly forgotten what his kingdom was about.
+          LiveWell isn't therapy and it isn't Christian self-help. It won't hand you something to think so you can stop thinking. It's closer to a writing desk, where a pastor with years of mistakes behind him tries to think out loud about what it means to follow Jesus in a country that has mostly forgotten what his kingdom was about.
         </p>
       </Band>
 

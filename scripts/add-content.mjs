@@ -12,7 +12,7 @@ async function addContent() {
     // Add about content
     await db.insert(siteSettings).values({
       key: 'aboutContent',
-      value: `James C. Bell is a pastor, author, and ministry leader whose work spans local church leadership, global pastoral training, and public theological writing. He is the husband of Susanna and the father of five sons.
+      value: `James C. Bell is a pastor, author, and ministry leader whose work spans local church leadership, global pastoral training, and public theological writing.
 
 James's ministry career spans more than two decades, during which he has served in roles including assistant pastor, executive pastor, and executive director of a large nonprofit organization. His leadership has been shaped not only by formal training but by the full weight of pastoral experience.
 

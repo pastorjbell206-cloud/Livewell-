@@ -40,7 +40,7 @@ export default function RaisingBelievers() {
     <Layout>
       <SEOMeta
         title="Raising Believers: Christian Parenting in a Post-Christian World — by James Bell"
-        description="A pastor and father of five sons on what it actually takes to form faith in children: in the home, in the church, and over the long obedience of years."
+        description="A pastor on what it actually takes to form faith in children: in the home, in the church, and over the long obedience of years."
         image={`${SITE_URL}${COVER}`}
         url={`${SITE_URL}/books/raising-believers`}
         type="book"
@@ -79,7 +79,7 @@ export default function RaisingBelievers() {
             You cannot give your children a faith you do not have.
           </p>
           <div style={{ fontFamily: "var(--B)", fontSize: "18px", lineHeight: 1.75, color: "var(--ink)" }}>
-            <p style={{ margin: "0 0 1.2em" }}>Raising Believers is for parents who have done everything the church told them to do and watched it not take. James Bell — a pastor and the father of five sons — argues that faith is not transmitted by programs, pledges, or the right youth group. It is formed in the home, in the slow obedience of years, by parents who are being formed themselves.</p>
+            <p style={{ margin: "0 0 1.2em" }}>Raising Believers is for parents who have done everything the church told them to do and watched it not take. James Bell, a pastor, argues that faith is not transmitted by programs, pledges, or the right youth group. It is formed in the home, in the slow obedience of years, by parents who are being formed themselves.</p>
             <p style={{ margin: "0 0 1.2em" }}>He is honest about the cost and honest about his own failures. He takes on screens and attention, discipline and grace, marriage as the first classroom, the teenage years when formation goes underground, and the hardest chapter of all — when they walk away. No formulas. No guarantees. Only the long, costly work of raising believers in a world that is no longer doing it for you.</p>
             <p style={{ margin: 0, fontWeight: 600 }}>Not a method. A long obedience.</p>
           </div>

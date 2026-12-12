@@ -243,7 +243,7 @@ function personSchema() {
     url: `${SITE_URL}/about`,
     jobTitle: "Pastor and writer",
     description:
-      "James Bell is a pastor and a writer. He was raised without a father, and has five sons.",
+      "James Bell is a pastor and a writer.",
     sameAs: sameAs(),
   };
 }
