@@ -42,7 +42,7 @@ Scripture is quoted from the ESV, the text the three guides already used (none d
 | Psalm 88's last Hebrew word is "darkness" | Known | Kept |
 | Psalm 88 is a "maskil, a teaching psalm" | The meaning of maskil is uncertain | Reworded: "a word whose exact meaning is uncertain" |
 | Job dated "circa 1440 BC"; Habakkuk listed after 586 BC | Not checkable / out of order | "Date unknown"; Habakkuk placed late 600s BC |
-| Biography: "raised without a father, came to God out of atheism" (summary, primer, two FAQs) | Confirmed facts, used as credential | Removed everywhere |
+| Biography: "raised without a father, " (summary, primer, two FAQs) | Confirmed facts, used as credential | Removed everywhere |
 | Facilitator script: "I have prayed prayers that got no answer I could see" | A pastor's memory scripted for a volunteer | Replaced with a general line |
 
 ## Suffering

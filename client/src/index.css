@@ -1046,6 +1046,11 @@ img{display:block;max-width:100%}
 .sy-pick[aria-current="true"] .sy-pick__label{text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:.2em}
 .sy-prose{max-width:var(--w-prose);margin:0 auto}
 .sy-prose p{font-family:var(--font-reading);font-size:var(--fs-read);line-height:var(--lh-read);color:var(--ink);margin:0 0 var(--s-2)}
+/* The one email ask on the 2027 plan (BibleYearSignup). Paper hides it
+   through .no-print; reading-focus hides it here, as an essay's box is. */
+.sy-signup__file{margin:0 0 var(--s-3)}
+.sy-signup__file a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--U);font-size:15px;font-weight:600}
+.lw-reading-focus .sy-signup{display:none}
 
 /* ─── THE TABLE (.tb-) ───────────────────────────────────────────────
  * Family devotions at home (pages/family/, MASTER-PLAN 5.5): tonight's card

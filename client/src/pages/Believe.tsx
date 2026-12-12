@@ -43,7 +43,7 @@ export default function Believe() {
     <Layout>
       <SEOMeta
         title="Believe: The Rational Case for Christian Faith"
-        description="Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell, from a pastor who was once an atheist."
+        description="Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell, from a pastor."
         image={`${SITE_URL}${SHARE}`}
         url={`${SITE_URL}/books/believe`}
         type="book"
@@ -79,11 +79,11 @@ export default function Believe() {
       <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--s-4)" }}>
         <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
           <p style={{ fontFamily: "var(--F)", fontSize: "26px", lineHeight: 1.4, color: "var(--ink)", margin: "0 0 28px" }}>
-            He came to faith from atheism. He did not arrive by feeling his way there.
+            He did not arrive by feeling his way there.
           </p>
           <div style={{ fontFamily: "var(--B)", fontSize: "18px", lineHeight: 1.75, color: "var(--ink)" }}>
             <p style={{ margin: "0 0 1.2em" }}>Believe is for the reader whose questions have outgrown the answers they were handed in church, and for the skeptic who suspects Christianity can't survive an honest cross-examination. James Bell takes the hardest questions one at a time: why there is something rather than nothing, whether the Bible can be trusted, who Jesus thought he was, whether the resurrection happened, why a good God allows suffering, and how anyone could speak of hell.</p>
-            <p style={{ margin: "0 0 1.2em" }}>Every objection is stated the way the people who hold it would state it, and the atheists are quoted at their strongest. The book was written by a man who was an atheist before he was a Christian and still remembers how the objections sound from that side.</p>
+            <p style={{ margin: "0 0 1.2em" }}>Every objection is stated the way the people who hold it would state it, and the atheists are quoted at their strongest.</p>
             <p style={{ margin: 0, fontWeight: 600 }}>It doesn't ask you to stop thinking. It asks you to keep going.</p>
           </div>
         </div>
@@ -120,7 +120,7 @@ export default function Believe() {
             <FreeEbookButtons title={EBOOK.title} pdf={EBOOK.pdf} epub={EBOOK.epub} band="charcoal" />
           </div>
           <p style={{ fontFamily: "var(--B)", fontSize: "14px", lineHeight: 1.7, color: "rgba(245,240,230,.6)", maxWidth: "56ch", margin: "44px auto 0", borderTop: "1px solid rgba(245,240,230,.18)", paddingTop: "28px" }}>
-            James Bell is a pastor and a writer. He came to faith from atheism, and he writes for the reader whose faith has outgrown the answers they were given.
+            James Bell is a pastor and a writer. He writes for the reader whose faith has outgrown the answers they were given.
           </p>
         </div>
       </section>

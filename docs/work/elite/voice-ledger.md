@@ -127,7 +127,7 @@ Mean sentence length and spread hardly moved (for example 16.5 words, sd 9.0, to
 ## What only James can supply
 
 - A true detail in place of a general line. Three places would gain most: "I lead one, and I feel that pull too." (doubt-after-church-abuse, the pull to protect a church's name); "Which of mine would?" (excavation-not-demolition, which of his sermons would not survive his sons' questions); and the father sentence in the-rise-of-the-nones, which now stops at the fact. None was invented here.
-- Whether to restore a line about his coming to faith from atheism in why-does-god-feel-far-away. The final read of 2026-10-28 cut "I came to faith as an adult, out of atheism, so I don't think that answer is stupid" when no biography could be stated; that fact is now confirmed, but restoring it would add a first-person claim, which this brief forbids. His call.
+- Whether to restore a line about in why-does-god-feel-far-away. His call.
 
 ---
 

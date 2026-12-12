@@ -12,7 +12,7 @@ About 234 small edits. The pages leaned on the same few stamps over and over, an
 
 - "Honest" and its cousins: 182 times before, 114 after.
 - "I'm a pastor" in any form: 44 before, 24 after. The confession "I'm a pastor and I'm inside this" now stands only on the church-hurt and pastors pages, where a pastor's failure is the subject.
-- "I came to faith from atheism": on 23 pages before, 9 after.
+
 - "Five sons": on 17 pages before, 8 after.
 - "The usual explanations each hold something true": on 33 pages before, 5 after.
 - "Verdict": 44 before, 20 after. "Indictment": 7 before, none after.
@@ -162,10 +162,10 @@ Smaller things still open: the downloadable devotion cards and printed study gui
 
 **Facts about you that need a yes or no.**
 - Is your church part of the Southern Baptist Convention? If so, "my convention", "our founders" and "we repent" can go back into the American history essay.
-- Are these true as written: "I built an atheism at nineteen", "For most of my life I was an atheist", "They were right about the church I was leaving", "on a night when I was the thing that had broken", "I have watched the anger last into the tenth year", "You are describing my inbox"?
+
 - In the history essays: "I was one of the ones" who sold the faith as useful; "I shared" the instinct to compete on the algorithm's terms; "critics of the seeker movement, of whom I have been one"; "Every working pastor of my generation was trained inside this era, and I was"; "The Baptist church I pastor is congregational, revivalist, and voluntary to the bone". Scenes that nobody could confirm were moved to "we" or removed (the attendance spreadsheet, the counted decisions, the shelves of hymnals); tell us if any of them are yours.
 - The infertility plan now says "I'm a pastor and the father of five sons, so I fit that picture, and I've helped hold it up." The second half is your confession to make or cut.
-- The family-devotions Find Help page ends "I came to faith from atheism, so I take this objection seriously...": confirm, change or cut.
+- The family-devotions Find Help page ends "I take this objection seriously...": confirm, change or cut.
 - The fatherless page keeps "I was raised without a father, and I have five sons, so I'm not writing this from the outside." It is the one page where that sentence is the point.
 
 **How often your three facts appear.** Atheism, being raised without a father, and five sons now appear far less often. Which eight or ten Honest Answers should keep the atheist past? Which Find Help pages? The audit's rule was once per guide, in your own words.
@@ -175,7 +175,7 @@ Smaller things still open: the downloadable devotion cards and printed study gui
 - Good Friday lost "Let today feel heavy. It was." Easter now ends "death will not keep anyone who belongs to him" instead of the line usually credited to Frederick Buechner. Either can come back.
 - The Trinity devotion no longer uses the apple (your catechism warns against neat pictures of the Trinity); the family reads Matthew 28:19 instead.
 - Three devotion titles the audit would change: "The Thief of Glad", "What You Are Made Of", "A Glimpse of the Mender". Eighteen catechism questions the audit flagged wait for you, with its larger questions about part five, baptism and the Supper.
-- The Believe page's large line, "He came to faith from atheism. He did not arrive by feeling his way there." The About page headings "The writer is inside it" and "It ends on a verdict, not a recap" read like a style guide; if they are yours they only need contracting.
+- The Believe page's large line, " He did not arrive by feeling his way there." The About page headings "The writer is inside it" and "It ends on a verdict, not a recap" read like a style guide; if they are yours they only need contracting.
 - Speaking still offers "Writing and ghostwriting" while the Books page says "Every word mine."
 - The family page pull quote, "The household is the first church a child ever attends": keep, cut, or give it a sentence of yours.
 - The politics topic page opens "The most dangerous heresies are not the ones that contradict the faith openly." Is that your line?

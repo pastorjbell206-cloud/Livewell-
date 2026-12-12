@@ -59,7 +59,7 @@ export default function Skeptics() {
   return (
     <Layout>
       <SEOMeta
-        title="Is Christianity True? A Former Atheist Makes the Case"
+        title="Is Christianity True?"
         description="The case for Christianity one step at a time, short answers to the first questions a skeptic asks, and an eight-week reading plan. Read at your own pace."
         url="https://www.livewellbyjamesbell.co/skeptics"
       />
@@ -68,8 +68,6 @@ export default function Skeptics() {
         door="Questions"
         doorHref="/topics"
         title="For skeptics"
-        // James's own sentence, word for word as /about has it (pages/About.tsx).
-        line="I was an atheist before I was a Christian."
         plate="lens"
         width="var(--w-default)"
         action={

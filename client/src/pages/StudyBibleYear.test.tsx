@@ -14,6 +14,7 @@ import path from "node:path";
 import { renderWithProviders, offlineFetch } from "@/test/harness";
 import { PLAN_PATH, PLAN_PROGRESS_KEY, type StoryPlan } from "@/lib/storyPlan";
 import StudyBibleYear from "./StudyBibleYear";
+import { BIBLE_YEAR_PLAN_PDF } from "@/components/BibleYearSignup";
 
 const PUBLIC = path.resolve(__dirname, "../../public");
 const FILE = "bible/guides/whole-story-2027.json";
@@ -60,6 +61,12 @@ describe("Read the whole story in 2027", () => {
     serve(false);
     renderAt(PLAN_PATH);
     expect(await screen.findByRole("button", { name: /try again/i })).toBeInTheDocument();
+    // The offer is the page, so the one email field is here even when the days cannot load.
+    const signup = screen.getByRole("region", { name: "Print the plan. Read it your own way." });
+    const title = screen.getByRole("heading", { level: 1, name: "Read the Bible in a year: the 2027 plan" });
+    expect(title.compareDocumentPosition(signup) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getAllByRole("textbox", { name: "Email address" })).toHaveLength(1);
+    expect(screen.queryByText("Essays by email (Substack)")).toBeNull();
   });
 
   it("before 2027, opens on day 1 with its chapters as doors into the Study Bible", async () => {
@@ -68,6 +75,19 @@ describe("Read the whole story in 2027", () => {
     renderAt(PLAN_PATH);
     const card = await dayCard(PLAN.days[0].label);
     expect(card.querySelector(".sy-day__when")?.textContent).toBe("Day 1 of 365 · Friday, January 1");
+    const signup = screen.getByRole("region", { name: "Print the plan. Read it your own way." });
+    const lede = screen.getByText("Every chapter of the Bible in a year, in the order the story happened. Ten to fifteen minutes a day.");
+    expect(lede.compareDocumentPosition(signup) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(signup.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getAllByRole("textbox", { name: "Email address" })).toHaveLength(1);
+    expect((signup.querySelector("form.ss-form") as HTMLFormElement).getAttribute("action")).toBe(
+      "https://jamesbell333289.substack.com/api/v1/free?nojs=true",
+    );
+    expect(signup.querySelector("a")).toHaveAttribute("href", BIBLE_YEAR_PLAN_PDF);
+    expect(document.title).toContain("Read the Bible in a Year: The 2027 Plan");
+    expect(document.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(
+      "A daily Bible reading plan for 2027: all 1,189 chapters in a year, in the order the story happened, with your place kept on this device.",
+    );
     expect(within(card).getByRole("link", { name: /^Genesis 1/ })).toHaveAttribute("href", "/study/bible/genesis/1?path=story");
     expect(within(card).getByRole("link", { name: "Creation" })).toHaveAttribute("href", "/study/bible/story/creation");
     expect(within(card).getByRole("link", { name: PLAN.guides.find((g) => g.slug === "genesis-one-in-its-world")!.title })).toHaveAttribute("href", "/resources/context/genesis-one-in-its-world");

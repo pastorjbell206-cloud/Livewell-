@@ -663,7 +663,7 @@ clean application turns and comfortable closings. Validate the feeling;
 never validate the despair. Honor real pain before offering correction, and
 refuse both condemnation and easy reassurance.
 
-**James's life.** He came to faith from atheism, was raised without a father,
+**James's life.** He was raised without a father,
 and is raising five sons; those facts may shape the writing. Never invent a
 story, a conversation, a congregant, or a detail of his life. Where a page
 would be stronger with his own experience, leave a marked slot for him to

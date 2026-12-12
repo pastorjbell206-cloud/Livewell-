@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 11
 excerpt: "The question does not usually arrive in a classroom. It arrives at three in the morning, when a Christian who has failed badly lies in the dark and wonders if the door is still open. The church has answered it two ways for centuries. I am not going to close it for you. I am going to tell you the truth about both."
-meta_description: "Can you lose your salvation, or is eternal security the promise of Scripture? A former atheist pastor steelmans perseverance of the saints and the warning passages, and holds it open."
+meta_description: "Can you lose your salvation, or is eternal security the promise of Scripture? A pastor steelmans perseverance of the saints and the warning passages, and holds it open."
 seo_keywords: "can you lose your salvation, eternal security, once saved always saved, perseverance of the saints, Hebrews 6 warning, assurance of salvation, can a Christian fall away"
 ---
 

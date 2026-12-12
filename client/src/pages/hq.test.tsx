@@ -311,12 +311,11 @@ describe("/skeptics", () => {
     expect(screen.getByRole("link", { name: /Eight Weeks for the Curious Skeptic/ }).getAttribute("href")).toBe("/plans/skeptic");
   });
 
-  it("opens on James's own sentence, the first question, and the skeptic's track by its own title", () => {
+  it("opens on the first question and the skeptic's track by its own title", () => {
     renderAt("/skeptics");
-    // The line is word for word from /about.
     const about = fs.readFileSync(path.join(process.cwd(), "client/src/pages/About.tsx"), "utf8");
-    expect(about).toContain("I was an atheist before I was a Christian.");
-    expect(screen.getByText("I was an atheist before I was a Christian.")).toBeTruthy();
+    expect(about).toContain("I am not willing to answer objections with something thin");
+    expect(screen.getByText(/Weigh the case at your own pace/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "Start with the first question" }).getAttribute("href")).toBe("/tools/test-the-case");
     const track = JSON.parse(fs.readFileSync(path.join(process.cwd(), "client/public/tracks/skeptical.json"), "utf8"));
     expect(SKEPTIC_TRACK.title).toBe(track.title);

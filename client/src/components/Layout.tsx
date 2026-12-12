@@ -10,7 +10,14 @@ import AreaMark from "./AreaMark";
 // Ctrl+K, not on every page. Until then this listener is the only cost.
 const CommandPalette = lazy(() => import("./CommandPalette"));
 
-export default function Layout({ children }: { children: ReactNode }) {
+export default function Layout({
+  children,
+  hideFooterSignup = false,
+}: {
+  children: ReactNode;
+  /** A page with its own signup passes this so the footer does not add a second email field. */
+  hideFooterSignup?: boolean;
+}) {
   const [paletteReady, setPaletteReady] = useState(false);
   useEffect(() => {
     if (paletteReady) return;
@@ -35,7 +42,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       </main>
       <PersistentHelpTab />
       <BackToTop />
-      <Footer />
+      <Footer hideSignup={hideFooterSignup} />
       {paletteReady && (
         <Suspense fallback={null}>
           <CommandPalette defaultOpen />

@@ -866,7 +866,7 @@ answering it.
 
 **Why it works.** This is where the parent feels least able (the benchmark's
 Barna figure on what parents feel unable to teach, unverified) and where
-LiveWell's voice, a man who came to faith from atheism, is rarest.
+LiveWell's voice, a man who is rarest.
 
 **Fit.** Strong. **Effort.** M (content; one index page).
 

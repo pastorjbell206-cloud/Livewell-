@@ -84,7 +84,7 @@ export default function Babylon() {
             and live well, as an exile who seeks the good of the city without bowing to its gods.
           </p>
           <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "var(--ink-muted)" }}>
-            By James Bell, who came to faith from atheism and has spent fifteen years pastoring in the secular age.
+            By James Bell, who has spent fifteen years pastoring in the secular age.
             Read the opening below, free.
           </p>
         </div>
