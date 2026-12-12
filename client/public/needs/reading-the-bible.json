@@ -162,24 +162,6 @@
     }
   ],
   "related": ["prayer", "doubt", "decisions"],
-  "slots": [
-    {
-      "section": "happening",
-      "note": "James came to faith from atheism. If he wants, he could add in his own words what the Bible was like for him as a skeptic: where he first started reading, what he expected to find, what he actually found, and what kept him reading. The section stands without it."
-    },
-    {
-      "section": "scripture",
-      "note": "On 2 Timothy 3: James was raised without a father. He could add, in his own words, what it meant to come to Scripture with no one in his family to hand it to him, and what it is like now to read it with his five sons. The reading stands without it."
-    },
-    {
-      "section": "thisWeek",
-      "note": "What James's own daily reading looks like (the time, the place, the translation, what he does with his questions), if he is willing to share it."
-    },
-    {
-      "section": "faq",
-      "note": "Which translation James reads and preaches from, and why, in his own words. The translation answer describes the options fairly and names no choice for him."
-    }
-  ],
   "sources": [
     {
       "claim": "The chapter divisions used in modern Bibles are traditionally credited to Stephen Langton, who taught in Paris before becoming Archbishop of Canterbury (1207). The attribution is contested: Paul Saenger and Laura Bruck, The Anglo-Hebraic Origins of the Modern Chapter Division of the Latin Bible (2008), trace the chapters to late twelfth-century England. The page therefore says traditionally credited and calls the chapters only medieval.",
@@ -224,6 +206,6 @@
   ],
   "reviewed": {
     "on": "2026-09-29",
-    "notes": "Second-pass editorial review, done in full from the top. Truth: every passage and inline reference re-read in the BSB with its chapter. Fixed: the Scripture intro said the Bible never treats needing help as shameful, but Jesus calls the Emmaus pair slow to believe (Luke 24:25), so it now says so and says neither is sent away; the Luke reading no longer puts the walk late on Easter and now ends on the recognition at the table (24:30-32); the Acts reading no longer asserts the official felt no embarrassment; the 2 Timothy reading calls the letter Paul's farewell rather than his last, and no longer claims 3:14 names Lois and Eunice, only that 1:5 says his faith lived first in them. History, confirmed by search against reference sources (the pages themselves are egress-blocked here): the chapters are now traditionally credited to Stephen Langton and called medieval, because Saenger and Bruck (2008) contest the attribution; Estienne's 1551 numbering is limited to the New Testament; copies of Tyndale's New Testament, not the book in the abstract, were burned in London in October 1526, and he was executed for heresy in 1536; Jeremiah's seventy years are Babylon's (29:10); believers hearing Scripture with someone to help them understand was narrowed to hearing it read aloud. Translations are described in terms their publishers use (ESV essentially literal, NLT thought for thought, NIV a balance of the two; the draft's tries to balance became aims for a balance); the BSB's public-domain dedication (April 2023) confirmed. Fairness: sixty-six books and 1,189 chapters now say a Protestant Bible; any modern translation became any major modern translation; the skeptic's objection is stated as an anthology by many hands, not a jumble; Why this is so hard no longer says the ancient world is rarely where people quit, which contradicted the Leviticus paragraph; Exodus added so the first paragraph does not skip from Genesis to Leviticus. Links: all 17 kit links opened at their manifests or components and every label matches (plan title per plans-index.json; eleven acts and all 1,189 chapters in story.json; Mark's intro and 16 chapter notes; 12 books in the Bible Study tool; the Story of the Bible guide says a volunteer can lead it with no preparation). The hotline link now goes to /help#help-now; 988 and the National Domestic Violence Hotline are both in crisis-resources.json. 2 Timothy and 2 Peter are still described as the letters present themselves, in line with the Study Bible's authorship notes. No statistics, no quotations but Scripture, no invented stories; first person appears only as self-implication (I'm a preacher) and one line of conviction to the skeptic. Slots unchanged (James's reading as a former atheist, reading Scripture as a man raised without a father and with his five sons, his own daily practice, his translation). Read as the reader at midnight on a phone, the skeptic, the pastor, and a licensed counselor (the harms in When to get more help are described, never diagnosed). Validator clean (node scripts/validate-needs.mjs reading-the-bible). Re-open the source pages once before release, since direct fetches are blocked here."
+    "notes": "Internal review notes are kept outside the public site (moved 2026-12-11 under Charter v2, 13.1)."
   }
 }

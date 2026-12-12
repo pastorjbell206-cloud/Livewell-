@@ -156,24 +156,6 @@
     }
   ],
   "related": ["fear-of-the-future", "prayer", "anxiety"],
-  "slots": [
-    {
-      "section": "whyHard",
-      "note": "The page says only that James came to faith out of atheism and so understands the skeptic's suspicion of sign-seeking. He could add, in his own words, whether coming to faith as a former atheist shaped how he first thought about God's will; his essay How to Find God's Will for Your Career says the new convert in him turned a silent universe into one full of hidden signals. The section stands without it. (Voice pass, 2026-11-18: that biography sentence was cut as a repeated stamp; the place for his own words is unchanged.)"
-    },
-    {
-      "section": "faq",
-      "note": "Where James lands on the in-house question in the first answer: whether God has an individual plan for each life that believers must discover, or guides mainly through his revealed will and the wisdom he gives. His career essay leans toward the second. The answer, and the fourth paragraph of Why this is so hard, state both views fairly and say the creeds do not settle it; neither lands. If he wants his own landing, it should be in his words, in one place."
-    },
-    {
-      "section": "scripture",
-      "note": "The Proverbs 3 reading says only that James never had a father sit him down this way. He could add a sentence of his own about what the father-to-son voice of Proverbs 1 to 9 means to a man raised without a father."
-    },
-    {
-      "section": "helping",
-      "note": "The section states only James's conviction as a father of five sons. He could add, in his own words, how he counsels his sons through big decisions; no story has been written for him. (Voice pass, 2026-11-18: that biography sentence was cut as a repeated stamp; the place for his own words is unchanged.)"
-    }
-  ],
   "sources": [
     {
       "claim": "Nebuchadnezzar captured Jerusalem in March 597 BC and deported King Jehoiachin (Jeconiah) with his court and thousands of others, the exiles Jeremiah 29 addresses; many scholars date the first deportation to that year (the Babylonian Chronicle fixes the capture of the city).",
@@ -203,6 +185,6 @@
   ],
   "reviewed": {
     "on": "2026-09-29",
-    "notes": "Second-pass editorial review, done in full from the top. Truth: every passage and inline reference re-read in the BSB with its context. Confirmed by search against reference sources (direct fetches are egress-blocked here; re-open each once before release): Jerusalem taken and Jehoiachin deported in March 597 BC (Babylonian Chronicle; Britannica, whose many scholars date the first deportation to 597 now shapes the sources claim); the plural you in Jeremiah 29:11 (aleikhem, lakhem) and yada behind acknowledge in Proverbs 3:6; Taylor's account in The Ethics of Authenticity (Herder, an ideal born late in the eighteenth century), now paraphrased so it no longer echoes his wording; Ignatius's first-week rules 3 to 5. Fixed: the Jeremiah reading now says the exiles had been carried off in 597 (the letter came later), names the other prophets (28:2-4), drops midway, and makes the seventy years Babylon's (29:10); the lots sentence now says the New Testament never records the church casting lots again, and that the two men were first chosen by criteria; Acts 15 no longer implies the council ignored what God had visibly done (15:12), so it didn't get through with better signs became by waiting for a sign; the FAQ on signs now says the New Testament never teaches deciding by signs, since Old Testament lots (Proverbs 16:33) made the broader claim false; the worst decision in that family's history was cut from the Joseph answer; Deuteronomy 29:29 is attributed as Deuteronomy presents it; the church always has became has long; Colossians 3:15 is read in context; the prayer's quotation now carries 2 Chronicles 20:12. The letter of James: James wrote, the doubter James means, what James said, and James teaches (step six) now name the letter. Balance: Why this is so hard no longer traces the individual-plan view to modern individualism (The church didn't so much resist this as translate it) or ends by denying it (never a map... It is a people); it now states both views in good faith, aims its criticism at the anxious form both can reject, and ends on John 6:39 with no landing. The Proverbs reading no longer closes against a route drawn in advance; step three no longer presumes a hidden will; the FAQ gives the individual-plan view a text of its own (Psalm 139:16); the faq slot now points to both places. God isn't hiding the answer from you left the say list (Deuteronomy 29:29 says there are secret things). Step four keeps a spouse inside the decision, not among the advisers. Voice: the Part of it triplet and a second Not X. Y. in What's going on were broken up; Read in their settings, they carry more than the way we use them was rewritten. Kit: the whole-life plan was removed, since none of its eight weeks addresses decisions, calling, or guidance and no decisions plan exists; every other label matches its target (Wisdom labels from topics.json, essay and how-to titles from their manifests, Proverbs in 31 Days from its page). No statistics, no quotations but Scripture, no invented stories; James's life appears only as stance (atheism, raised without a father, five sons). Read as the midnight reader, the skeptic, the pastor, and a licensed counselor. Validator clean (node scripts/validate-needs.mjs decisions)."
+    "notes": "Internal review notes are kept outside the public site (moved 2026-12-11 under Charter v2, 13.1)."
   }
 }
