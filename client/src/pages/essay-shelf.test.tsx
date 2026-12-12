@@ -88,7 +88,7 @@ describe("/writing", () => {
         trpcFetch({
           "posts.listPublished": [
             row("a-new-essay-from-the-admin", "A New Essay From the Admin", "2026-11-02T14:00:00.000Z"),
-            row("the-atheist-in-the-pulpit", "The Atheist in the Pulpit", "2026-04-30T22:44:29.000Z"),
+            row("the-atheist-in-the-pulpit", "The questions that actually matter", "2026-04-30T22:44:29.000Z"),
             row("strongman-theology", "Why a Frightened Church Wants a King", "2026-07-07T20:02:19.000Z"),
           ],
         })
@@ -99,7 +99,7 @@ describe("/writing", () => {
 
     expect(await screen.findByRole("heading", { level: 2, name: "Latest" })).toBeInTheDocument();
     expect(screen.getByText("A New Essay From the Admin")).toBeInTheDocument();
-    expect(screen.queryByText("The Atheist in the Pulpit")).not.toBeInTheDocument();
+    expect(screen.queryByText("The questions that actually matter")).not.toBeInTheDocument();
     expect(screen.getAllByText("Why a Frightened Church Wants a King").length).toBeGreaterThan(0);
   });
 
@@ -222,7 +222,7 @@ describe("/writing/:slug off the shelf", () => {
       vi.fn(
         trpcFetch({
           "posts.getBySlug": {
-            ...row("the-atheist-in-the-pulpit", "The Atheist in the Pulpit", "2026-04-30T22:44:29.000Z"),
+            ...row("the-atheist-in-the-pulpit", "The questions that actually matter", "2026-04-30T22:44:29.000Z"),
             body: "A long essay body that must not be shown. ".repeat(40),
           },
         })
@@ -231,7 +231,7 @@ describe("/writing/:slug off the shelf", () => {
     renderEssay("/writing/the-atheist-in-the-pulpit");
 
     expect(await screen.findByText(/has taken this essay down/)).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 1, name: "The Atheist in the Pulpit" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "The questions that actually matter" })).toBeInTheDocument();
     expect(screen.queryByText(/must not be shown/)).not.toBeInTheDocument();
     // Its track (politics) has a section on show.
     expect(screen.getByRole("link", { name: /Go to Faith and Power/ })).toBeInTheDocument();
@@ -300,7 +300,7 @@ describe("/search and the shelf", () => {
           "search.global": {
             results: [
               { id: 1, type: "article", slug: "an-editor-post", title: "An Editor Post", createdAt: new Date("2026-10-20T09:00:00.000Z") },
-              { id: 2, type: "article", slug: "the-atheist-in-the-pulpit", title: "The Atheist in the Pulpit", createdAt: new Date("2026-04-30T22:44:29.000Z") },
+              { id: 2, type: "article", slug: "the-atheist-in-the-pulpit", title: "The questions that actually matter", createdAt: new Date("2026-04-30T22:44:29.000Z") },
             ],
             total: 2,
           },
@@ -311,6 +311,6 @@ describe("/search and the shelf", () => {
     renderWithProviders(<Search />);
 
     expect(await screen.findByText("An Editor Post")).toBeInTheDocument();
-    expect(screen.queryByText("The Atheist in the Pulpit")).not.toBeInTheDocument();
+    expect(screen.queryByText("The questions that actually matter")).not.toBeInTheDocument();
   });
 });

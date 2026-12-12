@@ -25,7 +25,7 @@ written, not filled in. The problems are concentrated, not diffuse:
    stat boxes (Critical, §7.3).
 2. **Two redundant page clusters** (start-here ×3+1, pastors ×5) where the
    same job is done by competing pages and the weakest ones dilute the best.
-3. **The distinctives are hoarded.** Ex-atheist, fatherless, five sons, 15
+3. **The distinctives are hoarded.
    years, PCN — present and devastating on ~6 pages, absent from dozens of
    pages that would be transformed by one sentence of them. The strangest
    case: the five pastor pages mention PCN 20+ times and James Bell zero
@@ -83,7 +83,7 @@ written, not filled in. The problems are concentrated, not diffuse:
   (`Exile.tsx:134`). Grounded in Jeremiah 29 / 1 Peter, cites Taylor and
   Newbigin. Not thin — this is the page that explains what the site is for.
 - Gap: names the scholars but never the man. No "pastor from Michigan"
-  moment; one sentence of Bell's own exile (out of atheism, into a pulpit)
+
   would seal it.
 - **Verdict: strong.**
 
@@ -93,7 +93,7 @@ written, not filled in. The problems are concentrated, not diffuse:
   (`Doubt.tsx:93`). Then the page fragments into three competing taxonomies
   (paths / featured articles / hard questions) with filler between: *"The
   questions that keep people up at night. We have articles on all of them."*
-  (`Doubt.tsx:160`) — could be any apologetics site; no ex-atheist anchor
+  (`Doubt.
   anywhere on the page, which is the one page that most deserves it. CTA is
   catalog-speak: "Browse All Theological Articles" (`Doubt.tsx:200`).
 - **Verdict: adequate; hero strong, body is a catalog wearing a guide's
@@ -163,7 +163,7 @@ weak ones are eyebrow + H1 + one sentence + grid.
 | /parenting | "Raising Kids Who Think, Question, and Believe" (`Parenting.tsx:79`) | teach — **yes** | "Your children will inherit your doubts before they inherit your certainty" (`:157`). Five-sons credential present ("from a father of five", `:147`). |
 | /discipleship | "The long obedience, in order." (`Discipleship.tsx:449`) | guide — **yes** | "A checklist does not make a disciple. It only keeps you walking." (`:454-456`) |
 | /disciple-making | "Make disciples around a table" (`DiscipleMaking.tsx:100`) | teach — **yes** | "Jesus did not run a program." (`:103`) |
-| /skeptic-track | "Start here if you're skeptical." (`SkepticTrack.tsx:130`) | orient — **yes** | "Written for the version of me that was an atheist. No conversion bait. No bad apologetics." (`:142-145`) |
+| /skeptic-track | "Start here if you're skeptical." (`SkepticTrack.tsx:130`) | orient — **yes** | "Written. No conversion bait. No bad apologetics." (`:142-145`) |
 | /table | "The Table" (`table/Table.tsx:47`) | teach — **yes** | Post-Christendom framing: the home "is not a fallback. It is the way forward." (`:50-51`) |
 | /resources | "Tools that have earned their place" (`Resources.tsx:136`) | orient — **yes** | "Everything here is free. None of it is filler." (`:139`) |
 | /library | "A commonplace book." (`Library.tsx:158`) | reference — **yes** | Personal curation named (Keller, Brueggemann, Peterson… `:169-170`). Thin but right-sized. |
@@ -259,7 +259,7 @@ Every funnel product page, one-line verdict (route → file):
 live.)
 
 **Deep reads — do they pass the "only this author" test?**
-- `Believe.tsx:76-77`: *"He came to faith from atheism. He did not arrive by
+- `Believe.tsx:76-77`: *" He did not arrive by
   feeling his way there."* — biography as the persuasion engine; "the
   atheists are quoted at their most formidable, not their most convenient"
   (`:81`). **Pass.**
@@ -279,7 +279,7 @@ live.)
 |---|---|---|
 | "PDF/EPUB · instant download · secure checkout by Stripe" | 24 pages (e.g. `ConsiderTheBirds.tsx:107-109`, `Believe.tsx:65-66`) | **Serving** — post-CTA reassurance in the right spot; consistency removes hesitation. |
 | "Read the opening free, then buy the ebook." | ×12 on the /books catalog cards (`Books.tsx:144,174,205,236,267,298,328,352,376,400…`) | **Numbing** — twelve identical closers on one screen; by the third card the eye deletes it. The blurbs above the line are genuinely distinct (7 of 9 sampled pass); the shared closer flattens them. |
-| Bio sentence "…came to faith from atheism and writes for the reader whose faith has outgrown the answers they were given." | verbatim ×10 bios (e.g. `ConsiderTheBirds.tsx:204`, `Believe.tsx:118`, `BibleAndHomosexuality.tsx:85`) | **Numbing** — the platform's best sentence, spent identically ten times. Keep it on 2–3 flagships; vary the rest. |
+" | verbatim ×10 bios (e.g. `ConsiderTheBirds.tsx:204`, `Believe.tsx:118`, `BibleAndHomosexuality.tsx:85`) | **Numbing** — the platform's best sentence, spent identically ten times. Keep it on 2–3 flagships; vary the rest. |
 | "founder of the Pastors Connection Network" in bios on non-pastor books | ×11 | Mild mis-signal — wrong authority on, e.g., the sexuality books. Two bio variants would fix it. |
 | "Clarity and compassion can occupy the same room." | ×2 (`BibleAndHomosexuality.tsx:69`, `BibleAndTransgenderIdentity.tsx:69` + its meta) | Borderline — strong line, but the same metaphor solving the same problem twice. |
 | `EbookThankYou` component | all thank-you pages are one component with slug+title only (`ConsiderTheBirdsThankYou.tsx:1-5`) | Fine mechanically; means a repeat buyer sees the identical screen every time — a cheap place to add one book-specific line. |
@@ -467,7 +467,7 @@ design. Actually thin:
 ### 8.4 Generic where it should carry weight
 - **Pastor cluster:** PCN ×20+, James Bell ×0 (§4) — the single largest
   distinctives failure on the site.
-- **/doubt:** the ex-atheist page without the ex-atheist (§1).
+
 - **/exile, /wisdom, /roadmap, /living-well:** strong or serviceable pages
   with no author anchor; one sentence each.
 - **/work-with-james, /membership, /substack:** conversion pages missing the
@@ -499,7 +499,7 @@ essays.
 | 5 | /membership | Give "the deeper room" its reason-to-exist paragraph before the feature list; the features are already concrete. |
 | 6 | /start | Retire or rebuild on the StartHereDiagnostic copy — it owns the homepage CTA and is the weakest quiz. |
 | 7 | /tools/theology-quiz | Rewrite the intro in the platform's voice — an invitation to honesty about gaps, not "discover your track." |
-| 8 | /doubt | Collapse three sections into one guided path and put the ex-atheist sentence in the hero. |
+ |
 | 9 | /substack | Replace the three boilerplate benefit cards with what the letter actually is, how often, and one excerpt. |
 | 10 | /books catalog (`Books.tsx`) | Vary the ×12 closer; the distinct blurbs are being flattened by one repeated sentence. |
 
@@ -549,7 +549,7 @@ heroes, the Pastor Burnout and Marriage Assessment tools' results copy.)
 | M-3 | Medium | Vague CTA repeats: "Explore the Series" ×6, "Explore the Full Series" ×3, "Learn More" ×1, "Read it →" | §8.3 | S — rename per destination |
 | M-4 | Medium | TheologyQuiz generic intro; ToolsHub duplicate description (`:122`/`:143`) | §6 | S |
 | M-5 | Medium | `KeepReadingBook` maps 160+ essays to 5 books; single `EbookThankYou` for all titles | §5 | M — widen map, one per-book line |
-| M-6 | Medium | /doubt fragmented; no ex-atheist anchor on the doubt page | §1 | M |
+
 | M-7 | Medium | Distinctives absent from /exile, /wisdom, /roadmap and most hubs (one-sentence fix each) | §8.4 | S |
 | L-1 | Low | Thin-hub intro formula (eyebrow + H1 + 1 sentence) reads templated across /how-tos, /studyguides, /library, /read | §2 | M — only where the page converts |
 | L-2 | Low | "No spam. No guilt." and stat-box section repeated structurally across landings | §7.4 | S |

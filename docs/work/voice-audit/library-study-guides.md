@@ -191,7 +191,7 @@ Most his: youth-who-am-i, forty-days, when-our-parents-grow-old, divorce-and-ble
 
 - **File:** `/home/user/Livewell-/client/public/studyguides/anger.json`  
   **Key:** `promoKit.inviteCaption`  
-  **Quote:** " Written from inside the struggle, by a man who came to faith from atheism and is raising five sons, not from a safe distance above it."  
+  **Quote:** " Written from inside the struggle, by a man who is raising five sons, not from a safe distance above it."  
   **Tell:** Biography used as a selling point in promo copy  
   **Why:** BRIEF: use rarely, plainly, never as a credential. Here it is the sales line, and the same sentence is stamped on about forty guides.  
   **Replacement:** (delete the quoted words)  
@@ -199,7 +199,7 @@ Most his: youth-who-am-i, forty-days, when-our-parents-grow-old, divorce-and-ble
 
 - **File:** `/home/user/Livewell-/client/public/studyguides/believe.json`  
   **Key:** `promoKit.bulletinBlurb`  
-  **Quote:** " Written by a man who came to faith out of atheism."  
+  **Quote:** " Written by a man."  
   **Tell:** Biography as credential  
   **Why:** The conversion is used as the reason to trust the study.  
   **Replacement:** (delete the quoted words)  
@@ -207,9 +207,9 @@ Most his: youth-who-am-i, forty-days, when-our-parents-grow-old, divorce-and-ble
 
 - **File:** `/home/user/Livewell-/client/public/studyguides/the-creeds.json`  
   **Key:** `promoKit.inviteCaption`  
-  **Quote:** " Written by a former atheist who knows how the creeds can sound from the outside."  
+  **Quote:** " Written by who knows how the creeds can sound from the outside."  
   **Tell:** Biography as credential  
-  **Why:** Same stamp. 'Former atheist' as a byline is a credential by definition.  
+  **Why:** Same stamp. '' as a byline is a credential by definition.  
   **Replacement:** (delete the quoted words)  
   **Severity:** must
 
@@ -642,7 +642,7 @@ Also a pattern, with no sentence-level fix: **every teaching in 61 guides is a s
 
 - womanhood session 4 says in your voice, 'I land as a complementarian, but a chastened one,' and baptism-and-communion session 2 says where you land on baptism. Your own essay brief says contested second-order questions are left open and your position is not asserted. Do you want these two statements kept, reworded, or removed?
 - Eleven guides call themselves companions to books by you: Where Your Treasure Is, After Christendom, Alone in a Crowded Church, Consider the Birds, Character Before Competence, Deep Roots, Mishpat, Raising Believers, The Captive Church, The Undivided Life, Believe. The site's book shelf lists three titles (When God Bless America Replaces Thy Kingdom Come, The Monster in the Mirror, Believe). If the other ten are not available to a reader, the tie-in lines should come out.
-- Your biography (came to faith from atheism, raised without a father, five sons) is on 49 guides, 297 times, mostly as a reason to trust the study. I recommend one first-person sentence in the one session where it bears on the subject and nowhere else. aging-and-legacy also imagines your sons at your grave ('five sons who will one day stand at his grave', 'who will one day bury him') in the summary, primer, facilitator script and invite caption. Only you can say whether that stays.
+ I recommend one first-person sentence in the one session where it bears on the subject and nowhere else. aging-and-legacy also imagines your sons at your grave ('five sons who will one day stand at his grave', 'who will one day bury him') in the summary, primer, facilitator script and invite caption. Only you can say whether that stays.
 - Three leader primers call you 'a Michigan pastor' / 'a pastor in Michigan' (christian-nationalism, church-and-empire, economic-justice). True, but outside the confirmed biography list. Keep or cut?
 - grief and lament give the volunteer leader first-person lines to read aloud as their own ('I have stood at gravesides and said the right words and driven home undone', 'I have prayed prayers that got no answer I could see'). Those are your memories, not theirs. If you want them in, they belong in your teaching in your voice.
 - About 300 bibliography and further-reading notes end 'Leader to confirm specific claims'. That means the citations were never checked. Someone needs to verify each book and what it is said to argue before the note is removed; I did not verify them.

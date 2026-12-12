@@ -387,7 +387,7 @@ A New Testament textual critic (and, for the other areas, an Old Testament archa
 5. **The sixth room.** Its name ("The case for the faith", "Apologetics", "Questions in depth") and whether it takes the door's last free room.
 6. **A scholar's review.** Is there anyone you can ask, a professor, a seminary, a colleague in textual criticism, to read the text area before it goes live?
 7. **Sensitive pages.** The church and the Jewish people, sexuality, abuse, the Crusades: do you want to read each before it goes live, and is there a view on sexuality you want stated as yours?
-8. **Your own voice.** The pilot uses none of your biography. If one fact (you came to faith from atheism) belongs in this area, say where.
+8. **Your own voice.** The pilot uses none of your biography.
 9. **The end of your message.** It stopped at "And". Whatever came next may change the plan.
 
 ---

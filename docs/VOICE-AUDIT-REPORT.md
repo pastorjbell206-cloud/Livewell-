@@ -12,9 +12,9 @@ The voice, as the corpus actually reveals it, is prophetic and pastoral in the s
 
 The corpus revealed two things the brief did not know. First, the voice survives the em-dash ban completely: the cleanest stores on the site, written without a single dash, are among the most alive pages in the library. The dash was never the voice. It was a pipeline. Second, the voice cannot be narrated. Wherever a guide says "Bell confesses" instead of "I confess," self-implication turns into a case study about a man named Bell, and the room goes cold.
 
-Three exemplars, quoted exactly as the seats captured them. First, from Born Again From Atheism, chapter 5:
+Three exemplars, quoted exactly as the seats captured them. First, from, chapter 5:
 
-> "What did I do with Otto? Nothing, at first. That is the truthful answer, and it is the answer that best describes how a mind actually moves. I finished The Idea of the Holy, put it on the shelf, and went on being an atheist for years. If you had asked me at the time, I would have told you it was an interesting phenomenology weakened by its author's commitments. But something had shifted in the load-bearing structure, and I can name it now. Before Otto, my unbelief held the experiences at arm's length, comfortably labeled. After Otto, the labels required maintenance. Every time the ordinary tilted, every time the something enormous stood just behind the music, I heard a second voice alongside my own explanation, saying, structured like address, wholly other, dread and desire together, you have read the catalogue, you know this is not what noise looks like. I want to be careful not to dramatize. There was no voice. There was a category, standing open, that I could no longer close by calling it aesthetics, and a man can live a long time with a category standing open. But he lives differently. He lives like a man in a house where one door will not stay shut, who tells his guests it is nothing, the frame is warped, old houses do this, and who believes it less each time he says it, and who has begun, though he would deny it, to listen at night for what the door is for."
+> "What did I do with Otto? Nothing, at first. That is the truthful answer, and it is the answer that best describes how a mind actually moves.  If you had asked me at the time, I would have told you it was an interesting phenomenology weakened by its author's commitments. But something had shifted in the load-bearing structure, and I can name it now. Before Otto, my unbelief held the experiences at arm's length, comfortably labeled. After Otto, the labels required maintenance. Every time the ordinary tilted, every time the something enormous stood just behind the music, I heard a second voice alongside my own explanation, saying, structured like address, wholly other, dread and desire together, you have read the catalogue, you know this is not what noise looks like. I want to be careful not to dramatize. There was no voice. There was a category, standing open, that I could no longer close by calling it aesthetics, and a man can live a long time with a category standing open. But he lives differently. He lives like a man in a house where one door will not stay shut, who tells his guests it is nothing, the frame is warped, old houses do this, and who believes it less each time he says it, and who has begun, though he would deny it, to listen at night for what the door is for."
 
 Second, from "Where Is God on Holy Saturday?":
 
@@ -24,7 +24,7 @@ Third, from the closing of "The Constantinian Turn":
 
 > "It has. Every generation since has faced its own version of 312, some throne or party or public offering the church protection in exchange for blessing, and the offer never stops sounding like providence. Sometimes it even is. The gains were real, and it is cheap to sneer at legal worship from inside a country that has never burned our Scriptures. But the ledger of the fourth century sits there to be read. The church gained the world's ear and began, slowly, to speak in the world's accent. It gained the power to stop persecution and used it, within a lifetime, to persecute. Nothing in that ledger says favor must corrupt. Everything in it says favor will try. The age of the martyrs asked the church whether it would die for its Lord. The age of Constantine asked a harder question, whether the church could hold power without worshiping it. We are still being asked. The answer is not yet in."
 
-The test every one of these passes, and the flat pages fail: a competent Christian blogger could not have written them. A man who came to faith from atheism, was raised without a father, and is raising five sons could not have written them any other way. Not one of the three contains an em-dash, and not one misses it.
+The test every one of these passes, and the flat pages fail: a competent Christian blogger could not have written them. A man who was raised without a father, and is raising five sons could not have written them any other way. Not one of the three contains an em-dash, and not one misses it.
 
 ---
 
@@ -32,7 +32,7 @@ The test every one of these passes, and the flat pages fail: a competent Christi
 
 Six dimensions, scored 1 to 10, never averaged. Each row gives the range across the corpus and the single quoted line that best justifies where the grade sits. Where the range is wide, the low end names the defect.
 
-### Books (five audited: Born Again From Atheism, Deep Roots, Character Before Competence, The Hidden Life of a Pastor, Marriage: Communication & Conflict)
+### Books (five audited: Deep Roots, Character Before Competence, The Hidden Life of a Pastor, Marriage: Communication & Conflict)
 
 | Dimension | Range | The evidence line |
 |---|---|---|
@@ -40,14 +40,14 @@ Six dimensions, scored 1 to 10, never averaged. Each row gives the range across 
 | Depth | 6 to 9 | "What was not assumed was not healed." (Deep Roots, Gregory carried structurally) |
 | Integrity | 6 to 9 | Psalm 86:11 quoted as "give me an undivided heart," NIV wording the chapter's argument leans on, unmarked against the ESV default (The Hidden Life of a Pastor) |
 | Humanity | 3 to 9 | "practiced daily, tested regularly, and sustained by a grace that is not their own" (the machine triplet closing a marriage chapter; the clean books score 9) |
-| Formation | 7 to 10 | "Nothing was fixed. Everything was addressed." (Born Again From Atheism) |
-| Audience fit | 7 to 10 | "I owe you this chapter's numbers without rounding. It costs more over here." (Born Again From Atheism, the skeptic paid in full) |
+| Formation | 7 to 10 | "Nothing was fixed. Everything was addressed."
+| Audience fit | 7 to 10 | "I owe you this chapter's numbers without rounding. It costs more over here." (, the skeptic paid in full) |
 
 ### Essays (ten read in full, published and draft)
 
 | Dimension | Range | The evidence line |
 |---|---|---|
-| Voice fidelity | 7 to 10 | "I had made the whole sky cold so that my patch of it would stop meaning what it meant." (The Atheist in the Pulpit) |
+| Voice fidelity | 7 to 10 | "I had made the whole sky cold so that my patch of it would stop meaning what it meant." (The questions that actually matter) |
 | Depth | 7 to 10 | "Strip a moral conviction from the tradition and the worship that gave it sense, he argued, and you keep the vocabulary while losing the grammar." (When Justice Becomes a Gospel, MacIntyre load-bearing) |
 | Integrity | 6 to 10 | "Jesus said the thing the church has somehow never applied to marriage: that it is the little foxes that ruin the vineyard" (the marriage draft's misattribution; the other nine essays verify nearly end to end) |
 | Humanity | 4 to 6 | "That is not solidarity. That is theft." (the fifth verdict pair in one essay; 12 to 40 em-dashes per piece hold every humanity score down) |
@@ -93,7 +93,7 @@ Six dimensions, scored 1 to 10, never averaged. Each row gives the range across 
 
 The sweep counted roughly 43,000 em-dashes and called it a corpus problem. The seats' close reading says otherwise. It is a pipeline problem, and the seam between the two hands runs down to chapters inside a single book.
 
-**The clean hand.** The life domains (zero em-dashes across 70 files), the context guides (zero across 32), the history essays (zero), the table studies (zero), the theology library (3 across 50), the study guides (5 across 63), the 131 leadership articles (zero), 120 of the 132 how-tos, and three of the five audited books: Born Again From Atheism, Deep Roots, and Character Before Competence, all at zero. This hand quotes ESV with the reference traveling, ends on verdicts, and is not sterile. The context guides do the driest work in the library and are among the most alive pages on the site.
+**The clean hand.** The life domains (zero em-dashes across 70 files), the context guides (zero across 32), the history essays (zero), the table studies (zero), the theology library (3 across 50), the study guides (5 across 63), the 131 leadership articles (zero), 120 of the 132 how-tos, and three of the five audited books: Deep Roots, and Character Before Competence, all at zero. This hand quotes ESV with the reference traveling, ends on verdicts, and is not sterile. The context guides do the driest work in the library and are among the most alive pages on the site.
 
 **The saturated hand.** The sermons store at 4,961 em-dashes, the largest single concentration in the corpus. The Hidden Life of a Pastor at 458. The marriage book's HTML chapters at 300, ten of thirteen. The twelve dm-* how-tos carrying all 83 of that store's dashes, along with contractions the other 120 files refuse. The published essays at 12 to 40 per piece, 3,835 across the database. The drafts folder at 27,427, and the two essays checked in both stores are byte-identical between draft and database, so one pass upstream cleans both. The servant-leadership handbook (181), the formation guides (166), whole-bible-sermons (117), and the creeds store's four confession summaries (paraphrase in the site's hand, not historic text) round out the account. The saturated hand travels with its own markers: HTML markup, unmarked NIV quotation, uplift closings, self-interrupting appositives. Whatever produced one produced them all. Fix them as one batch.
 
@@ -101,7 +101,7 @@ The sweep counted roughly 43,000 em-dashes and called it a corpus problem. The s
 
 **The correction the board owes the sweep.** The raw count charged the leadership library with 110 exclamation points, the most of any store, and the number read as pep. It is not. Every one was walked programmatically and each sits inside verbatim quoted Scripture: Job 2:4, Mark 4:39, Galatians 3:1, Psalm 139:23, and their kin, spot-checked against the ESV. The same holds for the 26 in the study guides. The rule says the exclamation lives only inside quoted Scripture. That is exactly where it lives, everywhere, without exception. The charge is withdrawn; the sweep's raw count overstated the tell, and no excision is needed.
 
-**The reference voice, named.** The whole corpus should converge toward four bodies of work: the context guides, the Constantine essay, the leadership formation units, and Born Again From Atheism. They prove the same fact from four registers: the voice at full strength needs no dash, no bold, no narrator, and no template. The Reformation essay is the one warning inside the clean hand: mechanically spotless and, through its middle sections, written by no one. Subtraction alone is not the voice. The voice is a writer standing inside his own sentences.
+**The reference voice, named.** The whole corpus should converge toward four bodies of work: the context guides, the Constantine essay, the leadership formation units, and. They prove the same fact from four registers: the voice at full strength needs no dash, no bold, no narrator, and no template. The Reformation essay is the one warning inside the clean hand: mechanically spotless and, through its middle sections, written by no one. Subtraction alone is not the voice. The voice is a writer standing inside his own sentences.
 
 ---
 
@@ -179,7 +179,7 @@ Ranked. Each with the reason and the scale.
 
 Hand this to any writer. Paste it into any tool. It is the whole standard.
 
-**The voice in one paragraph.** Write as a working pastor who came to faith out of atheism, was raised without a father, and is raising five sons. Prophetic and pastoral in the same sentence, never one without the other. Plain on the surface, load-bearing underneath: name the idea alongside the thinker, date the turn, quote Scripture verbatim with the reference traveling. Implicate yourself before you indict anyone. Reach past the proximate cause to the full arc, then walk it back to a Tuesday. End on a verdict that leaves weight. Never resolve what the reader must carry out.
+**The voice in one paragraph.** Write as a working pastor, was raised without a father, and is raising five sons. Prophetic and pastoral in the same sentence, never one without the other. Plain on the surface, load-bearing underneath: name the idea alongside the thinker, date the turn, quote Scripture verbatim with the reference traveling. Implicate yourself before you indict anyone. Reach past the proximate cause to the full arc, then walk it back to a Tuesday. End on a verdict that leaves weight. Never resolve what the reader must carry out.
 
 **The structural moves.** The ground-clearing correction on a hard period, once per movement, never once per paragraph. Short, long, short: a declaration, a sentence that gathers the history and pulls the reader inside it, a verdict of three to eight words. The triplet only when the thinking produced three things of equal weight; a true pair beats a limping three. Self-implication in the first person, always: "I did this." Confession cannot be narrated.
 
@@ -191,7 +191,7 @@ Hand this to any writer. Paste it into any tool. It is the whole standard.
 
 **The exclamation rule.** The exclamation point appears only inside a verbatim Scripture quotation. Nowhere else. Outside quoted Scripture, the verdict lands on a period.
 
-**The final test.** Read the sentence aloud and ask one question. Could any competent Christian blogger have written it? Then it is not finished. Could only a man who came to faith from atheism, was raised without a father, and is raising five sons have written it? Then keep it, and do not sand it smooth.
+**The final test.** Read the sentence aloud and ask one question. Could any competent Christian blogger have written it? Then it is not finished. Could only a man who was raised without a father, and is raising five sons have written it? Then keep it, and do not sand it smooth.
 
 ---
 

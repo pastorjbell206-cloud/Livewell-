@@ -31,7 +31,7 @@ export default function WorkWithJames() {
     <Layout>
       <SEOMeta
         title="Work With James"
-        description="Speaking, preaching, pastoral coaching, church consulting, and writing with James Bell, pastor of First Baptist Church of Fenton."
+        description="Speaking, preaching, pastoral coaching, church consulting, and writing with James Bell."
         structuredData={{
           "@context": "https://schema.org",
           "@type": "ContactPage",

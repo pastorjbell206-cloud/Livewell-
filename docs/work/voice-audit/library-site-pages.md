@@ -116,8 +116,8 @@ Three examples:
   **Severity:** must.  
   **Quote:** `He does not flinch and he does not flatter. Every objection gets its strongest form before it gets an answer. The atheists are quoted at their most formidable, not their most convenient. This is apologetics written from inside the doubt, by a man who once stood outside the faith and walked away — until the evidence walked after him.`  
   **Tell:** symmetrical pair, rulebook leakage, antithesis, em-dash, chiasmus closer, biography beyond the confirmed facts  
-  **Why:** The most machine-sounding paragraph in the library. Four sentences, four devices: an alliterative balanced pair (flinch/flatter), the editorial steelman rule stated as a selling point, a 'most X, not most Y' antithesis, and a chiastic closer (walked away / walked after) hung on a dash. 'Stood outside the faith and walked away' also implies he once left the faith, which is not in the confirmed biography (he came to faith as an adult from atheism).  
-  **Replacement:** `Every objection is stated the way the people who hold it would state it, and the atheists are quoted at their strongest. The book was written by a man who was an atheist before he was a Christian and still remembers how the objections sound from that side.`
+  **Why:** The most machine-sounding paragraph in the library. Four sentences, four devices: an alliterative balanced pair (flinch/flatter), the editorial steelman rule stated as a selling point, a 'most X, not most Y' antithesis, and a chiastic closer (walked away / walked after) hung on a dash. 'Stood outside the faith and walked away' also implies he once left the faith, which is not in the confirmed biography (he ).
+  **Replacement:** `Every objection is stated the way the people who hold it would state it, and the atheists are quoted at their strongest.`
 
 - **File:** `/home/user/Livewell-/client/src/pages/ToolsHub.tsx`  
   **Where:** TOOLS[/tools/rule-of-life].description  
@@ -286,8 +286,8 @@ Three examples:
   **Severity:** must.  
   **Quote:** `He does not flinch and he does not flatter. Every objection gets its strongest form before it gets an answer. The atheists are quoted at their most formidable, not their most convenient. This is apologetics written from inside the doubt, by a man who once stood outside the faith and walked away — until the evidence walked after him.`  
   **Tell:** symmetrical pair, rulebook leakage, antithesis, em-dash, chiasmus closer, biography beyond the confirmed facts  
-  **Why:** The most machine-sounding paragraph in the library. Four sentences, four devices: an alliterative balanced pair (flinch/flatter), the editorial steelman rule stated as a selling point, a 'most X, not most Y' antithesis, and a chiastic closer (walked away / walked after) hung on a dash. 'Stood outside the faith and walked away' also implies he once left the faith, which is not in the confirmed biography (he came to faith as an adult from atheism).  
-  **Replacement:** `Every objection is stated the way the people who hold it would state it, and the atheists are quoted at their strongest. The book was written by a man who was an atheist before he was a Christian and still remembers how the objections sound from that side.`
+  **Why:** The most machine-sounding paragraph in the library. Four sentences, four devices: an alliterative balanced pair (flinch/flatter), the editorial steelman rule stated as a selling point, a 'most X, not most Y' antithesis, and a chiastic closer (walked away / walked after) hung on a dash. 'Stood outside the faith and walked away' also implies he once left the faith, which is not in the confirmed biography (he ).
+  **Replacement:** `Every objection is stated the way the people who hold it would state it, and the atheists are quoted at their strongest.`
 
 **2.**
 
@@ -417,7 +417,7 @@ Most his:
 2. You asked on 2026-11-17 to keep the Pastors Connection Network outside this site. It is still named in the home page introduction (HOME_WHO, which you chose on 2026-10-14: 'I founded the Pastors Connection Network'), in a full paragraph and an outbound link on /about, in the About search description and structured data ('nearly 18,000 pastors'), in the bio under two book pages, in the pastors' newsletter pitch, and by implication on /speaking ('A network of pastors who have been through the same'). Say whether a one-line mention with a link out is acceptable or whether every mention goes.
 3. The home page headline you chose has two em-dashes ('Learning to follow Jesus — and live well — in post-Christian America.'). The same sentence without them is already your site description. Approve the plain version?
 4. Three /about passages may be yours word for word (a code note says the page reuses your sentences): 'My story in my own words', 'The heart behind it', and 'How the writing works'. The story section reads as you and is left alone. 'How the writing works' reads like the style guide; if you wrote it, say so and we will only contract it, not rewrite it.
-5. Believe's pitch says you 'once stood outside the faith and walked away — until the evidence walked after him.' That can be read as having left the faith and returned. The confirmed fact is that you came to faith as an adult from atheism. The replacement removes the ambiguity; if there is a truer sentence only you can write, it belongs here.
+5. Believe's pitch says you 'once stood outside the faith and walked away — until the evidence walked after him.' That can be read as having left the faith and returned. The confirmed fact is that you. The replacement removes the ambiguity; if there is a truer sentence only you can write, it belongs here.
 6. The home page needs one detail only you can supply to stop sounding like a site description: what a real question across your desk sounded like. /about already has it in general form ('something I had to figure out for an actual person sitting across from me'). We have not invented one.
 7. /speaking offers 'Writing and ghostwriting' on the same site whose Books page says 'Every word mine.' A careful reader may notice. Keep, reword, or drop?
 8. You said no membership fee. Nothing in this library asks for one, but the three books are sold at $8.99 and /books says so plainly. Confirm that book sales stay.
@@ -701,8 +701,8 @@ Each quote was checked to exist verbatim in the named file. Where the same sente
   **Severity:** must.  
   **Quote:** `He does not flinch and he does not flatter. Every objection gets its strongest form before it gets an answer. The atheists are quoted at their most formidable, not their most convenient. This is apologetics written from inside the doubt, by a man who once stood outside the faith and walked away — until the evidence walked after him.`  
   **Tell:** symmetrical pair, rulebook leakage, antithesis, em-dash, chiasmus closer, biography beyond the confirmed facts  
-  **Why:** The most machine-sounding paragraph in the library. Four sentences, four devices: an alliterative balanced pair (flinch/flatter), the editorial steelman rule stated as a selling point, a 'most X, not most Y' antithesis, and a chiastic closer (walked away / walked after) hung on a dash. 'Stood outside the faith and walked away' also implies he once left the faith, which is not in the confirmed biography (he came to faith as an adult from atheism).  
-  **Replacement:** `Every objection is stated the way the people who hold it would state it, and the atheists are quoted at their strongest. The book was written by a man who was an atheist before he was a Christian and still remembers how the objections sound from that side.`
+  **Why:** The most machine-sounding paragraph in the library. Four sentences, four devices: an alliterative balanced pair (flinch/flatter), the editorial steelman rule stated as a selling point, a 'most X, not most Y' antithesis, and a chiastic closer (walked away / walked after) hung on a dash. 'Stood outside the faith and walked away' also implies he once left the faith, which is not in the confirmed biography (he ).
+  **Replacement:** `Every objection is stated the way the people who hold it would state it, and the atheists are quoted at their strongest.`
 
 - **File:** `/home/user/Livewell-/client/src/pages/Believe.tsx`  
   **Where:** BUY + BIO paragraph  
@@ -731,10 +731,10 @@ Each quote was checked to exist verbatim in the named file. Where the same sente
 - **File:** `/home/user/Livewell-/client/src/pages/Believe.tsx`  
   **Where:** PITCH hook  
   **Severity:** should. Needs James's nod.  
-  **Quote:** `He came to faith from atheism. He did not arrive by feeling his way there.`  
+  **Quote:** ` He did not arrive by feeling his way there.`  
   **Tell:** biography as credential; antithesis  
   **Why:** The biography is the headline, used as the reason to buy, and the second sentence is a negation set up only to be knocked down.  
-  **Replacement:** `James Bell came to faith from atheism, and he got there by argument more than by feeling.`
+  `
 
 - **File:** `/home/user/Livewell-/client/src/pages/Believe.tsx`  
   **Where:** PITCH closing line  

@@ -125,7 +125,6 @@ const webPageSchema = {
 export default function Deconstruction() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-
   return (
     <Layout>
       <SEOMeta
@@ -142,7 +141,7 @@ export default function Deconstruction() {
           Your questions are not the enemy of faith. They are the beginning of a faith worth having.
         </h1>
         <p style={{ fontFamily: "var(--U)", fontSize: "16px", color: "rgba(255,255,255,0.6)", marginTop: "32px", maxWidth: "560px", marginLeft: "auto", marginRight: "auto", lineHeight: 1.7 }}>
-          Written by a pastor who came to faith from atheism — and who believes the questions that scare the church are the same ones that make faith real.
+          Written by a pastor who believes the questions that scare the church are the same ones that make faith real.
         </p>
       </section>
 

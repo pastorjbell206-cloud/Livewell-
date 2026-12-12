@@ -10,7 +10,7 @@
 
 ## Platform & Founder
 
-**LiveWell by James Bell** is the digital home of James Bell — Lead Pastor of First Baptist Church of Fenton (Michigan), founder of the Pastors Connection Network (PCN), author of 21 books. He came to faith from atheism. He was raised without a father. He has five sons. Those last two facts shape everything he writes.
+**LiveWell by James Bell** is the digital home of James Bell, a pastor, founder of the Pastors Connection Network (PCN), author of 21 books. He was raised without a father. He has five sons. Those two facts shape everything he writes.
 
 **Tagline:** Connecting the depth of theology to the weight of everyday life.
 
@@ -127,7 +127,7 @@ dies on the page — and rewrites it until it lands. Read them aloud.
 
 The test for any rewrite: if the flat version could have been written by any
 competent Christian blogger, and the rewrite could only have been written by a
-man who came to faith from atheism, was raised without a father, and is raising
+man who was raised without a father, and is raising
 five sons — keep the rewrite. If you cannot hear that difference, you have not
 finished.
 

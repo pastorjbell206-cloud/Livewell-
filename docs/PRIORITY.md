@@ -12,7 +12,7 @@ to stop a library of good ideas from becoming a backlog that never clears.
 
 ## BUILD THIS QUARTER — the three
 
-### 1. Finish *Born Again from Atheism* — essay first, then the manuscript
+### 1.
 **Value 10 · Fit 10 · Effort 5**
 
 The single point where every audit converges. The depth audit's #1 upside

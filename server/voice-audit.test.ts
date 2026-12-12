@@ -46,7 +46,7 @@ describe("voice-audit", () => {
 
   it("returns a clean result for on-voice prose", () => {
     const r = auditText(
-      "He came to faith from atheism. He was raised without a father. " +
+      "He was raised without a father. " +
         "The cross does not explain the silence. It enters it."
     );
     expect(r.forbidden).toBe(0);

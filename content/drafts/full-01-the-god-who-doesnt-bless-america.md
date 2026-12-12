@@ -42,7 +42,7 @@ When white evangelicalism in America calls itself persecuted, it does not lie de
 
 ## I sang the songs
 
-I came to faith from atheism at twenty-four. The faith I came to was real. The America I came to celebrate alongside it was not — or it was real, but it was not Christian, and I had not yet learned to tell the difference.
+ The faith I came to was real. The America I came to celebrate alongside it was not — or it was real, but it was not Christian, and I had not yet learned to tell the difference.
 
 I sang the songs. I prayed the prayers at high-school football games. I voted the line. I told the lie, and I told it from a pulpit, more recently than I want to admit. My grandfather's generation did not have the tools to see this clearly; mine does, and ran the bit anyway. The first essay in this series is the essay I would write to my younger self, if my younger self would have heard it. He would not have heard it. He had to find this out by being wrong for a long time.
 

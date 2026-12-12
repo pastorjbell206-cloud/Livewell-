@@ -24,7 +24,7 @@ const WHILE_OFF_SHELF = [
 const CLAIMS = [
   {
     head: "A father, not an expert.",
-    body: "These essays were written by a man raising five sons, not a specialist writing down at you. Confession comes before counsel. Every page carries the fear it is trying to speak to.",
+    body: "These essays were not written by a specialist writing down at you. Confession comes before counsel. Every page carries the fear it is trying to speak to.",
   },
   {
     head: "No formulas, no guarantees.",
@@ -120,7 +120,7 @@ export default function ParentingStruggles() {
           <p style={{ fontFamily: "var(--U)", fontSize: "11px", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--mustard-text)", marginBottom: "24px" }}>RECOMMENDED READING</p>
           <h2 style={{ fontFamily: "var(--F)", fontSize: "clamp(24px,3vw,36px)", fontWeight: 400, color: "var(--ink)", marginBottom: "16px" }}>The First Flock</h2>
           <p style={{ fontFamily: "var(--U)", fontSize: "16px", color: "var(--ink-muted, #5A5448)", lineHeight: 1.7, marginBottom: "32px", maxWidth: "52ch", marginLeft: "auto", marginRight: "auto" }}>
-            Written by a father of five sons. A book about what it means to pastor the people under your own roof before you lead anyone else.
+            A book about what it means to pastor the people under your own roof before you lead anyone else.
           </p>
           <Link href="/books" style={{ textDecoration: "none" }}>
             <button style={{ background: "var(--mustard)", color: "var(--ink)", border: "none", padding: "12px 28px", fontSize: "14px", fontWeight: 600, fontFamily: "var(--U)", borderRadius: "3px", cursor: "pointer" }}>Browse Books</button>

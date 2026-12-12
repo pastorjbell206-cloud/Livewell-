@@ -181,7 +181,7 @@ const items = [
     title: "The Inheritance You Choose",
     pillar: "Integrated Life",
     subPathway: "Marriage & Family",
-    excerpt: "I was raised without a father and given five sons. Everything I believe about covenant, I learned in the gap between those two facts.",
+    excerpt: "The culture has a word for what a father is meant to leave behind, inheritance, and it means money. The Bible uses the same word for something far heavier.",
     readTime: "5 min read",
     body: marriageFamily,
   },
