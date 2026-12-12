@@ -22,6 +22,7 @@ import { ESSAY_OVERRIDES } from "../client/src/lib/essayOverrides.generated.js";
 // The newest Substack titles (substack.latest): titles, dates and links only,
 // [] on any failure. Pure and dependency-free; the dev router uses the same file.
 import { createSubstackCache } from "../shared/substackLatest.js";
+import { correctGalatiansQuote } from "../shared/galatiansQuote.js";
 // Gifts (/support): the amounts, the one check and the Stripe request, shared
 // with the dev router (server/giving-router.ts); and the page's own switch.
 import { GIVING_CLOSED_MESSAGE, checkGift, giftCheckoutParams } from "../shared/giving.js";
@@ -1383,9 +1384,10 @@ async function trpcGetPost(id: number | string): Promise<any | null> {
           // this slug is DB-owned) — otherwise the static copy resurfaces and
           // the admin takedown is defeated.
           if (!r.published) return { __takenDown: true };
+          const body = correctGalatiansQuote(r.slug, r.body || null) ?? null;
           return {
             id: r.id, slug: r.slug, title: r.title, excerpt: r.excerpt || "",
-            body: r.body || null, content: r.body || null,
+            body, content: body,
             pillar: r.pillar || "Theological Depth", readTime: r.readTime || "5 min",
             readingTimeMinutes:
               r.readingTimeMinutes ||
