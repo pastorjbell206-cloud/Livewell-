@@ -5,23 +5,23 @@ import { CirclePlay } from "lucide-react";
 const episodes: Record<string, [string, string]> = {
   "if-god-is-good-why-suffering": [
     "01",
-    "Why does God allow suffering?"
+    "Why would a good God allow this?"
   ],
   "does-god-actually-exist": [
     "02",
-    "Who created God?"
+    "Who made God?"
   ],
   "was-jesus-just-a-good-teacher": [
     "03",
-    "Is Jesus God?"
+    "If Jesus is God, who hears him pray?"
   ],
   "why-would-anyone-trust-the-bible": [
     "04",
-    "Can you trust the Bible?"
+    "Can I trust a Bible with footnotes?"
   ],
   "did-the-resurrection-actually-happen": [
     "05",
-    "Did Jesus rise from the dead?"
+    "Did the resurrection story grow over time?"
   ],
   "can-you-be-good-without-god": [
     "06",
@@ -37,7 +37,7 @@ const episodes: Record<string, [string, string]> = {
   ],
   "do-i-have-to-choose-between-faith-and-science": [
     "09",
-    "Does science leave room for God?"
+    "Has science explained God away?"
   ],
   "done-with-church-but-not-jesus": [
     "10",
@@ -76,7 +76,7 @@ export default function ApologeticsLink({ answer }: { answer?: string }) {
         style={{ display: "inline-flex", alignItems: "center", gap: ".55rem", fontFamily: "var(--B, sans-serif)", fontSize: "1rem", lineHeight: 1.45, fontWeight: 600, color: "inherit", textDecoration: "underline", textUnderlineOffset: "4px" }}
       >
         <CirclePlay size={22} strokeWidth={1.65} style={{ flexShrink: 0 }} aria-hidden="true" />
-        {film ? "Watch the film · " + film[1] : "Watch all 15 illustrated films on hard questions about Christianity"}
+        {film ? "Watch the film · " + film[1] : "Watch Everyday Faith · 15 illustrated films about Christianity"}
       </a>
     </div>
   );
