@@ -169,7 +169,7 @@ describe("Home's sections", () => {
     expect(sections[0].classList.contains("home-hero")).toBe(true);
     const signup = screen.getByRole("region", { name: "New essays, sent to you." });
     expect(sections[1]).toBe(signup);
-    const books = screen.getByRole("region", { name: "Books by James Bell" });
+    const books = screen.getByRole("region", { name: "Books by James C. Bell" });
     expect(sections[2]).toBe(books);
     expect(sections[3]).toBe(screen.getByRole("region", { name: "Press play on the whole story." }));
     expect(signup.querySelector(".home-hero")).toBeNull();
@@ -191,14 +191,14 @@ describe("Home's sections", () => {
     expect(covers.map((a) => a.getAttribute("href"))).toEqual([
       "/books/blind-spots",
       "/books/a-higher-allegiance",
-      "/books/believe",
+      "/books/why-believe",
     ]);
-    expect(covers.map((a) => a.textContent)).toEqual(["Blind Spots", "A Higher Allegiance", "Believe"]);
+    expect(covers.map((a) => a.textContent)).toEqual(["Blind Spots", "A Higher Allegiance", "Why Believe?"]);
     for (const img of covers.map((a) => a.querySelector("img")!)) {
-      expect(img.getAttribute("alt")).toBe("");
+      expect(img.getAttribute("alt")).toMatch(/^Cover of /);
       expect(img.getAttribute("loading")).toBe("lazy");
       expect(img.getAttribute("width")).toBe("400");
-      expect(img.getAttribute("height")).toBe("600");
+      expect(img.getAttribute("height")).toBe("640");
     }
     expect(within(books).getByRole("link", { name: "Read Blind Spots" }).getAttribute("href")).toBe("/books/blind-spots");
     expect(within(books).getByRole("link", { name: "All books" }).getAttribute("href")).toBe("/books");

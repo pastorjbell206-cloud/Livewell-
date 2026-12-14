@@ -108,7 +108,7 @@ const KIND_ICON: Record<string, LucideIcon> = {
 };
 
 /** The bookshelf, shelf by shelf; the church leaders' booklets go last. */
-const EBOOK_SHELVES = SHELF_GROUPS.map((g) => ({ id: `ebooks-${g.id}`, label: g.label, line: g.line, books: SHELF_ITEMS.filter((b) => b.group === g.id) }));
+const EBOOK_SHELVES = SHELF_GROUPS.map((g) => ({ id: `ebooks-${g.id}`, label: g.label, line: g.line, books: SHELF_ITEMS.filter((b) => b.group === g.id) })).filter((g) => g.books.length > 0);
 const EBOOK_COUNT = SHELF_ITEMS.length;
 /** The first shelf stands at the top of the page (and in the prerendered HTML); the others follow the finder. */
 const [FIRST_SHELF, ...MORE_SHELVES] = EBOOK_SHELVES;

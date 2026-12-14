@@ -314,9 +314,9 @@ export const DOORS: Door[] = [
       {
         id: "about.books", name: "Books", line: "The books James wrote.", href: "/books", icon: "Library", count: { n: 3, of: "books" },
         inside: [
-          { id: "book.when-god-bless-america", name: "A Higher Allegiance", line: "A book by James Bell.", href: "/books/a-higher-allegiance", icon: "Library" },
-          { id: "book.blind-spots", name: "Blind Spots", line: "A book by James Bell.", href: "/books/blind-spots", icon: "Library" },
-          { id: "book.believe", name: "Believe", line: "A book by James Bell.", href: "/books/believe", icon: "Library" },
+          { id: "book.when-god-bless-america", name: "A Higher Allegiance", line: "A book by James C. Bell.", href: "/books/a-higher-allegiance", icon: "Library" },
+          { id: "book.blind-spots", name: "Blind Spots", line: "A book by James C. Bell.", href: "/books/blind-spots", icon: "Library" },
+          { id: "book.believe", name: "Why Believe?", line: "A book by James C. Bell.", href: "/books/why-believe", icon: "Library" },
         ],
       },
       { id: "about.speaking", name: "Speaking", line: "Ask James to speak or preach.", href: "/speaking", icon: "Mic" },

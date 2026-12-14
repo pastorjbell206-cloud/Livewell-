@@ -335,7 +335,9 @@ const ToDownloadsRedirect = redirectTo("/downloads");
 // RENAMED-BOOKS:CONSTS:START (written by scripts/sync-book-names.mjs from client/src/data/book-names.json)
 const RenamedBook0Redirect = redirectTo("/books/a-higher-allegiance");
 const RenamedBook1Redirect = redirectTo("/books/blind-spots");
+const RenamedBook2Redirect = redirectTo("/books/why-believe");
 // RENAMED-BOOKS:CONSTS:END
+const ToWhyBelieveRedirect = redirectTo("/books/why-believe");
 const ToSpeakingRedirect = redirectTo("/speaking");
 const ToLamentRedirect = redirectTo("/studyguides/lament");
 // The no-decision cleanup (U06, 2026-10-26): the pre-elevation family and
@@ -582,14 +584,14 @@ function Router() {
         <Route path="/downloads/thanks" component={DownloadThanks} />
         <Route path="/downloads" component={Downloads} />
         <Route path="/books" component={Books} />
-        <Route path="/books/when-god-bless-america/thank-you" component={ToDownloadsRedirect} />
+        <Route path="/books/when-god-bless-america/thank-you" component={RenamedBook0Redirect} />
         <Route path="/books/a-higher-allegiance" component={WhenGodBlessAmerica} />
-        <Route path="/books/believe/thank-you" component={ToDownloadsRedirect} />
-        <Route path="/books/believe" component={Believe} />
+        <Route path="/books/believe/thank-you" component={ToWhyBelieveRedirect} />
+        <Route path="/books/why-believe" component={Believe} />
         <Route path="/books/deconstruction-of-faith/thank-you" component={ToDownloadsRedirect} />
         <Route path="/books/deconstruction-of-faith" component={DeconstructionOfFaith} />
         <Route path="/books/raising-believers/thank-you" component={ToDownloadsRedirect} />
-        <Route path="/books/the-monster-in-the-mirror/thank-you" component={ToDownloadsRedirect} />
+        <Route path="/books/the-monster-in-the-mirror/thank-you" component={RenamedBook1Redirect} />
         <Route path="/books/blind-spots" component={BlindSpots} />
         <Route path="/books/the-reliability-of-scripture/thank-you" component={ToDownloadsRedirect} />
         <Route path="/books/the-reliability-of-scripture" component={TheReliabilityOfScripture} />
@@ -602,6 +604,7 @@ function Router() {
         {/* RENAMED-BOOKS:ROUTES:START (written by scripts/sync-book-names.mjs) */}
         <Route path="/books/when-god-bless-america" component={RenamedBook0Redirect} />
         <Route path="/books/the-monster-in-the-mirror" component={RenamedBook1Redirect} />
+        <Route path="/books/believe" component={RenamedBook2Redirect} />
         {/* RENAMED-BOOKS:ROUTES:END */}
         <Route path="/books/:slug" component={BookDetail} />
         {/* Old thank-you pages. The twenty-three held ebooks keep their paid download for past buyers. */}

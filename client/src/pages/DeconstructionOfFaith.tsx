@@ -140,7 +140,7 @@ export default function DeconstructionOfFaith() {
       <BookNextSteps
         slug="deconstruction-of-faith"
         related={[
-          { href: "/books/believe", title: "Believe: The Rational Case for Christian Faith" },
+          { href: "/books/why-believe", title: "Why Believe?" },
           { href: "/books/the-reliability-of-scripture", title: "The Reliability of Scripture" },
         ]}
       />

@@ -1,0 +1,146 @@
+/**
+ * The three LiveWell Press books: coming soon, no price, retired titles
+ * only in the redirects.
+ */
+import type { ReactElement } from "react";
+import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { screen, within } from "@testing-library/react";
+import { renderWithProviders } from "@/test/harness";
+import { PRESS_BOOKS, pressBookSchema, pressListingLive } from "@/lib/pressBooks";
+import BlindSpots from "@/pages/BlindSpots";
+import Believe from "@/pages/Believe";
+import WhenGodBlessAmerica from "@/pages/WhenGodBlessAmerica";
+import Books from "@/pages/Books";
+
+const ROOT = path.resolve(__dirname, "../../..");
+const RULES: { source: string; destination: string; permanent?: boolean }[] = JSON.parse(
+  fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"),
+).redirects;
+
+const REDIRECTS: [string, string][] = [
+  ["/books/the-monster-in-the-mirror", "/books/blind-spots"],
+  ["/books/when-god-bless-america", "/books/a-higher-allegiance"],
+  ["/books/believe", "/books/why-believe"],
+  ["/books/the-monster-in-the-mirror/thank-you", "/books/blind-spots"],
+  ["/books/when-god-bless-america/thank-you", "/books/a-higher-allegiance"],
+  ["/books/believe/thank-you", "/books/why-believe"],
+  ["/writing/the-monster-in-the-mirror", "/books/blind-spots"],
+];
+
+describe("LiveWell Press listings", () => {
+  it.each(Object.values(PRESS_BOOKS))("$title is coming soon, with no price and no listing facts", (book) => {
+    expect(book.status).toBe("coming-soon");
+    expect(pressListingLive(book)).toBe(false);
+    expect(book.amazonUrl).toBeNull();
+    expect(book.prices).toEqual({ kindle: null, paperback: null });
+    expect(book.isbn).toBeNull();
+    expect(book.pageCount).toBeNull();
+    expect(book.releaseDate).toBeNull();
+    expect(book.alt).toBe(`Cover of ${book.fullTitle}, by James C. Bell`);
+    const schema = pressBookSchema(book);
+    const json = JSON.stringify(schema);
+    expect(schema.name).toBe(book.fullTitle);
+    expect(schema.isbn).toBeUndefined();
+    expect(schema.numberOfPages).toBeUndefined();
+    expect(schema.datePublished).toBeUndefined();
+    expect(schema.offers).toBeUndefined();
+    expect(schema.aggregateRating).toBeUndefined();
+    expect(json).not.toMatch(/AMAZON_URL|\[ISBN|\[PAGE|\[RELEASE|TBD/);
+    expect(json).not.toMatch(/Susanna|five sons|wife|raised without|Gather|Saturate|church plant/i);
+    expect(json).not.toMatch(/\[[A-Z]/);
+    expect((schema.author as { name: string }).name).toBe("James C. Bell");
+    expect((schema.publisher as { name: string }).name).toBe("LiveWell Press");
+  });
+
+  it.each(REDIRECTS)("%s is a permanent redirect to %s", (source, destination) => {
+    const rules = RULES.filter((r) => r.source === source);
+    expect(rules).toHaveLength(1);
+    expect(rules[0].destination).toBe(destination);
+    expect(rules[0].permanent).toBe(true);
+    expect(RULES.some((r) => r.source === destination)).toBe(false);
+  });
+});
+
+const BANNED = [
+  "The Monster in the Mirror",
+  "When God Bless America",
+  "The Rational Case for Christian Faith",
+  "Reclaiming Jesus from American Politics",
+  "First Baptist",
+  "Fenton",
+  "Gather",
+  "Saturate",
+  "church plant",
+  "Susanna",
+  "five sons",
+  "his wife",
+  "raised without",
+  "Ends Initiative",
+  "Available now",
+  "Download free",
+  "$8.99",
+  "8.99",
+];
+
+function rendered(node: ReactElement) {
+  renderWithProviders(node);
+  return document.body.textContent ?? "";
+}
+
+describe("the book pages", () => {
+  it("Blind Spots shows the new title, one email field, and none of the retired lines", () => {
+    const text = rendered(<BlindSpots />);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Blind Spots");
+    expect(text).toContain("How Christians Misread the Bible and How to See Clearly");
+    expect(text).toContain("Coming soon");
+    expect(text).toContain("James C. Bell is a pastor and author who writes about how Christians read the Bible and live faithfully in their culture.");
+    expect(text).toContain("LiveWell Press");
+    const chrome = document.querySelector("footer, [role='contentinfo']");
+    const emails = Array.from(document.querySelectorAll('input[type="email"]')).filter((el) => !chrome?.contains(el));
+    expect(emails).toHaveLength(1);
+    expect(document.querySelector("form.ss-form")?.getAttribute("action")).toMatch(/substack\.com/);
+    expect(screen.queryAllByRole("link", { name: /Available on Amazon/i })).toHaveLength(0);
+    expect(document.querySelector('a[href$=".pdf"], a[href$=".epub"]')).toBeNull();
+    for (const banned of [...BANNED, "atheis", "—", "–"]) expect(text.toLowerCase()).not.toContain(banned.toLowerCase());
+  });
+
+  it("Why Believe? keeps the questions and drops the old title", () => {
+    const text = rendered(<Believe />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Why Believe?");
+    expect(text).toContain("Honest Answers to the Hard Questions About God");
+    expect(text).toContain("Coming soon");
+    expect(text).not.toMatch(/from atheism|once an atheist|was an atheist|former atheist/i);
+    const chrome = document.querySelector("footer, [role='contentinfo']");
+    const emails = Array.from(document.querySelectorAll('input[type="email"]')).filter((el) => !chrome?.contains(el));
+    expect(emails).toHaveLength(1);
+    for (const banned of BANNED) expect(text).not.toContain(banned);
+  });
+
+  it("A Higher Allegiance uses the new subtitle", () => {
+    const text = rendered(<WhenGodBlessAmerica />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("A Higher Allegiance");
+    expect(text).toContain("Reclaiming Jesus from Political Idolatry");
+    expect(text).toContain("Coming soon");
+    expect(text).not.toMatch(/from atheism|once an atheist|was an atheist/i);
+    const chrome = document.querySelector("footer, [role='contentinfo']");
+    const emails = Array.from(document.querySelectorAll('input[type="email"]')).filter((el) => !chrome?.contains(el));
+    expect(emails).toHaveLength(1);
+    for (const banned of BANNED) expect(text).not.toContain(banned);
+  });
+
+  it("the shelf names the three books and shows no price or download", () => {
+    renderWithProviders(<Books />);
+    const shelf = screen.getByRole("region", { name: "The books" });
+    const hrefs = (name: RegExp) => within(shelf).getAllByRole("link", { name }).map((a) => a.getAttribute("href"));
+    expect(hrefs(/Blind Spots/)).toContain("/books/blind-spots");
+    expect(hrefs(/Why Believe\?/)).toContain("/books/why-believe");
+    expect(hrefs(/A Higher Allegiance/)).toContain("/books/a-higher-allegiance");
+    const text = shelf.textContent ?? "";
+    expect(text).toContain("Coming soon");
+    for (const banned of BANNED) expect(text).not.toContain(banned);
+    expect(shelf.querySelector('a[href$=".pdf"], a[href$=".epub"]')).toBeNull();
+  });
+});

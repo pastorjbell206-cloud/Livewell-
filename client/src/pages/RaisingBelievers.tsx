@@ -125,7 +125,7 @@ export default function RaisingBelievers() {
       <BookNextSteps
         slug="raising-believers"
         related={[
-          { href: "/books/believe", title: "Believe: The Rational Case for Christian Faith" },
+          { href: "/books/why-believe", title: "Why Believe?" },
           { href: "/books/deconstruction-of-faith", title: "The Deconstruction of Faith" },
           { href: "/consider-the-birds", title: "Consider the Birds" },
         ]}

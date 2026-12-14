@@ -324,7 +324,11 @@ if (CHECK) {
       bytes += buf.length;
     }
   }
-  for (const file of fs.readdirSync(OUT)) if (!keep.has(file)) fs.unlinkSync(path.join(OUT, file));
+  for (const file of fs.readdirSync(OUT)) {
+    const abs = path.join(OUT, file);
+    if (fs.statSync(abs).isDirectory()) continue;
+    if (!keep.has(file)) fs.unlinkSync(abs);
+  }
   fs.writeFileSync(MANIFEST, `${JSON.stringify({ _about: "Written by scripts/build-covers.mjs: the fingerprint of each cover's drawing. `--check` compares these with what the data draws today.", covers: fingerprints }, null, 2)}\n`);
   console.log(`[covers] wrote ${keep.size} files (${(bytes / 1024).toFixed(0)} KB) to client/public/covers/`);
 }
