@@ -1594,6 +1594,90 @@ function familyDevotionLinks() {
   return (index?.devotions ?? []).map((d) => ({ title: d.title, href: `/family/devotions/${d.id}`, blurb: d.description || "" }));
 }
 
+// Hubs that don't render an article still need a useful first reading
+// before the interactive view loads. Nested lists keep their own h2.
+const HUB_OPENINGS = new Map(Object.entries({
+  "/study/bible/guides/whole-story-2027": [
+    "Read the Bible in a year: the 2027 plan",
+    "Every chapter of the Bible in a year, in the order the story happened. Ten to fifteen minutes a day."
+  ],
+  "/resources/hard-issues-series": [
+    "Booklets for elders and church leaders",
+    "Short booklets for elders and church leaders on what elders are for, choosing elders and deacons, church government, and bringing a major change to a church. PDF and EPUB."
+  ],
+  "/studyguides": [
+    "Small group study guides",
+    "Bible studies for a group, a class, or on your own."
+  ],
+  "/tracks": [
+    "Tracks",
+    "A track is a few short sessions, in order. Each one opens something on this site, then asks one thing of you."
+  ],
+  "/study/plans": [
+    "Bible reading plans",
+    "Pick one by how long you have and who is reading."
+  ],
+  "/theology/reading-the-bible": [
+    "How culture reads the Bible",
+    "Every reader of the Bible reads from somewhere."
+  ],
+  "/theology/passage": [
+    "Read any Bible verse in context",
+    "A verse pulled out of its context can be made to say almost anything."
+  ],
+  "/nation/scorecard": [
+    "How close is each party to the Bible?",
+    "No party is the kingdom of God."
+  ],
+  "/nation/policy": [
+    "What would a biblical government look like?",
+    "The laws God gave ancient Israel were civil laws for a particular covenant people in a particular land under a particular arrangement that no longer exists."
+  ],
+  "/start": [
+    "Start where you are",
+    "Know what you believe. Understand why. Learn to live it well."
+  ],
+  "/theology/questions": [
+    "More questions, answered short",
+    "The questions you actually came with."
+  ],
+  "/topics": [
+    "Hard questions",
+    "Ask in your own words. Get a straight answer."
+  ],
+  "/family/tonight": [
+    "Tonight's Family Devotion",
+    "Tonight's family devotion: a passage to read, one idea to talk about, questions for the table, and a prayer, in about ten minutes."
+  ],
+  "/family/devotions": [
+    "A devotion a week, together.",
+    "Seventy-two weekly devotions, more than a year of them, plus daily readings for Thanksgiving week, Advent, and Holy Week."
+  ],
+  "/family": [
+    "Faith at the family table",
+    "A devotion for tonight, a question to learn, a passage to read together."
+  ],
+  "/resources/creeds": [
+    "The creeds and confessions of the church",
+    "The full texts, with plain notes on the words that mattered most."
+  ],
+  "/resources/context": [
+    "The world the Bible was written in",
+    "The Bible was not written in English, in America, or in this century."
+  ],
+  "/writing": [
+    "Essays",
+    "Longer essays, grouped by subject. Start with the one below, or go to the subject you came for."
+  ]
+}));
+function hubOpeningHtml(path) {
+  const list = hubListingHtml(path);
+  const opening = HUB_OPENINGS.get(path);
+  if (!opening) return list;
+  const [title, line] = opening;
+  return `<h1>${escapeHtml(title)}</h1><p>${escapeHtml(line)}</p>${list}`;
+}
+
 function hubListingHtml(routePath) {
   const cfg = HUB_LISTINGS[routePath];
   if (!cfg) return "";
@@ -1666,7 +1750,9 @@ function buildHead({ title, description: rawDescription, url, image, type, publi
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
     `<meta property="og:image" content="${escapeHtml(image || OG_DEFAULT)}" />`,
     `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:height" content="${(image || OG_DEFAULT).includes("/covers/") ? 1800 : 630}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(title)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(title)}" />`,
     `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
@@ -1827,8 +1913,8 @@ function homeFilmHtml(esc) {
   const words = (intro.lines || []).map((l) => `<li>${esc(l)}</li>`).join("");
   return `
           <div class="home-film" data-home-intro>
-            <div class="home-film__frame"><button type="button" class="home-film__play" aria-label="${esc(`Play the film: ${intro.title} (${label})`)}"><span class="home-film__card" aria-hidden="true"><span class="home-film__kicker">Start here</span><span class="home-film__title">${esc(intro.title)}</span><span class="home-film__sub">The whole site in two minutes</span><span class="home-film__pill"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>Play the welcome</span></span></button></div>
-            <div class="home-film__under"><p class="home-film__note">${esc(note)}</p><button type="button" class="home-film__cc" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2" ry="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg>Captions<span class="home-film__cc-state" aria-hidden="true">Off</span></button><details class="home-film__words"><summary>Read transcript</summary><ol>${words}</ol></details></div>
+            <div class="home-film__frame"><a href="${esc(intro.video)}" class="home-film__play" aria-label="${esc(`Play the film: ${intro.title} (${label})`)}"><span class="home-film__card" aria-hidden="true"><span class="home-film__kicker">Start here</span><span class="home-film__title">${esc(intro.title)}</span><span class="home-film__sub">The whole site in two minutes</span><span class="home-film__pill"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>Play the welcome</span></span></a></div>
+            <div class="home-film__under"><p class="home-film__note">${esc(note)}</p><button type="button" class="home-film__cc" aria-pressed="false" onclick="var on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',String(on));this.lastElementChild.textContent=on?'On':'Off';try{localStorage.setItem('livewell-captions-v1',String(on))}catch(e){}"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2" ry="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg>Captions<span class="home-film__cc-state" aria-hidden="true">Off</span></button><details class="home-film__words"><summary>Read transcript</summary><ol>${words}</ol></details></div>
           </div>`;
 }
 
@@ -2337,7 +2423,7 @@ async function main() {
       // (SKEPTIC_TRACK_LIVE in client/src/lib/skepticTrack.ts), as its page does.
       noindex: (page.path === "/skeptic-track" && !skepticTrackLive()) || (page.path === SUPPORT_HEAD.path && supportNoindex()),
     });
-    writeRoute(template, page, own?.headExtra ? `${head}\n    ${own.headExtra}` : head, own?.html || hubListingHtml(page.path));
+    writeRoute(template, page, own?.headExtra ? `${head}\n    ${own.headExtra}` : head, own?.html || hubOpeningHtml(page.path));
     wrote++;
   }
 
@@ -2978,7 +3064,7 @@ async function main() {
       noindex: pageNoindex,
       schemas: own?.schemas ?? [],
     });
-    writeRoute(template, { path: routePath }, own?.headExtra ? `${head}\n    ${own.headExtra}` : head, own?.html || hubListingHtml(routePath));
+    writeRoute(template, { path: routePath }, own?.headExtra ? `${head}\n    ${own.headExtra}` : head, own?.html || hubOpeningHtml(routePath));
     written.add(routePath);
     extracted++;
     wrote++;

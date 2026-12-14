@@ -278,7 +278,7 @@ export default function StartHereQuiz() {
       <a href="#main" className="skip-link">Skip to content</a>
       <MinimalNav />
 
-      <main id="main" style={{ flex: 1, padding: "40px 20px", maxWidth: "900px", margin: "0 auto", width: "100%" }}>
+      <main id="main" tabIndex={-1} className="lw-main" style={{ flex: 1, padding: "40px 20px", maxWidth: "900px", margin: "0 auto", width: "100%" }}>
         {!isComplete ? (
           <>
             {/* QUICK PATHS — for the visitor who already knows what they need

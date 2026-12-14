@@ -295,7 +295,7 @@ html.dark{
 .crisis-tap::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:max(100%,44px);transform:translateX(-50%)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 html{scroll-behavior:smooth}
-body{background:var(--bone);color:var(--ink);font-family:var(--B);font-size:1rem;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bone);color:var(--ink);font-family:var(--B);font-size:1rem;line-height:1.7;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--mustard);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:0.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
 a{color:inherit;text-decoration:none}

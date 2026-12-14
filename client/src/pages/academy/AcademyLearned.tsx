@@ -117,10 +117,10 @@ export default function AcademyLearned() {
               <>
                 <p className="ac-tally">
                   <span>
-                    <strong>{sessionsDone}</strong> sessions done
+                    <strong>{sessionsDone}</strong> {sessionsDone === 1 ? "session" : "sessions"} done
                   </span>
                   <span>
-                    <strong>{begun.length}</strong> tracks begun
+                    <strong>{begun.length}</strong> {begun.length === 1 ? "track" : "tracks"} begun
                   </span>
                   <span>
                     <strong>
@@ -128,7 +128,7 @@ export default function AcademyLearned() {
                         programCerts.length +
                         (graduated ? 1 : 0)}
                     </strong>{" "}
-                    certificates
+                    {trackCerts.length + programCerts.length + Number(graduated) === 1 ? "certificate" : "certificates"}
                   </span>
                 </p>
 

@@ -1,0 +1,69 @@
+/* The question is the reading surface. Keep the options aligned to it. */
+.belief-quiz {
+  padding: clamp(1.5rem, 4vw, 3.5rem) max(1rem, 4vw) 4rem;
+  overflow-wrap: anywhere;
+}
+.belief-quiz__step {
+  margin-bottom: clamp(1.25rem, 4vw, 2rem);
+  font: 600 0.9375rem/1.5 var(--U);
+}
+.belief-quiz__step > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+.belief-quiz__step > div span:last-child { color: var(--mustard-text) }
+.belief-quiz progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 5px;
+  border: 0;
+  margin-top: 0.625rem;
+  accent-color: var(--mustard-text);
+  background: var(--line);
+}
+.belief-quiz progress::-webkit-progress-bar { background: var(--line) }
+.belief-quiz progress::-webkit-progress-value { background: var(--mustard-text) }
+.belief-quiz progress::-moz-progress-bar { background: var(--mustard-text) }
+#belief-question {
+  scroll-margin-top: 6rem;
+  font: 600 clamp(1.625rem, 1.3rem + 1vw, 2.125rem)/1.2 var(--F);
+  margin: 0 0 1.25rem;
+}
+.belief-quiz__choice {
+  width: 100%;
+  text-align: left;
+  padding: 0.875rem clamp(0.75rem, 2vw, 1.25rem);
+  font: 500 1rem/1.5 var(--U);
+  color: var(--ink);
+  border: 1px solid var(--ink-muted);
+  border-radius: 4px;
+  background: var(--card);
+  cursor: pointer;
+  transition: background-color 160ms, border-color 160ms;
+}
+.belief-quiz__choice > span {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2em minmax(0,1fr);
+  gap: 0.75em;
+}
+.belief-quiz__choice > span > span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--paper2);
+  border-radius: 50%;
+  font-size: 0.9375em;
+  font-weight: 600;
+}
+.belief-quiz__choice:is(:focus-visible, [aria-pressed="true"]) { border-color: var(--mustard-text); background: var(--bone-warm) }
+.belief-quiz__choice[aria-pressed="true"] > span > span { background: var(--ink); color: var(--bone) }
+@media (hover:hover) {
+  .belief-quiz__choice:hover { background: var(--bone-warm); border-color: var(--ink) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .belief-quiz__choice { transition: none }
+}

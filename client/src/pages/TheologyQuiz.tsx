@@ -1,9 +1,10 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { trpc } from "@/lib/trpc";
 import { Link } from "wouter";
 import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import LoadFailed from "@/components/LoadFailed";
+import "./belief-quiz.css";
 import MinimalNav from "@/components/MinimalNav";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/site";
@@ -90,13 +91,14 @@ export default function TheologyQuiz() {
   if (isLoading || (questionsQuery.isError && questionsQuery.isFetching)) {
     return (
       <>
-        <MinimalNav />
-        <div style={{ minHeight: "60vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--paper)" }}>
+        <a href="#main" className="skip-link">Skip to content</a>
+      <MinimalNav />
+        <main id="main" tabIndex={-1} style={{ minHeight: "60vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--paper)" }}>
           <div style={{ textAlign: "center" }}>
             <div style={{ width: "40px", height: "40px", border: "3px solid var(--bone-muted)", borderTop: "3px solid var(--mustard)", borderRadius: "50%", animation: "spin 1s linear infinite", margin: "0 auto 16px" }} />
             <p style={{ color: "var(--ink3)", fontFamily: "var(--F)" }} role="status">Loading your quiz…</p>
           </div>
-        </div>
+        </main>
         <Footer />
       </>
     );
@@ -106,10 +108,11 @@ export default function TheologyQuiz() {
   if (questionsQuery.isError || questions.length === 0) {
     return (
       <>
-        <MinimalNav />
-        <div style={{ minHeight: "60vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--paper)" }}>
+        <a href="#main" className="skip-link">Skip to content</a>
+      <MinimalNav />
+        <main id="main" tabIndex={-1} style={{ minHeight: "60vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--paper)" }}>
           <LoadFailed what="The quiz" onRetry={() => questionsQuery.refetch()} backHref="/tools" backLabel="Back to the tools" />
-        </div>
+        </main>
         <Footer />
       </>
     );
@@ -126,7 +129,14 @@ function TheologyQuizBody({ questions }: { questions: QuizQuestionView[] }) {
   const [currentQuestion, setCurrentQuestion] = useState(restored.step);
   const [answers, setAnswers] = useState<number[]>(restored.answers);
   const [showResults, setShowResults] = useState(restored.showResults);
-  const [hoveredOption, setHoveredOption] = useState<number | null>(null);
+  const prompt = useRef<HTMLHeadingElement>(null);
+  const advanced = useRef(false);
+  useEffect(() => {
+    if (!advanced.current) return;
+    advanced.current = false;
+    prompt.current?.focus({ preventScroll: true });
+    prompt.current?.scrollIntoView({ block: "nearest" });
+  }, [currentQuestion, showResults]);
 
   const recommendationsQuery = trpc.quiz.getRecommendations.useQuery(
     { answers },
@@ -162,6 +172,7 @@ function TheologyQuizBody({ questions }: { questions: QuizQuestionView[] }) {
   }, [answers, currentQuestion, showResults, questions]);
 
   const handleAnswer = (optionIndex: number) => {
+    advanced.current = true;
     const newAnswers = [...answers];
     newAnswers[currentQuestion] = optionIndex;
     setAnswers(newAnswers);
@@ -176,14 +187,14 @@ function TheologyQuizBody({ questions }: { questions: QuizQuestionView[] }) {
     setCurrentQuestion(0);
     setAnswers([]);
     setShowResults(false);
-    setHoveredOption(null);
+    advanced.current = true;
     removeStoredJSON(SESSION_KEY, window.sessionStorage);
   };
 
   const progress = useMemo(() => {
     if (questions.length === 0) return 0;
-    return Math.round(((currentQuestion + 1) / questions.length) * 100);
-  }, [currentQuestion, questions.length]);
+    return Math.round((answers.length / questions.length) * 100);
+  }, [answers.length, questions.length]);
 
   return (
     <>
@@ -191,36 +202,34 @@ function TheologyQuizBody({ questions }: { questions: QuizQuestionView[] }) {
         title="What Do You Believe? A 10-Question Quiz"
         description="A free quiz: ten questions about what you actually believe, about four minutes, and then the essays that meet you where your answers say you are."
         keywords="theology quiz, faith assessment, James Bell, theological position"
-        url={`${SITE_URL}/quiz`}
+        url={`${SITE_URL}/tools/theology-quiz`}
       />
+      <a href="#main" className="skip-link">Skip to content</a>
       <MinimalNav />
 
-      <main id="main">
-      <InnerHead path="/tools/theology-quiz" title="Where Do You Stand Theologically?" line="Answer plainly. At the end: the essays that meet you where your answers say you are." plate="compass">
-        <p className="pg-head__lede">Ten questions. About four minutes. No grade.</p>
+      <main id="main" className="lw-main" tabIndex={-1}>
+      <InnerHead path="/tools/theology-quiz" title="What do you believe?" line="Ten questions about your faith. Your answers will help you choose what to read next." plate="compass">
+        <p className="pg-head__lede">About four minutes. No grade.</p>
       </InnerHead>
 
       {/* Quiz Body */}
-      <section style={{ background: "var(--paper)", padding: "60px 20px", minHeight: "60vh" }}>
+      <section className="belief-quiz">
         <div style={{ maxWidth: "680px", margin: "0 auto" }}>
 
           {!showResults ? (
             <>
               {/* Progress */}
-              <div style={{ marginBottom: "40px" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
-                  <span style={{ fontSize: "13px", color: "var(--ink3)", fontWeight: "600" }}>Question {currentQuestion + 1} of {questions.length}</span>
-                  <span style={{ fontSize: "13px", color: "var(--gold)", fontWeight: "600" }}>{progress}% complete</span>
+              <div className="belief-quiz__step">
+                <div>
+                  <span>Question {currentQuestion + 1} of {questions.length}</span>
+                  <span>{progress}% complete</span>
                 </div>
-                <div style={{ width: "100%", height: "6px", background: "var(--line)", borderRadius: "3px", overflow: "hidden" }}>
-                  <div style={{ height: "100%", borderRadius: "3px", background: "var(--gold)", width: progress + "%", transition: "width 0.4s ease" }} />
-                </div>
+                <progress value={answers.length} max={questions.length} aria-label="Questions answered" />
               </div>
-
-              {/* Question Card */}
               {questions[currentQuestion] && (
-                <div style={{ background: "var(--card)", borderRadius: "8px", border: "1px solid var(--bone-muted)", padding: "40px", boxShadow: "0 4px 24px rgba(26,51,40,0.06)" }}>
-                  <h2 style={{ fontSize: "22px", fontWeight: "bold", color: "var(--ink)", fontFamily: "var(--F)", marginBottom: "32px", lineHeight: "1.4" }}>
+                <div>
+                  <h2 id="belief-question" ref={prompt} tabIndex={-1}>
+                    <span className="sr-only">Question {currentQuestion + 1}. </span>
                     {questions[currentQuestion].question}
                   </h2>
                   <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
@@ -229,40 +238,10 @@ function TheologyQuizBody({ questions }: { questions: QuizQuestionView[] }) {
                         key={index}
                         onClick={() => handleAnswer(index)}
                         aria-pressed={answers[currentQuestion] === index}
-                        onMouseEnter={() => setHoveredOption(index)}
-                        onMouseLeave={() => setHoveredOption(null)}
-                        style={{
-                          width: "100%",
-                          textAlign: "left",
-                          padding: "16px 20px",
-                          border: "2px solid",
-                          borderColor: answers[currentQuestion] === index ? "var(--gold)" : hoveredOption === index ? "var(--gold)" : "var(--line)",
-                          borderRadius: "6px",
-                          background: answers[currentQuestion] === index ? "var(--bone-warm)" : hoveredOption === index ? "var(--bone)" : "var(--card)",
-                          cursor: "pointer",
-                          transition: "all 0.2s",
-                          fontSize: "15px",
-                          lineHeight: "1.5",
-                          color: "var(--ink)",
-                          fontFamily: "inherit"
-                        }}
+                        className="belief-quiz__choice"
                       >
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: "12px" }}>
-                          <span style={{
-                            display: "inline-flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            width: "28px",
-                            height: "28px",
-                            borderRadius: "50%",
-                            background: answers[currentQuestion] === index ? "var(--gold)" : "var(--paper2)",
-                            color: answers[currentQuestion] === index ? "white" : "var(--ink3)",
-                            fontSize: "13px",
-                            fontWeight: "bold",
-                            flexShrink: 0
-                          }}>
-                            {String.fromCharCode(65 + index)}
-                          </span>
+                        <span>
+                          <span aria-hidden="true">{String.fromCharCode(65 + index)}</span>
                           {option}
                         </span>
                       </button>
@@ -276,7 +255,7 @@ function TheologyQuizBody({ questions }: { questions: QuizQuestionView[] }) {
               {/* Results */}
               <div style={{ textAlign: "center", marginBottom: "40px" }}>
                 <div style={{ fontSize: "48px", marginBottom: "16px" }}>✓</div>
-                <h2 style={{ fontSize: "32px", fontWeight: "bold", color: "var(--ink)", fontFamily: "var(--F)", marginBottom: "8px" }}>Your Results</h2>
+                <h2 ref={prompt} tabIndex={-1} style={{ fontSize: "32px", fontWeight: "bold", color: "var(--ink)", fontFamily: "var(--F)", marginBottom: "8px" }}>Your Results</h2>
                 <p style={{ color: "var(--ink3)", fontSize: "16px" }}>Your answers point somewhere. Start reading there.</p>
               </div>
 
@@ -293,7 +272,7 @@ function TheologyQuizBody({ questions }: { questions: QuizQuestionView[] }) {
                   </p>
                   <button
                     onClick={() => recommendationsQuery.refetch()}
-                    style={{ padding: "12px 24px", border: "2px solid var(--mustard)", background: "var(--card)", color: "var(--gold)", borderRadius: "4px", fontWeight: "bold", fontSize: "14px", cursor: "pointer" }}
+                    style={{ padding: "12px 24px", border: "2px solid var(--mustard)", background: "var(--card)", color: "var(--mustard-text)", borderRadius: "4px", fontWeight: "bold", fontSize: "14px", cursor: "pointer" }}
                   >
                     Try again
                   </button>
@@ -304,8 +283,8 @@ function TheologyQuizBody({ questions }: { questions: QuizQuestionView[] }) {
                 <>
                   {/* Top Pillar */}
                   <div style={{ background: "var(--card)", borderRadius: "8px", border: "2px solid var(--mustard)", padding: "32px", marginBottom: "32px" }}>
-                    <div style={{ fontSize: "12px", letterSpacing: "2px", color: "var(--gold)", fontWeight: "bold", marginBottom: "8px", textTransform: "uppercase" }}>Your Primary Pillar</div>
-                    <h3 style={{ fontSize: "24px", fontWeight: "bold", color: "var(--gold)", fontFamily: "var(--F)", marginBottom: "12px" }}>
+                    <div style={{ fontSize: "12px", letterSpacing: "2px", color: "var(--mustard-text)", fontWeight: "bold", marginBottom: "8px", textTransform: "uppercase" }}>Your Primary Pillar</div>
+                    <h3 style={{ fontSize: "24px", fontWeight: "bold", color: "var(--mustard-text)", fontFamily: "var(--F)", marginBottom: "12px" }}>
                       {recommendationsQuery.data.topPillar}
                     </h3>
                     <p style={{ fontSize: "15px", color: "var(--ink3)", lineHeight: "1.7" }}>{recommendationsQuery.data.message}</p>
@@ -329,14 +308,14 @@ function TheologyQuizBody({ questions }: { questions: QuizQuestionView[] }) {
                   {recommendedArticles.length > 0 && (
                     <div style={{ marginBottom: "40px" }}>
                       <h3 style={{ fontSize: "22px", fontWeight: "bold", color: "var(--ink)", fontFamily: "var(--F)", marginBottom: "24px" }}>Recommended Reading For You</h3>
-                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "20px" }}>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: "20px" }}>
                         {recommendedArticles.slice(0, 4).map((article) => (
                           <Link key={article.slug} href={"/writing/" + article.slug} style={{ textDecoration: "none" }}>
                             <div style={{ background: "var(--card)", borderRadius: "8px", border: "1px solid var(--bone-muted)", padding: "24px", cursor: "pointer", height: "100%" }}>
-                              <div style={{ fontSize: "11px", fontWeight: "bold", color: "var(--gold)", marginBottom: "8px", textTransform: "uppercase" }}>{article.pillar}</div>
+                              <div style={{ fontSize: "11px", fontWeight: "bold", color: "var(--mustard-text)", marginBottom: "8px", textTransform: "uppercase" }}>{article.pillar}</div>
                               <h4 style={{ fontSize: "15px", fontWeight: "bold", color: "var(--ink)", marginBottom: "8px", lineHeight: "1.4" }}>{article.title}</h4>
                               <p style={{ fontSize: "13px", color: "var(--ink3)", lineHeight: "1.6", marginBottom: "12px" }}>{article.excerpt}</p>
-                              <span style={{ fontSize: "12px", color: "var(--gold)", fontWeight: "600" }}>{/min/i.test(String(article.readTime)) ? article.readTime : `${article.readTime} min read`} →</span>
+                              <span style={{ fontSize: "12px", color: "var(--mustard-text)", fontWeight: "600" }}>{/min/i.test(String(article.readTime)) ? article.readTime : `${article.readTime} min read`} →</span>
                             </div>
                           </Link>
                         ))}
@@ -350,24 +329,21 @@ function TheologyQuizBody({ questions }: { questions: QuizQuestionView[] }) {
                 <button
                   onClick={() => {
                     // Non-destructive: back to the questions with every answer intact.
+                    advanced.current = true;
                     setShowResults(false);
                     setCurrentQuestion(0);
                   }}
-                  style={{ padding: "12px 24px", border: "2px solid var(--mustard)", background: "var(--card)", color: "var(--gold)", borderRadius: "4px", fontWeight: "bold", fontSize: "14px", cursor: "pointer" }}
+                  style={{ padding: "12px 24px", border: "2px solid var(--mustard)", background: "var(--card)", color: "var(--mustard-text)", borderRadius: "4px", fontWeight: "bold", fontSize: "14px", cursor: "pointer" }}
                 >
                   Change my answers
                 </button>
                 <button
                   onClick={handleReset}
-                  style={{ padding: "12px 24px", border: "2px solid var(--mustard)", background: "var(--card)", color: "var(--gold)", borderRadius: "4px", fontWeight: "bold", fontSize: "14px", cursor: "pointer" }}
+                  style={{ padding: "12px 24px", border: "2px solid var(--mustard)", background: "var(--card)", color: "var(--mustard-text)", borderRadius: "4px", fontWeight: "bold", fontSize: "14px", cursor: "pointer" }}
                 >
                   Retake Quiz
                 </button>
-                <Link href="/writing" style={{ textDecoration: "none" }}>
-                  <button style={{ padding: "12px 24px", border: "none", background: "var(--ink)", color: "white", borderRadius: "4px", fontWeight: "bold", fontSize: "14px", cursor: "pointer" }}>
-                    Browse All Essays
-                  </button>
-                </Link>
+                <Link href="/writing" className="btn">Browse all essays</Link>
               </div>
             </>
           )}

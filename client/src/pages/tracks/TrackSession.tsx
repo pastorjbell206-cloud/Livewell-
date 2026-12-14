@@ -11,7 +11,7 @@
  * and its group guide each print on their own, and a track with a leader's
  * guide offers it beside them.
  */
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link, useRoute } from "wouter";
 import { ArrowRight, Award, BookOpen, Check, CornerDownRight, HelpCircle, Lock, Milestone, Printer, Users } from "lucide-react";
 
@@ -69,6 +69,17 @@ function SessionBody({ track, s }: { track: Track; s: Session }) {
   const entry = progress.tracks[track.slug];
   const notes = entry?.notes[s.n] ?? {};
   const isDone = !!entry?.done.includes(s.n);
+  const changeRequested = useRef(false);
+  const completion = useRef<HTMLDivElement>(null);
+  const markDone = (done: boolean) => {
+    changeRequested.current = true;
+    keep(withDone(progress, id, s.n, done));
+  };
+  useEffect(() => {
+    if (!changeRequested.current) return;
+    changeRequested.current = false;
+    completion.current?.querySelector<HTMLElement>(".tk-done__said, button")?.focus();
+  }, [isDone]);
   const prev = track.sessions[s.n - 2];
   const next = track.sessions[s.n];
 
@@ -152,11 +163,11 @@ function SessionBody({ track, s }: { track: Track; s: Session }) {
               <h2 className="tk-h3" id="tk-q">
                 One question
               </h2>
-              <p className="tk-ask__text">{s.question}</p>
+              <p className="tk-ask__text" id="tk-prompt">{s.question}</p>
               <textarea
                 className="tk-field"
                 aria-labelledby="tk-q"
-                aria-describedby="tk-kept"
+                aria-describedby="tk-prompt tk-kept"
                 placeholder="Write your answer here, if you like."
                 value={notes.answer ?? ""}
                 onChange={(e) => keep(withNotes(progress, id, s.n, { answer: e.target.value }))}
@@ -165,11 +176,11 @@ function SessionBody({ track, s }: { track: Track; s: Session }) {
             </li>
             <li>
               <h2 className="tk-h3">One thing to do</h2>
-              <p className="tk-ask__text">
+              <p className="tk-ask__text" id="tk-action">
                 <RefText text={s.do} />
               </p>
               <label className="tk-check">
-                <input type="checkbox" checked={!!notes.did} onChange={(e) => keep(withNotes(progress, id, s.n, { did: e.target.checked }))} />
+                <input type="checkbox" aria-describedby="tk-action" checked={!!notes.did} onChange={(e) => keep(withNotes(progress, id, s.n, { did: e.target.checked }))} />
                 I did this
               </label>
             </li>
@@ -194,10 +205,10 @@ function SessionBody({ track, s }: { track: Track; s: Session }) {
             </p>
           )}
 
-          <div className="tk-done">
+          <div className="tk-done" ref={completion}>
             {isDone ? (
               <>
-                <span className="tk-done__said">
+                <span className="tk-done__said" tabIndex={-1} role="status">
                   <Check aria-hidden="true" size={20} strokeWidth={1.75} />
                   Session {s.n} is marked done.
                 </span>
@@ -214,12 +225,12 @@ function SessionBody({ track, s }: { track: Track; s: Session }) {
                     See the whole track
                   </Link>
                 )}
-                <button type="button" className="tk-quiet-btn" onClick={() => keep(withDone(progress, id, s.n, false))}>
+                <button type="button" className="tk-quiet-btn" onClick={() => markDone(false)}>
                   Not done after all
                 </button>
               </>
             ) : (
-              <button type="button" className="btn" onClick={() => keep(withDone(progress, id, s.n))}>
+              <button type="button" className="btn" onClick={() => markDone(true)}>
                 <Check aria-hidden="true" size={18} strokeWidth={1.75} />
                 Mark this session done
               </button>

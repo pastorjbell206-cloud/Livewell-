@@ -6,7 +6,7 @@
  * parser load the first time the field is focused (lib/siteSearch), never
  * with Home itself, so first paint carries none of it.
  */
-import { useState, type FormEvent } from "react";
+import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation } from "wouter";
 import { Search } from "lucide-react";
 
@@ -16,7 +16,25 @@ const loadFind = () => import("@/lib/siteSearch");
 
 export default function HomeFind() {
   const [, navigate] = useLocation();
-  const [query, setQuery] = useState("");
+  // A reader may have started typing into the server-rendered search box
+  // on a slow connection. Keep that exact value and caret across the swap.
+  const input = useRef<HTMLInputElement>(null);
+  const [initial] = useState(() => {
+    const field = typeof document === "undefined" ? null
+      : document.querySelector<HTMLInputElement>("#lw-shell .home-find__input");
+    return { field, focused: !!field && document.activeElement === field };
+  });
+  const [query, setQuery] = useState(initial.field?.value ?? "");
+  useLayoutEffect(() => {
+    const { field, focused } = initial;
+    if (!field || !input.current) return;
+    setQuery(field.value);
+    if (focused) {
+      input.current.focus({ preventScroll: true });
+      input.current.setSelectionRange(field.selectionStart, field.selectionEnd);
+    }
+    initial.field = null;
+  }, [initial]);
   // Reads a typed reference once the parser has loaded; null until then.
   const [readPassage, setReadPassage] = useState<((q: string) => PassageMatch | null) | null>(null);
 
@@ -44,6 +62,7 @@ export default function HomeFind() {
       </label>
       <div className="home-find__row">
         <input
+          ref={input}
           id="home-find-input"
           className="home-find__input"
           type="search"

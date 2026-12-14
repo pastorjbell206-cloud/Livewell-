@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { CheckCircle, Copy, Printer, BookmarkCheck } from "lucide-react";
 
 export interface EmailResultsProps {
@@ -15,6 +15,7 @@ export interface EmailResultsProps {
  * transactional email ships (roadmap LT-4), delivery language can return.
  */
 export function EmailResults({ toolName, resultsSummary }: EmailResultsProps) {
+  const field = useId();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [copied, setCopied] = useState(false);
@@ -31,7 +32,7 @@ export function EmailResults({ toolName, resultsSummary }: EmailResultsProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (!email.trim() || status === "sending" || status === "sent") return;
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", {
@@ -44,7 +45,7 @@ export function EmailResults({ toolName, resultsSummary }: EmailResultsProps) {
           message: resultsSummary,
         }),
       });
-      if (res.ok) {
+      if (res.ok && (await res.json())?.ok === true) {
         setStatus("sent");
       } else {
         setStatus("error");
@@ -75,7 +76,7 @@ export function EmailResults({ toolName, resultsSummary }: EmailResultsProps) {
       style={{
         background: "var(--bone)",
         borderRadius: "2px",
-        padding: "32px 36px",
+        padding: "clamp(1rem, 4vw, 2.25rem)",
         border: "1px solid var(--border)",
         marginTop: "32px",
       }}
@@ -136,27 +137,32 @@ export function EmailResults({ toolName, resultsSummary }: EmailResultsProps) {
               marginBottom: "10px",
             }}
           >
-            Want a copy kept on file with us as well? Leave your email. We don't
-            send results by email yet; when that's built, you'll be first.
+            To share your results with LiveWell, enter your email below. We’ll keep your summary and email on file. You won’t receive an email copy.
           </p>
           <form onSubmit={handleSubmit} style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+            <label htmlFor={field} style={{ flexBasis: "100%", font: "600 1rem var(--U)" }}>Email address</label>
             <input
+              id={field}
+              autoComplete="email"
+              disabled={status === "sending"}
+              aria-invalid={status === "error" || undefined}
+              aria-describedby={status === "error" ? field + "-error" : undefined}
               type="email"
               required
               placeholder="you@example.com"
-              aria-label="Email address"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => { setEmail(e.target.value); setStatus("idle"); }}
               style={{
                 flex: "1 1 220px",
+                minWidth: 0,
                 padding: "12px 16px",
                 fontSize: "16px",
                 fontFamily: "var(--U)",
-                border: "1px solid var(--border)",
+                border: "1px solid var(--ink-muted)",
                 borderRadius: "2px",
                 background: "var(--card)",
                 color: "var(--ink)",
-                outline: "none",
+                outlineOffset: 3,
               }}
             />
             <button
@@ -173,15 +179,15 @@ export function EmailResults({ toolName, resultsSummary }: EmailResultsProps) {
                 borderRadius: "2px",
                 cursor: status === "sending" ? "default" : "pointer",
                 opacity: status === "sending" ? 0.7 : 1,
-                whiteSpace: "nowrap",
+                whiteSpace: "normal",
               }}
             >
               {status === "sending" ? "Saving…" : "Keep on file"}
             </button>
           </form>
           {status === "error" && (
-            <p role="alert" style={{ fontSize: "13px", fontFamily: "var(--U)", color: "var(--alert)", marginTop: "10px" }}>
-              That didn't save. Print or copy your results above so you don't lose them.
+            <p role="alert" id={field + "-error"} style={{ fontSize: "13px", fontFamily: "var(--U)", color: "var(--alert)", marginTop: "10px" }}>
+              We couldn’t confirm the save. Try again, or print or copy your results above.
             </p>
           )}
         </>

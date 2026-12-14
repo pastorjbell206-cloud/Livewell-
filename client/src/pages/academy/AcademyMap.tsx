@@ -18,7 +18,7 @@ export default function AcademyMap({ data, progress }: { data: AcademyData; prog
   const roadPrograms = all.filter((p) => !p.beside).sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
   const nextProgram = roadPrograms.find((p) => !programProgress(p, data.briefs, progress).complete) ?? roadPrograms[0];
   const resume = nextProgram ? programResume(nextProgram, data, progress) : null;
-  const pct = road.total ? Math.round((road.done / road.total) * 100) : 0;
+  const pct = road.total ? Math.min(road.done === road.total ? 100 : 99, Math.round((road.done / road.total) * 100)) : 0;
 
   return (
     <section className="ac-map" aria-labelledby="ac-map-title">
@@ -30,7 +30,7 @@ export default function AcademyMap({ data, progress }: { data: AcademyData; prog
               {road.done > 0 ? "Your road so far" : "Your road starts here"}
             </h2>
             <p className="ac-map__count">
-              {road.done > 0 ? `${road.done} of ${road.total} sessions done, ${pct}%` : `${road.total} sessions, about ten minutes each`}
+              {road.done > 0 ? `${road.done} of ${road.total} sessions done, ${pct === 0 ? "less than 1" : pct}%` : `${road.total} sessions, about ten minutes each`}
             </p>
             {resume && (
               <Link href={resume.href} className="btn ac-map__go">

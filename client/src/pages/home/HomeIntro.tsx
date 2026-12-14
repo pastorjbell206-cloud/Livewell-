@@ -33,6 +33,8 @@ export function introNote(seconds: number): string {
 
 export default function HomeIntro({ children }: { children?: ReactNode }) {
   const video = useRef<HTMLVideoElement>(null);
+  const [reading] = useState(() => typeof document !== "undefined" &&
+    !!document.querySelector("#lw-shell .home-film__words[open]"));
   const [started, setStarted] = useState(false);
   const [cc, setCc] = useState(readCaptionsOn);
   const label = lengthLabel(intro.seconds);
@@ -110,7 +112,7 @@ export default function HomeIntro({ children }: { children?: ReactNode }) {
               {cc ? "On" : "Off"}
             </span>
           </button>
-          <details className="home-film__words">
+          <details className="home-film__words" open={reading}>
             <summary>Read transcript</summary>
             <ol>
               {intro.lines.map((line, i) => (

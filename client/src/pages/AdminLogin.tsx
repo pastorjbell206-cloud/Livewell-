@@ -107,7 +107,7 @@ export default function AdminLogin() {
             style={{ width: "100%", padding: "10px 12px", fontSize: 16, border: "1px solid var(--adm-gray-pale)", borderRadius: 6, marginBottom: 16, boxSizing: "border-box" }}
           />
           {error && (
-            <div style={{ color: "var(--adm-error)", fontSize: 14, marginBottom: 12 }}>{error}</div>
+            <div role="alert" style={{ color: "var(--adm-error)", fontSize: 14, marginBottom: 12 }}>{error}</div>
           )}
           <button
             type="submit"

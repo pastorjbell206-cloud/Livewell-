@@ -40,11 +40,12 @@ export function NotificationsAdmin() {
   const handleDelete = async (id: number) => {
     if (!confirm('Delete this notification?')) return;
     try {
-      await fetch(`/api/admin/notifications/${id}`, { method: 'DELETE', credentials: 'include' });
+      const response = await fetch(`/api/admin/notifications/${id}`, { method: 'DELETE', credentials: 'include' });
+      if (!response.ok || (await response.json())?.ok !== true) throw new Error('Delete unconfirmed');
       addToast({ type: 'success', title: 'Notification deleted' });
       refetch();
     } catch {
-      addToast({ type: 'error', title: 'Failed to delete' });
+      addToast({ type: 'error', title: 'Could not confirm deletion. Refresh and try again.' });
     }
   };
 

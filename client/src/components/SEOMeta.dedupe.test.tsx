@@ -32,6 +32,21 @@ describe("dropStaticCopies", () => {
     expect(types.sort()).toEqual(["BreadcrumbList", "Person", "VideoObject"]);
   });
 
+  it("drops stale social tags on navigation and protects inline SVG titles", () => {
+    document.head.innerHTML = [
+      '<title>Old</title><title data-lw-seo="">New</title>',
+      '<meta property="og:url" content="/old"><meta property="og:url" data-lw-seo="" content="/new">',
+      '<meta name="twitter:title" content="Old"><meta property="article:author" content="Old">',
+      '<meta name="robots" content="noindex">',
+    ].join("");
+    document.body.innerHTML = "<svg><title>Map legend</title></svg>";
+    dropStaticCopies(document);
+    expect(document.head.querySelectorAll("meta")).toHaveLength(1);
+    expect(document.head.querySelector('meta[property="og:url"]')?.getAttribute("content")).toBe("/new");
+    expect(document.querySelector("svg title")?.textContent).toBe("Map legend");
+    document.body.innerHTML = "";
+  });
+
   it("leaves a page with no head of its own as it was", () => {
     document.head.innerHTML = `<title>Static</title>${ld("BreadcrumbList")}`;
     dropStaticCopies(document);

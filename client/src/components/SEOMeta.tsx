@@ -112,35 +112,37 @@ export function SEOMeta({
       <meta name="author" content={author} />
       {/* "follow", matching the prerendered head (scripts/prerender-heads.mjs):
           a noindex page's links still pass readers and equity on. */}
-      {noindex && <meta name="robots" content="noindex, follow" />}
+      {noindex && <meta data-lw-seo="" name="robots" content="noindex, follow" />}
 
       {/* Canonical */}
       <link rel="canonical" href={canonicalUrl} data-lw-seo="" />
 
       {/* Open Graph */}
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:image" content={image} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:type" content={ogType} />
-      <meta property="og:site_name" content={SITE_NAME} />
+      <meta data-lw-seo="" property="og:title" content={title} />
+      <meta data-lw-seo="" property="og:description" content={description} />
+      <meta data-lw-seo="" property="og:image" content={image} />
+      <meta data-lw-seo="" property="og:image:width" content="1200" />
+      <meta data-lw-seo="" property="og:image:alt" content={title} />
+      <meta data-lw-seo="" property="og:image:height" content={image.includes("/covers/") ? "1800" : "630"} />
+      <meta data-lw-seo="" property="og:url" content={canonicalUrl} />
+      <meta data-lw-seo="" property="og:type" content={ogType} />
+      <meta data-lw-seo="" property="og:site_name" content={SITE_NAME} />
       {publishedDate && (
-        <meta property="article:published_time" content={publishedDate} />
+        <meta data-lw-seo="" property="article:published_time" content={publishedDate} />
       )}
       {modifiedDate && (
-        <meta property="article:modified_time" content={modifiedDate} />
+        <meta data-lw-seo="" property="article:modified_time" content={modifiedDate} />
       )}
       {ogType === "article" && (
-        <meta property="article:author" content={author} />
+        <meta data-lw-seo="" property="article:author" content={author} />
       )}
 
       {/* Twitter Card */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
+      <meta data-lw-seo="" name="twitter:card" content="summary_large_image" />
+      <meta data-lw-seo="" name="twitter:title" content={title} />
+      <meta data-lw-seo="" name="twitter:description" content={description} />
+      <meta data-lw-seo="" name="twitter:image" content={image} />
+      <meta data-lw-seo="" name="twitter:image:alt" content={title} />
 
       {/* JSON-LD */}
       {schemas.map((s, i) => (
@@ -173,8 +175,26 @@ const ldType = (el: Element): string => {
  * a type the page renders. Exported for its test.
  */
 export function dropStaticCopies(doc: Document): void {
+  const entryUrl = doc.head.querySelector<HTMLLinkElement>('link[rel="canonical"]:not([data-lw-seo])')?.href;
+  const activeUrl = doc.head.querySelector<HTMLLinkElement>('link[rel="canonical"][data-lw-seo]')?.href;
   for (const sel of ["title", 'meta[name="description"]', 'link[rel="canonical"]']) {
-    if (doc.querySelector(`${sel}[data-lw-seo]`)) doc.querySelectorAll(`${sel}:not([data-lw-seo])`).forEach((n) => n.remove());
+    if (doc.head.querySelector(`${sel}[data-lw-seo]`)) doc.head.querySelectorAll(`${sel}:not([data-lw-seo])`).forEach((n) => n.remove());
+  }
+  // The entry page may be a noindex utility or an article. Once React
+  // owns the head, its siblings must not inherit that entry's metadata.
+  if (doc.head.querySelector('meta[property="og:url"][data-lw-seo]')) {
+    doc.head.querySelectorAll('meta[property^="og:"], meta[property^="article:"], meta[name^="twitter:"], meta[name="robots"]').forEach((tag) => {
+      if (tag.hasAttribute("data-lw-seo")) return;
+      if (tag.getAttribute("name") === "robots" && activeUrl &&
+          !doc.head.querySelector("meta[name=robots][data-lw-seo]")) {
+        const source = tag.getAttribute("data-entry-url") || entryUrl;
+        if (source === activeUrl) {
+          tag.setAttribute("data-entry-url", source);
+          return;
+        }
+      }
+      tag.remove();
+    });
   }
   const own = new Set(Array.from(doc.querySelectorAll(`${LD}[data-lw-seo]`)).map(ldType));
   doc.querySelectorAll(`${LD}:not([data-lw-seo])`).forEach((n) => {

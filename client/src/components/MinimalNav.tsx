@@ -185,7 +185,7 @@ export default function MinimalNav() {
       if (e.key !== "Escape") return;
       if (openDoor) document.getElementById(`sn-door-${openDoor}`)?.focus();
       if (mobileOpen) menuButtonRef.current?.focus();
-      if (searchOpen) searchOpener.current?.focus();
+      if (searchOpen) restoreSearchFocus();
       setMobileOpen(false);
       setSearchOpen(false);
       setOpenDoor(null);
@@ -216,9 +216,17 @@ export default function MinimalNav() {
     searchOpener.current = e.currentTarget;
     setSearchOpen(true);
   };
+  const restoreSearchFocus = () => {
+    // The opener can be inert until the overlay effect has cleaned up.
+    const opener = searchOpener.current;
+    requestAnimationFrame(() => {
+      if (opener?.getClientRects().length) opener.focus({ preventScroll: true });
+      else menuButtonRef.current?.focus({ preventScroll: true });
+    });
+  };
   const closeSearch = () => {
     setSearchOpen(false);
-    searchOpener.current?.focus();
+    restoreSearchFocus();
   };
 
   useEffect(() => {
@@ -227,6 +235,18 @@ export default function MinimalNav() {
     document.body.style.overflow = "hidden";
     // Keep keyboard focus in the header and sheet while the document is locked.
     const navHeader = sheetRef.current?.closest("header");
+    // Keep the header controls operable with the sheet. The full search
+    // dialog covers the header too. Preserve any existing inert regions.
+    const isolated: HTMLElement[] = [];
+    const region = searchOpen ? searchPanelRef.current : navHeader;
+    for (let el = region; el && el.parentElement && el !== document.body; el = el.parentElement) {
+      for (const sibling of Array.from(el.parentElement.children)) {
+        if (sibling !== el && sibling instanceof HTMLElement && !sibling.inert && !sibling.matches("script,style,link")) {
+          sibling.inert = true;
+          isolated.push(sibling);
+        }
+      }
+    }
     const onTab = (event: KeyboardEvent) => {
       if (event.key !== "Tab" || !navHeader) return;
       const targets = Array.from(navHeader.querySelectorAll<HTMLElement>("a[href],button:not([disabled])"))
@@ -242,6 +262,7 @@ export default function MinimalNav() {
       document.addEventListener("keydown", onTab);
     }
     return () => {
+      isolated.forEach((el) => { el.inert = false; });
       document.removeEventListener("keydown", onTab);
       document.body.style.overflow = prev;
     };

@@ -21,10 +21,15 @@ export function AdminSyncPanel() {
     setHistory((prev) => [...entries, ...prev].slice(0, 12));
   };
 
-  trpc.feedSync.getStatus.useQuery();
+  const status = trpc.feedSync.getStatus.useQuery();
+  const unconfirmed = () => {
+    setSyncing(null);
+    addHistory([{ time: new Date().toLocaleTimeString(), feed: "Feed", added: 0, skipped: 0, ok: false, errors: ["The feed did not confirm an import."] }]);
+  };
 
   const syncAllMutation = trpc.feedSync.syncAll.useMutation({
     onSuccess: (data) => {
+      if (!data?.details) return unconfirmed();
       const time = new Date().toLocaleTimeString();
       setLastSync({
         time,
@@ -58,6 +63,7 @@ export function AdminSyncPanel() {
 
   const syncSourceMutation = trpc.feedSync.syncSource.useMutation({
     onSuccess: (data, variables) => {
+      if (!data?.details) return unconfirmed();
       const time = new Date().toLocaleTimeString();
       setLastSync({
         time,
@@ -84,14 +90,26 @@ export function AdminSyncPanel() {
 
   const handleSyncAll = async () => {
     setSyncing("all");
-    await syncAllMutation.mutateAsync();
+    syncAllMutation.mutate();
   };
 
   const handleSyncSource = async (source: "substack" | "pastors") => {
     setSyncing(source);
     const sourceId = source === "substack" ? "substack" : "pastors-connection";
-    await syncSourceMutation.mutateAsync({ source: sourceId });
+    syncSourceMutation.mutate({ source: sourceId });
   };
+
+  if (status.isLoading) return <p role="status">Checking article feeds…</p>;
+  if (!status.data?.success || !status.data.sources?.some((source) => source.status === "active")) {
+    return (
+      <section className="space-y-4">
+        <h2 className="text-2xl font-bold">Import articles</h2>
+        <p role="status">{status.isError ? "We couldn’t check the article feeds. You can still import a file." : "Automatic feed updates are unavailable. Import a Substack export to add articles."}</p>
+        <a className="btn" href="/admin/import-substack">Import from Substack</a>
+        {status.isError && <button type="button" className="btn" onClick={() => void status.refetch()}>Check again</button>}
+      </section>
+    );
+  }
 
   return (
     <div className="space-y-8">
@@ -325,7 +343,7 @@ export function AdminSyncPanel() {
         <div style={{ color: "var(--adm-warn-text)" }}>
           <p className="font-semibold mb-1">Automatic Syncing Enabled</p>
           <p style={{ fontSize: "0.875rem" }}>
-            Feeds are automatically synced daily at 6:00 AM. You can also manually trigger syncs anytime using the buttons above.
+            Use the controls above to check for new articles. The history shows runs confirmed in this session.
           </p>
         </div>
       </div>
