@@ -12,7 +12,12 @@
     "api/index.ts": {
       "maxDuration": 60,
       "includeFiles": "{api/_data,content/held-downloads}/**"
-    }
+    },
+    "api/ebook/status.ts": { "maxDuration": 30 },
+    "api/ebook/checkout.ts": { "maxDuration": 30 },
+    "api/ebook/links.ts": { "maxDuration": 30 },
+    "api/ebook/file.ts": { "maxDuration": 30 },
+    "api/ebook/webhook.ts": { "maxDuration": 30 }
   },
   "headers": [
     {
@@ -1346,12 +1351,17 @@
     },
     {
       "source": "/ebook/the-monster-in-the-mirror/The-Monster-in-the-Mirror.pdf",
-      "destination": "/ebook/the-monster-in-the-mirror/Blind-Spots.pdf",
+      "destination": "/books/blind-spots",
       "permanent": true
     },
     {
       "source": "/ebook/the-monster-in-the-mirror/The-Monster-in-the-Mirror.epub",
-      "destination": "/ebook/the-monster-in-the-mirror/Blind-Spots.epub",
+      "destination": "/books/blind-spots",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/the-monster-in-the-mirror/:path*",
+      "destination": "/books/blind-spots",
       "permanent": true
     },
     {

@@ -3,9 +3,11 @@
  *
  * Titles, subtitles and covers come from bookShelf.ts. The order is fixed so
  * Blind Spots leads; a book that joins or leaves the shelf fails the home
- * test until this list is updated. No price, and no "newest" claim.
+ * test until this list is updated. The price "Ebook, $6.99" is printed on
+ * Blind Spots only when the store status says it is for sale.
  */
 import { Link } from "wouter";
+import EbookPriceNote from "@/components/EbookPriceNote";
 import { shelfBook } from "@/lib/bookShelf";
 
 /** Blind Spots leads. The other two follow. */
@@ -37,6 +39,7 @@ export default function HomeBooks() {
                     decoding="async"
                   />
                   <span className="home-book__title">{book.title}</span>
+                  {slug === "blind-spots" ? <EbookPriceNote slug="blind-spots" /> : null}
                 </Link>
               </li>
             );

@@ -43,13 +43,17 @@ describe("the renamed books", () => {
   });
 
   it.each(NAMES.books)("$title: on its page, the shelf and the downloads", (book) => {
+    expect(BOOK_SHELF.find((b) => b.slug === book.slug)).toMatchObject({ title: book.title, sub: book.subtitle, href: `/books/${book.slug}` });
+    expect(APP).toContain(`<Route path="/books/${book.slug}" `);
     const ebook = freeEbook(book.slug);
+    if (book.slug === "blind-spots") {
+      expect(ebook).toBeUndefined();
+      return;
+    }
     expect(ebook?.title).toBe(book.title);
     expect(ebook?.download).toBe(false);
     expect(ebook?.page).toBe(`/books/${book.slug}`);
     expect(ebook?.pdf.startsWith(`/ebook/${book.id}/`)).toBe(true);
-    expect(BOOK_SHELF.find((b) => b.slug === book.slug)).toMatchObject({ title: book.title, sub: book.subtitle, href: `/books/${book.slug}` });
-    expect(APP).toContain(`<Route path="/books/${book.slug}" `);
   });
 
   it.each(NAMES.books.flatMap((b) => b.was.map((old) => ({ old, book: b }))))("$old.slug goes to its book in one hop", ({ old, book }) => {
@@ -68,9 +72,13 @@ describe("the renamed books", () => {
 
   it("a retired title is not printed on the card or the page", () => {
     for (const book of NAMES.books) {
-      const ebook = freeEbook(book.slug)!;
-      expect(ebook.formerly).toBeUndefined();
-      expect(earlierLine(ebook)).toBeNull();
+      const ebook = freeEbook(book.slug);
+      if (book.slug === "blind-spots") {
+        expect(ebook).toBeUndefined();
+        continue;
+      }
+      expect(ebook?.formerly).toBeUndefined();
+      expect(earlierLine(ebook!)).toBeNull();
       expect(SHELF_ITEMS.find((i) => i.folder === book.id)).toBeUndefined();
     }
     expect(NAMES.books.every((b) => b.fileTitle === b.title)).toBe(true);
@@ -78,8 +86,19 @@ describe("the renamed books", () => {
   });
 
   it.each(NAMES.books)("$title: its files are served under its name, and the old file names go there in one hop", (book) => {
-    const ebook = freeEbook(book.slug)!;
     const meta = JSON.parse(read(`content/books-src/${book.id}/book.json`));
+    if (book.slug === "blind-spots") {
+      for (const kind of ["pdf", "epub"] as const) {
+        const served = `/ebook/${book.id}/${meta.files[kind]}`;
+        expect(fs.existsSync(path.join(ROOT, "client/public", served)), served).toBe(false);
+        const old = `/ebook/${book.id}/${meta.original[kind]}`;
+        expect(RULES.find((r) => r.source === old)?.destination, old).toBe("/books/blind-spots");
+        expect(fs.existsSync(path.join(ROOT, "content/held-downloads/originals", meta.original[kind])), meta.original[kind]).toBe(true);
+      }
+      expect(RULES.find((r) => r.source === "/ebook/the-monster-in-the-mirror/:path*")?.destination).toBe("/books/blind-spots");
+      return;
+    }
+    const ebook = freeEbook(book.slug)!;
     for (const kind of ["pdf", "epub"] as const) {
       const served = ebook[kind]!;
       expect(served).toBe(`/ebook/${book.id}/${meta.files[kind]}`);
@@ -118,7 +137,8 @@ describe("the covers", () => {
         expect(fs.existsSync(path.join(ROOT, "client/public/covers", file)), file).toBe(true);
       }
     }
-    expect(drawn.size).toBe(FREE_EBOOKS.length + BOOKLETS.length);
+    expect(drawn.has("the-monster-in-the-mirror")).toBe(true);
+    expect(drawn.size).toBe(FREE_EBOOKS.length + BOOKLETS.length + 1);
   });
 
   it("each says what its picture shows, and draws from a known ground and tone", () => {

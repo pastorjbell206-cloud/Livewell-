@@ -9,7 +9,9 @@
  * - every held ebook's old address is the "being revised" page and its
  *   thank-you address the paid download, never a redirect;
  * - no old thank-you address of a free book is left without a one-hop way
- *   to /downloads, and no reader-facing page states a price.
+ *   to /downloads. Blind Spots is the direct sale and is not in this list.
+ *   Its page may state $6.99 when the store is on. The other pages do not
+ *   state a price.
  */
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
@@ -46,8 +48,9 @@ describe("free ebooks", () => {
     }
   });
 
-  it("lists nine books and keeps all twenty-three held ebooks off the site", () => {
-    expect(FREE_EBOOKS).toHaveLength(9);
+  it("lists eight free books and keeps all twenty-three held ebooks off the site", () => {
+    expect(FREE_EBOOKS).toHaveLength(8);
+    expect(FREE_EBOOKS.some((b) => b.slug === "blind-spots")).toBe(false);
     expect(HELD_EBOOKS).toHaveLength(23);
     const served = fs.readdirSync(path.join(PUB, "ebook"));
     for (const h of HELD_EBOOKS) {

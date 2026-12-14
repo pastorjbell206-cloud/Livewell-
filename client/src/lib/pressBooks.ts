@@ -1,7 +1,9 @@
 /**
  * The three LiveWell Press books. One object each: status, Amazon URL, and
  * prices, plus the fields that stay empty until a listing exists. Nothing
- * here is rendered when it is null. Prices are never printed.
+ * here is rendered when it is null. Kindle and paperback prices are not
+ * printed. The Blind Spots ebook price is printed only when the direct-sale
+ * store is on.
  *
  * Retired titles stay in data/book-names.json and in the redirects. They are
  * not printed.
@@ -44,6 +46,8 @@ export interface PressBook {
   coverJpg: string;
   ogImage: string;
   alt: string;
+  /** Direct-sale ebook price, in cents. Printed only when the store flag is on. */
+  ebookDirect?: { priceCents: number };
 }
 
 function book(
@@ -84,7 +88,8 @@ function book(
 }
 
 export const PRESS_BOOKS = {
-  "blind-spots": book(
+  "blind-spots": {
+    ...book(
     "the-monster-in-the-mirror",
     "blind-spots",
     "Blind Spots",
@@ -93,7 +98,9 @@ export const PRESS_BOOKS = {
     "Why sincere Christians in every generation misread the Bible, and how to read it with humility. A book by James C. Bell, from LiveWell Press.",
     "Blind Spots: How Christians Misread the Bible",
     ["Biblical interpretation", "Christian living"],
-  ),
+    ),
+    ebookDirect: { priceCents: 699 },
+  },
   "why-believe": book(
     "believe",
     "why-believe",
@@ -133,10 +140,10 @@ export function pressListingLive(book: PressBook): boolean {
 }
 
 /**
- * Book JSON-LD. Keys whose values are null are omitted. No price, no rating,
- * no review, no placeholder.
+ * Book JSON-LD. Keys whose values are null are omitted. No rating and no
+ * review. The ebook Offer is added only when the store is on.
  */
-export function pressBookSchema(book: PressBook): Record<string, unknown> {
+export function pressBookSchema(book: PressBook, offer?: { priceCents: number } | null): Record<string, unknown> {
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Book",
@@ -164,5 +171,15 @@ export function pressBookSchema(book: PressBook): Record<string, unknown> {
   if (book.releaseDate) schema.datePublished = book.releaseDate;
   if (book.pageCount != null) schema.numberOfPages = book.pageCount;
   if (book.amazonUrl) schema.sameAs = book.amazonUrl;
+  if (offer && offer.priceCents > 0) {
+    schema.offers = {
+      "@type": "Offer",
+      price: (offer.priceCents / 100).toFixed(2),
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/books/${book.slug}`,
+      itemOffered: { "@type": "Book", bookFormat: "https://schema.org/EBook" },
+    };
+  }
   return schema;
 }

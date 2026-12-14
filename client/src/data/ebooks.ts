@@ -2,9 +2,11 @@
  * Every ebook on the site. None is sold and no one is blocked (James,
  * 2026-11-18: "give away for free for people to download"); since 2026-11-22
  * each download carries a suggested gift the reader can change or skip, once
- * giving is open (shared/downloads.ts). Nine books here, and the three
+ * giving is open (shared/downloads.ts). Eight books here, and the three
  * booklets for church leaders beside them. The two James renamed take their
  * names from data/book-names.json through scripts/sync-book-names.mjs.
+ *
+ * Blind Spots is not in this list. It is the one direct sale (shared/ebookCatalog.ts).
  *
  * Read by /downloads (the one page that shows them all), /books, each book's
  * own page, and the build-time catalogue (scripts/build-catalogue.mjs), so
@@ -76,19 +78,6 @@ export const FREE_EBOOKS: Ebook[] = [
     pdf: "/ebook/when-god-bless-america/A-Higher-Allegiance.pdf",
     epub: "/ebook/when-god-bless-america/A-Higher-Allegiance.epub",
     page: "/books/a-higher-allegiance",
-  },
-  {
-    group: "james",
-    slug: "blind-spots",
-    title: "Blind Spots",
-    sub: "How Christians Misread the Bible and How to See Clearly",
-    line: "Why sincere Christians in every generation misread the Bible, and how to read it with humility.",
-    pages: 246,
-    download: false,
-    cover: "/covers/press/blind-spots-400.webp",
-    pdf: "/ebook/the-monster-in-the-mirror/Blind-Spots.pdf",
-    epub: "/ebook/the-monster-in-the-mirror/Blind-Spots.epub",
-    page: "/books/blind-spots",
   },
   {
     group: "james",
