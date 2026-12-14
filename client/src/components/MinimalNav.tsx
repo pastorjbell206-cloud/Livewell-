@@ -22,6 +22,7 @@ import { Link, useLocation } from "wouter";
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import AppBack from "./AppBack";
+import BackToTop from "./BackToTop";
 
 import {
   APP_ENTRY,
@@ -553,6 +554,7 @@ export default function MinimalNav() {
               </div>
             </div>
           </Link>
+          <span className="sn-top-slot">{!mobileOpen && <BackToTop />}</span>
           </div>
 
           <div ref={doorsRef} className="desktop-nav sn-doors">

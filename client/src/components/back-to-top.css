@@ -1,12 +1,25 @@
-/* Back to top (components/BackToTop.tsx). Tokens only. */
-.lw-totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--lw-appbar-h,0px) + 16px);z-index:60;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--border);border-radius:50%;background:var(--card);color:var(--ink);box-shadow:0 10px 24px -12px var(--art-ink);cursor:pointer;animation:lw-totop-in .3s var(--ease)}
-.lw-totop:hover{border-color:var(--borderdk)}
-@keyframes lw-totop-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.lw-totop{animation:none}}
-@media print{.lw-totop{display:none}}
-/* On the pages with Quick Exit (components/QuickExit.tsx, bottom right), stand above it. */
-body:has(button[aria-label^="Exit site"]) .lw-totop{bottom:calc(var(--lw-appbar-h,0px) + 72px)}
-.lw-main:focus{outline:none}
-
-/* The Study Bible's verse panel on a phone fills the foot of the screen: the button sat on its fourth tab. */
-body:has(.sb-panel) .lw-totop{display:none}
+/* Reserve the space up front so the menu does not move as readers scroll. */
+.sn-top-slot { width:44px; flex:none; margin-inline-start:6px }
+.lw-totop {
+  display:grid; place-items:center; width:44px; height:44px; padding:0;
+  border:1px solid var(--borderdk); border-radius:50%;
+  background:transparent; color:var(--ink); cursor:pointer;
+}
+.lw-totop:is(:hover,:focus-visible) { border-color:var(--ink); background:var(--bone-warm) }
+.lw-main:focus { outline:none }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .lw-totop { animation:lw-totop-in 180ms ease-out; transition:background-color 150ms, border-color 150ms }
+  @keyframes lw-totop-in { from { opacity:.6; translate:0 3px } }
+}
+@media (max-width:420px), (min-width:1120px) and (max-width:1220px) {
+  .sn-top-slot { margin-inline-start:4px }
+  .site-nav .mobile-nav { gap:0 !important }
+  .site-nav .sn-util { padding-inline:5px !important }
+  .site-nav .sn-back { font-size:0; gap:0; padding:0; justify-content:center }
+}
+@media (max-width:359px) {
+  .site-nav .sn-brand > div > div:first-child { font-size:1.45rem !important }
+  .site-nav:has(.sn-back) { padding-inline:6px }
+  .site-nav:has(.sn-back) .sn-util { padding-inline:2px !important; font-size:13px }
+}
+@media print { .sn-top-slot { display:none } }

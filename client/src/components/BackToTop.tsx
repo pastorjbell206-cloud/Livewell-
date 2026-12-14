@@ -1,9 +1,4 @@
-/**
- * Back to top (James, 2026-11-27: "back-to-top and 'you are here'"): a round
- * button in the bottom right corner that appears once a reader is well down a
- * long page, and returns them to its top. It sits above the phone's app bar
- * (--lw-appbar-h) and away from the track bar, which keeps the bottom left.
- */
+/** Keep the way back in the sticky header, clear of the page and media controls. */
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { prefersReducedMotion } from "@/lib/motion";

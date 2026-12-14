@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import MinimalNav from "./MinimalNav";
 import Footer from "./Footer";
 import PersistentHelpTab from "@/components/PersistentHelpTab";
-import BackToTop from "./BackToTop";
 import ClusterMain from "./ClusterMain";
 import AreaMark from "./AreaMark";
 
@@ -41,7 +40,6 @@ export default function Layout({
         <ClusterMain />
       </main>
       <PersistentHelpTab />
-      <BackToTop />
       <Footer hideSignup={hideFooterSignup} />
       {paletteReady && (
         <Suspense fallback={null}>
