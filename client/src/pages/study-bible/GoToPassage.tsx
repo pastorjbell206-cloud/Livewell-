@@ -56,7 +56,7 @@ export function GoToPassage({ here, onVerse }: {
   };
 
   return (
-    <form role="search" aria-label="Go to a passage" onSubmit={submit} style={{ display: "grid", gap: "8px", maxWidth: "420px", width: "100%" }}>
+    <form role="search" aria-label="Go to a passage" onSubmit={submit} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", minWidth: 0, gap: "8px", maxWidth: "420px", width: "100%" }}>
       <div style={{ display: "flex", gap: "8px" }}>
         <label htmlFor="study-bible-goto" style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0,0,0,0)" }}>
           Go to a passage, or find a word
@@ -67,10 +67,10 @@ export function GoToPassage({ here, onVerse }: {
           inputMode="text"
           autoComplete="off"
           spellCheck={false}
-          placeholder="John 3:16, or a word to find"
+          placeholder="John 3:16 or a word"
           value={value}
           onChange={(e) => { setValue(e.target.value); setMissed(null); }}
-          style={{ flex: "1 1 auto", minWidth: 0, minHeight: "44px", padding: "0 14px", border: "1px solid var(--border)", borderRadius: "999px", background: "var(--card)", color: "var(--ink)", fontFamily: "var(--U)", fontSize: "16px" }}
+          style={{ flex: "1 1 0", width: "100%", minWidth: 0, minHeight: "44px", padding: "0 14px", border: "1px solid var(--ink-muted)", borderRadius: "999px", background: "var(--card)", color: "var(--ink)", fontFamily: "var(--U)", fontSize: "16px" }}
         />
         <button type="submit" style={{ flex: "0 0 auto", minHeight: "44px", padding: "0 18px", border: "none", borderRadius: "999px", background: "var(--ink)", color: "var(--bone)", fontFamily: "var(--U)", fontSize: "14px", fontWeight: 600, cursor: "pointer" }}>
           Go

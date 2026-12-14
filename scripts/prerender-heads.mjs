@@ -3332,6 +3332,23 @@ async function main() {
   }
   if (shelfWrote) console.log(`[prerender] shelf: ${shelfWrote} essays written from the shelf (no database or static row)`);
 
+  // Old addresses and the account entry should never briefly advertise
+  // the homepage or leave an indexable copy of it behind.
+  const utility = (route, title, description, canonical = route) => {
+    const head = buildHead({ title, description, url: SITE_URL + canonical, type: "website", noindex: true });
+    const back = route.startsWith("/writing/") ? '<a href="/writing">All essays</a>' : "";
+    writeRoute(template, { path: route }, head, `<h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>${back}`);
+    wrote++;
+  };
+  utility("/admin/login", "Administrator sign in", "Sign in to manage LiveWell.");
+  utility("/study/bible/guides/index", "Guides to Reading the Bible", "Explore the Study Bible guides.", "/study/bible/guides");
+  for (const route of readJsonSafe("client/public/known-paths.json")?.paths ?? []) {
+    const slug = /^\/writing\/([a-z0-9-]+)$/.exec(route)?.[1];
+    if (slug && !writtenEssaySlugs.has(slug) && !unpublishedSlugs.has(slug) && !written.has(route) &&
+        !fs.existsSync(path.join(DIST_DIR, "writing", slug, "index.html"))) {
+      utility(route, "Essays", "Find the essays currently available on LiveWell.");
+    }
+  }
   write404(template);
   console.log(`[prerender] wrote ${wrote} per-route HTML files into ${DIST_DIR}`);
   // llms.txt names the Support page only once giving is open; the committed file never does.

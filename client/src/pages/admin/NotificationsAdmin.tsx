@@ -23,7 +23,7 @@ export function NotificationsAdmin() {
       setShowForm(false);
       refetch();
     },
-    onError: (error: any) => {
+    onError: (error) => {
       addToast({ type: 'error', title: 'Failed to create', message: error.message });
     },
   });
@@ -123,7 +123,7 @@ export function NotificationsAdmin() {
 
       <div className="space-y-3">
         {notifications && notifications.length > 0 ? (
-          notifications.map((notification: any) => (
+          notifications.map((notification) => (
             <div key={notification.id} className="bg-white border border-gray-200 rounded-lg p-4 flex items-start justify-between hover:shadow-md transition-shadow">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
@@ -136,7 +136,7 @@ export function NotificationsAdmin() {
                 <p className="text-xs text-gray-400">{new Date(notification.createdAt).toLocaleString()}</p>
               </div>
               <div className="flex items-center gap-2">
-                <button onClick={() => handleDelete(notification.id)} className="p-2 hover:bg-red-50 rounded transition-colors" title="Delete">
+                <button onClick={() => handleDelete(notification.id)} className="p-2 hover:bg-red-50 rounded transition-colors" title="Delete" aria-label={`Delete ${notification.title}`}>
                   <Trash2 className="w-4 h-4 text-red-600" />
                 </button>
               </div>

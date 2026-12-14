@@ -173,6 +173,9 @@
     width: min(100%, calc(var(--fp-cols, 5) * 48px - 4px));
   }
 }
+@media (max-width: 359px) {
+  .fp-dots { width: min(100%, 140px); }
+}
 .fp-dot {
   width: 44px;
   height: 44px;

@@ -179,6 +179,15 @@ export default function MinimalNav() {
     setOpenDoor(null);
   }
 
+  const restoreSearchFocus = () => {
+    // The opener can be inert until the overlay effect has cleaned up.
+    const opener = searchOpener.current;
+    requestAnimationFrame(() => {
+      if (opener?.getClientRects().length) opener.focus({ preventScroll: true });
+      else menuButtonRef.current?.focus({ preventScroll: true });
+    });
+  };
+
   // Escape closes whatever is open and puts focus back where it came from.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -215,14 +224,6 @@ export default function MinimalNav() {
     setOpenDoor(null);
     searchOpener.current = e.currentTarget;
     setSearchOpen(true);
-  };
-  const restoreSearchFocus = () => {
-    // The opener can be inert until the overlay effect has cleaned up.
-    const opener = searchOpener.current;
-    requestAnimationFrame(() => {
-      if (opener?.getClientRects().length) opener.focus({ preventScroll: true });
-      else menuButtonRef.current?.focus({ preventScroll: true });
-    });
   };
   const closeSearch = () => {
     setSearchOpen(false);

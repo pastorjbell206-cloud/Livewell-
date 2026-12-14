@@ -16,7 +16,9 @@ import { PLAN_PATH } from "@/lib/storyPlan";
 import { Band, Credits, H2, Hero, Lede, Prose, Status, card, kicker, quietLink, useLoad, wrap } from "@/pages/study-bible/shared";
 
 export default function StudyBibleGuides() {
-  const [, params] = useRoute("/study/bible/guides/:id");
+  const [, match] = useRoute("/study/bible/guides/:id");
+  // The historical /index URL names the directory, never an individual guide.
+  const params = match?.id === "index" ? null : match;
   const { data, retry } = useLoad("guides-page", () => fetchGuideIndex().then((index) => ({ index })));
   return (
     <Layout>

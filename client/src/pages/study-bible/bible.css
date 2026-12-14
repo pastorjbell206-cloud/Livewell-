@@ -159,9 +159,9 @@
   .bc-names{gap:5px;padding:0 1px;margin-bottom:12px}
   .bc-names b{font-size:9.5px;letter-spacing:.06em}
   .bc-read{grid-template-columns:minmax(0,1fr);margin-top:var(--s-3);min-height:300px}
-  .bc-read .hs-name{font-size:3rem}
-  .bc-read .home-row{gap:8px;flex-wrap:nowrap}
-  .bc-read .home-btn:first-child{flex:1;justify-content:center;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bc-read .hs-name{font-size:clamp(2rem,11vw,3rem);overflow-wrap:anywhere}
+  .bc-read .home-row{gap:8px;flex-wrap:wrap}
+  .bc-read .home-btn:first-child{flex:1 1 9rem;justify-content:center;padding:10px 12px;white-space:normal;overflow-wrap:anywhere;height:auto;min-height:48px;text-align:center}
   .bc-read .home-btn--quiet{padding:0 14px}
   .bc-read .home-step{width:44px;height:48px}
   .bc-read__do{padding-top:0}

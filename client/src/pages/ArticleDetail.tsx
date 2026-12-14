@@ -657,7 +657,11 @@ export default function ArticleDetail() {
   // A request that failed is not an article that does not exist. Telling a
   // reader the piece is gone when the server simply did not answer is a lie
   // the reader has no way to check, and it loses them for good.
-  if (rewrite ? rewriteQuery.isError : postQuery.isError) {
+  // Retired links without a saved row have no body to retry. A transient
+  // service failure still offers a retry and keeps the reader on this page.
+  const missingPost = postQuery.error?.data?.code === "NOT_FOUND" ||
+    postQuery.error?.data?.httpStatus === 404 || postQuery.error?.message === "post not found";
+  if (rewrite ? rewriteQuery.isError : postQuery.isError && !missingPost) {
     return (
       <Layout>
         <div style={{ padding: "var(--s-6) var(--s-4)" }}>
@@ -675,6 +679,7 @@ export default function ArticleDetail() {
   if (!post) {
     return (
       <Layout>
+        <SEOMeta title="Essay not found" description="Browse the essays or search LiveWell." noindex />
         <section className="nf" aria-labelledby="nf-title">
           <div className="nf__inner">
             <p className="eyebrow nf__eyebrow">Essay not found</p>

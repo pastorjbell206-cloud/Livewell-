@@ -22,18 +22,14 @@ export default function HomeFind() {
   const [initial] = useState(() => {
     const field = typeof document === "undefined" ? null
       : document.querySelector<HTMLInputElement>("#lw-shell .home-find__input");
-    return { field, focused: !!field && document.activeElement === field };
+    return { value: field?.value ?? "", focused: !!field && document.activeElement === field,
+      start: field?.selectionStart, end: field?.selectionEnd };
   });
-  const [query, setQuery] = useState(initial.field?.value ?? "");
+  const [query, setQuery] = useState(initial.value);
   useLayoutEffect(() => {
-    const { field, focused } = initial;
-    if (!field || !input.current) return;
-    setQuery(field.value);
-    if (focused) {
-      input.current.focus({ preventScroll: true });
-      input.current.setSelectionRange(field.selectionStart, field.selectionEnd);
-    }
-    initial.field = null;
+    if (!initial.focused || !input.current) return;
+    input.current.focus({ preventScroll: true });
+    input.current.setSelectionRange(initial.start ?? initial.value.length, initial.end ?? initial.value.length);
   }, [initial]);
   // Reads a typed reference once the parser has loaded; null until then.
   const [readPassage, setReadPassage] = useState<((q: string) => PassageMatch | null) | null>(null);

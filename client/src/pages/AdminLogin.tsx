@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
+import { SEOMeta } from "@/components/SEOMeta";
 import { trpc } from "@/lib/trpc";
 
 export default function AdminLogin() {
@@ -21,6 +22,7 @@ export default function AdminLogin() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (loading) return;
     setError(null);
     setLoading(true);
     try {
@@ -41,29 +43,30 @@ export default function AdminLogin() {
       }
       await utils.auth.me.invalidate();
       navigate("/admin");
-    } catch (err: any) {
-      setError(err?.message || "Login failed");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Login failed");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="admin-scope" style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--adm-bg-soft)" }}>
-      <div style={{ width: "100%", maxWidth: 440, padding: 32 }}>
+    <main className="admin-scope" style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--adm-bg-soft)" }}>
+      <div style={{ width: "100%", maxWidth: 440, padding: "clamp(1rem, 5vw, 2rem)", minWidth: 0, overflowWrap: "anywhere" }}>
         <form
           onSubmit={handleSubmit}
           style={{
             width: "100%",
-            padding: 32,
+            padding: "clamp(1rem, 6vw, 2rem)",
             background: "var(--card)",
             borderRadius: 8,
-            boxShadow: "0 4px 16px rgba(0,0,0,0.06)",
+            border: "1px solid var(--border)",
             fontFamily: "var(--U)",
           }}
         >
+          <SEOMeta title="Administrator sign in" description="Sign in to manage LiveWell." noindex />
           <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 8, color: "var(--ink)" }}>Admin Login</h1>
-          <p style={{ fontSize: 14, color: "var(--adm-gray-mid)", marginBottom: 24 }}>Enter your admin password to continue.</p>
+          <p style={{ fontSize: 14, color: "var(--ink-muted)", marginBottom: 24 }}>Enter your admin password to continue.</p>
 
           {setupNeeded && (
             <div style={{
@@ -98,16 +101,17 @@ export default function AdminLogin() {
             Password
           </label>
           <input
+            aria-describedby={error ? "login-error" : undefined}
             id="admin-password"
             type="password"
             autoComplete="current-password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => { setPassword(e.target.value); setError(null); }}
             required
-            style={{ width: "100%", padding: "10px 12px", fontSize: 16, border: "1px solid var(--adm-gray-pale)", borderRadius: 6, marginBottom: 16, boxSizing: "border-box" }}
+            style={{ width: "100%", minHeight: 46, padding: "10px 12px", fontSize: 16, border: "1px solid var(--ink-muted)", borderRadius: 6, marginBottom: 16, boxSizing: "border-box" }}
           />
           {error && (
-            <div role="alert" style={{ color: "var(--adm-error)", fontSize: 14, marginBottom: 12 }}>{error}</div>
+            <div id="login-error" role="alert" style={{ color: "var(--adm-error)", fontSize: 14, marginBottom: 12 }}>{error}</div>
           )}
           <button
             type="submit"
@@ -116,6 +120,7 @@ export default function AdminLogin() {
               width: "100%",
               padding: "10px 12px",
               fontSize: 16,
+              minHeight: 46,
               fontWeight: 600,
               color: "white",
               background: loading ? "var(--adm-gray-dim)" : "var(--ink)",
@@ -128,6 +133,6 @@ export default function AdminLogin() {
           </button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }
