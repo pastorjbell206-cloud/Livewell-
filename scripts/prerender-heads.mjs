@@ -3324,7 +3324,7 @@ async function main() {
           related: relatedHtml(e.slug, liveShelf()),
           summary: essaySummary(rewrite),
         })
-      : "";
+      : `<h1>${escapeHtml(title)}</h1>${e.blurb ? `<p>${escapeHtml(e.blurb)}</p>` : ""}<a href="/writing">All essays</a>`;
     writeRoute(template, { path: `/writing/${e.slug}` }, head, bodyHtml);
     wrote++;
     shelfWrote++;
