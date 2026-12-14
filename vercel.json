@@ -1351,12 +1351,17 @@
     },
     {
       "source": "/ebook/the-monster-in-the-mirror/The-Monster-in-the-Mirror.pdf",
-      "destination": "/ebook/the-monster-in-the-mirror/Blind-Spots.pdf",
+      "destination": "/books/blind-spots",
       "permanent": true
     },
     {
       "source": "/ebook/the-monster-in-the-mirror/The-Monster-in-the-Mirror.epub",
-      "destination": "/ebook/the-monster-in-the-mirror/Blind-Spots.epub",
+      "destination": "/books/blind-spots",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/the-monster-in-the-mirror/:path*",
+      "destination": "/books/blind-spots",
       "permanent": true
     },
     {

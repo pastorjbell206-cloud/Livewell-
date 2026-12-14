@@ -91,7 +91,7 @@ describe("the amounts data", () => {
 
   it("the ladder: full books, shorter books, booklets, guides, sheets", () => {
     expect(suggestedCents("ebook:when-god-bless-america")).toBe(899);
-    expect(suggestedCents("ebook:the-monster-in-the-mirror")).toBe(899);
+    expect(ITEMS["ebook:the-monster-in-the-mirror"]).toBeUndefined();
     expect(suggestedCents("ebook:believe")).toBe(899);
     expect(suggestedCents("ebook:the-reliability-of-scripture")).toBe(699);
     expect(suggestedCents("ebook:bible-and-homosexuality")).toBe(599);

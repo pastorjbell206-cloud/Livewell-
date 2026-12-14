@@ -142,6 +142,9 @@ function formerly(text, book) {
   const head = `    slug: "${book.slug}",\n    title: ${JSON.stringify(book.title)},\n`;
   const at = text.indexOf(head);
   if (at < 0) {
+    // A direct-sale book is not on the free list, so there is no `formerly` line to keep.
+    const catalog = read("shared/ebookCatalog.ts");
+    if (catalog.includes(`"${book.slug}"`) && catalog.includes("forSale: true")) return text;
     problems.push(`client/src/data/ebooks.ts has no entry that begins slug: "${book.slug}", title: ${JSON.stringify(book.title)}`);
     return text;
   }

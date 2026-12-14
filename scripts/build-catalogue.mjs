@@ -235,8 +235,9 @@ function essayItems(dbRows, staticRows) {
 
 /**
  * The three books on the /books shelf (client/src/lib/bookShelf.ts). Titles and summaries are the pages'
- * own SEOMeta strings (the " — by James Bell" suffix dropped). Every ebook is
- * free (James, 2026-11-18), so each lists its PDF and EPUB from data/ebooks.ts.
+ * own SEOMeta strings (the "by James Bell" suffix dropped). A book still on
+ * the free list names its PDF and EPUB. Blind Spots is the direct sale and
+ * has no public file here.
  */
 export const BOOKS = [
   ["a-higher-allegiance", "A Higher Allegiance", "A pastor's critique of political idolatry in the American church, drawn from Scripture, from church history, and from inside the sanctuary."],
@@ -247,7 +248,7 @@ export const BOOKS = [
 const ebookFiles = (e) => (e ? [file("PDF", e.pdf), ...(e.epub ? [file("EPUB", e.epub)] : [])] : []);
 
 function bookItems() {
-  // The three press books are coming soon. Their files stay in the repo and are not linked.
+  // The three press books do not list a public file. Blind Spots is the direct sale.
   return BOOKS.map(([slug, title, summary]) =>
     item({ kind: "Book", title, summary: clip(summary), href: `/books/${slug}` })
   );
