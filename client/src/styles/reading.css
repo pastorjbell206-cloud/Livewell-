@@ -97,13 +97,12 @@ html:root .home-sec--stage .btn { color: var(--on-light); background: var(--ligh
 .home-hero .home-film__title { font-size: clamp(1.375rem,4.9cqw,1.85rem); color: var(--stage-ink); font-weight: 550 }
 .home-film__kicker,.home-film__sub,.home-hero__art .lw-cap { display: none }
 .home-hero .home-film__pill {
-  min-height: 44px; background: var(--light); padding: .65rem 1rem; color: var(--ink);
+  min-height: 44px; background: var(--light); padding: .65rem 1rem; color: var(--on-light);
   font-size: .875rem; font-weight: 600; gap: .4rem; border-radius: 2rem;
 }
 .home-film__play:is(:hover,:focus-visible) .home-film__pill { background: #ffda83 }
 .home-hero .home-film__play:focus-visible { outline: 3px solid var(--light) !important; outline-offset: -4px !important }
-.home-hero__art { display: none }
-.home-hero__side:has(.home-film__play) .home-hero__art {
+.home-hero__side .home-hero__art {
   display: block; grid-area: 1 / 1; position: relative; pointer-events: none;
   align-self: stretch; margin: 0 0 calc(44px + 1.7rem);
   border-radius: .5rem .5rem 0 0; overflow: hidden;
@@ -173,7 +172,7 @@ html:root .home-sec--stage .btn { color: var(--on-light); background: var(--ligh
   .home-hero { padding-top: 1rem }
   .home-hero__inner { gap: 1.25rem }
   .home-hero .home-film__card { padding-block: .5rem }
-  .home-hero__side:has(.home-film__play) .home-hero__art { margin-bottom: calc(44px + 1rem) }
+  .home-hero__side .home-hero__art { margin-bottom: calc(44px + 1rem) }
   .home-hero .home-film__note { margin-top: .25rem }
   .welcome-label { margin-bottom: .7rem }
 }
@@ -195,7 +194,7 @@ html:root .home-sec--stage .btn { color: var(--on-light); background: var(--ligh
 .sn-find-form #nav-search-input::placeholder { color: var(--charcoal-fg-muted); opacity: 1 }
 .sn-find-form button {
   display: grid; place-items: center; flex: 0 0 44px; height: 44px; padding: 0;
-  background: var(--light); color: var(--ink); border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--light); color: var(--on-light); border-radius: 50%; border: 0; cursor: pointer;
 }
 .sn-sheet-in { max-width: 44rem }
 .sn-sheet .sn-sheet-ways { gap: 0 1rem; margin-bottom: .9rem }
@@ -357,15 +356,17 @@ html:root .sb-head .sb-optrow {
 }
 html:root .sb-head .sb-optrow svg { color: var(--stage-muted) }
 html:root .sb-head .sb-optrow[aria-expanded=true] { border-color: var(--light) }
-html:root .sb-head .sb-walkbtn { background: var(--light); border-color: var(--light); color: var(--ink) }
+html:root .sb-head .sb-walkbtn { background: var(--light); border-color: var(--light); color: var(--on-light) }
 .lw-main :is(.lw-door__n,.hx-era-range,.hx-year-count,.lw-cap) { font-size: .8125rem }
 
 /* Practice controls share the dark question panel, even on the paper page. */
+html:root .hts-try .btn.btn--quiet,
 html:root .cp-controls .btn.cp-read {
   color: var(--charcoal-fg);
   border-color: var(--charcoal-fg-muted);
   background: transparent;
 }
+html:root .hts-try .btn.btn--quiet:hover,
 html:root .cp-controls .btn.cp-read:is(:hover,[aria-pressed=true]) {
   color: var(--on-light);
   border-color: var(--light);
@@ -376,5 +377,4 @@ html:root .cp-controls .btn.cp-read:is(:hover,[aria-pressed=true]) {
   --ink: var(--page-ink);
   --bone: var(--card);
 }
-html:root .sb-head .sb-walkbtn { color: var(--on-light) }
 .lw-main .quote-share__btn { font-size: .8125rem; min-height: 44px; letter-spacing: .1em }
