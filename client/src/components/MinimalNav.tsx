@@ -225,9 +225,24 @@ export default function MinimalNav() {
     if (!mobileOpen && !searchOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    // The sheet opens on its first row, so a keyboard user starts inside it.
-    if (mobileOpen) sheetRef.current?.querySelector<HTMLElement>("a,button")?.focus();
+    // Keep keyboard focus in the header and sheet while the document is locked.
+    const navHeader = sheetRef.current?.closest("header");
+    const onTab = (event: KeyboardEvent) => {
+      if (event.key !== "Tab" || !navHeader) return;
+      const targets = Array.from(navHeader.querySelectorAll<HTMLElement>("a[href],button:not([disabled])"))
+        .filter((el) => el.getClientRects().length);
+      const first = targets[0], last = targets.at(-1);
+      if (first && last && document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    };
+    if (mobileOpen) {
+      sheetRef.current?.querySelector<HTMLElement>("a,button")?.focus();
+      document.addEventListener("keydown", onTab);
+    }
     return () => {
+      document.removeEventListener("keydown", onTab);
       document.body.style.overflow = prev;
     };
   }, [mobileOpen, searchOpen]);

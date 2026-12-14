@@ -327,3 +327,54 @@ html:root .ac-map__level:is(:hover,:focus-visible) { background: var(--bone-warm
   .home-hero__inner { display: block }
   html:root .pg-head { background: transparent; color: inherit; --head-ink: var(--ink); --head-muted: var(--ink-muted); --head-kicker: var(--ink) }
 }
+
+/* Account for the player's caption strip outside the drawing. */
+.home-hero .home-film__frame:has(.home-film__play) {
+  aspect-ratio: auto;
+  padding-top: 53.33333%;
+  height: calc(44px + 1.7rem);
+  box-sizing: content-box;
+}
+@media (max-width: 480px) {
+  .home-hero .home-film__frame:has(.home-film__play) { height: calc(44px + 1rem) }
+}
+.home-hero .home-film__frame:not(:has(.home-film__play)) { aspect-ratio: 16/9 }
+.home-hero__art svg { transform-origin: center }
+html:root .pg-head--inner .pg-action:not(.pg-action--quiet) { color: var(--bone); background: var(--ink); border-color: var(--ink) }
+html:root .pg-head--door .pg-action:not(.pg-action--quiet) { color: var(--on-light); background: var(--light); border-color: var(--light) }
+/* WIDE in StudyBible.tsx. Do not leave the fixed-width outline in the text
+   column during the frame between rotation and the matchMedia callback. */
+@media (max-width: 999px) {
+  #study-panel:not(.sb-panel) { display: none }
+}
+html:root .sb-head .sb-switch { border-radius: 2rem }
+html:root .sb-head .sb-optrow {
+  padding: .55rem .8rem;
+  text-decoration: none;
+  background: var(--stage-2);
+  color: var(--stage-ink);
+  border: 1px solid var(--charcoal-line);
+}
+html:root .sb-head .sb-optrow svg { color: var(--stage-muted) }
+html:root .sb-head .sb-optrow[aria-expanded=true] { border-color: var(--light) }
+html:root .sb-head .sb-walkbtn { background: var(--light); border-color: var(--light); color: var(--ink) }
+.lw-main :is(.lw-door__n,.hx-era-range,.hx-year-count,.lw-cap) { font-size: .8125rem }
+
+/* Practice controls share the dark question panel, even on the paper page. */
+html:root .cp-controls .btn.cp-read {
+  color: var(--charcoal-fg);
+  border-color: var(--charcoal-fg-muted);
+  background: transparent;
+}
+html:root .cp-controls .btn.cp-read:is(:hover,[aria-pressed=true]) {
+  color: var(--on-light);
+  border-color: var(--light);
+  background: var(--light);
+}
+/* Keep the language switch legible against the dark chapter masthead. */
+.sb-head #sb-opt-text [role=group] {
+  --ink: var(--page-ink);
+  --bone: var(--card);
+}
+html:root .sb-head .sb-walkbtn { color: var(--on-light) }
+.lw-main .quote-share__btn { font-size: .8125rem; min-height: 44px; letter-spacing: .1em }

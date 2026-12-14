@@ -237,46 +237,46 @@ export default function VerseFinder() {
       </InnerHead>
 
       {/* Daily Verse */}
-      <section style={{ padding: "36px 32px 0", background: "var(--paper)" }}>
+      <section style={{ padding: "var(--s-4) var(--gutter) 0", background: "var(--paper)" }}>
         <div className="wrap" style={{ maxWidth: "900px" }}>
           <div style={{
-            padding: "28px 32px",
+            padding: "var(--s-3)",
             background: "var(--card)",
             border: "1px solid var(--border)",
             borderRadius: "10px",
             borderLeft: "4px solid var(--gold)",
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "14px" }}>
-              <Sun size={16} style={{ color: "var(--gold)" }} />
-              <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.18em", color: "var(--gold)", fontFamily: "var(--U)", textTransform: "uppercase" }}>
+              <Sun size={16} style={{ color: "var(--mustard-text)" }} />
+              <span style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.18em", color: "var(--mustard-text)", fontFamily: "var(--U)", textTransform: "uppercase" }}>
                 Verse of the Day
               </span>
             </div>
-            <Link href={`/theology/passage?ref=${encodeURIComponent(dailyVerse.ref)}`} style={{ fontSize: "14px", fontWeight: 700, color: "var(--gold)", fontFamily: "var(--U)", display: "block", marginBottom: "8px", textDecoration: "none" }}>
+            <Link href={`/theology/passage?ref=${encodeURIComponent(dailyVerse.ref)}`} style={{ fontSize: "14px", fontWeight: 700, color: "var(--mustard-text)", fontFamily: "var(--U)", display: "block", marginBottom: "8px", textDecoration: "none" }}>
               {dailyVerse.ref} →
             </Link>
             <p style={{ fontSize: "16px", lineHeight: 1.8, color: "var(--ink)", fontFamily: "var(--B)", fontStyle: "italic", margin: "0 0 12px" }}>
               {dailyVerse.text}
             </p>
             <ScriptureNote rendering="unverified" />
-            <div style={{ display: "flex", gap: "8px", marginTop: "16px" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "16px" }}>
               <button
                 onClick={() => handleCopy(dailyVerse.ref, dailyVerse.text)}
                 aria-live="polite"
-                style={{ display: "flex", alignItems: "center", gap: "4px", padding: "6px 14px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "4px", fontSize: "12px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--ink3)", cursor: "pointer" }}
+                style={{ display: "flex", alignItems: "center", gap: "4px", padding: "6px 14px", minHeight: "44px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "4px", fontSize: "14px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--ink3)", cursor: "pointer" }}
               >
                 {copied === dailyVerse.ref ? <><Check size={12} /> Copied</> : <><Copy size={12} /> Copy</>}
               </button>
               <button
                 onClick={() => handleShare(dailyVerse.ref, dailyVerse.text)}
                 aria-live="polite"
-                style={{ display: "flex", alignItems: "center", gap: "4px", padding: "6px 14px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "4px", fontSize: "12px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--ink3)", cursor: "pointer" }}
+                style={{ display: "flex", alignItems: "center", gap: "4px", padding: "6px 14px", minHeight: "44px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "4px", fontSize: "14px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--ink3)", cursor: "pointer" }}
               >
                 {shared === dailyVerse.ref ? <><Check size={12} /> Copied</> : <><Share2 size={12} /> Share</>}
               </button>
             </div>
             {copyFailed === dailyVerse.ref && (
-              <p role="status" style={{ fontFamily: "var(--U)", fontSize: "12px", color: "var(--ink3)", margin: "10px 0 0" }}>
+              <p role="status" style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink3)", margin: "10px 0 0" }}>
                 Copy failed — select and copy manually.
               </p>
             )}
@@ -284,7 +284,7 @@ export default function VerseFinder() {
         </div>
       </section>
 
-      <section style={{ padding: "48px 32px", background: "var(--paper)" }}>
+      <section style={{ padding: "var(--s-5) var(--gutter)", background: "var(--paper)" }}>
         <div className="wrap" style={{ maxWidth: "900px" }}>
           {/* Search / Filter */}
           <div style={{ position: "relative", marginBottom: "20px" }}>
@@ -309,7 +309,7 @@ export default function VerseFinder() {
               }}
             />
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: "12px", marginBottom: "40px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 140px), 1fr))", gap: "12px", marginBottom: "40px" }}>
             {filteredTopics.map((topic) => (
               <button
                 key={topic}
@@ -336,27 +336,27 @@ export default function VerseFinder() {
           {selected && VERSES[selected] && (
             <div>
               <h2 style={{ fontSize: "24px", fontWeight: 600, fontFamily: "var(--F)", color: "var(--ink)", marginBottom: "24px" }}>
-                <BookOpen size={20} style={{ display: "inline", marginRight: "8px", color: "var(--gold)" }} />
+                <BookOpen size={20} style={{ display: "inline", marginRight: "8px", color: "var(--mustard-text)" }} />
                 Verses on {selected}
               </h2>
               <ScriptureNote rendering="unverified" />
               <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                 {VERSES[selected].map((v) => (
                   <div key={v.ref} style={{ padding: "24px", background: "var(--card)", border: "1px solid var(--border)", borderRadius: "8px", borderLeft: "4px solid var(--gold)" }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "12px" }}>
-                      <Link href={`/theology/passage?ref=${encodeURIComponent(v.ref)}`} style={{ fontSize: "14px", fontWeight: 700, color: "var(--gold)", fontFamily: "var(--U)", textDecoration: "none" }}>{v.ref} →</Link>
-                      <div style={{ display: "flex", gap: "6px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", marginBottom: "12px" }}>
+                      <Link href={`/theology/passage?ref=${encodeURIComponent(v.ref)}`} style={{ fontSize: "14px", fontWeight: 700, color: "var(--mustard-text)", fontFamily: "var(--U)", textDecoration: "none" }}>{v.ref} →</Link>
+                      <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
                         <button
                           onClick={() => handleCopy(v.ref, v.text)}
                           aria-live="polite"
-                          style={{ display: "flex", alignItems: "center", gap: "4px", padding: "4px 10px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "4px", fontSize: "12px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--ink3)", cursor: "pointer" }}
+                          style={{ display: "flex", alignItems: "center", gap: "4px", padding: "6px 10px", minHeight: "44px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "4px", fontSize: "14px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--ink3)", cursor: "pointer" }}
                         >
                           {copied === v.ref ? <><Check size={12} /> Copied</> : <><Copy size={12} /> Copy</>}
                         </button>
                         <button
                           onClick={() => handleShare(v.ref, v.text)}
                           aria-live="polite"
-                          style={{ display: "flex", alignItems: "center", gap: "4px", padding: "4px 10px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "4px", fontSize: "12px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--ink3)", cursor: "pointer" }}
+                          style={{ display: "flex", alignItems: "center", gap: "4px", padding: "6px 10px", minHeight: "44px", background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "4px", fontSize: "14px", fontFamily: "var(--U)", fontWeight: 600, color: "var(--ink3)", cursor: "pointer" }}
                         >
                           {shared === v.ref ? <><Check size={12} /> Copied</> : <><Share2 size={12} /> Share</>}
                         </button>
@@ -365,9 +365,9 @@ export default function VerseFinder() {
                           aria-pressed={isFavorite(`verse-${v.ref}`)}
                           style={{
                             display: "flex", alignItems: "center", gap: "4px",
-                            padding: "4px 10px", background: isFavorite(`verse-${v.ref}`) ? "var(--gold)" : "var(--cream)",
+                            padding: "6px 10px", minHeight: "44px", background: isFavorite(`verse-${v.ref}`) ? "var(--gold)" : "var(--cream)",
                             border: `1px solid ${isFavorite(`verse-${v.ref}`) ? "var(--gold)" : "var(--border)"}`,
-                            borderRadius: "4px", fontSize: "12px", fontFamily: "var(--U)",
+                            borderRadius: "4px", fontSize: "14px", fontFamily: "var(--U)",
                             fontWeight: 600,
                             color: isFavorite(`verse-${v.ref}`) ? "var(--charcoal)" : "var(--ink3)",
                             cursor: "pointer", transition: "all 0.2s",
@@ -380,7 +380,7 @@ export default function VerseFinder() {
                       </div>
                     </div>
                     {copyFailed === v.ref && (
-                      <p role="status" style={{ fontFamily: "var(--U)", fontSize: "12px", color: "var(--ink3)", margin: "0 0 10px" }}>
+                      <p role="status" style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink3)", margin: "0 0 10px" }}>
                         Copy failed — select and copy manually.
                       </p>
                     )}
