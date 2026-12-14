@@ -160,7 +160,7 @@ export default function Home() {
   const [headBefore, headAfter = ""] = HOME_HEADLINE.replace(/ \u2014/g, "\u00A0\u2014").split(HOME_LINKED_WORD);
 
   return (
-    <Layout>
+    <Layout hideFooterSignup>
       <SEOMeta
         title="LiveWell: Know What You Believe, and Why | James Bell"
         description={META_DESCRIPTION}
@@ -178,17 +178,20 @@ export default function Home() {
           <div className="home-hero__side">
             <HomeIntro />
             <PlateFrame className="home-hero__art" ratio={null} number="Plate I" title="The road">
-              <RoadPlate />
+              <RoadPlate decorative />
             </PlateFrame>
           </div>
           {/* Words first (James, 2026-12-01). */}
           <div className="home-hero__words">
             {/* The need first, in the welcome film's opening words; then the three steps. */}
+            <p className="welcome-label">Theology for everyday life</p>
             <p className="home-hero__line">{HOME_LINE}</p>
             <h1 className="home-hero__title">
               {headBefore}
               <Link href={HOME_LINKED_HREF}>{HOME_LINKED_WORD}</Link>
-              {headAfter}
+              {headAfter.split(". ").map((part, i, parts) => (
+                <span key={i}>{i > 0 && " "}{part}{i < parts.length - 1 && "."}</span>
+              ))}
             </h1>
             <HomeFind />
           </div>

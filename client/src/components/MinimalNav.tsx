@@ -145,6 +145,20 @@ export default function MinimalNav() {
   };
   const typedPassage = readPassage && searchQuery.trim() ? readPassage(searchQuery) : null;
 
+  // A sheet that survives rotation would keep the document locked behind the desktop bar.
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const desktop = window.matchMedia("(min-width: 1120px)");
+    const reset = () => {
+      hoverOpened.current = null;
+      setMobileOpen(false);
+      setSheetDoor(null);
+      setOpenDoor(null);
+    };
+    desktop.addEventListener?.("change", reset);
+    return () => desktop.removeEventListener?.("change", reset);
+  }, []);
+
   // A click anywhere outside the bar's doors folds an open panel.
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -197,6 +211,8 @@ export default function MinimalNav() {
     }
   };
   const openSearch = (e: React.MouseEvent<HTMLElement>) => {
+    setMobileOpen(false);
+    setOpenDoor(null);
     searchOpener.current = e.currentTarget;
     setSearchOpen(true);
   };
@@ -206,15 +222,15 @@ export default function MinimalNav() {
   };
 
   useEffect(() => {
-    if (!mobileOpen) return;
+    if (!mobileOpen && !searchOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     // The sheet opens on its first row, so a keyboard user starts inside it.
-    sheetRef.current?.querySelector<HTMLElement>("a,button")?.focus();
+    if (mobileOpen) sheetRef.current?.querySelector<HTMLElement>("a,button")?.focus();
     return () => {
       document.body.style.overflow = prev;
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, searchOpen]);
 
   /** Move focus among the door controls by an offset, wrapping at the ends. */
   const moveDoor = (from: HTMLElement, by: number) => {
@@ -266,6 +282,7 @@ export default function MinimalNav() {
       {/* Search Overlay */}
       {searchOpen && (
         <div
+          className="sn-find"
           ref={searchPanelRef}
           role="dialog"
           aria-modal="true"
@@ -280,26 +297,28 @@ export default function MinimalNav() {
             display: "flex",
             alignItems: "flex-start",
             justifyContent: "center",
-            paddingTop: "120px",
+            paddingTop: "clamp(56px, 12dvh, 108px)",
+            overflowY: "auto",
+            overscrollBehavior: "contain",
           }}
           onClick={e => {
             if (e.target === e.currentTarget) closeSearch();
           }}
         >
-          <div style={{ width: "100%", maxWidth: "680px", padding: "0 32px" }}>
+          <div style={{ width: "100%", maxWidth: "704px", padding: "0 var(--gutter) 48px" }}>
             <p
               style={{
                 fontFamily: "var(--U)",
-                fontSize: "11px",
+                fontSize: "13px",
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",
-                color: "rgba(245,240,230,0.45)",
+                color: "var(--charcoal-fg-muted)",
                 marginBottom: "16px",
               }}
             >
               Look up a passage or ask a question
             </p>
-            <form onSubmit={handleSearch}>
+            <form className="sn-find-form" onSubmit={handleSearch}>
               <label
                 htmlFor="nav-search-input"
                 style={{
@@ -325,7 +344,7 @@ export default function MinimalNav() {
                   background: "transparent",
                   border: "none",
                   borderBottom: "2px solid var(--mustard)",
-                  fontSize: "clamp(28px, 4vw, 48px)",
+                  fontSize: "clamp(20px, 5.7vw, 38px)",
                   color: "var(--charcoal-fg)",
                   outline: "none",
                   padding: "8px 0 16px",
@@ -333,6 +352,7 @@ export default function MinimalNav() {
                   fontFamily: "var(--F)",
                 }}
               />
+              <button type="submit" aria-label="Run search"><Search size={22} aria-hidden /></button>
             </form>
             {typedPassage && (
               <Link
@@ -374,7 +394,7 @@ export default function MinimalNav() {
                     fontFamily: "var(--U)",
                     fontSize: "13px",
                     border: "1px solid rgba(245,240,230,0.2)",
-                    color: "rgba(245,240,230,0.6)",
+                    color: "var(--charcoal-fg)",
                     padding: "6px 16px",
                     borderRadius: "999px",
                     textDecoration: "none",
@@ -390,11 +410,11 @@ export default function MinimalNav() {
               aria-label="Close search"
               style={{
                 position: "fixed",
-                top: "32px",
-                right: "40px",
+                top: "8px",
+                right: "var(--gutter)",
                 minWidth: "44px",
                 minHeight: "44px",
-                color: "rgba(245,240,230,0.45)",
+                color: "var(--charcoal-fg)",
                 fontSize: "30px",
                 background: "none",
                 border: "none",
@@ -441,17 +461,17 @@ export default function MinimalNav() {
         >
           <div style={{ display: "flex", alignItems: "center", gap: "4px", minWidth: 0 }}>
           <AppBack />
-          <Link href="/" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: "44px" }}>
+          <Link href="/" className="sn-brand" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: "44px" }}>
             <div>
               <div
                 style={{
                   fontFamily: "var(--F)",
-                  fontSize: "20px",
-                  fontWeight: 500,
+                  fontSize: "1.85rem",
+                  fontWeight: 600,
+                  letterSpacing: "-0.045em",
                   color: "var(--ink)",
                   lineHeight: 1,
-                  paddingBottom: "4px",
-                  borderBottom: "2px solid var(--mustard)",
+                  paddingBottom: "1px",
                 }}
               >
                 LiveWell
@@ -463,9 +483,9 @@ export default function MinimalNav() {
                   fontFamily: "var(--U)",
                   fontSize: "11px",
                   color: "var(--ink-muted)",
-                  letterSpacing: "0.15em",
+                  letterSpacing: "0.105em",
                   textTransform: "uppercase",
-                  marginTop: "4px",
+                  marginTop: "2px",
                   fontWeight: 500,
                 }}
               >

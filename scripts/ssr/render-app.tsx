@@ -14,6 +14,12 @@ import { getQueryKey } from "@trpc/react-query";
 import { trpc } from "@/lib/trpc";
 import { GIVING } from "@/lib/giving";
 import App from "@/App";
+import RoadPlate from "@/components/art/RoadPlate";
+import { renderToStaticMarkup } from "react-dom/server";
+
+export function renderWelcomeArt() {
+  return renderToStaticMarkup(<RoadPlate decorative />);
+}
 
 export async function renderApp(ms = 8000): Promise<string> {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } } });

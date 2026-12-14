@@ -274,7 +274,7 @@ export default function Writing() {
         plate={sectionFilter ? SECTION_PLATE[sectionFilter.slug] ?? "quill" : "quill"}
       >
         {/* Where else James writes, on the unfiltered shelf (lib/channels.ts). */}
-        {!filtering && <FollowRow label="Also on" connect={false} style={{ marginTop: "var(--s-1)" }} />}
+        {!filtering && <FollowRow tone="dark" label="Also on" connect={false} style={{ marginTop: "var(--s-1)" }} />}
         {/* Above the shelf, so it does not move while the reader types. */}
         <SearchBox value={search} onChange={setSearch} />
         {filtering && (

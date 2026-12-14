@@ -37,7 +37,7 @@ function setTrackMode(track: TextTrack, on: boolean): void {
 
 /** The note under the film; the static hero writes the same words. */
 export function introNote(seconds: number): string {
-  return `Welcome to LiveWell, in ${lengthLabel(seconds)}. Read aloud by a computer-made voice, not a person.`;
+  return `${lengthLabel(seconds)} · Computer-generated narration`;
 }
 
 export default function HomeIntro() {
@@ -119,7 +119,7 @@ export default function HomeIntro() {
           </span>
         </button>
         <details className="home-film__words">
-          <summary>Read the words</summary>
+          <summary>Read transcript</summary>
           <ol>
             {intro.lines.map((line, i) => (
               <li key={i}>{line}</li>

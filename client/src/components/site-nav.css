@@ -62,9 +62,9 @@
 .sn-sheet-row--help svg{color:var(--mustard-text)}
 .sn-sheet-row--subscribe{justify-content:center;background:var(--ink);color:var(--bone);border-color:var(--ink);border-bottom:2px solid var(--mustard)}
 
-/* ---- Which set shows: the doors from 1024px, the menu button below ---- */
-@media(max-width:1023px){.desktop-nav{display:none!important}.mobile-nav{display:flex!important}}
-@media(min-width:1024px){.mobile-nav{display:none!important}.desktop-nav{display:flex!important}}
+/* ---- Which set shows: the doors from 1120px, the menu button below ---- */
+@media(max-width:1119px){.desktop-nav{display:none!important}.mobile-nav{display:flex!important}}
+@media(min-width:1120px){.mobile-nav{display:none!important}.desktop-nav{display:flex!important}}
 
 /* A 360px phone: the name, Find Help, search, Subscribe and the menu do not
  * fit on one line, so Subscribe waits in the menu (the phone pass, 2026-11-18). */
