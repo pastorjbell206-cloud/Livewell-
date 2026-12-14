@@ -1,7 +1,7 @@
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import { useState } from "react";
-import { Mail, MapPin, Send, CheckCircle } from "lucide-react";
+import { Mail, Send, CheckCircle } from "lucide-react";
 
 export default function WorkWithJames() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
@@ -80,10 +80,6 @@ export default function WorkWithJames() {
                 <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
                   <Mail size={16} style={{ color: "var(--gold)" }} />
                   <a href="mailto:Pastorjbell206@gmail.com" style={{ color: "var(--ink)", fontSize: "14px", fontFamily: "var(--U)" }}>Pastorjbell206@gmail.com</a>
-                </div>
-                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <MapPin size={16} style={{ color: "var(--gold)" }} />
-                  <span style={{ color: "var(--ink3)", fontSize: "14px", fontFamily: "var(--U)" }}>Fenton, Michigan</span>
                 </div>
               </div>
             </div>

@@ -223,20 +223,6 @@
     "curious",
     "church-hurt"
   ],
-  "slots": [
-    {
-      "section": "whyHard",
-      "note": "If he chooses to, he could add in his own words what he found when he examined the Bible for himself, beside the closing of the happening section. The page does not say what he believed before he believed."
-    },
-    {
-      "section": "faq",
-      "note": "Where James lands on inerrancy and infallibility, and why, in his own words. The answer to What does inerrancy mean gives each position its verse and its comfort, names it a question that divides churches but not the faith, and gives no landing. Pages in his voice already land: the closing judgment of /theology/doctrine/inerrancy (confesses Scripture's total truthfulness and trusts inerrancy's instinct more than its apparatus), the closing judgment of /theology/doctrine/scripture (the highest view of Scripture's truthfulness, held with the infallibility and confessional writers' cautions), and the essay Inerrancy, Infallibility, and the Word You Can Trust (ties the Bible's truthfulness to its saving purpose). Any landing added here should agree with those, or they should be reconciled first."
-    },
-    {
-      "section": "helping",
-      "note": "As a father of five sons, what James would want a parent to know when a child comes home doubting the Bible, in his own words and without describing his sons' private faith. It would sit beside the sentence about questions at his table."
-    }
-  ],
   "sources": [
     {
       "claim": "The Council of Nicaea (325), called by Constantine, dealt with the teaching of Arius, the date of Easter, and church order; its surviving creed, canons, and letters say nothing about which books belong in the Bible.",
@@ -261,7 +247,7 @@
     {
       "claim": "The Chicago Statement on Biblical Inerrancy (1978), Article XIII, denies that inerrancy is negated by a lack of modern technical precision, observational descriptions of nature, round numbers, the topical arrangement of material, variant selections of material in parallel accounts, or free citations. Article XIX affirms that confessing inerrancy is vital to a sound understanding of the faith, denies that the confession is necessary for salvation, and denies that inerrancy can be rejected without grave consequences.",
       "cite": "International Council on Biblical Inerrancy, The Chicago Statement on Biblical Inerrancy (1978), Articles XIII and XIX",
-      "url": "https://www.etsjets.org/files/documents/Chicago_Statement.pdf"
+      "url": "https://etsjets.org/wp-content/uploads/2026/01/Chicago_Statement.pdf"
     },
     {
       "claim": "No original manuscript of any New Testament book survives; the surviving copies, made from generations after the writing onward, are numerous and come from many regions; most differences among them are matters of spelling, word order, and similar slips, a smaller number affect the meaning, and comparing the copies is how textual critics identify where scribes erred.",

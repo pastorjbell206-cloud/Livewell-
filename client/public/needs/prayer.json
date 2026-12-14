@@ -211,31 +211,7 @@
       "a": "Some days the words are simply gone. Let one word be your prayer: *help*, or someone's name, or *Jesus*. Paul says that when we don't know how to pray, “the Spirit Himself intercedes for us with groans too deep for words” (Romans 8:26). Tell a friend or your pastor that you can't pray right now, and ask them to pray for you. And if the silence has come with a heaviness that won't lift, talk with a doctor or counselor too."
     }
   ],
-  "related": [
-    "reading-the-bible",
-    "doubt",
-    "new-believer",
-    "curious",
-    "anxiety"
-  ],
-  "slots": [
-    {
-      "section": "whyHard",
-      "note": " The paragraph on the sense of an empty room is written to stand without it."
-    },
-    {
-      "section": "scripture",
-      "note": "In the Luke 11:9-13 reading, James could add what the word Father meant to a boy raised without one, and what being a father of five sons has taught him about Jesus's how-much-more argument. The reading stands without it."
-    },
-    {
-      "section": "thisWeek",
-      "note": "James could describe the daily prayer habit he actually keeps as a pastor, as one real example beside the six steps."
-    },
-    {
-      "section": "helping",
-      "note": "James could add, in his own words, how he has taught his sons to pray."
-    }
-  ],
+  "related": ["reading-the-bible", "doubt", "new-believer", "curious", "anxiety"],
   "sources": [
     {
       "claim": "The Didache sets down the Lord's Prayer and tells Christians to pray it three times a day.",

@@ -221,28 +221,6 @@
     "purpose",
     "grief"
   ],
-  "slots": [
-    {
-      "section": "happening",
-      "note": "After the sentence saying James was raised without a father and has five sons: if he is willing, a few sentences in his own words on becoming a father without having had one (what he didn't know, what he had to learn, and from whom). Nothing about his childhood or his sons beyond those two facts has been written for him. The page stands without it."
-    },
-    {
-      "section": "whyHard",
-      "note": "The church paragraph states James's conviction as a pastor (we pastors have done this). He could add, in his own words, what he believes a church owes men raising children without having had a father, and the mothers raising children alone. No program or practice has been described for him."
-    },
-    {
-      "section": "thisWeek",
-      "note": "Step 4, older men to watch: if there were men who showed James what a father's ordinary life looks like, a sentence about them in his own words, naming no one without consent. The step stands without it."
-    },
-    {
-      "section": "helping",
-      "note": "The paragraph for mothers raising children without their father says nothing about who raised James, and nothing should be assumed. If he wants, a sentence in his own words about who raised him and what they gave him; the paragraph stands without it."
-    },
-    {
-      "section": "faq",
-      "note": " (Voice pass, 2026-11-18: that biography sentence was cut as a repeated stamp; the place for his own words is unchanged.)"
-    }
-  ],
   "sources": [
     {
       "claim": "In The Future of an Illusion (1927), Freud argued that religious ideas are illusions, fulfilments of wishes rooted in childhood helplessness and the longing for a protecting father. He defined an illusion as a belief in which a wish is prominent in its motivation, granted that illusions need not be false, judged some religious doctrines so improbable that they may be compared to delusions, and wrote that most of them can be neither proved nor refuted. His account also makes the child fear the father as well as long for him.",
@@ -272,6 +250,6 @@
   ],
   "reviewed": {
     "on": "2026-09-30",
-    "notes": "Second-pass editorial review, 2026-09-30; it supersedes the writer's self-check. Checked in order against docs/grow/CARE-PAGE-SPEC.md and the review brief (truth, Scripture, theology, care, voice, links, the four readers); node scripts/validate-needs.mjs fatherless is clean and the CarePage render test passes. Truth: every passage and inline reference read in context with scripts/bsb.mjs --verses. Freud re-confirmed through search excerpts of the Strachey text: helplessness and the longing for a protecting father; an illusion defined by the wish behind it, not by falsity; some doctrines so improbable they resemble delusions, most neither provable nor refutable. The answer now says that fairly. Its closing argument (the Father of the Gospels 'behaves unlike a wish', Mark 14:36) was cut: Freud's own account already includes a feared and demanding father (the child fears him no less than it longs for him), so it did not answer him, and a skeptic who knows the book would feel handled; the answer now rests on the resurrection as a claim open to evidence. 'God calls himself a father of the fatherless' corrected: Psalm 68:5 is the psalmist speaking. 1 Timothy 1:2 and 2 Timothy 3:10 replaced by 1 Corinthians 4:17 and Philippians 4:9, undisputed letters, where the sentence rested on Paul's own relationship or example. The writer's three generalizations: the screens line (fathers as fool or tyrant) cut as not defensible; churches sorting people by age kept, as a plain description of age-graded ministry; 'In most English Bibles the Old Testament ends with Malachi' corrected to 'In the order Protestant Bibles follow' (the Hebrew Bible ends with Chronicles, and other orders differ). Ezekiel 18: the reading now says the chapter is about who answers to God for sin (18:10-13, 19-20, 25), not family habits, before applying the son who sees and considers, and it ends on the chapter's own invitation (18:32); the FAQ now says God does not sentence children for their fathers' sins instead of 'sentenced to their fathers' lives'. Care: the honor answer now opens by saying plainly that honoring an abusive father never requires contact or putting yourself or your children where he can hurt you; a spouse who has been afraid of their partner's anger is sent to the Domestic Violence Hotline before raising the pattern; a child's disclosure is reported, while an adult's is met by believing, helping to safety, and letting the survivor decide the next steps except where the law requires a report; the signs now say where to report and add 911 for a minor in danger; no promise that a church has a benevolence fund. Voice: the vow line said twice, 'predictable' used three times, and a doubled antithesis in the Ephesians 3 paragraph fixed; the prayer's closing Let anaphora varied. Links: every kit target opened and every label matches. Flag, not changed here: three linked essays narrate James's experience beyond the bare facts (/writing/the-father-wound-and-the-god-question; /writing/raising-sons-manhood, which says who raised him and that men stepped into the gap; /writing/what-fatherhood-requires, with a story of a father after a service and lines about his sons); this page does not repeat or rely on them."
+    "notes": "Internal review notes are kept outside the public site (moved 2026-12-11 under Charter v2, 13.1)."
   }
 }

@@ -220,32 +220,6 @@
     "new-believer",
     "decisions"
   ],
-  "slots": [
-    {
-      "section": "faq",
-      "note": "Where James lands on drinking, moderation or abstinence, in his own words, and, if he wishes, the tradition his view comes from. The answer to 'Is drinking alcohol a sin?' gives each view its texts and its comfort and deliberately does not land, and the temperance paragraph of Why this is so hard reads that history both ways. The addiction page carries the same slot, so one statement from James could serve both pages."
-    },
-    {
-      "section": "faq",
-      "note": "Where James lands on tattoos, and how he reads Leviticus 19:28: with the beard and fabric laws as a mark of Israel's separation, or as still speaking to how believers mark their bodies. The FAQ answer states both readings and does not land."
-    },
-    {
-      "section": "faq",
-      "note": "Where James lands on gambling: a lottery ticket, an office pool, a church raffle, a sports-betting app. The answer states the view that gambling is wrong in itself and the view that small stakes spent as entertainment are permitted, gives each its texts, and does not land."
-    },
-    {
-      "section": "faq",
-      "note": "If James wants to, a sentence on where he lands on swearing (whether some words are wrong in themselves or wrong by what they do) and on smoking and vaping. Both answers state the views and say only what both sides share."
-    },
-    {
-      "section": "whyHard",
-      "note": " He could add, in his own words, how the church's rules about drinking, cards, or tattoos looked to him from outside, or how he sorted Scripture's lines from a church's after he believed. Only from James; the paragraph stands without it. (Voice pass, 2026-11-18: that biography sentence was cut as a repeated stamp; the place for his own words is unchanged.)"
-    },
-    {
-      "section": "helping",
-      "note": "The page states only James's conviction as a father of five sons, that he would rather they hear from him which rules are his and which are God's. He could add, in his own words, how he talks with his sons about drinking, tattoos, or gambling. No story has been written for him. (Voice pass, 2026-11-18: that biography sentence was cut as a repeated stamp; the place for his own words is unchanged.)"
-    }
-  ],
   "sources": [
     {
       "claim": "In 1869 Thomas Bramwell Welch, a physician and dentist in Vineland, New Jersey, pasteurized Concord grape juice as an unfermented communion wine for his church; unfermented grape juice later replaced wine in many American churches.",
@@ -280,6 +254,6 @@
   ],
   "reviewed": {
     "on": "2026-10-01",
-    "notes": "Second pass (editorial review): Truth. Every passage setting rechecked with scripts/bsb.mjs --verses (Mark 7:1-23; Romans 1:13, 12:1, 13:11-15:3; 1 Corinthians 4:3-5, 6:12-20, 8, 9:19-22, 10:14-33; Galatians 2:1-5, 5, 6:12-13; Acts 16:1-4; Colossians 2:16-23; Leviticus 19:9-37; Deuteronomy 14:1-2, 24-26; Numbers 6:3, 20; Jeremiah 35; Proverbs 16:33, 23:29-32; John 19:23-24; Matthew 5:33-37, 12:34; Exodus 20:7; Ephesians 4:28-29, 5:3-4, 5:18, 6:1; 1 Timothy 5:8, 6:9-10; Psalm 104:14-15, 139:23). Fixed: the gambling answer said Scripture never describes lots as a wager, but the soldiers cast lots for Jesus' tunic to see who would get it (John 19:24), so it now says usually; the Colossian opponents are described by what 2:16 and 2:21 name (rules about food and drink), not as adding food laws; works of the flesh now follows the BSB's acts; the Scripture intro no longer says Rome was divided over wine; the Galatian demand is glossed from 5:4 (as though Christ were not enough), not in order to belong. 1 Corinthians 8 in context: the weak brother is weak in conscience, not willpower (8:7, 10, 12), so the reading no longer makes a friend fighting to stay sober the nearest modern case; it names a new believer whose conscience ties wine to the life he left and extends the same love to the friend in recovery. Kept, as well established and stated no more strongly than that: wine at the Lord's Table for most of church history, Welch's grape juice for communion in 1869, the temperance movement's part in Prohibition (1920 to 1933), smoking harms nearly every organ. Sources: the uncertain CDC vaping address dropped; the page now says only that nicotine, smoked or vaped, is highly addictive, not that most vapes contain it; the withdrawal claim now says drinking heavily every day, matching the page. Tilt: the drinking FAQ opened by saying Scripture forbids drunkenness, not wine, a landing before either side spoke; it now says Scripture plainly forbids drunkenness and that whether to drink at all is where faithful Christians differ. The smoking FAQ no longer tells one side its verse should not be stretched (it gives 1 Corinthians 6:19 its context and its reach) and calls mastery a real danger, not the real one. The permissive view of gambling now has its comfort, and the second view of swearing its verse (the test of Ephesians 4:29). The spouse counsel asked only the freer spouse to bend; both now get their due. Parents are warned against saying nothing as well as against passing off a house rule as God's. The legalist and the libertine now belong to neither camp, with Colossians 2:23 cutting both ways. Care: addiction named plainly and linked to /help/addiction without shaming anyone who drinks in freedom; a reader in recovery is told nothing here invites testing (answer, the thirty-day step, drinking FAQ), and Come on, one won't hurt joins the things not to say; the withdrawal warning is for heavy daily drinking, so a nightly glass is not sent to a doctor; take the keys if you safely can. Voice: one Not X. Y. left in the Scripture section; sayings in italics; adiaphora explained in plain words at first use. Length: repetition cut (Corban and Galatians 5:13 repeated in whyHard, the spouse paragraph in helping merged into the step that covers spouses, the Romans 14:23 restatement, the sort and question lists repeated between What's going on and the steps, so the sort step became part of the questions step); 4,402 to 4,342 words, after about 80 words of balance and recovery lines. Kit: every target opened. The creed essay (general first-person experience claims, not the best resource) replaced by the clean 1 Corinthians 8 study notes. The alcohol and gambling Wisdom pages each lean one way (wine as a gift with mastery as the only line; the bet as wanting wealth without work), so their labels now say what each argues; the gambling page's unsourced lines on the Reformers and Wesley are not repeated here. Read as the midnight reader, a skeptic, a pastor of either conviction, and a licensed counselor. node scripts/validate-needs.mjs is-it-a-sin is clean and the CarePage render test passes. This supersedes the writer's self-check (which replaced the starter, keeping its slug, rank, states, best askedAs, and four Wisdom links). Before release, re-open the Welch, Prohibition, and CDC smoking sources, which were confirmed only through search excerpts."
+    "notes": "Internal review notes are kept outside the public site (moved 2026-12-11 under Charter v2, 13.1)."
   }
 }

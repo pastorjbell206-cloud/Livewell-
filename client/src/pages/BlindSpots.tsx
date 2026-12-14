@@ -152,6 +152,9 @@ export default function BlindSpots() {
           </h2>
           <ul style={{ listStyle: "none", margin: 0, padding: 0, fontFamily: "var(--B)", fontSize: "18px", lineHeight: 1.5 }}>
             <li style={{ margin: "0 0 0.9em" }}>
+              <Link href="/books/blind-spots-kit">Blind Spots church study kit</Link>. Eight sessions for a church group. The Session 1 sample is not public yet.
+            </li>
+            <li style={{ margin: "0 0 0.9em" }}>
               <Link href="/study/how-to-study">How to Study the Bible, in Seven Steps</Link>. A short method you can use this week.
             </li>
             <li style={{ margin: "0 0 0.9em" }}>

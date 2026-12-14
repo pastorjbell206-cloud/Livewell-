@@ -231,24 +231,6 @@
     "decisions",
     "empty"
   ],
-  "slots": [
-    {
-      "section": "happening",
-      "note": "James could add, in his own words, what fear for his five sons' future has looked like in his own home and what he does with it. The page stands without it."
-    },
-    {
-      "section": "whyHard",
-      "note": " The paragraph that begins with his is written to stand without it."
-    },
-    {
-      "section": "scripture",
-      "note": "Beside Matthew 6:32 (your heavenly Father knows what you need), James could add what it has meant to trust a Father with the future as a man raised without a father."
-    },
-    {
-      "section": "faq",
-      "note": "The end-times answer states only the creedal center and leaves the timeline open, as a second-order question. If James wants to say where he lands on the millennium and the order of events, it belongs there, in his own words."
-    }
-  ],
   "sources": [
     {
       "claim": "The Visigoths under Alaric sacked Rome in 410, pagans blamed the abandonment of the old gods for the disaster, and Augustine wrote The City of God (roughly 413 to 426) in response.",
@@ -268,6 +250,6 @@
   ],
   "reviewed": {
     "on": "2026-09-29",
-    "notes": "Second-pass review, done in full from the top; node scripts/validate-needs.mjs fear-of-the-future is clean. Truth: every quotation in the prose was checked with node scripts/bsb.mjs against the verse it cites, and all match. Augustine confirmed through search-engine excerpts of Britannica (direct fetches are blocked here): Alaric's Visigoths sacked Rome in 410, pagans blamed Christianity, and The City of God was written about 413 to 426; the two cities are now described as Augustine framed them, the city of God being those who love God (source added: The City of God 14.28). The Psalm 23:4 Hebrew note was checked against the site's STEPBible lexicon (H6757: death-shadow, deep darkness; figuratively distress, extreme danger, the place of the dead), and any extreme danger was narrowed to match. Softened or corrected: Psalm 23 now carries David's name (the site's own note says many scholars read the title as marking a collection); every passage above became several; for most of the West's history became for centuries; the Jeremiah 29:10 paraphrase now follows the text (Babylon's seventy years); Jesus praises the builder (Luke 14:28) became takes it for granted; the Luke 21 answer no longer puts Romans 8 in Jesus' mouth; step 3 no longer calls Psalm 23:4 something God said; the Isaiah 41:10 reading no longer claims the command rests only on God's presence or repeats the answer's closing antithesis. Added James 4:15 to the planning answer and Hebrews 1:2 to the end-times answer, which still leaves the timeline open (slot kept for James's landing; the linked study guide states all three millennial views without crowning one). Voice: removed a doubled not-X-Y in Habakkuk and in step 1, the recipe-for cliche, the parent sentence's triplet, and phrasing that duplicated the anxiety page's news paragraph; the atheism paragraph concedes the unbeliever's courage and names what it cannot offer. Links: What's going on now sends clinical anxiety to /help/anxiety; /help/diagnosis, /help/job-loss, and /help/money pointed at needs with no care page (CarePage shows That page is not here yet), so they now use /help?need=<slug> and say Find Help has a place to start; every kit label checked against its target, and the plan label matches plans-index. Care: the threat sign sends someone afraid of a person at home to the National Domestic Violence Hotline (on Find Help) before the police; the panic sign says to have unchecked symptoms seen right away; the helper's next step says to stay with the person and call 911 in immediate danger. Read as the person at midnight on a phone, the skeptic, the pastor, and a licensed counselor. Before release, open the Britannica source directly."
+    "notes": "Internal review notes are kept outside the public site (moved 2026-12-11 under Charter v2, 13.1)."
   }
 }

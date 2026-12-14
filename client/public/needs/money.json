@@ -233,24 +233,6 @@
     "job-loss",
     "empty"
   ],
-  "slots": [
-    {
-      "section": "faq",
-      "note": "Where James lands on the tithe and on giving while in debt, in his own words, and the tradition his view comes from. The answer to 'Should I tithe if I'm in debt?' states three views (the tithe as a continuing norm, New Testament proportional and cheerful giving, and the pastoral case for a family in crisis), gives each its text, and deliberately does not land."
-    },
-    {
-      "section": "whyHard",
-      "note": " He could add, in his own words, how the offering plate or the television preachers looked to him before he believed. Only from James; the paragraph stands without it."
-    },
-    {
-      "section": "happening",
-      "note": "The page states only James's stance as a father of five sons (he won't pretend the weight of providing is small). He could add, in his own words, what providing for a large household has asked of him, or, as a man raised without a father, what a household under money strain teaches a child. No story has been written for him. (Voice pass, 2026-11-18: that biography sentence was cut as a repeated stamp; the place for his own words is unchanged.)"
-    },
-    {
-      "section": "moreHelp",
-      "note": "Whether First Baptist Church of Fenton has a benevolence process or people who help with budgets, and any nonprofit credit counselors or legal aid offices near Fenton that James trusts enough to name. Only from James."
-    }
-  ],
   "sources": [
     {
       "claim": "The Council of Nicaea (325), which produced the original Nicene Creed, ruled in its seventeenth canon that clergy who lend at interest are to be deposed.",
@@ -320,6 +302,6 @@
   ],
   "reviewed": {
     "on": "2026-09-30",
-    "notes": "Second editorial pass (2026-09-30) over the writer's self-check. Truth: the Council of Nicaea's canon 17 (325; clergy who take interest are deposed and struck from the list) and the 1958 Fresno mailing of unsolicited BankAmericards by Bank of America were re-checked through search excerpts (New Advent, KVPR, and Visa's history; direct fetches are egress-blocked here) and stand as written. James K. A. Smith is now credited only with what the summaries of Desiring the Kingdom confirm, the liturgy of the shopping mall training our loves below conscious thought; advertising was cut from the sentence and from sources. 1 Timothy is no longer Paul wrote this: the letter comes to Timothy in Paul's name, in line with the Study Bible's authorship note on the Pastoral Letters, and 1 Timothy 6:18 is read as Timothy told to teach the rich, as the text says. Not financial advice: More help now opens with a plain sentence in James's stance (a pastor, not a financial adviser or a lawyer; nothing on this page is financial or legal advice), alongside This week, the last question, and the page's own line. Prosperity guard: 2 Corinthians 9 is still read for the harvest Paul names (righteousness and generosity; God supplies the giver so the giver can keep giving); the pay-me-back answer now keeps Matthew 6:4's promise of reward and points to the treasure Jesus names in heaven (Matthew 6:20) instead of passing over it; the Scripture intro ends on the Father who knows what you need for today instead of a signpost. Malachi 3:10 and Luke 6:38 are still left out rather than half-handled; the second pass read Luke 6:35-38 and agrees a single sentence cannot do it justice. Tithe: three views, no landing, still under the limit (196 words); the second view now has its own comfort (2 Corinthians 8:12, God accepts a gift according to what one has), matching the first view's for-them line, and gives up part of its 2 Corinthians 9:7 quotation to make room; the slot stands. Safety: crisisTopics abuse now puts the Domestic Violence Hotline (with 988, RAINN, and 911) in the help lines at the foot of the page, id help-now, so every sentence that sent the reader to Find Help for the number now points to the lines at the end of this page (the answer, What's going on, More help, the spouse answer); the This week intro names the National Domestic Violence Hotline in full, since the printed worksheet shows it without the foot; the control sign in More help now says to reach the Hotline; the spouse answer adds that couples counseling isn't safe with a partner you're afraid of; the helper is told to ask directly about suicide (NIMH, added to sources). Voice: the maybe, maybe, maybe anaphora in the answer is gone; the spiritual explanation in What's going on now gets its concession (money does compete for our trust) before the correction; the pamphlet line shame grows in secret is rewritten; the Why this is so hard verdict no longer repeats the Proverbs reading's who you are and ends on Luke 12:15 cutting both ways. Flagged, not changed: /writing/payday-lending-christians tells a first-person story of a man in James's office and says James has preached about money for fifteen years; the care page repeats none of it. Still to re-open at the source before release: every entry in sources. Validator clean; CarePage test run. Read again as the midnight reader, the skeptic, a pastor, and a licensed counselor."
+    "notes": "Internal review notes are kept outside the public site (moved 2026-12-11 under Charter v2, 13.1)."
   }
 }
