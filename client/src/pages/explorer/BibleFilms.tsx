@@ -29,6 +29,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { ArrowRight, Check, Search, X } from "lucide-react";
+import ApologeticsLink from "@/components/ApologeticsLink";
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
@@ -301,6 +302,8 @@ export default function BibleFilms() {
         line={`${FILM_COUNT} short films on the Bible's story, its books, what Christians believe and the questions people ask. Search them, or choose a series. Every word is written under each film.`}
         plate="book"
       />
+
+      <ApologeticsLink />
 
       <section ref={finder} className="fl-find" aria-labelledby="fl-find-title">
         <div className="fl-wrap">

@@ -130,7 +130,7 @@ function blocks(node) {
  * Render the app at each path and return { path: html } for the pages that
  * came out whole: one H1 inside <main>, nothing still loading.
  */
-export async function renderedBodies(root, paths, origin) {
+export async function renderedBodies(root, paths, origin, onWelcomeArt) {
   const file = bundle(root);
   const dom = new JSDOM("<!doctype html><html><body></body></html>", { url: `${origin}/`, pretendToBeVisual: true });
   const g = globalThis;
@@ -145,7 +145,8 @@ export async function renderedBodies(root, paths, origin) {
   const out = {};
   try {
     console.error = console.warn = () => {};
-    const { renderApp } = await import(`${file}?t=${Date.now()}`);
+    const { renderApp, renderWelcomeArt } = await import(`${file}?t=${Date.now()}`);
+    onWelcomeArt?.(renderWelcomeArt());
     for (const p of paths) {
       try {
         dom.reconfigure({ url: `${origin}${p}` });

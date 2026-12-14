@@ -1029,10 +1029,8 @@ export default function MarriageAssessment() {
                   fontSize: "14px",
                   fontFamily: "var(--U)",
                   fontWeight: 600,
-                  color:
-                    currentCategory === 0
-                      ? "var(--bone-muted)"
-                      : "var(--ink-muted)",
+                  color: "var(--ink-muted)",
+                  textDecoration: currentCategory === 0 ? "none" : "underline",
                   cursor: currentCategory === 0 ? "default" : "pointer",
                   minHeight: "44px",
                   padding: "12px 0",
@@ -1054,7 +1052,7 @@ export default function MarriageAssessment() {
                   fontSize: "14px",
                   fontFamily: "var(--U)",
                   fontWeight: 600,
-                  padding: "14px 28px",
+                  padding: "14px 18px",
                   borderRadius: "2px",
                   cursor: canProceed ? "pointer" : "default",
                   transition: "all 0.2s",
@@ -1450,7 +1448,7 @@ export default function MarriageAssessment() {
                   fontSize: "14px",
                   fontFamily: "var(--U)",
                   fontWeight: 600,
-                  padding: "14px 28px",
+                  padding: "14px 18px",
                   borderRadius: "2px",
                   cursor: "pointer",
                   background: "var(--charcoal)",
@@ -1474,7 +1472,7 @@ export default function MarriageAssessment() {
                   fontSize: "14px",
                   fontFamily: "var(--U)",
                   fontWeight: 600,
-                  padding: "14px 28px",
+                  padding: "14px 18px",
                   borderRadius: "2px",
                   cursor: "pointer",
                   background: "none",
@@ -1497,7 +1495,7 @@ export default function MarriageAssessment() {
                   fontSize: "14px",
                   fontFamily: "var(--U)",
                   fontWeight: 600,
-                  padding: "14px 28px",
+                  padding: "14px 18px",
                   borderRadius: "2px",
                   cursor: "pointer",
                   background: "none",
@@ -1586,7 +1584,7 @@ export default function MarriageAssessment() {
       {/* Tool-to-book bridge (QW-17): invitation register, never pressure. */}
       <section style={{ background: "var(--bone-warm)", padding: "56px 24px" }}>
         <div style={{ maxWidth: "680px", margin: "0 auto", textAlign: "center" }}>
-          <p style={{ fontFamily: "var(--U)", fontSize: "11px", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--mustard-text)", marginBottom: "16px" }}>GO DEEPER</p>
+          <p style={{ fontFamily: "var(--U)", fontSize: "13px", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--mustard-text)", marginBottom: "16px" }}>GO DEEPER</p>
           <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.75, color: "var(--ink)", maxWidth: "56ch", margin: "0 auto 22px" }}>
             If this self-check named something you already knew was there, the long read goes further. <em>Why Do Marriages Drift Apart, and How Do You Stop It?</em> works through covenant, conflict, money, and desire, and why marriage is a promise, not a deal.
           </p>

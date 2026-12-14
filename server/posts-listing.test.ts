@@ -207,3 +207,34 @@ describe("the rule itself, the same in both runtimes", () => {
     });
   }
 });
+
+describe("public shelf on a database-free preview", () => {
+  it("reads an eligible essay and excludes unrelated or unpublished rows", async () => {
+    const slug = "women-in-church-history";
+    const post = { slug, published: 1, title: "Published essay", body: "Full text" };
+    const api = vi.fn(async (url: URL) => {
+      expect(url.origin).toBe("https://www.livewellbyjamesbell.co");
+      const data = url.pathname.endsWith("getBySlug") ? post : [
+        post, { slug: "blind-spots", published: false }, { slug: "unlisted", published: 1 },
+      ];
+      return Response.json([{ result: { data: superjson.serialize(data) } }]);
+    });
+    vi.stubGlobal("fetch", api);
+    vi.stubEnv("VERCEL_ENV", "preview");
+    try {
+      const rows = await prodSingle({ slugs: [slug, "blind-spots", "unlisted"] });
+      expect(slugs(rows)).toEqual([slug]);
+      const { body } = await callProd(["posts.getBySlug"], [{ slug }]);
+      expect(superjson.deserialize(body[0].result.data)).toEqual(post);
+      await callProd(["posts.getBySlug"], [{ slug: "unlisted" }]);
+      expect(api).toHaveBeenCalledTimes(2);
+      vi.stubEnv("VERCEL_ENV", "production");
+      await callProd(["posts.getBySlug"], [{ slug }]);
+      await prodSingle({ slugs: [slug] });
+      expect(api).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+    }
+  });
+});

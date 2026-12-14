@@ -1723,6 +1723,7 @@ function positioningString(name) {
   return m ? m[1].replace(/\\"/g, '"') : "";
 }
 
+let welcomeArt = "";
 function homeHeroHtml() {
   const esc = (s) =>
     s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1735,7 +1736,8 @@ function homeHeroHtml() {
   if (!headline) return "";
   // "believe" in the headline opens the page that explains it, as in Home.tsx.
   const [before, after] = word && href && headline.includes(word) ? headline.split(word) : [headline, null];
-  const title = after === null ? esc(headline) : `${esc(before)}<a href="${esc(href)}">${esc(word)}</a>${esc(after)}`;
+  const lines = after?.split(". ").map((part, i, parts) => `<span>${i ? " " : ""}${esc(part)}${i < parts.length - 1 ? "." : ""}</span>`).join("");
+  const title = after === null ? esc(headline) : `${esc(before)}<a href="${esc(href)}">${esc(word)}</a>${lines}`;
   // Find works before the app runs: a plain GET to /search. Plate I's frame is
   // here, empty, at the size the drawing fills when React mounts.
   const label = "Look up a passage or ask a question";
@@ -1766,9 +1768,10 @@ function homeHeroHtml() {
         <section class="home-hero">
           <div class="home-hero__inner">
             <div class="home-hero__side">${homeFilmHtml(esc)}
-              <figure class="lw-frame-fig home-hero__art"><div class="lw-frame"><div class="lw-frame__in"></div></div><figcaption class="lw-cap"><span>Plate I</span><span>The road</span></figcaption></figure>
+              <figure class="lw-frame-fig home-hero__art"><div class="lw-frame"><div class="lw-frame__in">${welcomeArt}</div></div><figcaption class="lw-cap"><span>Plate I</span><span>The road</span></figcaption></figure>
             </div>
             <div class="home-hero__words">
+              <p class="welcome-label">Theology for everyday life</p>
 ${line ? `
               <p class="home-hero__line">${esc(line)}</p>` : ""}
               <h1 class="home-hero__title">${title}</h1>
@@ -1808,12 +1811,12 @@ function homeFilmHtml(esc) {
   const intro = readJsonSafe("client/src/data/site-intro.json");
   if (!intro || !intro.video) return "";
   const label = filmLength(intro.seconds);
-  const note = `Welcome to LiveWell, in ${label}. Read aloud by a computer-made voice, not a person.`;
+  const note = `${label} · Computer-generated narration`;
   const words = (intro.lines || []).map((l) => `<li>${esc(l)}</li>`).join("");
   return `
           <div class="home-film" data-home-intro>
             <div class="home-film__frame"><button type="button" class="home-film__play" aria-label="${esc(`Play the film: ${intro.title} (${label})`)}"><span class="home-film__card" aria-hidden="true"><span class="home-film__kicker">Start here</span><span class="home-film__title">${esc(intro.title)}</span><span class="home-film__sub">The whole site in two minutes</span><span class="home-film__pill"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>Play the welcome</span></span></button></div>
-            <div class="home-film__under"><p class="home-film__note">${esc(note)}</p><button type="button" class="home-film__cc" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2" ry="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg>Captions<span class="home-film__cc-state" aria-hidden="true">Off</span></button><details class="home-film__words"><summary>Read the words</summary><ol>${words}</ol></details></div>
+            <div class="home-film__under"><p class="home-film__note">${esc(note)}</p><button type="button" class="home-film__cc" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2" ry="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg>Captions<span class="home-film__cc-state" aria-hidden="true">Off</span></button><details class="home-film__words"><summary>Read transcript</summary><ol>${words}</ol></details></div>
           </div>`;
 }
 
@@ -2294,7 +2297,7 @@ async function main() {
   await loadBookSchemas();
   await loadHubCrumbs();
   const wanted = await ssrPaths();
-  SSR_BODIES = await renderedBodies(REPO_ROOT, wanted, SITE_URL);
+  SSR_BODIES = await renderedBodies(REPO_ROOT, wanted, SITE_URL, (art) => { welcomeArt = art; });
   const missed = wanted.filter((p) => !SSR_BODIES[p]);
   console.log(`[prerender] ${Object.keys(SSR_BODIES).length} pages hold their own rendered text${missed.length ? `; without text: ${missed.join(", ")}` : ""}`);
 

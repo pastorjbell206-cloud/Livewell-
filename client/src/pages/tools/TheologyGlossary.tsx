@@ -1216,6 +1216,7 @@ export default function TheologyGlossary() {
               return (
                 <a
                   key={letter}
+                  aria-disabled={!isActive}
                   href={isActive ? `#letter-${letter}` : undefined}
                   onClick={(e) => {
                     if (!isActive) {
@@ -1229,14 +1230,15 @@ export default function TheologyGlossary() {
                     fontFamily: "var(--B)",
                     fontSize: "14px",
                     fontWeight: 600,
-                    width: "32px",
-                    height: "32px",
+                    width: "44px",
+                    height: "44px",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     borderRadius: "var(--radius-sm)",
-                    color: isActive ? "var(--ink)" : "var(--bone-muted)",
-                    textDecoration: "none",
+                    color: isActive ? "var(--ink)" : "var(--ink-muted)",
+                    textDecoration: isActive ? "underline" : "none",
+                    textUnderlineOffset: "4px",
                     cursor: isActive ? "pointer" : "default",
                     transition: "color var(--dur) var(--ease)",
                   }}
