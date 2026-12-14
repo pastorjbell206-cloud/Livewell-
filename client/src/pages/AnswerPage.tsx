@@ -22,6 +22,8 @@ import ApologeticsLink from "@/components/ApologeticsLink";
 import Layout from "@/components/Layout";
 import PushBack from "@/components/PushBack";
 import { SEOMeta } from "@/components/SEOMeta";
+import { InShortFor } from "@/components/InShortBox";
+import { answerBoxFor } from "@/data/answerBoxes";
 import PageHead from "@/components/art/PageHead";
 import { ANSWERS } from "@/data/answers";
 import type { AnswerSource, AnswerSteps } from "@/data/answers";
@@ -83,12 +85,35 @@ export default function AnswerPage() {
 
   const prev = ANSWERS[i - 1];
   const next = ANSWERS[i + 1];
+  const box = answerBoxFor(`/answers/${a.slug}`);
   const essay = isPublicEssay(a.essaySlug);
   const more = companionsFor(a);
 
   return (
     <Layout>
-      <SEOMeta title={a.question} description={a.paragraphs[0]} url={`${SITE}${answerHref(a.slug)}`} type="article" />
+      <SEOMeta
+        title={a.question}
+        description={box?.description || a.paragraphs[0]}
+        url={`${SITE}${answerHref(a.slug)}`}
+        type="article"
+        structuredData={
+          box
+            ? [
+                {
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: [
+                    {
+                      "@type": "Question",
+                      name: a.question,
+                      acceptedAnswer: { "@type": "Answer", text: `In short. ${box.text}\n\n${a.paragraphs.join("\n\n")}` },
+                    },
+                  ],
+                },
+              ]
+            : undefined
+        }
+      />
 
       <PageHead door="Honest answers" doorHref="/answers" title={a.question} plate="tomb" width="var(--w-default)" />
 
@@ -101,6 +126,7 @@ export default function AnswerPage() {
             {a.paragraphs.map((p, j) => (
               <p key={j}>{p}</p>
             ))}
+            <InShortFor path={`/answers/${a.slug}`} />
             {a.sections && (
               <nav className="qa-contents" aria-label="In this answer">
                 <ol>

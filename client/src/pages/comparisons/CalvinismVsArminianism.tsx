@@ -5,6 +5,8 @@ import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import { S } from "./compareStyles";
 import { isPublicEssayHref } from "@/lib/shelf";
+import { InShortFor } from "@/components/InShortBox";
+import { answerBoxFaq } from "@/data/answerBoxes";
 
 /* ── data ─────────────────────────────────────────────────────────── */
 
@@ -94,18 +96,21 @@ const FAQ_ITEMS = [
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQ_ITEMS.map((item) => ({
+  mainEntity: [
+    answerBoxFaq("/compare/calvinism-vs-arminianism"),
+    ...FAQ_ITEMS.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: { "@type": "Answer", text: item.answer },
   })),
+  ],
 };
 
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "Calvinism vs. Arminianism: What's the Difference?",
-  description: "A point-by-point TULIP comparison of Calvinism and Arminianism — historical context, the Scripture each side uses, and why this debate shapes how you pray and read the Bible.",
+  description: "Calvinists say God chose the saved before the world began. Arminians say God elects on foreseen faith. Dort (1618-1619) answered the Remonstrance.",
   url: "https://www.livewellbyjamesbell.co/compare/calvinism-vs-arminianism",
   author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
   publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
@@ -123,12 +128,14 @@ export default function CalvinismVsArminianism() {
     <Layout>
       <SEOMeta
         title="Calvinism vs. Arminianism: What's the Difference? | LiveWell"
-        description="A point-by-point TULIP comparison of Calvinism and Arminianism — historical context, the Scripture each side uses, and why this debate shapes how you pray and read the Bible."
+        description="Calvinists say God chose the saved before the world began. Arminians say God elects on foreseen faith. Dort (1618-1619) answered the Remonstrance."
         keywords="Calvinism vs Arminianism, TULIP, predestination, free will, election, Reformed theology, Wesleyan theology, Dort, Molinism"
         structuredData={[faqSchema, webPageSchema]}
       />
 
       <InnerHead path="/compare/calvinism-vs-arminianism" title="Calvinism vs. Arminianism" line="The oldest argument inside Protestantism. Does God choose you, or do you choose God? The answer changes how you pray, how you evangelize, and how you read the hardest chapters in your Bible." plate="arch" />
+
+      <InShortFor path="/compare/calvinism-vs-arminianism" />
 
       {/* TULIP Comparison */}
       <section style={S.sectionBone}>

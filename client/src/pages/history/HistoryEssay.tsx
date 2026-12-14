@@ -17,6 +17,8 @@ import Layout from "@/components/Layout";
 import MoreOnThis from "@/components/MoreOnThis";
 import { toParagraphs } from "@/lib/prose";
 import { SEOMeta } from "@/components/SEOMeta";
+import { InShortFor } from "@/components/InShortBox";
+import { answerBoxFor } from "@/data/answerBoxes";
 import PageHead from "@/components/art/PageHead";
 import NarratedFilm from "@/components/NarratedFilm";
 import Roundel from "@/components/art/Roundel";
@@ -98,7 +100,7 @@ export default function HistoryEssay() {
 
   return (
     <Layout>
-      {data && <SEOMeta title={`${data.title} — Church History`} description={data.subtitle} url={`https://www.livewellbyjamesbell.co/theology/history/${slug}`} />}
+      {data && <SEOMeta title={`${data.title} — Church History`} description={answerBoxFor(`/theology/history/${slug}`)?.description || data.subtitle} url={`https://www.livewellbyjamesbell.co/theology/history/${slug}`} />}
 
       {/* On a first load the prerendered essay stays on screen until the
           essay itself has arrived (lib/prerender-hold.ts), so the top does
@@ -140,6 +142,12 @@ export default function HistoryEssay() {
           </nav>
         )}
       </PageHead>
+
+      {data && slug && (
+        <div style={{ background: "var(--bone)", padding: "0 var(--gutter)" }}>
+          <InShortFor path={`/theology/history/${slug}`} />
+        </div>
+      )}
 
       {slug && data && <NarratedFilm page={`/theology/history/${slug}`} />}
 

@@ -403,12 +403,13 @@ function safeProseHtml(html) {
 }
 
 /** Build the crawlable <article> body block for #root. */
-function renderArticleBody({ title, subtitle, contentHtml, sectionLabel, published, modified, related, summary }) {
+function renderArticleBody({ title, subtitle, contentHtml, sectionLabel, published, modified, related, summary, leadHtml }) {
   const parts = [
     `<article itemscope itemtype="https://schema.org/Article">`,
     sectionLabel ? `<p class="pre-eyebrow">${escapeHtml(sectionLabel)}</p>` : "",
     `<h1 itemprop="headline">${escapeHtml(title)}</h1>`,
     subtitle ? `<p class="pre-subtitle">${escapeHtml(subtitle)}</p>` : "",
+    leadHtml || "",
     summary ? `<aside aria-label="In short"><p class="pre-eyebrow">In short</p><p>${escapeHtml(summary)}</p></aside>` : "",
     bylineHtml(AUTHOR_NAME, published, modified),
     `<div itemprop="articleBody">`,
@@ -434,7 +435,20 @@ function essaySearchTitle(slug, title) {
   return title;
 }
 
-function bodyFromContent({ title, subtitle, sectionLabel, markdown, contentObj, published, modified, related, summary }) {
+/** The thirty "In short" boxes (client/src/data/answerBoxes.ts), loaded in main(). */
+let ANSWER_BOXES = {};
+function answerBox(routePath) {
+  return ANSWER_BOXES[routePath] || null;
+}
+function described(routePath, fallback) {
+  return answerBox(routePath)?.description || fallback;
+}
+function inShortHtml(box) {
+  if (!box) return "";
+  return `<aside class="in-short" aria-label="In short"><h2>${escapeHtml(box.question)}</h2><p><strong>In short.</strong> ${escapeHtml(box.text)}</p></aside>`;
+}
+
+function bodyFromContent({ title, subtitle, sectionLabel, markdown, contentObj, published, modified, related, summary, routePath }) {
   let contentHtml = "";
   if (markdown) {
     contentHtml = isHtmlBody(markdown) ? safeProseHtml(markdown) : mdToHtml(markdown);
@@ -442,17 +456,19 @@ function bodyFromContent({ title, subtitle, sectionLabel, markdown, contentObj, 
     const paras = extractReadableText(contentObj);
     contentHtml = paras.map((p) => mdToHtml(p)).filter(Boolean).join("\n");
   }
-  if (!contentHtml && !related) return "";
-  return renderArticleBody({ title, subtitle, contentHtml, sectionLabel, published, modified, related, summary: summary || "" });
+  const leadHtml = inShortHtml(answerBox(routePath));
+  if (!contentHtml && !related && !leadHtml) return "";
+  return renderArticleBody({ title, subtitle, contentHtml, sectionLabel, published, modified, related, summary: summary || "", leadHtml });
 }
 
 function articleSchema(post, url, image) {
   const bodyText = markdownToPlainText(isHtmlBody(post.body) ? String(post.body).replace(/<[^>]+>/g, " ") : post.body);
+  const routePath = String(url || "").startsWith(SITE_URL) ? String(url).slice(SITE_URL.length) : "";
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
-    description: essaySummary(post) || post.excerpt || post.title,
+    description: described(routePath, essaySummary(post) || post.excerpt || post.title),
     ...(essaySummary(post) ? { abstract: essaySummary(post) } : {}),
     image: image || OG_DEFAULT,
     url,
@@ -2293,6 +2309,9 @@ async function main() {
 
   const template = fs.readFileSync(indexPath, "utf8");
   let wrote = 0;
+  const boxMod = await loadTs("client/src/data/answerBoxes.ts");
+  ANSWER_BOXES = boxMod.ANSWER_BOXES || {};
+  console.log(`[prerender] ${Object.keys(ANSWER_BOXES).length} in-short answer boxes`);
 
   await loadBookSchemas();
   await loadHubCrumbs();
@@ -2314,9 +2333,19 @@ async function main() {
       page.image ||
       (page.path.startsWith("/nation/") ? ogImageUrl(page.title, "Christ and the Nation") : undefined);
     const own = await pageBody(page.path, page.title);
+    const box = answerBox(page.path);
+    let nationLead = "";
+    if (box && page.path.startsWith("/nation/")) {
+      const data = readJsonSafe(`client/public/nation/${page.path.slice("/nation/".length)}.json`);
+      nationLead = article([
+        data?.title ? `<h1>${escapeHtml(data.title)}</h1>` : "",
+        data?.subtitle ? `<p class="pre-subtitle">${escapeHtml(data.subtitle)}</p>` : "",
+        inShortHtml(box),
+      ]);
+    }
     const head = buildHead({
       title: SEARCH_TITLES[page.path] || page.title,
-      description: page.description,
+      description: described(page.path, page.description),
       url,
       image,
       type: page.type,
@@ -2325,7 +2354,8 @@ async function main() {
       // (SKEPTIC_TRACK_LIVE in client/src/lib/skepticTrack.ts), as its page does.
       noindex: (page.path === "/skeptic-track" && !skepticTrackLive()) || (page.path === SUPPORT_HEAD.path && supportNoindex()),
     });
-    writeRoute(template, page, own?.headExtra ? `${head}\n    ${own.headExtra}` : head, own?.html || hubListingHtml(page.path));
+    const pageHtml = [nationLead, own?.html || hubListingHtml(page.path)].filter(Boolean).join("\n");
+    writeRoute(template, page, own?.headExtra ? `${head}\n    ${own.headExtra}` : head, pageHtml);
     wrote++;
   }
 
@@ -2422,8 +2452,9 @@ async function main() {
       const image = fs.existsSync(path.join(REPO_ROOT, ogRel))
         ? `${SITE_URL}/og/${src.ogPrefix}-${slug}.png`
         : OG_DEFAULT;
-      const description = e[src.desc || "blurb"] || e.blurb || e.subtitle
-        || (src.descTemplate ? src.descTemplate.replace(/\{title\}/g, title) : title);
+      const routePath = `${src.route}${slug}`.replace(/\/$/, "");
+      const description = described(routePath, e[src.desc || "blurb"] || e.blurb || e.subtitle
+        || (src.descTemplate ? src.descTemplate.replace(/\{title\}/g, title) : title));
       // Read the entry's full content file (when present) up front: the prose
       // injects into #root at full depth, and for books its chapter list also
       // feeds the Book schema below.
@@ -2494,7 +2525,7 @@ async function main() {
         } catch { /* leave head-only */ }
       } else if (contentObj) {
         try {
-          bodyHtml = bodyFromContent({ title: (src.heading && src.heading(e)) || title, subtitle: e.subtitle || description, sectionLabel: e.group || e.kicker, contentObj });
+          bodyHtml = bodyFromContent({ title: (src.heading && src.heading(e)) || title, subtitle: e.subtitle || description, sectionLabel: e.group || e.kicker, contentObj, routePath });
           if (bodyHtml) withBody++;
         } catch { /* leave head-only */ }
       }
@@ -2515,9 +2546,10 @@ async function main() {
     answers.forEach((a, i) => {
       const route = `/answers/${a.slug}`;
       const url = `${SITE_URL}${route}`;
+      const box = answerBox(route);
       const head = buildHead({
         title: a.question,
-        description: (a.paragraphs ?? [])[0] || a.question,
+        description: described(route, (a.paragraphs ?? [])[0] || a.question),
         url,
         image: ogImageUrl(a.question),
         type: "article",
@@ -2527,7 +2559,7 @@ async function main() {
           ...((a.paragraphs ?? []).length ? [{
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: [{ "@type": "Question", name: a.question, acceptedAnswer: { "@type": "Answer", text: a.paragraphs.join("\n\n"), url } }],
+            mainEntity: [{ "@type": "Question", name: a.question, acceptedAnswer: { "@type": "Answer", text: box ? `In short. ${box.text}\n\n${a.paragraphs.join("\n\n")}` : a.paragraphs.join("\n\n"), url } }],
           }] : []),
         ],
       });
@@ -2537,6 +2569,7 @@ async function main() {
         `<p class="pre-eyebrow"><a href="/answers">Honest answers</a></p>`,
         `<h1>${escapeHtml(a.question)}</h1>`,
         (a.paragraphs ?? []).map((x) => `<p>${escapeHtml(x)}</p>`).join("\n"),
+        inShortHtml(box),
         argued(a),
         a.essaySlug && shelf.isPublic(a.essaySlug) ? `<p><a href="/writing/${escapeHtml(a.essaySlug)}">The full essay: ${escapeHtml(a.essayTitle ?? "")}</a></p>` : "",
         a.bookHref && a.bookTitle ? `<p><a href="${escapeHtml(a.bookHref)}">The book behind it: ${escapeHtml(a.bookTitle)}</a></p>` : "",
@@ -3013,11 +3046,12 @@ async function main() {
         }
         const post = withRewrite(row);
         const url = `${SITE_URL}/writing/${post.slug}`;
+        const route = `/writing/${post.slug}`;
         // Use the essay's own cover when present; otherwise render a per-essay
         // branded card from its title (+ pillar) via the dynamic OG endpoint.
         const image =
           post.coverImage || ogImageUrl(post.title, post.pillar || undefined);
-        const description = essaySummary(post) || post.excerpt || post.title;
+        const description = described(route, essaySummary(post) || post.excerpt || post.title);
         const publishedIso = post.publishedAt
           ? new Date(post.publishedAt).toISOString()
           : new Date(post.createdAt).toISOString();
@@ -3050,6 +3084,7 @@ async function main() {
           modified: modifiedIso,
           related: relatedHtml(post.slug, liveShelf()),
           summary: essaySummary(post),
+          routePath: route,
         });
         writeRoute(template, { path: `/writing/${post.slug}` }, head, bodyHtml);
         wrote++;
@@ -3137,8 +3172,9 @@ async function main() {
       }
       const rec = withRewrite(raw);
       const url = `${SITE_URL}/writing/${rec.slug}`;
+      const route = `/writing/${rec.slug}`;
       const image = rec.coverImage || ogImageUrl(rec.title, rec.pillar || undefined);
-      const description = essaySummary(rec) || rec.excerpt || rec.title;
+      const description = described(route, essaySummary(rec) || rec.excerpt || rec.title);
       const publishedIso = rec.publishedAt
         ? new Date(rec.publishedAt).toISOString()
         : new Date(rec.createdAt || Date.parse("2026-01-01")).toISOString();
@@ -3169,6 +3205,7 @@ async function main() {
         modified: modifiedIso,
         related: relatedHtml(rec.slug, liveShelf()),
         summary: essaySummary(rec),
+        routePath: route,
       });
       writeRoute(template, { path: `/writing/${rec.slug}` }, head, bodyHtml);
       wrote++;
@@ -3189,8 +3226,9 @@ async function main() {
     if (writtenEssaySlugs.has(e.slug) || unpublishedSlugs.has(e.slug)) continue;
     const rewrite = SHELF.overrideRecords.get(e.slug);
     const url = `${SITE_URL}/writing/${e.slug}`;
+    const route = `/writing/${e.slug}`;
     const title = rewrite?.title || e.title;
-    const description = essaySummary(rewrite) || (rewrite ? rewrite.excerpt : e.blurb) || title;
+    const description = described(route, essaySummary(rewrite) || (rewrite ? rewrite.excerpt : e.blurb) || title);
     const image = ogImageUrl(title);
     const rec = rewrite
       ? { slug: e.slug, title, excerpt: rewrite.excerpt, body: rewrite.body, publishedAt: rewrite.updated, createdAt: rewrite.updated, updatedAt: rewrite.updated }
@@ -3230,6 +3268,7 @@ async function main() {
           modified: rec.updatedAt,
           related: relatedHtml(e.slug, liveShelf()),
           summary: essaySummary(rewrite),
+          routePath: route,
         })
       : "";
     writeRoute(template, { path: `/writing/${e.slug}` }, head, bodyHtml);
@@ -3337,9 +3376,10 @@ function prerenderQuestions(template) {
           ? [mdToHtml(s.intro), `<ol>\n${s.steps.map((t) => `<li>${inline(t)}</li>`).join("\n")}\n</ol>`, `<p><strong>${inline(s.conclusion)}</strong></p>`, mdToHtml(s.after)].join("\n")
           : mdToHtml(s.body))
       );
+      const qBox = answerBox(route);
       write(route, {
         title: p.question,
-        description: p.shortAnswer,
+        description: described(route, p.shortAnswer),
         pending: !p.live,
         type: "article",
         crumbs: [room, { name: a.title, path: areaRoute }, { name: p.question, path: route }],
@@ -3347,6 +3387,7 @@ function prerenderQuestions(template) {
           `<p class="pre-eyebrow"><a href="${areaRoute}">${escapeHtml(a.title)}</a></p>`,
           `<h1>${escapeHtml(p.question)}</h1>`,
           review(!p.live),
+          inShortHtml(qBox),
           // A small heading over the short answer, as the page's own card has it
           // (.qx-short), so the answer sits where the page puts it and the
           // page's paragraph is never the larger paint.

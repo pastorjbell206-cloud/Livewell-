@@ -5,6 +5,8 @@ import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import { S } from "./compareStyles";
 import { isPublicEssayHref } from "@/lib/shelf";
+import { InShortFor } from "@/components/InShortBox";
+import { answerBoxFaq } from "@/data/answerBoxes";
 
 /* ── data ─────────────────────────────────────────────────────────── */
 
@@ -21,7 +23,7 @@ const COMPARISONS = [
   },
   {
     category: "Theology",
-    baptist: "Ranges from strongly Reformed (Particular Baptists, many SBC churches) to broadly evangelical. The Baptist Faith and Message (2000) emphasizes biblical inerrancy, substitutionary atonement, and eternal security of the believer.",
+    baptist: `Ranges from strongly Reformed (Particular Baptists, many SBC churches) to broadly evangelical. The Baptist Faith and Message (2000) confesses that Scripture has "truth, without any mixture of error, for its matter" and that "all Scripture is totally true and trustworthy." It speaks of Christ's "substitutionary death on the cross" and teaches that those whom God has accepted in Christ "shall persevere to the end."`,
     methodist: "Wesleyan-Arminian. Emphasizes prevenient grace (grace that precedes conversion), personal holiness, and sanctification as an ongoing process. The Wesleyan quadrilateral (Scripture, tradition, reason, experience) guides theological reflection.",
   },
   {
@@ -100,18 +102,21 @@ const FAQ_ITEMS = [
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQ_ITEMS.map((item) => ({
+  mainEntity: [
+    answerBoxFaq("/compare/baptist-vs-methodist"),
+    ...FAQ_ITEMS.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: { "@type": "Answer", text: item.answer },
   })),
+  ],
 };
 
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "Baptist vs. Methodist: What's the Difference?",
-  description: "A detailed comparison of Baptist and Methodist Christianity — baptism, governance, theology, worship, and the splits reshaping both traditions today.",
+  description: "Baptists baptize after a profession of faith and govern each church locally. Methodists baptize infants and are connected through conferences.",
   url: "https://www.livewellbyjamesbell.co/compare/baptist-vs-methodist",
   author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
   publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
@@ -129,12 +134,14 @@ export default function BaptistVsMethodist() {
     <Layout>
       <SEOMeta
         title="Baptist vs. Methodist: What's the Difference? | LiveWell"
-        description="A detailed comparison of Baptist and Methodist Christianity — baptism, governance, theology, worship, and the splits reshaping both traditions today."
+        description="Baptists baptize after a profession of faith and govern each church locally. Methodists baptize infants and are connected through conferences."
         keywords="Baptist vs Methodist, believer's baptism, infant baptism, Southern Baptist, United Methodist, Wesley, congregational, connectional, Protestant denominations"
         structuredData={[faqSchema, webPageSchema]}
       />
 
       <InnerHead path="/compare/baptist-vs-methodist" title="Baptist vs. Methodist" line="Two traditions born from the same Protestant soil. One insists you choose your own baptism. The other says grace got there first. The differences run deeper than water." plate="arch" />
+
+      <InShortFor path="/compare/baptist-vs-methodist" />
 
       {/* Comparison Table */}
       <section style={S.sectionBone}>
