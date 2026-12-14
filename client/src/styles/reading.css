@@ -291,8 +291,9 @@ html:root .ac-map__level:is(:hover,:focus-visible) { background: var(--bone-warm
   html:root .ac-map__levels li+li { border-left: 0; border-top: 1px solid var(--line) }
   html:root .ac-map__levels { padding: 0 }
   html:root .ac-map__level { padding: .55rem 0 }
-  html:root .ac-map__you { gap: 1rem; align-items: center }
-  html:root .ac-map__you > svg { width: 4.5rem; height: 4.5rem; flex: none }
+  html:root .ac-map__you { gap:min(1rem,16px); align-items:center; flex-wrap:wrap }
+  html:root .ac-map__you > div { min-width:0; flex:1 1 12rem }
+  html:root .ac-map__you > svg { width:min(4.5rem,72px); height:min(4.5rem,72px); flex:none }
 }
 
 /* Phone and tablet menus keep every room reachable, even with a short

@@ -17,9 +17,15 @@
   .site-nav .sn-util { padding-inline:5px !important }
   .site-nav .sn-back { font-size:0; gap:0; padding:0; justify-content:center }
 }
+/* Keep the wordmark inside its column when readers enlarge body text. */
+html:root .site-nav .sn-brand > div > div:first-child { font-size:min(1.85rem,32px) !important }
+@media (max-width:480px) {
+  html:root .site-nav .sn-brand > div > div:first-child { font-size:min(1.65rem,8vw,30px) !important }
+}
 @media (max-width:359px) {
-  .site-nav .sn-brand > div > div:first-child { font-size:1.45rem !important }
-  .site-nav:has(.sn-back) { padding-inline:6px }
+  html:root .site-nav .sn-brand > div > div:first-child { font-size:min(1.45rem,7.5vw,24px) !important }
+  html:root .site-nav { padding-inline:min(.65rem,10px) }
+  html:root .site-nav:has(.sn-back) { padding-inline:6px }
   .site-nav:has(.sn-back) .sn-util { padding-inline:2px !important; font-size:13px }
 }
 @media print { .sn-top-slot { display:none } }
