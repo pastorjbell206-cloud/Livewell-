@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 12
 excerpt: "A gay teenager sat in my church for three years and never told me, because he had learned exactly what we would do with it. Before I say one word about the texts, I have to say that. The church earned his silence, and it is the first thing that has to be true on the page."
-meta_description: "Is the historic Christian view of homosexuality bigotry, or a hard teaching? A former atheist pastor steelmans the affirming and traditional cases on same-sex marriage and holds the question open."
+meta_description: "Is the historic Christian view of homosexuality bigotry, or a hard teaching? A pastor steelmans the affirming and traditional cases on same-sex marriage and holds the question open."
 seo_keywords: "is Christianity homophobic, what does the Bible say about homosexuality, gay Christians, affirming vs traditional Christianity, same-sex marriage church, Side A Side B, historic Christian sexual ethic"
 ---
 

@@ -506,7 +506,7 @@ Bell zero — add the origin paragraph (15 years, founder, *The Loneliness of th
 `/pastors` and the cluster; write `/living-well`'s missing opening argument; replace
 `/work-with-james`'s services list with the pitch only Bell can make; give `/membership` its
 "why this room exists" paragraph; replace `/substack`'s three boilerplate benefit cards; one-line
-author anchors on `/doubt` (the ex-atheist page without the ex-atheist), `/exile`, `/wisdom`,
+
 `/roadmap`; vary the ×12 books-catalog closer and the ×10 verbatim bio. Copy only — the pastor-page
 *consolidation* (deleting routes) is owner-gated (see Deferred).
 **Source:** 11 (H-2, H-4, H-5, M-1, M-2, M-6, M-7), 12. **Files:** `client/src/pages/{Pastors,ForPastors,ForLeaders,PastorsResourceWall,LivingWell,WorkWithJames,Membership,Substack,Doubt,Exile,Wisdom,RoadMap,Books}.tsx`.

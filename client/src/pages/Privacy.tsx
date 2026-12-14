@@ -3,7 +3,7 @@ import { SEOMeta } from "@/components/SEOMeta";
 
 const h2: React.CSSProperties = { fontSize: "22px", fontFamily: "var(--F)", fontWeight: 600, margin: "32px 0 12px", color: "var(--ink)" };
 const p: React.CSSProperties = { marginBottom: "16px" };
-const link: React.CSSProperties = { color: "var(--gold)", textDecoration: "underline" };
+const link: React.CSSProperties = { color: "var(--mustard-text)", textDecoration: "underline" };
 
 export default function Privacy() {
   return (

@@ -56,7 +56,7 @@ describe("trailFor: where any page sits, for the one line over its title", () =>
     expect(trailFor("/study/bible/romans/8")).toEqual({ door: { name: "Bible", href: "/study" }, room: { name: "Read the Study Bible", href: "/study/bible" } });
     expect(trailFor("/study/explorer/watch/prayer")?.room).toEqual({ name: "Bible Explorer", href: "/study/explorer" });
     expect(trailFor("/resources/context/world/roman-world")?.room?.href).toBe("/resources/context");
-    expect(trailFor("/books/believe")).toEqual({ door: { name: "About", href: "/about" }, room: { name: "Books", href: "/books" } });
+    expect(trailFor("/books/why-believe")).toEqual({ door: { name: "About", href: "/about" }, room: { name: "Books", href: "/books" } });
     expect(trailFor("/answers/does-god-actually-exist")?.room?.name).toBe("Honest Answers");
   });
 

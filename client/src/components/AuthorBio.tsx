@@ -15,13 +15,13 @@ interface AuthorBioProps {
 }
 
 const JAMES_BELL_BIO =
-  "James Bell pastors a church in Fenton, Michigan, and writes. He was an atheist before he was a Christian, and he was raised without a father. He and Susanna have five sons. He founded ENDS, which equips pastors in remote regions around the world.";
+  "James Bell is a pastor and a writer. He founded ENDS, which equips pastors in remote regions around the world.";
 
 /** The same photograph Home and /about use; one constant, so it moves once. */
 const JAMES_BELL_IMAGE = PORTRAIT_URL;
 
 const SUSANNA_BELL_BIO =
-  "Susanna Bell is married to James Bell and the mother of their five sons. She writes on motherhood and womanhood — out of a fundamentalist girlhood that preached rules as gospel, and the long work of reading for herself the book that world weaponized.";
+  "Susanna Bell writes on motherhood and womanhood — out of a fundamentalist girlhood that preached rules as gospel, and the long work of reading for herself the book that world weaponized.";
 
 export function AuthorBio({
   author = "James Bell",

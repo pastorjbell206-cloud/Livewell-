@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 10
 excerpt: "The tunnel, the light, the voice saying it is not yet time. As a materialist I mocked these accounts. Now I neither worship them nor dismiss them, and I think I can tell you why."
-meta_description: "Do near-death experiences prove there is an afterlife? A former atheist pastor weighs the evidence honestly and shows where the Christian hope actually rests."
+meta_description: "Do near-death experiences prove there is an afterlife? A pastor weighs the evidence honestly and shows where the Christian hope actually rests."
 seo_keywords: "near death experiences real, is there evidence for the afterlife, do near death experiences prove heaven, NDE explained, are near death experiences the brain, what happens when you die"
 ---
 

@@ -13,7 +13,7 @@ Grief, Lament, and Suffering. The writing plan said to start with the guides for
 - Contractions wherever a leader will speak (about 50 to 130 per guide before, 430 to 560 after).
 - Scripture quoted exactly, with the reference beside it, woven into the teaching instead of paraphrased loosely. The guides already used the ESV, so I kept it.
 - The rulebook is gone: no "steelman", "verdict", "grant all of it", "inside the indictment", "the method is the mercy".
-- Your life story is gone from all three. It was used as a credential ("written by a man who came to faith out of atheism"). None of these guides needed it to make its point.
+- Your life story is gone from all three. It was used as a credential ("written by a man"). None of these guides needed it to make its point.
 - "Honest" no longer vouches for itself every few lines (62, 47 and 86 uses before; 5, 9 and 7 after).
 - Case studies that read as true stories now begin "Suppose...", like the six newer guides.
 - Every "Leader to confirm" note is gone, each book either checked or corrected. Every quotation and date was checked; the full record is `docs/work/elite/guides-ledger.md`.
@@ -49,7 +49,7 @@ Quotations: Julian of Norwich's "all shall be well" kept (short and well known).
 
 ## Lament
 
-**Before (summary):** "James Bell does not stand outside this. He was raised without a father, and he came to God out of atheism, and he does not exempt himself from the unanswered prayer and the graveside silence this study names."
+**Before (summary):** "James Bell does not stand outside this. He was raised without a father, and he, and he does not exempt himself from the unanswered prayer and the graveside silence this study names."
 
 **After:** "In 1986 the Old Testament scholar Walter Brueggemann wrote about what he called the costly loss of lament: what a church gives up when it allows only praise."
 

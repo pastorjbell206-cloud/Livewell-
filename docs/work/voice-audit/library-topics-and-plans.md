@@ -161,29 +161,29 @@ Every quote below was checked by script to occur exactly once in the named file 
 
 - **File:** `/home/user/Livewell-/client/public/plans/doubt.json`  
   **Key:** `intro`  
-  **Quote:** "They're written by a pastor who came to faith from atheism and won't pretend your questions are small."  
+  **Quote:** "They're written by a pastor who won't pretend your questions are small."  
   **Replacement:** "They won't treat your questions as small."  
   **Tell:** biography as credential (must)  
   **Why:** Third-person byline about himself inside a first-person plan, used to vouch for the plan. Also removes a 'pretend' that repeats two sentences later.
 
 - **File:** `/home/user/Livewell-/client/public/plans/suffering.json`  
   **Key:** `intro`  
-  **Quote:** "It comes from a pastor who was an atheist first, and it will not treat that argument as a small one."  
+  **Quote:** "It comes from a pastor, and it will not treat that argument as a small one."
   **Replacement:** "It will not treat that argument as a small one."  
   **Tell:** biography as credential (must)  
   **Why:** Same credential move as doubt and skeptic intros; three plans open by citing the atheist past as a warrant.
 
 - **File:** `/home/user/Livewell-/client/public/plans/purpose.json`  
   **Key:** `weeks[1].why`  
-  **Quote:** "I came to faith from atheism, and I won't call that answer shallow; there is courage in it"  
+  **Quote:** "I won't call that answer shallow; there is courage in it" 
   **Replacement:** "I won't call that answer shallow; there is courage in it"  
   **Tell:** biography as credential (should)  
   **Why:** The fact is offered to license the concession. The concession stands without it. Keep the atheism line where the reader is the unbeliever (skeptic intro, prayer intro).
 
 - **File:** `/home/user/Livewell-/client/public/plans/skeptic.json`  
   **Key:** `intro`  
-  **Quote:** "This is an eight week reading plan for the nonbeliever who is curious, written by a pastor who came to faith from atheism."  
-  **Replacement:** "This is an eight week reading plan for the nonbeliever who is curious. I'm a pastor, and I came to faith from atheism."  
+ **Quote:** "This is an eight week reading plan for the nonbeliever who is curious, written by a pastor."  
+  **Replacement:** "This is an eight week reading plan for the nonbeliever who is curious."  
   **Tell:** third-person byline (consider)  
   **Why:** The one place the fact belongs, but said about himself in the third person like jacket copy. First person and plain is his.
 
@@ -528,14 +528,14 @@ Every quote below was checked by script to occur exactly once in the named file 
 
 7. **File:** `/home/user/Livewell-/client/public/plans/doubt.json`  
   **Key:** `intro`  
-  **Quote:** "They're written by a pastor who came to faith from atheism and won't pretend your questions are small."  
+  **Quote:** "They're written by a pastor who won't pretend your questions are small."  
   **Replacement:** "They won't treat your questions as small."  
   **Tell:** biography as credential (must)  
   **Why:** Third-person byline about himself inside a first-person plan, used to vouch for the plan. Also removes a 'pretend' that repeats two sentences later.
 
 8. **File:** `/home/user/Livewell-/client/public/plans/suffering.json`  
   **Key:** `intro`  
-  **Quote:** "It comes from a pastor who was an atheist first, and it will not treat that argument as a small one."  
+  **Quote:** "It comes from a pastor, and it will not treat that argument as a small one."
   **Replacement:** "It will not treat that argument as a small one."  
   **Tell:** biography as credential (must)  
   **Why:** Same credential move as doubt and skeptic intros; three plans open by citing the atheist past as a warrant.
@@ -595,7 +595,7 @@ After the 63 edits I would expect about 9 and 8.5. The remaining gap in voice is
 
 - Overall: this library is close. Each plan read alone sounds like a pastor talking; the machine sound only shows when two or three plans are read in a row and the same sentences come back. Most fixes are deletions.
 - Self-implication: 32 lines across the 29 plans say some form of 'I'm a pastor, so I'm inside that failure'. I propose keeping it only where the pastor's office is the subject (church-hurt week 4, doubt week 6, skeptic week 6, deconstruction week 4) and using a plain 'we in the church' elsewhere. Your call on which to keep.
-- Biography: 'came to faith from atheism' vouches for the plan in five places (doubt, skeptic and suffering intros, prayer intro, purpose week 2). I propose keeping it in skeptic and prayer, where the reader is the unbeliever, and cutting the other three. 'Raised without a father' (fatherless intro, decisions week 5) and 'father of five sons' (infertility week 5) read as honest and stay.
+ I propose keeping it in skeptic and prayer, where the reader is the unbeliever, and cutting the other three. 'Raised without a father' (fatherless intro, decisions week 5) and 'father of five sons' (infertility week 5) read as honest and stay.
 - Only you can fix this one: the plans have no remembered moment of yours anywhere. Fatherless week 1 ('walking the floor with a newborn at two in the morning') is written as 'you'. If any week should carry one real sentence from your own life, it is that plan; I did not invent one.
 - Scripture translation: CLAUDE.md says ESV by default, but the plans quote the Berean Standard Bible, and scripts/validate-plans.mjs enforces BSB (purpose week 1 names it). Either is fine; the two documents disagree, so one should be updated.
 - Pronouns for God: the three Topics pages capitalize He/His in your own prose; the plans use lowercase he/his in prose and capitals only inside BSB quotations. Pick one for the site.

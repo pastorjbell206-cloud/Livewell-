@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 12
 excerpt: "For years this was my strongest reason to reject the Bible, and I still think the person who reads these pages and recoils is reading them correctly. So I will not hand you a comfort I could not accept myself."
-meta_description: "Did God command genocide? A former atheist pastor takes the Canaanite conquest and the herem texts at full moral force before weighing the honest, unsettled considerations."
+meta_description: "Did God command genocide? A pastor takes the Canaanite conquest and the herem texts at full moral force before weighing the honest, unsettled considerations."
 seo_keywords: "did God command genocide, Canaanite conquest, Old Testament violence, herem devotion to destruction, was the conquest of Canaan genocide, God ordering killing in the Bible, Joshua Canaanites"
 ---
 

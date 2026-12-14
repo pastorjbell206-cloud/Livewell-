@@ -5,6 +5,8 @@ import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import { S } from "./compareStyles";
 import { isPublicEssayHref } from "@/lib/shelf";
+import { InShortFor } from "@/components/InShortBox";
+import { answerBoxFaq } from "@/data/answerBoxes";
 
 /* ── data ─────────────────────────────────────────────────────────── */
 
@@ -21,7 +23,7 @@ const COMPARISONS = [
   },
   {
     category: "Theology",
-    baptist: "Ranges from strongly Reformed (Particular Baptists, many SBC churches) to broadly evangelical. The Baptist Faith and Message (2000) emphasizes biblical inerrancy, substitutionary atonement, and eternal security of the believer.",
+    baptist: `Ranges from strongly Reformed (Particular Baptists, many SBC churches) to broadly evangelical. The Baptist Faith and Message (2000) confesses that Scripture has "truth, without any mixture of error, for its matter" and that "all Scripture is totally true and trustworthy." It speaks of Christ's "substitutionary death on the cross" and teaches that those whom God has accepted in Christ "shall persevere to the end."`,
     methodist: "Wesleyan-Arminian. Emphasizes prevenient grace (grace that precedes conversion), personal holiness, and sanctification as an ongoing process. The Wesleyan quadrilateral (Scripture, tradition, reason, experience) guides theological reflection.",
   },
   {
@@ -100,18 +102,21 @@ const FAQ_ITEMS = [
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQ_ITEMS.map((item) => ({
+  mainEntity: [
+    answerBoxFaq("/compare/baptist-vs-methodist"),
+    ...FAQ_ITEMS.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: { "@type": "Answer", text: item.answer },
   })),
+  ],
 };
 
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "Baptist vs. Methodist: What's the Difference?",
-  description: "A detailed comparison of Baptist and Methodist Christianity — baptism, governance, theology, worship, and the splits reshaping both traditions today.",
+  description: "Baptists baptize after a profession of faith and govern each church locally. Methodists baptize infants and are connected through conferences.",
   url: "https://www.livewellbyjamesbell.co/compare/baptist-vs-methodist",
   author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
   publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
@@ -129,12 +134,14 @@ export default function BaptistVsMethodist() {
     <Layout>
       <SEOMeta
         title="Baptist vs. Methodist: What's the Difference? | LiveWell"
-        description="A detailed comparison of Baptist and Methodist Christianity — baptism, governance, theology, worship, and the splits reshaping both traditions today."
+        description="Baptists baptize after a profession of faith and govern each church locally. Methodists baptize infants and are connected through conferences."
         keywords="Baptist vs Methodist, believer's baptism, infant baptism, Southern Baptist, United Methodist, Wesley, congregational, connectional, Protestant denominations"
         structuredData={[faqSchema, webPageSchema]}
       />
 
       <InnerHead path="/compare/baptist-vs-methodist" title="Baptist vs. Methodist" line="Two traditions born from the same Protestant soil. One insists you choose your own baptism. The other says grace got there first. The differences run deeper than water." plate="arch" />
+
+      <InShortFor path="/compare/baptist-vs-methodist" />
 
       {/* Comparison Table */}
       <section style={S.sectionBone}>
@@ -145,24 +152,24 @@ export default function BaptistVsMethodist() {
 
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "grid", gridTemplateColumns: "160px 1fr 1fr", gap: "0", borderBottom: "2px solid var(--mustard)" }} className="compare-header-desktop">
-              <div style={{ padding: "16px 16px 16px 0", fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}></div>
-              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Baptist</div>
-              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Methodist</div>
+              <div style={{ padding: "16px 16px 16px 0", fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}></div>
+              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Baptist</div>
+              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Methodist</div>
             </div>
             {COMPARISONS.map((row, i) => (
               <div key={i}>
                 <div className="compare-row-desktop" style={{ display: "grid", gridTemplateColumns: "160px 1fr 1fr", gap: "0", borderBottom: "1px solid var(--bone-muted)" }}>
                   <div style={{ padding: "20px 16px 20px 0", fontFamily: "var(--F)", fontSize: "18px", fontWeight: 500, color: "var(--ink)" }}>{row.category}</div>
-                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.baptist}</div>
-                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.methodist}</div>
+                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.baptist}</div>
+                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.methodist}</div>
                 </div>
                 <div className="compare-card-mobile" style={{ display: "none" }}>
                   <div style={{ background: "var(--card)", border: "1px solid var(--bone-muted)", marginBottom: "16px", padding: "24px" }}>
                     <p style={{ fontFamily: "var(--F)", fontSize: "20px", fontWeight: 500, color: "var(--ink)", marginBottom: "16px", borderBottom: "2px solid var(--mustard)", paddingBottom: "12px" }}>{row.category}</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Baptist</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, marginBottom: "20px" }}>{row.baptist}</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Methodist</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65 }}>{row.methodist}</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Baptist</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, marginBottom: "20px" }}>{row.baptist}</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Methodist</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65 }}>{row.methodist}</p>
                   </div>
                 </div>
               </div>
@@ -189,7 +196,7 @@ export default function BaptistVsMethodist() {
               {split.items.map((item, j) => (
                 <div key={j} style={{ padding: "12px 0", borderBottom: "1px solid rgba(0,0,0,0.06)", display: "flex", gap: "12px", alignItems: "baseline" }}>
                   <span style={{ fontFamily: "var(--U)", fontSize: "11px", color: "var(--mustard-text)", fontWeight: 600, flexShrink: 0 }}>{"•"}</span>
-                  <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65 }}>{item}</p>
+                  <p style={{ fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65 }}>{item}</p>
                 </div>
               ))}
             </div>

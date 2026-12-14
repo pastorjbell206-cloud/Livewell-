@@ -41,7 +41,7 @@ Counted by regular expression over the 17 files of this library, with code comme
 
 ## Ten before and after examples
 
-1. Believe, second paragraph. Before: "He does not flinch and he does not flatter. Every objection gets its strongest form before it gets an answer. The atheists are quoted at their most formidable, not their most convenient. This is apologetics written from inside the doubt, by a man who once stood outside the faith and walked away — until the evidence walked after him." After: "Every objection is stated the way the people who hold it would state it, and the atheists are quoted at their strongest. The book was written by a man who was an atheist before he was a Christian and still remembers how the objections sound from that side."
+1. Believe, second paragraph. Before: "He does not flinch and he does not flatter. Every objection gets its strongest form before it gets an answer. The atheists are quoted at their most formidable, not their most convenient. This is apologetics written from inside the doubt, by a man who once stood outside the faith and walked away — until the evidence walked after him." After: "Every objection is stated the way the people who hold it would state it, and the atheists are quoted at their strongest."
 2. Tools, Test the Case. Before: "At every step you can push back with the objection you actually hold and get the honest answer, including what it does not prove. Argued with, not preached at. No altar call." After: "At every step you can push back with the objection you hold and see the answer, including what the argument does not prove. Nobody asks you for a decision at the end."
 3. Family, the dark band. Before: "The faith is handed down on purpose, at the table, or it is not handed down at all." After: "The faith gets handed down on purpose, usually at a table, by the people a child lives with."
 4. Family, parenting intro. Before: "The work no one applauds, done where no congregation watches. Scripture for the real moments, plus writing and tools for the long obedience of raising children who can carry weight." After: "Most of parenting happens where nobody sees it. Here is Scripture for the hard moments, plus writing and tools for the long work of raising children."
@@ -70,7 +70,7 @@ Also left alone on purpose: James's story on /about ("My story in my own words")
 
 1. The home headline's two long dashes. Left exactly as he chose it.
 2. About, "How the writing works". The third heading, "It ends on a verdict, not a recap", and the second, "The writer is inside it", read like the style guide. If he wrote them, they only need contracting; if not, they need his own sentences. The whole three-item block was left untouched so it stays in one register.
-3. Believe, the large line: "He came to faith from atheism. He did not arrive by feeling his way there." His biography is doing the selling here. The audit's suggestion is "James Bell came to faith from atheism, and he got there by argument more than by feeling."
+3. Believe, the large line: " He did not arrive by feeling his way there." His biography is doing the selling here."
 4. Speaking, church consulting ends "A network of pastors who have been through the same." That points at the Pastors Connection Network, which he asked to keep off the site. Keep, reword, or drop.
 5. Speaking still offers "Writing and ghostwriting" on a site whose Books page says "Every word mine."
 6. The /family pull quote: remove it, or give it a sentence of his own.

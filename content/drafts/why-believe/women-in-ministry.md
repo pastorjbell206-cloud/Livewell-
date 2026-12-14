@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 12
 excerpt: "A woman taught the room better than most men you have heard try, and then asked whether she had been allowed to. Two faithful traditions read the same Bible and answer that question in opposite directions. I am going to hand you both and refuse to spare you the choosing."
-meta_description: "Can a woman preach? A former atheist pastor steelmans the complementarian and egalitarian cases on women in ministry and church office, and holds the question open."
+meta_description: "Can a woman preach? A pastor steelmans the complementarian and egalitarian cases on women in ministry and church office, and holds the question open."
 seo_keywords: "can women be pastors, women in ministry, complementarian vs egalitarian, can a woman preach, 1 Timothy 2:12 meaning, women elders Bible, should women be ordained"
 ---
 

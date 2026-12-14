@@ -22,10 +22,10 @@ and I am not going to waste it trying to close you.
 
 Here is what you can expect. One essay a week. No altar call at the end, no
 manufactured urgency, no pretending the hard questions are easy. I came to
-faith from atheism, so I know the difference between an answer that respects
+
 you and an answer that handles you. I will try never to hand you the second.
 
-If you want a place to start, read *The Atheist in the Pulpit*. It is the
+If you want a place to start, read *The questions that actually matter*. It is the
 closest thing I have to a statement of why this exists.
 
 You are allowed to disagree with every word and keep reading. That is the only

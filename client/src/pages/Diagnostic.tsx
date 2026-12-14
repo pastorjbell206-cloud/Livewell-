@@ -236,7 +236,7 @@ const DIM_META: Record<Dim, DimMeta> = {
   intellectual: {
     label: "Intellectual",
     essay: { href: "/help/doubt", title: "I'm not sure I believe anymore, the Find Help page on doubt" },
-    book: { href: "/books/believe", title: "Believe" },
+    book: { href: "/books/why-believe", title: "Why Believe?" },
     levels: {
       thin: {
         reading:

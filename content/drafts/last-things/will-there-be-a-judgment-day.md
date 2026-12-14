@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 14
 excerpt: "Judgment Day sounds like a threat invented to keep people in line — a cosmic courtroom with God as the angry judge. But ask the people history actually crushed whether they want a final reckoning, and you will hear a very different answer. For them, judgment is not the bad news. It is the only hope left."
-meta_description: "Will there really be a judgment day? A former atheist pastor argues that final judgment is good news for the oppressed, not only a threat — with Miroslav Volf and N.T. Wright on why a world without reckoning would be unbearable."
+meta_description: "Will there really be a judgment day? A pastor argues that final judgment is good news for the oppressed, not only a threat — with Miroslav Volf and N.T. Wright on why a world without reckoning would be unbearable."
 seo_keywords: "will there be a judgment day, what is judgment day, is judgment day biblical, final judgment good news, Miroslav Volf Exclusion and Embrace, does God judge everyone, day of judgment meaning, justice for the oppressed God"
 ---
 

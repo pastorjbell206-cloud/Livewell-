@@ -55,10 +55,7 @@ request as usual.
 > Short films on the whole story of the Bible, its books, its big ideas, what
 > Christians believe, and the honest questions people ask about God. Each is a
 > few minutes long, drawn in one engraved hand, with every word on the screen.
->
-> The films come from LiveWell by James Bell, a site for reading the Bible
-> slowly and the church's long history honestly, by a pastor who came to faith
-> from atheism. Every film has its own page there, with the passages to read,
+ Every film has its own page there, with the passages to read,
 > a question to think about, and the place to go deeper.
 >
 > The narration is a computer-generated voice.

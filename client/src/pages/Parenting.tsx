@@ -149,7 +149,7 @@ export default function Parenting() {
       <PillarLeadMagnet
         kicker="Reading Path"
         title="The Parenting Reading Path"
-        blurb="Three studies from a father of five — formation over performance, presence over advice. From the long work of raising believers to the particular weight a father carries. A short PDF to read alone or with the other parent in the house."
+        blurb="Three studies — formation over performance, presence over advice. From the long work of raising believers to the particular weight a father carries. A short PDF to read alone or with the other parent in the house."
         slug="parenting"
         downloadLabel="Get the reading path (PDF)"
       />
@@ -176,7 +176,7 @@ export default function Parenting() {
           <NewsletterSignup
             variant="inline"
             source="parenting"
-            title="Parenting essays from a father of five."
+            title="Parenting essays."
             description="Formation over performance. Presence over advice. One essay a week to your inbox."
           />
         </div>

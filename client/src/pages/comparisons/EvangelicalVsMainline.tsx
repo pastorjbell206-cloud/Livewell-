@@ -5,6 +5,8 @@ import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import { S } from "./compareStyles";
 import { isPublicEssayHref } from "@/lib/shelf";
+import { InShortFor } from "@/components/InShortBox";
+import { answerBoxFaq } from "@/data/answerBoxes";
 
 /* ── data ─────────────────────────────────────────────────────────── */
 
@@ -37,17 +39,8 @@ const COMPARISONS = [
   {
     category: "Demographics",
     evangelical: "Growing globally, declining in the American mainline. The SBC has lost members since 2006 but remains the largest Protestant denomination in the U.S. Global evangelicalism — especially in Africa, Latin America, and Asia — is exploding.",
-    mainline: "Declining steeply. The seven sisters (UMC, PCUSA, ELCA, Episcopal, UCC, Disciples, ABC-USA) have lost between 25% and 60% of their membership since 1965. The median age in most mainline congregations is over sixty. The institutions remain. The people are leaving.",
+    mainline: "Declining steeply. Mainline Protestants fell from 18% to 11% of U.S. adults between 2007 and 2023-24 (Pew Research Center, Religious Landscape Study, 2025). The seven sisters (UMC, PCUSA, ELCA, Episcopal, UCC, Disciples, ABC-USA) are the older denominations. The institutions remain. The people are leaving.",
   },
-];
-
-const DEMOGRAPHICS_DATA = [
-  { label: "Southern Baptist Convention", change: "-13% since 2006", direction: "down" },
-  { label: "United Methodist Church", change: "-26% since 2000", direction: "down" },
-  { label: "Presbyterian Church (USA)", change: "-47% since 1983", direction: "down" },
-  { label: "Episcopal Church", change: "-40% since 1965", direction: "down" },
-  { label: "Nondenominational Evangelical", change: "+60% since 2000", direction: "up" },
-  { label: "Global Pentecostal/Charismatic", change: "+400% since 1970", direction: "up" },
 ];
 
 const SHARED_GROUND = [
@@ -94,18 +87,21 @@ const FAQ_ITEMS = [
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQ_ITEMS.map((item) => ({
+  mainEntity: [
+    answerBoxFaq("/compare/evangelical-vs-mainline"),
+    ...FAQ_ITEMS.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: { "@type": "Answer", text: item.answer },
   })),
+  ],
 };
 
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "Evangelical vs. Mainline: What's the Difference?",
-  description: "A detailed comparison of evangelical and mainline Protestantism — theology, Bible, culture, politics, demographics, and why the divide matters for the future of American Christianity.",
+  description: "Evangelicals and mainline Protestants differ on the Bible and on doctrinal boundaries. The Chicago Statement (1978) marks the evangelical position.",
   url: "https://www.livewellbyjamesbell.co/compare/evangelical-vs-mainline",
   author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
   publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
@@ -123,12 +119,14 @@ export default function EvangelicalVsMainline() {
     <Layout>
       <SEOMeta
         title="Evangelical vs. Mainline: What's the Difference? | LiveWell"
-        description="A detailed comparison of evangelical and mainline Protestantism — theology, Bible, culture, politics, demographics, and why the divide matters."
+        description="Evangelicals and mainline Protestants differ on the Bible and on doctrinal boundaries. The Chicago Statement (1978) marks the evangelical position."
         keywords="evangelical vs mainline, Protestant denominations, evangelical theology, mainline decline, Religious Right, Social Gospel, SBC, PCUSA, UMC, evangelical definition"
         structuredData={[faqSchema, webPageSchema]}
       />
 
       <InnerHead path="/compare/evangelical-vs-mainline" title="Evangelical vs. Mainline" line="One side says the church must confront the culture. The other says the church must listen to it. Each can name the other's blind spot more easily than its own. Neither has figured out what comes next." plate="arch" />
+
+      <InShortFor path="/compare/evangelical-vs-mainline" />
 
       {/* Comparison Table */}
       <section style={S.sectionBone}>
@@ -140,23 +138,23 @@ export default function EvangelicalVsMainline() {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div className="compare-header-desktop" style={{ display: "grid", gridTemplateColumns: "160px 1fr 1fr", gap: "0", borderBottom: "2px solid var(--mustard)" }}>
               <div style={{ padding: "16px 16px 16px 0" }}></div>
-              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Evangelical</div>
-              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Mainline</div>
+              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Evangelical</div>
+              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Mainline</div>
             </div>
             {COMPARISONS.map((row, i) => (
               <div key={i}>
                 <div className="compare-row-desktop" style={{ display: "grid", gridTemplateColumns: "160px 1fr 1fr", gap: "0", borderBottom: "1px solid var(--bone-muted)" }}>
                   <div style={{ padding: "20px 16px 20px 0", fontFamily: "var(--F)", fontSize: "18px", fontWeight: 500, color: "var(--ink)" }}>{row.category}</div>
-                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.evangelical}</div>
-                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.mainline}</div>
+                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.evangelical}</div>
+                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.mainline}</div>
                 </div>
                 <div className="compare-card-mobile" style={{ display: "none" }}>
                   <div style={{ background: "var(--card)", border: "1px solid var(--bone-muted)", marginBottom: "16px", padding: "24px" }}>
                     <p style={{ fontFamily: "var(--F)", fontSize: "20px", fontWeight: 500, color: "var(--ink)", marginBottom: "16px", borderBottom: "2px solid var(--mustard)", paddingBottom: "12px" }}>{row.category}</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Evangelical</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, marginBottom: "20px" }}>{row.evangelical}</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Mainline</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65 }}>{row.mainline}</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Evangelical</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, marginBottom: "20px" }}>{row.evangelical}</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Mainline</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65 }}>{row.mainline}</p>
                   </div>
                 </div>
               </div>
@@ -168,23 +166,6 @@ export default function EvangelicalVsMainline() {
               .compare-card-mobile{display:block!important}
             }
           `}</style>
-        </div>
-      </section>
-
-      {/* Demographics */}
-      <section style={S.sectionWarm}>
-        <div style={S.wrapNarrow}>
-          <p style={S.eyebrow}>THE NUMBERS</p>
-          <h2 style={S.h2}>Who is growing, who is shrinking</h2>
-          <p style={S.bodyText}>Demographics do not prove theology. But they reveal something about whether a tradition's model is sustainable. The numbers tell a story neither side finds entirely comfortable.</p>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            {DEMOGRAPHICS_DATA.map((item, i) => (
-              <div key={i} style={{ padding: "16px 0", borderBottom: "1px solid rgba(0,0,0,0.08)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontFamily: "var(--F)", fontSize: "18px", fontWeight: 400, color: "var(--ink)" }}>{item.label}</span>
-                <span style={{ fontFamily: "var(--U)", fontSize: "13px", fontWeight: 500, color: item.direction === "up" ? "var(--ok)" : "var(--alert)" }}>{item.change}</span>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

@@ -11,7 +11,7 @@ if it goes back, exactly what is short. The gate is pass/fail on every line;
 
 1. **The one-question test.** Could this have been written by any competent
    pastor, or only by Bell? If the honest answer is "any competent pastor,"
-   it goes back. The biography (atheism to faith, the absent father, five
+   it goes back. The biography (the absent father, five
    sons, the small-town pastorate) is load-bearing or absent — never
    decorative.
 2. **Zero kill-list violations.** No forbidden words, forbidden phrases,

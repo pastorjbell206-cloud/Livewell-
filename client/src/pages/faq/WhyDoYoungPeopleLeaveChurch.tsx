@@ -91,7 +91,7 @@ export default function WhyDoYoungPeopleLeaveChurch() {
       <FaqPage
         path="/faq/why-do-young-people-leave-church"
         title="Why do young people leave the church?"
-        line="The answers are in the research, and the church has mostly refused to read it. A pastor with five sons looks at what the data actually says."
+        line="The answers are in the research, and the church has mostly refused to read it. A pastor looks at what the data actually says."
         items={FAQ_ITEMS}
         more={isPublicEssay(FULL_ESSAY) ? { title: "Read the full essay", text: "The full article traces the research, names the institutional failures, and asks what a church worth staying for would look like.", href: `/writing/${FULL_ESSAY}`, label: "Read the full article" } : null}
         related={[{ label: "Why are people leaving the church?", href: "/faq/why-are-people-leaving-church" }, { label: "What is religious trauma?", href: "/faq/what-is-religious-trauma" }, { label: "What is deconstruction?", href: "/faq/what-is-deconstruction" }]}

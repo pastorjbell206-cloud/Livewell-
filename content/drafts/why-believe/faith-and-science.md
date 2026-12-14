@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 14
 excerpt: "Everyone knows faith and science are at war. The trouble is that the war is largely a story invented in the nineteenth century — and the man who led the human genome project is a believer. Here is where the conflict actually came from, and where it doesn't exist."
-meta_description: "Do you have to choose between faith and science? A former atheist pastor examines the conflict thesis, the faith of scientists like Francis Collins and John Polkinghorne, and where religion and science actually overlap and don't."
+meta_description: "Do you have to choose between faith and science? A pastor examines the conflict thesis, the faith of scientists like Francis Collins and John Polkinghorne, and where religion and science actually overlap and don't."
 seo_keywords: "faith and science conflict, can you believe in God and science, are religion and science compatible, conflict thesis history, Francis Collins language of God, do scientists believe in God, faith versus evolution"
 ---
 

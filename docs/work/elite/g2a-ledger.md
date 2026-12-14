@@ -145,7 +145,7 @@ Every quotation of a person other than Scripture, every book, date and biographi
 
 | Claim | How checked | Result |
 |---|---|---|
-| "He came to faith from atheism" (summary and skeptic FAQ) | Confirmed biography | Kept once, in the skeptic FAQ where it does work; cut from the summary |
+
 | Narrator "Bell" and "the writer" lines; FAQ "Why does the writer keep implicating himself" | Rulebook / about method | Rewritten in the first person; method FAQ cut |
 | Where he lands: believer's baptism; closest to Calvin on the Supper | Stated in the old guide | Kept, with the objection he names (covenant continuity) |
 | Augustine, sacrament as "visible word"; source given as On Christian Doctrine | Web search (New Advent, Tractates on John 80.3) | Phrase kept as "a kind of visible word"; bibliography corrected to Tractates on the Gospel of John |
@@ -171,7 +171,7 @@ Every quotation of a person other than Scripture, every book, date and biographi
 | Claim | How checked | Result |
 |---|---|---|
 | "Drawn from James Bell's book Believe" | Believe is on the three-book shelf (client/src/lib/bookShelf.ts) | Kept, now in his voice ("my book Believe") in the summary; promo says "the book Believe" |
-| He came to faith from atheism (used five times); raised without a father (used three times) | Confirmed biography; brief allows one use | Atheism kept once, in session 1's teaching where the argument turns on it. Fatherless line cut; the pastoral point that "Father" is not an easy word for everyone kept without biography |
+ Fatherless line cut; the pastoral point that "Father" is not an easy word for everyone kept without biography |
 | Narrator "Bell" lines; FAQ "Why does the study keep implicating the writer" | Rulebook / about method | Rewritten in the first person; method FAQ cut |
 | Lewis, "poached egg ... Devil of Hell" (Mere Christianity) | Known; the original sentence carries em-dashes | Paraphrased with the book named; "liar, lunatic, or Lord" kept as the usual summary |
 | Lewis, "most reluctant convert in all England"; "kicking and struggling" | Known (Surprised by Joy) | Paraphrased, book named |
@@ -217,7 +217,7 @@ Every quotation of a person other than Scripture, every book, date and biographi
 
 | Claim | How checked | Result |
 |---|---|---|
-| Biography used as credential ("He came to faith from atheism, and he writes from inside the indictment"); leader primer "a Michigan pastor"; FAQ on why the study implicates the writer | Credential, location and method talk | Cut; first person kept in the summary ("I'm not writing from outside this temptation") |
+| Biography used as credential ("he writes from inside the indictment"); leader primer "a Michigan pastor"; FAQ on why the study implicates the writer | Credential, location and method talk | Cut; first person kept in the summary ("I'm not writing from outside this temptation") |
 | "Five essays by James Bell" | His essays (essaySlug kept per session) | Kept as "five of my essays" |
 | Whitehead and Perry "coined" the term; definition with covenant and capturing the state | They did not coin it; their definition is a cultural framework that idealizes and advocates a fusion of Christianity with American civic life | Now "describe" it, with their framework definition paraphrased; the extra clauses dropped |
 | Strongest Christian nationalism "among people who do not attend church much" | Searched: their finding (Taking America Back for God, 2020) is that Christian nationalism does not track religious practice and on several outcomes pulls the opposite way; critics dispute their measure of religion | Restated to their actual finding, with the critics noted |
@@ -319,7 +319,7 @@ Every quotation of a person other than Scripture, every book, date and biographi
 |---|---|---|
 | "Drawn from James Bell's book Deep Roots" (summary, bulletin, pulpit, invite caption) | Not on the three-book shelf (bookShelf.ts) | Plug dropped; guide title unchanged |
 | Narrator "Bell" lines; "He writes from inside the room where people fall apart" | Narrator talk | First person kept for his teaching |
-| Atheism in the leader primer ("The writer of these essays came to Christian doctrine from atheism") | Confirmed biography | Kept once, first person, where it explains why the study translates terms |
+| Atheism in the leader primer ("The writer of these essays ") | Confirmed biography | Kept once, first person, where it explains why the study translates terms |
 | 1 Corinthians 15:3-4 memory verse "according to the Scriptures" | ESV "in accordance with the Scriptures" | Corrected; 15:14 and 15:17 to ESV wording |
 | 2 Timothy 3:16 "useful" | ESV "profitable" | Corrected |
 | Isaiah 55:11, 2 Corinthians 5:17 memory verses | ESV punctuation | Semicolons restored |
@@ -400,7 +400,7 @@ Every quotation of a person other than Scripture, every book, date and biographi
 
 | Claim | How checked | Result |
 |---|---|---|
-| Narrator "Bell" (11); "Bell came to faith from atheism" in summary, script, FAQ and two objections | Brief: biography once, only where it does work | Atheism kept once, session 5 teaching, where he answers the skeptic's "wishful thinking" charge; all other uses cut |
+
 | Revelation 1:1 "signifies its message" | ESV reads "made it known"; "signified" is the older (KJV) rendering of the Greek | Both given; the claim no longer rests on the ESV wording |
 | Revelation 20:6 memory verse | ESV ends "Blessed and holy ... !" and "for a thousand years" | Restored to full ESV |
 | Jesus "ate broiled fish on the shore" | Luke 24:42-43 is in a room in Jerusalem; the shore meal (John 21) does not say he ate | "Ate broiled fish in front of his friends (Luke 24:39-43)" |

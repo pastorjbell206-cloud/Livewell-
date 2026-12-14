@@ -30,7 +30,7 @@ export default function SkepticTrack() {
     "@type": "ItemList",
     name: "The Skeptic's Track",
     description:
-      "Seven essays in argument order — written for skeptics first, by a pastor who came to faith from atheism.",
+      "Seven essays in argument order — written for skeptics first, by a pastor.",
     url: trackUrl,
     itemListElement: SKEPTIC_STOPS.map((s, i) => ({
       "@type": "ListItem",
@@ -45,7 +45,7 @@ export default function SkepticTrack() {
       {/* Kept out of search until every stop is on the public shelf. */}
       <SEOMeta
         title="For Skeptics: Start Here"
-        description="Seven essays in argument order. Written for skeptics first by a pastor who came to faith from atheism. No conversion bait."
+        description="Seven essays in argument order. Written for skeptics first by a pastor. No conversion bait."
         url={trackUrl}
         type="website"
         structuredData={schema}
@@ -88,8 +88,7 @@ export default function SkepticTrack() {
               marginBottom: "28px",
             }}
           >
-            Seven essays in argument order. Written for the version of me that
-            was an atheist. No conversion bait. No bad apologetics. The
+            Seven essays in argument order. No conversion bait. No bad apologetics. The
             questions I'd take seriously if I were you, and the answers I
             actually have for them.
           </p>
@@ -101,7 +100,7 @@ export default function SkepticTrack() {
               letterSpacing: "0.05em",
             }}
           >
-            — James Bell, who came to faith from atheism.
+            — James Bell.
           </p>
         </div>
       </section>
@@ -198,7 +197,7 @@ export default function SkepticTrack() {
       <PillarLeadMagnet
         kicker="Reading list"
         title="The Skeptic's Reading List"
-        blurb="Four studies, in the order I'd hand them to the version of me that was an atheist — the questions worth asking, the resurrection, the whole story, the ancient creed underneath it. A short PDF, no conversion bait."
+        blurb="Four studies, in the order I'd hand them — the questions worth asking, the resurrection, the whole story, the ancient creed underneath it. A short PDF, no conversion bait."
         slug="skeptic"
         downloadLabel="Download the reading list (PDF)"
       />

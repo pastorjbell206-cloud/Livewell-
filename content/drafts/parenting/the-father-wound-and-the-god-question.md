@@ -15,7 +15,7 @@ A child learns what the word father means long before anyone teaches them theolo
 
 This is the part of faith formation almost no one names, and it sits underneath everything. The father wound is not first a psychological problem. It is a theological one, because Christianity stakes its central metaphor on a word that millions of people have already learned to associate with disappointment, fear, or empty air. You cannot hand a child the Fatherhood of God as good news if the word father is, for that child, a scar.
 
-I was raised without a father. I know what that does to the word from the inside — how the missing man becomes the template, how the absence itself teaches that fathers are the ones who are not there. When I first encountered the doctrine of God the Father, decades later, coming to faith out of atheism, I was not hearing a clean word. I was hearing a word that had been filled, in my own childhood, with absence. The doctrine had to do its work against the grain of the definition I had inherited. Most people are in some version of this position. Few of them know it. **The word Father is already full by the time the church gets to it.**
+I was raised without a father. I know what that does to the word from the inside — how the missing man becomes the template, how the absence itself teaches that fathers are the ones who are not there. I was hearing a word that had been filled, in my own childhood, with absence. The doctrine had to do its work against the grain of the definition I had inherited. Most people are in some version of this position. Few of them know it. **The word Father is already full by the time the church gets to it.**
 
 ## The whole gospel is built on a word that may already be poisoned
 

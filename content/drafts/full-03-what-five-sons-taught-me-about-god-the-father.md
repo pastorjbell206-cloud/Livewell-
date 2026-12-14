@@ -12,13 +12,13 @@ publish_at: null
 
 I did not believe in God when I was twenty. I do now. The change happened in a library at first, and over a long time in conversation, and finally — finally — in the room where my first son was born, and then four more times after, and I am still finding out what I learned in those rooms.
 
-I came to faith from atheism. I was raised without a father. I have five sons. Those last two facts are connected, and they are connected to the God I write about, and they are connected to almost everything I have to say. The Father in the Trinity is not the father I had. The Father in the Trinity is the father I have had to learn how to be. And every son has taught me something different about him.
+ I was raised without a father. I have five sons. Those last two facts are connected, and they are connected to the God I write about, and they are connected to almost everything I have to say. The Father in the Trinity is not the father I had. The Father in the Trinity is the father I have had to learn how to be. And every son has taught me something different about him.
 
 ## What it costs to grow up without one
 
 The father-absent boy does not know what he has lost until he is in his thirties at the earliest, sometimes never. The loss is structural. It is not the absence of a particular man. It is the absence of the category that man was supposed to fill — the category that says, *here is what a man does, and here is what a man holds, and here is what a man bears the weight of without flinching.* The boy without a father has to invent these things, often badly, from the films he watches and the men he half-watches at a distance.
 
-I invented mine from movies. I invented them from the older boys at the apartment complex. I invented them from books I read in the library where I also found, eventually, the books that ended my atheism. The inventing was incomplete. There was a kind of masculinity-shaped hole in me that nothing in my twenties could fill, and most of what I tried to fill it with — the things young men try — left the hole worse.
+I invented mine from movies. I invented them from the older boys at the apartment complex.  The inventing was incomplete. There was a kind of masculinity-shaped hole in me that nothing in my twenties could fill, and most of what I tried to fill it with — the things young men try — left the hole worse.
 
 I do not want to overstate this. There are men without fathers who have grown up into magnificent men. There are men with fathers who never recovered from their fathers. But there is a particular vacancy that the father-absent boy carries, and the church has not been generally interested in that vacancy except as a problem to be solved by ministry programming. The vacancy is older than ministry programming. The vacancy is what made the Old Testament so insistent that the God of Israel is a *Father* — the father to the fatherless, the defender of widows. Most of the people the Bible was written for would have heard this and wept.
 

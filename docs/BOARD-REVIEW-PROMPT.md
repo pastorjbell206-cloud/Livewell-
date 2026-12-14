@@ -41,7 +41,7 @@ The board:
 
 WHY THIS MATTERS (read before you reason)
 James Bell is Lead Pastor of First Baptist Church of Fenton, MI, founder of the
-Pastors Connection Network, author of 25+ books. He came to faith from atheism and
+Pastors Connection Network, author of 25+ books.
 was raised without a father; those facts shape everything. The platform's mission is
 to connect the depth of theology to the weight of everyday life, and to refuse the
 split between intellectual rigor and lived experience. It writes toward four readers,

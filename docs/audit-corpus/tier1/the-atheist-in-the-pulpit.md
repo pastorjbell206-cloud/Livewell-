@@ -1,6 +1,6 @@
-# Tier-One Audit — The Atheist in the Pulpit
+# Tier-One Audit — The questions that actually matter
 
-- **Title:** The Atheist in the Pulpit
+- **Title:** The questions that actually matter
 - **Slug:** `the-atheist-in-the-pulpit`
 - **Audience:** Skeptics (the hardest case, addressed directly in the second person); doubting Christians read over the shoulder.
 - **Verdict tier:** **FLAGSHIP**

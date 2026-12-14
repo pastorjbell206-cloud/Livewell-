@@ -194,7 +194,7 @@ Full inventory is in the tables below. Verdicts:
 - **Fix:** For the libraries, have the index builders write a description field capped at 155 characters, ending on a whole sentence, and gate it in the matching validator. For the hubs, hand-written lines. Three of them:
   - `/study`: "Study the whole Bible with notes on every chapter, then the church's history, its creeds, and the world the Bible was written in. Free." (137)
   - `/study/bible`: "A free online Study Bible: the story in eleven parts, an introduction to every book, notes on all 1,189 chapters, and the Hebrew and Greek." (140)
-  - `/answers`: "Did the resurrection happen? Can you trust the Bible? Why does God allow suffering? Straight answers from a pastor who was an atheist first." (140)
+  - `/answers`: "Did the resurrection happen? Can you trust the Bible? Why does God allow suffering? Straight answers from a pastor." (140)
 - **Size:** M. **Status:** STILL-OPEN-AFTER-PENDING.
 
 ### 11. Pages that should not be in search results, or show nothing

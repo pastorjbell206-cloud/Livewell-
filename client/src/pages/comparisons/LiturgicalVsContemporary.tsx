@@ -5,6 +5,8 @@ import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import { S } from "./compareStyles";
 import { isPublicEssayHref } from "@/lib/shelf";
+import { InShortFor } from "@/components/InShortBox";
+import { answerBoxFaq } from "@/data/answerBoxes";
 
 /* ── data ─────────────────────────────────────────────────────────── */
 
@@ -96,18 +98,21 @@ const FAQ_ITEMS = [
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQ_ITEMS.map((item) => ({
+  mainEntity: [
+    answerBoxFaq("/compare/liturgical-vs-contemporary"),
+    ...FAQ_ITEMS.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: { "@type": "Answer", text: item.answer },
   })),
+  ],
 };
 
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "Liturgical vs. Contemporary Worship: What's the Difference?",
-  description: "A detailed comparison of liturgical and contemporary worship — what each offers, what each costs, the worship wars, and why young people are moving toward liturgy.",
+  description: "Liturgical worship follows a fixed order and forms by repetition. Contemporary worship follows a flexible order and forms by encounter.",
   url: "https://www.livewellbyjamesbell.co/compare/liturgical-vs-contemporary",
   author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
   publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
@@ -125,12 +130,14 @@ export default function LiturgicalVsContemporary() {
     <Layout>
       <SEOMeta
         title="Liturgical vs. Contemporary Worship: What's the Difference? | LiveWell"
-        description="A detailed comparison of liturgical and contemporary worship — what each offers, what each costs, the worship wars, and why young people are moving toward liturgy."
+        description="Liturgical worship follows a fixed order and forms by repetition. Contemporary worship follows a flexible order and forms by encounter."
         keywords="liturgical vs contemporary worship, worship wars, traditional worship, modern worship, hymns vs praise songs, liturgy, Eucharist, worship style, church music"
         structuredData={[faqSchema, webPageSchema]}
       />
 
       <InnerHead path="/compare/liturgical-vs-contemporary" title="Liturgical vs. Contemporary Worship" line="One tradition hands you a prayer book. The other hands you a setlist. The question is not which one you prefer. The question is what kind of Christian each one produces over thirty years." plate="arch" />
+
+      <InShortFor path="/compare/liturgical-vs-contemporary" />
 
       {/* Comparison Table */}
       <section style={S.sectionBone}>
@@ -142,23 +149,23 @@ export default function LiturgicalVsContemporary() {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div className="compare-header-desktop" style={{ display: "grid", gridTemplateColumns: "160px 1fr 1fr", gap: "0", borderBottom: "2px solid var(--mustard)" }}>
               <div style={{ padding: "16px 16px 16px 0" }}></div>
-              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Liturgical</div>
-              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Contemporary</div>
+              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Liturgical</div>
+              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Contemporary</div>
             </div>
             {COMPARISONS.map((row, i) => (
               <div key={i}>
                 <div className="compare-row-desktop" style={{ display: "grid", gridTemplateColumns: "160px 1fr 1fr", gap: "0", borderBottom: "1px solid var(--bone-muted)" }}>
                   <div style={{ padding: "20px 16px 20px 0", fontFamily: "var(--F)", fontSize: "18px", fontWeight: 500, color: "var(--ink)" }}>{row.category}</div>
-                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.liturgical}</div>
-                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.contemporary}</div>
+                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.liturgical}</div>
+                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.contemporary}</div>
                 </div>
                 <div className="compare-card-mobile" style={{ display: "none" }}>
                   <div style={{ background: "var(--card)", border: "1px solid var(--bone-muted)", marginBottom: "16px", padding: "24px" }}>
                     <p style={{ fontFamily: "var(--F)", fontSize: "20px", fontWeight: 500, color: "var(--ink)", marginBottom: "16px", borderBottom: "2px solid var(--mustard)", paddingBottom: "12px" }}>{row.category}</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Liturgical</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, marginBottom: "20px" }}>{row.liturgical}</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Contemporary</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65 }}>{row.contemporary}</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Liturgical</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, marginBottom: "20px" }}>{row.liturgical}</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Contemporary</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65 }}>{row.contemporary}</p>
                   </div>
                 </div>
               </div>

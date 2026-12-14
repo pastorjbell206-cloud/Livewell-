@@ -1046,6 +1046,11 @@ img{display:block;max-width:100%}
 .sy-pick[aria-current="true"] .sy-pick__label{text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:.2em}
 .sy-prose{max-width:var(--w-prose);margin:0 auto}
 .sy-prose p{font-family:var(--font-reading);font-size:var(--fs-read);line-height:var(--lh-read);color:var(--ink);margin:0 0 var(--s-2)}
+/* The one email ask on the 2027 plan (BibleYearSignup). Paper hides it
+   through .no-print; reading-focus hides it here, as an essay's box is. */
+.sy-signup__file{margin:0 0 var(--s-3)}
+.sy-signup__file a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--U);font-size:15px;font-weight:600}
+.lw-reading-focus .sy-signup{display:none}
 
 /* ─── THE TABLE (.tb-) ───────────────────────────────────────────────
  * Family devotions at home (pages/family/, MASTER-PLAN 5.5): tonight's card
@@ -1355,6 +1360,10 @@ h1, h2, h3 { text-wrap: balance; }
 .essay-title{margin-bottom:20px;text-wrap:balance}
 .essay-title--alone{margin-bottom:28px}
 .essay-dek{font-size:var(--fs-h3);line-height:1.4;margin:0 auto 28px;text-wrap:pretty}
+/* The "In short" answer box: one question, one paragraph, the same block on every page. */
+aside.in-short{box-sizing:border-box;margin:var(--s-4) auto 0;max-width:var(--w-read);padding:var(--s-3) var(--s-4);background:var(--card);border:1px solid var(--border);border-top:3px solid var(--mustard);border-radius:var(--radius-sm);text-align:left}
+aside.in-short > h2{font-family:var(--F);font-weight:500;font-size:var(--fs-h3);line-height:1.25;letter-spacing:-0.01em;color:var(--ink);margin:0 0 var(--s-2)}
+aside.in-short > p{font-family:var(--font-reading);font-size:var(--fs-read);line-height:var(--lh-read);color:var(--ink);margin:0}
 .essay-rule{margin:0 auto 20px}
 .essay-main{padding:0 var(--gutter) var(--s-6)}
 .essay-tools{margin:0 auto;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}

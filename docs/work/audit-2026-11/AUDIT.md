@@ -710,7 +710,7 @@ The description is the sentence under a title in Google. Fix these in the script
 | Six essays | Under 70; one is only its own title again | Write one sentence each |
 | /study | 214 | Study the whole Bible with notes on every chapter, then the church's history, its creeds, and the world the Bible was written in. Free. |
 | /study/bible | 220 | A free online Study Bible: the story in eleven parts, an introduction to every book, notes on all 1,189 chapters, and the Hebrew and Greek. |
-| /answers | 204 | Did the resurrection happen? Can you trust the Bible? Why does God allow suffering? Straight answers from a pastor who was an atheist first. |
+| /answers | 204 | Did the resurrection happen? Can you trust the Bible? Why does God allow suffering? Straight answers from a pastor. |
 | /subscribe | "... Plus self-paced reading paths through the whole library." | Remove the promise; those pages no longer exist |
 
 ---

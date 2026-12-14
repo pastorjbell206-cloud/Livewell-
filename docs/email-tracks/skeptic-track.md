@@ -2,17 +2,11 @@
 
 > Audience: the subscriber who checked "skeptic" — intelligent, injured, allergic to being handled.
 > Cadence: one email a week for six weeks, each carrying one essay, in a designed order that forms rather than markets. No pressure, no altar call, ever.
-> Where it ends: Week 6 closes the arc and names what comes next — *Born Again From Atheism* (/born-again-from-atheism) and the /answers page — offered, never pushed.
+> Where it ends: Week 6 closes the arc and names what comes next — ** (/born-again-from-atheism) and the /answers page — offered, never pushed.
 
----
+ Here is what that gets you: one essay a week, no pressure, and the questions taken seriously.
 
-## Week 1 — The Atheist in the Pulpit
-
-**Subject:** There is an atheist in my pulpit every Sunday
-
-You checked the box that said skeptic. Here is what that gets you: one essay a week, no pressure, and the questions taken seriously.
-
-Before the first one arrives, you should know who is writing. I pastor a church in Michigan. Before that I was an atheist for most of my life, and my unbelief was not a phase or a wound. It was a conviction, argued and defended, and I can still recite its reasons without notes. Most conversion stories kill the earlier man off by the second paragraph — a cartoon, a before picture. I will not do that to him. He was not a fool, and if I treat him like one I will deserve your distrust.
+Before the first one arrives, you should know who is writing. I pastor a church in Michigan. It was a conviction, argued and defended, and I can still recite its reasons without notes. Most conversion stories kill the earlier man off by the second paragraph — a cartoon, a before picture. I will not do that to him. He was not a fool, and if I treat him like one I will deserve your distrust.
 
 So the first essay puts his reasons on the table at full strength — Russell at nineteen, the crimes on religion's ledger, the fatherless boy underneath the philosophy — before it says a word about what changed. The church's failures are in there, uncorrected. There is no checkmate at the end and no altar call, because nobody was ever loved into anything by a checkmate. The terms of the whole exchange are in one line: "Your arguments may be better than the arguments of the believers around you. Mine were."
 
@@ -29,7 +23,7 @@ James
 
 The question does not knock. It is already in the room — at two in the morning, halfway through a hymn, in the search bar when the house is asleep. What if the whole thing is a story frightened people told themselves to bear the dark.
 
-I have asked it. I came to faith from atheism, so the question is not a foreign army to me — it is my first language, and it has never fully left. There are mornings the whole edifice looks like wishful thinking for a few seconds, and I have learned not to panic at them. A faith that has never met the question has only been sheltered, and sheltered faith breaks the first time the weather turns.
+I have asked it. The question is not a foreign army to me — it is my first language, and it has never fully left. There are mornings the whole edifice looks like wishful thinking for a few seconds, and I have learned not to panic at them. A faith that has never met the question has only been sheltered, and sheltered faith breaks the first time the weather turns.
 
 One thing before you read. The question is not free. It presents the bill for belief and pockets the bill for unbelief. To say the faith is wrong is also to say that the dignity of your children is a fiction, that the love you would die for is chemistry, that the injustice that shakes your hands is a preference. Maybe so. But that is a wager too, staked on what nobody can prove. "Both bets are total. Both stake the whole of a life."
 
@@ -99,7 +93,7 @@ James
 
 **Subject:** The war between faith and science has a birth date
 
-The story goes that faith and science are at war, that they always have been, and that every honest person eventually picks a side. I built years of my atheism on that story. Then I traced it to its source and found a birth date: two American writers, John William Draper in 1874 and Andrew Dickson White in 1896, who assembled the war as a polemic to free the new professional sciences from clerical oversight. Historians have spent decades quietly taking the picture apart. Science grew up among believers who expected the universe to be lawful because they believed a rational mind had written the laws. Newton wrote more on theology than on physics.
+The story goes that faith and science are at war, that they always have been, and that every honest person eventually picks a side.  Then I traced it to its source and found a birth date: two American writers, John William Draper in 1874 and Andrew Dickson White in 1896, who assembled the war as a polemic to free the new professional sciences from clerical oversight. Historians have spent decades quietly taking the picture apart. Science grew up among believers who expected the universe to be lawful because they believed a rational mind had written the laws. Newton wrote more on theology than on physics.
 
 The frictions that are real stay in the essay, named — I am not selling you a frictionless harmony. The point is narrower. Science tells you the mechanism and stays silent on the meaning, and I spent years mistaking that silence for the answer no. "Science hands you a magnificent description of the house. It is constitutionally unable to tell you whether anyone lives there."
 
@@ -112,4 +106,4 @@ James
 
 **Closing hand-off (appended below the sign-off):**
 
-*The six weeks are done; the questions are not, and they were never going to close on a schedule. If you want the long version of week one, the book is* Born Again From Atheism *— the opening chapters are free at /born-again-from-atheism. If you want the hard questions gathered in one place, they live at /answers. Both are standing offers with no clock on them. Nothing happens if you never click either. The essays stay where they are, and so do I.*
+*The six weeks are done; the questions are not, and they were never going to close on a schedule. If you want the long version of week one, the book is* *— the opening chapters are free at /born-again-from-atheism. If you want the hard questions gathered in one place, they live at /answers. Both are standing offers with no clock on them. Nothing happens if you never click either. The essays stay where they are, and so do I.*

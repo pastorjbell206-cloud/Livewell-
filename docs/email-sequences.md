@@ -77,7 +77,7 @@ For general subscribers (`christian`, `seeker`, untagged). Five emails, days 0 /
 
 I should tell you who is writing to you, since you gave me your inbox and that is no small thing.
 
-I grew up without a father and without God, and for a long time I assumed both absences were permanent. I was not a seeker. I was an atheist, and a fairly content one. The faith I hold now was not inherited. It was argued into me, suffered into me, and finally given to me, in roughly that order.
+I grew up without a father and without God, and for a long time I assumed both absences were permanent. I was not a seeker. The faith I hold now was not inherited. It was argued into me, suffered into me, and finally given to me, in roughly that order.
 
 These days I pastor First Baptist Church of Fenton, Michigan. I have five sons. I have written twenty-one books. None of that is a resume. It is a list of rooms — the hospital room, the kitchen at midnight, the study on a Saturday when the sermon will not come — and the writing on this site comes out of those rooms, not from above them.
 
@@ -99,7 +99,7 @@ James
 
 The site holds more than 160 essays and a shelf of tools. Nobody needs all of it. You need the door that matches the weight you walked in carrying.
 
-If you are a skeptic — if you suspect this is all wishful thinking, or you used to believe and stopped — start with the Skeptic's Track. It was built by a former atheist who has not forgotten what the arguments feel like from the outside:
+If you are a skeptic — if you suspect this is all wishful thinking, or you used to believe and stopped — start with the Skeptic's Track. It was built by who has not forgotten what the arguments feel like from the outside:
 https://www.livewellbyjamesbell.co/skeptic-track
 
 If you are a Christian whose questions have outgrown the answers you were given, the doubt section is for you. Suffering, hell, the silence of God — taken seriously instead of managed:
@@ -198,7 +198,7 @@ For subscribers tagged `skeptic`. Five emails, daily. Written for skeptics by a 
 **Subject A:** The Bible is not an American book
 **Subject B:** Day 1: A book with no flag on it
 
-You signed up for five days on reading the Bible like an adult. I was an atheist for years, so I remember the standing suspicion — that Christian email courses are sales funnels with a Bible verse stapled to them. This one is not. Five days, some history, no ambush, and you can leave whenever you want.
+You signed up for five days on reading the Bible like an adult. This one is not. Five days, some history, no ambush, and you can leave whenever you want.
 
 Start with a clearing of the ground. The Bible you have rejected, or keep at a polite distance, is usually not the Bible. It is an American artifact: a book wrapped in a flag, quoted at rallies, deployed to win elections and end arguments. Rejecting that object is not a failure of intelligence. It may be evidence of intelligence.
 
@@ -311,7 +311,7 @@ James
 
 Last email of the course. No pitch coming. I only want to name something I could not see until years afterward.
 
-When I was an atheist, my questions were real. The violence, the contradictions, the hypocrites — I was not inventing them, nobody ever talked me out of them, and if anyone had tried the ambush approach, the door would have stayed shut for good. But long after, I could admit there had been a question underneath my questions, one I never said out loud: if this turned out to be true, what would it cost me? Who would I have to become? A fatherless kid had reasons for keeping a Father at arm's length that had nothing to do with manuscripts.
+ The violence, the contradictions, the hypocrites — I was not inventing them, nobody ever talked me out of them, and if anyone had tried the ambush approach, the door would have stayed shut for good. But long after, I could admit there had been a question underneath my questions, one I never said out loud: if this turned out to be true, what would it cost me? Who would I have to become? A fatherless kid had reasons for keeping a Father at arm's length that had nothing to do with manuscripts.
 
 I do not assume your basement question is mine. Maybe yours is grief, or a church that hurt you, or the plain fear of being made a fool of. Maybe there is no basement and the arguments are the whole house. You know. I do not.
 

@@ -34,7 +34,7 @@ Howard Thurman's *Jesus and the Disinherited*, published in 1949 [cite — confi
 
 Thurman was writing for the grandmother he described in the opening of the book — the woman who had been enslaved, who was not permitted to learn to read, who had been read to from the Bible on special occasions and had always asked for the same texts: not Paul's instructions about slavery, but the passages that spoke about God's love and human dignity [cite — confirm]. She had arrived at her theology through the filter of suffering, and that filter had clarified things that no academic curriculum had produced in the white theology of his day.
 
-I came to faith from atheism. My early formation was in predominantly white evangelical contexts that said very little about the Black church's theological contribution. When I encountered this tradition later — through reading, through relationships, through the corrective of people who had grown up in it — I recognized that I had been given a partial Christianity. Not false. Partial. A Christianity that had inherited the prophetic language while losing, somewhere in the centuries of comfort and cultural power, the prophetic practice.
+ My early formation was in predominantly white evangelical contexts that said very little about the Black church's theological contribution. When I encountered this tradition later — through reading, through relationships, through the corrective of people who had grown up in it — I recognized that I had been given a partial Christianity. Not false. Partial. A Christianity that had inherited the prophetic language while losing, somewhere in the centuries of comfort and cultural power, the prophetic practice.
 
 ## What the White Church Has Not Learned
 

@@ -8,7 +8,7 @@ therapy-speak, signposting, first-person biographical claims). Tier 2 — ten
 readers, each holding the voice canon and the established true biography, reading
 every essay's opening and ending (full reads where flagged), under a strict
 verbatim-quote, no-fabrication rule. The established biography they tested
-against: adult conversion from atheism; ~12 years pastoring FBC Fenton; five
+against:; ~12 years pastoring FBC Fenton; five
 sons; wife Susanna; raised without a father; PCN (~18,000 pastors); ENDS;
 Following the Way. The confirmed-false claim (a child leaving the faith) was
 checked in every essay — **no essay repeats it**.
@@ -76,7 +76,7 @@ admin panel — the redirects make the URLs unreachable either way.
 5. **`stopped-competing-church-across-town`** — a rival pastor's child's death
    and the funeral. If invented, it fabricates a child's death.
 6. **The conversion timeline** — essays variously say atheist "until twenty-four,"
-   "six years as an atheist," "maturity for twenty years," reading Dawkins in
+
    2006, "thirty years of following Christ" (this last is impossible and will be
    corrected regardless). One true story, stated once, applied everywhere.
 7. **The "Concrete Scene" people** — a recurring template plants particularized
@@ -85,7 +85,6 @@ admin panel — the redirects make the URLs unreachable either way.
    Rule on the class: confirm the real ones, mark the rest "a composite," or cut.
 
 ## Per-batch findings
-
 
 ### Batch 1
 
@@ -138,7 +137,7 @@ MECHANICAL: Calvin quotation unsourced (calvinism-and-arminianism); "nuanced"/"a
 ### Batch 6
 
 Batch 6 — 68 essays. Voice: 53 PASS, 14 BORDERLINE, 1 FAIL; truth: 58 OK, 9 FLAG, 1 CRITICAL.
-CRITICAL: earth-is-lords — "I grew up in a tradition that treated creation care as a liberal distraction... I preached from that tradition" — churched-upbringing reading contradicts adult conversion from atheism. FIX: reword to inherited-tradition (ministerial formation), preserves the true confession.
+CRITICAL: earth-is-lords — "I grew up in a tradition that treated creation care as a liberal distraction... FIX: reword to inherited-tradition (ministerial formation), preserves the true confession.
 FLAGS: cessationism-or-continuation (hospital healing prayer + the woman "I could not prove wrong"); the-hour-that-forms-the-week ("Fifteen years of Sundays... one congregation" vs ~12 at Fenton — repeated); 50-trust (congregant family from scandal church + elder-board financial-review practice claim); church-megaproject ("I have seen churches allocate $40M..." + "I have approved budgets..."); learned-unity-pastoring-across-cultures (multi-year cross-cultural collaboration, 18-month timeline — plausible via PCN/ENDS, confirm); flags-in-the-sanctuary ("two flags on the platform of the church where I learned to preach" + "I have not moved the flags" — physically checkable at FBC Fenton); disability-dignity (man in his sanctuary + Nouwen verbatim check); the-church-captive (man who left over a vote + conversation); forgiveness-in-marriage (creditor-couple counseling scene).
 FAIL: emotional-labor-marriage (application box).
 MECHANICAL: solidarity-theological-virtue attributes Hebrews to Paul as fact; christianity-after-christendom dates Berger's prediction 1960 (should be 1968 NYT); when-politics-replaced-theology "landscape"; scripture-unborn Ps139 matches no translation; what-we-owe-generations Neh 1:6 verbatim in no major translation; unmarked NIV (several); 3-illustrating scrambled headers; building-leadership-team + forgiveness-in-marriage orphaned pull quotes; white-evangelicalism numbered-demands structure ("it" never "we").
@@ -173,7 +172,7 @@ NOTE: "fifteen years as a pastor" in atheist-in-the-pulpit + 2 others vs ~12 at 
 ### Batch 10
 
 Batch 10 — 68 essays. Voice: 56 PASS, 12 BORDERLINE, 0 FAIL; truth: 61 OK, 7 FLAG, 0 CRITICAL.
-FLAGS: the-questions-that-actually-matter ("six years as an atheist" + "fifteen years as a pastor" — reconcile with 24/twenty-years claims); 25-fire-someone (18-month termination failure story); color-blindness ("I grew up in contexts where color-blindness was the Christian position" — upbringing tension); stopped-competing-church-across-town (rival pastor's CHILD'S DEATH + funeral attendance — worst in batch; if invented, fabricates a child's death); church-split-surviving ("I have been in that room" — half the room missing); 37-white-churches (pastor + Black church partnership 8 blocks, dialogue); 32-reformed-charismatic (PCN gathering + shared food ministry outcomes — checkable institutional history).
+FLAGS: the-questions-that-actually-matter ("six " + "fifteen years as a pastor" — reconcile with 24/twenty-years claims); 25-fire-someone (18-month termination failure story); color-blindness ("I grew up in contexts where color-blindness was the Christian position" — upbringing tension); stopped-competing-church-across-town (rival pastor's CHILD'S DEATH + funeral attendance — worst in batch; if invented, fabricates a child's death); church-split-surviving ("I have been in that room" — half the room missing); 37-white-churches (pastor + Black church partnership 8 blocks, dialogue); 32-reformed-charismatic (PCN gathering + shared food ministry outcomes — checkable institutional history).
 BORDERLINE cluster: numbered series (1-, 2-, 7-, 19-, 32-, 37-) + HTML essays (nones, anabaptist, suffering, doubt); "genuine/genuinely" tic (26x in 19-small-churches, 18x in 32).
 MECHANICAL: danger-pastoral-isolation misstates 1 Kings 18 (850 vs 450 Baal prophets); title "Navigating Conflict Alone" uses forbidden word; the-rise-of-the-nones "authenticity" x3.
 

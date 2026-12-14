@@ -23,9 +23,15 @@
     "Deuteronomy 6:7",
     "Joshua 24:15"
   ],
-  "states": ["grow", "helping"],
+  "states": [
+    "grow",
+    "helping"
+  ],
   "sensitivity": "ordinary",
-  "crisisTopics": ["suicide", "abuse"],
+  "crisisTopics": [
+    "suicide",
+    "abuse"
+  ],
   "answer": "You want your children to know God at home, not only at church, and when you try, it falls apart. The three-year-old won't sit, the eight-year-old is poking his sister, the teenager stares at the ceiling, and you wonder if you're doing more harm than good. Or nobody ever did this with you, and you can't picture it. Start smaller than you think. Pick one meal or one bedtime, read a few verses aloud, ask one question, and pray, even a single sentence. Five minutes counts. Little ones need a story, a song, and a one-line prayer. School-age children can take a passage, a question, and a prayer each child says. Teenagers need you to ask what they're wondering and then talk less. When a night goes badly, try again tomorrow.",
   "happening": "If you're reading this, you may have already tried. You gathered everyone after dinner and opened the Bible, and inside two minutes the youngest was on the floor, someone was laughing at the wrong thing, and you were reading about the love of God through clenched teeth.\n\nEvery stage has its own version. Parents of little ones are so tired that five more minutes feels like a mountain. School-age children come with practices, homework, and a calendar that eats the evening. With teenagers it can feel too late, as if the door closed while you weren't looking. Some of you are doing this alone, or in a blended family where the children split the week between two houses, or beside a spouse who doesn't believe. Others came to faith as adults and have no memory of a praying home to copy. And if devotions in your childhood were used as a weapon, a lecture after a fight or a verse aimed at a sin, you may have promised yourself you'd never do that to your own children, and then done nothing, which doesn't feel right either.\n\nPeople explain this in different ways. One says you need more discipline, and habits do matter; a practice tied to a time you already keep will outlast good intentions. Another says this is what church is for, and children do need a whole church and not only a family, but an hour on Sunday can't do what a home does on a Tuesday night. The skeptic adds a third: that teaching children religion presses on minds too young to push back. Some of you felt that pressure as children, and that objection is answered below.\n\nWhat these leave out is the picture in our heads. Many of us imagine family devotions as a small church service in the living room, with a lesson, a lecture, and a quiet test of whether everyone got the point, kept faithfully every night by some other family who seems to manage it. That picture makes the whole thing feel forced and makes one bad night feel like failure. Scripture's picture is plainer and kinder: God's words spoken in the ordinary hours a family already has (Deuteronomy 6:7). A few verses, a question, and a prayer at the table or on the edge of a bed belong in that picture, and so does the night it falls apart halfway through and you pray anyway.",
   "scripture": {

@@ -226,7 +226,7 @@ Wording that is yours:
 29. Three small lines are not yours and you may want to change them: the sentence shown when JavaScript is off, "Your answers so far were kept on this device…" on the assessment, and the 34 one-line descriptions of main pages in search.
 30. The teen section on /family says the answers "were written for adults, so read them together."
 31. The footer signup placeholder now reads "Your email".
-32. "Honest answers ... from a pastor who was an atheist first" is still the /answers description.
+32. "Honest answers... from a pastor" is still the /answers description.
 
 Doctrine and Scripture:
 

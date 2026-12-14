@@ -25,7 +25,7 @@ const SLUG_BOOK_RULES: Array<{ keywords: string[]; book: string }> = [
       "suffering", "miracle", "faith-and-science", "science-and-faith", "trust-the-bible", "reliability", "is-the-bible",
       "never-heard", "only-way", "is-hell", "about-hell",
     ],
-    book: "believe",
+    book: "why-believe",
   },
 ];
 
@@ -41,7 +41,7 @@ export function bookFor(post: PostLike): ShelfBook | null {
   const track = resolveTrack(post.pillar ?? null)?.slug;
   if (track === "politics" || track === "after-christendom") return shelfBook("a-higher-allegiance");
   if (track === "american-church" || track === "theology") return shelfBook("blind-spots");
-  if (track === "doubt") return shelfBook("believe");
+  if (track === "doubt") return shelfBook("why-believe");
   if (track) return null;
 
   const id = pillarForPost(post)?.id;

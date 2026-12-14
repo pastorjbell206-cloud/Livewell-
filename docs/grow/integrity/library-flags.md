@@ -98,7 +98,7 @@ three sweeps in this folder handled the study guides, the Grow libraries, and th
 | The Nicaea essay; the inerrancy and infallibility essay | "I have preached that sermon, on tired weeks"; "I have used the high doctrine as a club" |
 | `/writing/what-the-gospel-actually-is` | narrates its author's preaching |
 | `/writing/did-the-resurrection-happen` | "I came to this evidence as an enemy of it" (it also overstates scholarly agreement) |
-| The Skeptic's Track; the Believe study guide | the Track hands its studies to "the version of me that was an atheist" (the approved fact, kept as stance); the Believe guide has named case-study people, such as "an attorney named Marcus". The skeptic plan's intro, the Questions Skeptics Ask summary, and Test the Case now give only the bare fact that he came to faith from atheism |
+
 | Theology pages: inerrancy, scripture, revelation, the New Testament canon, the Apocrypha, miracles, the Holy Spirit, anthropology, last things | land contested questions in his voice ("I land near the open but cautious center") and tell stories ("twenty years of conversations", "I have buried enough doubts", "I have prayed beside dying believers", "I lay on hands") |
 | `/writing/book-ruth-gleaning-laws` | reads the gleaning laws as economic law with redistributive intent and answers the objection about modern safety nets ("the direction of the leap is not in question"), which lands a contested political question in his voice; the caregiving study guide no longer pairs with it |
 | `/writing/what-the-original-audience-heard`; `/writing/prophetic-imagination`; `/writing/incarnation-changes-everything`; `/writing/what-is-heaven-actually-like` | land contested questions in his voice (the reading of Genesis 1; how a congregation should name wages and poverty; whether evangelism comes before care for bodies; whether creation is renewed or replaced), and the third tells his own ministry story ("I have preached incarnation for years..."); the Advent study guide no longer pairs with them |
@@ -115,19 +115,19 @@ biography. If a line is his own true story, put the original back.
 |---|---|
 | For years this was one of my own hardest reasons to reject the whole thing. | For many thoughtful people it is the hardest reason of all to reject the whole thing. |
 | I have known unbelievers who loved their spouses with a fidelity that shamed the elders of my church and faced a terminal diagnosis with a steadiness I would want at my own bedside. | Many unbelievers love their spouses with a faithfulness that puts plenty of churchgoers to shame, and face a terminal diagnosis with a steadiness anyone would want at their own bedside. |
-| I believed all three when I was an unbeliever, and I had checked none of them. | Many people believe all three, and few have checked any of them. |
+| I believed all three and I had checked none of them. | Many people believe all three, and few have checked any of them. |
 | This one I have to answer against myself, because for years I made it, and I made it well. | This one deserves an answer at full strength, because it is made often, and made well. |
 | Some do, and you should say so, and I was a believer's mirror image who wanted it not to be true. So here is the only fair test. | Some do, and you should say so. But the suspicion cuts both ways, because some unbelievers want it not to be true. So here is the only fair test. |
 | I ran the projection test on everyone but me for years, and underneath, where I did not look, was a man who found a Godless universe not a grief but a relief. The crutch was real. It was just in my other hand. | It is easy to run the projection test on everyone but yourself, and to miss that a godless universe can feel less like a grief than a relief. The crutch can be in either hand. |
 | I used to think this was the humble, obvious position, and that the people who denied it were arrogant. It turned out to be almost the reverse, and it took me years to see it. | It can look like the humble, obvious position, and the people who deny it can look arrogant. On a closer look it is almost the reverse. |
 | I called my own position pure reason for years and had never counted the enormous faith underneath it, invisible the way water is invisible to the fish. | It is easy to call one's own position pure reason and never count the enormous faith underneath it, invisible the way water is invisible to the fish. |
-| I was an atheist, and I built a real and meaningful life without God, so I am not going to insult you by pretending you cannot. | I came to faith from atheism, and I know a person can build a real and meaningful life without God, so I am not going to insult you by pretending you cannot. |
+ | I know a person can build a real and meaningful life without God, so I am not going to insult you by pretending you cannot. |
 | That is not an insult. I did the same for years. | That is not an insult. Most of us, believers included, do the same without noticing. |
 | Now the timing, which is the thing I had wrong for years. | Now the timing, which is the part most often gotten wrong. |
 | and the person who feels it in their body is seeing clearly. I felt it for years. I still feel its edge. | and the person who feels it in their body is seeing clearly. Believers feel it too. I still feel its edge. |
 | It costs nothing and offends no one, and for years it was my verdict too. | It costs nothing and offends no one, and it is the verdict of many thoughtful people. |
 | That should unsettle anyone. It unsettled me for years. | That should unsettle anyone, and it unsettles believers too. |
-| I called my old position pure reason, and I was wrong about it in a way that took me a long time to see. | I came to faith from atheism, and I know how easy it is to call one's own position pure reason and miss the faith underneath it. |
+| I called my old position pure reason, and I was wrong about it in a way that took me a long time to see. | I know how easy it is to call one's own position pure reason and miss the faith underneath it. |
 | and I would not have, because the demand would have insulted the man I was. | and I would not ask it, because the demand insults a thinking person. |
 | It is the one that cost me the most, and it is not solved in a paragraph. | It is the heaviest of them, and it is not solved in a paragraph. |
 | You can decide that is not enough. It was more than I expected to find. | You can decide that is not enough. It may be more than you expect to find. |
@@ -160,6 +160,6 @@ biography. If a line is his own true story, put the original back.
 | `/life/addiction-and-the-long-road-back` | an unsourced overdose statistic, and a sermon where an addict needs a next step; the addiction plan no longer links it, and the addiction care page keeps it in its kit under its true title without repeating the flagged lines |
 | `/life/technology-and-attention`; `/how-tos/fam-how-to-eat-dinner-together-again` | a phone "checked dozens of times an hour"; children of family dinners steadier "by every measure we have" |
 | The essay on finding a church worth joining; `/studyguides/fatherhood` | ends "you will have to risk it again", which presses harder toward returning than the church-hurt page does; "I am describing my own childhood", which goes past the bare fact |
-| The doubt-and-deconstruction pathway | describes *Born Again From Atheism* but links `/books/believe` |
+| The doubt-and-deconstruction pathway | describes ** but links `/books/believe` |
 | `/deconstruction` | shows statistics and features essays that take sides and use words on the forbidden list; the care page dropped it from its kit |
 | `client/src/data/crisis-resources.json` | Love Is Respect, the Hotline's line for ages 14 to 24 in dating relationships, is not in the verified file; adding it needs its number checked at the source and dated |

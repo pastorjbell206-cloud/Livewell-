@@ -610,11 +610,11 @@ export default function QuoteLibrary() {
                   borderRadius: "100px",
                   border: "1px solid",
                   borderColor:
-                    category === c.id ? "var(--mustard)" : "rgba(0,0,0,0.12)",
+                    category === c.id ? "var(--light)" : "rgba(0,0,0,0.12)",
                   background:
-                    category === c.id ? "var(--mustard)" : "transparent",
+                    category === c.id ? "var(--light)" : "transparent",
                   color:
-                    category === c.id ? "var(--card)" : "var(--ink)",
+                    category === c.id ? "var(--on-light)" : "var(--ink)",
                   cursor: "pointer",
                   transition: "all 0.15s",
                 }}

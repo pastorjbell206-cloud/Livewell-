@@ -31,6 +31,8 @@ import { recordReadEvent } from "@/components/ReadDepthBeacon";
 import { Bookmark, BookmarkCheck, BookOpen, ChevronDown, Printer, Share2 } from "lucide-react";
 
 import Layout from "@/components/Layout";
+import { InShortFor } from "@/components/InShortBox";
+import { answerBoxFor } from "@/data/answerBoxes";
 import { SAVE_FAILED, SendButton, takeButton } from "@/components/TakeItWithYou";
 import { libraryPath, removeFromLibrary, saveToLibrary, useLibrary } from "@/lib/library";
 import { smartQuotes } from "@/lib/smartQuotes";
@@ -322,7 +324,7 @@ function TableOfContents({
             fontSize: "12px",
             fontWeight: 600,
             textTransform: "uppercase",
-            letterSpacing: "0.18em",
+            letterSpacing: "0.13em",
             color: "var(--ink-muted)",
             cursor: "pointer",
           }}
@@ -727,13 +729,13 @@ export default function ArticleDetail() {
   };
   const esvNotice = owesEsvNotice(bodyMarkdown, { rewrite: Boolean(rewritten) });
   const inShort = typeof post.summary === "string" ? post.summary.trim() : "";
-  const description = inShort || post.excerpt || post.title;
+  const essayPath = `/writing/${post.slug}`;
+  const description = answerBoxFor(essayPath)?.description || inShort || post.excerpt || post.title;
   const ogImage = post.coverImage || OG_DEFAULT_IMAGE;
   const publishedIso = String(post.publishedAt || post.createdAt || "");
   const author = ARTICLE_AUTHORS[post.slug] ?? "James Bell";
   // Save and send carry the essay's own path, so a saved essay is one entry in
   // My Library however the reader arrived (?path=, #section).
-  const essayPath = `/writing/${post.slug}`;
   const summary = post.excerpt ?? undefined;
   // The reading column. The type's own size is a token (--fs-read) scaled by
   // the reader's choice (--read-scale), so a phone and a desk each get theirs.
@@ -806,10 +808,10 @@ export default function ArticleDetail() {
                   alignItems: "center",
                   gap: "10px",
                   fontFamily: "var(--U)",
-                  fontSize: "11px",
+                  fontSize: "13px",
                   fontWeight: 600,
                   textTransform: "uppercase",
-                  letterSpacing: "0.18em",
+                  letterSpacing: "0.13em",
                   color: "var(--mustard-text)",
                   textDecoration: "none",
                 }}
@@ -848,6 +850,7 @@ export default function ArticleDetail() {
                 {smartQuotes(post.excerpt)}
               </p>
             )}
+            <InShortFor path={essayPath} />
             {inShort && (
               <aside aria-label="In short" style={{ margin: "1.25rem 0 0", maxWidth: "36em" }}>
                 <p className="eyebrow">In short</p>

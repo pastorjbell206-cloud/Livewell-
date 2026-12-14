@@ -12,7 +12,7 @@ So this is not a book of tips. I want to say that clearly at the start, because 
 
 The true story is older and stranger and far more demanding than the deal we were sold. It says that marriage is a covenant, a binding promise that welds two people into one flesh and holds them there, modeled on the God who binds himself to people who do not deserve it and will not let go. That kind of marriage is not sustained by love, not in the way we mean the word. It sustains love. It is the riverbed, and love is the water, and a culture that has torn out every riverbed it could find cannot understand why the water keeps running dry.
 
-I am still learning to keep my covenant. The people closest to me are watching whether a promise can be kept, which is the one thing I most wanted to be shown and the one thing I was never given. I am writing the book I needed and did not have. If you are trying to keep a promise you are not sure you fully understood when you made it, this is for you.
+I am still learning to keep my covenant. I am writing the book I needed and did not have. If you are trying to keep a promise you are not sure you fully understood when you made it, this is for you.
 
 ## Chapter One: More Than Tips
 

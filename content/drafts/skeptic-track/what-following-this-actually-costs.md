@@ -11,7 +11,7 @@ excerpt: "The honest closer. No altar call. If Christianity is true, it is not a
 
 We need to talk about the price before you do anything with the rest of it. Not because I want to close a sale. Because I would be lying to you if I let you walk out of these seven essays thinking the thing I have been describing is available cheap.
 
-I came to all this at twenty-four, out of atheism, and the version of me that did not believe assumed the whole enterprise was a comfort product. Church as emotional support. God as the friend who agrees with you. I thought Christians believed because believing made them feel better, and I could not respect a thing whose only claim on a person was that it soothed them. If that is what this were, you should not want it. Neither should I.
+ Church as emotional support. God as the friend who agrees with you. I thought Christians believed because believing made them feel better, and I could not respect a thing whose only claim on a person was that it soothed them. If that is what this were, you should not want it. Neither should I.
 
 So here is what it actually costs, said plainly, by a man who is still bad at paying it.
 

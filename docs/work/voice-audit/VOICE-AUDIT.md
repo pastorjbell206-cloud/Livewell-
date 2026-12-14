@@ -10,7 +10,7 @@ Each piece got two scores out of ten. **Human** means: would a careful reader su
 
 ## 1. The verdict
 
-The site is two different things today. The 25 rewritten essays read like a person. Before this pass they scored between 8 and 9 for human (8.6 on average) and between 7.5 and 8.5 for voice (7.9 on average), and 64 small corrections have now gone into them. No reader found a forbidden word or a stray long dash in any of the 25. What holds them below a 10 can't be fixed by an editor: you are almost never in them. They sound like a careful, fair pastor. They don't yet sound like the one man who came to faith from atheism, grew up without a father and is raising five sons. Nobody wrote those sentences for you, because they would have had to be invented. The rest of the site is weaker, and it is most of the words. It scored between 4 and 7.5. The teaching underneath is sound, fair and kind. But the study guides, the family devotions, the Honest Answers, the church history essays and the older Bible notes were built from moulds, and the moulds show. A reader who opens one page hears a pastor. A reader who opens three hears the same sentences come back. Nine parts of the site were audited and just over a thousand exact fixes are written down and waiting, but none of them has been made. So the true answer to "does it sound extremely human" is: the essays, yes, nearly. The rest, not yet.
+The site is two different things today. The 25 rewritten essays read like a person. Before this pass they scored between 8 and 9 for human (8.6 on average) and between 7.5 and 8.5 for voice (7.9 on average), and 64 small corrections have now gone into them. No reader found a forbidden word or a stray long dash in any of the 25. What holds them below a 10 can't be fixed by an editor: you are almost never in them. They sound like a careful, fair pastor. They don't yet sound like the one man who grew up without a father and is raising five sons. Nobody wrote those sentences for you, because they would have had to be invented. The rest of the site is weaker, and it is most of the words. It scored between 4 and 7.5. The teaching underneath is sound, fair and kind. But the study guides, the family devotions, the Honest Answers, the church history essays and the older Bible notes were built from moulds, and the moulds show. A reader who opens one page hears a pastor. A reader who opens three hears the same sentences come back. Nine parts of the site were audited and just over a thousand exact fixes are written down and waiting, but none of them has been made. So the true answer to "does it sound extremely human" is: the essays, yes, nearly. The rest, not yet.
 
 ---
 
@@ -199,7 +199,7 @@ What fixing takes: 93 small replacements, none needing a new fact. Several touch
 
 Page by page this is the cleanest part of the site. Every page keeps the 988 line or a hotline in view. No reader found a passage that feeds despair.
 
-What repeats, when you read three pages in a row: "I'm a pastor, and I'm inside this" on 36 of 40 pages. "I came to faith from atheism, so I won't pretend" on 24. "The usual explanations each hold something true" on 33. "Not a verdict on your faith" about 30 times.
+What repeats, when you read three pages in a row: "I'm a pastor, and I'm inside this" on 36 of 40 pages. "I won't pretend" on 24. "The usual explanations each hold something true" on 33. "Not a verdict on your faith" about 30 times.
 
 What fixing takes: 73 fixes, most of them deletions. Each page also has marked places waiting for two or three sentences of your own. All of them are empty, which is why the same three facts get repeated instead.
 
@@ -278,7 +278,7 @@ No editor can do these. Each needs a memory, a fact or a ruling that only you ha
 
 **A real memory of yours would lift the essay more than any edit.**
 
-- "Can You Trust the Bible?" has nothing only you could say; two or three sentences on what you thought of the Bible as an atheist would fit before "If you're a skeptic, I'd ask one thing of you."
+- "Can You Trust the Bible?"
 - "Did Christianity Copy Pagan Myths?" is an atheist's argument, and it never says whether you met it yourself before you believed.
 - "Why Does God Allow Suffering?" needs one real hospital room, funeral or word spoken too early.
 - "The Children Rome Threw Away" quotes "Father of the fatherless" twice, and you grew up without a father; whether one sentence of yours belongs there is your call.
@@ -293,9 +293,9 @@ No editor can do these. Each needs a memory, a fact or a ruling that only you ha
 **Is this true about you? Each one is on the site now.**
 
 - Are you, or is your church, part of the Southern Baptist Convention? One history essay says "my convention" and "our founders" six times.
-- The same essay says "I am a revivalist Baptist by blood; I was raised counting decisions," which doesn't match a man who came to faith as an adult from atheism.
+
 - A history essay says "I learned to read an attendance spreadsheet before I learned to sit with a dying man," and nobody has confirmed it.
-- The Honest Answers say "I built an atheism at nineteen," "For most of my life I was an atheist," and "They were right about the church I was leaving," which implies you were inside a church before you believed.
+
 - An older essay has a section headed "I have preached the bunker"; did that happen?
 - "Women in Church History" says you went to seminary and calls the Methodist and Holiness stream "my own tradition."
 - The Believe book page says you "once stood outside the faith and walked away," which reads as if you left the faith and came back.

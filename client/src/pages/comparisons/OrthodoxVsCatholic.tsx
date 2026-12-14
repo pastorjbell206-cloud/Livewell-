@@ -6,6 +6,8 @@ import InnerHead from "@/components/art/InnerHead";
 import { S } from "./compareStyles";
 import { SITE_URL } from "@/lib/site";
 import { isPublicEssayHref } from "@/lib/shelf";
+import { InShortFor } from "@/components/InShortBox";
+import { answerBoxFaq } from "@/data/answerBoxes";
 
 /* ── data ─────────────────────────────────────────────────────────── */
 
@@ -48,7 +50,7 @@ const HISTORICAL_TIMELINE = [
   { year: "589", label: "The Filioque", desc: "The Council of Toledo adds 'and the Son' to the Creed. Rome eventually adopts it. Constantinople never does." },
   { year: "1054", label: "The Great Schism", desc: "Cardinal Humbert excommunicates the Patriarch of Constantinople. The Patriarch excommunicates the papal legates. The break is official." },
   { year: "1204", label: "The Fourth Crusade", desc: "Western crusaders sack Constantinople — a Christian city. They loot the churches, desecrate the altars, and install a Latin patriarch. The Orthodox have never forgotten this. Nor should they." },
-  { year: "1964", label: "The Lifting of Anathemas", desc: "Pope Paul VI and Patriarch Athenagoras mutually lift the excommunications of 1054. A gesture. Not a reunion." },
+  { year: "1965", label: "The Lifting of Anathemas", desc: "On December 7, 1965, Pope Paul VI and Patriarch Athenagoras I mutually lift the excommunications of 1054. A gesture. Not a reunion." },
 ];
 
 const SHARED_GROUND = [
@@ -96,18 +98,21 @@ const FAQ_ITEMS = [
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQ_ITEMS.map((item) => ({
+  mainEntity: [
+    answerBoxFaq("/compare/orthodox-vs-catholic"),
+    ...FAQ_ITEMS.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: { "@type": "Answer", text: item.answer },
   })),
+  ],
 };
 
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "Orthodox vs. Catholic: What's the Difference?",
-  description: "A detailed comparison of Eastern Orthodox and Roman Catholic Christianity — the Filioque, papal authority, theosis, icons, and the 1054 schism that divided the Christian world.",
+  description: "Orthodox and Catholic Christians differ mainly on authority: seven ecumenical councils for the Orthodox, universal papal jurisdiction for Catholics.",
   url: "https://www.livewellbyjamesbell.co/compare/orthodox-vs-catholic",
   author: { "@type": "Person", name: "James Bell", url: `${SITE_URL}/about` },
   publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
@@ -125,12 +130,14 @@ export default function OrthodoxVsCatholic() {
     <Layout>
       <SEOMeta
         title="Orthodox vs. Catholic: What's the Difference? | LiveWell"
-        description="A detailed comparison of Eastern Orthodox and Roman Catholic Christianity — the Filioque, papal authority, theosis, icons, and the 1054 schism that divided the Christian world."
+        description="Orthodox and Catholic Christians differ mainly on authority: seven ecumenical councils for the Orthodox, universal papal jurisdiction for Catholics."
         keywords="Orthodox vs Catholic, Eastern Orthodox, Roman Catholic, Great Schism, Filioque, theosis, papal authority, icons, Divine Liturgy, 1054"
         structuredData={[faqSchema, webPageSchema]}
       />
 
       <InnerHead path="/compare/orthodox-vs-catholic" title="Orthodox vs. Catholic" line="One church became two in 1054. The theological differences are real but narrow. The historical wound is deep and unhealed. The sack of Constantinople in 1204 made sure of that." plate="arch" />
+
+      <InShortFor path="/compare/orthodox-vs-catholic" />
 
       {/* Comparison Table */}
       <section style={S.sectionBone}>
@@ -142,23 +149,23 @@ export default function OrthodoxVsCatholic() {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div className="compare-header-desktop" style={{ display: "grid", gridTemplateColumns: "160px 1fr 1fr", gap: "0", borderBottom: "2px solid var(--mustard)" }}>
               <div style={{ padding: "16px 16px 16px 0" }}></div>
-              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Orthodox</div>
-              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Catholic</div>
+              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Orthodox</div>
+              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Catholic</div>
             </div>
             {COMPARISONS.map((row, i) => (
               <div key={i}>
                 <div className="compare-row-desktop" style={{ display: "grid", gridTemplateColumns: "160px 1fr 1fr", gap: "0", borderBottom: "1px solid var(--bone-muted)" }}>
                   <div style={{ padding: "20px 16px 20px 0", fontFamily: "var(--F)", fontSize: "18px", fontWeight: 500, color: "var(--ink)" }}>{row.category}</div>
-                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.orthodox}</div>
-                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.catholic}</div>
+                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.orthodox}</div>
+                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.catholic}</div>
                 </div>
                 <div className="compare-card-mobile" style={{ display: "none" }}>
                   <div style={{ background: "var(--card)", border: "1px solid var(--bone-muted)", marginBottom: "16px", padding: "24px" }}>
                     <p style={{ fontFamily: "var(--F)", fontSize: "20px", fontWeight: 500, color: "var(--ink)", marginBottom: "16px", borderBottom: "2px solid var(--mustard)", paddingBottom: "12px" }}>{row.category}</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Orthodox</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, marginBottom: "20px" }}>{row.orthodox}</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Catholic</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65 }}>{row.catholic}</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Orthodox</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, marginBottom: "20px" }}>{row.orthodox}</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Catholic</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65 }}>{row.catholic}</p>
                   </div>
                 </div>
               </div>

@@ -79,8 +79,8 @@ Ordered by the audience ranking (skeptics first), each with its funnel book.
 
 | # | Essay | Audience | Funnels to |
 |---|---|---|---|
-| 1 | The Atheist in the Pulpit (`the-atheist-in-the-pulpit`) | Skeptic | *Born Again From Atheism* |
-| 2 | What If Christianity Is Wrong? (`what-if-we-are-wrong`) | Skeptic | *Born Again From Atheism* |
+| 1 | The questions that actually matter (`the-atheist-in-the-pulpit`) | Skeptic | ** |
+| 2 | What If Christianity Is Wrong? (`what-if-we-are-wrong`) | Skeptic | ** |
 | 3 | Did the Resurrection Actually Happen? (`did-the-resurrection-happen`) | Skeptic | *The Reliability of Scripture* |
 | 4 | Why Would Anyone Trust the Bible? (`why-trust-the-bible`) | Skeptic | *The Reliability of Scripture* |
 | 5 | When the Church Is the Thing That Hurt You (`when-the-church-is-what-hurt-you`) | Doubting Christian | *The Body You Left* |

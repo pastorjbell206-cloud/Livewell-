@@ -15,7 +15,7 @@ homepage. ✂ marks where the path breaks.
 | Visitor | Path today | Where it breaks |
 |---|---|---|
 | **Doubting Christian** | Hero "Find your track" → /start quiz, or nav "Theological Depth ▾" | ✂ Nothing on the first screen says *doubt* in their words. "Theological Depth" is our filing label, not their search. The doubt essays (18 strong, question-titled) are reachable only through taxonomy. |
-| **Skeptic / ex-atheist** | Small tertiary hero link "Or start here if you're a skeptic" | Path exists and is good (/skeptic-track) — but it is the *third* link in the hero, easy to miss. Distribution traffic will arrive mid-site, where no skeptic-specific "keep going" rail exists (see §7). |
+ Distribution traffic will arrive mid-site, where no skeptic-specific "keep going" rail exists (see §7). |
 | **Marriage in trouble** | Nav → Write & Read ▾ → Marriage, or footer | ✂ Two clicks through menus a hurting person will not browse. Crisis-adjacent intent deserves a door, not a dropdown row. |
 | **Parent** | Nav → /family via Everyday-Life-ish grouping, footer "Parenting" | Same pattern: findable, not offered. |
 | **Tired pastor** | Nav "For Pastors ▾" → PCN | Best-served intent (dedicated group) — but the door says "For Pastors," not "you're tired"; the care content (loneliness, burnout) is one more layer down. |
@@ -69,9 +69,9 @@ Fifteen launch questions, all already answered by strong corpus essays:
 1. Did the resurrection actually happen? → `did-the-resurrection-happen` → *The Reliability of Scripture*
 2. Why would anyone trust the Bible? → `why-trust-the-bible` → *The Reliability of Scripture*
 3. If God is good, why is there so much suffering? → `if-god-is-good-why-suffering` → *Prayer in the Dark*
-4. What if Christianity is wrong? → `what-if-we-are-wrong` → *Born Again From Atheism*
+4. What if Christianity is wrong? → `what-if-we-are-wrong` → **
 5. Was Jesus just a good teacher? → `was-jesus-just-a-good-teacher` → *The Scandal of the Cross*
-6. Do I have to choose between faith and science? → `faith-and-science` → *Born Again From Atheism*
+6. Do I have to choose between faith and science? → `faith-and-science` → **
 7. Is it okay to be angry at God? → `what-psalms-teach-about-anger-at-god` → *Prayer in the Dark*
 8. Can you be a Christian without going to church? → `can-you-be-a-christian-alone` → *The Body You Left*
 9. What if I'm done with church but not with Jesus? → `done-with-church-not-jesus` → *The Body You Left*

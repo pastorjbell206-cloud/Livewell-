@@ -74,6 +74,25 @@ function put(rel, next) {
   if (!CHECK) fs.writeFileSync(path.join(ROOT, rel), next);
 }
 
+/**
+ * A retired title, replaced so a second run changes nothing.
+ * A one-word title ("Believe") is replaced only as a whole quoted title,
+ * a text node, or "Cover of Believe". A longer title is replaced outright.
+ * The title now in use is held aside first, so "Why Believe?" is not
+ * rewritten into "Why Why Believe??".
+ */
+function replaceBookTitle(line, from, to) {
+  const token = "\u0000";
+  let s = line.split(to).join(token);
+  if (/\s/.test(from)) s = s.split(from).join(to);
+  else {
+    s = s.replace(new RegExp(`"${esc(from)}"`, "g"), `"${to}"`);
+    s = s.replace(new RegExp(`>\\s*${esc(from)}\\s*<`, "g"), `>${to}<`);
+    s = s.replace(new RegExp(`Cover of ${esc(from)}(?![A-Za-z])`, "g"), `Cover of ${to}`);
+  }
+  return s.split(token).join(to);
+}
+
 /** The plain-text carry: old address, old title, old subtitle, old key. */
 function carry(text, book, rel) {
   let out = text;
@@ -94,18 +113,23 @@ function carry(text, book, rel) {
         out = out.split(`${before}${old.slug}${after}`).join(`${before}${book.slug}${after}`);
       }
       // A slug inside a set literal of shelf books: new Set(["a", "b"]).
+      // Match the quoted slug, not a longer slug that merely contains it.
       out = out.replace(/new Set\(\[([^\]]*)\]\)/g, (m, inner) =>
-        inner.includes('"believe"') ? `new Set([${inner.split(`"${old.slug}"`).join(`"${book.slug}"`)}])` : m
+        inner.includes(`"${old.slug}"`) ? `new Set([${inner.split(`"${old.slug}"`).join(`"${book.slug}"`)}])` : m
       );
     }
-    for (const [from, to] of [
-      [old.title, book.title],
-      [old.subtitle, book.subtitle],
+    // The compound title used on cards, before the short title is touched.
+    if (old.title === "Believe" && old.subtitle) {
+      out = out.split(`${old.title}: ${old.subtitle}`).join(book.title);
+    }
+    for (const [from, to, kind] of [
+      [old.title, book.title, "title"],
+      [old.subtitle, book.subtitle, "sub"],
     ]) {
       if (!from || from === to) continue;
       out = out
         .split("\n")
-        .map((line) => (/^\s*(formerly|fileTitle):/.test(line) || line.includes("published earlier as") ? line : line.split(from).join(to)))
+        .map((line) => (/^\s*(formerly|fileTitle):/.test(line) || line.includes("published earlier as") ? line : kind === "title" ? replaceBookTitle(line, from, to) : line.split(from).join(to)))
         .join("\n");
     }
   }

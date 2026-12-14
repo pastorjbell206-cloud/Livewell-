@@ -27,7 +27,7 @@ runs. Nothing here is read by the site build.
   each at most once and in only a few essays: "Those of us who preach",
   "pastors like me", "This is not both-sidesism", "Consider ...",
   "none of this", "the record".
-- Biography: only confirmed facts. Came to faith as an adult from atheism;
+- Biography: only confirmed facts.;
   raised without a father; wife Susanna; five sons; a pastor; founded the
   Pastors Connection Network. He pastors a Baptist church (First Baptist Church
   of Fenton, Michigan), so "Baptist" self-identification is fine, but never
@@ -302,7 +302,7 @@ and status in docs/work/essays/PROGRAM-25.md.
 ## For James at the Doubt sample read (from the doubt-1 final-read fix)
 
 - why-trust-the-bible now has one sentence naming the inerrancy division as second-order; his own position is not stated.
-- His atheism-to-faith sentence: cut from excavation-not-demolition (read as a credential), reworded in did-the-resurrection-happen, kept in can-you-be-good-without-god.
+
 - excavation-not-demolition: the Joshua Harris timeline detail (posted days after announcing his separation) was cut; "still owe the resurrection a hearing" became "still give".
 - did-the-resurrection-happen: Borg's reading described as "offered as a way to keep Easter for people who could no longer believe in an empty tomb."
 - Withheld link sentences (targets not yet public) are recorded word for word in each ledger.

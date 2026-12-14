@@ -20,7 +20,7 @@
 | 1 Corinthians written "circa AD 55"; "within twenty-five years" | Known | "Mid-50s"; "about twenty years after" |
 | Creed linked to Paul's visit with Peter and James | Scripture: Galatians 1:18-19 | Added as the reason for the early date |
 | Bulletin: the writer came to faith "not by feeling but by being unable to explain the evidence away" | A claim about James's conversion not in his confirmed biography | Cut |
-| Biography (came to faith from atheism) in summary, FAQ x3, primer, promo x3, teaching x3 | Confirmed fact used as a credential | Kept once, in session 5's teaching, where it does work (he once thought the world a closed room) |
+
 | Wright on the creed listing only men while the Gospels keep the women | Not checked to a page | Kept as an observation "some read", not attributed |
 
 ## Sabbath
@@ -114,7 +114,7 @@
 | Mark ends at 16:8 in the earliest manuscripts | Known | Stated |
 | James did not believe before the resurrection | Scripture: John 7:5; appearance 1 Corinthians 15:7 | References added |
 | Case studies with named people (Marcus, Dana, Tope, Priya, Helen) | Invented people presented as if real | Rewritten as "Suppose..." without names |
-| Biography: came to faith from atheism (summary, primer, FAQ x3, script, promo x2, teaching) | Confirmed fact used repeatedly as a credential | Kept once, in session 1's teaching, where it lets him state the atheist view as his own former view |
+
 | Memory verse Matthew 16:15 | ESV | Inner quotation marks restored |
 
 ## Repair (third run): quotations in skeptic and sermon-on-the-mount checked by search
@@ -152,7 +152,7 @@ The second run added three quotations to skeptic that the old guide did not carr
 | Bibliography: "The Screwtape Letters and the reality of temptation" by "Representative devotional and pastoral literature" | Placeholder category, not a book | Cut |
 | Bibliography: "The Gospel of Mark and the Gospel of Matthew" by "the evangelists" | Not a bibliography entry | Cut; further reading keeps the wilderness accounts |
 | "Leader to confirm" / "Leader to handle with discernment" notes | Rulebook stamps | Removed; notes say what each book is for |
-| Biography: came to faith from atheism (summary, session 1 objection and teaching, primer, FAQ, script, promo x2) | Confirmed fact used as a credential | Kept once, in session 1's teaching, where it lets him state the closed-world view as his own former view |
+
 | Luke 4:5-7 quoted as "To you I will give all this authority, if you will worship me" | Spliced verse | Quoted in ESV order with an ellipsis |
 | Scripture quotations | ESV, from memory; no ESV in the repository | Unchanged translation |
 
@@ -256,7 +256,7 @@ The second run added three quotations to skeptic that the old guide did not carr
 | "Seventeen centuries" | Nicaea 325 to now is about 1,700 years; Constantinople 381 about 1,645 | "More than sixteen centuries" or "the centuries" |
 | 1 Timothy 3:16 quoted without "we confess" | ESV includes it | Restored |
 | James 2:19 (added in case study) | ESV has a dash and exclamation | Paraphrased with reference, not quoted |
-| Biography: atheism (summary, primer, FAQ, facilitator script, bulletin, pulpit) | Used as credential | Kept once, session 1 teaching ("I came to faith from atheism, so I know how the word creed can sound from outside"); rest removed; FAQ about the writer's atheism cut (12 to 11) |
+| Biography: atheism (summary, primer, FAQ, facilitator script, bulletin, pulpit) | Used as credential | Kept once, session 1 teaching ("I know how the word creed can sound from outside"); rest removed; FAQ about the writer's atheism cut (12 to 11) |
 | "Bell says" in four discussion questions | Narrator naming James | Removed |
 | Scripture quotations | ESV, from memory; no ESV in the repository | ESV throughout |
 
@@ -336,7 +336,7 @@ The second run added three quotations to skeptic that the old guide did not carr
 
 | Claim | How checked | Result |
 |---|---|---|
-| "I came to faith from atheism, and I remember thinking something like that" (session 1) | Old guide (before 33350915) carried no such memory; it was inferred | Rewritten as a skeptic's objection; no memory claimed; atheism no longer named in this guide |
+| "I remember thinking something like that" (session 1) | Old guide (before 33350915) carried no such memory; it was inferred | Rewritten as a skeptic's objection; no memory claimed; atheism no longer named in this guide |
 | Other recollections ("I remember", "I used to", "when I was", "I've seen", "years ago" and similar) | Searched the new guide against the old | None added; other matches are instructions, Scripture, or old wording |
 
 ## The Psalms

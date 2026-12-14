@@ -48,7 +48,7 @@ will quit the first time the heavens go quiet.
 - One `> [PERSONAL STORY — James to supply]` placeholder sits near the top of each
   essay. Every concrete autobiographical scene is a placeholder; the drafts make
   no invented private family claims. Public facts only (15 years of ministry, five
-  sons, came to faith from atheism, raised without a father) where used.
+
 - Scholars are load-bearing, not decorative — each carries an argument the essay
   depends on, with dates given.
 - Scripture: 4–6 refs per essay, woven into the prose, never proof-text dumped.

@@ -1,7 +1,7 @@
 # Pack 2 — What If Christianity Is Wrong?
 
 > Essay: `/writing/what-if-we-are-wrong` · Audience: the skeptic (lead)
-> · Funnels to: *Born Again From Atheism* (`/born-again-from-atheism`)
+> · Funnels to: ** (`/born-again-from-atheism`)
 > All quoted lines are verbatim from the essay.
 
 ---
@@ -15,7 +15,7 @@
 Every believer I know has met the question, usually at two in the morning,
 usually without warning. What if the whole thing is a story frightened people
 told themselves so they could bear the dark. Most pastors will not admit from
-a stage that they have asked it. I have. I came to faith from atheism, and
+a stage that they have asked it. I have.
 the question is not a visitor in my house; it is the house I grew up in.
 
 So this week's essay asks it all the way down, without flinching. It refuses
@@ -35,7 +35,7 @@ The whole essay is here: [link]
 Grace and peace,
 James
 
-*This essay is part of the argument of* Born Again From Atheism. *The opening
+*This essay is part of the argument of*. *The opening
 chapters are free.*
 
 ---
@@ -49,7 +49,7 @@ it. Not once, at a safe distance, years ago. There are still mornings when,
 for a few seconds, the whole thing looks like wishful thinking, and I have
 learned not to panic at those seconds.
 
-"I came to faith from atheism, so the question is not a foreign army to me;
+"the question is not a foreign army to me;
 it is my own first language, and it never fully leaves."
 
 This week I asked it in print, all the way down. [link]

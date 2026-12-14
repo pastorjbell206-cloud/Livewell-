@@ -261,7 +261,7 @@ const MEANING: ArgumentCase = {
   title: "Can a life mean anything without God?",
   kicker: "The case, one move at a time",
   intro:
-    "I came to faith from atheism, and I know a person can build a real and meaningful life without God, so I am not going to insult you by pretending you cannot. We will go one move at a time. Raise the objection you actually hold, and I will give you the honest answer, including what the move does not settle. You can walk away unconvinced at any point.",
+    "I know a person can build a real and meaningful life without God, so I am not going to insult you by pretending you cannot. We will go one move at a time. Raise the objection you actually hold, and I will give you the honest answer, including what the move does not settle. You can walk away unconvinced at any point.",
   published: true,
   steps: [
     {
@@ -685,7 +685,7 @@ const FAITH: ArgumentCase = {
   title: "Is believing anything on faith irrational?",
   kicker: "The case, one move at a time",
   intro:
-    "I came to faith from atheism, and I know how easy it is to call one's own position pure reason and miss the faith underneath it. We will go one move at a time. Raise the objection you actually hold, and I will give you the honest answer, including what it does not settle.",
+    "I know how easy it is to call one's own position pure reason and miss the faith underneath it. We will go one move at a time. Raise the objection you actually hold, and I will give you the honest answer, including what it does not settle.",
   published: true,
   steps: [
     {

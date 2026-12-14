@@ -1,13 +1,6 @@
 ---
-title: "Does God Actually Exist?"
-slug: does-god-actually-exist
-track: doubt
-audience: individuals
-format: essay
-status: draft
-read_time_minutes: 11
-excerpt: "I did not stop being an atheist because someone won an argument. I stopped because the account I was defending kept sending me a bill it could not pay."
-meta_description: "Does God exist? A former atheist pastor makes the honest positive case, contingency, fine-tuning, and the moral law, takes the hiddenness objection seriously, and refuses to pretend an argument can force the question."
+title: "Does God Actually Exist? I stopped because the account I was defending kept sending me a bill it could not pay."
+meta_description: "Does God exist? A pastor makes the honest positive case, contingency, fine-tuning, and the moral law, takes the hiddenness objection seriously, and refuses to pretend an argument can force the question."
 seo_keywords: "does God exist, arguments for the existence of God, fine-tuning argument, moral argument for God, why is there something rather than nothing, divine hiddenness, Charles Taylor immanent frame, is there evidence for God"
 ---
 

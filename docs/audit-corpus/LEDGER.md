@@ -20,7 +20,7 @@ public site before distribution traffic — skeptics first — lands on one.**
 
 | Essay | Tier | The issue |
 |---|---|---|
-| The Atheist in the Pulpit | **FLAGSHIP** | — model of the skeptic register |
+| The questions that actually matter | **FLAGSHIP** | — model of the skeptic register |
 | Did the Resurrection Actually Happen? | **FLAGSHIP** | — citations all sound |
 | Why Would Anyone Trust the Bible? | SOLID | check 8 (tic) only |
 | What the End of Christian America Actually Means | SOLID | — |

@@ -34,7 +34,7 @@ export default function PillarLeadMagnet({
           textAlign: "center",
         }}
       >
-        <p style={{ fontFamily: "var(--U)", fontSize: "11px", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--mustard-text)", marginBottom: "16px" }}>
+        <p style={{ fontFamily: "var(--U)", fontSize: "13px", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--mustard-text)", marginBottom: "16px" }}>
           {kicker}
         </p>
         <h2 style={{ fontFamily: "var(--F)", fontSize: "clamp(24px,3vw,34px)", fontWeight: 400, color: "var(--ink)", marginBottom: "14px", lineHeight: 1.15 }}>

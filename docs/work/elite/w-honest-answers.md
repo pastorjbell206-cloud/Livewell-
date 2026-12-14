@@ -45,7 +45,7 @@ The three "honest" left: Schellenberg's "honest seeker" (his argument), "honest 
 - HA-010: applied in plainer words ("What remains is less a proof than a cry"); the audit's version added a claim.
 - Closers the audit said were earned were left: "It would not stay closed", "I just don't think it can hold you", "The floor held anyway. It is worth asking who laid it", "The crutch was real. It was just in my other hand", "He entered it", and the slavery ending.
 - Mark 9:24 lacks its exclamation point in two of its three uses, and Psalm 13, Psalm 22 and John 6:68 are quoted without quotation marks. Not changed: Scripture conventions are James's call.
-- The atheist-past sentences were left where they stand, apart from one credential phrasing ("As a former atheist I can tell you" is now "When I was an atheist").
+
 - The first anxiety answer ("a practical atheism") was not softened. That is a judgment about teaching, not wording.
 
 ## Two changes that are more than wording
@@ -55,7 +55,7 @@ The three "honest" left: Schellenberg's "honest seeker" (his argument), "honest 
 
 ## Waiting for James
 
-1. Are these true as written: "I built an atheism at nineteen", "For most of my life I was an atheist", "They were right about the church I was leaving", "on a night when I was the thing that had broken", "I have watched the anger last into the tenth year", "You are describing my inbox"?
+1.
 2. The atheist past appears in about twenty answers. Which eight or ten should keep it?
 3. Political party answer: the right gets a date and a mechanism, the left gets a metaphor. One concrete sentence about the left is needed, in his words.
 4. The two anxiety answers pull against each other. Should the first say it is about ordinary worry and point to the second?

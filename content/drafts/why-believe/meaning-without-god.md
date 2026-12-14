@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 12
 excerpt: "The atheist is not the miserable nihilist the church invented to feel better. He builds real, loving, meaningful lives. The question is not whether he can make meaning. It is whether meaning you make can hold you when you stop believing in it."
-meta_description: "Can life have meaning without God? A former atheist pastor takes Camus and Sartre at full strength, then asks the one question invented meaning cannot survive: nihilism, honestly."
+meta_description: "Can life have meaning without God? A pastor takes Camus and Sartre at full strength, then asks the one question invented meaning cannot survive: nihilism, honestly."
 seo_keywords: "meaning of life without God, can life have meaning without God, nihilism, Camus the absurd, does life have meaning if there is no God, existentialism and meaning, Ecclesiastes vanity"
 ---
 
@@ -15,7 +15,7 @@ The question does not usually announce itself. It waits for a good day.
 
 You have done the work well, the people you love are asleep in the next rooms, the bills are covered this month, and you are standing in a dark kitchen with a glass of water when the thought arrives without being invited. None of this finally matters. Not that it feels bad in the moment. It feels like nothing, which is worse, a sudden weightlessness where you expected the floor. The children you would die for will die too, and their children, and one day the last human being will close his eyes on a cooling planet under a sun that is itself running down, and no one will be left to remember that you loved anyone or built anything or stood in this kitchen afraid. Then the moment passes and you go to bed. But you have seen it now, and you cannot un-see it.
 
-I know the thought from the inside, and I need to say where I am standing before I say anything else. I did not first meet that 2 a.m. weightlessness as a pastor with an answer ready. I met it as an atheist who thought he had already made his peace with it. For most of my life I believed the universe owed me no meaning and I did not resent it for the silence. So when the church tells you that people without God are secretly miserable, that they lie awake in despair and only pretend to be happy, I want you to know that a man who lived on the other side is telling you the church is wrong. That story is a lie we tell to comfort ourselves, and it is an insult besides.
+I know the thought from the inside, and I need to say where I am standing before I say anything else. I did not first meet that 2 a.m. weightlessness as a pastor with an answer ready. For most of my life I believed the universe owed me no meaning and I did not resent it for the silence. So when the church tells you that people without God are secretly miserable, that they lie awake in despair and only pretend to be happy, I want you to know that a man who lived on the other side is telling you the church is wrong. That story is a lie we tell to comfort ourselves, and it is an insult besides.
 
 ## The strongest form of the other answer
 

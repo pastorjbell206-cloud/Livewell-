@@ -36,8 +36,8 @@ describe("the Downloads page, found and folded", () => {
     expect(screen.getByRole("link", { name: "The Skeptic's Reading Path: PDF" })).toHaveAttribute("href", "/downloads/reading-paths/skeptic.pdf");
 
     // The finder answers with a book by its title, and with every matching printable unfolded.
-    await user.type(screen.getByLabelText("Find a book or a printable"), "blind");
-    expect(await screen.findByText(/1 download matches "blind"/)).toBeInTheDocument();
+    await user.type(screen.getByLabelText("Find a book or a printable"), "deconstruction");
+    expect(await screen.findByText(/1 download matches "deconstruction"/)).toBeInTheDocument();
     expect(document.getElementById("dl-book-matches-title")).not.toBeNull();
     await user.clear(screen.getByLabelText("Find a book or a printable"));
     await user.type(screen.getByLabelText("Find a book or a printable"), "guide");

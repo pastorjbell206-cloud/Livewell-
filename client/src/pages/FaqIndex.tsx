@@ -41,7 +41,7 @@ export default function FaqIndex() {
     <Layout>
       <SEOMeta
         title="Questions People Ask — Honest Answers"
-        description="Does God exist? Why are people leaving church? What is deconstruction? Ten hard questions answered honestly by a pastor who came to faith from atheism, plus six traditions compared side by side."
+        description="Does God exist? Why are people leaving church? What is deconstruction? Ten hard questions answered honestly by a pastor who plus six traditions compared side by side."
         url="https://www.livewellbyjamesbell.co/faq"
         structuredData={FAQ_SCHEMA}
       />
@@ -55,7 +55,7 @@ export default function FaqIndex() {
             The questions you would actually type into a search bar.
           </h1>
           <p style={{ fontFamily: "var(--B)", fontSize: "18px", lineHeight: 1.7, color: "rgba(245,240,230,0.78)", maxWidth: "60ch" }}>
-            Answered plainly, by a pastor who came to faith from atheism and
+            Answered plainly, by a pastor and
             has not forgotten what the questions feel like from the outside.
             No question is treated as an attack.
           </p>

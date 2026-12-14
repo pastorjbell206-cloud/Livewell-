@@ -40,7 +40,7 @@ on a shippable backlog. The board:
      and answer-engine readiness, Core Web Vitals, crawlability.
 
 WHY THIS MATTERS (read before you reason)
-James Bell came to faith from atheism and was raised without a father; those facts
+
 shape the whole platform. Its mission is to connect the depth of theology to the
 weight of everyday life for four readers, in order of weight: skeptics (the hardest
 case), doubting Christians, pastors (the strategic channel), and people trying to live

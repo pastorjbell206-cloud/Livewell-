@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 12
 excerpt: "The question does not arrive in an ethics seminar. It arrives in a room with a bed in it, and a doctor with kind eyes asking what you want to do. I am not going to hand you a slogan on the way in. Both sides of that door are lying to you about how hard this is."
-meta_description: "A former atheist pastor on dying well, assisted dying, and end-of-life decisions. Steelmans the case for euthanasia, then holds the hard cases with humility."
+meta_description: "A pastor on dying well, assisted dying, and end-of-life decisions. Steelmans the case for euthanasia, then holds the hard cases with humility."
 seo_keywords: "Christian view of assisted dying, euthanasia and Christianity, end of life decisions faith, is it wrong to stop treatment, dying well, sanctity of life end of life, withdrawing life support ethics"
 ---
 

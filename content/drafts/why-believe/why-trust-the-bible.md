@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 14
 excerpt: "Translated through telephone games, edited by councils with agendas, full of contradictions — that's the story most people inherit about the Bible. Almost none of it survives contact with the actual scholarship. Here is what the evidence really shows, objections included."
-meta_description: "Can you trust the Bible? A former atheist pastor examines the honest objections — the canon, the manuscript transmission, the 'telephone game' myth — using F.F. Bruce and Richard Bauckham, without overselling the case."
+meta_description: "Can you trust the Bible? A pastor examines the honest objections — the canon, the manuscript transmission, the 'telephone game' myth — using F.F. Bruce and Richard Bauckham, without overselling the case."
 seo_keywords: "why trust the Bible, is the Bible reliable, was the Bible changed over time, how was the Bible canon decided, are the gospels eyewitness accounts, Bible telephone game myth, manuscript evidence New Testament"
 ---
 
