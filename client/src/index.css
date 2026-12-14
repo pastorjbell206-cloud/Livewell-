@@ -1729,6 +1729,8 @@ html{-webkit-tap-highlight-color:transparent}
 @media (max-width:760px){
   .hl-box{min-height:760px}
   .hl-ages{gap:2px}
+  .hl-ages li{flex:1 1 0;min-width:0}
+  .hl-ages .hl-age{min-width:0}
   .hl-age{min-height:56px;gap:0}
   .hl-age b{display:none}
   .hl-age .lw-roundel{width:min(40px,100%)}
