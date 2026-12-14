@@ -14,8 +14,8 @@ import superjson from "superjson";
 // serves the library. Regenerate with `node scripts/build-static-library.mjs`.
 import STATIC_LIBRARY from "./static-library.generated.js";
 // The essay shelf: the one committed list of which essays are public
-// (client/src/lib/shelf.ts reads the same file). Only the RSS feed consults it
-// here; the listings are filtered on the client and in the build scripts.
+// (client/src/lib/shelf.ts reads the same file). Used by the feed and by
+// read-only previews of essays that do not ship with the application.
 import SHELF_DATA from "../client/src/lib/shelf.json" with { type: "json" };
 // The committed index of essay files (client/public/essays), for the feed.
 import { ESSAY_OVERRIDES } from "../client/src/lib/essayOverrides.generated.js";
@@ -1275,6 +1275,41 @@ function toFeaturedPostCard(row: any): any {
   };
 }
 
+// A preview without a database can still show the published essays in the
+// current shelf. Ask only for those missing from the bundle, with no account
+// cookies or credentials. A takedown at the public URL takes effect here too.
+const publicPreviewSlugs = new Set(
+  SHELF_DATA.essays
+    .filter(e => e.status === "live" && !ESSAY_OVERRIDES.some(o => o.slug === e.slug))
+    .map(e => e.slug)
+);
+
+async function readPreviewEssays(slug?: string): Promise<any[]> {
+  if (process.env.VERCEL_ENV !== "preview" || process.env.DATABASE_URL) return [];
+  if (slug !== undefined && !publicPreviewSlugs.has(slug)) return [];
+  if (!publicPreviewSlugs.size) return [];
+  const proc = slug ? "posts.getBySlug" : "posts.listPublished";
+  const input = slug ? { slug } : { slugs: [...publicPreviewSlugs] };
+  const url = new URL(`/api/trpc/${proc}`, PRODUCTION_SITE_URL);
+  url.searchParams.set("batch", "1");
+  url.searchParams.set("input", JSON.stringify({ 0: { json: input } }));
+  try {
+    const res = await fetch(url, {
+      redirect: "error", cache: "no-store", signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return [];
+    const [answer] = await res.json();
+    const data = answer?.result?.data?.json;
+    const rows = slug ? [data] : Array.isArray(data) ? data : [];
+    return rows.filter((row: any) =>
+      (row?.published === true || row?.published === 1) &&
+      publicPreviewSlugs.has(row.slug) && (!slug || row.slug === slug)
+    );
+  } catch {
+    return [];
+  }
+}
+
 // Slim card list for listings. Bodies are omitted (fetched per-article by
 // getBySlug) so the response stays small even with 400+ posts, then the static
 // essay library is merged in behind the DB rows.
@@ -1326,7 +1361,9 @@ async function listSlimPosts(): Promise<any[]> {
       );
       return (arows as any[]).map(toPostCard);
     });
-  } catch { /* no DB / unreachable: keep the empty default and serve the static library alone */ }
+  } catch {
+    dbRows = await readPreviewEssays();
+  }
   return mergeWithStatic(dbRows, true);
 }
 
@@ -1406,7 +1443,13 @@ async function trpcGetPost(id: number | string): Promise<any | null> {
     });
     if (dbRow && (dbRow as any).__takenDown) return null; // 404, and no static fallback
     if (dbRow) return dbRow;
-  } catch { /* no DB / unreachable: fall through to the static library */ }
+  } catch {
+    if (typeof id === "string" && process.env.VERCEL_ENV === "preview" &&
+        !process.env.DATABASE_URL && publicPreviewSlugs.has(id)) {
+      const [post] = await readPreviewEssays(id);
+      return post ?? null;
+    }
+  }
   // Not in the DB (or DB down): serve from the static essay library.
   return staticBySlugOrId(id);
 }
@@ -2410,7 +2453,7 @@ async function trpcHandler(req: VercelRequest, res: VercelResponse, proc: string
           return trpcErr(res, "BAD_REQUEST", GIVING_CLOSED_MESSAGE, 400);
         }
         const checked = checkGift(input);
-        if (!checked.ok) return trpcErr(res, "BAD_REQUEST", checked.error, 400);
+        if (checked.ok === false) return trpcErr(res, "BAD_REQUEST", checked.error, 400);
         let sessionUrl = "";
         try {
           // The site's own address comes from the request, never from the page's input.
@@ -2434,7 +2477,7 @@ async function trpcHandler(req: VercelRequest, res: VercelResponse, proc: string
           return trpcErr(res, "BAD_REQUEST", GIVING_CLOSED_MESSAGE, 400);
         }
         const checked = checkDownloadGift(input, DOWNLOAD_ITEMS as Record<string, string>);
-        if (!checked.ok) return trpcErr(res, "BAD_REQUEST", checked.error, 400);
+        if (checked.ok === false) return trpcErr(res, "BAD_REQUEST", checked.error, 400);
         let sessionUrl = "";
         try {
           const session = await stripe.checkout.sessions.create(downloadGiftCheckoutParams(checked.gift, siteOrigin(req)));
