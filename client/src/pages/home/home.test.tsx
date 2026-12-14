@@ -297,7 +297,8 @@ describe("the welcome film in Home's hero", () => {
     const video = hero.querySelector("video")!;
     expect(video.getAttribute("preload")).toBe("none");
     expect(video.controls).toBe(false);
-    // Before the tap the frame is a card drawn in type: no picture to download, and no poster on the film.
+    // The inline drawing must leave with the play button even when motion is reduced.
+    expect(hero.querySelector(".home-hero__art")).toBeTruthy();
     // The only pictures in the hero are the steps' film stills, which wait until they are near.
     expect(hero.querySelector(".home-film img")).toBeNull();
     for (const img of Array.from(hero.querySelectorAll("img"))) expect(img.closest(".hero-step__art") && img.getAttribute("loading")).toBe("lazy");
@@ -308,6 +309,7 @@ describe("the welcome film in Home's hero", () => {
     expect(play).toHaveBeenCalledTimes(1);
     expect(video.controls).toBe(true);
     expect(hero.querySelector(".home-film__play")).toBeNull();
+    expect(hero.querySelector(".home-hero__art")).toBeNull();
     play.mockRestore();
   });
 

@@ -395,7 +395,7 @@ export default function PrayerGenerator() {
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "14px" }}>
               <Sun size={16} style={{ color: "var(--gold)" }} />
-              <h2 style={{ margin: 0, fontSize: "11px", fontWeight: 700, letterSpacing: "0.18em", color: "var(--mustard-text)", fontFamily: "var(--U)", textTransform: "uppercase" }}>
+              <h2 style={{ margin: 0, fontSize: "13px", fontWeight: 700, letterSpacing: "0.12em", color: "var(--mustard-text)", fontFamily: "var(--U)", textTransform: "uppercase" }}>
                 Prayer of the Day
               </h2>
             </div>

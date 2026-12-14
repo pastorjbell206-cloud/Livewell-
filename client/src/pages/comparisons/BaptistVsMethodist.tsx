@@ -145,24 +145,24 @@ export default function BaptistVsMethodist() {
 
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "grid", gridTemplateColumns: "160px 1fr 1fr", gap: "0", borderBottom: "2px solid var(--mustard)" }} className="compare-header-desktop">
-              <div style={{ padding: "16px 16px 16px 0", fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}></div>
-              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Baptist</div>
-              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Methodist</div>
+              <div style={{ padding: "16px 16px 16px 0", fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}></div>
+              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Baptist</div>
+              <div style={{ padding: "16px", fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--ink-muted)", fontWeight: 600 }}>Methodist</div>
             </div>
             {COMPARISONS.map((row, i) => (
               <div key={i}>
                 <div className="compare-row-desktop" style={{ display: "grid", gridTemplateColumns: "160px 1fr 1fr", gap: "0", borderBottom: "1px solid var(--bone-muted)" }}>
                   <div style={{ padding: "20px 16px 20px 0", fontFamily: "var(--F)", fontSize: "18px", fontWeight: 500, color: "var(--ink)" }}>{row.category}</div>
-                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.baptist}</div>
-                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.methodist}</div>
+                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.baptist}</div>
+                  <div style={{ padding: "20px 16px", fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>{row.methodist}</div>
                 </div>
                 <div className="compare-card-mobile" style={{ display: "none" }}>
                   <div style={{ background: "var(--card)", border: "1px solid var(--bone-muted)", marginBottom: "16px", padding: "24px" }}>
                     <p style={{ fontFamily: "var(--F)", fontSize: "20px", fontWeight: 500, color: "var(--ink)", marginBottom: "16px", borderBottom: "2px solid var(--mustard)", paddingBottom: "12px" }}>{row.category}</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Baptist</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, marginBottom: "20px" }}>{row.baptist}</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Methodist</p>
-                    <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65 }}>{row.methodist}</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Baptist</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, marginBottom: "20px" }}>{row.baptist}</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Methodist</p>
+                    <p style={{ fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65 }}>{row.methodist}</p>
                   </div>
                 </div>
               </div>
@@ -189,7 +189,7 @@ export default function BaptistVsMethodist() {
               {split.items.map((item, j) => (
                 <div key={j} style={{ padding: "12px 0", borderBottom: "1px solid rgba(0,0,0,0.06)", display: "flex", gap: "12px", alignItems: "baseline" }}>
                   <span style={{ fontFamily: "var(--U)", fontSize: "11px", color: "var(--mustard-text)", fontWeight: 600, flexShrink: 0 }}>{"•"}</span>
-                  <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65 }}>{item}</p>
+                  <p style={{ fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65 }}>{item}</p>
                 </div>
               ))}
             </div>

@@ -11,6 +11,7 @@
 import { Link } from "wouter";
 import { ArrowRight, Quote } from "lucide-react";
 
+import ApologeticsLink from "@/components/ApologeticsLink";
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
@@ -41,6 +42,8 @@ export default function QuestionsRoom() {
         plate="lens"
         width="var(--w-default)"
       />
+      <ApologeticsLink />
+
       {data && pending && <ReviewLine />}
 
       <section className="qx-sec" aria-labelledby="qx-areas-title">

@@ -14,6 +14,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowRight, Search } from "lucide-react";
 
+import ApologeticsLink from "@/components/ApologeticsLink";
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
@@ -51,6 +52,8 @@ export default function Answers() {
         plate="tomb"
         width="var(--w-default)"
       />
+
+      <ApologeticsLink />
 
       <section className="home-sec qa-index" aria-labelledby="qa-index-title">
         <div className="home-wrap">

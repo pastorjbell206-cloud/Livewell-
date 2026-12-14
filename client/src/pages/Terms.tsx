@@ -20,7 +20,7 @@ export default function Terms() {
           <h2 style={{ fontSize: "22px", fontFamily: "var(--F)", fontWeight: 600, margin: "32px 0 12px", color: "var(--ink)" }}>Disclaimer</h2>
           <p style={{ marginBottom: "16px" }}>The content on this site is provided for informational and spiritual edification purposes. It is not a substitute for professional counseling, legal, or medical advice.</p>
           <h2 style={{ fontSize: "22px", fontFamily: "var(--F)", fontWeight: 600, margin: "32px 0 12px", color: "var(--ink)" }}>Contact</h2>
-          <p style={{ marginBottom: "16px" }}>For questions about these terms, contact us at{" "}<a href="mailto:pastorjbell206@gmail.com" style={{ color: "var(--gold)", textDecoration: "underline" }}>pastorjbell206@gmail.com</a>.</p>
+          <p style={{ marginBottom: "16px" }}>For questions about these terms, contact us at{" "}<a href="mailto:pastorjbell206@gmail.com" style={{ color: "var(--mustard-text)", textDecoration: "underline" }}>pastorjbell206@gmail.com</a>.</p>
         </div>
       </div>
     </Layout>
