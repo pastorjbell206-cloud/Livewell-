@@ -183,7 +183,7 @@ Rewrite: "Ten questions. Then the essays that meet you where your answers say yo
 
 **Author bio divergence (the clearest case).** Three ebook funnel pages, same slot, two different men:
 
-- `TheMonsterInTheMirror.tsx:84` and `ConsiderTheBirds.tsx:204`: "James Bell is the Lead Pastor of First Baptist Church of Fenton, founder of the Pastors Connection Network, and the author of more than twenty books. He came to faith from atheism and writes for the reader whose faith has outgrown the answers they were given." — the canonical bio, in voice.
+- `TheMonsterInTheMirror.tsx:84` and `ConsiderTheBirds.tsx:204`: "James Bell is the Lead Pastor of First Baptist Church of Fenton, founder of the Pastors Connection Network, and the author of more than twenty books." — the canonical bio, in voice.
 - `WhenGodBlessAmerica.tsx:151`: "James Bell is a pastor, writer, and ministry leader committed to helping the church think clearly, live faithfully, and recover its allegiance to Christ above every cultural and political idol." — brand-account register.
 
 Fix: extract the canonical bio to one constant (e.g. `client/src/lib/positioning.ts`) and use it on all three. (Medium / 20 min.)

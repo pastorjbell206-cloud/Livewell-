@@ -124,7 +124,7 @@ export default function WhereYourTreasureIs() {
               The Bible’s first concern about money is not how much you have, or even what you do with it. It is what it is doing to you. Because money, in the teaching of Jesus, is never only a tool. He gives it a name — mammon — and treats it as a rival master, a power that wants not your spare change but your allegiance.
             </p>
             <p style={{ margin: "0 0 1.2em" }}>
-              In <em>Where Your Treasure Is</em>, pastor and former atheist James Bell refuses both lies the church has told about money: that God is a means to wealth, and that wealth itself is the sin. Working from the Greek and the actual texts — and engaging Augustine, Basil, Chrysostom, Wesley, and Weber in plain words — he tells the truth about a power, and offers to set you free from it.
+              In <em>Where Your Treasure Is</em>, pastor James Bell refuses both lies the church has told about money: that God is a means to wealth, and that wealth itself is the sin. Working from the Greek and the actual texts — and engaging Augustine, Basil, Chrysostom, Wesley, and Weber in plain words — he tells the truth about a power, and offers to set you free from it.
             </p>
             <p style={{ margin: 0, fontWeight: 600 }}>
               It will not make you feel guilty for having, or ashamed for wanting. It will offer you an open hand. Move the treasure, and the heart will follow it home.
@@ -202,7 +202,7 @@ export default function WhereYourTreasureIs() {
             <BuyEbookButton slug={SLUG} />
           </div>
           <p style={{ fontFamily: "var(--B)", fontSize: "14px", lineHeight: 1.7, color: "rgba(245,240,230,.6)", maxWidth: "56ch", margin: "44px auto 0", borderTop: "1px solid rgba(245,240,230,.18)", paddingTop: "28px" }}>
-            James Bell is a pastor and a writer. He came to faith from atheism, and he writes for the reader whose faith has outgrown the answers they were given.
+            James Bell is a pastor and a writer. He writes for the reader whose faith has outgrown the answers they were given.
           </p>
         </div>
       </section>

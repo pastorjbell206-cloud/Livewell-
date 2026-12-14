@@ -194,7 +194,7 @@ describe("the header", () => {
 
   it("marks the door that holds the page in view", () => {
     const cases = [
-      ["/books/believe", "Essays and books"],
+      ["/books/why-believe", "Essays and books"],
       ["/writing", "Essays and books"],
       ["/family/tonight", "Families"],
       ["/resources/creeds", "Explore"],
@@ -298,7 +298,7 @@ describe("book links", () => {
     }
     expect(bookFor({ slug: "when-the-church-married-empire" })?.slug).toBe("a-higher-allegiance");
     expect(bookFor({ slug: "the-monster-is-never-the-one-in-the" })?.slug).toBe("blind-spots");
-    expect(bookFor({ slug: "does-god-actually-exist" })?.slug).toBe("believe");
+    expect(bookFor({ slug: "does-god-actually-exist" })?.slug).toBe("why-believe");
     expect(bookFor({ slug: "conscience-outsourced-to-party", pillar: "politics" })?.slug).toBe("a-higher-allegiance");
     expect(bookFor({ slug: "a-marriage-essay", pillar: "marriage" })).toBeNull();
     expect(bookFor({ slug: "some-essay", pillar: null })).toBeNull();

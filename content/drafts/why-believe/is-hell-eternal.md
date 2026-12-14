@@ -7,13 +7,13 @@ format: essay
 status: draft
 read_time_minutes: 12
 excerpt: "It is not whether there is a hell that keeps people awake. It is whether it stops. There is a difference, and every grieving heart knows it, between a God who lets a soul finally cease and a God who keeps it alive forever so it can go on burning."
-meta_description: "Is hell eternal conscious torment, or does it end in annihilation? A former atheist pastor steelmans the historic views, names what is second-order, and holds the duration of hell open."
+meta_description: "Is hell eternal conscious torment, or does it end in annihilation? A pastor steelmans the historic views, names what is second-order, and holds the duration of hell open."
 seo_keywords: "is hell eternal, does hell last forever, annihilationism, eternal conscious torment, conditional immortality, what does the Bible say about hell, is hell forever"
 ---
 
 The question does not usually arrive as theology. It arrives at two in the morning.
 
-Someone is awake, and the person they are thinking about is dead, and that person died outside the faith, or seemed to, and the question in the dark is not whether there is a hell. They have made a kind of grim peace with there being a hell. The question is what is happening inside it, and whether it ever stops. Because there is a difference, and every grieving heart knows there is a difference, between a God who lets a soul finally cease to be and a God who keeps that soul alive forever precisely so that it can go on suffering without end. I have sat up with people holding that difference. I have been the person holding it. When I was an atheist, hell was not one of my objections to Christianity. It was the objection, the one I thought closed the case, and I am not going to pretend now, from inside the faith, that it is a small thing to hold. I will not make it easy. It was not easy for me.
+Someone is awake, and the person they are thinking about is dead, and that person died outside the faith, or seemed to, and the question in the dark is not whether there is a hell. They have made a kind of grim peace with there being a hell. The question is what is happening inside it, and whether it ever stops. Because there is a difference, and every grieving heart knows there is a difference, between a God who lets a soul finally cease to be and a God who keeps that soul alive forever precisely so that it can go on suffering without end. I have sat up with people holding that difference. I have been the person holding it. It was the objection, the one I thought closed the case, and I am not going to pretend now, from inside the faith, that it is a small thing to hold. I will not make it easy. It was not easy for me.
 
 So let me be careful about what is settled here and what is not, because the two get collapsed and the collapse does real damage.
 

@@ -5,6 +5,7 @@
  * wears the card for its kind.
  */
 import data from "@/data/covers.json";
+import { pressCoverForFolder } from "@/lib/pressBooks";
 import { downloadKind } from "@shared/downloads";
 
 export interface Cover {
@@ -27,6 +28,10 @@ const KIND_LABEL = new Map(data.kinds.map((k) => [k.id, k.label] as const));
 
 /** The cover of the ebook whose files are under /ebook/<folder>/. */
 export function bookCover(folder: string): Cover {
+  const press = pressCoverForFolder(folder);
+  if (press) {
+    return { src: press.cover400, large: press.cover800, share: press.ogImage, width: 400, height: 640, alt: press.alt };
+  }
   return {
     src: `/covers/${folder}-400.webp`,
     large: `/covers/${folder}-800.webp`,

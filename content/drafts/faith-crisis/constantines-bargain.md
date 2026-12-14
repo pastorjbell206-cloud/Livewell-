@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 13
 excerpt: "Much of what people leave when they leave the faith is not the faith at all. It is a bargain struck in the year 312, and mistaking the two has cost a generation its God."
-meta_description: "Why are people leaving the church? A pastor and former atheist on Constantine's bargain — the ancient fusion of faith and power that most deconstruction is actually rejecting, and the crucified God underneath it."
+meta_description: "Why are people leaving the church? A pastor on Constantine's bargain — the ancient fusion of faith and power that most deconstruction is actually rejecting, and the crucified God underneath it."
 seo_keywords: "why are people leaving the church, deconstruction, Constantine and Christianity, Christian nationalism, faith and power, why I left the church, was Jesus political, deconstructing faith"
 ---
 
@@ -15,7 +15,7 @@ People keep telling me they have lost their faith, and most of them have not.
 
 They have lost something. The losing is real and the grief is real and I would not minimize either for a moment. But when I sit long enough with the person across the table, what they describe leaving is almost never the God of the Gospels. It is a church fused to a political party. It is a faith that defended the powerful and policed the weak. It is a Christianity that looked, on close inspection, like an empire wearing a cross as a brooch. They are walking away from that, and they think they are walking away from Jesus, and the confusion is not their fault. The two have been welded together for so long that almost no one alive remembers them apart. The weld has a date, and once you know the date you start to see the seam. The year is 312.
 
-I came to faith from atheism, and I want to be honest about why that matters here. When I looked at Christianity from the outside, what I saw first was the bargain, not the Gospel. I saw the entanglement with power, the wars fought under the sign, the comfortable alliance with whoever happened to be winning, and I assumed that was the thing itself — that this was what the word *Christian* finally meant. **Most skeptics are reacting to Constantine, not to Christ.** They have never met Christ. They have only ever met the bargain, and the bargain is genuinely repellent, and their revulsion is closer to the prophets than they will ever be told. The person deconstructing in disgust at a church that blessed cruelty is doing something Amos would have recognized. He is just aiming it at the wrong target, because no one ever showed him the other one.
+I want to be honest about why that matters here. When I looked at Christianity from the outside, what I saw first was the bargain, not the Gospel. I saw the entanglement with power, the wars fought under the sign, the comfortable alliance with whoever happened to be winning, and I assumed that was the thing itself — that this was what the word *Christian* finally meant. **Most skeptics are reacting to Constantine, not to Christ.** They have never met Christ. They have only ever met the bargain, and the bargain is genuinely repellent, and their revulsion is closer to the prophets than they will ever be told. The person deconstructing in disgust at a church that blessed cruelty is doing something Amos would have recognized. He is just aiming it at the wrong target, because no one ever showed him the other one.
 
 ## The weld has a date
 

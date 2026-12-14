@@ -60,7 +60,6 @@ Five pairs:
 
 Left alone, and why. "Christianity has answers. Atheism has attitudes." is the pull quote and stays in both places. "Not a feeling. Not a tradition. A case." is the verdict the second reader is promised. "Doubt is not the opposite of faith. Certainty is." and the last three sentences are verdicts. The promise to the skeptic and the list of what the reader is owed took punctuation only. Two dashes stay, each the turn of its sentence ("alive again — and on the strength of that testimony"; "buried those claims forever — and it did not").
 
-
 ## Chapter 1: Why Is There Something Rather Than Nothing? (`sec02.xhtml`)
 
 Words 4,582 to 4,582. Em-dashes in his prose 44 to 4 (9.6 to 0.9 per 1,000 words). Tells 116 to 79 (25.3 to 17.2 per 1,000). Mean sentence 21.1 words to 21.0; sentences of eight words or fewer 32.7% to 32.6%; of five or fewer 20.1% to 19.1%. 37 edits; paragraphs 58 to 58. Paragraphs of fifteen words or fewer 1 to 1; runs of three fragments 2 to 2.
@@ -83,7 +82,6 @@ Five pairs:
    After: And the thing they converge upon is not a force: a force does not begin to act in time, a force does not choose to design, a force is not a lawgiver.
 
 Left alone, and why. Every scientist's name, year and figure is as it was (the fact diff holds 1927, 1929, 1965, 2003 and the powers of ten by count). The skeptic's objections are in his words: the quantum objection, the multiverse ("The honest objection is the multiverse"), the young Lewis's argument from injustice ("The world is cruel. Children die. Evil flourishes."), and "Blind faith. A leap in the dark." Each took a comma for a dash at most. "It has been dodged. It has been reframed. It has not been answered." is his claim about the Kalam and stays as three sentences. "Every dial. At once. That is fine-tuning.", "He was reading his equations." and "It is a witness to a Lawgiver." are verdicts; the passage the pull quote condenses was not touched. Four dashes stay.
-
 
 ## Chapter 2: Can We Actually Trust the Bible? (`sec03.xhtml`)
 
@@ -108,7 +106,6 @@ Five pairs:
 
 Left alone, and why. The skeptic's bundle of objections, the telephone-game objection, the late-dating move and "The honest objection is that the specific events of Jesus's life have no independent record outside Christian documents" are in his words, with a bracket or comma for a dash. What Ehrman says and what he concedes took punctuation only, so that he is neither strengthened nor weakened. Every manuscript count, date and scholar's name is unchanged (the fact diff holds 42 references and every number word). "It is a fine story. It is also false.", "Jesus did not fulfill eight. He fulfilled more than three hundred." and "Not after Jesus. A century and a half before him." are verdicts. One stack was joined ("Four tests. Transmission, archaeology, prophecy, honesty."). Two dashes stay.
 
-
 ## Chapter 3: Who Did Jesus Think He Was? (`sec04.xhtml`)
 
 Words 3,329 to 3,329. Em-dashes in his prose 55 to 3 (16.5 to 0.9 per 1,000 words). Tells 104 to 55 (31.2 to 16.5 per 1,000). Mean sentence 24.3 words to 24.3; sentences of eight words or fewer 27.0% to 27.0%; of five or fewer 8.0% to 8.0%. 40 edits; paragraphs 43 to 43. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -131,7 +128,6 @@ Five pairs:
    After: The third party, the admirers who keep the teaching and discard the teacher, was never in the room.
 
 Left alone, and why. All 40 edits are dashes recast; no word changed. The Lewis quotation and its dashes are untouched. The liar and lunatic options and "the modern escape", legend, are each stated before they are answered, and each is word for word. The verdict lines stay as he wrote them: "They were right about what he was saying. They were wrong only about what to do with it.", "That is not the timescale of legend. It is the timescale of memory.", the four-sentence summation ("The claims are explicit. The mind behind them is sound. ...") and "He did not leave it open to them. He did not intend to.", which answers Lewis. Three dashes stay.
-
 
 ## Chapter 4: Did Jesus Really Rise from the Dead? (`sec05.xhtml`)
 
@@ -156,7 +152,6 @@ Five pairs:
 
 Left alone, and why. Each of the five alternative theories (hallucination, swoon, stolen body, legend, wrong tomb) is stated in its own terms before it is answered, and those statements are word for word; so is the caution that dying for a belief "proves sincerity, not truth". The claim itself is stated with its hedge intact and only a colon added ("The resurrection is the best explanation: not the only conceivable one, but the only one that does justice to all the evidence at once."). "Something changed.", "These do.", "Not spiritual. Not metaphorical. Bodily." and "He is risen. He is alive. He is at the door." are verdicts. Both pull quotes and the sentences near them are untouched. Three dashes stay.
 
-
 ## Chapter 5: If God Is Good, Why Is There So Much Suffering? (`sec06.xhtml`)
 
 Words 3,640 to 3,640. Em-dashes in his prose 38 to 3 (10.4 to 0.8 per 1,000 words). Tells 104 to 70 (28.6 to 19.2 per 1,000). Mean sentence 23.8 words to 23.6; sentences of eight words or fewer 26.1% to 26.0%; of five or fewer 17.0% to 16.9%. 28 edits; paragraphs 44 to 44. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -179,7 +174,6 @@ Five pairs:
    After: Paul writes the theology of joy from a prison cell, Peter writes to Christians under persecution, Revelation is composed in exile on Patmos, and the Psalms of lament, the raw, unanswered, fist-shaking ones, are the single largest category in the Psalter.
 
 Left alone, and why. This chapter states the hardest objection in the book and the rule was at its strictest here: all 28 edits are dashes recast, and no word changed. The chain of the logical problem, the evidential problem with its list of horrors, and above all Ivan Karamazov's rebellion ("the most humane objection to Christianity ever framed") are word for word; Ivan's paragraph took one pair of brackets. The admissions that the answer is incomplete also stay exactly: "It is no full answer to why children die", "No theodicy answers Ivan", "This is not the whole answer. The agony of a mother at a graveside is not met by a syllogism." The care for a reader in grief is untouched: nothing here was made brisker or more confident. "Not all new things. All things new." and the last five sentences are verdicts. Three dashes stay.
-
 
 ## Chapter 6: How Could a Loving God Send People to Hell? (`sec07.xhtml`)
 
@@ -204,7 +198,6 @@ Five pairs:
 
 Left alone, and why. Hell is a contested doctrine, and the chapter does what CLAUDE.md asks of one: it states three positions, names who holds each, and says where he lands and with what reserve. So it took punctuation only (40 dashes recast, no word changed), and the three views were given the same treatment: each keeps its holders, its texts and its wording, and the two that named their holders between dashes now name them in brackets alike. The paragraph "Where, then, to stand." is his position and was not touched at all, dashes included ("it should be held with trembling, not triumph"). The four atonement theories each keep "this is true" and "but alone". The critics' phrase "cosmic child abuse" is as he gave it. "Tetelestai was not a lie.", "Not reduced. Not deferred. Settled." and the last three sentences are verdicts; both pull quotes stand. Four dashes stay.
 
-
 ## Chapter 7: Christianity and Science (`sec08.xhtml`)
 
 Words 2,269 to 2,269. Em-dashes in his prose 26 to 1 (11.5 to 0.4 per 1,000 words). Tells 63 to 38 (27.8 to 16.7 per 1,000). Mean sentence 24.8 words to 24.8; sentences of eight words or fewer 22.0% to 22.0%; of five or fewer 11.0% to 11.0%. 20 edits; paragraphs 34 to 34. Paragraphs of fifteen words or fewer 1 to 1; runs of three fragments 0 to 0.
@@ -227,7 +220,6 @@ Five pairs:
    After: They are two eyes seeing the same reality: close one and you lose depth, use both and the world becomes three-dimensional.
 
 Left alone, and why. The three positions on creation (young-earth, old-earth, evolutionary creationism) are a second-order question, and the chapter states each in its own terms and declines to choose ("Which view to hold is not the point here"). Those four paragraphs were not touched at all. The popular Galileo story and the god-of-the-gaps objection are stated before they are answered, word for word. Every name, date and title in the history of the conflict thesis is unchanged. "There is one problem. It is not true.", "The problem is not the lake. It is the net." and "The warfare is a myth. The partnership is the reality." are verdicts. One dash stays.
-
 
 ## Chapter 8: What About People Who've Never Heard? (`sec09.xhtml`)
 
@@ -252,7 +244,6 @@ Five pairs:
 
 Left alone, and why. The fate of those who never heard is a question faithful Christians answer differently, and this chapter is his answer. It took punctuation only: 24 dashes recast, no word changed. The objection is granted "its full force" in his words, and the two truths he holds together (Christ the only way; God just) are word for word, as are the limits he sets on his own view ("None of this proves that anyone is saved apart from Christ; the claim is the reverse."; "This is not universalism."; "That is not a loophole."). The case for missions keeps every step. Two dashes stay.
 
-
 ## Chapter 9: Why Christianity and Not Other Religions? (`sec10.xhtml`)
 
 Words 3,216 to 3,216. Em-dashes in his prose 48 to 3 (14.9 to 0.9 per 1,000 words). Tells 105 to 61 (32.6 to 19.0 per 1,000). Mean sentence 31.2 words to 31.2; sentences of eight words or fewer 20.4% to 20.4%; of five or fewer 11.7% to 11.7%. 33 edits; paragraphs 35 to 35. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -275,7 +266,6 @@ Five pairs:
    After: Pilate asked the question every thoughtful pluralist is asking (What is truth?), and he asked it of the one person in the room who could have answered, for the answer was standing in front of him, bound, beaten, about to be crucified, and silent.
 
 Left alone, and why. The chapter describes five faiths and secular spirituality one after another in the same form ("the center of gravity is ..."), and the six descriptions were given the same punctuation, so that none reads as more or less carefully put than he wrote it. Not one word of any description changed. Hick's pluralism is stated before it is answered, and the pluralist's case ("This sounds humble") is in his words. The admission "Christians have produced their own horrors and no honest account pretends otherwise" and "You may still reject it; that is your right." are untouched. The Lewis anecdote keeps its dashes, because the scholars' three questions sit inside them. "Everywhere else salvation is earned. Here it is given.", "It is more specific." and the last four imperatives are verdicts. Three dashes stay.
-
 
 ## Chapter 10: Why Atheism Can't Sustain the Human Heart (`sec11.xhtml`)
 
@@ -300,7 +290,6 @@ Five pairs:
 
 Left alone, and why. This is the chapter that gives the atheists their best lines, and none was touched: the Nietzsche, Camus, Russell, Sartre and Pascal quotations are identical, and the chapter's own summaries of them took punctuation only. The atheist's reply on morals ("I can be good without God ... In one sense this is true"), the tribute to Camus ("the most admirable of the atheists ... His honesty deserves honor") and above all the argument he names "at full strength", that religion follows geography, are word for word: "The argument is serious, and its force is real." So is his own hedge at the end ("That is not a proof. It is a verdict after an examination"; "You may land somewhere different from where this book lands"). "Vapor.", "It is a diagnosis." and "His world is too small." are verdicts. All 38 edits are dashes recast; no word changed. Three dashes stay.
 
-
 ## Chapter 11: Every Objection Answered (`sec12.xhtml`)
 
 Words 5,236 to 5,236. Em-dashes in his prose 71 to 5 (13.6 to 1.0 per 1,000 words). Tells 154 to 88 (29.4 to 16.8 per 1,000). Mean sentence 29.6 words to 29.6; sentences of eight words or fewer 24.9% to 24.9%; of five or fewer 14.5% to 14.5%. 47 edits; paragraphs 63 to 63. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -323,7 +312,6 @@ Five pairs:
    After: The person who, having considered the full case, concludes against Christianity has done so for some reason other than the evidence: a prior commitment, a relational wound, a cultural inheritance, a moral preference, something not empirical.
 
 Left alone, and why. The chapter's promise is to state each objection "in its strongest form", and each statement of an objection (violence, slavery, wishful thinking, repression, faith without evidence, miracles and Hume, free inquiry, regress, genocide, "wrong about slavery", prayer, hypocrisy, the unbearable loss) is word for word, with a bracket or comma for a dash at most. So are his concessions: "It is not unblemished.", "some of those sermons were shaming and did real harm", "Is that the whole story? No", and the fourth point on the conquest ("this is the honest part: features remain in these narratives that resist full comprehension, and there is no use pretending otherwise"). The section on the grieving reader ("This is the hardest, and it is not an argument. It is a wound.") keeps its short sentences and its "Go to the cross. Stand there."; nothing in it was made more confident. Huxley's and Nagel's quotations are identical. All 47 edits are dashes recast; no word changed. Five dashes stay.
-
 
 ## Chapter 12: What Does God Actually Want From You? (`sec13.xhtml`)
 
@@ -385,7 +373,7 @@ Believe makes more checkable claims than the other two books together, so this l
 17. Ch 2: "taken up in chapter seven" (of suffering). Suffering is chapter five in this book; chapter seven is science.
 18. Ch 2: "Paul invented the word [theopneustos]" and "a woman's testimony carried no weight in court" are both commonly said and both stronger than the evidence.
 19. Ch 3: the Lewis block quotation from Mere Christianity leaves out part of the passage (between "the Devil of Hell" and "Let us not come") without an ellipsis, and Lewis wrote "But let us not come with any patronising nonsense".
-20. Ch 3: "An atheist psychiatrist, writing on mental health, concluded that the whole of modern psychology amounts to an awkward and incomplete summation of the Sermon on the Mount." This is J. T. Fisher (A Few Buttons Missing, 1951), who is not named, and I know of no evidence that he was an atheist.
+20. Ch 3: "An atheist psychiatrist, writing on mental health, concluded that the whole of modern psychology amounts to an awkward and incomplete summation of the Sermon on the Mount." This is J. T.
 21. Ch 3: the name is "Gerd Ludemann" here and "Lüdemann" in chapter 2.
 22. Ch 3: the Isaiah 53:5 block quotation joins the ESV's first half to the NIV's second ("The punishment that brought us peace was on him, and by his wounds we are healed").
 23. Ch 4: Habermas's set of facts is said to be "conceded by more than ninety percent" of scholars, and the empty tomb is then counted as one of the five. Habermas himself puts acceptance of the empty tomb at about three quarters and keeps it apart from his core facts.
@@ -450,7 +438,6 @@ Believe makes more checkable claims than the other two books together, so this l
 4. The original PDF had a dedication and four part pages that the original EPUB lacked, and the EPUB had two appendices the PDF lacked. The new files carry all of it. Is that what you want, and is the dedication ("For Susanna ... For five sons ... For the atheist I was ...") to stand as it is?
 5. The glossary lists six words the book does not seem to use. Cut them, or is there text missing?
 6. "What About the Hypocrites in the Church?" opens "Yes. It is." Which should change, the heading or the answer?
-
 
 ## 2026-11-25: an academic introduction (James: "very academic and intellectual")
 

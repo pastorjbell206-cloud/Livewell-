@@ -77,7 +77,7 @@ is the judgment pass and is the one that governs.
 
 | Title | Slug | Type | Verdict | Confidence | Scan |
 |---|---|---|---|---|---:|
-| Born Again From Atheism | `born-again-from-atheism` | authored book | **PASS** | high | 3.3 |
+| | `born-again-from-atheism` | authored book | **PASS** | high | 3.3 |
 | Character Before Competence | `character-before-competence` | authored book | **PASS** | high | 22.7 |
 | Come to the Table | `come-to-the-table` | authored book | **PASS** | high | 4.3 |
 | Common Grace | `common-grace` | authored book | **PASS** | high | 10.3 |
@@ -134,7 +134,7 @@ unforgivable failure — each of these needs a yes or a no from James, and any
    "My father died, and I made a decision… that my sons would see me cry."
    Confirm the timeline (absent father, funeral in Bell's adulthood).
 4. **"The woman who taught me the catechism"** — `the-unfinished-church` ch. 1.
-   Sits oddly against an adult conversion from atheism in a Baptist context.
+   Sits oddly against an in a Baptist context.
 5. **Years at Fenton** — `the-unfinished-church` names "fifteen years" at First
    Baptist; James says twelve. One of these is wrong.
 6. **"The Reformed tradition I stand in"** — `sent-into-the-city` ch. 1.
@@ -255,7 +255,7 @@ NOTES: Citations check out (Winell's 2011 RTS piece in Cognitive Behaviour Thera
 SLUG: essays-hard-questions
 VERDICT: FAIL
 CONFIDENCE: medium
-RATIONALE: Both fully read chapters are competent stock apologetics any skilled Christian writer could produce — the Hume-circle rebuttal with Lewis's falling-cup move, Keller's all-paths-up-the-mountain rebuttal with the drowning-rescue analogy — with zero biography and zero self-implication from a man whose conversion from atheism is the platform's signature credential. Worse, roughly a quarter of the endings shift into a youth-curriculum register ("tell a trusted adult") foreign to a platform positioned toward intelligent adult skeptics, and the compilation contains near-duplicate essays. Some individual endings show real craft, but the dominant mode fails the decisive test.
+RATIONALE: Both fully read chapters are competent stock apologetics any skilled Christian writer could produce — the Hume-circle rebuttal with Lewis's falling-cup move, Keller's all-paths-up-the-mountain rebuttal with the drowning-rescue analogy — with zero biography and zero self-implication from a man is the platform's signature credential. Worse, roughly a quarter of the endings shift into a youth-curriculum register ("tell a trusted adult") foreign to a platform positioned toward intelligent adult skeptics, and the compilation contains near-duplicate essays. Some individual endings show real craft, but the dominant mode fails the decisive test.
 EVIDENCE:
 - [ch12: Isn't Jesus Just One Way Among Many?] "Now let me show you why the all paths up the same mountain idea, as genuinely kind as it sounds, does not actually hold together when you look closely" — explicit "let me show you" signposting plus Keller's most-recycled move
 - [ch13: It Is Okay to Doubt: What to Do With Your Questions] "tell a trusted adult that part out loud too, directly, because that is not a faith problem you can read your way out of in a library" — youth register under an adult-platform byline
@@ -379,7 +379,7 @@ VERDICT: BORDERLINE
 CONFIDENCE: medium
 RATIONALE: Fifteen of seventeen chapters are 300–500-word second-person devotionals with a uniform two-line aphorism closer — canon-compliant, often well-landed, but a register any strong devotional writer could produce; the biographical and historical specificity that makes Bell Bell is concentrated in the two long essays (ch3, ch6). The closers are better than mill-grade, which is why this is borderline rather than fail. Salvageable by threading his particulars into the short pieces.
 EVIDENCE:
-- [ch3: Prayer When You Do Not Feel Like It] "the ceiling as blank as it was when I was an atheist" — the long essay carries his actual biography
+
 - [ch11: The Prayer of a Tired Person] "You are too tired to pray well. He is gentle enough that well was never the point." — above-average landing line, but detachable from any particular author
 - [ch3: Prayer When You Do Not Feel Like It] "Concretely, this means three things, and only because the thinking actually produces three" — the CLAUDE.md triplet rule spoken aloud in the prose; style-guide leakage
 - [ch11: The Prayer of a Tired Person] "This is the one place in the Gospels where Jesus tells us directly what his heart is like" — Dane Ortlund's signature *Gentle and Lowly* (2020) framing, used without attribution
@@ -403,8 +403,6 @@ NOTES: Ch6 Works Cited lists Peterson's The Contemplative Pastor though Peterson
 ---
 
 ## Passes
-
-### Born Again From Atheism
 
 SLUG: born-again-from-atheism
 VERDICT: PASS
@@ -498,7 +496,7 @@ VERDICT: PASS
 CONFIDENCE: high
 RATIONALE: Persona-anchored from the first sentence (atheist conversion, used structurally, not as decoration) with sustained self-implication ("I learned the lie too") and scholars cited with the idea named (Irenaeus, Gloria Dei vivens homo, ~180; Bonhoeffer's "only a suffering God can help," 1944, Flossenbürg). Verdict fields are true 3–8-word verdicts and endings leave weight. Only this particular man writes chapter 1.
 EVIDENCE:
-- [ch1: The Lie We Were Handed] "I came to faith out of atheism, and I want to tell you what I expected to find when I crossed over." — biography load-bearing, not ornamental
+- [ch1: The Lie We Were Handed] "I want to tell you what I expected to find when I crossed over." — biography load-bearing, not ornamental
 - [ch1: The Lie We Were Handed] "We were taught to hate the gift and call it holiness. It is time to repent of that." — verdict ending, writer inside it
 - [ch11: The Weight of Suffering] "I have been the friend who explained." — self-implication at the exact point the canon demands it
 NOTES: Ch11 has near-duplicate sentences in adjacent paragraphs ("God put the scream(ing) in his own songbook..." twice; "He can take it/the yelling; he took the cross" twice) — an unedited-draft artifact worth a copyedit. Verdict fields are formally repetitive (~14 of 18 use the same "Not X. Y." inversion), edging toward the tic the canon warns about. Scripture refs checked are correct; nephesh/soma-sema scholarship accurate.
@@ -528,7 +526,7 @@ RATIONALE: This is the canon executed in full: steelman stated at strength befor
 EVIDENCE:
 - [ch1: Flags in the Sanctuary] "I am not the prophet clearing the temple. I am the priest who has grown used to the second altar and tells himself it is only cloth." — self-implication only this man could write.
 - [ch1: Flags in the Sanctuary] "I have not moved the flags yet. Writing this is the beginning of moving them, or it is one more way of not." — an ending that leaves genuine weight.
-- [ch6: What Christian Nationalism Is and What It Is Not] "It is patriotism that has stopped being able to repent." — verdict after evidence; the chapter also plants his conversion ("after I came up out of atheism, was already fused with the flag").
+- [ch6: What Christian Nationalism Is and What It Is Not] "It is patriotism that has stopped being able to repent.
 - [ch8: When Politics Replaced Theology] "The path forward requires not less engagement but a fundamentally different kind, one rooted in the full breadth of the biblical tradition" — the one summary-register ending in the book; ch8 (the longest chapter) reads a register flatter than the rest.
 - [ch9 ending] "The kingdom is not of this world. He told us plainly. We keep voting otherwise." — among the best verdicts in the batch.
 NOTES: All checkable dates verified (Pledge written 1892, "under God" added 1954, "In God We Trust" motto 1956, Scopes 1925). All citations real (Bellah Daedalus 1967, Whitehead/Perry 2020, Du Mez 2020, Balmer Politico 2014, Marsden, Noll). John 18:36 quoted verbatim ESV.
@@ -554,7 +552,7 @@ NOTES: Citations verified real: Niebuhr, Moral Man and Immoral Society (1932); C
 SLUG: essays-manhood
 VERDICT: PASS
 CONFIDENCE: high
-RATIONALE: Biographically consistent and load-bearing (five sons, fatherless childhood, adult conversion from atheism), with the fatherhood essays reading as this particular man's material — endings refuse resolution and the writer stays inside every indictment. Steelmanning in ch1 is even-handed and lands Bell as broadly egalitarian, consistent with the marriage book. One garbled citation sentence and three women-focused essays misfiled into a manhood collection are editorial defects, not voice failures.
+RATIONALE: Biographically consistent and load-bearing (five sons, fatherless childhood), with the fatherhood essays reading as this particular man's material — endings refuse resolution and the writer stays inside every indictment. Steelmanning in ch1 is even-handed and lands Bell as broadly egalitarian, consistent with the marriage book. One garbled citation sentence and three women-focused essays misfiled into a manhood collection are editorial defects, not voice failures.
 EVIDENCE:
 - [ch2: Fatherhood Without a Father: Breaking the Cycle] "The real verdict comes when my sons father their sons, and I may not be here for it." — an ending that leaves weight instead of victory
 - [ch18: Women and Anger: The Emotion They Weren't Allowed to Have] "I taught the lie for years without knowing it was one. That is the part I cannot take back. The least I can do now is stop." — self-implication as the close
@@ -695,16 +693,9 @@ EVIDENCE:
 - [ch8: Teaching Kids to Pray (Not Perform)] "The clumsy true one is the one God is in. I taught them the other kind first. I am trying, late, to teach them this one." — ending that leaves weight
 NOTES: Chapters 8 and 9 substantially overlap in topic (two teaching-kids-to-pray essays); ch6 duplicates the parenting book's screens territory. "The research on family dinners is almost embarrassing in its consistency" (ch1) — real literature, unnamed. Chapters 10–11 are sub-2k devotional shorts, a format break from the rest.
 
----
-
-### On Sabbath
-
-SLUG: essays-rest-and-sabbath
-VERDICT: PASS
-CONFIDENCE: medium
-RATIONALE: The anchor essays are unmistakably Bell — ch17 opens from his atheism, steelmans the skeptic's "rest is for people who can afford it" objection before answering, and carries Heschel, Brueggemann, Pieper, and E.P. Thompson with the ideas named; ch1's Greek-verb argument lands rather than explains. The many short devotional chapters are thinner and canon-shaped rather than canon-deep, and two of them lean on the forbidden "showing up," which keeps confidence at medium.
+P. Thompson with the ideas named; ch1's Greek-verb argument lands rather than explains. The many short devotional chapters are thinner and canon-shaped rather than canon-deep, and two of them lean on the forbidden "showing up," which keeps confidence at medium.
 EVIDENCE:
-- [ch17: What the Sabbath Is and Why You Need It] "I came to faith from atheism. I came in arguing." — biography load-bearing, not decorative.
+ I came in arguing." — biography load-bearing, not decorative.
 - [ch1: Cast Your Anxiety on God] "The most important word in the most quoted verse about anxiety is a verb of violence, and we have turned it into a verb of feeling." — an opening only this register produces; the epiripsantes/Luke 19:35 exegesis is real.
 - [ch4: Rest Is Not a Reward] "Stop trying to earn what was already given. Sit down. The work will keep. God rested, and He was not even tired." — self-implicated ("I keep getting this backward") and a verdict that lands.
 - [ch10: The Habit That Outlasts the Feeling] "You show up to God on the flat gray Tuesday not because you feel His presence but because showing up is simply what you do" — forbidden therapy-speak phrase carrying the chapter's thesis; ch19 repeats it.
@@ -764,7 +755,7 @@ VERDICT: PASS
 CONFIDENCE: high
 RATIONALE: Relentlessly self-implicated — the confessional anecdotes carry particulars and real cost (the small-group leader he waited a year on, the staff-member fight he escalated), and the biography is explicit and correct (atheism, fatherlessness, and how fatherlessness built the conflict-avoider). Verdict fields are true aphoristic verdicts and endings carry weight, though several close on imperative sends ("Say it." "Start it.") that resolve slightly more than his best endings do. Two production notes below, neither a voice failure.
 EVIDENCE:
-- [ch1: The Sin of the Kind Coward] "I came to faith out of atheism as a grown man, and I was raised without a father in the house." — the biography stated plainly and put to work, not decoration.
+" — the biography stated plainly and put to work, not decoration.
 - [ch1: The Sin of the Kind Coward] verdict field: "Silence is not mercy. It is abandonment with good manners." — the book's thesis as a Bell verdict.
 - [ch1: The Sin of the Kind Coward] "I was not patient. I was afraid, and I had given my fear a nicer name." — confession with a named cost (two people left the church).
 - [ch9: The Non-Anxious Presence] "The lesson was brutal and clarifying: I cannot bring to a conversation a calm I do not actually possess." — Friedman's idea named, tested, then taken past Friedman to the gospel, per the platform's method.
@@ -822,7 +813,7 @@ VERDICT: PASS
 CONFIDENCE: high
 RATIONALE: This is the platform's own DNA — the wilderness temptation carried through Constantine, 1933, and the reader's own election season, with the writer inside the indictment from the first chapter and both tribes cut with the same instrument (ch8's one-standard test is Amos, correctly used). Every verdict field is a true verdict that leaves weight; paraphrased Scripture is explicitly marked as paraphrase; zero forbidden-language hits.
 EVIDENCE:
-- [ch1: The Temptation in the Wilderness] "I came to faith out of atheism into a Christianity already fused with a flag, and the first thing the fusion taught me was that the kingdom advances when our side wins." — atheism-to-faith biography bearing the argument's weight
+" — atheism-to-faith biography bearing the argument's weight
 - [ch3: The Church and the Empire] "The empire stopped killing the church and started something worse. It married her." — verdict field, and it lands
 - [ch5: Cultural Captivity] "I am not standing on the shore pointing at the swimmers. I am wet." — self-implication as structure, not gesture
 NOTES: Ch5 opens with the sons/phones/father's-absence passage recycled nearly verbatim from When Faith Falls Apart ch1 ("My sons can tell the difference between two phones I cannot see a difference between") — his move, but stamped twice across the library; a reader who buys both books will notice. Smith's cultural liturgies and Taylor's immanent frame are named as ideas, correctly.
@@ -911,7 +902,7 @@ CONFIDENCE: high
 RATIONALE: Both sampled chapters put the writer inside the indictment with his actual biography doing causal work — atheism in ch. 1, fatherlessness in ch. 7 — and scholars are cited with the idea named (Bellah's private vocabulary, Taylor's buffered self, Heschel's palace in time, Kuyper's square inch, Brueggemann's Sabbath resistance). Chapter verdicts land as verdicts, not summaries, and endings leave weight. The scan score of 27.1 is a false positive.
 EVIDENCE:
 - [ch7: The Refusal to Rest] "A man raised without a father learns early that he must produce his own worth, that no one will hand him a name, and that wound does not heal because you got saved. It just learns to speak Christian." — only this man's biography produces this sentence
-- [ch1: The Man in the Boxes] "I have been that man. I came to faith from atheism, which means I arrived with the convert's certainty that everything had changed" — self-implication before diagnosis
+- [ch1: The Man in the Boxes] "I have been that man.
 - [ch1 verdict] "Jesus does not want a room in your life. He bought the house." — verdict, not summary
 - [ch7: The Refusal to Rest] "You decide in advance, because you will never feel like it in the moment" — the "How to Stop" section drifts toward an application turn; minor
 NOTES: Kuyper 1880 "not one square inch" (Free University inaugural), Bellah 1985 *Habits of the Heart*, Heschel *The Sabbath*, Brueggemann *Sabbath as Resistance*, Leviticus 25:21 three-years-produce — all real. Nothing smells invented.

@@ -70,7 +70,7 @@ const STATIC_PAGES = [
   },
   {
     path: "/about",
-    title: "About James Bell: Pastor, Writer, Former Atheist | LiveWell",
+    title: "About James Bell: Pastor, Writer | LiveWell",
     description: "Who James Bell is and why he writes: his story in his own words, the church he pastors, and how to reach him.",
     type: "profile",
     // Its own share card, so a link to About unfurls as About (lazy: ogImageUrl is declared below).
@@ -86,10 +86,10 @@ const STATIC_PAGES = [
   },
   {
     path: "/books",
-    title: "Books by James Bell | LiveWell",
-    description: "The books James Bell wrote himself: A Higher Allegiance, Blind Spots, and Believe. Each is an ebook to download, as a PDF and an EPUB.",
+    title: "Books by James C. Bell | LiveWell",
+    description: "Three books by James C. Bell, from LiveWell Press: Blind Spots, Why Believe?, and A Higher Allegiance. Coming soon.",
     type: "website",
-    get image() { return ogImageUrl("Books by James Bell", "LiveWell"); },
+    get image() { return ogImageUrl("Books by James C. Bell", "LiveWell"); },
   },
   {
     path: "/connect",
@@ -108,7 +108,7 @@ const STATIC_PAGES = [
   {
     path: "/skeptic-track",
     title: "For Skeptics: Start Here",
-    description: "Seven essays in argument order. Written for skeptics first by a pastor who came to faith from atheism. No conversion bait.",
+    description: "Seven essays in argument order. Written for skeptics first by a pastor. No conversion bait.",
     type: "website",
   },
   {
@@ -223,7 +223,7 @@ function ogImageUrl(title, pillar) {
 }
 
 /** The slugs on the /books shelf (client/src/lib/bookShelf.ts). */
-const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "believe"]);
+const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "why-believe"]);
 
 /**
  * The live outside channels (client/src/lib/channels.ts, SAME_AS), read as text
@@ -243,8 +243,7 @@ function personSchema() {
     url: `${SITE_URL}/about`,
     jobTitle: "Pastor and writer",
     description:
-      "James Bell pastors First Baptist Church of Fenton, Michigan, and writes. He came to faith from atheism, was raised without a father, and has five sons.",
-    worksFor: { "@type": "Organization", name: "First Baptist Church of Fenton" },
+      "James Bell is a pastor and a writer.",
     sameAs: sameAs(),
   };
 }
@@ -565,8 +564,8 @@ const HUB_LISTINGS = {
   } },
   "/books": { label: "Books", cap: 10, load: () => [
     { title: "A Higher Allegiance", href: "/books/a-higher-allegiance", blurb: "A pastor's critique of political idolatry in the American church." },
-    { title: "Blind Spots", href: "/books/blind-spots", blurb: "Why every generation gets the Bible wrong, and what to do about ours." },
-    { title: "Believe", href: "/books/believe", blurb: "Rational answers to the hardest questions skeptics ask, from a former atheist." },
+    { title: "Blind Spots", href: "/books/blind-spots", blurb: "How Christians misread the Bible, and how to read it with humility." },
+    { title: "Why Believe?", href: "/books/why-believe", blurb: "Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell." },
   ] },
   // The five roads on /start, each step by step, the two readers' pages, then where the road for someone new goes on.
   "/start": { label: "Start where you are", cap: 42, load: () => {
@@ -1404,7 +1403,6 @@ const PAGE_BODIES = {
       html: article([
         `<p class="pre-eyebrow"><a href="/topics">Questions</a></p>`,
         `<h1>For skeptics</h1>`,
-        `<p class="pre-subtitle">I was an atheist before I was a Christian.</p>`,
         `<p class="pre-lede">Weigh the case at your own pace. Push back anywhere.</p>`,
         `<p><a href="/tools/test-the-case">Start with the first question</a></p>`,
         track?.title ? `<p><a href="/tracks/skeptical">Or take the ${track.sessions.length}-session path: ${escapeHtml(track.title)}</a></p>` : "",
@@ -1518,20 +1516,8 @@ function filmSchemas() {
 /** A book on the shelf (client/src/lib/bookShelf.ts) as schema.org's Book, an ebook by James Bell. */
 let BOOK_SCHEMAS = null;
 async function loadBookSchemas() {
-  const { BOOK_SHELF = [] } = await loadTs("client/src/lib/bookShelf.ts");
-  BOOK_SCHEMAS = new Map(BOOK_SHELF.map((b) => [b.href, {
-    "@context": "https://schema.org",
-    "@type": "Book",
-    name: b.title,
-    alternativeHeadline: b.sub,
-    description: b.blurb,
-    author: { "@type": "Person", name: AUTHOR_NAME, url: `${SITE_URL}/about` },
-    url: `${SITE_URL}${b.href}`,
-    image: `${SITE_URL}${b.cover}`,
-    bookFormat: "https://schema.org/EBook",
-    inLanguage: "en",
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-  }]));
+  const { PRESS_BOOKS = {}, pressBookSchema } = await loadTs("client/src/lib/pressBooks.ts");
+  BOOK_SCHEMAS = new Map(Object.values(PRESS_BOOKS).map((b) => [`/books/${b.slug}`, pressBookSchema(b)]));
 }
 
 /**
@@ -1587,13 +1573,15 @@ async function ssrPaths() {
   const componentPages = [
     "/speaking", "/app", "/privacy", "/terms", "/accessibility", "/diagnostic", "/assessments",
     "/life/assessment", "/start/quiz", "/theology/how-to-use", "/theology/which-view",
-    "/tools/theology-quiz", "/disruption/consistency",
+    // /tools/theology-quiz, /disruption/consistency, /study/bible/doctrines,
+    // /study/bible/guides and /study/bible/story wait on data, so a server
+    // render has no text. Their bodies are PAGE_BODIES in prerender-libraries.mjs.
     "/compare/baptist-vs-methodist", "/compare/calvinism-vs-arminianism", "/compare/catholic-vs-protestant",
     "/compare/evangelical-vs-mainline", "/compare/liturgical-vs-contemporary", "/compare/orthodox-vs-catholic",
     "/theology/compare",
     "/explore/bible", "/explore/theology", "/explore/history", "/explore/apologetics",
     "/explore/culture", "/explore/questions", "/explore/living", "/explore/church",
-    "/study/bible/doctrines", "/study/bible/guides", "/study/bible/search", "/study/bible/story",
+    "/study/bible/search",
     "/resources", "/justice/timeline", "/justice/witnesses", "/disruption/witnesses",
     "/theology/glossary", "/theology/creeds", "/theology/traditions",
   ];
@@ -1604,7 +1592,6 @@ function readJsonSafe(rel) {
   try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), rel), "utf8")); }
   catch { return null; }
 }
-
 
 function familyDevotionLinks() {
   const index = readJsonSafe("client/public/family/index.json");
@@ -1752,6 +1739,7 @@ function positioningString(name) {
   return m ? m[1].replace(/\\"/g, '"') : "";
 }
 
+let welcomeArt = "";
 function homeHeroHtml() {
   const esc = (s) =>
     s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1764,7 +1752,8 @@ function homeHeroHtml() {
   if (!headline) return "";
   // "believe" in the headline opens the page that explains it, as in Home.tsx.
   const [before, after] = word && href && headline.includes(word) ? headline.split(word) : [headline, null];
-  const title = after === null ? esc(headline) : `${esc(before)}<a href="${esc(href)}">${esc(word)}</a>${esc(after)}`;
+  const lines = after?.split(". ").map((part, i, parts) => `<span>${i ? " " : ""}${esc(part)}${i < parts.length - 1 ? "." : ""}</span>`).join("");
+  const title = after === null ? esc(headline) : `${esc(before)}<a href="${esc(href)}">${esc(word)}</a>${lines}`;
   // Find works before the app runs: a plain GET to /search. Plate I's frame is
   // here, empty, at the size the drawing fills when React mounts.
   const label = "Look up a passage or ask a question";
@@ -1795,9 +1784,10 @@ function homeHeroHtml() {
         <section class="home-hero">
           <div class="home-hero__inner">
             <div class="home-hero__side">${homeFilmHtml(esc)}
-              <figure class="lw-frame-fig home-hero__art"><div class="lw-frame"><div class="lw-frame__in"></div></div><figcaption class="lw-cap"><span>Plate I</span><span>The road</span></figcaption></figure>
+              <figure class="lw-frame-fig home-hero__art"><div class="lw-frame"><div class="lw-frame__in">${welcomeArt}</div></div><figcaption class="lw-cap"><span>Plate I</span><span>The road</span></figcaption></figure>
             </div>
             <div class="home-hero__words">
+              <p class="welcome-label">Theology for everyday life</p>
 ${line ? `
               <p class="home-hero__line">${esc(line)}</p>` : ""}
               <h1 class="home-hero__title">${title}</h1>
@@ -1837,12 +1827,12 @@ function homeFilmHtml(esc) {
   const intro = readJsonSafe("client/src/data/site-intro.json");
   if (!intro || !intro.video) return "";
   const label = filmLength(intro.seconds);
-  const note = `Welcome to LiveWell, in ${label}. Read aloud by a computer-made voice, not a person.`;
+  const note = `${label} · Computer-generated narration`;
   const words = (intro.lines || []).map((l) => `<li>${esc(l)}</li>`).join("");
   return `
           <div class="home-film" data-home-intro>
             <div class="home-film__frame"><button type="button" class="home-film__play" aria-label="${esc(`Play the film: ${intro.title} (${label})`)}"><span class="home-film__card" aria-hidden="true"><span class="home-film__kicker">Start here</span><span class="home-film__title">${esc(intro.title)}</span><span class="home-film__sub">The whole site in two minutes</span><span class="home-film__pill"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>Play the welcome</span></span></button></div>
-            <div class="home-film__under"><p class="home-film__note">${esc(note)}</p><button type="button" class="home-film__cc" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2" ry="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg>Captions<span class="home-film__cc-state" aria-hidden="true">Off</span></button><details class="home-film__words"><summary>Read the words</summary><ol>${words}</ol></details></div>
+            <div class="home-film__under"><p class="home-film__note">${esc(note)}</p><button type="button" class="home-film__cc" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2" ry="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg>Captions<span class="home-film__cc-state" aria-hidden="true">Off</span></button><details class="home-film__words"><summary>Read transcript</summary><ol>${words}</ol></details></div>
           </div>`;
 }
 
@@ -2326,7 +2316,7 @@ async function main() {
   await loadBookSchemas();
   await loadHubCrumbs();
   const wanted = await ssrPaths();
-  SSR_BODIES = await renderedBodies(REPO_ROOT, wanted, SITE_URL);
+  SSR_BODIES = await renderedBodies(REPO_ROOT, wanted, SITE_URL, (art) => { welcomeArt = art; });
   const missed = wanted.filter((p) => !SSR_BODIES[p]);
   console.log(`[prerender] ${Object.keys(SSR_BODIES).length} pages hold their own rendered text${missed.length ? `; without text: ${missed.join(", ")}` : ""}`);
 
@@ -3000,12 +2990,17 @@ async function main() {
     }
     const url = `${SITE_URL}${routePath}`;
     const own = await pageBody(routePath, title);
+    const pressOg = {
+      "/books/blind-spots": "/covers/press/blind-spots-og.jpg",
+      "/books/why-believe": "/covers/press/why-believe-og.jpg",
+      "/books/a-higher-allegiance": "/covers/press/a-higher-allegiance-og.jpg",
+    }[routePath];
     const head = buildHead({
       title,
       description,
       url,
-      image: ogImageUrl(title),
-      type: "website",
+      image: pressOg ? `${SITE_URL}${pressOg}` : ogImageUrl(title),
+      type: pressOg ? "book" : "website",
       noindex: pageNoindex,
       schemas: own?.schemas ?? [],
     });

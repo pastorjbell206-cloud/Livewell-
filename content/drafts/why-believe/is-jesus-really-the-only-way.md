@@ -6,8 +6,8 @@ audience: individuals
 format: essay
 status: draft
 read_time_minutes: 11
-excerpt: "For most of my life I was an atheist, and of all the things the church claimed, that Jesus is the only way struck me as not merely improbable but obscene. Then I noticed the one question the parable of the blind men and the elephant cannot survive being asked."
-meta_description: "Is Jesus the only way to God? A former atheist pastor takes the pluralist objection at full strength, then shows why every worldview makes an exclusive claim, and why the scandal of Christ is particularity, not arrogance."
+ Then I noticed the one question the parable of the blind men and the elephant cannot survive being asked."
+meta_description: "Is Jesus the only way to God? A pastor takes the pluralist objection at full strength, then shows why every worldview makes an exclusive claim, and why the scandal of Christ is particularity, not arrogance."
 seo_keywords: "is Jesus the only way, religious pluralism, are all religions the same, exclusivity of Christ, John 14:6 meaning, what about other religions, blind men and the elephant, John Hick pluralism, Lesslie Newbigin"
 ---
 
@@ -15,7 +15,7 @@ The question almost never arrives as a question. It arrives as a face.
 
 Someone is sitting across from you, and they have just buried a grandmother who prayed five times a day toward Mecca for sixty years, or lit lamps to a god whose name you cannot pronounce, and prayed with a devotion that shames your own. And the person across from you says the thing that is really being asked whenever anyone asks whether Jesus is the only way. They say: are you telling me she is in hell. They are not asking for a doctrine. They are asking whether the God you believe in is the kind of God who would do that, and whether you have the nerve to say it to their face.
 
-I want to be honest about where I am standing when I write this. I did not come to this question as a believer defending home turf. I came to it as the objection itself. For most of my life I was an atheist, and of all the things the church claimed, this was the one I found not merely improbable but obscene. The idea that the accident of where a person was born, the family that raised them, the book that happened to be on the nightstand, would decide their eternity, struck me as the clearest evidence that the whole system was invented by men who wanted to believe they alone had the map. I did not think the exclusive claim was hard to believe. I thought it was easy to see through.
+I want to be honest about where I am standing when I write this. I did not come to this question as a believer defending home turf. I came to it as the objection itself. The idea that the accident of where a person was born, the family that raised them, the book that happened to be on the nightstand, would decide their eternity, struck me as the clearest evidence that the whole system was invented by men who wanted to believe they alone had the map. I did not think the exclusive claim was hard to believe. I thought it was easy to see through.
 
 So when I say the objection is serious, I am not being generous. I am remembering.
 

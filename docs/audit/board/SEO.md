@@ -24,7 +24,7 @@ This is the site's deepest, most citation-worthy content — steelmanned contest
 
 | File | Issue | Proposed Title | Proposed Description |
 |---|---|---|---|
-| `client/src/pages/About.tsx` | desc is a template literal over `SITE_STATS.bookCount`/`.yearsInMinistry` (cross-file consts) — unresolvable | *(unchanged)* `About James Bell — Pastor, Author, Writer` | `From atheism to the pulpit. Raised without a father. Five sons. 21 books. 15 years in ministry. The story behind the writing.` (125 char) |
+| `client/src/pages/About.tsx` | desc is a template literal over `SITE_STATS.bookCount`/`. Raised without a father. Five sons. 21 books. 15 years in ministry. The story behind the writing.` (125 char) |
 | `client/src/pages/Books.tsx` | desc template over `bookCountWordCap` (cross-file const) | *(unchanged)* `Books — James Bell` | `Twenty-one books on pastoral ministry, theology, marriage, and the weight of faithful leadership. Read them as paths, not a list.` (129 char) |
 | `client/src/pages/Membership.tsx` | desc template over `essays.display` — a **live tRPC hook value**, not even a same-file const | *(unchanged)* `Membership — LiveWell by James Bell` | `Full access to 160+ essays, member-only writing, curated reading paths, and the deeper room where theology meets the weight of real life.` (137 char) |
 | `client/src/pages/Home.tsx` | desc bound to bare identifier `META_DESCRIPTION` (`lib/positioning.ts`, single-use) — 225 chars, and **differs from** the 134-char description `prerender-heads.mjs` hardcodes for `/` in `STATIC_PAGES`. Non-JS crawlers and JS-executing users currently see two different homepage descriptions. | *(unchanged)* `LiveWell by James Bell` | `Theology that carries the weight of everyday life — essays on faith, justice, marriage, parenting, and pastoral ministry, from a pastor of fifteen years.` (153 char) — sync this into both `positioning.ts` and `prerender-heads.mjs`'s `FALLBACK_DESC`/homepage entry |
@@ -43,7 +43,7 @@ This is the site's deepest, most citation-worthy content — steelmanned contest
 | `books/HowToReadTheBible.tsx` | Everyone reads the Bible through a lens and calls it just reading. A guide to proof-texting, genre, authorial intent, and Christ as the center. (143) |
 | `books/TheScandalOfTheCross.tsx` | Why a good God would die: the cross as the scandalous center of the faith, the atonement's major models, and the deepest answer to guilt and shame. (147) |
 | `books/PrayerInTheDark.tsx` | An honest book on prayer for people whose prayers hit the ceiling — unanswered prayer, God's silence, and prayer as honesty instead of technique. (145) |
-| `books/BornAgainFromAtheism.tsx` | A first-person account of coming to faith from atheism as an adult, braided with a serious answer to suffering, science, and God's hiddenness. (142) |
+| `books/BornAgainFromAtheism.tsx` | A first-person account of as an adult, braided with a serious answer to suffering, science, and God's hiddenness. (142) |
 | `books/HeavenIsNotYourReward.tsx` | Recovering the Bible's actual hope: bodily resurrection and a renewed creation, against souls floating off to the clouds, and what that changes. (144) |
 | `books/FaithAfterDeconstruction.tsx` | For Christians whose inherited faith is coming apart: telling faithful deconstruction from faithless, and rebuilding a load-bearing faith after it. (147) |
 | `books/TheGodWhoIsNotNice.tsx` | Recovering the holiness and weight of God against the sentimental deity of a comfortable age — wrath as love, and why the heavier God alone saves. (146) |

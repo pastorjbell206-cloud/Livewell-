@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 15
 excerpt: "Hell is the doctrine that empties pews and ends conversations — the one even believers wish they could quietly drop. It deserves an honest hearing, not a flinch and not a sermon. Here are the main things Christians have actually believed, and why none of them is what you were probably told."
-meta_description: "Does hell exist, and how could a loving God allow it? A former atheist pastor names the three main historic Christian views fairly — eternal conscious, annihilation, hopeful universalism — with C.S. Lewis and Jerry Walls."
+meta_description: "Does hell exist, and how could a loving God allow it? A pastor names the three main historic Christian views fairly — eternal conscious, annihilation, hopeful universalism — with C.S. Lewis and Jerry Walls."
 seo_keywords: "does hell exist, how could a loving God send people to hell, what does the Bible say about hell, annihilationism vs eternal conscious torment, C.S. Lewis The Great Divorce, is hell real, Christian views of hell, Jerry Walls hell"
 ---
 

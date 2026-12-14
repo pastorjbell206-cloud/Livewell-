@@ -118,8 +118,8 @@ const BOOKS = [
   },
   {
     slug: "born-again-from-atheism",
-    title: "Born Again From Atheism",
-    subtitle: "How an Unbeliever Came to Faith, and What He Found There",
+ title: "",
+ subtitle: "",
     env: "STRIPE_PRICE_BORN_AGAIN_FROM_ATHEISM",
   },
   {

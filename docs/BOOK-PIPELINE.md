@@ -107,7 +107,7 @@ site has the most articles here and almost no books.
 
 - **Honest Doubt** — *The Questions the Church Avoids, Answered Without Flinching.*
   For the skeptic, the first audience.
-- **From Atheism** — *The Intellectual Road Back, Written by Someone Who Walked It.*
+*
   The argument, not the autobiography. The case, made for the reader who is where
   the author once was.
 - **Is the Bible Reliable** — *complements the existing title with the lay-reader

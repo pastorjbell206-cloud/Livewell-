@@ -86,7 +86,7 @@ What an argued answer needs: section headings (so a reader can see the objection
 
 Each now opens with a short answer (one paragraph: still the page description, the search line and the ask box's opening), then a short list of its parts, then the parts: the objection at full strength, the argument laid out with numbered premises and the conclusion set apart, the evidence, the strongest reply and an answer, and what the argument does not prove. Each ends with "Sources and further reading". Every claim is in `docs/work/elite/apol-ledger.md` with how it was checked. Slugs, questions, addresses, essay links and book links are unchanged. No doctrine the old answers taught was changed; the second-order questions they touched (inerrancy wording, how God governs evil) are left open as before.
 
-James's biography (came to faith from atheism) is used in one of the three only, the God answer, where it does work: the short answer and the last paragraph. The other two have no reference to it.
+ The other two have no reference to it.
 
 ### Does God actually exist?
 
@@ -267,7 +267,7 @@ Sources: Pascal, *Pensées* (1670); Clifford, "The Ethics of Belief" (1877); Jam
 
 How the /faq pages are built: each page file (`client/src/pages/faq/*.tsx`) holds its eight questions and answers as plain strings, rendered by `components/FaqPage.tsx` as an open-and-close list (plain text, no links inside answers), with one "Go deeper" link and three related links; the same strings feed the page's FAQPage structured data. Nothing else (prerender, search index) reads them.
 
-What changed: the eight questions are kept word for word, and so are the address, the SEOMeta title, description and keywords, and the three structured-data blocks (the FAQPage block now carries the new answer text, as it did the old). Each answer now argues or points: the arguments for God are given as the God answer gives them, with the premise that carries the weight in each and where an honest person can get off; the arguments against are given at full strength with a one-line reply each; suffering states the logical and evidential forms with Plantinga and Rowe; science drops the unchecked "51% of scientists" (Pew 2009) line and the founders list, and keeps only names in the science answer's ledger (Draper, White, Lemaître, Polkinghorne, Collins); "not sure" drops the unverified Tillich claim and corrects Psalm 13:1 to the ESV's "O LORD". Each answer names the Honest Answer that argues it in full. The "Go deeper" link went to /answers with "Read the full article"; it now goes to /answers/does-god-actually-exist ("Read the argued answer"). The standfirst "answered by a pastor who spent years asking it himself -- from the other side" became "answered by a pastor who came to faith from atheism" (his confirmed fact, no invented detail). Words in the answers: 2,120 before, 1,983 after. No "--" left.
+What changed: the eight questions are kept word for word, and so are the address, the SEOMeta title, description and keywords, and the three structured-data blocks (the FAQPage block now carries the new answer text, as it did the old). Each answer now argues or points: the arguments for God are given as the God answer gives them, with the premise that carries the weight in each and where an honest person can get off; the arguments against are given at full strength with a one-line reply each; suffering states the logical and evidential forms with Plantinga and Rowe; science drops the unchecked "51% of scientists" (Pew 2009) line and the founders list, and keeps only names in the science answer's ledger (Draper, White, Lemaître, Polkinghorne, Collins); "not sure" drops the unverified Tillich claim and corrects Psalm 13:1 to the ESV's "O LORD". Each answer names the Honest Answer that argues it in full. The "Go deeper" link went to /answers with "Read the full article"; it now goes to /answers/does-god-actually-exist ("Read the argued answer"). The standfirst "answered by a pastor who spent years asking it himself -- from the other side" became "answered by a pastor" (his confirmed fact, no invented detail). Words in the answers: 2,120 before, 1,983 after. No "--" left.
 
 ### What I ran, and what passed
 
@@ -288,7 +288,7 @@ What changed: the eight questions are kept word for word, and so are the address
 ### Waits for James
 
 1. Natural evil: the page sets out three readings of Romans 8:20 (young earth, old earth, a fallen created power) and chooses none, by your rule. If you want it to say where you land, tell us.
-2. Neither answer uses your biography. If you want one sentence of your own on either (you came to faith from atheism), say where.
+2. Neither answer uses your biography.
 
 ### Next in the ranking
 
@@ -400,7 +400,7 @@ The first run of this section was cut off by a machine restart before its commit
 ### Waits for James
 
 1. The wishful-thinking answer uses "I was raised without a father" once, as a fact, with no feeling or memory attached. Keep it only if you want it there.
-2. Three old first-person sentences were cut because they describe memories or feelings we cannot confirm: "For most of my life I was an atheist ... obscene" (the only-way answer), "I did not lose that argument to a better argument..." (miracles), and the old third paragraph of the wishful-thinking answer ("For years I told myself..."). If any of them is true as written, they can go back.
+2... obscene" (the only-way answer), "I did not lose that argument to a better argument..." (miracles), and the old third paragraph of the wishful-thinking answer ("For years I told myself..."). If any of them is true as written, they can go back.
 
 ### Next in the ranking
 
@@ -408,7 +408,7 @@ Section 6, item 9: the remaining apologetic answers, in this order: "Can you be 
 
 ## 8. The sixth run (2026-11-19): good without God, faith and reason, the conquest
 
-The next three in the ranking (section 7, "Next in the ranking"), rebuilt by the approved pattern. Slugs, questions, addresses, essay and book links are unchanged; every claim is in `apol-ledger.md` under "Sixth run". Each answer uses at most one confirmed fact about James and nothing added to it ("I came to faith from atheism" in the first, "I have five sons" in the third, none in the second). Old recollections that cannot be confirmed were cut and are listed in the ledger.
+The next three in the ranking (section 7, "Next in the ranking"), rebuilt by the approved pattern. Slugs, questions, addresses, essay and book links are unchanged; every claim is in `apol-ledger.md` under "Sixth run". Old recollections that cannot be confirmed were cut and are listed in the ledger.
 
 ### Can you be good without God?
 
@@ -461,7 +461,7 @@ Merged the latest `claude/todo-implementation-hhp4bm` first (already up to date)
 
 ### Waits for James (sixth run)
 
-1. "I came to faith from atheism" (good without God) and "I have five sons" (the conquest) are each used once, as facts, with nothing added. Keep or cut as you like.
+1. Keep or cut as you like.
 2. Cut because they describe memories or habits we can't confirm: "I could not keep my footing there ... on a floor I swore was not under me" (good without God); "for years I accused believers of the exact posture I was standing in" (faith); "For years this was my strongest reason to reject the Bible, read aloud to win a room" and "three of my certainties turned out softer than I had sworn" (the conquest). If any is true as written, it can go back.
 3. The conquest answer now sets out four readings without choosing between them. The old answer leaned on two (ancient war rhetoric and judgment). If you want your own view stated, say which, and it can be named as yours with the tradition it comes from.
 
@@ -489,7 +489,7 @@ Sources: Douglass 1845; Stringfellow in *Cotton Is King* 1860; Gregory of Nyssa 
 
 The argument in three sentences. Four things are granted with dates and names: abuse and its cover-up (the 2010 legal effort against Benedict XVI, and the 2022 Guidepost report on the Southern Baptist Executive Committee), violence in God's name (Harris after September 11; Mystic, 1637), faith as "blind trust" where believers hold it, and Dennett's point that religion can be studied. Their claims are separated (harm, evidence, God), and Dawkins's improbability argument is laid out in the site's own summary with its weight on the second premise. Its weakness is shown through unbelieving and non-Christian critics, Nagel (an atheist), Ruse (a nonbeliever) and Eagleton, all paraphrased; the harm argument is met as the genetic fallacy with the fair atheist reply about the godless states granted; and both sides are judged by Matthew 7:20.
 
-Before: "I owned the books. I read Dawkins and Hitchens and Harris and Dennett the way a soldier reads dispatches..." (cut: a recollection). After: "I came to faith from atheism, so I owe their side the fairest hearing I can give, and on these four counts the fair verdict is that they were right."
+Before: "I owned the books. I read Dawkins and Hitchens and Harris and Dennett the way a soldier reads dispatches..." (cut: a recollection). After: "I owe their side the fairest hearing I can give, and on these four counts the fair verdict is that they were right."
 
 Words: 350 before; 1,786 after.
 
@@ -528,7 +528,7 @@ Merged the latest `claude/todo-implementation-hhp4bm` first (already up to date)
 
 ### Waits for James (seventh run)
 
-1. "I'm a Baptist pastor" (slavery), "I came to faith from atheism" (New Atheists) and "I was an atheist" (meaning, the old answer's own words) are each used once, as facts, with nothing added.
+1.
 2. Cut because they describe memories or feelings we can't confirm: "I used to play this as a trump card" and "I wanted a God who would have said the four words" (slavery); "I owned the books ... followed all four Horsemen off a cliff" and "They were right about the church I was leaving ... I cheered" (New Atheists); "I built real meaning out of love and craft and loyalty", "I made my own for years ... on a night when I was the thing that had broken" (meaning). If any is true as written, it can go back.
 3. The slavery answer sets the "hardness of heart" reading beside Avalos's objection to it and doesn't settle between them.
 
@@ -544,7 +544,7 @@ The last two in the ranking, rebuilt by the approved pattern. Slugs, questions, 
 
 The argument in three sentences. It states what Muslims confess in their own terms, quoting the Qur'an only from Saheeh International (tawhid and shirk, 4:48 and 112; Jesus as Messiah, born of the virgin, a word from God, not God's son, 3:45, 3:47, 4:171; not crucified, 4:157-158, with Lawson on the range of Muslim readings; the earlier books and the tahrif question, with Ibn Hazm and the interpretive view both named), then what the faiths share (Nostra Aetate 3 quoted, A Common Word in 2007, Qur'an 29:46), and sets out the Christian views on whether both worship the same God (Volf against Shehadeh) without taking a side. It argues four disputes, each with the strongest Muslim reply: the Trinity (what Christians do not mean, then an argument from "God is love" marked as persuasive only within the confession, against "the Free of need"); the cross (a historical argument from 1 Corinthians 15, Tacitus, Paul's "stumbling block" and Crossan, against the reply that 4:157 predicts exactly that evidence); who Jesus is (Hurtado on the earliest worship, against Mark 10:18, Qur'an 5:72 and Ehrman); and grace (Islam's mercy and the hadith on deeds stated fairly, Ephesians 2:8-9, against 6:164). It ends by showing the four disputes are one, in the old answer's own closing words.
 
-Before: "When I was an atheist, lumping every religion together kept all of them at arm's length." (cut: a habit of James's that can't be confirmed). After: "The strongest Muslim reply doesn't dispute that people saw a crucifixion. The verse itself says the matter \"was made to resemble him to them\" (4:157)."
+" (cut: a habit of James's that can't be confirmed). After: "The strongest Muslim reply doesn't dispute that people saw a crucifixion. The verse itself says the matter \"was made to resemble him to them\" (4:157)."
 
 Words: 329 before; 2,188 after.
 
@@ -582,7 +582,7 @@ Merged the latest `claude/todo-implementation-hhp4bm` first (already up to date)
 
 ### Waits for James (eighth run)
 
-1. Cut because it describes a habit we can't confirm: "When I was an atheist, lumping every religion together kept all of them at arm's length" (Islam). If it is true as written, it can go back.
+1. If it is true as written, it can go back.
 2. The Islam answer takes no side on whether Christians and Muslims worship the same God. If James holds a view, it can be named as his.
 3. Both pages are long (about 2,000 words). The first-paint idea from earlier runs (prerender only the short answer above the fold) still stands, unbuilt.
 
@@ -624,7 +624,7 @@ Sources: Dillard 1974; Hick 1989 (the best book against); Craig 1989; Sanders 19
 
 The argument in three sentences. It states the skeptic's charge (prescientific myth, and non-literal readings a retreat), grants the first half with a Christian scholar's concession (Seely 1991 on the raqia, with Poythress's reply), and refutes the second from the history: Origen and Augustine read the days non-literally long before modern geology, and Basil read them plainly ("For me grass is grass"). It reads Genesis 1 against the Enuma Elish to show what kind of text it is, an argument with its neighbors' myths about God, the world and the human being, then sets out six Christian readings (calendar-day, day-age, framework, analogical days, cosmic temple, evolutionary creation), each with its strongest point and hard question and no side taken. It names what all confess and the creeds bind ("Maker of heaven and earth", nothing about duration), calls the days a third-order question, and names the historical Adam as a weightier related question, with the four views set out and left open.
 
-Before: "When I was an atheist the science was a real barrier, and learning that the church has held several faithful readings of this chapter mattered more to me than winning any single argument about it." (cut: a recollection and a feeling). After: "The church has held more than one faithful reading from the start. That doesn't settle which is right. It does mean no reading can be dismissed as a recent invention."
+" (cut: a recollection and a feeling). After: "The church has held more than one faithful reading from the start. That doesn't settle which is right. It does mean no reading can be dismissed as a recent invention."
 
 Words: 250 before; 2,150 after.
 

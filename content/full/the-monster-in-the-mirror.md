@@ -24,7 +24,7 @@ The philosopher Hans-Georg Gadamer argued that all understanding involves a "fus
 
 ## The Candidates in My Own Reading
 
-I have done this. I came to faith from atheism and brought with me a mode of argument, a confidence in the clarity of propositions, an impatience with ambiguity — all of which shaped how I read the text long after I stopped being an atheist. I have preached from those assumptions as if they were simply the Bible, and the gap between the assumptions and the text is wider than I would have admitted at the time. The log I needed to remove from my own eye was not the obvious one.
+I have done this. I have preached from those assumptions as if they were simply the Bible, and the gap between the assumptions and the text is wider than I would have admitted at the time. The log I needed to remove from my own eye was not the obvious one.
 
 There are candidates in every contemporary reading that can be named, not as accusations aimed at individuals but as descriptions of the water that everyone swimming in this cultural moment has absorbed.
 

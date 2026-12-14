@@ -228,7 +228,7 @@ Home, /study, /study/bible, /family, /family/tonight, /family/devotions, /family
 
 **Why it matters.** These are the lines search engines and AI assistants quote when asked who James Bell is. NOTES.md says the years (12 or 15) and the book count (21 or 25) are unresolved and must not be stated. I have not changed or judged the facts; only James can settle them.
 
-**The fix.** Either James confirms the numbers, or these places are reduced to the confirmed biography (a pastor, founder of the Pastors Connection Network, came to faith from atheism).
+**The fix.
 
 ### T12. Smaller search-engine housekeeping (low to medium, S each, STILL-OPEN-AFTER-PENDING)
 

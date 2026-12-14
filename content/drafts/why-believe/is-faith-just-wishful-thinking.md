@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 12
 excerpt: "For years I was certain that faith was a comfort weak people reached for because they could not bear the cold. I still think that is sometimes exactly what it is. Then I noticed the wish I had never once examined: my own."
-meta_description: "Is faith just wishful thinking? A former atheist pastor takes the crutch and projection objection at full strength, then shows why the God of the Bible is the last god a frightened person would invent."
+meta_description: "Is faith just wishful thinking? A pastor takes the crutch and projection objection at full strength, then shows why the God of the Bible is the last god a frightened person would invent."
 seo_keywords: "is faith just wishful thinking, is religion a crutch, Freud religion wish fulfillment, Feuerbach projection, is God a projection, is belief in God a psychological need, religion as a crutch"
 ---
 
@@ -33,7 +33,7 @@ But watch what the argument is quietly doing while you nod along, because it is 
 
 Feuerbach and Freud both explain how a belief might arise. They give you a mechanism, fear plus longing plus projection, that would produce belief in God whether or not God exists. And then they slide, without earning the step, from how the belief arose to whether the belief is true. That step has a name. Philosophers call it the genetic fallacy, and it is a fallacy for a reason that survives inspection: the origin of a belief is simply not evidence about its accuracy. A frightened man on a sinking ship who believes the shore is close because he desperately needs it to be close may be believing for a bad reason. The shore may also be close. His fear does not move the coastline. Explaining why someone believes a thing tells you exactly nothing about whether the thing is so.
 
-And here is where the tool turns in the hand of the one holding it. If a wish can produce a belief in God, a wish can produce the denial just as easily, and the same argument that dissolves faith dissolves the atheism that wielded it. Freud believed there was no God. By his own method, we are entitled to ask what he wanted. A man who spent his life arguing that the father is a fiction we invent, who had his own famously complicated account of what sons feel toward fathers, is not obviously a neutral instrument on the question of a heavenly Father. I am not saying his atheism was merely a wish. That would be the same cheap move, run in reverse, and it would prove nothing. That is the point. It proves nothing in either direction. You cannot psychoanalyze a proposition into being false. The couch is not a laboratory.
+And here is where the tool turns in the hand of the one holding it. If a wish can produce a belief in God, a wish can produce the denial just as easily, and the same argument that dissolves faith dissolves the atheism that wielded it. Freud believed there was no God. By his own method, we are entitled to ask what he wanted. A man who spent his life arguing that the father is a fiction we invent, who had his own famously complicated account of what sons feel toward fathers, is not obviously a neutral instrument on the question of a heavenly Father.  That would be the same cheap move, run in reverse, and it would prove nothing. That is the point. It proves nothing in either direction. You cannot psychoanalyze a proposition into being false. The couch is not a laboratory.
 
 ## The wish nobody audits
 

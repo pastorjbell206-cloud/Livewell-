@@ -2489,7 +2489,7 @@ export default function DeepBibleCompanion() {
       {/* Tool-to-book bridge (QW-17): invitation register, never pressure. */}
       <section style={{ background: "var(--bone-warm)", padding: "56px 24px" }}>
         <div style={{ maxWidth: "680px", margin: "0 auto", textAlign: "center" }}>
-          <p style={{ fontFamily: "var(--U)", fontSize: "11px", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--mustard-text)", marginBottom: "16px" }}>GO DEEPER</p>
+          <p style={{ fontFamily: "var(--U)", fontSize: "13px", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--mustard-text)", marginBottom: "16px" }}>GO DEEPER</p>
           <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.75, color: "var(--ink)", maxWidth: "56ch", margin: "0 auto 22px" }}>
             If this companion is your kind of study, go further in the Study Bible: every book and every chapter, with notes, and the Hebrew and Greek beneath the words.
           </p>

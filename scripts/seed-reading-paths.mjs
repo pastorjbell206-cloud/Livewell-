@@ -61,7 +61,7 @@ const PATHS = [
     slug: "skeptic-track",
     title: "The Skeptic's Track",
     description:
-      "Seven essays in argument order. Written for the version of me that was an atheist. No conversion bait. No bad apologetics.",
+      "Seven essays in argument order. Written. No conversion bait. No bad apologetics.",
     persona: "skeptic",
     icon: "?",
     articles: [

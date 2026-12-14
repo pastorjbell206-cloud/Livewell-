@@ -1,5 +1,5 @@
 /**
- * build-born-again-from-atheism-pdf.mjs — render the "Born Again From Atheism" manuscript
+ * build-born-again-from-atheism-pdf.mjs — render the "" manuscript
  * (content/books/born-again-from-atheism.md) into the gated ebook PDF served by /api/download.
  * Run:  node scripts/build-born-again-from-atheism-pdf.mjs
  */
@@ -10,13 +10,13 @@ import PDFDocument from "pdfkit";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "content/books/born-again-from-atheism.md");
-const OUT = path.join(ROOT, "api/_ebooks/born-again-from-atheism.pdf");
+const OUT = path.join(ROOT, "content/held-downloads/born-again-from-atheism.pdf");
 
 const INK = "#14110C";
 const MUTED = "#5A5448";
 const MUSTARD = "#9A7412";
-const TITLE = "Born Again From Atheism";
-const SUBTITLE = "How an Unbeliever Came to Faith, and What He Found There";
+const TITLE = "";
+const SUBTITLE = "";
 const AUTHOR = "James Bell";
 const EPIGRAPH = "The steady, unrelenting approach of Him whom I so earnestly desired not to meet.";
 const EPIGRAPH_BY = "C. S. Lewis, Surprised by Joy, 1955";
@@ -41,10 +41,16 @@ doc.pipe(fs.createWriteStream(OUT));
 
 doc.font("Times-Roman").fillColor(INK);
 doc.moveDown(5);
-doc.fontSize(30).text(TITLE, { align: "center" });
-doc.moveDown(0.7);
-doc.fontSize(13).font("Times-Italic").fillColor(MUTED).text(SUBTITLE, { align: "center" });
-doc.moveDown(3);
+if (TITLE) {
+  doc.fontSize(30).text(TITLE, { align: "center" });
+  doc.moveDown(0.7);
+}
+if (SUBTITLE) {
+  doc.fontSize(13).font("Times-Italic").fillColor(MUTED).text(SUBTITLE, { align: "center" });
+  doc.moveDown(3);
+} else {
+  doc.moveDown(2);
+}
 doc.font("Times-Roman").fillColor(INK).fontSize(14).text(AUTHOR, { align: "center" });
 doc.fontSize(9.5).fillColor(MUSTARD).text("LIVEWELL BY JAMES BELL", { align: "center", characterSpacing: 1.5 });
 

@@ -337,7 +337,7 @@ No sentence about James's life is added. Old first-person recollections that cou
 | 1 Timothy 2:5; Genesis 15:6; Romans 2:15 phrase; 1 Corinthians 15:17 "futile" | Repo ESV quotations (study guides, essays) | Verified, quoted |
 | 1 Peter 3:19, 4:6; Hebrews 9:27; Acts 17:28; Surah 4:157 | Cited by reference, not quoted | Checked against the passages' content |
 
-Cut from the old answer: "For most of my life I was an atheist, and of all the church's claims I found this one not merely improbable but obscene" ("most of my life" and the feeling are not confirmed); "I once thought pluralism was the humble position" (a recollection); "He loved the parable of the blind men and the elephant" (Hick's fondness for it not checked); "forty years a missionary in India" (corrected to the dates). Kept from the old answer in its own words: the grandmother's face, Peter "a fisherman on trial", "in a person you can only receive, and in no philosophy or bloodline", "Everybody at the table is making an exclusive claim. What's left to ask is which one is true.", "Refuse him if you must, but refuse him for being too particular".
+Cut from the old answer: "For most of my life and of all the church's claims I found this one not merely improbable but obscene" ("most of my life" and the feeling are not confirmed); "I once thought pluralism was the humble position" (a recollection); "He loved the parable of the blind men and the elephant" (Hick's fondness for it not checked); "forty years a missionary in India" (corrected to the dates). Kept from the old answer in its own words: the grandmother's face, Peter "a fisherman on trial", "in a person you can only receive, and in no philosophy or bloodline", "Everybody at the table is making an exclusive claim. What's left to ask is which one is true.", "Refuse him if you must, but refuse him for being too particular".
 
 ## Are miracles believable?
 
@@ -398,7 +398,7 @@ Searches this answer: 4 (PhilPapers 2020; Adams; Darwin twice). Primary texts: D
 
 | Claim | How verified | Result |
 |---|---|---|
-| James came to faith from atheism ("I came to faith from atheism, so I'm not describing strangers.") | Confirmed biography | Used once, nothing added |
+") | Confirmed biography | Used once, nothing added |
 | Gervais et al., 2017: more than three thousand people, thirteen countries, a man who tortured animals and killed five homeless people, about twice as likely to be linked with atheism; even atheists did it | Essay ledger (can-you-be-good-without-god, final and restoration passes) | Verified |
 | Romans 2:15 (part), Romans 2:1, James 1:17, Mark 10:18, Mark 10:21 (part), "Good Teacher" (Mark 10:17) | Essay ledger (ESV, confirmed by search) | Verified, quoted |
 | Darwin, *The Descent of Man* (1871): "any animal whatever, endowed with well-marked social instincts, would inevitably acquire a moral sense or conscience, as soon as its intellectual powers had become as well developed, or nearly as well developed, as in man." | Primary text (1st edition), word for word; footnote marker [105] omitted. Search confirmed the chapter (IV in later editions) | Verified, quoted |
@@ -512,7 +512,7 @@ Searches this answer: 9 (Eagleton's review, three; Nagel's review; Ruse; Harris 
 
 | Claim | How verified | Result |
 |---|---|---|
-| "I came to faith from atheism" | Confirmed biography | Used once, nothing added |
+
 | Harris, *The End of Faith* (2004), begun right after September 11, 2001 | Search (Wikipedia; Campus Progress and Truthdig interviews) | Verified |
 | Dawkins, *The God Delusion* (2006); Dennett, *Breaking the Spell: Religion as a Natural Phenomenon* (Viking, 2006); Hitchens, *God Is Not Great: How Religion Poisons Everything* (2007) | Search (Wikipedia, NCSE review, Christianity Today, Trinity College newsletter) | Verified |
 | April 2010: Dawkins and Hitchens backed an effort, with Geoffrey Robertson, to seek legal action against Pope Benedict XVI over the handling of abusive priests | Search (Times reports via kottke, UPI, Humanists International, Catholic News Agency, Foreign Policy; Dawkins disputed the "arrest" headline but backed Hitchens's idea) | Verified |
@@ -533,7 +533,7 @@ Searches this answer: 9 (Camus, twice; Sartre; Wolf; Nagel; Russell; Ecclesiaste
 
 | Claim | How verified | Result |
 |---|---|---|
-| "I was an atheist" | The old answer's own words; confirmed biography (came to faith from atheism) | Kept, nothing added |
+
 | Camus, *The Myth of Sisyphus* (1942; Justin O'Brien's English, 1955): opens on whether life is worth living; ends "One must imagine Sisyphus happy." | Search (two: Wikipedia, UBC course reader, a quotation page checked against a 1955 copy; publisher summaries for the opening question) | Closing line verified, quoted; the opening question paraphrased (the exact O'Brien sentence was not seen); "defiance" as his answer is Nagel's description, paraphrased |
 | Sartre, lecture of October 29, 1945, Club Maintenant, Paris, published as *Existentialism Is a Humanism* (Macomber's English, Yale, 2007): existence precedes essence; "condemned to be free" | Search (Aeon essay quoting the passage; Wikipedia; Yale edition) | Verified; formula paraphrased, three-word phrase quoted |
 | Nagel, "The Absurd," *Journal of Philosophy* 68:20 (1971), 716-727: absurdity from stepping back; if nothing matters from there, that doesn't matter either; Camus's response "romantic and slightly self-pitying"; "we can approach our absurd lives with irony instead of heroism or despair" (p. 727) | Search (Pomona syllabus, Kentucky course PDF of the JSTOR text, reviews quoting it) | Verified, quoted |
@@ -573,7 +573,7 @@ Searches this answer: 12 (Saheeh International 4:157 wording; Abdel Haleem 4:157
 | Nicene Creed, "begotten, not made" | Repo: `client/public/creeds/documents/nicene-creed.json` | Verified, quoted |
 | Every chapter but one opens with the Bismillah | Standard (surah 9 has none; 9:1 in the same text opens otherwise) | Verified |
 
-No fact about James is used. Cut from the old answer: "When I was an atheist, lumping every religion together kept all of them at arm's length" (a habit of his that cannot be confirmed). Kept in its own words: "I hold the Christian confession as confession ... how far apart they are." Changed for fairness: the old "One says a person climbs toward mercy" (Islam is now stated with its own teaching on mercy and the hadith on deeds).
+No fact about James is used. Kept in its own words: "I hold the Christian confession as confession ... how far apart they are." Changed for fairness: the old "One says a person climbs toward mercy" (Islam is now stated with its own teaching on mercy and the hadith on deeds).
 
 ### What makes us human in the age of AI?
 
@@ -672,7 +672,7 @@ Searches this answer: 10 (Whitcomb and Morris; Kline and Noordtzij; C. John Coll
 | Genesis 1:14-16 "lights"; Genesis 2:4 "in the day" | ESV, single words | Quoted as fragments |
 | Apostles' Creed "Maker of heaven and earth"; Nicene "and of all things visible and invisible" | Repo creeds | Quoted |
 
-No fact about James is used, and no position is taken on the age of the earth or evolution. Cut from the old answer: "When I was an atheist the science was a real barrier, and learning that the church has held several faithful readings of this chapter mattered more to me than winning any single argument about it." (a recollection and feeling of his that cannot be confirmed). Kept in its own words: the whole first paragraph's opening three sentences; "Genesis 1 answers who and why, and it may simply not be pitched at the modern question of how."; "Hold on tight to the Creator, and hold the mechanism loosely." The old answer's sentence on Collins and BioLogos is rewritten with the founding year checked.
+No fact about James is used, and no position is taken on the age of the earth or evolution." (a recollection and feeling of his that cannot be confirmed). Kept in its own words: the whole first paragraph's opening three sentences; "Genesis 1 answers who and why, and it may simply not be pitched at the modern question of how."; "Hold on tight to the Creator, and hold the mechanism loosely." The old answer's sentence on Collins and BioLogos is rewritten with the founding year checked.
 
 # Tenth run (2026-11-20): the pilot area "Can we trust the text of the New Testament?", and the library map
 
@@ -2305,7 +2305,6 @@ Comparative history: the page states the secular cases (the revolutionary tribun
 
 Cut or not used: William Cavanaugh's argument about the category of religious violence (no readable copy or reference entry reached; the page argues from the wars' own facts instead); any count of the dead in the wars of religion; the details of the Defenestration of Prague (the copy's sentence names no officials' offices).
 
-
 # Twentieth run (2026-11-20): an independent editor's read of the morality area, and the area "Other religions, and those who never heard"
 
 Method words as in the fourteenth to nineteenth runs. "GH" is a file read from a public GitHub repository, found with GitHub's code search (`gh search code`, which this run found returns results only for short queries) or GitHub's repository search, and fetched from raw.githubusercontent.com; GitHub is still the only source host this machine reaches. No WebSearch was run, so nothing below rests on a search summary. New second sources read this run, all public domain or openly published, all GH: "Gibbon" (Edward Gibbon, *The History of the Decline and Fall of the Roman Empire*, vols. 5 and 6, chapters 57, 58 and 60, GITenberg #735 and #736); "Ludlow" (James M. Ludlow, *The Age of the Crusades*, copyright 1896, GITenberg #72852); "Wilmot-Buxton" (E. M. Wilmot-Buxton, *The Story of the Crusades*, GITenberg #47780, used only to agree with Ludlow on July 1099); "Villehardouin" (*Memoirs or Chronicle of the Fourth Crusade and the Conquest of Constantinople*, trans. Frank T. Marzials, London: J. M. Dent, 1908, GITenberg #6032); "CE" (the *Catholic Encyclopedia*, 1907 to 1912, in `gustavo-depaula/ember`, `content/books/catholic-encyclopedia/en-US/<id>.md`: "Crusades" 04543c, "Inquisition" 08026a, "Huguenots" 07527b, "Saint Bartholomew's Day" 13333b, "The Thirty Years War" 14648b); "Lea Spain" (Henry Charles Lea, *A History of the Inquisition of Spain*, vols. 1 and 4, 1906 to 1907, GITenberg #43296 and #44209); "MacNutt" (Francis Augustus MacNutt, *Bartholomew de Las Casas; his life, apostolate, and writings*, Cleveland: Arthur H. Clark, 1909, GITenberg #23466, with the bull *Sublimis Deus* in its appendix II); "Clarkson" (Thomas Clarkson, *The History of the Rise, Progress, and Accomplishment of the Abolition of the African Slave-Trade*, the 1839 edition, GITenberg #10633); "DoD" (the Doctrine of Discovery Project, `adamdjbrett/doctrineofdiscovery.org`, `src/_posts/2018-07-23-dum-diversas.md`, `2018-07-23-the-bull-romanus-pontifex-nicholas-v.md` and `2018-07-23-inter-caetera.md`, the last with Sebastian Modrow and Melissa Smith's introduction and translation); "Lea Servetus" (Glenn J. Lea's essay on Michael Servetus, 2020, with a bibliography naming Bainton's *Hunted Heretic*, in `glennlea1525/glennjlea-jekyll-site`, `_servetus/`). Copies already in the scratch directory from the nineteenth run: Hume HE, NYT 2004, NYT 2022, TN 2008, the Baptist tradition study.
@@ -2833,7 +2832,6 @@ Care: Paul is named a Jew in the short answer and the evidence; the page says th
 | The five new questions and blurbs; the intro's added sentences | Rows bh to bl | Agrees with each page |
 | Words: Ancient biography (Guide, section 1; Plutarch; Suetonius); Q (Guide, section 4) | As named | Verified |
 
-
 # Twenty-third run (2026-11-20): an independent editor's read of the five newest authors pieces, and five more pieces in the area "The Old Testament: history, archaeology, violence and law"
 
 Method words as in the fourteenth to twenty-second runs. "GH" is a file read from a public GitHub repository, found with GitHub's code search (`gh search code`, paced) and fetched from raw.githubusercontent.com; GitHub is still the only source host this machine reaches. No WebSearch was run, so nothing below rests on a search summary. "Note", "Intro" and "Guide" are the Study Bible's notes, book introductions and guides in the repository, read this run for every chapter named. Every ancient text the brief named was fetched again this run from its GitHub copy (not read from an earlier run's scratch copy) into `/home/user/apol-scratch/r23/src/`:
@@ -3249,7 +3247,6 @@ Sources new to this piece, GH, each opened this run: "GM" (Friedrich Nietzsche, 
 
 Agreement: this library's pages on slavery and conquest and on the moral argument, and the Honest Answer "Can you be good without God?". Cut or not used: "a slave's death" of crucifixion and "a church with slaves and owners in it" (not opened); any claim about what no other culture taught; C. S. Lewis's *The Abolition of Man* (not opened); any philosopher's name for the reply that a belief's origin does not settle its truth (argued without a name).
 
-
 # Twenty-sixth run (2026-11-21): an independent editor's second read of the ten pending pieces; nine go live
 
 Method words as in the fourteenth to twenty-fifth runs. "GH" is a file fetched this run from raw.githubusercontent.com; GitHub is still the only source host this machine reaches. GitHub's code search (`gh search code`) answered short queries only, and was used to find a path, never as a source; no WebSearch was run. Every source below was fetched again in this run (the Stanford Encyclopedia entries, compared byte for byte with the earlier runs' copies, were identical), and every quotation of four words or more on the ten pages was then checked by script (`qc.py` in the scratch folder) against the files fetched this run, the BSB, the Study Bible's notes, the site's doctrine studies, topic pages and creeds, and the essay ledgers: 230 quotations, none untraced except three Scripture quotations that run across verses (checked by `bsbcheck.py`, 0 misses; the Psalms by hand) and two phrases put in an imagined speaker's mouth ("Equal in worth but different in role"; "just a product of its culture"). "Record and data" means the Markdown in `docs/work/elite/apol-pilot/` and the JSON in `client/public/questions/`; `diff-questions-record.mjs` reports 0 differences.
@@ -3272,7 +3269,6 @@ The care passage would follow it whole, as it stands now. Two things for James w
 
 Read as a gay Christian who holds the historic teaching, as one who holds the affirming reading, as the parent of a gay child, and as a conservative pastor; then as a logician and for register. Sources opened this run: the Stanford Encyclopedia's "Homosexuality" (GH, `tylermarcuscross/philosophers-gpt`, `entries/Homosexuality.txt`: Boswell's argument and the criticism of it, Justinian's Code of 529, the Dutch campaign of the 1730s, the coining of the word); the notes on Genesis 19, Leviticus 18, Romans 1 (chapter, verse and plain notes), 1 Corinthians 6, 1 Timothy 1 and Jude; the family study; the BSB (Leviticus 20:13, Jude 7, 1 Corinthians 6:9-11, 1 Timothy 1:10 read by eye, the rest by script). The care passage stands whole in the short answer and at the end, word for word as in the plain notes on Romans 1, 1 Corinthians 6, 1 Timothy 1 and Jude. Brownson, Hays, Gagnon and Hill were not opened and no readable copy was found; each is now given only as the note or the family study gives him, and says so, in the text and in the reading lists. The historical concession names Justinian's code of 529 and the Dutch executions of the 1730s as the church's record, from the encyclopedia; no modern law, court, party or policy is named.
 
-
 | Before | After | Why |
 |---|---|---|
 | From inside, the challenge is a reading of the Bible, and it deserves | From inside, the challenge is a reading of the Bible, often called the affirming reading, and it deserves | The reading is named once by the name its holders use (the site's page on sexuality and the body calls it "the affirming view"); read as a Christian who holds it. |
@@ -3292,7 +3288,6 @@ Read as a gay Christian who holds the historic teaching, as one who holds the af
 ### bx. Is Christianity bad for women? (live)
 
 Read as a complementarian scholar, an egalitarian scholar and a woman harmed in a church. Sources opened this run: Stanton, *The Woman's Bible* (GH, `GITenberg/The-Woman-s-Bible_9880`, the introduction); Tertullian, *On the Apparel of Women* 1.1 (GH, HCF); Aquinas, *Summa* I q.92 a.1, reply to objection 1 (GH, GITenberg #17611, `Summa-Theologica-Part-I--Prima-Pars-From-the-Complete-American-Edition_17611`); Pliny in Melmoth's translation (GH, `GITenberg/Letters-of-Pliny_2811`: "by putting two female slaves to the torture, who were said to officiate in their religious rites"); the notes on Ephesians 5, 1 Timothy 2, Romans 16, 1 Corinthians 11 and 14, and the plain note on 1 Peter 3 (the care lines, word for word); the family study and the study of church leadership (`client/public/bible/doctrines/leadership.json`). Hilarion's letter rests on the essay ledger's rows and was not opened again. The flagged sentence on which churches ordain women is replaced (row below).
-
 
 | Before | After | Why |
 |---|---|---|
@@ -3315,7 +3310,6 @@ Read as a historian of the early church, a Catholic moral theologian, a Protesta
 
 The three flagged statements. (1) The penalty history with Augustine and Aquinas on the unformed child: Wikipedia is no longer the footing. Augustine is quoted from his own works; Aquinas's delayed giving of the soul is quoted from the *Summa*; the figures of forty and ninety (or eighty) days and his "grave sin, though less than homicide" could not be confirmed in a primary text and are cut; Sixtus V (1588), Gregory XIV (1591) and Pius IX (1869) are stated only as far as the Latin sources read this run carry them. (2) The Church of England: confirmed and now quoted from the church's own representative. (3) The United Methodist Church: not confirmed outside copies of the same Wikipedia article and one third party's summary; cut, leaving the general sentence. The care passage stands whole in the short answer and at the end, word for word as in the plain note on Psalm 139. No law, court, party or policy is named; `validate-politics` passes.
 
-
 | Before | After | Why |
 |---|---|---|
 | The church's own teachers kept that line for centuries. Augustine accepted the difference between a formed and an unformed child, and Thomas Aquinas held that the soul arrives weeks after conception, as Wikipedia's article on the Catholic Church and abortion reports them. | The church's own teachers kept that line for centuries. Augustine wrote of "unformed abortions" and asked who wouldn't think that they "perish, like seeds that have never fructified" (*Enchiridion* 85). Thomas Aquinas held that the human soul "is created by God at the end of human generation" (*Summa Theologiae* I, question 118, article 2), and so not at conception. | Flagged source 1 (Augustine and Aquinas on the unformed child rested on a copy of a Wikipedia article). Both are now quoted from their own texts, opened this run: Augustine, *Enchiridion* 85 (HCF, `Augustine of Hippo/The Enchiridion.html`), and Aquinas, *Summa* I q.118 a.2, reply to objection 2 (GITenberg #17611, fetched again). Wikipedia is no longer named. |
@@ -3334,7 +3328,6 @@ The three flagged statements. (1) The penalty history with Augustine and Aquinas
 
 Read as a defender, as a critic from the left and as a critic from the right. Sources opened this run: the Westminster Confession 23.3 in its original wording (GH, `NonlinearFruit/Creeds.json`); Tertullian, *To Scapula* 2, and Lactantius, *Divine Institutes* 5 (GH, HCF); the two works that quote Wolfe (`reformed-witness/confessions-of-grace`, which gives the definition with "p. 9", and `jmoglesby/christian-federalism`, chapter 4, which gives the same sentence and reports his argument with further quotations of his words); the site's topic page and its essays on empire, on the founding and "The Other Captivity"; the BSB (Psalm 2:10-11 by hand). Wolfe's book itself was not reached; the page says his definition is known through others' quotation, and he is not quoted. The other history rests on the live pages' rows ("at", "aw") and was not opened again.
 
-
 | Before | After | Why |
 |---|---|---|
 | Christian nationalism is something else: the claim that a nation belongs to Christians as a nation, and that its laws and its rulers should secure that. | Christian nationalism is something else: the claim that a nation should be Christian as a nation, in its laws, its customs and its rulers' duties. | Read as a defender: "belongs to Christians" is a critic's phrase. The definition now follows the defender's own, as two works that quote it give it (below). |
@@ -3351,7 +3344,6 @@ Read as a defender, as a critic from the left and as a critic from the right. So
 
 Read as a Nietzsche scholar and a moral relativist. Sources opened this run: Nietzsche, *The Genealogy of Morals*, Samuel's translation (GH, `GITenberg/The-Genealogy-of-Morals-The-Complete-Works-Volume-Thirteen-edited-by-Dr-Oscar-Levy_52319`, identical to the twenty-fifth run's copy; preface 3 and 6, first essay 8 and 10); the Stanford Encyclopedia's "Moral Relativism"; Julian's letter 22 in Wright's translation (GH, `mchadwick25-droid/CIC-Project`; the copy heads it "[362, on his way to Antioch in June?]"); Aristotle, *Politics* 1 and 7 in Jowett.
 
-
 | Before | After | Why |
 |---|---|---|
 | Rules about dress, class and race have been preached as gospel. Missionaries carried the manners of Europe along with the faith, and sometimes couldn't tell the two apart. | Rules about dress, class and race have been preached as gospel. | The sentence about missionaries was a historical claim with no source opened; the library's page on missions is not yet written. |
@@ -3365,7 +3357,6 @@ Read as a Nietzsche scholar and a moral relativist. Sources opened this run: Nie
 
 Read as a young-earth creationist, an evolutionary creationist, an atheist physicist or neuroscientist, and a philosopher of mind. Sources opened this run: OpenStax, *Astronomy 2e*, modules m59820 and m59872, and *Biology 2e*, module m66594 (GH, `openstax/osbooks-astronomy`, `openstax/osbooks-biology-bundle`); White (GH, GITenberg #505); *City of God* 18.40 (GH, `jennica/jennica.github.io`); the Westminster Confession 3.1 and 9.1; the Stanford Encyclopedia's entries on religion and science, sin in Christian thought, creationism, the neuroscience of consciousness, consciousness, physicalism, dualism, Thomas Aquinas, the afterlife, epiphenomenalism, skepticism about moral responsibility, free will, causal determinism and compatibilism; the notes named on each page. Every quotation matched. "No side" was tested sentence by sentence on the age of the earth and on Adam: two sentences spoke as if one reading had already lost, and both are changed (rows below). The free-will page ("bu") was read whole and nothing was changed. The near-death page keeps Find Help in its first paragraph and its last, the note on John 11 whole, death as "the last enemy", and no description of the peace some reports include.
 
-
 | Before | After | Why |
 |---|---|---|
 | The fathers who doubted that the days were ordinary days did not thereby hold an old earth; the question of deep time was not before them. | The fathers who doubted that the days were ordinary days didn't hold an old earth on that account; the question of deep time was not before them. | Register: "did not thereby hold" is not how James talks. |
@@ -3376,7 +3367,6 @@ Read as a young-earth creationist, an evolutionary creationist, an atheist physi
 | and the careful reference works conclude that the evidence is at an impasse: | and the reference work this page follows concludes that the evidence is close to an impasse: | Logic: one reference work was read (the Stanford Encyclopedia's entry on the afterlife), and its words are "we may be close to an impasse". |
 
 ### bn. The God of the Old Testament (live): Dawkins paraphrased
-
 
 | Before | After | Why |
 |---|---|---|

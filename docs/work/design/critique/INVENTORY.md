@@ -77,7 +77,7 @@ Screenshots: `home-phone.png`, `home-desktop.png`, `home-phone-first.png`, `home
 
 **First screen at 390 x 844, word for word** (visible text in reading order; ` | ` separates text runs):
 
-> LiveWell \| by James Bell \| Find Help \| James Bell \| About James \| Learning to follow Jesus — and live well — in post‑Christian America. \| What does it look like to follow Jesus when the culture around you no longer shares your assumptions? The early church knew. So did believers in every age who lived without power. This site is here to help you study the Bible in its context, learn the church's long history, and think through the hardest questions of our time with patience and depth. \| I'm James Bell, a pastor, Susanna's husband, and dad to five sons. I was raised without a father and came to faith as an adult, after years as an atheist, so I know the objections from the inside. I founded the Pastors Connection Network, and I write for anyone who wants a faith deep enough to handle real questions.
+> LiveWell \| by James Bell \| Find Help \| James Bell \| About James \| Learning to follow Jesus — and live well — in post‑Christian America. \| What does it look like to follow Jesus when the culture around you no longer shares your assumptions? The early church knew. So did believers in every age who lived without power. This site is here to help you study the Bible in its context, learn the church's long history, and think through the hardest questions of our time with patience and depth. \| I'm James Bell, a pastor, Susanna's husband, and dad to five sons. I was raised without a father. I founded the Pastors Connection Network, and I write for anyone who wants a faith deep enough to handle real questions.
 
 **Headings in order** (5 in the page area):
 

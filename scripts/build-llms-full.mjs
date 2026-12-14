@@ -51,6 +51,15 @@ function entryLine(title, url, summary) {
 // Each section: how to read its manifest and where each item lives.
 const SECTIONS = [
   {
+    heading: "Books",
+    intro: "Three books by James C. Bell, from LiveWell Press. None is on Amazon yet. Each page says coming soon.",
+    build() {
+      const src = fs.readFileSync(path.join(ROOT, "client/src/lib/bookShelf.ts"), "utf8");
+      const blocks = [...src.matchAll(/href: "(\/books\/[^"]+)"[\s\S]*?title: "([^"]+)"[\s\S]*?sub: "([^"]+)"[\s\S]*?blurb:\s*\n?\s*"([^"]+)"/g)];
+      return blocks.map((m) => entryLine(m[2], `${SITE}${m[1]}`, m[3]));
+    },
+  },
+  {
     heading: "Essays",
     intro: "The essays on the public shelf, in the order the site shelves them: the church after Christendom, faith and power, the long history of the faith, and reading the Bible in its world.",
     build() {

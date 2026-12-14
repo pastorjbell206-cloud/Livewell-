@@ -37,7 +37,7 @@ link to `needs/pastors.json`'s title; `PreviewHome.test.tsx` accepts
 ## 3. /skeptics
 
 **Changed.** The line under the title is James's own sentence from /about,
-word for word: "I was an atheist before I was a Christian." The old line
+word for word: "" The old line
 ("Weigh the case at your own pace. Push back anywhere.") stays under it. The
 main button reads "Start with the first question" (still /tools/test-the-case),
 and under it "Or take the 12-session path: Weigh the case for yourself"
@@ -117,13 +117,13 @@ WebSite SearchAction is `/search?q={search_term_string}`.
 |---|---|---|
 | / title | Study the Bible, Church History, Family Devotions \| LiveWell | LiveWell: Know What You Believe, and Why \| James Bell |
 | / description | Know what you believe, understand why, and learn to live it well: a free Study Bible with notes on every chapter, church history, family devotions, and… | Know what you believe and why: a free Study Bible with notes on every chapter, church history, family devotions, and honest answers to hard questions. |
-| /about | About James Bell | About James Bell: Pastor, Writer, Former Atheist \| LiveWell |
+| /about | About James Bell | About James Bell: Pastor, Writer, \| LiveWell |
 | /writing | Essays by James Bell | Essays by James Bell \| LiveWell |
 | /books | Books by James Bell | Books by James Bell \| LiveWell |
 | /books description (prerendered) | ...Each is a free ebook to download. | ...Each is an ebook to download, as a PDF and an EPUB. (as the page already said) |
 | /connect | Find James Bell: Substack, Facebook, Essays, and Contact | Find James Bell: Substack, Facebook and Contact \| LiveWell |
 | /contact | Contact James Bell | Contact James Bell \| LiveWell |
-| /skeptics | For Skeptics: Questions You Can Test \| LiveWell | Is Christianity True? A Former Atheist Makes the Case \| LiveWell (64 characters) |
+| /skeptics | For Skeptics: Questions You Can Test \| LiveWell | Is Christianity True? \| LiveWell (64 characters) |
 | /downloads title | Free Printable Bible Study Guides and PDFs | Printable Bible Study Guides and PDFs |
 | /downloads description | Every printable in one place, free: study guides, ... | Every printable in one place: study guides, ... |
 | /academy title | The LiveWell Academy: Learn the Bible from the Beginning | Free Bible Academy: Learn the Bible Step by Step \| LiveWell |

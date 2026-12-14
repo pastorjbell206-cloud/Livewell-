@@ -36,8 +36,6 @@ export default function Contact() {
               <a href={`mailto:${CONTACT_EMAIL}`} style={link}>
                 {CONTACT_EMAIL}
               </a>
-              <br />
-              Fenton, Michigan
             </p>
             <p style={p}>
               Asking James to speak or preach?{" "}

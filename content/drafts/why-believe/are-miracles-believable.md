@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 12
 excerpt: "For years I carried what I took to be a proof against miracles, borrowed from a dead Scottish philosopher, and I loved the clean feeling of the case being closed. It took me a long time to notice that my proof was a definition doing all the work."
-meta_description: "Can a rational person believe in miracles? A former atheist pastor takes David Hume's argument at full strength, concedes what it gets right, and shows where it quietly begs the question."
+meta_description: "Can a rational person believe in miracles? A pastor takes David Hume's argument at full strength, concedes what it gets right, and shows where it quietly begs the question."
 seo_keywords: "are miracles believable, do miracles happen, Hume argument against miracles, can a rational person believe in miracles, are miracles violations of natural law, David Hume of miracles"
 ---
 

@@ -57,7 +57,7 @@ const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "Honest Questions About Christianity: Essays for Skeptics and Seekers",
-  description: "Ten hard questions about God, the Bible, suffering, and the church, answered at length by a pastor who came to faith from atheism.",
+  description: "Ten hard questions about God, the Bible, suffering, and the church, answered at length by a pastor.",
   url: "https://www.livewellbyjamesbell.co/honest-questions",
   author: {
     "@type": "Person",
@@ -73,12 +73,11 @@ const webPageSchema = {
 export default function HonestQuestions() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-
   return (
     <Layout>
       <SEOMeta
         title="Honest Questions About Christianity: Essays for Skeptics and Seekers"
-        description="Ten hard questions about God, the Bible, suffering, and the church, answered at length by a pastor who came to faith from atheism."
+        description="Ten hard questions about God, the Bible, suffering, and the church, answered at length by a pastor."
         keywords="is God real, why does God allow suffering, is the Bible reliable, questions about Christianity, doubting faith, skeptic, does God exist, hard questions about faith"
         structuredData={[faqSchema, webPageSchema]}
       />
@@ -90,7 +89,7 @@ export default function HonestQuestions() {
           The Bible was written by people who argued with God. You are allowed to ask questions.
         </h1>
         <p style={{ fontFamily: "var(--U)", fontSize: "16px", color: "rgba(255,255,255,0.6)", marginTop: "32px", maxWidth: "560px", marginLeft: "auto", marginRight: "auto", lineHeight: 1.7 }}>
-          Written by a pastor who came to faith from atheism, and who carried questions like these before he believed a word of the gospel. The hardest objections to Christianity get engaged here without a cliche and without a bait-and-switch at the end.
+          Written by a pastor who who carried questions like these before he believed a word of the gospel. The hardest objections to Christianity get engaged here without a cliche and without a bait-and-switch at the end.
         </p>
       </section>
 
@@ -162,7 +161,7 @@ export default function HonestQuestions() {
       {/* Deep Bible CTA */}
       <section style={{ background: "var(--bone-warm)", padding: "80px 24px" }}>
         <div style={{ maxWidth: "720px", margin: "0 auto", textAlign: "center" }}>
-          <p style={{ fontFamily: "var(--U)", fontSize: "11px", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--mustard-text)", marginBottom: "24px" }}>GO DEEPER</p>
+          <p style={{ fontFamily: "var(--U)", fontSize: "13px", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--mustard-text)", marginBottom: "24px" }}>GO DEEPER</p>
           <h2 style={{ fontFamily: "var(--F)", fontSize: "clamp(24px,3vw,36px)", fontWeight: 400, color: "var(--ink)", marginBottom: "16px" }}>Study the text yourself</h2>
           <p style={{ fontFamily: "var(--U)", fontSize: "16px", color: "var(--ink-muted, #5A5448)", lineHeight: 1.7, marginBottom: "32px", maxWidth: "52ch", marginLeft: "auto", marginRight: "auto" }}>
             The Deep Bible Companion walks you through any passage with historical context, original language, and the scholarly debates most preachers skip. No pre-packaged answers.

@@ -88,7 +88,7 @@ export default function DoesGodExist() {
       <FaqPage
         path="/faq/does-god-exist"
         title="Does God exist?"
-        line="The most important question you can ask, answered by a pastor who came to faith from atheism."
+        line="The most important question you can ask, answered by a pastor."
         items={FAQ_ITEMS}
         more={{ title: "Read the argued answer", text: "Three arguments laid out step by step, the strongest reply to each, what they do not prove, and the sources.", href: "/answers/does-god-actually-exist", label: "Does God actually exist?" }}
         related={[{ label: "Can science and faith coexist?", href: "/faq/can-science-and-faith-coexist" }, { label: "Is the Bible historically accurate?", href: "/faq/is-the-bible-historically-accurate" }, { label: "What do Christians believe about hell?", href: "/faq/what-do-christians-believe-about-hell" }]}

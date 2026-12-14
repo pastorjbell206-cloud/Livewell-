@@ -47,7 +47,7 @@ Plain, everyday expository prose that carries real history, church history, name
 - Scripture is quoted verbatim from the ESV with the reference beside it; name another translation only when the choice is doing work.
 - No exclamation point except inside verbatim quoted Scripture.
 - The forbidden-language list in CLAUDE.md applies literally (watch "navigate" and "landscape", even inside a proper name: say "Pew's 2023-24 religion survey" rather than repeat a forbidden word).
-- Biography: see docs/work/NOTES.md. Confirmed only: came to faith as an adult from atheism, raised without a father, wife Susanna, five sons, a pastor (of a Baptist church), founder of the Pastors Connection Network. Use rarely, plainly, never as a credential, never with an invented scene. Never state his title, years in ministry, book count, or imply Southern Baptist membership.
+- Biography: see docs/work/NOTES.md. Confirmed only:, raised without a father, wife Susanna, five sons, a pastor (of a Baptist church), founder of the Pastors Connection Network. Use rarely, plainly, never as a credential, never with an invented scene. Never state his title, years in ministry, book count, or imply Southern Baptist membership.
 - Contested second-order questions: state each position as its defenders would, name it as a question faithful churches divide on, leave it open, never assert James's position; set needs_james true.
 - First-order matters are confessed plainly.
 - Criticize right and left with the same instrument and the same grief.

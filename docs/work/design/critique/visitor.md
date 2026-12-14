@@ -41,18 +41,18 @@ He never sees a page built for his question. The home page's title is "LiveWell 
 
 **First 3 seconds (phone, `home-phone-first.png`).** A cream bar with "LiveWell / BY JAMES BELL" and a mustard "Find Help." Under it, a black field, a small portrait (a 56 x 70px thumbnail, a placeholder in the capture), and a four-line serif H1: "Learning to follow Jesus — and live well — in post-Christian America." He sees his phrase. He also learns, before anything else, that the site is for people learning to follow Jesus. He does not count himself among them.
 
-**First 30 seconds.** He reads two paragraphs of muted text. The first assumes he is a believer: "What does it look like to follow Jesus when the culture around you no longer shares your assumptions? The early church knew." The second holds the sentence that could have held him: "I was raised without a father and came to faith as an adult, after years as an atheist, so I know the objections from the inside." On a 390px screen it sits at the bottom of the first screen, about 770px down, at the point a skimmer has already stopped reading. Screen 2 offers three doors: "Study the Bible," "Read the essays," "The books." Each assumes he already wants the thing it offers. "Start with these" gives two essays on Christian nationalism and one on how sincere people go wrong. Then a red, white and blue cover reading "WHEN GOD BLESS AMERICA ... THY KINGDOM COME."
+**First 30 seconds.** He reads two paragraphs of muted text. The first assumes he is a believer: "What does it look like to follow Jesus when the culture around you no longer shares your assumptions? The early church knew." The second holds the sentence that could have held him: "I was raised without a father." On a 390px screen it sits at the bottom of the first screen, about 770px down, at the point a skimmer has already stopped reading. Screen 2 offers three doors: "Study the Bible," "Read the essays," "The books." Each assumes he already wants the thing it offers. "Start with these" gives two essays on Christian nationalism and one on how sincere people go wrong. Then a red, white and blue cover reading "WHEN GOD BLESS AMERICA ... THY KINGDOM COME."
 
 **Critical. The front door speaks to the insider, and the skeptic's door is missing.**
 - **Where:** home hero copy, the three doors, and the header.
 - **What is wrong:**
   - The brand contract ranks the skeptic first ("the one Bell writes toward"), but every sentence above the fold is addressed to a Christian.
-  - The site has two instruments built for exactly this man. Test the Case ("You can walk away unconvinced at any point and I will not chase you") is not linked from the home page or the header. `/answers`, "Honest Answers to Hard Questions About Christianity ... from a pastor who was an atheist first," is linked only from the footer, under Essays.
+  - The site has two instruments built for exactly this man. Test the Case ("You can walk away unconvinced at any point and I will not chase you") is not linked from the home page or the header. `/answers`, "Honest Answers to Hard Questions About Christianity... from a pastor," is linked only from the footer, under Essays.
   - The atheist-to-faith fact is the platform's single strongest credential with this reader, and it is buried in paragraph two.
 - **Why it costs him:** in the first screen he decides whether he is the audience. The page tells him he is not, so he reads the rest as an outsider looking in on someone else's church.
 - **World-class version:**
   - Lead with the doubt, the way Keller's *The Reason for God* puts the doubter's objections before a single claim.
-  - Make the first screen name its readers. A deck or kicker should carry "I was an atheist for years. I know the objections from the inside." in the first 3 seconds, not the last.
+  - Make the first screen name its readers. I know the objections from the inside." in the first 3 seconds, not the last.
   - Give the skeptic a door with his own words on it: "Not sure you believe any of this? Start here." It opens Test the Case's first move, or Honest Answers.
   - Keep "Study the Bible" and "Read the essays" for the believer, but let them be the second door, not the only doors.
 
@@ -145,7 +145,7 @@ This is where the site earns him, if he gets here. The prose is the real thing. 
 
 ### 6. `/about` the trust page
 
-He goes to check who this is. `/about` is the best page on the site for him. "My story in my own words" says: "I was an atheist before I was a Christian ... If you do not believe any of this, I am not going to pretend your reasons are stupid." "The heart behind it" holds the definition the site never gives him on the home page. "How the writing works" ("It starts at the root / The writer is inside it / It ends on a verdict, not a recap") is a methodology statement, which is what a skeptic asks a serious writer for.
+He goes to check who this is. `/about` is the best page on the site for him... If you do not believe any of this, I am not going to pretend your reasons are stupid." "The heart behind it" holds the definition the site never gives him on the home page. "How the writing works" ("It starts at the root / The writer is inside it / It ends on a verdict, not a recap") is a methodology statement, which is what a skeptic asks a serious writer for.
 
 **Minor. The hero repeats the home page word for word, and the best lines sit two screens down.**
 - **Where:** `about-phone-first.png`.
@@ -270,7 +270,7 @@ He follows "learn the church's long history" from the home hero. The Apostolic A
 
 ## What to keep
 
-- **The atheist sentence on the home page,** "came to faith as an adult, after years as an atheist, so I know the objections from the inside." Move it up. Do not lose it.
+- **The atheist sentence on the home page,** "came to faith as an adult, so I know the objections from the inside." Move it up. Do not lose it.
 - **`/about`'s "My story in my own words," "The heart behind it" and "How the writing works,"** above all "If you do not believe any of this, I am not going to pretend your reasons are stupid" and "Nobody owes Christianity a hearing anymore." Those two sentences are the site's best answer to the question that brought him.
 - **Test the Case:** one move at a time, his own objection as a button, "What this move does not settle," "You can walk away unconvinced at any point and I will not chase you." Change one button label. Keep everything else.
 - **Which Lens Has You?:** question 1 and its answers on the first phone screen, "Pick the answer that is truer of you, not the one you approve of," and answers that stay in the tab.

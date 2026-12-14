@@ -30,7 +30,7 @@ ids).
 - 3 search descriptions had to be longer than the audit's text, because the
   validator wants 120 to 160 characters. They still carry no biography.
 - 1 not applied: the last sentence of the family-devotions answer on
-  indoctrination ("I came to faith from atheism, so I take this objection
+  indoctrination ("I take this objection
   seriously..."). The page's own note asks James to confirm, change or cut
   that sentence. It waits for him.
 - 2 not applied: both are in `client/src/pages/Help.tsx`, which is page code
@@ -48,7 +48,7 @@ ids).
   refer-to-counselor; the Freud paragraph on curious; the answer to a burned
   out pastor on work-burnout). Everywhere else the surrounding "we" does the
   work.
-- **"I came to faith from atheism, so I won't..."** stays on curious, doubt,
+- **"I won't..."** stays on curious, doubt,
   suffering, trust-the-bible, new-believer, grief, money, one answer on
   parenting ("so I won't tell you any door is closed"), and the
   family-devotions sentence that waits for James. Cut on fourteen others
@@ -122,7 +122,7 @@ the search fields, so it starts at 182.
    Before: "That is the objection at full strength, and much of it is right."
    After: "Much of that is right."
 7. doubt, search description.
-   Before: "Honest help from a pastor who came to faith from atheism: what doubt is, what it isn't, and what to do next."
+   Before: "Honest help from a pastor: what doubt is, what it isn't, and what to do next."
    After: "What doubt is, what it isn't, what Scripture says to people who doubt, and what to do next."
 8. new-believer, what's going on.
    Before: "some churches do press people at emotional moments; a page that denied it wouldn't deserve your trust."
@@ -183,7 +183,7 @@ sentence reworded).
   like no one else.
 - The family-devotions sentence above: confirm, change or cut.
 - Where the three facts about him should appear. This pass followed the
-  audit's list. The pages that still say "I came to faith from atheism", name
+  audit's list.
   his five sons, or speak as a pastor in the first person are listed above; he
   may want fewer.
 - The fatherless page keeps "I was raised without a father, and I have five

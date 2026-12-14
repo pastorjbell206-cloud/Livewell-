@@ -85,13 +85,12 @@ Five pairs, taken at even intervals through the chapter:
    After: She had been raised in the church, had memorized more Scripture than most adults twice her age, had sung every hymn and attended every youth retreat and believed, genuinely believed, until the semester she took Introduction to Religious Studies at a state university in the Midwest.
 2. Before: So she left the church — not that night, but eventually. Not because the evidence against Scripture was overwhelming. But because the silence in that room was.
    After: So she left the church, not that night, but eventually. Not because the evidence against Scripture was overwhelming, but because the silence in that room was.
-3. Before: I came to faith through the door of doubt — through questions that were taken seriously rather than deflected, through arguments that were made with care and patience rather than dismissed with proof texts; when someone finally sat down with my atheist questions and worked through them honestly, it changed everything.
-   After: I came to faith through the door of doubt, through questions that were taken seriously rather than deflected, through arguments that were made with care and patience rather than dismissed with proof texts; when someone finally sat down with my atheist questions and worked through them honestly, it changed everything.
+3.
+
 4. Before: Not in every detail — there are genuine questions that require genuine engagement — but as a general conclusion, it is false.
    After: Not in every detail (there are genuine questions that require genuine engagement), but as a general conclusion, it is false.
 5. Before: This book is for the person who needs permission to investigate — who has been told that questioning is faithless, who has been handed certainty that broke when life got hard and who wants to know whether there is something more durable.
    After: This book is for the person who needs permission to investigate, who has been told that questioning is faithless, who has been handed certainty that broke when life got hard and who wants to know whether there is something more durable.
-
 
 ## Chapter One: Three Questions We Confuse for One (`sec02.xhtml`)
 
@@ -114,7 +113,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: It is the most reliably transmitted document from the ancient world — not by a small margin, but by a margin that makes every other comparison look thin. That is the argument this book will make, and we will make it with evidence. Not with assertion, not with appeals to authority, but with the data that scholars across the ideological spectrum — believing and skeptical, Christian and secular — have produced by doing the actual work of manuscript study and archaeology and historical reconstruction.
    After: It is the most reliably transmitted document from the ancient world, not by a small margin, but by a margin that makes every other comparison look thin. That is the argument this book will make, and we will make it with evidence: not with assertion, not with appeals to authority, but with the data that scholars across the ideological spectrum (believing and skeptical, Christian and secular) have produced by doing the actual work of manuscript study and archaeology and historical reconstruction.
 
-
 ## Chapter Two: Scribes, Scrolls, and Centuries — The Manuscript Trail (`sec03.xhtml`)
 
 Words 1,607 to 1,607. Em-dashes in his prose 24 to 0 (14.9 to 0.0 per 1,000 words). Tells 36 to 12 (22.4 to 7.5 per 1,000). Mean sentence 25.5 words to 25.5; sentences of eight words or fewer 12.7% to 12.7%; of five or fewer 6.3% to 6.3%. 18 edits; paragraphs 16 to 16. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -135,7 +133,6 @@ Five pairs, taken at even intervals through the chapter:
    After: A thousand years of copying, across political upheaval, exile, persecution, and cultural transformation: how could the text not have changed substantially?
 5. Before: It is a story of a community that took its sacred text seriously enough to develop systematic methods for preserving it — and those methods worked.
    After: It is a story of a community that took its sacred text seriously enough to develop systematic methods for preserving it, and those methods worked.
-
 
 ## Chapter Three: The Canon Question — How We Got These Books and Not Others (`sec04.xhtml`)
 
@@ -158,7 +155,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: The Gospel of Peter contains a literally cosmic resurrection scene — a cross that walks out of the tomb and speaks — that reads nothing like any first-century source.
    After: The Gospel of Peter contains a literally cosmic resurrection scene (a cross that walks out of the tomb and speaks) that reads nothing like any first-century source.
 
-
 ## Chapter Four: The Dead Sea Scrolls and What They Proved (`sec05.xhtml`)
 
 Words 1,166 to 1,166. Em-dashes in his prose 23 to 0 (19.7 to 0.0 per 1,000 words). Tells 38 to 15 (32.6 to 12.9 per 1,000). Mean sentence 24.3 words to 24.3; sentences of eight words or fewer 25.5% to 25.5%; of five or fewer 14.9% to 14.9%. 13 edits; paragraphs 15 to 15. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -179,7 +175,6 @@ Five pairs, taken at even intervals through the chapter:
    After: Chapter 53 of Isaiah, the Suffering Servant passage that Christians understand as a prophecy of Christ's atoning death, is essentially identical in the Dead Sea Scrolls Isaiah and the Masoretic text.
 5. Before: The Dead Sea Scrolls contain some variations that align with the Septuagint — the Greek translation of the Old Testament — rather than with the Masoretic text, which suggests that multiple textual traditions of the Hebrew Bible were in circulation in the Second Temple period, and that the Masoretic tradition, though dominant, was not the only version.
    After: The Dead Sea Scrolls contain some variations that align with the Septuagint, the Greek translation of the Old Testament, rather than with the Masoretic text, which suggests that multiple textual traditions of the Hebrew Bible were in circulation in the Second Temple period, and that the Masoretic tradition, though dominant, was not the only version.
-
 
 ## Chapter Five: The New Testament Under Fire — Evidence, Eyewitnesses, and Early Dating (`sec06.xhtml`)
 
@@ -202,7 +197,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: What early dating means is that the New Testament documents were produced while eyewitnesses to the events they describe were still alive — and that is not a circumstance in which legendary embellishment flourishes.
    After: What early dating means is that the New Testament documents were produced while eyewitnesses to the events they describe were still alive, and that is not a circumstance in which legendary embellishment flourishes.
 
-
 ## Chapter Six: What the Archaeologist's Spade Found (`sec07.xhtml`)
 
 Words 1,491 to 1,491. Em-dashes in his prose 16 to 0 (10.7 to 0.0 per 1,000 words). Tells 37 to 21 (24.8 to 14.1 per 1,000). Mean sentence 23.1 words to 23.1; sentences of eight words or fewer 22.2% to 22.2%; of five or fewer 12.7% to 12.7%. 11 edits; paragraphs 18 to 18. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -223,7 +217,6 @@ Five pairs, taken at even intervals through the chapter:
    After: Luke refers to the rulers of Thessalonica as "politarchs" (Acts 17:6), a precise administrative title that appeared in no other ancient literary source known to scholars, who initially cited the word as evidence of Luke's inaccuracy, until archaeological excavations produced inscriptions from Thessalonica using exactly this title.
 5. Before: The Exodus narrative and the Egyptian evidence remain one of the more contested areas — the question of which pharaoh, what route, and what archaeological signature the Exodus should have left in the record has generated more scholarly heat than any single topic in biblical archaeology.
    After: The Exodus narrative and the Egyptian evidence remain one of the more contested areas: the question of which pharaoh, what route, and what archaeological signature the Exodus should have left in the record has generated more scholarly heat than any single topic in biblical archaeology.
-
 
 ## Chapter Seven: The Hard Sayings — Living with Difficulty (`sec08.xhtml`)
 
@@ -246,7 +239,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: A text that is easy is a text that asks nothing of you, and what we have is a text that asks everything — including the willingness to sit inside difficulty without resolving it prematurely.
    After: A text that is easy is a text that asks nothing of you, and what we have is a text that asks everything, including the willingness to sit inside difficulty without resolving it prematurely.
 
-
 ## Chapter Eight: Dating, Authorship, and the Documentary Hypothesis (`sec09.xhtml`)
 
 Words 996 to 996. Em-dashes in his prose 14 to 0 (14.1 to 0.0 per 1,000 words). Tells 26 to 12 (26.1 to 12.0 per 1,000). Mean sentence 26.9 words to 26.9; sentences of eight words or fewer 5.4% to 5.4%; of five or fewer 0.0% to 0.0%. 8 edits; paragraphs 12 to 12. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -267,7 +259,6 @@ Five pairs, taken at even intervals through the chapter:
    After: If you exclude supernatural prediction as a category, then you must explain the second half of Isaiah as composed after the events it appears to foretell, because it names Cyrus of Persia specifically.
 5. Before: The Pauline authorship questions — regarding 1 and 2 Timothy, Titus, Ephesians, Colossians, and 2 Thessalonians — involve genuine scholarly debate about vocabulary statistics, theological emphases, and historical setting.
    After: The Pauline authorship questions (regarding 1 and 2 Timothy, Titus, Ephesians, Colossians, and 2 Thessalonians) involve genuine scholarly debate about vocabulary statistics, theological emphases, and historical setting.
-
 
 ## Chapter Nine: What the Church Has Always Believed — A History of the Doctrine of Scripture (`sec10.xhtml`)
 
@@ -290,7 +281,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: if the text can be errant in historical detail, we need a principle for determining where it errs, and that principle, inevitably, becomes our own judgment — our contemporary knowledge, our current moral sensibilities, our cultural framework.
    After: if the text can be errant in historical detail, we need a principle for determining where it errs, and that principle, inevitably, becomes our own judgment: our contemporary knowledge, our current moral sensibilities, our cultural framework.
 
-
 ## Chapter Ten: When the Culture Says All Texts Are Suspect (`sec11.xhtml`)
 
 Words 884 to 884. Em-dashes in his prose 12 to 0 (13.6 to 0.0 per 1,000 words). Tells 25 to 14 (28.3 to 15.8 per 1,000). Mean sentence 20.3 words to 20.3; sentences of eight words or fewer 25.6% to 25.6%; of five or fewer 18.6% to 18.6%. 8 edits; paragraphs 12 to 12. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -311,7 +301,6 @@ Five pairs, taken at even intervals through the chapter:
    After: But the immanent frame is itself a construction, a particular way of seeing that became so habitual it stopped seeming like a choice.
 5. Before: A genuine historicism — one that follows the evidence wherever it leads rather than excluding categories of evidence on philosophical grounds — must be open to the possibility that unusual events occurred, and then ask what the evidence says about whether they did.
    After: A genuine historicism, one that follows the evidence wherever it leads rather than excluding categories of evidence on philosophical grounds, must be open to the possibility that unusual events occurred, and then ask what the evidence says about whether they did.
-
 
 ## Chapter Eleven: Reading the Bible Right — Genre, Hermeneutics, and Honest Interpretation (`sec12.xhtml`)
 
@@ -334,7 +323,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: Not entirely — there are genuine exegetical and theological questions on all sides.
    After: Not entirely; there are genuine exegetical and theological questions on all sides.
 
-
 ## Chapter Twelve: The Internal Testimony — What Scripture Claims About Itself (`sec13.xhtml`)
 
 Words 942 to 942. Em-dashes in his prose 13 to 0 (13.8 to 0.0 per 1,000 words). Tells 25 to 12 (26.5 to 12.7 per 1,000). Mean sentence 21.3 words to 22.3; sentences of eight words or fewer 15.9% to 9.5%; of five or fewer 9.1% to 2.4%. 10 edits; paragraphs 14 to 14. Paragraphs of fifteen words or fewer 2 to 2; runs of three fragments 0 to 0.
@@ -355,7 +343,6 @@ Five pairs, taken at even intervals through the chapter:
    After: If Jesus rose from the dead, if the resurrection testimony is early, multiple, and circumstantially specific in the way we have established, then his claims deserve a level of epistemic confidence different from the claims of anyone who has not demonstrated that kind of authority.
 5. Before: But now that we have established the credibility of the text by external means — manuscript evidence, early dating, archaeological confirmation — the internal testimony carries its full weight.
    After: But now that we have established the credibility of the text by external means (manuscript evidence, early dating, archaeological confirmation), the internal testimony carries its full weight.
-
 
 ## Chapter Thirteen: Why It Still Matters — Living from the Authority of Scripture (`sec14.xhtml`)
 
@@ -378,7 +365,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: But what the Bible also says — and what the lives of people who have built on it have demonstrated, across twenty centuries, in every culture and every language — is that this costly life is the only life that corresponds to the truth of what you are.
    After: But what the Bible also says (and what the lives of people who have built on it have demonstrated, across twenty centuries, in every culture and every language) is that this costly life is the only life that corresponds to the truth of what you are.
 
-
 ## Chapter Fourteen: Eyewitness Testimony and the Four Gospels (`sec15.xhtml`)
 
 Words 1,233 to 1,233. Em-dashes in his prose 15 to 0 (12.2 to 0.0 per 1,000 words). Tells 24 to 11 (19.5 to 8.9 per 1,000). Mean sentence 24.1 words to 24.1; sentences of eight words or fewer 12.8% to 12.8%; of five or fewer 2.1% to 2.1%. 11 edits; paragraphs 14 to 14. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -399,7 +385,6 @@ Five pairs, taken at even intervals through the chapter:
    After: It is the independent accounts, different in incidental detail but consistent in substance, that carry the marks of genuine independent witness.
 5. Before: They are, at their core, the testimony of people who were there — filtered through the theological and literary purposes of the evangelists, shaped by the communities in which they were produced, but grounded in the actual history of what Jesus did and said.
    After: They are, at their core, the testimony of people who were there, filtered through the theological and literary purposes of the evangelists, shaped by the communities in which they were produced, but grounded in the actual history of what Jesus did and said.
-
 
 ## Chapter Fifteen: Prophecy, Fulfillment, and the Coherence of Two Testaments (`sec16.xhtml`)
 
@@ -422,7 +407,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: The evidence — particularly the early dating of the Gospels, the multiple attestation of key events, and the specificity of details that would have been impossible to control — weighs, on balance, toward the former.
    After: The evidence (particularly the early dating of the Gospels, the multiple attestation of key events, and the specificity of details that would have been impossible to control) weighs, on balance, toward the former.
 
-
 ## Chapter Sixteen: The Resurrection — The Historical Core of Everything (`sec17.xhtml`)
 
 Words 1,188 to 1,188. Em-dashes in his prose 21 to 0 (17.7 to 0.0 per 1,000 words). Tells 34 to 13 (28.6 to 10.9 per 1,000). Mean sentence 23.3 words to 24.3; sentences of eight words or fewer 24.0% to 20.8%; of five or fewer 16.0% to 12.5%. 14 edits; paragraphs 13 to 13. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 1 to 0.
@@ -443,7 +427,6 @@ Five pairs, taken at even intervals through the chapter:
    After: why would you fabricate a claim and then die for it, not die in a moment of passion but live out years of suffering, imprisonment, and eventual execution rather than recant?
 5. Before: And the result was a movement that produced the most examined, most attacked, most defended document in the history of human civilization — a document that, two thousand years later, is still being read, still being trusted, still being lived by people on every continent in every language.
    After: And the result was a movement that produced the most examined, most attacked, most defended document in the history of human civilization, a document that, two thousand years later, is still being read, still being trusted, still being lived by people on every continent in every language.
-
 
 ## Chapter Seventeen: The Transmission of Meaning — Translation, Language, and Trust (`sec18.xhtml`)
 
@@ -466,7 +449,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: It is addressed to every human being in every culture, because it addresses the condition every human being shares — the condition of being a created being in need of a Creator, a broken person in need of restoration.
    After: It is addressed to every human being in every culture, because it addresses the condition every human being shares: the condition of being a created being in need of a Creator, a broken person in need of restoration.
 
-
 ## Chapter Eighteen: When Faith and Doubt Inhabit the Same Room (`sec19.xhtml`)
 
 Words 964 to 964. Em-dashes in his prose 9 to 0 (9.3 to 0.0 per 1,000 words). Tells 26 to 17 (27.0 to 17.6 per 1,000). Mean sentence 21.9 words to 21.9; sentences of eight words or fewer 28.6% to 28.6%; of five or fewer 9.5% to 9.5%. 8 edits; paragraphs 12 to 12. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -487,7 +469,6 @@ Five pairs, taken at even intervals through the chapter:
    After: She was wrong, or the community was wrong, to read the silence that followed as proof that the questions were unanswerable.
 5. Before: I hold this conclusion with confidence — not with a certainty that requires no faith, because there is no certainty in this domain that requires no faith, but with the confidence that comes from having followed the argument honestly, having engaged the strongest objections, having sat with the genuine difficulties, and having found that the ground holds.
    After: I hold this conclusion with confidence, not with a certainty that requires no faith, because there is no certainty in this domain that requires no faith, but with the confidence that comes from having followed the argument honestly, having engaged the strongest objections, having sat with the genuine difficulties, and having found that the ground holds.
-
 
 ## Chapter Nineteen: The Bible in the Life of the Church — Two Thousand Years of Evidence (`sec20.xhtml`)
 
@@ -510,7 +491,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: They are not the inevitable result of trusting the text — the history shows that the text can be misused as easily as used — but they are evidence that when the text is received as it asks to be received, as the living word of the God who is love, requiring a response of love toward God and neighbor, it produces something that the world, at its most honest, recognizes as genuinely good.
    After: They are not the inevitable result of trusting the text (the history shows that the text can be misused as easily as used), but they are evidence that when the text is received as it asks to be received, as the living word of the God who is love, requiring a response of love toward God and neighbor, it produces something that the world, at its most honest, recognizes as genuinely good.
 
-
 ## Chapter Twenty: What Remains After the Argument — A Word to the Persuaded and the Still-Uncertain (`sec21.xhtml`)
 
 Words 659 to 659. Em-dashes in his prose 5 to 0 (7.6 to 0.0 per 1,000 words). Tells 14 to 9 (21.2 to 13.7 per 1,000). Mean sentence 25.0 words to 25.0; sentences of eight words or fewer 30.8% to 30.8%; of five or fewer 19.2% to 19.2%. 4 edits; paragraphs 9 to 9. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 1 to 1.
@@ -529,7 +509,6 @@ Fact diff: **PASS**. Fixed blocks (title, subtitle, headings, pull quote, block 
    After: To the second person, the one who remains uncertain, I respect your uncertainty more than I respect cheap conviction.
 4. Before: I made the crossing a long time ago, and I have not regretted it for a single day — not because life has been easy, not because every question has been answered, not because the faith has cost me nothing, but because on the other side of the crossing I found that the text told the truth about the world and about myself; that the God it describes is the God who is; that the grace it offers is the grace that holds.
    After: I made the crossing a long time ago, and I have not regretted it for a single day, not because life has been easy, not because every question has been answered, not because the faith has cost me nothing, but because on the other side of the crossing I found that the text told the truth about the world and about myself; that the God it describes is the God who is; that the grace it offers is the grace that holds.
-
 
 ## Chapter Twenty-One: The Septuagint, the Apocrypha, and the Boundaries of the Canon (`sec22.xhtml`)
 
@@ -552,7 +531,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: The outcome — the common canon shared by virtually all Christian traditions — represents the settled conviction of an enormous, diverse, multi-century community that these books bear the marks of divine origin in a way that no other texts do.
    After: The outcome, the common canon shared by virtually all Christian traditions, represents the settled conviction of an enormous, diverse, multi-century community that these books bear the marks of divine origin in a way that no other texts do.
 
-
 ## Chapter Twenty-Two: The Bible and Science — Where the Conflict Is Real and Where It Isn't (`sec23.xhtml`)
 
 Words 885 to 885. Em-dashes in his prose 14 to 0 (15.8 to 0.0 per 1,000 words). Tells 23 to 9 (26.0 to 10.2 per 1,000). Mean sentence 21.8 words to 21.8; sentences of eight words or fewer 26.3% to 26.3%; of five or fewer 10.5% to 10.5%. 8 edits; paragraphs 12 to 12. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -573,7 +551,6 @@ Five pairs, taken at even intervals through the chapter:
    After: The existence of God, the creation of the universe from nothing, the special status of human beings as image-bearers, the reality of human moral responsibility, the historical life, death, and resurrection of Jesus Christ: none of these claims are contradicted by any finding of physics, chemistry, biology, or cosmology.
 5. Before: When we read it as the kind of document it is — a theological account of who God is, what God has done, and what human beings are — rather than imposing categories on it from outside, we find that its claims are coherent, substantial, and well-supported by the evidence from multiple domains.
    After: When we read it as the kind of document it is (a theological account of who God is, what God has done, and what human beings are) rather than imposing categories on it from outside, we find that its claims are coherent, substantial, and well-supported by the evidence from multiple domains.
-
 
 ## Chapter Twenty-Three: Objections Answered — The Most Persistent Challenges to Biblical Reliability (`sec24.xhtml`)
 
@@ -596,7 +573,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: The canon as a whole presents a God whose fundamental character is love — who pursues rebellious creation with extraordinary patience, who is "slow to anger and abounding in steadfast love," who sends his own Son to die for the people who reject him.
    After: The canon as a whole presents a God whose fundamental character is love, who pursues rebellious creation with extraordinary patience, who is "slow to anger and abounding in steadfast love," who sends his own Son to die for the people who reject him.
 
-
 ## Chapter Twenty-Four: Practicing the Trust — Scripture as Daily Bread (`sec25.xhtml`)
 
 Words 1,008 to 1,008. Em-dashes in his prose 19 to 0 (18.8 to 0.0 per 1,000 words). Tells 39 to 20 (38.7 to 19.8 per 1,000). Mean sentence 21.4 words to 21.4; sentences of eight words or fewer 27.7% to 27.7%; of five or fewer 19.1% to 19.1%. 11 edits; paragraphs 14 to 14. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 2 to 2.
@@ -618,7 +594,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: And discover — as people in every century, in every culture, in every language have discovered — that the ground holds.
    After: And discover, as people in every century, in every culture, in every language have discovered, that the ground holds.
 
-
 ## Chapter Twenty-Five: A Final Word — To the Skeptic Who Made It This Far (`sec26.xhtml`)
 
 Words 673 to 673. Em-dashes in his prose 5 to 0 (7.4 to 0.0 per 1,000 words). Tells 18 to 13 (26.7 to 19.3 per 1,000). Mean sentence 19.8 words to 19.8; sentences of eight words or fewer 38.2% to 38.2%; of five or fewer 29.4% to 29.4%. 4 edits; paragraphs 10 to 10. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 2 to 2.
@@ -637,7 +612,6 @@ Fact diff: **PASS**. Fixed blocks (title, subtitle, headings, pull quote, block 
    After: On the other side is a world that has its Maker present within it, a world in which you are not an accident but a creature made in the image of God, with dignity that nothing can take and purpose that nothing can erase, a world in which the worst things that have been done, by others to you and by you to others, have been addressed, at cost, by the one with the authority to address them.
 4. Before: The door to it is the acknowledgment that Jesus is who he claimed to be — Lord of the universe, risen from the dead, the word through whom all things were made and the bread by which they are sustained.
    After: The door to it is the acknowledgment that Jesus is who he claimed to be: Lord of the universe, risen from the dead, the word through whom all things were made and the bread by which they are sustained.
-
 
 ## Chapter Twenty-Six: The Bible's Self-Understanding Through History — From Desert to Diaspora (`sec27.xhtml`)
 
@@ -660,7 +634,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: The scrolls show that across the entire span from the Second Temple through the medieval period — more than a thousand years — the essential content of the text remained stable, not because the scribes were infallible but because the community had organized its whole institutional life around the faithful transmission of the words of God. The history of the text's transmission is, at its core, the story of communities for whom the exact words mattered — not as a fetish for letterism, not as a substitute for living faith, but because the words were the medium through which the living God addressed his people.
    After: The scrolls show that across the entire span from the Second Temple through the medieval period (more than a thousand years), the essential content of the text remained stable, not because the scribes were infallible but because the community had organized its whole institutional life around the faithful transmission of the words of God. The history of the text's transmission is, at its core, the story of communities for whom the exact words mattered, not as a fetish for letterism, not as a substitute for living faith, but because the words were the medium through which the living God addressed his people.
 
-
 ## Chapter Twenty-Seven: The Parable of the Coins — An Illustration of Textual Criticism (`sec28.xhtml`)
 
 Words 750 to 750. Em-dashes in his prose 6 to 0 (8.0 to 0.0 per 1,000 words). Tells 10 to 4 (13.3 to 5.3 per 1,000). Mean sentence 21.4 words to 21.4; sentences of eight words or fewer 14.3% to 14.3%; of five or fewer 8.6% to 8.6%. 5 edits; paragraphs 8 to 8. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -681,7 +654,6 @@ Five pairs, taken at even intervals through the chapter:
    After: When historians want to establish the exact image and legend on a Roman coin minted in a particular year, they do not need a perfect exemplar, a coin preserved with every detail sharp and clear.
 5. Before: The overwhelming agreement is the minting — the original from which all copies were made.
    After: The overwhelming agreement is the minting: the original from which all copies were made.
-
 
 ## Chapter Twenty-Eight: The Church Under Pressure — How Persecution Tested and Confirmed the Text (`sec29.xhtml`)
 
@@ -704,7 +676,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: It is the evidence of communities for whom the text was valuable enough to be carried in their bodies when it could not be carried in their hands — and who preserved it accurately because accuracy mattered.
    After: It is the evidence of communities for whom the text was valuable enough to be carried in their bodies when it could not be carried in their hands, and who preserved it accurately because accuracy mattered.
 
-
 ## Chapter Twenty-Nine: What Kind of Book Is This? — The Unity of Scripture (`sec30.xhtml`)
 
 Words 845 to 845. Em-dashes in his prose 16 to 0 (18.9 to 0.0 per 1,000 words). Tells 24 to 8 (28.4 to 9.5 per 1,000). Mean sentence 25.3 words to 25.3; sentences of eight words or fewer 24.2% to 24.2%; of five or fewer 6.1% to 6.1%. 12 edits; paragraphs 11 to 11. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -725,7 +696,6 @@ Five pairs, taken at even intervals through the chapter:
    After: The tabernacle in the wilderness, the mobile dwelling of God's presence among the people, finds its answer in the incarnation, which John 1:14 describes using the Greek word for "tabernacling":
 5. Before: But the scale of the coherence, and the way it runs through every level of the text — from individual word choices to broad narrative structures to typological patterns — is not easily explained by editorial activity alone.
    After: But the scale of the coherence, and the way it runs through every level of the text (from individual word choices to broad narrative structures to typological patterns) is not easily explained by editorial activity alone.
-
 
 ## Chapter Thirty: The Reader in the Story — Why This Matters for Your Life (`sec31.xhtml`)
 
@@ -748,7 +718,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: A story — the ongoing story of a God who made the world and will not give it up, who entered it in human flesh and changed everything, and who continues to call people into the story by speaking through the text that has survived every century's attempts to silence it.
    After: A story: the ongoing story of a God who made the world and will not give it up, who entered it in human flesh and changed everything, and who continues to call people into the story by speaking through the text that has survived every century's attempts to silence it.
 
-
 ## Chapter 31: What the Scrolls in the Desert Proved (`sec32.xhtml`)
 
 Words 776 to 776. Em-dashes in his prose 13 to 1 (16.8 to 1.3 per 1,000 words). Tells 23 to 12 (29.6 to 15.5 per 1,000). Mean sentence 21.5 words to 21.5; sentences of eight words or fewer 25.0% to 25.0%; of five or fewer 19.4% to 19.4%. 7 edits; paragraphs 8 to 8. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -769,7 +738,6 @@ Five pairs, taken at even intervals through the chapter:
    After: But the variants in Isaiah are minor (spelling, minor phrasing, occasional transpositions), nothing that affects doctrine, nothing that affects the storyline, nothing that changes the meaning of a single significant passage.
 5. Before: And what they show us is that the early Christian movement's reading of the Old Testament — the claim that Jesus fulfilled the messianic prophecies — was not an invented retrospective reading imposed centuries later.
    After: And what they show us is that the early Christian movement's reading of the Old Testament (the claim that Jesus fulfilled the messianic prophecies) was not an invented retrospective reading imposed centuries later.
-
 
 ## Chapter 32: When Luke Was Wrong — and Then He Wasn't (`sec33.xhtml`)
 
@@ -792,7 +760,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: Not that Luke was divinely inspired — that is a theological claim.
    After: Not that Luke was divinely inspired; that is a theological claim.
 
-
 ## Chapter 33: The Problem of Alleged Contradictions (`sec34.xhtml`)
 
 Words 836 to 836. Em-dashes in his prose 9 to 0 (10.8 to 0.0 per 1,000 words). Tells 22 to 14 (26.3 to 16.7 per 1,000). Mean sentence 20.3 words to 20.3; sentences of eight words or fewer 19.5% to 19.5%; of five or fewer 4.9% to 4.9%. 7 edits; paragraphs 10 to 10. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -813,7 +780,6 @@ Five pairs, taken at even intervals through the chapter:
    After: The inspired original (what scholars call the autograph) is what the doctrine of inerrancy describes; the transmission is what the discipline of textual criticism addresses.
 5. Before: Every ancient document of any complexity has difficult passages, and the difficulty of a passage does not mean the document is false — it means the reader has more work to do.
    After: Every ancient document of any complexity has difficult passages, and the difficulty of a passage does not mean the document is false; it means the reader has more work to do.
-
 
 ## Chapter 34: Why Scribes Changed the Text — and What They Changed (`sec35.xhtml`)
 
@@ -836,7 +802,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: The deity of Christ, the resurrection, the atonement, the commands of Jesus, the mission of the church — none of these depend on the longer ending of Mark, or the Pericope Adulterae, or the Comma Johanneum, the disputed Trinitarian formula in 1 John 5:7-8.
    After: The deity of Christ, the resurrection, the atonement, the commands of Jesus, the mission of the church: none of these depend on the longer ending of Mark, or the Pericope Adulterae, or the Comma Johanneum, the disputed Trinitarian formula in 1 John 5:7-8.
 
-
 ## Chapter 35: The Bible That Endured Everything (`sec36.xhtml`)
 
 Words 749 to 749. Em-dashes in his prose 10 to 0 (13.4 to 0.0 per 1,000 words). Tells 16 to 6 (21.4 to 8.0 per 1,000). Mean sentence 21.3 words to 21.3; sentences of eight words or fewer 28.6% to 28.6%; of five or fewer 20.0% to 20.0%. 7 edits; paragraphs 11 to 11. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -857,7 +822,6 @@ Five pairs, taken at even intervals through the chapter:
    After: When scholars today reconstruct the New Testament text, they work not just from Greek manuscripts but from the ancient translations: the Latin Vulgate, the Syriac Peshitta, the Coptic versions, the Armenian, the Gothic.
 5. Before: evidence of a kind that the book's content predicted — that the word of the Lord endures forever, that no weapon formed against it would succeed, that the gates of Hades would not prevail.
    After: evidence of a kind that the book's content predicted, that the word of the Lord endures forever, that no weapon formed against it would succeed, that the gates of Hades would not prevail.
-
 
 ## Chapter 36: What You Do with What You Now Know (`sec37.xhtml`)
 
@@ -880,7 +844,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: The obstacles — the manuscript myths, the archaeology dismissals, the conspiracy theories about canon — were real, and they deserved real answers.
    After: The obstacles (the manuscript myths, the archaeology dismissals, the conspiracy theories about canon) were real, and they deserved real answers.
 
-
 ## Chapter 37: Letters Written Under Pressure — Paul and the Corinthians (`sec38.xhtml`)
 
 Words 761 to 761. Em-dashes in his prose 10 to 0 (13.1 to 0.0 per 1,000 words). Tells 23 to 13 (30.2 to 17.1 per 1,000). Mean sentence 19.3 words to 19.3; sentences of eight words or fewer 23.7% to 23.7%; of five or fewer 13.2% to 13.2%. 6 edits; paragraphs 11 to 11. Paragraphs of fifteen words or fewer 1 to 1; runs of three fragments 0 to 0.
@@ -901,7 +864,6 @@ Five pairs, taken at even intervals through the chapter:
    After: The core claim of Christianity (death, burial, resurrection) is attested in a document written by a man who knew the eyewitnesses, within a generation of the events, in a culture where those events were recent enough that public refutation was possible.
 5. Before: Paul was writing under pressure — to a community that was fracturing, that was questioning his authority, that was in doctrinal confusion.
    After: Paul was writing under pressure, to a community that was fracturing, that was questioning his authority, that was in doctrinal confusion.
-
 
 ## Chapter 38: The Question Behind All the Questions (`sec39.xhtml`)
 
@@ -924,7 +886,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: It is a carefully transmitted, archaeologically confirmed, historically grounded collection of documents written by people who believed they were speaking for God — and who paid for that belief with their lives.
    After: It is a carefully transmitted, archaeologically confirmed, historically grounded collection of documents written by people who believed they were speaking for God, and who paid for that belief with their lives.
 
-
 ## Conclusion: After the Questions, Before the Answer (`sec40.xhtml`)
 
 Words 822 to 822. Em-dashes in his prose 11 to 0 (13.4 to 0.0 per 1,000 words). Tells 28 to 17 (34.1 to 20.7 per 1,000). Mean sentence 18.3 words to 18.3; sentences of eight words or fewer 44.4% to 44.4%; of five or fewer 17.8% to 17.8%. 9 edits; paragraphs 13 to 13. Paragraphs of fifteen words or fewer 1 to 1; runs of three fragments 0 to 0.
@@ -935,8 +896,8 @@ Fact diff: **PASS**. Fixed blocks (title, subtitle, headings, pull quote, block 
 
 Five pairs, taken at even intervals through the chapter:
 
-1. Before: The first time was at eighteen, when a Christian roommate sat with my atheist questions and did not flinch — when he answered them rather than deflecting them, when the case he made was stronger than I had assumed any case for Christianity could be.
-   After: The first time was at eighteen, when a Christian roommate sat with my atheist questions and did not flinch, when he answered them rather than deflecting them, when the case he made was stronger than I had assumed any case for Christianity could be.
+1.
+
 2. Before: Not in the cheap sense — life is hard, prayer is sometimes silent, faithfulness does not guarantee comfortable outcomes — but in the sense that the text's account of what human beings are, what they need, what restores them, what breaks them, and what holds them in the worst moments proved more accurate than any alternative account I encountered.
    After: Not in the cheap sense (life is hard, prayer is sometimes silent, faithfulness does not guarantee comfortable outcomes), but in the sense that the text's account of what human beings are, what they need, what restores them, what breaks them, and what holds them in the worst moments proved more accurate than any alternative account I encountered.
 3. Before: These things cannot be proven in the way that mathematical propositions can be proven or that chemical reactions can be observed; they belong to a different domain of human knowing — the domain in which the evidence supports a conclusion that only a willed response can fully appropriate.
@@ -945,7 +906,6 @@ Five pairs, taken at even intervals through the chapter:
    After: I have followed the argument, the evidence is stronger than I expected, the case is more compelling than the culture suggested, and now I am going to do what evidence alone cannot do for me: I am going to trust.
 5. Before: But whether, at the end of the argument, standing at the edge of what the evidence can establish, you are willing to say yes — I love you, I trust you, I will follow.
    After: But whether, at the end of the argument, standing at the edge of what the evidence can establish, you are willing to say yes: I love you, I trust you, I will follow.
-
 
 ## A PASTORAL NOTE ON BIBLICAL LITERACY IN THE CONGREGATION (`sec42.xhtml`)
 
@@ -963,7 +923,6 @@ Fact diff: **PASS**. Fixed blocks (title, subtitle, headings, pull quote, block 
    After: So invest in your congregation's theological education, not at the expense of the devotional life, because the two must go together, but theological education that enables people to engage their culture's questions with confidence rather than anxiety.
 3. Before: The congregation that has been preached through the whole Bible — all of it, the comfortable and the difficult, the clear and the complex — is the congregation that has some handle on what the text actually says, and it is harder to destabilize by critics who quote one verse without context, because it already knows the context.
    After: The congregation that has been preached through the whole Bible (all of it, the comfortable and the difficult, the clear and the complex) is the congregation that has some handle on what the text actually says, and it is harder to destabilize by critics who quote one verse without context, because it already knows the context.
-
 
 ## Appendix A: The Major Manuscript Families — A Primer for Careful Readers (`sec43.xhtml`)
 
@@ -986,7 +945,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: When your Bible's footnote says "some manuscripts do not include this verse" or "other ancient authorities read... — that is the apparatus of textual criticism making itself available to the ordinary reader, and the transparency is itself evidence of the tradition's integrity.
    After: When your Bible's footnote says "some manuscripts do not include this verse" or "other ancient authorities read...," that is the apparatus of textual criticism making itself available to the ordinary reader, and the transparency is itself evidence of the tradition's integrity.
 
-
 ## Appendix B: Key Archaeological Sites and What They Proved (`sec44.xhtml`)
 
 Words 717 to 717. Em-dashes in his prose 9 to 0 (12.6 to 0.0 per 1,000 words). Tells 13 to 4 (18.1 to 5.6 per 1,000). Mean sentence 33.1 words to 33.1; sentences of eight words or fewer 9.5% to 9.5%; of five or fewer 4.8% to 4.8%. 8 edits; paragraphs 9 to 9. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -1008,7 +966,6 @@ Five pairs, taken at even intervals through the chapter:
 5. Before: The Erastus Inscription, a first-century stone pavement in Corinth, records that "Erastus, in return for his aedileship, laid the pavement at his own expense" — and Paul names Erastus as a Corinthian associate in Romans 16:23, so the inscription offers a potential confirmation of that individual.
    After: The Erastus Inscription, a first-century stone pavement in Corinth, records that "Erastus, in return for his aedileship, laid the pavement at his own expense," and Paul names Erastus as a Corinthian associate in Romans 16:23, so the inscription offers a potential confirmation of that individual.
 
-
 ## Appendix D: A Reading Plan for the Serious Inquirer (`sec46.xhtml`)
 
 Words 584 to 584. Em-dashes in his prose 10 to 0 (17.1 to 0.0 per 1,000 words). Tells 15 to 6 (25.7 to 10.3 per 1,000). Mean sentence 19.5 words to 19.5; sentences of eight words or fewer 20.0% to 20.0%; of five or fewer 6.7% to 6.7%. 7 edits; paragraphs 10 to 10. Paragraphs of fifteen words or fewer 0 to 0; runs of three fragments 0 to 0.
@@ -1029,7 +986,6 @@ Five pairs, taken at even intervals through the chapter:
    After: Wright, The Resurrection of the Son of God, the most thorough historical treatment of the question in modern scholarship, written by a scholar who is both rigorously historical and committed to the resurrection's reality.
 5. Before: But the list gives you a path through the scholarship — from accessible introductions to thorough academic treatments — that will equip you to engage the questions with confidence.
    After: But the list gives you a path through the scholarship (from accessible introductions to thorough academic treatments) that will equip you to engage the questions with confidence.
-
 
 ## Appendix E: Frequently Asked Questions — Brief Answers to Common Objections (`sec47.xhtml`)
 
@@ -1133,7 +1089,7 @@ Each item was left exactly as it stands. They were noticed in reading and were n
 58. Ch 35: Diocletian "reportedly had a monument erected reading: "The Christian name has been extinguished."" The inscriptions usually cited for this are generally regarded as forgeries (they come from a sixteenth-century collection); the hedge "reportedly" is his, and kept.
 59. Ch 37: Ehrman is said to date Paul's reception of the creed "to within two to five years of the event itself", and the creed is quoted with "according to the Scriptures" (chapter 5 quotes the ESV's "in accordance with the Scriptures"). The Ehrman figure needs its source.
 60. Conclusion: "Jesus says: feed my sheep, tend my lambs, follow me". John 21 has "Feed my lambs", "Tend my sheep", "Feed my sheep" (then "Follow me"); the block quotation "Do you love me?" is referenced only as "John 21".
-61. Conclusion and chapter 25: he came to faith "at eighteen, when a Christian roommate sat with my atheist questions"; chapter 18's turning conversation is with a seminary professor in graduate school. These are two different moments and both may be true; they are listed only because a reader meets both.
+61. These are two different moments and both may be true; they are listed only because a reader meets both.
 62. A Note on Further Reading: Metzger's The Text of the New Testament is listed as "the standard scholarly treatment", and then "Metzger and Ehrman's fourth edition of The Text of the New Testament" is listed beside it as a second book; the fourth edition (2005) is the same book, revised with Ehrman.
 63. ★ Appendix E: "The list of New Testament books recognized at Nicaea was essentially the list that had already been in broad use for over a century." Chapter 3 says, rightly, that Nicaea produced no list of books ("There is no surviving record of a canonical debate at Nicaea"). The appendix contradicts the chapter.
 64. Appendix B (against chapter 6): the Siloam inscription is "cut into the rock at the exit of Hezekiah's Tunnel", which is right; chapter 6 calls it "a basalt stone" in Istanbul (the inscription was cut out of the tunnel wall and taken to Istanbul in 1891).
@@ -1146,7 +1102,6 @@ Each item was left exactly as it stands. They were noticed in reading and were n
 4. The order of the book: chapter 25 is "A Final Word" and chapter 30 says "I have saved this chapter for last, before the conclusion", but chapters 31 to 38 follow, numbered in figures where the first thirty are in words. Keep the order, move chapters 31 to 38, or change those two sentences?
 5. Do you want the starred items corrected? Most are a word or a figure (Jamnia, the Muratorian list, propraetor, John 21's lambs and sheep); two mean rewriting a sentence of the argument (Warfield's "active sense" in chapter 12, the Teacher of Righteousness in chapter 31), and one is a contradiction inside the book (Appendix E's list "recognized at Nicaea" against chapter 3).
 6. Several chapters overlap closely (the Dead Sea Scrolls in chapters 4 and 31 and Appendix B; Ramsay in chapters 6 and 32 and Appendix C; the student in the front row in the introduction, chapter 13 and chapter 18). Is the repetition meant, or should a later edit fold them together? Nothing was cut here.
-
 
 ## 2026-11-25: an academic introduction (James: "very academic and intellectual")
 

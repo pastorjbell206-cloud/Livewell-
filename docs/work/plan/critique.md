@@ -312,7 +312,7 @@ will define the site to a new reader.
 James's 10-14 brief asks for the history study to be "authentic, genuine, deep,
 vulnerable in my tone and style." The session template's "Where we do this too:
 one mirror, with the writer inside it" is exactly where an agent writing in his
-voice will reach for a first-person scene ("When I was an atheist, I ...", "In
+..", "In
 my own church ..."). The plan's integrity rule covers this in general; it does
 not name the place where the pressure will be greatest.
 
@@ -331,7 +331,7 @@ ministry, a title, or a book count, because they are unresolved. An agent that
 reads CLAUDE.md first (as the plan instructs) will find both.
 
 **Fix.** Section 2's integrity bullet should state the NOTES rule outright:
-confirmed facts only (came to faith as an adult from atheism; raised without a
+confirmed facts only (; raised without a
 father; wife Susanna; five sons; a pastor of First Baptist Church of Fenton;
 founded PCN); never years in ministry, a book count, or Southern Baptist
 membership; no invented scenes, conversations, or congregants. Add

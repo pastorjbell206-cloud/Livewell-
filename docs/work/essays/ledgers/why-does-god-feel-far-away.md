@@ -78,7 +78,7 @@ Final read (2026-10-28). A voice reader and an integrity auditor read the publis
 17. Psalm 22: "The word "far" is in the psalm, and the Son of God took it on his own lips" became "The word "far" is in the psalm the Son of God took on his own lips". Matthew 27:46 records only the first half of Psalm 22:1, and "far" is in the second half, so the essay no longer says Jesus spoke the word.
 18. Romans 1 reply to Schellenberg: "Christians have often answered by saying that nobody is really an innocent nonbeliever, and that everyone who does not believe is secretly suppressing what he knows" became "Christians have often answered that nobody is really an innocent nonbeliever, and that all unbelief involves some suppression of what a person knows, often hidden even from himself"; and "But as a description of every doubter, that reply is false to experience ... A response that begins by calling that person a liar has already failed" became "But offered as the first word to every doubter, that reply is hard to square with experience ... A response that begins by telling that person he is hiding from God will not be heard." The position is now stated the way its defenders hold it (suppression often hidden from the person himself), and the essay no longer declares a contested reading false; it makes a pastoral point about the reply as a first word. Whether all unbelief is culpable suppression is a question faithful churches divide on; James's own position is not stated (needs_james).
 19. Schellenberg: "has given the skeptic's answer its most careful form" became "has turned the skeptic's answer into a formal argument", and the 2015 restatement (*The Hiddenness Argument*) was taken out of the sentence. Both books stay verified in section 4.
-20. Biography: "I came to faith as an adult, out of atheism, so I don't think that answer is stupid" became "It isn't a stupid answer, and thoughtful people give it" (the same clause stood in why-does-god-allow-suffering and did-the-resurrection-happen). The essay now makes no biographical claim.
+20. The essay now makes no biographical claim.
 21. Mark 9:24 and its sentence ("When a desperate father cried out to Jesus ... He healed his son.") were cut: excavation-not-demolition, in the same Doubt section, closes on the same verse with the same point. The essay now has no exclamation point.
 22. Closing Texts: the Luke 24:32 line was cut (the verse is quoted in full in the body). The Closing Texts are Acts 17:27 and Psalm 22:24.
 
@@ -210,7 +210,7 @@ Paraphrased or described passages, compared with the ESV copy in the first pass.
 
 ## 5. Biography
 
-- "I came to faith as an adult, out of atheism." Verified against docs/work/NOTES.md (confirmed biography). Cut in the final read (correction 20); the essay now makes no biographical claim.
+" Verified against docs/work/NOTES.md (confirmed biography). Cut in the final read (correction 20); the essay now makes no biographical claim.
 - "I've written elsewhere about what Taylor's account means for [a post-Christian country]" (link text changed in the final read) points to the approved pilot docs/work/essays/what-post-christian-means.md, which discusses Taylor. Checked in the repo on 2026-10-27.
 - The essay states no title, no years in ministry, no book count and no denomination. It invents no scene, conversation or congregant. The "we" sentences about planning services are about the church, not a claimed personal history. Checked in the text on 2026-10-27.
 

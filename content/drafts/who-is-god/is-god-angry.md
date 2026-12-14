@@ -13,7 +13,7 @@ meta_description: "Is God angry? Not in the way you fear. A pastor explains the 
 
 Ask a hundred people who have left church what made God seem unbelievable, and a surprising number will say the same thing. Not the science. Not the suffering, exactly. The temper. Somewhere along the way they were handed a God who was easily set off — a being who watched you closely, kept a tally, and waited for the moment your number came up. The thunderbolt was always loaded. You spent your childhood trying not to draw it. And one ordinary adult morning you woke up and decided you would rather have no God at all than that one.
 
-I understand the instinct, because for years I lived on the other side of it as an atheist, and the God I was rejecting was exactly this God — the cosmic short fuse, the divine sulk. I had a picture of God. It was a bad picture. And it would take me a long time to learn that the thing I had rejected was not God but a cartoon someone had drawn over Him.
+ I had a picture of God. It was a bad picture. And it would take me a long time to learn that the thing I had rejected was not God but a cartoon someone had drawn over Him.
 
 So let me say the hard thing plainly and then spend the rest of this essay earning it. **The Bible insists that God is angry — and that this is good news, not bad. A God who could look at the worst of what human beings do to each other and feel nothing would not be more loving than the God of Scripture. He would be a monster.** The problem was never that God gets angry. The problem is what we assumed His anger was.
 

@@ -76,7 +76,7 @@ Each finding gives the place, what a visitor sees, why it matters, the fix, the 
 
 - **Where:** `/`, the hero (`.home-hero` in `client/src/index.css`, text in `client/src/lib/positioning.ts`).
 - **What a visitor sees:** The headline, then two paragraphs that run past the bottom of the first screen. The first tappable door ("Study the Bible") starts at screen 1.2. Screenshot: `live-home-phone-fold.png`.
-- **Why it fails the goal:** The ten-second test. A mother, a skeptic and a pastor each see a mission statement and a biography. None sees the word that names them. The sentence that would hold a skeptic ("after years as an atheist, so I know the objections from the inside") is below the fold.
+- **Why it fails the goal:** The ten-second test. A mother, a skeptic and a pastor each see a mission statement and a biography. None sees the word that names them. The sentence that would hold a skeptic (", so I know the objections from the inside") is below the fold.
 - **Fix:** Keep the headline. Cut the hero to one sentence, and put the doors (or PR #540's Find field and tonight line) on the first screen. Move the biography paragraph below the doors or leave it to `/about`.
 - **Size:** M. **Status:** STILL-OPEN-AFTER-PENDING, and slightly worse in PR #540: the Find field and the "Tonight at the table" line (at screen 1.3) are added below the same two paragraphs, which pushes the first door from screen 1.2 down to screen 1.5 (`verify-pending-home-fold.png`). The VISION.md prototype would address it.
 
@@ -242,7 +242,7 @@ Each finding gives the place, what a visitor sees, why it matters, the fix, the 
 
 1. **He lands on `/writing/did-the-resurrection-happen`.** "James is revising this essay. It is off the site until the new version is ready. Read instead: Every Generation Was Sure It Was Right." (`live-skeptic-01-essay-landing.png`) Most skeptics leave here.
 2. **If he tries the search,** the Honest Answer comes first: "The resurrection is the best historical explanation of facts nearly all serious scholars — skeptical ones included — already grant. Not a proof. The best explanation." That is the right tone for him. (`live-skeptic-02-search.png`)
-3. **`/answers`.** "The questions people actually ask. ... Written by a pastor who was an atheist first, so the questions get taken seriously, not managed." Then 65 screens. (`live-skeptic-03-answers.png`)
+3. **`/answers`.** "The questions people actually ask.... Written by a pastor, so the questions get taken seriously, not managed." Then 65 screens. (`live-skeptic-03-answers.png`)
 4. **Test the Case,** if he ever finds it (it is under Resources). "You can walk away unconvinced at any point and I will not chase you." Each move ends with "What this move does not settle." This is the best page on the site for him. (`live-skeptic-04-test-the-case.png`)
 5. **Home,** if he goes there. A believer's headline; the atheist sentence is below the fold.
 

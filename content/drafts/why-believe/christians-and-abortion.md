@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 11
 excerpt: "The argument is loud because it is easy. Two slogans, thrown past each other, by people who have already decided the other side is either a killer or a bully. I have been both kinds of certain. Neither one was looking at the room."
-meta_description: "What should Christians think about abortion? A former atheist pastor steelmans both sides, names where the church's conviction is deep, and keeps grace louder than judgment."
+meta_description: "What should Christians think about abortion? A pastor steelmans both sides, names where the church's conviction is deep, and keeps grace louder than judgment."
 seo_keywords: "what does the Bible say about abortion, Christian view of abortion, is abortion a sin, pro-life vs pro-choice Christian, abortion and grace, when does life begin Bible"
 ---
 

@@ -8,52 +8,62 @@
  * drafts are archived in the repo (content/archive/) for his rewrite work;
  * as a book becomes his, it can return.
  */
-import { Link } from "wouter";
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
 import { SITE_URL, ogImageUrl } from "@/lib/site";
 import { BOOK_SHELF } from "@/lib/bookShelf";
-import BookCard from "@/components/BookCard";
-import { useGivingOpen } from "@/lib/downloadGift";
-import { SHELF_ITEMS, shelfItemBySlug } from "@/lib/shelfItems";
+import { PRESS_AUTHOR, PRESS_PUBLISHER } from "@/lib/pressBooks";
+import { SHELF_ITEMS } from "@/lib/shelfItems";
 import SupportNote from "@/components/SupportNote";
+import { Link } from "wouter";
 
 const BOOKS = BOOK_SHELF;
 
 export default function Books() {
-  const giving = useGivingOpen();
   return (
     <Layout>
       <SEOMeta
-        title="Books by James Bell | LiveWell"
-        description="The books James Bell wrote himself: A Higher Allegiance, Blind Spots, and Believe. Each is an ebook to download, as a PDF and an EPUB."
-        image={ogImageUrl("Books by James Bell", "LiveWell")}
+        title="Books by James C. Bell | LiveWell"
+        description="Three books by James C. Bell, from LiveWell Press: Blind Spots, Why Believe?, and A Higher Allegiance. Coming soon."
+        image={ogImageUrl("Books by James C. Bell", "LiveWell")}
         url={`${SITE_URL}/books`}
       />
 
-      <PageHead door="About" doorHref="/about" title="Books by James Bell" line="I wrote all three of these myself." plate="books">
+      <PageHead door="About" doorHref="/about" title="Books by James C. Bell" line="I wrote all three of these myself." plate="books">
         <p className="pg-head__lede">
           I write about the church and the country, about reading the Bible without
           flattering ourselves, and about whether any of this holds up under honest
-          questions. Each one is {giving ? "an ebook" : "a free ebook"}: a PDF to read anywhere and an EPUB for e-readers.
+          questions. {PRESS_PUBLISHER}. Coming soon.
         </p>
       </PageHead>
 
-      {/* THE THREE, standing on one shelf */}
       <section className="home-sec home-sec--warm" aria-label="The books">
         <div className="home-wrap">
           <ul className="bk-shelf bk-shelf--three">
-            {BOOKS.map((b, i) => {
-              const item = shelfItemBySlug(b.slug);
-              return item ? (
-                <li key={b.slug}>
-                  <BookCard item={item} headingLevel={2} eager={i === 0} kicker={b.kicker} line={b.blurb} moreLabel="See what is in the book" />
-                </li>
-              ) : null;
-            })}
+            {BOOKS.map((b) => (
+              <li key={b.slug}>
+                <article className="ed-card bk-card">
+                  <Link href={b.href} className="bk-cover-link">
+                    <img className="bk-cover" src={b.thumb} alt={b.alt} width={400} height={640} />
+                  </Link>
+                  <div className="bk-body">
+                    <p className="eyebrow bk-kicker">{b.kicker}</p>
+                    <h2 className="bk-title">
+                      <Link href={b.href}>{b.title}</Link>
+                    </h2>
+                    <p className="bk-sub">{b.sub}</p>
+                    <p className="bk-line">{b.blurb}</p>
+                    <p className="bk-meta">Coming soon. {PRESS_AUTHOR}.</p>
+                    <p className="bk-more">
+                      <Link href={b.href} className="btn--text">See what is in the book</Link>
+                    </p>
+                  </div>
+                </article>
+              </li>
+            ))}
           </ul>
-          <SupportNote facts>
+          <SupportNote>
             <Link href="/downloads#ebooks" className="btn--text">
               All {SHELF_ITEMS.length} books and booklets
             </Link>

@@ -11,7 +11,7 @@
 
 ## Who is writing
 
-A working pastor who came to faith from atheism, was raised without a father,
+A working pastor who was raised without a father,
 and is raising five sons. Those last two facts shape everything. He writes from
 inside the room where people fall apart, not from a safe distance. The voice is
 **prophetic and pastoral at the same time, never one without the other.**

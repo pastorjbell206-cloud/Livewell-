@@ -119,7 +119,6 @@ Scripts outside the repository, in `/home/user/voice-sg/`:
 4. Aging and Legacy, session 2, the answer to an objection. Before: "The body does break down. The mind can cloud. Friends die one after another until the phone stops ringing with the old voices." After: "The body does break down, the mind can cloud, and friends die one after another until the phone stops ringing with the old voices."
 5. Church and Empire, session 2 teaching. Before: "The surveys back them up. Attendance falls. The number of people who claim no religion grows." After: "The surveys back them up: attendance falls, and the number of people who claim no religion grows."
 
-
 ## Guides with no edit, and the shape of what was left
 
 Four guides needed no edit: Grief, Marriage, Money, and When Our Parents Grow Old. Every run of short sentences in them is one of four things:
@@ -144,7 +143,7 @@ Where one sentence pair recurs in a guide ("Hope doesn't cancel grief. It change
 ## For James
 
 - **Years in ministry, book counts, old titles.** No guide states his years as a pastor or a count of his books, and none names The Monster in the Mirror, When God Bless America Replaces Thy Kingdom Come, American Idols or the Pastors Connection Network.
-- **One biography line.** The Youth guide ("Who Am I?") ends its summary with "LiveWell is the work of James Bell, a pastor who came to faith from atheism, was raised without a father, and has five sons." The older guides' rewrite took his biography out wherever it served as a credential (`docs/work/elite/guides.md`). Whether this one should stay is his call, so it was left as it is.
+- **One biography line.** The Youth guide ("Who Am I?") ends its summary with "LiveWell is the work of James Bell, a pastor who was raised without a father, and has five sons." The older guides' rewrite took his biography out wherever it served as a credential (`docs/work/elite/guides.md`). Whether this one should stay is his call, so it was left as it is.
 - **His own landing.** Five guides say that "James Bell's own landing is not given" on contested questions: Addiction and Recovery, Divorce and Blended Families, Forty Days, Waiting for the Light, and When Our Parents Grow Old. That is accurate, and it was left alone.
 
 ## What was run

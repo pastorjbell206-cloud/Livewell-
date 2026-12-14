@@ -354,7 +354,7 @@ From the top (y in px, approximate):
 4. **The sentence, about 252 to 372.** Beside a real portrait (64 x 80, the
    self-hosted photograph from U08, not the 56px thumbnail), his published
    sentence moved up, verbatim: *"I was raised without a father and came to
-   faith as an adult, after years as an atheist, so I know the objections from
+   faith as an adult, so I know the objections from
    the inside."* Inter 17px, line height 1.5 (Home loads no new font; 8.4),
    full `--charcoal-fg`, not the 78% muted cream that sets it today
    (editorial.md, gray for primary text).

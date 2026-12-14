@@ -75,7 +75,6 @@ no signposting, no reader-directives, no announced honesty.
 
 ## Anti-fabrication
 
-No invented private family scenes. Only public facts about James are used (came
-to faith from atheism, raised without a father, five sons, working pastor). Each
+No invented private family scenes. Each
 essay carries exactly one `> [PERSONAL STORY — James to supply]` placeholder near
 the top, marking where a real first-person memory would land.

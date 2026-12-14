@@ -84,7 +84,7 @@ export default function WhatBelongsToThePoor() {
             right. The poor are where God said he could be found.
           </p>
           <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "var(--ink-muted)" }}>
-            By James Bell, who came to faith from atheism and has spent fifteen years pastoring in the secular age.
+            By James Bell, who has spent fifteen years pastoring in the secular age.
             Read the opening below, free.
           </p>
         </div>

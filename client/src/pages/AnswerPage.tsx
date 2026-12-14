@@ -18,6 +18,7 @@ import { Link, useRoute } from "wouter";
 import { ArrowLeft, ArrowRight, BookOpen, Compass, LifeBuoy, Link2, Rows3, Scale, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
+import ApologeticsLink from "@/components/ApologeticsLink";
 import Layout from "@/components/Layout";
 import PushBack from "@/components/PushBack";
 import { SEOMeta } from "@/components/SEOMeta";
@@ -115,6 +116,8 @@ export default function AnswerPage() {
       />
 
       <PageHead door="Honest answers" doorHref="/answers" title={a.question} plate="tomb" width="var(--w-default)" />
+
+      <ApologeticsLink answer={a.slug} />
 
       <section className="home-sec qa-page">
         <div className="qa-page__wrap">

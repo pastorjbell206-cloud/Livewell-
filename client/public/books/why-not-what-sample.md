@@ -2,7 +2,7 @@
 
 For most of my life I asked the wrong question, and I asked it loudly, and I was sure it was the only serious one there was.
 
-I came to faith out of atheism as a grown man, and I want to tell you what an atheist actually wants, because I was one and I remember. People think the unbeliever is asking what is true and waiting to be handed the evidence. That is not what is happening underneath. The question I was really asking, in the years I would have told you I was asking nothing, was not what should I believe. It was why. Why is there anything here at all. Why will this ache not leave me alone. Why does a man raised without a father spend his whole life looking for one and calling it by other names. I had built a life out of what questions, what do I want, what works, what gets me through, and not one of them ever touched the place the real question lived.
+ People think the unbeliever is asking what is true and waiting to be handed the evidence. That is not what is happening underneath. The question I was really asking, in the years I would have told you I was asking nothing, was not what should I believe. It was why. Why is there anything here at all. Why will this ache not leave me alone. Why does a man raised without a father spend his whole life looking for one and calling it by other names. I had built a life out of what questions, what do I want, what works, what gets me through, and not one of them ever touched the place the real question lived.
 
 I have come to believe this is the oldest mistake in the world and the most modern one at the same time. We ask what before we ask why. We want the instructions before we have the reason. And a faith built that way, on the what before the why, will function for a while and then it will fail you exactly when you need it, because it was never standing on anything.
 
@@ -10,7 +10,7 @@ This is a short book about the order of the questions. It is an argument that al
 
 The what is not wrong. I want to say that plainly at the start. The commands are real, the practices matter, the doing is not optional. But the what was never meant to come first, and a what that comes first stops being obedience and becomes something colder and more frightened. It becomes moralism, which is the law cut off from the love that gave it, and moralism has buried more faith than doubt ever has.
 
-So this is not a book of answers, at least not the kind you are used to. It is a book about learning to ask why again, the way a child asks it, before the world trains the question out of us. It is the book I needed when I was an atheist asking the right question and getting handed the wrong answers, and the book I needed years later as a pastor handing people the wrong answers myself. I have five sons. I am trying to teach them to ask why before they ask what, because I think it is the difference between a faith that holds and a faith that only behaves. I am still learning it. Let me show you what I have found.
+So this is not a book of answers, at least not the kind you are used to. It is a book about learning to ask why again, the way a child asks it, before the world trains the question out of us. I have five sons. I am trying to teach them to ask why before they ask what, because I think it is the difference between a faith that holds and a faith that only behaves. I am still learning it. Let me show you what I have found.
 
 ## Chapter One: The Wrong Question First
 

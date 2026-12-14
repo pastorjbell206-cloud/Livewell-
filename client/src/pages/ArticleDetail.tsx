@@ -324,7 +324,7 @@ function TableOfContents({
             fontSize: "12px",
             fontWeight: 600,
             textTransform: "uppercase",
-            letterSpacing: "0.18em",
+            letterSpacing: "0.13em",
             color: "var(--ink-muted)",
             cursor: "pointer",
           }}
@@ -808,10 +808,10 @@ export default function ArticleDetail() {
                   alignItems: "center",
                   gap: "10px",
                   fontFamily: "var(--U)",
-                  fontSize: "11px",
+                  fontSize: "13px",
                   fontWeight: 600,
                   textTransform: "uppercase",
-                  letterSpacing: "0.18em",
+                  letterSpacing: "0.13em",
                   color: "var(--mustard-text)",
                   textDecoration: "none",
                 }}

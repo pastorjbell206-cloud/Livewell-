@@ -7,7 +7,7 @@ format: essay
 status: draft
 read_time_minutes: 12
 excerpt: "I spent years certain that faith was the enemy of reason and that I had chosen reason. Then I noticed how much of my own position I was holding on trust, and had never once thought to check."
-meta_description: "Is faith believing without evidence? A former atheist pastor takes the blind-faith objection at full strength, then asks whether reason itself rests on trust no one can prove."
+meta_description: "Is faith believing without evidence? A pastor takes the blind-faith objection at full strength, then asks whether reason itself rests on trust no one can prove."
 seo_keywords: "is faith irrational, faith vs reason, is faith believing without evidence, blind faith, what does the Bible mean by faith, is religious faith rational, Hebrews 11:1 meaning"
 ---
 

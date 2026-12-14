@@ -29,8 +29,8 @@ The reading paths' tell count (their reader-facing text: subtitles, introduction
 
 ### Five pairs (reading paths; the only kind in this group that changed)
 
-1. Before: I came to faith from atheism at twenty-four. Not because someone won an argument. Because the questions I thought ended the conversation turned out to be the beginning of one.
-   After: I came to faith from atheism at twenty-four, not because someone won an argument but because the questions I thought ended the conversation turned out to be the beginning of one.
+1. Not because someone won an argument. Because the questions I thought ended the conversation turned out to be the beginning of one.
+
 2. Before: No conversion bait. No bad apologetics. The questions worth asking, and the answers I actually have for them.
    After: No conversion bait and no bad apologetics: the questions worth asking, and the answers I actually have for them.
 3. Before: Learning to pray the Psalms as they are — the anger, the ache, and the trust that comes after them, not instead of them.
@@ -42,7 +42,7 @@ The reading paths' tell count (their reader-facing text: subtitles, introduction
 
 ### For James (group 1), none of it changed
 
-1. ★ **The age he came to faith.** The Skeptic's Reading Path says "I came to faith from atheism at twenty-four." The Reliability of Scripture says "At eighteen, I was convinced I was right ..." and "The first time was at eighteen, when a Christian roommate sat with my atheist questions" (its chapter 25 and its conclusion). One of them needs to change.
+1. ★ **The age he came to faith." The Reliability of Scripture says "At eighteen, I was convinced I was right ... One of them needs to change.
 2. The reading paths' file describes them, in its internal note, as "email-gated lead magnets on the pillar pages". The site no longer gates downloads behind an email (they are plain links with a suggested gift); the note is not shown to readers, but it describes something the site no longer does.
 3. Before You Marry and A Weekend for Two carry contested questions (remarriage after divorce, the roles of husband and wife, birth control, whether forgiveness waits for repentance) set out from both sides with each side's comfort. They were read and not touched.
 

@@ -26,7 +26,7 @@ visible title and its search/social meta, never the address.
 
 A blanket question-pass would have damaged the site. These were deliberately excluded:
 
-- **/read/ (43 flagged)** Published book titles with ISBNs and print editions. *Born Again From Atheism* is the product name. Never rename.
+- **/read/ (43 flagged)** Published book titles with ISBNs and print editions. ** is the product name. Never rename.
 - **/resources/creeds/ (10)** Canonical document names ARE the query. Nobody searches a question to find the Westminster Shorter Catechism.
 - **/table/ (16)** Series convention (*Mark at the Table*, *John at the Table*). Renaming breaks the series identity.
 - **/theology/history/ (14)** Chronological church-history series (*The Constantinian Turn*). The sequence is the navigation.
@@ -492,7 +492,7 @@ saw, so a hand-edit made in the meantime is never silently clobbered.
 | `your-body-is-not-a-cage` | **What Does Christianity Teach About the Body?** | what does christianity teach about the body | Your Body Is Not a Cage |
 | `its-not-just-what-you-do` | **Why Does Jesus Care About the Heart, Not Just Behavior?** | why does jesus care about the heart not just actions |  |
 | `the-hardest-thing-jesus-asked` | **What Did Jesus Mean by Love Your Enemies?** | what did jesus mean by love your enemies | The Hardest Thing Jesus Ever Asked |
-| `the-atheist-in-the-pulpit` | **How Does an Atheist Become a Christian, and a Pastor?** | how does an atheist become a christian | The Atheist in the Pulpit |
+| `the-atheist-in-the-pulpit` | **How Does an Atheist Become a Christian, and a Pastor?** | how does an atheist become a christian | The questions that actually matter |
 | `the-machine-that-forms-you` | **What Is AI Doing to the Kind of People We Become?** | what is ai doing to us | The Machine That Forms You |
 | `the-hour-that-forms-the-week` | **What Does Your Church's Order of Service Teach You?** | what does the order of worship teach | The Hour That Forms the Week |
 | `the-end-of-home-field-advantage` | **How Do You Share the Gospel in a Post-Christian Culture?** | how to evangelize in a post-christian culture | The End of Home-Field Advantage |

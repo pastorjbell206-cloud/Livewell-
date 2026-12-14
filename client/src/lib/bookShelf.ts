@@ -6,13 +6,17 @@
  * can send a reader to a title that has left the shelf. When a book returns
  * from the archive (content/archive/), add it here and it appears everywhere.
  */
+import { PRESS_BOOKS } from "@/lib/pressBooks";
+
 export interface ShelfBook {
   slug: string;
   href: string;
-  /** Large cover, 800 by 1200 (client/public/covers/, drawn by scripts/build-covers.mjs). */
+  /** Large cover, 800 by 1280 (client/public/covers/press/, the v4 front). */
   cover: string;
-  /** Small cover, 400 by 600, for cards and rows. */
+  /** Small cover, 400 by 640, for cards and rows. */
   thumb: string;
+  /** What the picture is, naming the title. */
+  alt: string;
   title: string;
   /** The book's subtitle, as printed on its own page. */
   sub: string;
@@ -20,14 +24,19 @@ export interface ShelfBook {
   blurb: string;
 }
 
+const spots = PRESS_BOOKS["blind-spots"];
+const allegiance = PRESS_BOOKS["a-higher-allegiance"];
+const believe = PRESS_BOOKS["why-believe"];
+
 export const BOOK_SHELF: ShelfBook[] = [
   {
     slug: "a-higher-allegiance",
     href: "/books/a-higher-allegiance",
-    cover: "/covers/when-god-bless-america-800.webp",
-    thumb: "/covers/when-god-bless-america-400.webp",
+    cover: allegiance.cover800,
+    thumb: allegiance.cover400,
+    alt: allegiance.alt,
     title: "A Higher Allegiance",
-    sub: "Reclaiming Jesus from American Politics",
+    sub: "Reclaiming Jesus from Political Idolatry",
     kicker: "Politics and the church",
     blurb:
       "A pastor's critique of political idolatry in the American church, drawn from Scripture, from church history, and from inside the sanctuary. Not a case for the other party. A case for the kingdom that does not run for office.",
@@ -35,24 +44,26 @@ export const BOOK_SHELF: ShelfBook[] = [
   {
     slug: "blind-spots",
     href: "/books/blind-spots",
-    cover: "/covers/the-monster-in-the-mirror-800.webp",
-    thumb: "/covers/the-monster-in-the-mirror-400.webp",
+    cover: spots.cover800,
+    thumb: spots.cover400,
+    alt: spots.alt,
     title: "Blind Spots",
-    sub: "Why Every Generation Gets the Bible Wrong, Why Yours Is No Different, and What to Do About It",
+    sub: "How Christians Misread the Bible and How to See Clearly",
     kicker: "Reading the Bible honestly",
     blurb:
-      "Every generation reads the Bible with blind spots, and every generation is sure it is the one that finally sees clearly. This book asks the harder question: what will our grandchildren say we missed?",
+      "Every generation of Christians has been sure it was reading the Bible correctly. This book asks what that history means for the rest of us.",
   },
   {
-    slug: "believe",
-    href: "/books/believe",
-    cover: "/covers/believe-800.webp",
-    thumb: "/covers/believe-400.webp",
-    title: "Believe",
-    sub: "The Rational Case for Christian Faith",
+    slug: "why-believe",
+    href: "/books/why-believe",
+    cover: believe.cover800,
+    thumb: believe.cover400,
+    alt: believe.alt,
+    title: "Why Believe?",
+    sub: "Honest Answers to the Hard Questions About God",
     kicker: "For skeptics",
     blurb:
-      "Rational answers to the hardest questions skeptics ask — God, the Bible, the resurrection, suffering, hell — from a pastor who spent years on the other side of the argument and remembers what it sounds like from there.",
+      "Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell.",
   },
 ];
 

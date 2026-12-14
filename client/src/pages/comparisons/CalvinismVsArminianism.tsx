@@ -152,12 +152,12 @@ export default function CalvinismVsArminianism() {
                   <span style={{ fontFamily: "var(--F)", fontSize: "32px", fontWeight: 400, color: "var(--mustard-text)", display: "block", lineHeight: 1 }}>{row.letter}</span>
                   <span style={{ fontFamily: "var(--U)", fontSize: "13px", fontWeight: 500, color: "var(--ink)", marginTop: "4px", display: "block" }}>{row.label}</span>
                 </div>
-                <div style={{ padding: "24px 16px", fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>
-                  <span style={{ fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, display: "block", marginBottom: "8px" }}>Calvinist</span>
+                <div style={{ padding: "24px 16px", fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>
+                  <span style={{ fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, display: "block", marginBottom: "8px" }}>Calvinist</span>
                   {row.calvinist}
                 </div>
-                <div style={{ padding: "24px 16px", fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>
-                  <span style={{ fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, display: "block", marginBottom: "8px" }}>Arminian</span>
+                <div style={{ padding: "24px 16px", fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, borderLeft: "1px solid var(--bone-muted)" }}>
+                  <span style={{ fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, display: "block", marginBottom: "8px" }}>Arminian</span>
                   {row.arminian}
                 </div>
               </div>
@@ -168,10 +168,10 @@ export default function CalvinismVsArminianism() {
                     <span style={{ fontFamily: "var(--F)", fontSize: "32px", fontWeight: 400, color: "var(--mustard-text)" }}>{row.letter}</span>
                     <span style={{ fontFamily: "var(--F)", fontSize: "18px", fontWeight: 500, color: "var(--ink)" }}>{row.label}</span>
                   </div>
-                  <p style={{ fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Calvinist</p>
-                  <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65, marginBottom: "20px" }}>{row.calvinist}</p>
-                  <p style={{ fontFamily: "var(--U)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Arminian</p>
-                  <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)", lineHeight: 1.65 }}>{row.arminian}</p>
+                  <p style={{ fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Calvinist</p>
+                  <p style={{ fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65, marginBottom: "20px" }}>{row.calvinist}</p>
+                  <p style={{ fontFamily: "var(--U)", fontSize: "0.8125rem", letterSpacing: "0.085em", textTransform: "uppercase", color: "var(--mustard-text)", fontWeight: 600, marginBottom: "8px" }}>Arminian</p>
+                  <p style={{ fontFamily: "var(--U)", fontSize: "1rem", color: "var(--ink-muted)", lineHeight: 1.65 }}>{row.arminian}</p>
                 </div>
               </div>
             </div>

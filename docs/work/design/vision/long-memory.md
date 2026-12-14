@@ -401,7 +401,7 @@ From the top, with approximate positions:
 4. **His sentence, 266 to 370 px.** A 56 x 70 portrait at the left (the real
    photograph once it is in `client/public`, U08), and beside it his own words
    from #533 in Inter 17 px, `--charcoal-fg-muted`: *I was raised without a
-   father and came to faith as an adult, after years as an atheist, so I know
+   father and came to faith as an adult, so I know
    the objections from the inside.* The atheist line is on the first screen,
    not the last (`visitor.md`).
 5. **The Line, 394 to 486 px.** The full width of the column (358 px), drawn

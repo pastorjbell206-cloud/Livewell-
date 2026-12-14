@@ -163,8 +163,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "did-the-resurrection-happen",
     essayTitle: "Did the Resurrection Actually Happen?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "why-would-anyone-trust-the-bible",
@@ -232,8 +232,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "why-trust-the-bible",
     essayTitle: "Why Would Anyone Trust the Bible?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "if-god-is-good-why-suffering",
@@ -313,8 +313,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "if-god-is-good-why-suffering",
     essayTitle: "If God Is Good, Why Is There So Much Suffering?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "what-if-christianity-is-wrong",
@@ -388,8 +388,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "what-if-we-are-wrong",
     essayTitle: "What If Christianity Is Wrong?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "was-jesus-just-a-good-teacher",
@@ -469,8 +469,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "was-jesus-just-a-good-teacher",
     essayTitle: "Was Jesus Really Just a Good Teacher?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "do-i-have-to-choose-between-faith-and-science",
@@ -561,8 +561,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "faith-and-science",
     essayTitle: "Do You Have to Choose Between Faith and Science?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "is-it-okay-to-be-angry-at-god",
@@ -829,8 +829,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "is-jesus-really-the-only-way",
     essayTitle: "Is Jesus Really the Only Way?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "does-god-actually-exist",
@@ -906,7 +906,7 @@ export const ANSWERS: Answer[] = [
         body: [
           "Even if all three arguments succeed, they bring you to a necessary, powerful source of the world, one that seems to intend life and is the ground of goodness. That's a long way from atheism. It isn't yet Christianity. Nothing here shows that God is three persons, or that he became a man, or that he forgives. For Christians those claims rest on a particular event, and whether it happened is a historical question, not a philosophical one: whether Jesus of Nazareth was raised from the dead. That case has its own page, and I think it is the strongest of all. Paul made the same move in Athens. He started on the philosophers' own ground, with \"the God who made the world and everything in it\" (Acts 17:24), who \"is actually not far from each one of us\" (Acts 17:27), and then went straight to the resurrection (Acts 17:31).",
           "Schellenberg's silence isn't answered by any of this, and I won't pretend it is. The best I can offer is what Blaise Pascal wrote in the notes we call the Pensées: that God has given enough light for those who want to see, and enough darkness for those who don't. A skeptic can fairly reply that this is convenient for the believer. I think it fits the way every serious question in a life works. The evidence is real, it doesn't force anyone, and what we want shapes what we let ourselves see.",
-          "I came to faith from atheism, so I don't say this from outside. Paul writes that God's \"invisible attributes, namely, his eternal power and divine nature, have been clearly perceived, ever since the creation of the world, in the things that have been made\" (Romans 1:20). That can sound like an insult. I read it as a description of a habit any of us can have, the habit of not looking. If you weigh all of this and still don't believe, you haven't been foolish. But you'll have to choose where your explanations stop, as everyone does, and the universe will still be there, asking why.",
+          "I don't say this from outside. Paul writes that God's \"invisible attributes, namely, his eternal power and divine nature, have been clearly perceived, ever since the creation of the world, in the things that have been made\" (Romans 1:20). That can sound like an insult. I read it as a description of a habit any of us can have, the habit of not looking. If you weigh all of this and still don't believe, you haven't been foolish. But you'll have to choose where your explanations stop, as everyone does, and the universe will still be there, asking why.",
         ],
       },
     ],
@@ -924,8 +924,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "does-god-actually-exist",
     essayTitle: "Does God Actually Exist?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "what-about-those-who-never-heard",
@@ -999,8 +999,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "what-about-those-who-never-heard",
     essayTitle: "What About Those Who Never Heard?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "can-you-be-good-without-god",
@@ -1012,7 +1012,7 @@ export const ANSWERS: Answer[] = [
       {
         heading: "The case against, at its strongest",
         body: [
-          "Start with what is plainly true. Most of us know people who believe nothing about God and are kinder, more truthful and more generous than plenty of people in church on Sunday. I came to faith from atheism, so I'm not describing strangers. Christians have often been unfair here. In a study published in 2017, a team led by the psychologist Will Gervais described to more than three thousand people in thirteen countries a man who had tortured animals as a boy and later killed five homeless people. Participants were about twice as likely to connect him with atheism as with religious belief. Even atheists did it. Paul would not have shared that suspicion. He wrote that Gentiles who never had the law of Moses still \"show that the work of the law is written on their hearts, while their conscience also bears witness\" (Romans 2:15).",
+          "Start with what is plainly true. Most of us know people who believe nothing about God and are kinder, more truthful and more generous than plenty of people in church on Sunday. I'm not describing strangers. Christians have often been unfair here. In a study published in 2017, a team led by the psychologist Will Gervais described to more than three thousand people in thirteen countries a man who had tortured animals as a boy and later killed five homeless people. Participants were about twice as likely to connect him with atheism as with religious belief. Even atheists did it. Paul would not have shared that suspicion. He wrote that Gentiles who never had the law of Moses still \"show that the work of the law is written on their hearts, while their conscience also bears witness\" (Romans 2:15).",
           "The unbeliever also has more than one good account of where morality comes from. The first is evolutionary. Charles Darwin set it out in The Descent of Man (1871): \"any animal whatever, endowed with well-marked social instincts, would inevitably acquire a moral sense or conscience, as soon as its intellectual powers had become as well developed, or nearly as well developed, as in man.\" Creatures who protected their young, punished cheats and kept faith with each other tended to survive, and over a very long time that pressure gave us outrage at cruelty and guilt at betrayal. On this view morality is real the way language is real, a deep part of human life that needs no explanation beyond biology and history.",
           "The second account is stronger, and it doesn't rest on biology at all. Many philosophers who don't believe in God hold that moral truths are simply true, the way the truths of mathematics are. The philosopher Erik Wielenberg, an atheist, has defended this at length in Value and Virtue in a Godless Universe (2005) and Robust Ethics (2014). The most basic ethical facts, he argues, hold necessarily and need nothing beneath them. Every explanation has to stop somewhere. The theist stops at God; Wielenberg stops at the moral facts. In the 2020 PhilPapers survey of professional philosophers, about 62 percent said they accept or lean toward moral realism, the view that there are objective moral facts.",
           "The third is the oldest objection there is. In Plato's Euthyphro, set in 399 BC as Socrates waits to answer the charge that will end in his death, he asks \"whether the pious or holy is beloved by the gods because it is holy, or holy because it is beloved of the gods.\" Put in terms of one God: is a thing good because God commands it, or does God command it because it is good? If the first, then had God commanded cruelty, cruelty would be good, and calling God good means only that he does what he likes. If the second, goodness is a standard above God, and you can have it without him.",
@@ -1040,7 +1040,7 @@ export const ANSWERS: Answer[] = [
             ],
             conclusion: "Objective morality is evidence for God. It doesn't prove him, but it makes his existence more likely than it would otherwise be.",
           },
-          "Most people, believers or not, accept the first three premises in the way they live and argue. Anyone who presses the problem of evil is using them, since the argument from suffering needs real evil to work. The one consistent way out is to deny the first premise, and J. L. Mackie, the Oxford philosopher and atheist, took it. His Ethics: Inventing Right and Wrong (1977) argued that objective values, if they existed, would be strange things unlike anything else in the universe, facts with a demand built into them. He called it the argument from queerness, and concluded there are none. In The Miracle of Theism, published in 1982 after his death, he allowed that if there were objective moral values of that kind, they would be very unlikely to have arisen in the ordinary course of events without a god to create them. He kept his atheism by giving up the values.",
+          "Most people, believers or not, accept the first three premises in the way they live and argue. Anyone who presses the problem of evil is using them, since the argument from suffering needs real evil to work. The one consistent way out is to deny the first premise, and J. L. Mackie, the Oxford philosopher and atheist, took it. His Ethics: Inventing Right and Wrong (1977) argued that objective values, if they existed, would be strange things unlike anything else in the universe, facts with a demand built into them. He called it the argument from queerness, and concluded there are none. In The Miracle of Theism, published in 1982 after his death, he allowed that if there were objective moral values of that kind, they would be very unlikely to have arisen in the ordinary course of events without a god to create them. ",
           "So the weight sits on the fifth premise. That's where a fair reader should push, and it's where the secular accounts make their case.",
         ],
       },
@@ -1086,8 +1086,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "can-you-be-good-without-god",
     essayTitle: "Can You Be Good Without God?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "is-faith-irrational",
@@ -1163,8 +1163,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "is-faith-irrational",
     essayTitle: "Is Believing Anything on Faith Irrational?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "are-miracles-believable",
@@ -1242,8 +1242,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "are-miracles-believable",
     essayTitle: "Are Miracles Believable?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "did-god-command-genocide",
@@ -1257,7 +1257,7 @@ export const ANSWERS: Answer[] = [
         body: [
           "The commands are in Deuteronomy, for the war Israel was about to fight west of the Jordan. For the peoples of the land, the law says, \"you shall save alive nothing that breathes, but you shall devote them to complete destruction\" (Deuteronomy 20:16-17). Joshua narrates it. At Jericho \"they devoted all in the city to destruction, both men and women, young and old, oxen, sheep, and donkeys, with the edge of the sword\" (Joshua 6:21). The word genocide is modern. Raphael Lemkin coined it in 1944, and the United Nations convention adopted on December 9, 1948, defines it as acts \"committed with intent to destroy, in whole or in part, a national, ethnical, racial or religious group, as such.\" Deuteronomy 20 names six peoples and gives a religious reason. If a government gave that order today, we would know what to call it.",
           "Richard Dawkins put the charge loudly in The God Delusion (2006), where he calls the God of the Old Testament vindictive and bloodthirsty, among much else. The same objection was made more carefully in 2009, in a symposium in the Christian philosophy journal Philosophia Christi. The philosopher Wes Morriston pressed it there in \"Did God Command Genocide? A Challenge to the Biblical Inerrantist,\" and Randal Rauser, in the same issue, concluded that God did not give these commands. Put in its strongest form, in my words and not theirs, the objection runs like this. A morally perfect God would not command the killing of children without a reason good enough to justify it, and it is hard to believe any such reason existed. Behind that stands a point about what we can know. We are more sure that it is wrong to kill a child for what his parents did than we could ever be that an ancient text speaks for God. When the two collide, the reasonable thing is to doubt the text.",
-          "I grant the force of that. People have left the faith on this reasoning, taking their consciences seriously, which is what the church tells them to do. I have five sons. Whatever a Christian says about \"child and infant\" has to be something he could say with a parent listening. If these chapters have shaken your own faith, talk it through with someone; the Find Help page has real people you can call.",
+          "I grant the force of that. People have left the faith on this reasoning, taking their consciences seriously, which is what the church tells them to do. Whatever a Christian says about \"child and infant\" has to be something he could say with a parent listening. If these chapters have shaken your own faith, talk it through with someone; the Find Help page has real people you can call.",
         ],
       },
       {
@@ -1334,8 +1334,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "did-god-command-genocide",
     essayTitle: "Did God Command Genocide?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "why-didnt-the-bible-just-ban-slavery",
@@ -1459,7 +1459,7 @@ export const ANSWERS: Answer[] = [
             conclusion: "Applied evenly, the projection argument discredits unbelief as much as faith, and so it settles neither. The question goes back to the evidence.",
           },
           "The second premise doesn't need a guess about anyone's motives. The philosopher Thomas Nagel, one of the most respected unbelievers of his generation, wrote in The Last Word (1997) that he hopes very much there is no God. The psychologist Paul Vitz turned Freud's own method around in Faith of the Fatherless (1999). He looked at the lives of well-known atheists of the last four centuries and found that many had lost a father early or had a weak, harsh or absent one, and he argued that unbelief can be a projection too, a refusal of any Father in heaven by those failed by one on earth. Vitz was careful to say this doesn't determine anyone's beliefs, and his evidence has the limits of any such survey.",
-          "I was raised without a father, so I can't read either theory as a stranger to it. On Freud's account, any faith I hold is the obvious wish of a fatherless boy. On Vitz's account, unbelief in a man like me would be just as easy to explain. Both stories can be told about the same person, and that is the trouble with both. They tell you something about the believer. They tell you nothing about whether God is there.",
+          "I can't read either theory as a stranger to it. On Freud's account, any faith a fatherless boy holds is the obvious wish. On Vitz's account, unbelief in a man like that would be just as easy to explain. Both stories can be told about the same person, and that is the trouble with both. They tell you something about the believer. They tell you nothing about whether God is there.",
         ],
       },
       {
@@ -1489,8 +1489,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "is-faith-just-wishful-thinking",
     essayTitle: "Is Faith Just Wishful Thinking?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "what-did-the-new-atheists-get-right",
@@ -1505,7 +1505,7 @@ export const ANSWERS: Answer[] = [
           "The movement had four books at its center. Sam Harris began The End of Faith (2004) right after the attacks of September 11, 2001. Richard Dawkins published The God Delusion and Daniel Dennett Breaking the Spell: Religion as a Natural Phenomenon in 2006, and Christopher Hitchens followed with God Is Not Great: How Religion Poisons Everything in 2007. Their case should be heard at its strongest, because much of it is true.",
           "First, abuse and its cover-up. In April 2010 Dawkins and Hitchens backed an effort, with the barrister Geoffrey Robertson, to seek legal action against Pope Benedict XVI over the Catholic Church's handling of priests who had abused children. A believer can think the stunt misjudged and still admit that the thing it pointed at was real. Nor is it only a Catholic sin. In May 2022 an independent report by Guidepost Solutions found that a few senior leaders of the Southern Baptist Convention's Executive Committee, with outside lawyers, had for years controlled the response to reports of abuse and mistreated the survivors who made them. No church gets to point at another.",
           "Second, violence in God's name. Harris wrote out of the smoke of September 11, and his charge was that faith which can't be questioned will sooner or later license killing. The Christian record doesn't let us point only at other religions. English soldiers from the Puritan colonies burned a Pequot village at Mystic in 1637, and one of their captains defended it from Scripture. Third, the life of the mind. In The Selfish Gene Dawkins described faith as blind trust without evidence and even against it. That isn't what the New Testament means by faith, but it is what many believers have been taught to mean, and where it is held it deserves his scorn. Christians have answered honest questions with slogans, called doubt a sin, and offered arguments that a bright fifteen-year-old can take apart. Fourth, Dennett's plain point: religion is a human activity, and like any other it can be studied, and a faith that forbids looking at it has something to hide.",
-          "Jesus said harder things than any of them. \"Woe to you, scribes and Pharisees, hypocrites!\" (Matthew 23:27), he said, and he compared the religious leaders of his day to whitewashed tombs, handsome outside and full of bones. The prophets before him said that God hates feasts and sacrifices offered without justice (Amos 5:21-24). The New Atheists thought they were bringing a charge from outside. It had been inside the book the whole time. I came to faith from atheism, so I owe their side the fairest hearing I can give, and on these four counts the fair verdict is that they were right.",
+          "Jesus said harder things than any of them. \"Woe to you, scribes and Pharisees, hypocrites!\" (Matthew 23:27), he said, and he compared the religious leaders of his day to whitewashed tombs, handsome outside and full of bones. The prophets before him said that God hates feasts and sacrifices offered without justice (Amos 5:21-24). The New Atheists thought they were bringing a charge from outside. It had been inside the book the whole time. I owe their side the fairest hearing I can give, and on these four counts the fair verdict is that they were right.",
         ],
       },
       {
@@ -1553,8 +1553,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "what-new-atheists-got-right",
     essayTitle: "What the New Atheists Got Right",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "can-life-mean-anything-without-god",
@@ -1566,7 +1566,7 @@ export const ANSWERS: Answer[] = [
       {
         heading: "The case for meaning without God, at its strongest",
         body: [
-          "Start with what is plainly true. I was an atheist, and I won't pretend that unbelief makes anyone incapable of love, or of work worth doing, or of courage at a deathbed. The church has sometimes talked as if every atheist must be a secret nihilist, and that picture is false. The serious unbelieving philosophers have thought about meaning more carefully than most Christians have.",
+          "Start with what is plainly true. The church has sometimes talked as if every atheist must be a secret nihilist, and that picture is false. The serious unbelieving philosophers have thought about meaning more carefully than most Christians have.",
           "Albert Camus put the question at the start of The Myth of Sisyphus (1942): whether life is worth living. His answer was a kind of defiance, to live fully in a world that gives no answer, without the comfort of hope, and he ended the essay, in Justin O'Brien's translation, \"One must imagine Sisyphus happy.\" Jean-Paul Sartre, lecturing in Paris on October 29, 1945, in the talk published as Existentialism Is a Humanism, gave the movement its formula, that existence precedes essence. There is no human nature given in advance, so we make ourselves and our values by what we choose. We are, he said, \"condemned to be free.\"",
           "Two later philosophers made the case in a quieter, stronger form. Thomas Nagel, in \"The Absurd\" (1971), argued that the sense that life is absurd comes from our ability to step back and look at our lives from far outside, and that this is no reason for distress. If nothing matters from that distant standpoint, then that doesn't matter either. Susan Wolf, in Meaning in Life and Why It Matters (2010), argued that meaning is neither just feeling fulfilled nor just doing something objectively good. Her summary: \"meaning arises when subjective attraction meets objective attractiveness.\" A life is meaningful when a person loves things that are worth loving and does something with that love.",
           "I grant most of this. Wolf is right that meaning is more than a feeling and more than a duty. Nagel is right that a life doesn't need to be seen from the stars to matter on a Tuesday. If the Christian claim were that unbelievers can't have meaningful lives, these philosophers would have refuted it, and so would the unbelievers we know.",
@@ -1626,8 +1626,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "meaning-without-god",
     essayTitle: "Can a Life Mean Anything Without God?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "christianity-and-islam-differences",
@@ -1729,8 +1729,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "christianity-and-islam",
     essayTitle: "What Christianity and Islam Actually Dispute",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "can-you-lose-your-salvation",
@@ -1836,8 +1836,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "is-hell-eternal",
     essayTitle: "Is Hell Forever, or Does It End?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "does-god-choose-us-or-do-we-choose-him",
@@ -1919,8 +1919,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "how-to-read-genesis-one",
     essayTitle: "How Should a Christian Read Genesis 1?",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "what-does-the-bible-say-about-divorce-and-remarriage",
@@ -2011,8 +2011,8 @@ export const ANSWERS: Answer[] = [
     ],
     essaySlug: "natural-evil-and-animal-suffering",
     essayTitle: "The Suffering God Never Ordered",
-    bookTitle: "Believe",
-    bookHref: "/books/believe",
+    bookTitle: "Why Believe?",
+    bookHref: "/books/why-believe",
   },
   {
     slug: "what-makes-us-human-in-the-age-of-ai",

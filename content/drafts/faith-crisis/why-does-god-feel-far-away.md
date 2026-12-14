@@ -6,9 +6,9 @@ audience: individuals
 format: essay
 status: draft
 read_time_minutes: 7
-excerpt: "The sense that God is distant is not a conclusion you reasoned your way to. It is the weather of an age. A pastor who came to faith from atheism on disenchantment, the buffered self, and why the thinness you feel is the ceiling of a house rather than the edge of the world."
+excerpt: "The sense that God is distant is not a conclusion you reasoned your way to. It is the weather of an age. A pastor on disenchantment, the buffered self, and why the thinness you feel is the ceiling of a house rather than the edge of the world."
 seo_keywords: "why does god feel so far away, why doesnt god feel real anymore, why is it so hard to believe in god, god feels distant, spiritual dryness, Charles Taylor A Secular Age immanent frame, buffered self, disenchantment and faith, silence of god"
-meta_description: "Why does God feel so far away? A pastor who came to faith from atheism on the disenchantment you inherited rather than chose, and the God who declines to be a spectacle."
+meta_description: "Why does God feel so far away? A pastor on the disenchantment you inherited rather than chose, and the God who declines to be a spectacle."
 publish_at: null
 ---
 

@@ -180,7 +180,7 @@ own blast radius.
   sentence is rewritten around the hole. Inventing one to make a paragraph land
   is the single unforgivable act here, and it is worse than the weak paragraph
   it fixes.
-- **Never invent biography.** James came to faith from atheism, was raised
+- **Never invent biography.
   without a father, has five sons, and pastors First Baptist Church of Fenton.
   Those are the facts you have. Do not extend them into a story that sounds
   right.

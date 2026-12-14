@@ -6,12 +6,12 @@ audience: individuals
 format: essay
 status: draft
 read_time_minutes: 13
-excerpt: "When I was an atheist this was the argument I kept at the top of the list. If the book were really from a good God, somewhere in all those pages it would say four words: own no human being. It never does. I no longer think that ends the conversation, but I understand why I thought it did."
-meta_description: "Why didn't the Bible ban slavery? A former atheist pastor takes the objection at full force, concedes the shameful history, and traces how the Bible's own logic ended slavery."
+ If the book were really from a good God, somewhere in all those pages it would say four words: own no human being. It never does. I no longer think that ends the conversation, but I understand why I thought it did."
+meta_description: "Why didn't the Bible ban slavery? A pastor takes the objection at full force, concedes the shameful history, and traces how the Bible's own logic ended slavery."
 seo_keywords: "why didnt the Bible ban slavery, does the Bible support slavery, slavery in the Bible, Bible and abolition, Christianity and slavery, Exodus 21:16 manstealing, Philemon slavery"
 ---
 
-When I was an atheist, I kept a short list of arguments I considered closed, and this one sat near the top. If your God is good, and your book is his word, then somewhere across its thousands of verses it should manage four words: own no human being. It never does. It regulates the thing instead. It tells masters how to treat their slaves and slaves how to obey their masters, and for the better part of two thousand years men who read it in the original languages, who preached it on Sundays and broke bread at its table, used it to buy and brand and sell other human beings. I did not hold this as a difficulty for the faith. I held it as the end of the conversation, the card you put on the table when the believer across from you has run out of others.
+ If your God is good, and your book is his word, then somewhere across its thousands of verses it should manage four words: own no human being. It never does. It regulates the thing instead. It tells masters how to treat their slaves and slaves how to obey their masters, and for the better part of two thousand years men who read it in the original languages, who preached it on Sundays and broke bread at its table, used it to buy and brand and sell other human beings. I did not hold this as a difficulty for the faith. I held it as the end of the conversation, the card you put on the table when the believer across from you has run out of others.
 
 So let me put the objection down at its full weight, because I carried it at full weight, and a version you can knock over is not the version that keeps an honest person awake.
 

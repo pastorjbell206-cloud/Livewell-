@@ -169,7 +169,7 @@ describe("Home's sections", () => {
     expect(sections[0].classList.contains("home-hero")).toBe(true);
     const signup = screen.getByRole("region", { name: "New essays, sent to you." });
     expect(sections[1]).toBe(signup);
-    const books = screen.getByRole("region", { name: "Books by James Bell" });
+    const books = screen.getByRole("region", { name: "Books by James C. Bell" });
     expect(sections[2]).toBe(books);
     expect(sections[3]).toBe(screen.getByRole("region", { name: "Press play on the whole story." }));
     expect(signup.querySelector(".home-hero")).toBeNull();
@@ -191,14 +191,14 @@ describe("Home's sections", () => {
     expect(covers.map((a) => a.getAttribute("href"))).toEqual([
       "/books/blind-spots",
       "/books/a-higher-allegiance",
-      "/books/believe",
+      "/books/why-believe",
     ]);
-    expect(covers.map((a) => a.textContent)).toEqual(["Blind Spots", "A Higher Allegiance", "Believe"]);
+    expect(covers.map((a) => a.textContent)).toEqual(["Blind Spots", "A Higher Allegiance", "Why Believe?"]);
     for (const img of covers.map((a) => a.querySelector("img")!)) {
-      expect(img.getAttribute("alt")).toBe("");
+      expect(img.getAttribute("alt")).toMatch(/^Cover of /);
       expect(img.getAttribute("loading")).toBe("lazy");
       expect(img.getAttribute("width")).toBe("400");
-      expect(img.getAttribute("height")).toBe("600");
+      expect(img.getAttribute("height")).toBe("640");
     }
     expect(within(books).getByRole("link", { name: "Read Blind Spots" }).getAttribute("href")).toBe("/books/blind-spots");
     expect(within(books).getByRole("link", { name: "All books" }).getAttribute("href")).toBe("/books");
@@ -297,7 +297,8 @@ describe("the welcome film in Home's hero", () => {
     const video = hero.querySelector("video")!;
     expect(video.getAttribute("preload")).toBe("none");
     expect(video.controls).toBe(false);
-    // Before the tap the frame is a card drawn in type: no picture to download, and no poster on the film.
+    // The inline drawing must leave with the play button even when motion is reduced.
+    expect(hero.querySelector(".home-hero__art")).toBeTruthy();
     // The only pictures in the hero are the steps' film stills, which wait until they are near.
     expect(hero.querySelector(".home-film img")).toBeNull();
     for (const img of Array.from(hero.querySelectorAll("img"))) expect(img.closest(".hero-step__art") && img.getAttribute("loading")).toBe("lazy");
@@ -308,6 +309,7 @@ describe("the welcome film in Home's hero", () => {
     expect(play).toHaveBeenCalledTimes(1);
     expect(video.controls).toBe(true);
     expect(hero.querySelector(".home-film__play")).toBeNull();
+    expect(hero.querySelector(".home-hero__art")).toBeNull();
     play.mockRestore();
   });
 

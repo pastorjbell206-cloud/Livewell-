@@ -31,11 +31,6 @@ const PLANNED: PlannedBook[] = [
     pitch: "What faithfulness looks like on the other side of cultural Christianity.",
     for: "pastors, Christians",
   },
-  {
-    title: "Raising Five Sons",
-    pitch: "What a father of five sons has had to unlearn about raising them. Formation over performance.",
-    for: "parents",
-  },
 ];
 
 function PlannedRow({
