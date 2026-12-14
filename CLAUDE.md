@@ -797,6 +797,16 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   plans and the worksheets for grief and abuse never ask. Held behind the
   same switch and key as `/support`: while either is off, nothing mounts.
   `docs/work/elite/bookshelf.md` has the ladder, the wording and the steps.
+  **Blind Spots direct sale (James, 2026-12-14)**: the one ebook that is sold,
+  at $6.99, EPUB and PDF together, through Stripe Checkout. The buy button
+  renders only when `EBOOK_STORE_ENABLED=true`. With the flag unset the page
+  does not offer a purchase. A Higher Allegiance and Why Believe? are not in
+  the catalog. The files are in the private Blob store
+  `livewell-ebooks-private`, read with `EBOOK_BLOB_READ_WRITE_TOKEN`, never
+  from `client/public`. The old free files under
+  `/ebook/the-monster-in-the-mirror/` redirect to `/books/blind-spots`.
+  Gifts on `/support` are unchanged. `$6.99` is printed for this one book
+  when the store is on. It is not printed in the meta description.
 - **Support this work, opened 2026-11-25 (James: the Stripe key is set;
   gifts still come to him personally, and all beyond what LiveWell costs to
   run goes to planting churches around the world through the Ends Initiative

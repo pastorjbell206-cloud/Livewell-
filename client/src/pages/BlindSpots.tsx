@@ -1,7 +1,9 @@
 /**
  * Blind Spots, LiveWell Press. Preview copy for James to review.
- * The earlier PDF and EPUB stay in the repo and are not linked.
- * Price, ISBN, page count, and release date stay null until they exist.
+ * The buy box renders only when the direct-sale store is on. With the
+ * store off, the page is the coming-soon note and the email field.
+ * Price, ISBN, page count, and release date stay null until they exist,
+ * except the ebook price, which the store prints when it is on.
  */
 import { Link } from "wouter";
 import Layout from "@/components/Layout";
@@ -9,7 +11,9 @@ import Place from "@/components/art/Place";
 import { SEOMeta, getBreadcrumbSchema } from "@/components/SEOMeta";
 import { BookNextSteps } from "@/components/BookNextSteps";
 import { PressBookCta } from "@/components/PressBookCta";
+import EbookBuyBox from "@/components/EbookBuyBox";
 import { PRESS_BIO, PRESS_AUTHOR, PRESS_PUBLISHER, PRESS_BOOKS, pressBookSchema } from "@/lib/pressBooks";
+import { useProductForSale } from "@/lib/ebookStore";
 import { SITE_URL } from "@/lib/site";
 
 const BOOK = PRESS_BOOKS["blind-spots"];
@@ -20,6 +24,7 @@ const eyebrow: React.CSSProperties = {
 };
 
 export default function BlindSpots() {
+  const sale = useProductForSale("blind-spots");
   return (
     <Layout>
       <SEOMeta
@@ -30,7 +35,7 @@ export default function BlindSpots() {
         type="book"
         author="James C. Bell"
         structuredData={[
-          pressBookSchema(BOOK),
+          pressBookSchema(BOOK, sale),
           getBreadcrumbSchema([
             { name: "Home", url: SITE_URL },
             { name: "Books", url: `${SITE_URL}/books` },
@@ -67,7 +72,8 @@ export default function BlindSpots() {
             <p style={{ fontFamily: "var(--F)", fontSize: "22px", lineHeight: 1.35, margin: "0 0 28px" }}>
               Every generation of Christians has been sure it was reading the Bible correctly.
             </p>
-            <PressBookCta book={BOOK} />
+            <EbookBuyBox product="blind-spots" tone="charcoal" amazonUrl={BOOK.amazonUrl} />
+            {sale ? null : <PressBookCta book={BOOK} />}
           </div>
         </div>
       </section>

@@ -14,11 +14,19 @@ import PageHead from "@/components/art/PageHead";
 import { SITE_URL, ogImageUrl } from "@/lib/site";
 import { BOOK_SHELF } from "@/lib/bookShelf";
 import { PRESS_AUTHOR, PRESS_PUBLISHER } from "@/lib/pressBooks";
+import { ebookPriceLabel } from "@shared/ebookCatalog";
+import { useProductForSale } from "@/lib/ebookStore";
 import { SHELF_ITEMS } from "@/lib/shelfItems";
 import SupportNote from "@/components/SupportNote";
 import { Link } from "wouter";
 
 const BOOKS = BOOK_SHELF;
+
+function BookStatus({ slug }: { slug: string }) {
+  const sale = useProductForSale(slug);
+  if (sale) return <p className="bk-meta">{ebookPriceLabel(sale.priceCents)}</p>;
+  return <p className="bk-meta">Coming soon. {PRESS_AUTHOR}.</p>;
+}
 
 export default function Books() {
   return (
@@ -54,7 +62,7 @@ export default function Books() {
                     </h2>
                     <p className="bk-sub">{b.sub}</p>
                     <p className="bk-line">{b.blurb}</p>
-                    <p className="bk-meta">Coming soon. {PRESS_AUTHOR}.</p>
+                    <BookStatus slug={b.slug} />
                     <p className="bk-more">
                       <Link href={b.href} className="btn--text">See what is in the book</Link>
                     </p>
