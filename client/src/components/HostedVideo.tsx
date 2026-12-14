@@ -178,7 +178,22 @@ export default function HostedVideo({
           </video>
         ) : (
           <button type="button" className="hv__start" onClick={() => setPlaying(true)} aria-label={left ? `${playLabel.replace(/^Play/, "Keep watching")} from ${clock(left)}: ${title}` : `${playLabel}: ${title} (${spokenLength(seconds)})`}>
-            <img src={poster} {...posterSet} alt="" loading="lazy" decoding="async" width={vertical ? 720 : 1280} height={vertical ? 1280 : 720} />
+            <img
+              key={poster}
+              src={poster} {...posterSet} alt="" loading="lazy" decoding="async"
+              width={vertical ? 720 : 1280} height={vertical ? 1280 : 720}
+              onError={({ currentTarget: image }) => {
+                // Retry the original once if a responsive thumbnail is unavailable.
+                // A missing poster must never block playback or collapse the frame.
+                if (image.srcset && image.currentSrc !== image.src) {
+                  image.removeAttribute("srcset");
+                  image.removeAttribute("sizes");
+                } else {
+                  image.style.visibility = "hidden";
+                }
+              }}
+              onLoad={({ currentTarget: image }) => { image.style.visibility = ""; }}
+            />
             <span className="hv__pill" aria-hidden="true">
               <Play size={18} fill="currentColor" />
               {left ? `Keep watching from ${clock(left)}` : playLabel}

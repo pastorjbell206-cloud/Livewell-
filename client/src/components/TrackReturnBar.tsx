@@ -2,9 +2,8 @@
  * TrackReturnBar: the way back to a track's session, shown on the page the
  * session sent the reader to ("Back to session 3 of 12"). The session notes
  * where the reader came from as they leave (lib/tracks setReturn, kept for
- * the sitting in sessionStorage); this draws that note as a small bar fixed
- * in a corner of whatever page they are on, so that page's own content is
- * never moved or changed. It goes when the reader comes back to the tracks,
+ * the sitting in sessionStorage); this draws that note above the reading
+ * so it cannot cover a film control or the last lines of a paragraph. It goes when the reader comes back to the tracks,
  * or hides it.
  *
  * Its own chunk: App.tsx asks for it only when a way back is set.
@@ -36,7 +35,7 @@ export default function TrackReturnBar() {
   if (!back || !offersReturn(location)) return null;
   return (
     <nav className="tr-back no-print" aria-label="Your track" data-testid="track-return">
-      <Link href={`/tracks/${back.slug}/${back.n}`} className="tr-back__link">
+      <Link href={`/tracks/${back.slug}/${back.n}#reflection`} className="tr-back__link">
         <ArrowLeft aria-hidden="true" size={18} strokeWidth={1.75} />
         {returnLabel(back)}
       </Link>

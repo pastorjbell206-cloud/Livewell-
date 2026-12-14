@@ -52,15 +52,26 @@
 
 /* The sessions of a track, in order. */
 .tk-steps{list-style:none;margin:var(--s-3) 0 0;padding:0;border-top:1.5px solid var(--ink)}
-.tk-step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:var(--s-3);padding:var(--s-3) 0;border-bottom:1px solid var(--borderdk)}
+.tk-step{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:var(--s-3);padding:var(--s-3) 0;border-bottom:1px solid var(--borderdk)}
 .tk-step__n{display:grid;place-items:center;width:48px;height:48px;border:1.5px solid var(--art-ink);border-radius:50%;background:var(--art-paper);color:var(--ink);font-family:var(--F);font-size:22px;line-height:1}
 .tk-step.is-done .tk-step__n{background:var(--ink);border-color:var(--ink);color:var(--bone)}
 .tk-step.is-next .tk-step__n{border-color:var(--mustard);border-width:2px}
 .tk-step__title{font-family:var(--F);font-weight:400;font-size:clamp(1.4rem,1.1rem + .9vw,1.85rem);line-height:1.12;letter-spacing:-.01em;color:var(--ink);margin:6px 0 4px}
 .tk-step__title a{color:inherit;text-decoration:none}
 .tk-step__title a:hover{text-decoration:underline;text-decoration-color:var(--mustard);text-decoration-thickness:1.5px;text-underline-offset:.14em}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .tk-step__n { transition: background-color 160ms, border-color 160ms }
+  .tk-step:not(.is-done):hover .tk-step__n { background:var(--light); border-color:var(--ink); color:var(--on-light) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tk-done__said { animation: tk-confirm 190ms ease-out }
+  @keyframes tk-confirm { from { opacity:.75; translate:0 3px } }
+}
 .tk-step__facts{font-family:var(--U);font-size:14.5px;line-height:1.5;color:var(--ink-muted);margin:0}
-.tk-step__go{gap:8px;margin-top:12px}
+/* The whole row opens the same session. Keep the start control above it. */
+.tk-step__title a::after { content:""; position:absolute; inset:0 }
+.tk-step__title a:focus-visible::after { outline:2px solid var(--ink); outline-offset:2px }
+.tk-step__go{position:relative;z-index:1;gap:8px;margin-top:12px}
 .tk-quiet-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font-family:var(--U);font-size:15px;font-weight:500;color:var(--ink-muted);text-decoration:underline;text-decoration-color:var(--borderdk);text-underline-offset:.22em;cursor:pointer}
 .tk-quiet-btn:hover{color:var(--ink)}
 

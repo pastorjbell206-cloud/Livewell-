@@ -393,15 +393,18 @@
 .pv-dhead__mark--3{right:14%;bottom:-14px}
 .pv-dhead__mark--4{right:-18px;top:44%;width:56px;height:56px}
 .pv-pcards{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-3);grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
-.pv-pcards--1,.pv-pcards--2{--cols:2}
+.pv-pcards--1{--cols:1;max-width:30rem}
+.pv-pcards--2{--cols:2}
 .pv-pcards--3{--cols:3}
 .pv-pcards--4{--cols:4}
 .pv-pcards>li{display:flex}
-.pv-pcard{flex:1;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 1px 0 var(--border),0 18px 40px -34px var(--art-ink);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.pv-pcard:hover,.pv-pcard:focus-visible{transform:translateY(-6px);box-shadow:0 1px 0 var(--border),0 30px 50px -30px var(--art-ink)}
+.pv-pcard{flex:1;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 1px 0 var(--border),0 18px 40px -34px var(--art-ink);transition:border-color 160ms var(--ease)}
+.pv-pcard:is(:hover,:focus-visible) .pv-pcard__name{text-decoration:underline;text-decoration-color:var(--mustard);text-decoration-thickness:1px;text-underline-offset:.15em}
 .pv-pcard__art{display:block;aspect-ratio:4 / 3;background:var(--art-paper);overflow:hidden;border-bottom:1px solid var(--border)}
-.pv-pcard__art svg{display:block;width:100%;height:100%;transition:transform .6s var(--ease)}
-.pv-pcard:hover .pv-pcard__art svg{transform:scale(1.05)}
+.pv-pcard__art svg{display:block;width:100%;height:100%;transition:transform .28s var(--ease)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .pv-pcard:hover .pv-pcard__art svg { transform:scale(1.025) }
+}
 .pv-pcard__body{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:6px;padding:20px 22px 24px}
 .pv-pcard__top{flex-wrap:wrap;order:-1;display:inline-flex;align-items:center;gap:8px;font-family:var(--U);font-size:12.5px;font-weight:500;color:var(--ink-muted)}
 .pv-pcard__name{font-family:var(--F);font-size:clamp(1.5rem,1.25rem + .7vw,1.875rem);line-height:1.08;letter-spacing:-.01em}
@@ -425,12 +428,24 @@
   .pv-dhead__stage{order:-1;padding:16px 16px 28px;max-width:460px}
   .pv-dhead__mark{width:56px;height:56px}
   .pv-dhead__mark--4{display:none}
-  .pv-pcards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);margin:0 calc(var(--gutter) * -1);padding:4px var(--gutter) 20px;scrollbar-width:none}
-  .pv-pcards::-webkit-scrollbar{display:none}
-  .pv-pcards>li{flex:0 0 min(90%, max(16rem, 78%));min-width:0;scroll-snap-align:start}
-  .pv-pcard:hover{transform:none}
+  .pv-pcards>li{min-width:0}
   .pv-pcard__body{padding:16px}
   .pv-pcard__art{width:100%;min-width:0}
+}
+/* On phones, let the reader see the entire list by scrolling normally.
+   Keep the plates beside the words and the whole row tappable. */
+@media (max-width:679px){
+  .pv-pcards{--cols:1;gap:0}
+  html:root .pv-pcards .pv-pcard {
+    flex-direction:row; align-items:flex-start; gap:clamp(.8rem,4vw,1.25rem);
+    padding-block:1.15rem; border:0; border-bottom:1px solid var(--borderdk);
+    border-radius:0; background:transparent; box-shadow:none; overflow:visible;
+  }
+  .pv-pcards .pv-pcard__art{flex:0 0 clamp(4.25rem,23vw,8.5rem);border:0;border-radius:var(--lw-r-sm)}
+  .pv-pcards .pv-pcard__body{flex:1; padding:0; gap:.4rem}
+  .pv-pcards .pv-pcard__name{font-size:clamp(1.4rem,5vw,1.7rem)}
+  .pv-pcards .pv-pcard__line{font-size:.9375rem}
+  .pv-pcards .ac-card__go{padding-top:.35rem}
 }
 
 .pv-pcard h3.pv-pcard__name,.pv-pcard h2.pv-pcard__name{margin:0;font-weight:400}

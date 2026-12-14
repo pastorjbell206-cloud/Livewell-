@@ -151,7 +151,7 @@ html:root .home-sec--stage .btn { color: var(--on-light); background: var(--ligh
   .home-hero .home-film__card { padding-inline: .9rem }
   .home-hero .home-film__pill { font-size: 0; padding: 0; width: 44px; flex: none; justify-content: center; gap: 0 }
 }
-@media (max-width: 800px) {
+@media (max-width: 719px) {
   .home-hero { padding-block: 1.5rem 2rem }
   .home-hero__inner { display: flex; flex-direction: column; align-items: stretch; gap: 1.65rem; max-width: 38rem }
   .home-hero__words { order: 1 }
@@ -295,31 +295,122 @@ html:root .ac-map__level:is(:hover,:focus-visible) { background: var(--bone-warm
   html:root .ac-map__you > svg { width: 4.5rem; height: 4.5rem; flex: none }
 }
 
+/* Phone and tablet menus keep every room reachable, even with a short
+   landscape viewport. Preserve keyboard order across the two groups. */
+.sn-sheet-in :is(.sn-sheet-door, .sn-sheet-room, .sn-sheet-row) {
+  overflow-wrap:anywhere; scroll-margin-block:.5rem;
+}
+.sn-sheet-in .sn-sheet-door svg, .sn-sheet-in .sn-sheet-room__art { flex-shrink:0 }
+.sn-sheet-in .sn-sheet-room { min-height:52px }
+.sn-sheet-in .sn-sheet-row { font-size:.9375rem }
+@media (min-width:720px) and (max-width:1119px) {
+  .sn-sheet-in {
+    max-width:60rem; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto max-content 1fr auto;
+    gap:0 clamp(1.5rem,4vw,3rem); align-items:start;
+  }
+  .sn-sheet .sn-start { grid-column:1/-1; margin-bottom:1rem }
+  .sn-sheet-label { grid-column:1; margin-block:0 .6rem }
+  .sn-sheet .sn-sheet-ways { grid-column:1; grid-row:3; grid-template-columns:1fr }
+  .sn-sheet .sn-sheet-way { gap:1rem; min-height:55px; padding:.3rem 0 }
+  .sn-sheet .sn-sheet-way__name { font-size:1rem }
+  .sn-sheet-doors { grid-column:2; grid-row:2 / span 2; border-top:0 }
+  .sn-sheet .sn-sheet-more { grid-column:1/-1; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .sn-sheet .sn-sheet-rooms { padding-left:0 }
+}
+@media (max-height:510px) and (max-width:1119px) {
+  .sn-sheet { padding-block-start:0 }
+  .sn-sheet .sn-start { padding-block:.45rem; margin-bottom:.55rem }
+  .sn-sheet .sn-sheet-rooms { padding-bottom:0 }
+  .sn-sheet .sn-sheet-way,.sn-sheet .sn-sheet-door { min-height:48px; padding-block:.2rem }
+}
+@media (min-width:720px) and (max-width:950px) {
+  .home-hero { padding-block:2rem 2.25rem }
+  .home-hero__inner { row-gap:1.8rem; column-gap:clamp(1.4rem,3.5vw,2rem) }
+  .home-hero__line { margin:1rem 0; font-size:1rem; line-height:1.55 }
+  .home-hero__title { font-size:clamp(1.92rem,4.35vw,2.58rem) }
+  .home-hero .home-film__title { font-size:1.38rem }
+  .welcome-label { font-size:.75rem; letter-spacing:.1em; gap:.55rem; margin-bottom:.85rem }
+  .hero-steps { padding-block:1.45rem }
+  .hero-steps li { padding-inline:.9rem }
+  .hero-step__r { font-size:1.5rem }
+  .hero-step__l { font-size:.96rem }
+  .home-roads__list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem 1rem }
+}
+@media (max-width:359px) {
+  .welcome-label { letter-spacing:.09em; gap:.5rem; font-size:.75rem }
+  .welcome-label::before { width:1.65rem }
+}
+@media (min-width:481px) and (max-width:719px) {
+  .home-hero__inner { max-width:33rem }
+  .home-hero__line { max-width:54ch }
+}
+/* A short landscape screen should show the headline and controls without
+   first having to scroll past a full-width film. */
+@media (min-width:560px) and (max-width:719px) and (max-height:460px) {
+  .home-hero__inner { max-width:none; display:grid; grid-template-columns:1.12fr 1fr; gap:1.25rem }
+  .home-hero__title { font-size:clamp(1.65rem,4.55vw,2rem) }
+  .home-hero .home-film__title { font-size:1.15rem }
+  .home-hero__line { font-size:1rem; line-height:1.4 }
+  .home-hero__side { align-self:center }
+  .welcome-label { font-size:.72rem; letter-spacing:.08em }
+}
+/* Preserve the text hierarchy and the illustrations at enlarged type sizes. */
+@media (max-width:540px) {
+  .home-hero__title a { white-space:normal }
+  .lw-main .home-hero__title { text-wrap:pretty }
+  .sn-sheet .sn-sheet-way__name { line-height:1.25 }
+}
+@media (min-width:761px) and (max-width:950px) {
+  html:root .ac-map__level { padding:.5rem .72rem }
+  html:root .ac-map__levels { padding-block:.75rem }
+  html:root .ac-map__name { font-size:.95rem; line-height:1.4 }
+}
+
 /* Real content is visible by default. No entrance sequence is needed to use
    a link, return to a bookmark, open a transcript or print a page. */
-@keyframes lw-section-in {
-  from { opacity: .65; translate: 0 .45rem }
-  to { opacity: 1; translate: 0 0 }
+:root {
+  --lw-feedback: 150ms;
+  --lw-panel: 190ms;
+  --lw-enter: 290ms;
+  --lw-out: cubic-bezier(.2,.68,.25,1);
 }
-@keyframes lw-panel-in {
-  from { opacity: .5; translate: 0 -.35rem }
-  to { opacity: 1; translate: 0 0 }
-}
-@keyframes lw-page-in { from { opacity: .8 } to { opacity: 1 } }
-@media screen and (prefers-reduced-motion: no-preference) {
-  .lw-main.lw-page-in { animation: lw-page-in 170ms ease-out }
-  .lw-arrive:not(:focus-within) { animation: lw-section-in 380ms var(--motion-ease) }
-  :is(.sn-panel,.sn-sheet,.sn-sheet-rooms,.sn-find > div,.home-film__words[open] ol) { animation: lw-panel-in 205ms var(--ease) }
-  :is(.sn-search,.sn-way,.sn-sheet-room,.sn-subscribe,.home-find__go,.home-film__pill,.lw-main .btn,.lw-main .st-action,.lw-main .pg-action,.ac-map__level) {
-    transition: background-color 180ms, color 180ms, border-color 180ms, translate 180ms var(--ease);
+@keyframes lw-section-in { from { opacity:.78; translate:0 .38rem } }
+@keyframes lw-panel-in { from { opacity:.72; translate:0 -.3rem } }
+@keyframes lw-page-in { from { opacity:.84 } }
+@keyframes lw-answer-in { from { opacity:.78; translate:0 .2rem } }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .lw-main.lw-page-in { animation:lw-page-in 170ms ease-out }
+  .lw-arrive:not(:focus-within) { animation:lw-section-in var(--lw-enter) var(--lw-out) }
+  :is(.sn-panel,.sn-sheet,.sn-sheet-rooms,.sn-find > div,.home-film__words[open] ol) {
+    animation:lw-panel-in var(--lw-panel) var(--lw-out);
   }
-  .sn-way__art svg,.sn-sheet-way__art svg,.home-hero__art svg { transition: scale 460ms var(--ease) }
-  :is(.home-film__play,.sn-search,.home-find__go,.lw-main .btn,.sn-subscribe,.lw-main .st-action):active { translate: 0 1px }
+  :is(.sn-search,.sn-way,.sn-sheet-room,.sn-sheet-way,.sn-subscribe,.home-find__go,.home-film__pill,
+      .lw-main .btn,.lw-main .st-action,.lw-main .pg-action,.ac-map__level,.belief-quiz__choice,.sb-switch button) {
+    transition:background-color var(--lw-feedback), color var(--lw-feedback), border-color var(--lw-feedback),
+      translate var(--lw-feedback) var(--lw-out);
+  }
+  :is(.home-film__play,.sn-search,.home-find__go,.lw-main .btn,.sn-subscribe,.lw-main .st-action,
+    .lw-main .pg-action,.sn-sheet-way,.sn-sheet-room,.belief-quiz__choice,.sb-switch button):active:not(:disabled) {
+    translate:0 1px; transition-duration:70ms
+  }
+  .lw-main details[open] > :is(p,ul,div):first-of-type { animation:lw-answer-in var(--lw-panel) var(--lw-out) }
+  .belief-quiz progress::-webkit-progress-value { transition:width var(--lw-panel) var(--lw-out) }
+  .sn-way__art svg,.sn-sheet-way__art svg,.home-hero__art svg,.ac-card__go svg,.hero-step__r {
+    transition:scale var(--lw-enter) var(--lw-out), translate var(--lw-panel) var(--lw-out)
+  }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  :is(.sn-way,.sn-sheet-way):hover svg, .home-hero__side:has(.home-film__play:hover) .home-hero__art svg { scale: 1.025 }
-  .sn-search:hover { background: var(--bone-warm) }
-  :is(.lw-main .btn,.lw-main .st-action,.sn-subscribe,.home-find__go):hover { translate: 0 -2px }
+  :is(.sn-way,.sn-sheet-way):hover svg, .home-hero__side:has(.home-film__play:hover) .home-hero__art svg { scale:1.025 }
+  .sn-search:hover { background:var(--bone-warm) }
+  :is(.lw-main .btn,.lw-main .st-action,.lw-main .pg-action,.sn-subscribe,.home-find__go):hover:not(:active,:disabled) { translate:0 -2px }
+  .ac-card:hover .ac-card__go svg, .hero-step:hover .hero-step__r { translate:3px 0 }
+}
+@media (prefers-reduced-motion:reduce), (hover:none) {
+  .lw-main :is(.home-desk__lead,.lw-door):is(:hover,:focus-visible) .lw-frame,
+  .lw-main :is(.ed-card,.st-card):is(:hover,:focus-visible),
+  .lw-main .home-book:hover .home-book__cover,
+  .lw-main .pv-dessay:hover .pv-dessay__mark { transform:none; box-shadow:none }
 }
 @media print {
   .home-hero__side, .home-find, .persistent-help-tab { display: none }

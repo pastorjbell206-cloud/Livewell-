@@ -54,9 +54,15 @@ function servePublic() {
 
 function renderAt(p: string) {
   const loc = memoryLocation({ path: p, record: true });
+  // memoryLocation includes the hash in its pathname. Browser routes match
+  // just the path, with the fragment kept in the recorded navigation.
+  function usePathname(): ReturnType<typeof loc.hook> {
+    const [path, navigate] = loc.hook();
+    return [path.split("#")[0], navigate];
+  }
   const view = render(
     <TestProviders>
-      <Router hook={loc.hook}>
+      <Router hook={usePathname}>
         <Switch>
           <Route path="/tracks" component={Tracks} />
           <Route path="/tracks/:slug" component={Track} />
@@ -389,7 +395,7 @@ describe("the way back", () => {
     await screen.findByText("Another page");
     const bar = screen.getByTestId("track-return");
     const back = within(bar).getByRole("link", { name: "Back to session 5 of 12" });
-    expect(back.getAttribute("href")).toBe("/tracks/new-to-this/5");
+    expect(back.getAttribute("href")).toBe("/tracks/new-to-this/5#reflection");
 
     fireEvent.click(back);
     await screen.findByRole("heading", { level: 1, name: "How to pray" });

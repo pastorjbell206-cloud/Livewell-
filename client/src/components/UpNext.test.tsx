@@ -20,6 +20,21 @@ function playToEnd(container: HTMLElement) {
 }
 
 describe("the player", () => {
+  it("retains playback if the smaller poster and its full-size fallback both fail", () => {
+    const { container } = render(
+      <HostedVideo src="/movie.mp4" poster="/poster.jpg" title="A film" seconds={65} progressKey="test:poster"
+        posterSet={{ srcSet: "/small.jpg 480w, /poster.jpg 960w", sizes: "100vw" }} />
+    );
+    const poster = container.querySelector("img")!;
+    fireEvent.error(poster);
+    expect(poster.hasAttribute("srcset")).toBe(false);
+    expect(poster.getAttribute("src")).toBe("/poster.jpg");
+    fireEvent.error(poster);
+    expect(poster.style.visibility).toBe("hidden");
+    fireEvent.click(screen.getByRole("button", { name: /^Play: A film/ }));
+    expect(container.querySelector("video")?.controls).toBe(true);
+  });
+
   it("has no video until Play, then a captions track, and offers what comes after only at the end", () => {
     const { container } = render(<HostedVideo src="https://x.test/a.mp4" poster="https://x.test/a.jpg" title="A film" seconds={65} progressKey="test:a" captions="/captions/films/a.vtt" after={<p>after the film</p>} />);
     expect(container.querySelector("video")).toBeNull();

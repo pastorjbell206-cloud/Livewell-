@@ -80,6 +80,15 @@ function SessionBody({ track, s }: { track: Track; s: Session }) {
     changeRequested.current = false;
     completion.current?.querySelector<HTMLElement>(".tk-done__said, button")?.focus();
   }, [isDone]);
+  // The linked reading returns to the next question once the session has
+  // loaded. Focus the label, keeping the phone keyboard closed until a tap.
+  useEffect(() => {
+    if (window.location.hash !== "#reflection") return;
+    const prompt = document.getElementById("reflection");
+    prompt?.focus({ preventScroll: true });
+    prompt?.scrollIntoView?.({ block: "start", behavior: "instant" });
+  }, [track.slug, s.n]);
+
   const prev = track.sessions[s.n - 2];
   const next = track.sessions[s.n];
 
@@ -154,7 +163,7 @@ function SessionBody({ track, s }: { track: Track; s: Session }) {
         </div>
 
         <div className="tk-part">
-          <p className="tk-label">
+          <p className="tk-label" id="reflection" tabIndex={-1}>
             <HelpCircle aria-hidden="true" size={18} strokeWidth={1.75} />
             Then come back to these three
           </p>

@@ -74,7 +74,7 @@ export default function Academy() {
               <li>
                 <Milestone aria-hidden="true" size={26} strokeWidth={1.5} />
                 <span>
-                  <strong>Five levels, one road.</strong> {data ? `${all.length} programs, ${slugs.length} tracks, ${sessions} sessions in all.` : ""}
+                  <strong>Five levels, one road.</strong> {road ? `The five levels cover ${road.total} sessions. The optional programs add ${sessions - road.total} more, for ${sessions} in all.` : ""}
                 </span>
               </li>
               <li>

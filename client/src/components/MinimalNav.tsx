@@ -159,6 +159,21 @@ export default function MinimalNav() {
     return () => desktop.removeEventListener?.("change", reset);
   }, []);
 
+  // Opening a different group collapses the old one. Keep the tapped row
+  // and the beginning of its list visible inside the sheet, even in landscape.
+  useEffect(() => {
+    if (!mobileOpen || !sheetDoor) return;
+    const sheet = sheetRef.current;
+    const trigger = sheet?.querySelector<HTMLElement>(".sn-sheet-door[aria-expanded=true]");
+    if (!sheet || !trigger) return;
+    const panel = sheet.getBoundingClientRect();
+    const row = trigger.getBoundingClientRect();
+    const room = Math.min(220, panel.height - row.height - 16);
+    if (row.top < panel.top || row.bottom + room > panel.bottom) {
+      sheet.scrollTop += row.top - panel.top - 12;
+    }
+  }, [mobileOpen, sheetDoor]);
+
   // A click anywhere outside the bar's doors folds an open panel.
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -258,12 +273,20 @@ export default function MinimalNav() {
         (event.shiftKey ? last : first).focus();
       }
     };
+    const fitSheet = () => {
+      if (!navHeader || !sheetRef.current) return;
+      const offset = Math.ceil(navHeader.getBoundingClientRect().bottom);
+      sheetRef.current.style.height = `calc(100dvh - ${offset}px)`;
+    };
     if (mobileOpen) {
+      fitSheet();
+      window.addEventListener("resize", fitSheet);
       sheetRef.current?.querySelector<HTMLElement>("a,button")?.focus();
       document.addEventListener("keydown", onTab);
     }
     return () => {
       isolated.forEach((el) => { el.inert = false; });
+      window.removeEventListener("resize", fitSheet);
       document.removeEventListener("keydown", onTab);
       document.body.style.overflow = prev;
     };
@@ -554,10 +577,13 @@ export default function MinimalNav() {
                   key={door.id}
                   className="sn-door"
                   onMouseEnter={() => {
+                    if (window.matchMedia?.("(any-hover: none)").matches) return;
                     if (!open) hoverOpened.current = door.id;
                     setOpenDoor(door.id);
                   }}
-                  onMouseLeave={() => {
+                  onMouseLeave={(event) => {
+                    if (window.matchMedia?.("(any-hover: none)").matches) return;
+                    if (event.currentTarget.querySelector(".sn-panel:focus-within")) return;
                     hoverOpened.current = null;
                     if (open) setOpenDoor(null);
                   }}
