@@ -57,6 +57,7 @@ const Believe = lazy(() => import("./pages/Believe"));
 const DeconstructionOfFaith = lazy(() => import("./pages/DeconstructionOfFaith"));
 const BlindSpots = lazy(() => import("./pages/BlindSpots"));
 const BlindSpotsKit = lazy(() => import("./pages/BlindSpotsKit"));
+const BlindSpotsKitSample = lazy(() => import("./pages/BlindSpotsKitSample"));
 const TheReliabilityOfScripture = lazy(() => import("./pages/TheReliabilityOfScripture"));
 const BibleAndHomosexuality = lazy(() => import("./pages/BibleAndHomosexuality"));
 const BibleAndTransgenderIdentity = lazy(() => import("./pages/BibleAndTransgenderIdentity"));
@@ -594,6 +595,7 @@ function Router() {
         <Route path="/books/raising-believers/thank-you" component={ToDownloadsRedirect} />
         <Route path="/books/the-monster-in-the-mirror/thank-you" component={RenamedBook1Redirect} />
         <Route path="/books/blind-spots" component={BlindSpots} />
+        <Route path="/books/blind-spots-kit/sample" component={BlindSpotsKitSample} />
         <Route path="/books/blind-spots-kit" component={BlindSpotsKit} />
         <Route path="/books/the-reliability-of-scripture/thank-you" component={ToDownloadsRedirect} />
         <Route path="/books/the-reliability-of-scripture" component={TheReliabilityOfScripture} />

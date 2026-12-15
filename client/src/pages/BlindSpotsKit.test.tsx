@@ -1,39 +1,43 @@
 /**
- * The Blind Spots church kit: prices, no checkout, and a sample signup
- * that also joins the newsletter.
+ * The Blind Spots church kit: the approved page, the free sample, and no checkout.
  */
-import { describe, expect, it, vi, afterEach } from "vitest";
-import { fireEvent } from "@testing-library/react";
-import { track as vercelTrack } from "@vercel/analytics";
+import { describe, expect, it } from "vitest";
 import { renderWithProviders } from "@/test/harness";
 import BlindSpotsKit from "./BlindSpotsKit";
-
-vi.mock("@vercel/analytics", () => ({ track: vi.fn() }));
+import BlindSpotsKitSample from "./BlindSpotsKitSample";
 
 describe("Blind Spots church study kit", () => {
-  it("shows the prices, the coming terms, and the sample signup", () => {
+  it("shows the prices, the licensing line, and the free sample, with no checkout", () => {
     const { container } = renderWithProviders(<BlindSpotsKit />);
     const text = container.textContent ?? "";
-    expect(text).toContain("$149");
-    expect(text).toContain("$79");
-    expect(text).toContain("churches under 100");
-    expect(text).toContain("Full terms coming soon.");
-    expect(text).toContain("The Session 1 sample is not public yet.");
-    expect(text).toContain("Signing up also subscribes you to the free LiveWell newsletter.");
-    expect(text).not.toMatch(/Gather|Saturate|testimonial|Buy now|Add to cart|Checkout/i);
+    expect(text).toContain("$149 per congregation");
+    expect(text).toContain("$79 for churches under 100");
+    expect(text).toContain("The kit opens for licensing in January 2027.");
+    expect(text).not.toContain("average weekly attendance");
+    expect(text).not.toMatch(/\[[A-Za-z]/);
+    expect(text).not.toMatch(/VERIFY|JB DECISION|Full terms coming soon|Buy now|Add to cart|Checkout|testimonial/i);
     expect(text).not.toMatch(/\u2014/);
-    const form = container.querySelector("form");
-    expect(form).toBeTruthy();
-    expect(form?.textContent).toContain("Tell me when the sample is ready");
+    expect(text).not.toContain("Tell me when the sample is ready");
+    expect(text).not.toContain("The Session 1 sample is not public yet.");
+    expect(container.querySelector('a[href="/books/blind-spots-kit/sample"]')).toBeTruthy();
+    expect(container.querySelector('a[href="/downloads/blind-spots-session-1-sample.pdf"]')).toBeTruthy();
     expect(container.querySelector('a[href*="checkout"], button[name="checkout"]')).toBeNull();
-    form?.addEventListener("submit", (e) => e.preventDefault());
-    const email = form?.querySelector('input[name="email"]') as HTMLInputElement;
-    email.value = "reader@example.com";
-    fireEvent.submit(form!);
-    expect(vi.mocked(vercelTrack)).toHaveBeenCalledWith("newsletter_signup_started", { source: "kit-blind-spots" });
   });
 });
 
-afterEach(() => {
-  vi.clearAllMocks();
+describe("Blind Spots Session 1 sample", () => {
+  it("renders the leader and participant pages and links the unchanged PDF", () => {
+    const { container } = renderWithProviders(<BlindSpotsKitSample />);
+    const text = container.textContent ?? "";
+    expect(text).toContain("The Idol on the Altar");
+    expect(text).toContain("Part 1. For the leader");
+    expect(text).toContain("Part 2. For participants");
+    expect(text).toContain("The kit opens for licensing in January 2027.");
+    expect(text).not.toMatch(/\[[A-Za-z]/);
+    expect(text).not.toContain("average weekly attendance");
+    expect(container.querySelector('a[href="/downloads/blind-spots-session-1-sample.pdf"]')).toBeTruthy();
+    const html = container.innerHTML;
+    expect(html).not.toContain("> —");
+    expect(html).toContain("incurable—who can understand it?");
+  });
 });
