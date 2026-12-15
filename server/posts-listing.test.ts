@@ -209,29 +209,23 @@ describe("the rule itself, the same in both runtimes", () => {
 });
 
 describe("public shelf on a database-free preview", () => {
-  it("reads an eligible essay and excludes unrelated or unpublished rows", async () => {
+  it("does not ask production for a live essay that already ships in the bundle", async () => {
     const slug = "women-in-church-history";
-    const post = { slug, published: 1, title: "Published essay", body: "Full text" };
-    const api = vi.fn(async (url: URL) => {
-      expect(url.origin).toBe("https://www.livewellbyjamesbell.co");
-      const data = url.pathname.endsWith("getBySlug") ? post : [
-        post, { slug: "blind-spots", published: false }, { slug: "unlisted", published: 1 },
-      ];
-      return Response.json([{ result: { data: superjson.serialize(data) } }]);
+    const api = vi.fn(async () => {
+      throw new Error("production should not be called");
     });
     vi.stubGlobal("fetch", api);
     vi.stubEnv("VERCEL_ENV", "preview");
     try {
       const rows = await prodSingle({ slugs: [slug, "blind-spots", "unlisted"] });
-      expect(slugs(rows)).toEqual([slug]);
-      const { body } = await callProd(["posts.getBySlug"], [{ slug }]);
-      expect(superjson.deserialize(body[0].result.data)).toEqual(post);
+      expect(slugs(rows)).not.toContain(slug);
+      await callProd(["posts.getBySlug"], [{ slug }]);
       await callProd(["posts.getBySlug"], [{ slug: "unlisted" }]);
-      expect(api).toHaveBeenCalledTimes(2);
+      expect(api).not.toHaveBeenCalled();
       vi.stubEnv("VERCEL_ENV", "production");
       await callProd(["posts.getBySlug"], [{ slug }]);
       await prodSingle({ slugs: [slug] });
-      expect(api).toHaveBeenCalledTimes(2);
+      expect(api).not.toHaveBeenCalled();
     } finally {
       vi.unstubAllGlobals();
       vi.unstubAllEnvs();

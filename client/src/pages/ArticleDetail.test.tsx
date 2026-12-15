@@ -35,6 +35,18 @@ function essayFetch(post: Record<string, unknown> = {}): typeof fetch {
   const offline = offlineFetch();
   return (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(String(input instanceof Request ? input.url : input), "http://localhost");
+    if (url.pathname === `/essays/${SLUG}.json`) {
+      return new Response(
+        JSON.stringify({
+          slug: SLUG,
+          title: typeof post.title === "string" ? post.title : TITLE,
+          excerpt: typeof post.excerpt === "string" ? post.excerpt : "An excerpt",
+          body: typeof post.body === "string" ? post.body : BODY,
+          updated: "2026-12-11T00:00:00.000Z",
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    }
     if (!url.pathname.startsWith("/api/trpc/")) return offline(input, init);
     const procs = decodeURIComponent(url.pathname.slice("/api/trpc/".length)).split(",");
     const body = procs.map((p) =>
@@ -73,8 +85,8 @@ function essayFetch(post: Record<string, unknown> = {}): typeof fetch {
  * and, on a busy machine, gave up before the essay was drawn. untilDrawn waits
  * for the drawing itself (test/harness.tsx); the heading is then checked once.
  */
-async function renderEssay() {
-  window.history.pushState({}, "", `/writing/${SLUG}`);
+async function renderEssay(slug = SLUG) {
+  window.history.pushState({}, "", `/writing/${slug}`);
   const view = renderWithProviders(
     <Switch>
       <Route path="/writing/:slug" component={ArticleDetail} />
@@ -352,7 +364,7 @@ describe("/writing/:slug, Crossway's notice", () => {
       "fetch",
       vi.fn(essayFetch({ body: 'Opening words.\n\n"Appoint for us a king to judge us like all the nations" (1 Samuel 8:5).' }))
     );
-    await renderEssay();
+    await renderEssay("an-older-essay-from-the-database");
     expect(screen.queryByText(ESV_NOTICE)).not.toBeInTheDocument();
   });
 

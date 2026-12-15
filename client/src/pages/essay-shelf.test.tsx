@@ -25,6 +25,24 @@ function trpcFetch(answers: Answers): typeof fetch {
   const offline = offlineFetch();
   return (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(String(input instanceof Request ? input.url : input), "http://localhost");
+    if (url.pathname.startsWith("/essays/") && url.pathname.endsWith(".json")) {
+      const slug = decodeURIComponent(url.pathname.slice("/essays/".length, -".json".length));
+      const post = answers["posts.getBySlug"];
+      if (post && typeof post === "object" && (post as { slug?: string }).slug === slug) {
+        const row = post as { slug: string; title?: string; excerpt?: string; body?: string };
+        return new Response(
+          JSON.stringify({
+            slug,
+            title: row.title ?? slug,
+            excerpt: row.excerpt ?? "",
+            body: row.body ?? "",
+            updated: "2026-12-11T00:00:00.000Z",
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        );
+      }
+      return offline(input, init);
+    }
     if (!url.pathname.startsWith("/api/trpc/")) return offline(input, init);
     const procs = decodeURIComponent(url.pathname.slice("/api/trpc/".length)).split(",");
     const body = procs.map((p) =>
@@ -245,6 +263,7 @@ describe("/writing/:slug off the shelf", () => {
         trpcFetch({
           "posts.getBySlug": {
             ...row("when-the-church-married-empire", "When the Church Married Empire", "2026-06-09T02:40:57.000Z"),
+            excerpt: "Why the church’s alliance with empire began long before the modern culture wars.",
             body: "The body of the chapter itself. ".repeat(40),
           },
         })
