@@ -30,7 +30,7 @@ function bundle(root) {
     splitting: false,
     packages: "external",
     alias: { "@": path.join(root, "client/src"), "@shared": path.join(root, "shared"), "@assets": path.join(root, "attached_assets") },
-    loader: { ".css": "empty", ".png": "empty", ".jpg": "empty", ".jpeg": "empty", ".webp": "empty", ".svg": "text", ".woff2": "empty", ".mp4": "empty" },
+    loader: { ".css": "empty", ".png": "empty", ".jpg": "empty", ".jpeg": "empty", ".webp": "empty", ".svg": "text", ".md": "text", ".woff2": "empty", ".mp4": "empty" },
     define: { "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', "import.meta.env.SSR": "true" },
     logLevel: "silent",
     absWorkingDir: root,
