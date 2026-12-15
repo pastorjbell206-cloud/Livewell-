@@ -696,6 +696,14 @@ async function main() {
   // each day's passage printed verbatim from the BSB.
   written.push(...(await buildSeasonalPacks(ROOT, (ref) => passage(ref).text)));
 
+  // The free Session 1 sample is a finished PDF, not generated. Copy it
+  // unchanged, title page included, into the downloads folder the build serves.
+  const sampleSrc = path.join(ROOT, "content/samples/blind-spots-session-1-sample.pdf");
+  const sampleOut = path.join(ROOT, "client/public/downloads/blind-spots-session-1-sample.pdf");
+  fs.mkdirSync(path.dirname(sampleOut), { recursive: true });
+  fs.copyFileSync(sampleSrc, sampleOut);
+  written.push(sampleOut);
+
   let total = 0;
   let smallest = Infinity;
   for (const p of written) {

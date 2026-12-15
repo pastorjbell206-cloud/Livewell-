@@ -1312,6 +1312,12 @@ h1, h2, h3 { text-wrap: balance; }
 /* A one-line opening paragraph is shorter than the cap; contain the float so
    the next paragraph starts below it instead of being indented around it. */
 .article-body p:first-of-type{display:flow-root}
+/* The church-kit sample is a study document, not an essay opening. */
+.kit-sample p:first-of-type::first-letter{font-family:inherit;font-size:inherit;float:none;line-height:inherit;padding:0;margin:0;color:inherit;font-weight:inherit}
+.kit-sample p:first-of-type{display:block}
+.kit-sample table{width:100%;border-collapse:collapse;font-size:0.92em;line-height:1.45}
+.kit-sample th,.kit-sample td{border-bottom:1px solid var(--border);text-align:left;vertical-align:top;padding:0.45em 0.75em 0.45em 0}
+.kit-sample hr{border:0;border-bottom:1px solid var(--ink);margin:0.7em 0;max-width:36em}
 .article-body blockquote{font-family:var(--F);font-size:24px;font-style:italic;font-weight:400;line-height:1.4;color:var(--ink);max-width:60ch;border-left:2px solid var(--mustard);padding:.2em 0 .2em 1.4em;margin:2em 0;letter-spacing:-.005em}
 .article-body blockquote p{max-width:none}
 .article-body a{color:var(--ink);border-bottom:1px solid var(--mustard);transition:background-color .2s}
