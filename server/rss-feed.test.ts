@@ -26,7 +26,7 @@ afterAll(() => {
   vi.unstubAllEnvs();
 });
 
-const live = shelf.essays.find((e) => e.status === "live" && !ESSAY_OVERRIDES.some((o) => o.slug === e.slug))!;
+const live = shelf.essays.find((e) => e.status === "live")!;
 const pendingNoFile = shelf.essays.find((e) => e.status === "pending" && !ESSAY_OVERRIDES.some((o) => o.slug === e.slug))!;
 
 describe("rssItems", () => {
