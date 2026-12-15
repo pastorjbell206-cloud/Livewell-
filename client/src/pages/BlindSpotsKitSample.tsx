@@ -15,7 +15,9 @@ const SAMPLE_PDF = "/downloads/blind-spots-session-1-sample.pdf";
 /** Attribution lines in the sample use an em dash as a mark. The page
  *  drops that mark. Scripture keeps the punctuation of the CSB quotation. */
 function sessionForPage(markdown: string): string {
-  return markdown.replace(/^> — /gm, "> ");
+  // The sample file marks the two parts with the same heading as the title.
+  // On the page the title is the one heading, and the parts sit under it.
+  return markdown.replace(/^> — /gm, "> ").replace(/^# Part /gm, "## Part ");
 }
 
 export default function BlindSpotsKitSample() {
