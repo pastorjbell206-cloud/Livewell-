@@ -1582,6 +1582,7 @@ async function ssrPaths() {
     "/explore/bible", "/explore/theology", "/explore/history", "/explore/apologetics",
     "/explore/culture", "/explore/questions", "/explore/living", "/explore/church",
     "/study/bible/search",
+    "/books/blind-spots-kit", "/books/blind-spots-kit/sample",
     "/resources", "/justice/timeline", "/justice/witnesses", "/disruption/witnesses",
     "/theology/glossary", "/theology/creeds", "/theology/traditions",
   ];
