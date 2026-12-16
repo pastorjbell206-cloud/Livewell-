@@ -1,0 +1,41 @@
+{
+  "note": "LiveWell Bible Films (James's master directive, 2026-12-16). One entry per film in the library's first collection. A film's video, words and length come from its narrated film (narrated-films.json); this file holds only the study notes under it, each taken from the film's research dossier (film/<slug>/dossier.md). `ready` is true only once the film is live in narrated-films.json.",
+  "collection": "The first twelve",
+  "films": [
+    { "n": 1, "title": "What is the Bible actually about?", "slug": null },
+    {
+      "n": 2,
+      "title": "Why did God become human?",
+      "slug": "why-god-became-human",
+      "question": "If God is eternal and all-powerful, and needs nothing from the world He made, why would He become a human being?",
+      "answer": "God the Son became truly human, without ceasing to be God, to renew the image we ruined, to share our flesh so that by His death He might break death's power, to be a merciful and faithful high priest who is our brother, to make the Father known, and to bring us home to God. He is a man still.",
+      "passages": ["Genesis 1:27", "Isaiah 59:2", "John 1:1-18", "Philippians 2:5-11", "Hebrews 2:9-18", "Hebrews 4:14-16", "Leviticus 25:25-49", "Ruth 4:1-14", "Luke 24:36-43", "1 Timothy 2:5"],
+      "sources": [
+        "Ignatius of Antioch, To the Trallians 9-10 (about 110)",
+        "Irenaeus, Against Heresies, Book 5, Preface (about 180)",
+        "Athanasius, On the Incarnation 14 and 17 (fourth century)",
+        "Gregory of Nazianzus, Letter 101, to Cledonius (about 382)",
+        "The Council of Chalcedon, Definition of Faith (451)",
+        "Anselm of Canterbury, Why God Became Man 2.6 (1098)"
+      ],
+      "differ": "Christians still discuss what the Son's \"emptying\" in Philippians 2:7 involved. The historic churches agree it was not a loss of His deity: He emptied Himself by taking a servant's nature.",
+      "questions": [
+        "The film says every ladder runs one way, upward. Which ladders have you tried to climb toward God?",
+        "Why does it matter that Jesus is truly human, and not God only seeming to be a man?",
+        "Hebrews says Jesus can help those who are being tempted because He was tempted. What changes when you pray to someone who knows your weakness from the inside?",
+        "Jesus is still a man, at the Father's right hand. What does that say about the worth of your own body and ordinary life?"
+      ],
+      "ready": true
+    },
+    { "n": 3, "title": "What did Jesus mean by the kingdom of God?", "slug": null },
+    { "n": 4, "title": "Why did Jesus have to die?", "slug": null },
+    { "n": 5, "title": "Why does the resurrection matter?", "slug": null },
+    { "n": 6, "title": "What does it mean to bear the image of God?", "slug": null },
+    { "n": 7, "title": "What is the gospel?", "slug": null },
+    { "n": 8, "title": "What is grace?", "slug": null },
+    { "n": 9, "title": "Can we trust the Bible?", "slug": null },
+    { "n": 10, "title": "Why does God allow suffering?", "slug": null },
+    { "n": 11, "title": "What is the difference between the kingdom of God and human empires?", "slug": null },
+    { "n": 12, "title": "What does it mean to follow Jesus in ordinary life?", "slug": null }
+  ]
+}

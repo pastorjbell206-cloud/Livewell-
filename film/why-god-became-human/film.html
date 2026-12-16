@@ -1,0 +1,372 @@
+<!doctype html>
+<!-- "Why did God become human?" LiveWell Bible Films, flagship 1 (master directive, 2026-12-16).
+     One continuous picture built on one idea: the light above (God, shown only as light) and the people below, with
+     the distance between them. Every ladder built from below falls short; the answer comes down from above as the one
+     upright mustard bar (the films' only sign for Jesus) and, by the last line, the distance is closed.
+     Scenes: the distance and the question; the made world and the image; hiding, the wall (Isaiah 59:2) and the
+     ladders; two mistakes struck through; "in the beginning" on a line before creation; the tent in the camp filled
+     with glory, then the bar standing among the people; the Philippians descent to a bare cross; death's band broken
+     (Hebrews 2:14-15); the bar between light and people as priest and brother; a family field bought back; the
+     church's witnesses on a timeline (a panel renewed on the same wood, four boundaries, a balance); water and ice
+     struck through; the risen bar going up into the light; the answer, and the distance closed.
+     Rules kept (film/briefs/batch-12-pictures.md): God never drawn, only light at 0.12 or less; Jesus only as one
+     upright mustard bar; people are plain ink dots, never two side by side as eyes; the cross is bare; death is named,
+     never shown. Words and timing: script.json and timeline.json. Open with ?t=42 to freeze on second 42. -->
+<html lang="en"><head><meta charset="utf-8"><title>Why did God become human?</title></head><body>
+<script src="../lib/engine.js"></script>
+<script>
+Film.make((F) => {
+  const { el, txt, set, op, draw, line, move, clamp, ease, up, span, mix, rng, S, E, TL, world, INK, BONE, WARM, MUTED, STONE, MUSTARD, LINE } = F;
+  const PAPER = "#FBF9F5", WOOD = "#C9B28A";
+  const CH = Object.fromEntries(TL.chapters.map((c) => [c.id, c]));
+  const CS = (id) => CH[id].start;
+  const at = (id, k, f) => { const l = CH[id].lines[k]; return l.start + (l.end - l.start) * f; };
+  const G = (p) => el("g", {}, p || world);
+  const L = (p, x, y, s, size = 15, anchor, fill) => { const e = txt(p, "lab", x, y, s, size, fill ? { fill } : undefined); if (anchor) e.setAttribute("style", (e.getAttribute("style") || "") + `text-anchor:${anchor};`); return e; };
+  const D = (p, x, y, s, size, cls = "disp", fill) => txt(p, cls, x, y, s, size, fill ? { fill } : undefined);
+  const R = rng(1414);
+  const GY = 470;
+  // the Scripture block: the verse set large, its reference and translation under it
+  const verse = (id, cx, y, size, max, parent) => { const ch = TL.chapters.find((c) => c.id === id), sc = window.SCRIPT.chapters.find((c) => c.id === id).scripture;
+    const g = G(parent), words = `“${sc.text}”`.split(" "), out = []; let cur = "";
+    words.forEach((w) => { if ((cur + " " + w).trim().length > max && cur) { out.push(cur); cur = w; } else cur = (cur + " " + w).trim(); }); out.push(cur);
+    const lh = Math.round(size * 1.22); out.forEach((r, i) => D(g, cx, y + i * lh, r, size));
+    L(g, cx, y + (out.length - 1) * lh + Math.round(size * 0.62) + 16, `${sc.reference.toUpperCase()} · BEREAN STANDARD BIBLE`, 14); return g; };
+  // Jesus: one upright mustard bar, standing with its foot at (0,0)
+  const bar = (p, h = 86, w = 16) => { const g = G(p); const gg = el("g", { opacity: 0.16 }, g); const glow = el("rect", { x: -w * 1.6, y: -h - 10, width: w * 3.2, height: h + 10, rx: w * 1.6, fill: MUSTARD }, gg);
+    const b = el("rect", { x: -w / 2, y: -h, width: w, height: h, rx: 3, fill: MUSTARD }, g); return { g, glow, b, h }; };
+  const dot = (p, x, y, r = 9) => el("circle", { cx: x, cy: y, r, fill: INK }, p);
+  const strike = (p, x1, y1, x2, y2) => line(p, `M${x1} ${y1} L${x2} ${y2}`, { stroke: STONE, "stroke-width": 3 });
+
+  // ================= the light and the ground, which run through the whole film =================
+  const base = G();
+  const lightA = el("rect", { x: -40, y: -40, width: 1360, height: 190, fill: MUSTARD }, base);
+  const lightB = el("rect", { x: -40, y: -40, width: 1360, height: 250, fill: MUSTARD }, base);
+  const ground = line(base, `M-20 ${GY} H1300`, { "stroke-width": 3 });
+  const gapG = G(base), gapLine = line(gapG, "M1150 196 V444", { stroke: STONE, "stroke-width": 2, "stroke-dasharray": "0" });
+  const gapT = line(gapG, "M1136 196 H1164", { stroke: STONE, "stroke-width": 2 }), gapB = line(gapG, "M1136 444 H1164", { stroke: STONE, "stroke-width": 2 });
+  const gapLab = L(gapG, 1150, 180, "THE DISTANCE", 13);
+  // light level k (0..1) is at most 0.11 for the inner band: God is shown only as light
+  const lightAt = (k) => { op(lightA, 0.065 * k); op(lightB, 0.04 * k); };
+
+  // ================= 1. the question =================
+  const g1 = G();
+  const qMark = D(g1, 640, 352, "?", 120, "disp", MUSTARD);
+  const visit = G(g1); L(visit, 330, 380, "A VISIT", 16); const visitArc = line(visit, "M260 440 Q330 300 400 440", { stroke: STONE, "stroke-width": 2.4, "stroke-dasharray": "6 8" });
+  const coat = G(g1); el("rect", { x: 920, y: 352, width: 40, height: 96, rx: 4, fill: "none", stroke: STONE, "stroke-width": 2.4, "stroke-dasharray": "6 7" }, coat); L(coat, 940, 330, "A DISGUISE", 16);
+  const sk1 = strike(g1, 280, 450, 380, 310), sk2 = strike(g1, 890, 460, 990, 320);
+  const b1 = bar(g1, 96); const b1Lab = L(g1, 640, 512, "GOD THE SON · A MAN STILL", 15);
+  const draw1 = (t) => {
+    const v = span(t, 0.2, CS("image") + 0.4, 0.8, 0.8); op(g1, v); if (v <= 0) return;
+    op(qMark, span(t, S("question", 0) + 0.6, S("question", 2) - 0.2, 0.9, 0.6)); qMark.setAttribute("y", (352 + 5 * Math.sin(t * 0.9)).toFixed(1));
+    const a = S("question", 1); op(visit, span(t, a, S("question", 2) + 0.3, 0.6, 0.6)); draw(visitArc, up(t, a, 1.6)); op(coat, span(t, at("question", 1, 0.5), S("question", 2) + 0.3, 0.6, 0.6));
+    draw(sk1, up(t, at("question", 1, 0.75), 0.5)); draw(sk2, up(t, at("question", 1, 0.9), 0.5)); op(sk1, 1 - up(t, S("question", 2), 0.4)); op(sk2, 1 - up(t, S("question", 2), 0.4));
+    const c = S("question", 2), dn = up(t, c, 2.2); move(b1.g, 640, mix(240, GY, dn)); op(b1.g, span(t, c - 0.2, CS("image") + 0.2, 0.6, 0.8)); op(b1.glow, 0.5 + 0.5 * Math.sin(t * 1.6)); op(b1Lab, span(t, at("question", 2, 0.6), CS("image"), 0.6, 0.6));
+  };
+
+  // ================= 2. made to bear His image =================
+  const g2 = G();
+  const hills = line(g2, `M60 ${GY} Q200 420 340 ${GY} M780 ${GY} Q930 410 1100 ${GY}`, { stroke: STONE, "stroke-width": 2.4 });
+  const plants = [140, 220, 860, 980, 1060].map((x, i) => line(g2, `M${x} ${GY} V${GY - 26 - (i % 2) * 12} M${x} ${GY - 14} L${x - 9} ${GY - 24} M${x} ${GY - 18} L${x + 9} ${GY - 28}`, { stroke: STONE, "stroke-width": 2 }));
+  const tree = G(g2); const trunk = line(tree, `M640 ${GY} V${GY - 70}`, { "stroke-width": 3 }); const crown = el("circle", { cx: 640, cy: GY - 96, r: 34, fill: WARM, stroke: INK, "stroke-width": 3 }, tree);
+  const pA = dot(g2, 560, GY - 10), pB = dot(g2, 712, GY - 10);
+  const v2 = verse("image", 640, 196, 30, 62, g2);
+  const thread = el("rect", { x: 637, y: 150, width: 6, height: 0, fill: MUSTARD, opacity: 0.55 }, g2);
+  const im = ["SHOW WHAT HE IS LIKE", "CARE FOR HIS WORLD", "LIVE IN HIS COMPANY"].map((s, i) => L(g2, 300 + i * 340, 540, s, 15));
+  const draw2 = (t) => {
+    const v = span(t, CS("image") - 0.3, at("distance", 0, 0.5), 0.8, 0.8); op(g2, v); if (v <= 0) return;
+    draw(hills, up(t, S("image", 0) + 0.6, 2.2)); plants.forEach((p, i) => draw(p, up(t, S("image", 0) + 1.6 + i * 0.35, 0.8)));
+    draw(trunk, up(t, at("image", 0, 0.7), 0.8)); op(crown, up(t, at("image", 0, 0.85), 0.8));
+    op(pA, up(t, at("image", 1, 0.62), 0.7)); op(pB, up(t, at("image", 1, 0.86), 0.7));
+    op(v2, span(t, S("image", 1) + 0.2, E("image", 1) + 0.4, 0.7, 0.6));
+    const th = up(t, at("image", 2, 0.7), 1.2) * (1 - up(t, at("distance", 0, 0.3), 0.6)); set(thread, { height: (th * 280).toFixed(1) });
+    im.forEach((l, i) => op(l, span(t, at("image", 2, 0.12 + i * 0.3), CS("distance") + 0.2, 0.6, 0.6)));
+  };
+
+  // ================= 3. the distance: hiding, the wall, the ladders =================
+  const g3 = G();
+  const crowd = [...Array(22)].map((_, i) => ({ x: 120 + i * 47 + (R() - 0.5) * 18, y: GY - 10, e: dot(g3, 0, 0, 8) }));
+  const bricks = G(g3); const BR = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 13; c++) BR.push(el("rect", { x: 40 + c * 76 + (r % 2) * 38, y: 268 + r * 26, width: 72, height: 22, rx: 2, fill: WARM, stroke: INK, "stroke-width": 2 }, bricks));
+  const v3 = verse("distance", 640, 214, 30, 70, g3);
+  const ladders = [260, 640, 1010].map((x, i) => { const g = G(g3), h = 120 + i * 24; const rails = line(g, `M${x - 18} ${GY} V${GY - h} M${x + 18} ${GY} V${GY - h}`, { stroke: STONE, "stroke-width": 2.6 });
+    const rungs = [...Array(6)].map((_, k) => line(g, `M${x - 18} ${GY - 16 - k * (h / 6)} H${x + 18}`, { stroke: STONE, "stroke-width": 2.2 })); return { g, rails, rungs, x, h }; });
+  const ladLab = ["BETTER RULES", "MORE EFFORT", "A HIGHER CLIMB"].map((s, i) => L(g3, [260, 640, 1010][i], 508, s, 14));
+  const downArrow = G(g3); const da = line(downArrow, "M640 120 V236 M618 212 L640 236 L662 212", { stroke: MUSTARD, "stroke-width": 4 });
+  const draw3 = (t) => {
+    const v = span(t, CS("distance") - 0.2, CS("mistakes") + 0.5, 0.7, 0.8); op(g3, v); if (v <= 0) return;
+    const spread = up(t, S("distance", 1), 3.0);
+    crowd.forEach((c, i) => { const k = up(t, S("distance", 1) + 0.2 + i * 0.12, 0.6); set(c.e, { cx: c.x.toFixed(1), cy: (c.y + 1.5 * Math.sin(t * 1.3 + i)).toFixed(1) }); op(c.e, k * (1 - 0.35 * up(t, S("distance", 3), 0.8))); });
+    op(v3, span(t, at("distance", 1, 0.45), E("distance", 1) + 0.5, 0.6, 0.7));
+    BR.forEach((b, i) => op(b, up(t, at("distance", 1, 0.5) + (i % 13) * 0.05 + Math.floor(i / 13) * 0.4, 0.4) * (1 - 0.55 * up(t, S("distance", 3), 0.8))));
+    ladders.forEach((l, i) => { const a = at("distance", 3, 0.1 + i * 0.22); op(l.g, up(t, a, 0.3)); draw(l.rails, up(t, a, 1.1)); l.rungs.forEach((r, k) => draw(r, up(t, a + 0.15 + k * 0.12, 0.3)));
+      const wob = Math.sin(t * 2.2 + i) * 2.2 * up(t, a + 1.2, 0.5); l.g.setAttribute("transform", `rotate(${wob.toFixed(2)} ${l.x} ${GY})`); op(ladLab[i], up(t, a + 0.4, 0.5)); });
+    op(downArrow, up(t, S("distance", 4) + 0.2, 0.7)); draw(da, up(t, S("distance", 4) + 0.2, 1.1));
+    return spread;
+  };
+
+  // ================= 4. two easy mistakes =================
+  const g4 = G();
+  const seem = G(g4); const seemBar = el("rect", { x: -9, y: -96, width: 18, height: 96, rx: 3, fill: "none", stroke: STONE, "stroke-width": 2.4, "stroke-dasharray": "6 6" }, seem); move(seem, 330, GY);
+  const seemLab = L(g4, 330, 520, "ONLY SEEMED HUMAN", 15), seemGk = L(g4, 330, 546, "DOCETISM · FROM DOKEŌ, TO SEEM", 13);
+  const stairs = line(g4, `M840 ${GY} H890 V430 H940 V390 H990 V350 H1040 V310 H1090`, { stroke: STONE, "stroke-width": 2.6 });
+  const climber = el("rect", { x: -8, y: -60, width: 16, height: 60, rx: 3, fill: INK }, g4); const promLab = L(g4, 965, 520, "A GOOD MAN PROMOTED", 15);
+  const k4a = strike(g4, 250, 500, 410, 330), k4b = strike(g4, 860, 500, 1100, 280);
+  const b4 = bar(g4, 100); const truly = L(g4, 640, 520, "TRULY GOD · TRULY HUMAN", 16, null, INK);
+  const draw4 = (t) => {
+    const v = span(t, CS("mistakes") - 0.2, CS("word") + 0.5, 0.7, 0.8); op(g4, v); if (v <= 0) return;
+    const a = S("mistakes", 1); op(seem, up(t, a, 0.7)); seemBar.setAttribute("stroke-dashoffset", (t * 8).toFixed(1)); op(seemBar, 0.55 + 0.35 * Math.sin(t * 2.3));
+    op(seemLab, up(t, a + 0.3, 0.6)); op(seemGk, up(t, at("mistakes", 1, 0.62), 0.6));
+    const b = S("mistakes", 2); draw(stairs, up(t, b, 0.9)); const cl = up(t, b + 0.6, 3.6), sx = [865, 915, 965, 1015, 1065], sy = [GY, 430, 390, 350, 310];
+    const ci = Math.min(3.999, cl * 4), i0 = Math.floor(ci), f = ease(ci - i0); move(climber, mix(sx[i0], sx[i0 + 1], f), mix(sy[i0], sy[i0 + 1], f)); op(climber, up(t, b + 0.3, 0.5)); op(promLab, up(t, b + 0.5, 0.6));
+    const c = S("mistakes", 3); draw(k4a, up(t, c + 0.2, 0.5)); draw(k4b, up(t, at("mistakes", 3, 0.3), 0.5));
+    const dim = 1 - 0.6 * up(t, at("mistakes", 3, 0.5), 0.8); [seem, seemLab, seemGk, stairs, climber, promLab, k4a, k4b].forEach((e) => e.setAttribute("opacity", (e.getAttribute("display") === "none" ? 0 : Math.min(+(e.getAttribute("opacity") ?? 1), dim)).toFixed(3)));
+    const dn = up(t, at("mistakes", 3, 0.55), 2.4); move(b4.g, 640, mix(250, GY, dn)); op(b4.g, up(t, at("mistakes", 3, 0.52), 0.5)); op(b4.glow, 0.5 + 0.5 * Math.sin(t * 1.6)); op(truly, up(t, at("mistakes", 3, 0.8), 0.7));
+  };
+
+  // ================= 5. in the beginning was the Word =================
+  const g5 = G();
+  const v5 = verse("word", 640, 210, 36, 46, g5);
+  const tl5 = line(g5, `M140 ${GY - 40} H1140`, { stroke: STONE, "stroke-width": 2.4 });
+  const tick5 = line(g5, `M700 ${GY - 54} V${GY - 26}`, { "stroke-width": 3 }); const cLab = L(g5, 700, GY - 2, "CREATION", 14);
+  const before = el("rect", { x: 140, y: GY - 46, width: 0, height: 12, fill: MUSTARD, opacity: 0.35 }, g5); const bLab = L(g5, 400, GY - 64, "IN THE BEGINNING · BEFORE ALL THINGS", 14);
+  const made = [...Array(14)].map((_, i) => ({ a: (i / 14) * Math.PI - Math.PI, r: 60 + R() * 120, e: el("circle", { r: 3 + R() * 3, fill: STONE }, g5) }));
+  const draw5 = (t) => {
+    const v = span(t, CS("word") - 0.2, CS("flesh") + 0.4, 0.7, 0.8); op(g5, v); if (v <= 0) return;
+    op(v5, span(t, S("word", 0) + 0.3, E("word", 1) + 0.4, 0.7, 0.6));
+    draw(tl5, up(t, S("word", 0) + 0.5, 1.4)); draw(tick5, up(t, S("word", 0) + 1.6, 0.5)); op(cLab, up(t, S("word", 0) + 1.8, 0.5));
+    set(before, { width: (560 * up(t, at("word", 0, 0.45), 2.4)).toFixed(1) }); op(bLab, up(t, at("word", 0, 0.5), 0.7));
+    const m = up(t, S("word", 1), 2.4); made.forEach((d, i) => { const k = ease(clamp(m * 1.4 - i * 0.03)); set(d.e, { cx: (700 + Math.cos(d.a) * d.r * k).toFixed(1), cy: (GY - 40 + Math.sin(d.a) * d.r * 0.6 * k).toFixed(1) }); op(d.e, k * 0.8); });
+  };
+
+  // ================= 6. the Word became flesh: the tent, then the bar among the people =================
+  const g6 = G();
+  const v6 = verse("flesh", 640, 150, 30, 70, g6);
+  const camp = [...Array(12)].map((_, i) => { const a = (i / 12) * Math.PI * 2, x = 640 + Math.cos(a) * 300, y = GY - 4 + Math.sin(a) * 20; return el("path", { d: `M${(x - 14).toFixed(1)} ${y.toFixed(1)} L${x.toFixed(1)} ${(y - 24).toFixed(1)} L${(x + 14).toFixed(1)} ${y.toFixed(1)} Z`, fill: WARM, stroke: STONE, "stroke-width": 1.8 }, g6); });
+  const tentG = G(g6), TW = 110, TH = 70;
+  const tPaper = el("rect", { x: 640 - TW / 2, y: GY - TH, width: TW, height: TH, fill: PAPER }, tentG);
+  const tGlory = el("rect", { x: 640 - TW / 2, y: GY, width: TW, height: 0, fill: MUSTARD, opacity: 0.85 }, tentG);
+  const tBody = line(tentG, `M${640 - TW / 2} ${GY} V${GY - TH} H${640 + TW / 2} V${GY}`, { "stroke-width": 3 });
+  const tRoof = line(tentG, `M${640 - TW / 2 - 8} ${GY - TH + 2} L640 ${GY - TH - 36} L${640 + TW / 2 + 8} ${GY - TH + 2}`, { "stroke-width": 3 });
+  const tLab = L(g6, 640, 512, "THE TABERNACLE · EXODUS 40:34", 14), gk = L(g6, 640, 548, "ESKĒNŌSEN · HE PITCHED HIS TENT", 15, null, INK);
+  const fl = ["WEAK", "HUNGRY", "MORTAL"].map((s, i) => L(g6, 470 + i * 170, 540, s, 15));
+  const b6 = bar(g6, 92); const people6 = [300, 380, 460, 820, 900, 980].map((x) => dot(g6, x, GY - 9, 8));
+  const seen = el("rect", { x: 636, y: 150, width: 8, height: 0, fill: MUSTARD, opacity: 0.4 }, g6); const kn = L(g6, 640, 548, "THE SON HAS MADE HIM KNOWN · JOHN 1:18", 14);
+  const draw6 = (t) => {
+    const v = span(t, CS("flesh") - 0.2, CS("emptied") + 0.4, 0.7, 0.8); op(g6, v); if (v <= 0) return;
+    op(v6, span(t, S("flesh", 0) + 0.3, E("flesh", 0) + 0.6, 0.7, 0.7));
+    op(fl[0], span(t, at("flesh", 1, 0.55), S("flesh", 2), 0.5, 0.5)); op(fl[1], span(t, at("flesh", 1, 0.7), S("flesh", 2), 0.5, 0.5)); op(fl[2], span(t, at("flesh", 1, 0.85), S("flesh", 2), 0.5, 0.5));
+    const tk = up(t, S("flesh", 2), 1.4), tOut = 1 - up(t, at("flesh", 3, 0.45), 1.0);
+    op(tentG, tOut * (tk > 0 ? 1 : 0)); op(tPaper, up(tk, 0.5, 0.5)); draw(tBody, tk); draw(tRoof, up(tk, 0.4, 0.6));
+    const gf = up(t, at("flesh", 2, 0.72), 2.0) * TH; set(tGlory, { y: (GY - gf).toFixed(1), height: gf.toFixed(1) });
+    camp.forEach((c, i) => op(c, up(t, at("flesh", 2, 0.6) + i * 0.1, 0.4) * tOut));
+    op(tLab, span(t, at("flesh", 2, 0.6), at("flesh", 3, 0.4), 0.5, 0.6)); op(gk, span(t, at("flesh", 2, 0.05), at("flesh", 2, 0.58), 0.5, 0.5));
+    const bk = up(t, at("flesh", 3, 0.4), 1.4); move(b6.g, 640, GY); op(b6.g, bk); op(b6.glow, bk * (0.5 + 0.5 * Math.sin(t * 1.6)));
+    people6.forEach((p, i) => op(p, up(t, at("flesh", 3, 0.55) + i * 0.12, 0.5)));
+    const sn = up(t, S("flesh", 4) + 0.6, 1.6); set(seen, { height: (sn * 222).toFixed(1) }); op(seen, sn > 0 ? 0.45 : 0); op(kn, up(t, at("flesh", 4, 0.55), 0.6));
+  };
+
+  // ================= 7. He emptied Himself: the descent to a bare cross =================
+  const g7 = G();
+  const v7 = verse("emptied", 640, 132, 26, 74, g7);
+  const PATH = [[180, 300], [330, 300], [400, 360], [520, 360], [590, 420], [700, 420], [770, GY]];
+  const desc = line(g7, "M" + PATH.map((p) => p.join(" ")).join(" L"), { stroke: STONE, "stroke-width": 2.6, "stroke-dasharray": "1" });
+  const steps = ["THE FORM OF GOD", "A SERVANT'S FORM", "HUMAN LIKENESS", "OBEDIENCE", "DEATH ON A CROSS"];
+  const stepLab = steps.map((s, i) => L(g7, [245, 440, 645, 860, 860][i], [324, 384, 444, 412, GY + 40][i], s, 13, i === 3 ? "start" : null));
+  const cross = line(g7, `M860 ${GY} V${GY - 100} M830 ${GY - 74} H890`, { "stroke-width": 4 });
+  const b7 = bar(g7, 70, 14);
+  const eq = G(g7); D(eq, 440, 560, "stayed God", 34, "ital"); D(eq, 560, 560, "+", 36, "disp", MUSTARD); D(eq, 760, 560, "took a servant's nature", 34, "ital");
+  const note7 = G(g7); L(note7, 640, 548, "DISCUSSED: WHAT THE HUMBLING INVOLVED", 13); L(note7, 640, 572, "AGREED: NOT A LOSS OF DEITY", 13, null, INK);
+  const draw7 = (t) => {
+    const v = span(t, CS("emptied") - 0.2, CS("blood") + 0.4, 0.7, 0.8); op(g7, v); if (v <= 0) return;
+    op(v7, span(t, S("emptied", 1) - 0.2, E("emptied", 1) + 0.5, 0.7, 0.7));
+    draw(desc, up(t, S("emptied", 0) + 0.6, 3.6) * 0.62 + 0.38 * up(t, S("emptied", 4), 3.2));
+    const pos = clamp(up(t, S("emptied", 0) + 0.6, 3.6) * 0.62 + 0.38 * up(t, S("emptied", 4), 3.2)) * (PATH.length - 1);
+    const i0 = Math.min(PATH.length - 2, Math.floor(pos)), f = pos - i0; move(b7.g, mix(PATH[i0][0], PATH[i0 + 1][0], f), mix(PATH[i0][1], PATH[i0 + 1][1], f));
+    op(b7.g, up(t, S("emptied", 0) + 0.3, 0.6) * (1 - up(t, at("emptied", 4, 0.8), 0.6))); op(b7.glow, 0.5 + 0.5 * Math.sin(t * 1.6));
+    stepLab.forEach((l, i) => op(l, up(t, [S("emptied", 0) + 0.5, at("emptied", 1, 0.75), at("emptied", 1, 0.92), at("emptied", 4, 0.3), at("emptied", 4, 0.75)][i], 0.6)));
+    draw(cross, up(t, at("emptied", 4, 0.72), 1.0));
+    op(eq, span(t, at("emptied", 2, 0.45), S("emptied", 3), 0.6, 0.5)); op(note7, span(t, S("emptied", 3) + 0.2, S("emptied", 4) + 0.2, 0.6, 0.5));
+  };
+
+  // ================= 8. flesh and blood: death's band broken =================
+  const g8 = G();
+  const v8 = verse("blood", 640, 128, 24, 84, g8);
+  const band = el("rect", { x: 900, y: 300, width: 300, height: 170, fill: "#2A2A2A" }, g8); const bandLab = L(g8, 1050, 290, "DEATH", 15);
+  const held = [...Array(9)].map((_, i) => { const x = 160 + i * 74, y = GY - 9; return { x, y, d: dot(g8, x, y, 8), ch: line(g8, `M${x} ${y} Q${(x + 900) / 2} ${y - 60 - i * 6} 900 ${330 + i * 14}`, { stroke: STONE, "stroke-width": 1.6 }) }; });
+  const fearLab = L(g8, 460, 520, "HELD BY THE FEAR OF DEATH", 14);
+  const b8 = bar(g8, 80, 14);
+  const cnt = G(g8); L(cnt, 400, 560, "AS GOD ALONE: COULD NOT DIE", 14); L(cnt, 880, 560, "AS A MAN: COULD", 14, null, INK);
+  const draw8 = (t) => {
+    const v = span(t, CS("blood") - 0.2, CS("priest") + 0.4, 0.7, 0.8); op(g8, v); if (v <= 0) return;
+    op(v8, span(t, S("blood", 1) - 0.2, E("blood", 1) + 0.5, 0.7, 0.7));
+    op(band, up(t, S("blood", 0), 0.9) * (1 - 0.7 * up(t, at("blood", 3, 0.6), 1.0))); op(bandLab, up(t, S("blood", 0) + 0.4, 0.6));
+    const brk = up(t, at("blood", 3, 0.6), 0.8);
+    held.forEach((h, i) => { op(h.d, up(t, S("blood", 0) + 0.3 + i * 0.1, 0.5)); draw(h.ch, up(t, at("blood", 1, 0.55) + i * 0.08, 0.8)); op(h.ch, 1 - brk); set(h.d, { cy: (h.y - 6 * brk * Math.abs(Math.sin(t * 2 + i))).toFixed(1) }); });
+    op(fearLab, span(t, at("blood", 1, 0.8), at("blood", 3, 0.6), 0.6, 0.6));
+    const w = up(t, at("blood", 3, 0.05), 2.2); move(b8.g, mix(800, 1050, w), GY); op(b8.g, up(t, S("blood", 2) - 0.4, 0.6)); op(b8.glow, 0.5 + 0.5 * Math.sin(t * 1.6));
+    op(cnt, span(t, S("blood", 2) + 0.2, at("blood", 3, 0.5), 0.6, 0.6));
+  };
+
+  // ================= 9. like His brothers: the priest between =================
+  const g9 = G();
+  const v9 = verse("priest", 640, 130, 26, 80, g9);
+  const b9 = bar(g9, 120, 16);
+  const kin9 = [...Array(8)].map((_, i) => { const x = i < 4 ? 300 + i * 70 : 770 + (i - 4) * 70, y = GY - 9; return { x, y, d: dot(g9, x, y, 8), l: line(g9, `M640 ${GY - 60} Q${(640 + x) / 2} ${GY - 100} ${x} ${y - 10}`, { stroke: STONE, "stroke-width": 1.6 }) }; });
+  const up9 = el("rect", { x: 637, y: 150, width: 6, height: 0, fill: MUSTARD, opacity: 0.45 }, g9);
+  const pLab = L(g9, 640, 512, "A MERCIFUL AND FAITHFUL HIGH PRIEST", 15, null, INK), brLab = L(g9, 640, 540, "NOT ASHAMED TO CALL THEM BROTHERS · HEBREWS 2:11", 13);
+  const stum = dot(g9, 1050, GY - 9, 8);
+  const draw9 = (t) => {
+    const v = span(t, CS("priest") - 0.2, CS("kin") + 0.4, 0.7, 0.8); op(g9, v); if (v <= 0) return;
+    op(v9, span(t, S("priest", 0) + 0.2, E("priest", 0) + 0.5, 0.7, 0.7));
+    move(b9.g, 640, GY); op(b9.g, up(t, S("priest", 0) + 0.4, 0.8)); op(b9.glow, 0.5 + 0.5 * Math.sin(t * 1.6));
+    const h = up(t, S("priest", 1), 1.6); set(up9, { y: (150).toFixed(1), height: (h * 196).toFixed(1) });
+    kin9.forEach((k, i) => { op(k.d, up(t, S("priest", 0) + 0.8 + i * 0.12, 0.5)); draw(k.l, up(t, at("priest", 1, 0.55) + i * 0.1, 0.7)); });
+    op(pLab, up(t, at("priest", 1, 0.1), 0.6)); op(brLab, up(t, at("priest", 1, 0.6), 0.6));
+    const sk = S("priest", 2), fall = span(t, sk, at("priest", 2, 0.55), 0.6, 0.8); set(stum, { cy: (GY - 9 + 10 * fall).toFixed(1), cx: (1050 - 30 * up(t, at("priest", 2, 0.4), 1.2)).toFixed(1) }); op(stum, up(t, sk - 0.3, 0.4));
+  };
+
+  // ================= 10. a redeemer from the family =================
+  const g10 = G();
+  const field = el("rect", { x: 200, y: GY - 40, width: 300, height: 40, fill: WARM, stroke: INK, "stroke-width": 2.4 }, g10);
+  const furrows = [...Array(6)].map((_, i) => line(g10, `M${220 + i * 46} ${GY - 32} V${GY - 8}`, { stroke: STONE, "stroke-width": 1.6 }));
+  const owner = dot(g10, 350, GY - 70, 9); const fLab = L(g10, 350, 512, "THE FAMILY'S LAND", 14);
+  const tag = G(g10); el("rect", { x: 460, y: GY - 120, width: 90, height: 34, rx: 4, fill: PAPER, stroke: STONE, "stroke-width": 2 }, tag); L(tag, 505, GY - 98, "DEBT", 13);
+  const treeL = [[880, 260], [800, 340], [960, 340], [760, 410], [840, 410], [920, 410], [1000, 410]];
+  const fam = treeL.map(([x, y], i) => dot(g10, x, y, i === 0 ? 7 : 8)); const famL = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]].map(([a, b]) => line(g10, `M${treeL[a][0]} ${treeL[a][1]} L${treeL[b][0]} ${treeL[b][1]}`, { stroke: STONE, "stroke-width": 1.8 }));
+  const redeemPath = line(g10, `M920 410 Q700 360 ${380} ${GY - 70}`, { stroke: MUSTARD, "stroke-width": 2.4 });
+  const krLab = L(g10, 880, 500, "THE KINSMAN-REDEEMER · LEVITICUS 25 · RUTH 4", 13);
+  const heb10 = G(g10); L(heb10, 640, 150, "HEBREWS 2 ARGUES FROM", 13); D(heb10, 640, 196, "shared flesh · family · priesthood", 34, "ital");
+  const b10 = bar(g10, 46, 12);
+  const draw10 = (t) => {
+    const v = span(t, CS("kin") - 0.2, CS("fathers") + 0.4, 0.7, 0.8); op(g10, v); if (v <= 0) return;
+    op(field, up(t, S("kin", 0) + 0.3, 0.7)); furrows.forEach((f, i) => draw(f, up(t, S("kin", 0) + 0.6 + i * 0.1, 0.4)));
+    op(owner, up(t, S("kin", 0) + 0.5, 0.5)); op(fLab, up(t, S("kin", 0) + 0.7, 0.5));
+    const lose = up(t, at("kin", 0, 0.45), 1.0), back = up(t, at("kin", 1, 0.1), 1.6);
+    op(tag, lose * (1 - back)); set(owner, { cx: (350 + 190 * lose * (1 - back)).toFixed(1) }); op(field, (0.35 + 0.65 * (1 - lose * (1 - back))) * up(t, S("kin", 0) + 0.3, 0.7));
+    fam.forEach((d, i) => op(d, up(t, at("kin", 0, 0.7) + i * 0.08, 0.4))); famL.forEach((l, i) => draw(l, up(t, at("kin", 0, 0.75) + i * 0.08, 0.5)));
+    draw(redeemPath, up(t, at("kin", 0, 0.92), 1.4)); op(redeemPath, 1 - up(t, S("kin", 2), 0.6)); op(krLab, up(t, S("kin", 1) + 0.1, 0.6));
+    op(heb10, span(t, S("kin", 2) + 0.2, S("kin", 3) + 0.6, 0.6, 0.6));
+    move(b10.g, 880, 220 + 40 * (1 - up(t, at("kin", 3, 0.7), 1.4))); op(b10.g, up(t, at("kin", 3, 0.7), 0.8)); op(b10.glow, 0.5 + 0.5 * Math.sin(t * 1.6));
+  };
+
+  // ================= 11. what the early church saw: the witnesses on a timeline =================
+  const g11 = G(), TY = 520;
+  const tl11 = line(g11, `M120 ${TY} H1160`, { stroke: STONE, "stroke-width": 2.4 });
+  const MARKS = [["c. 110", "IGNATIUS", 170], ["c. 180", "IRENAEUS", 330], ["300s", "ATHANASIUS", 500], ["c. 382", "GREGORY", 660], ["451", "CHALCEDON", 820], ["1098", "ANSELM", 1060]];
+  const marks = MARKS.map(([d, n, x]) => { const g = G(g11); const tk = line(g, `M${x} ${TY - 10} V${TY + 10}`, { "stroke-width": 3 }); L(g, x, TY + 34, d, 13); L(g, x, TY + 56, n, 13, null, INK); const lit = el("circle", { cx: x, cy: TY, r: 7, fill: MUSTARD }, g); return { g, tk, lit }; });
+  const nk = (k) => S("fathers", k + 1);
+  // Ignatius: truly, not seemed
+  const p1 = G(g11); D(p1, 640, 300, "truly born · truly crucified", 44, "ital"); const p1s = G(p1); D(p1s, 640, 380, "only seemed", 30, "ital", STONE); const p1k = strike(p1, 560, 380, 720, 360);
+  // Irenaeus: He became what we are, to bring us to what He is
+  const p2 = G(g11); const arD = line(p2, "M560 210 V390 M540 368 L560 390 L580 368", { stroke: MUSTARD, "stroke-width": 4 }); const arU = line(p2, "M720 390 V210 M700 232 L720 210 L740 232", { stroke: INK, "stroke-width": 3 });
+  L(p2, 540, 300, "BECAME WHAT WE ARE", 14, "end"); L(p2, 740, 300, "TO BRING US TO WHAT HE IS", 14, "start");
+  // Athanasius: a panel spoiled by stains, renewed on the same wood
+  const p3 = G(g11); el("rect", { x: 520, y: 190, width: 240, height: 230, fill: WOOD, stroke: INK, "stroke-width": 3 }, p3); el("rect", { x: 540, y: 210, width: 200, height: 190, fill: PAPER }, p3);
+  const fig = G(p3); line(fig, "M560 360 H720", { stroke: INK, "stroke-width": 2.4, "stroke-dashoffset": 0 }); el("circle", { cx: 640, cy: 330, r: 12, fill: INK }, fig);
+  const stains = [...Array(9)].map(() => el("circle", { cx: 560 + R() * 160, cy: 230 + R() * 150, r: 12 + R() * 20, fill: STONE, opacity: 0.55 }, p3));
+  const retrace = line(p3, "M560 360 H720", { stroke: MUSTARD, "stroke-width": 3 }); const reDot = el("circle", { cx: 640, cy: 330, r: 12, fill: "none", stroke: MUSTARD, "stroke-width": 3 }, p3);
+  const p3lab = L(p3, 640, 452, "RENEWED ON THE SAME WOOD · ON THE INCARNATION 14", 13);
+  // Gregory: the whole of our humanity assumed
+  const p4 = G(g11); const QS = [["BODY", 180, 270], ["SOUL", 270, 360], ["MIND", 0, 90], ["WILL", 90, 180]];
+  const rad = (d) => (d * Math.PI) / 180, arc = (r, a0, a1) => `M${(640 + r * Math.cos(rad(a0))).toFixed(1)} ${(300 + r * Math.sin(rad(a0))).toFixed(1)} A${r} ${r} 0 0 1 ${(640 + r * Math.cos(rad(a1))).toFixed(1)} ${(300 + r * Math.sin(rad(a1))).toFixed(1)}`;
+  const ring = QS.map(([s, a0, a1]) => line(p4, arc(100, a0 + 4, a1 - 4), { stroke: MUSTARD, "stroke-width": 8 })); const ringL = QS.map(([s, a0, a1]) => { const m = rad((a0 + a1) / 2); return L(p4, 640 + 140 * Math.cos(m), 306 + 132 * Math.sin(m), s, 13); });
+  const p4lab = D(p4, 640, 308, "all of us", 30, "ital");
+  // Chalcedon: two natures, four boundaries
+  const p5 = G(g11); const b11 = bar(p5, 120, 18); move(b11.g, 640, 400);
+  const bnd = [["NEVER MIXED", 470, 250], ["NEVER CHANGED", 810, 250], ["NEVER DIVIDED", 470, 380], ["NEVER SEPARATED", 810, 380]].map(([s, x, y]) => L(p5, x, y, s, 14, null, INK));
+  const two = G(p5); L(two, 640, 440, "ONE CHRIST · TWO NATURES", 14);
+  // Anselm: only God can, only man ought, one who is both
+  const p6 = G(g11); const beam = G(p6); line(beam, "M440 260 H840", { "stroke-width": 3 }).setAttribute("stroke-dashoffset", 0); el("path", { d: "M640 260 V400 M600 400 H680", stroke: INK, "stroke-width": 3, fill: "none" }, p6);
+  const panL = G(beam), panR = G(beam); el("path", { d: "M400 300 Q440 330 480 300 Z", fill: WARM, stroke: INK, "stroke-width": 2.4 }, panL); el("path", { d: "M800 300 Q840 330 880 300 Z", fill: WARM, stroke: INK, "stroke-width": 2.4 }, panR);
+  line(panL, "M440 260 L400 300 M440 260 L480 300", { stroke: STONE, "stroke-width": 1.6 }).setAttribute("stroke-dashoffset", 0); line(panR, "M840 260 L800 300 M840 260 L880 300", { stroke: STONE, "stroke-width": 1.6 }).setAttribute("stroke-dashoffset", 0);
+  L(p6, 440, 360, "ONLY GOD CAN", 14); L(p6, 840, 360, "ONLY MAN OUGHT", 14); const both = D(p6, 640, 450, "one who is both", 34, "ital");
+  const draw11 = (t) => {
+    const v = span(t, CS("fathers") - 0.2, CS("objection") + 0.4, 0.7, 0.8); op(g11, v); if (v <= 0) return;
+    draw(tl11, up(t, S("fathers", 0) + 0.3, 2.0));
+    marks.forEach((m, i) => { op(m.g, up(t, S("fathers", 0) + 0.8 + i * 0.25, 0.5)); const on = span(t, nk(i), (i < 5 ? nk(i + 1) : CS("objection") + 0.5), 0.5, 0.5); op(m.lit, on); });
+    const win = (i) => span(t, nk(i) + 0.1, (i < 5 ? nk(i + 1) : CS("objection") + 0.6) - 0.1, 0.7, 0.6);
+    op(p1, win(0)); op(p1s, up(t, at("fathers", 1, 0.25), 0.6)); draw(p1k, up(t, at("fathers", 1, 0.62), 0.5));
+    op(p2, win(1)); draw(arD, up(t, at("fathers", 2, 0.3), 1.0)); draw(arU, up(t, at("fathers", 2, 0.62), 1.0));
+    op(p3, win(2)); const st = up(t, at("fathers", 3, 0.3), 1.6); stains.forEach((s, i) => op(s, clamp(st * 1.4 - i * 0.05) * 0.55 * (1 - up(t, at("fathers", 3, 0.78), 1.6))));
+    op(fig, 1 - 0.75 * st); draw(retrace, up(t, at("fathers", 3, 0.78), 1.4)); op(reDot, up(t, at("fathers", 3, 0.85), 0.8)); op(p3lab, up(t, at("fathers", 3, 0.82), 0.6));
+    op(p4, win(3)); ring.forEach((r, i) => draw(r, up(t, at("fathers", 4, 0.35) + i * 0.3, 0.6))); ringL.forEach((l, i) => op(l, up(t, at("fathers", 4, 0.35) + i * 0.3, 0.5))); op(p4lab, up(t, at("fathers", 4, 0.7), 0.6));
+    op(p5, win(4)); op(b11.glow, 0.5 + 0.5 * Math.sin(t * 1.6)); bnd.forEach((b, i) => op(b, up(t, at("fathers", 5, 0.55 + i * 0.1), 0.5))); op(two, up(t, at("fathers", 5, 0.25), 0.6));
+    op(p6, win(5)); const tilt = 8 * (1 - up(t, at("fathers", 6, 0.75), 1.6)) * Math.sin(Math.PI * up(t, at("fathers", 6, 0.35), 1.2) + 0.3);
+    beam.setAttribute("transform", `rotate(${tilt.toFixed(2)} 640 260)`); op(both, up(t, at("fathers", 6, 0.8), 0.7));
+  };
+
+  // ================= 12. the hardest objection =================
+  const g12 = G();
+  const qo = G(g12); D(qo, 400, 300, "infinite", 46, "ital"); D(qo, 880, 300, "finite", 46, "ital"); const qq = D(qo, 640, 300, "?", 72, "disp", MUSTARD);
+  const ice = G(g12); const drop = el("path", { d: "M380 340 Q380 300 400 270 Q420 300 420 340 A20 20 0 0 1 380 340 Z", fill: WARM, stroke: INK, "stroke-width": 2.6 }, ice);
+  const arr = line(ice, "M450 320 H560 M540 306 L560 320 L540 334", { stroke: STONE, "stroke-width": 2.4 }); el("rect", { x: 590, y: 290, width: 54, height: 54, rx: 4, fill: PAPER, stroke: INK, "stroke-width": 2.6 }, ice);
+  L(ice, 512, 390, "NOT CHANGED INTO", 14); const k12 = strike(ice, 360, 380, 670, 260);
+  const b12 = bar(g12, 110, 18); const ring12 = el("rect", { x: -30, y: -124, width: 60, height: 128, rx: 10, fill: "none", stroke: INK, "stroke-width": 3 }, b12.g);
+  const stay = G(g12); L(stay, 900, 340, "STAYED WHAT HE WAS", 14, "start", INK); L(stay, 900, 372, "TOOK WHAT HE WAS NOT", 14, "start");
+  const myst = G(g12); D(myst, 640, 200, "a mystery, not a contradiction", 38, "ital");
+  const cost = G(g12); const bill = el("rect", { x: 300, y: 250, width: 150, height: 190, rx: 4, fill: PAPER, stroke: INK, "stroke-width": 2.6 }, cost); [...Array(6)].forEach((_, i) => el("rect", { x: 320, y: 278 + i * 24, width: 110 - (i % 2) * 30, height: 6, fill: MUTED }, cost));
+  L(cost, 375, 500, "FORGIVENESS COSTS", 14); const paid = line(cost, "M310 430 L440 260", { stroke: MUSTARD, "stroke-width": 5 });
+  const draw12 = (t) => {
+    const v = span(t, CS("objection") - 0.2, CS("still") + 0.4, 0.7, 0.8); op(g12, v); if (v <= 0) return;
+    op(qo, span(t, S("objection", 0) + 0.3, S("objection", 1) + 0.3, 0.6, 0.6)); qq.setAttribute("y", (300 + 4 * Math.sin(t)).toFixed(1));
+    op(ice, span(t, at("objection", 1, 0.25), at("objection", 1, 0.95), 0.6, 0.6)); draw(arr, up(t, at("objection", 1, 0.35), 0.8)); draw(k12, up(t, at("objection", 1, 0.55), 0.5));
+    const bv = span(t, at("objection", 1, 0.62), S("objection", 4) + 0.2, 0.6, 0.6); move(b12.g, 760, GY); op(b12.g, bv); op(b12.glow, 0.5 + 0.5 * Math.sin(t * 1.6));
+    op(ring12, up(t, at("objection", 1, 0.85), 0.8)); op(stay, span(t, at("objection", 1, 0.7), S("objection", 3) + 0.3, 0.6, 0.6));
+    lightAt(Math.max(cur.light, 1.5 * span(t, S("objection", 2), S("objection", 3), 0.8, 0.8)));
+    op(myst, span(t, S("objection", 3) + 0.1, S("objection", 4) + 0.2, 0.6, 0.6));
+    op(cost, up(t, S("objection", 4) + 0.2, 0.6)); draw(paid, up(t, at("objection", 4, 0.72), 0.9));
+  };
+
+  // ================= 13. a man still =================
+  const g13 = G();
+  const v13 = verse("still", 640, 168, 40, 60, g13);
+  const b13 = bar(g13, 110, 18); const hf = G(g13); L(hf, 690, GY - 70, "HANDS", 13, "start"); L(hf, 690, GY - 8, "FEET", 13, "start");
+  const fish = G(g13); el("path", { d: "M520 440 Q545 420 575 440 Q545 460 520 440 Z M575 440 L592 428 L592 452 Z", fill: WARM, stroke: INK, "stroke-width": 2.2 }, fish);
+  const friends = [420, 860, 930].map((x) => dot(g13, x, GY - 9, 8));
+  const tim = G(g13); L(tim, 640, 270, "THE MAN CHRIST JESUS · 1 TIMOTHY 2:5", 14, null, INK);
+  const reach = line(g13, `M640 230 Q700 360 860 ${GY - 20}`, { stroke: MUSTARD, "stroke-width": 2.4 });
+  const draw13 = (t) => {
+    const v = span(t, CS("still") - 0.2, CS("answer") + 0.4, 0.7, 0.8); op(g13, v); if (v <= 0) return;
+    op(v13, span(t, at("still", 1, 0.45), S("still", 2) + 0.3, 0.6, 0.6));
+    const rise = up(t, at("still", 3, 0.15), 3.0); move(b13.g, 640, mix(GY, 222, rise)); op(b13.g, up(t, S("still", 0) + 0.2, 0.7)); op(b13.glow, 0.5 + 0.5 * Math.sin(t * 1.6));
+    op(hf, span(t, at("still", 1, 0.5), S("still", 3), 0.6, 0.6)); op(fish, span(t, at("still", 2, 0.7), S("still", 3) + 0.4, 0.5, 0.6));
+    friends.forEach((f, i) => op(f, up(t, S("still", 1) + i * 0.2, 0.5)));
+    op(tim, up(t, at("still", 3, 0.6), 0.7)); draw(reach, up(t, at("still", 4, 0.35), 1.6));
+  };
+
+  // ================= 14. the answer: the distance closed =================
+  const g14 = G();
+  const why = ["RENEW THE IMAGE", "DIE OUR DEATH AND BREAK ITS POWER", "A HIGH PRIEST WHO IS OUR BROTHER", "SHOW US THE FATHER", "BRING US HOME, BODY AND SOUL"];
+  const whyL = why.map((s, i) => { const e = D(g14, 150, 196 + i * 44, ["Renew the image", "Die our death and break its power", "A high priest who is our brother", "Show us the Father", "Bring us home, body and soul"][i], 30, "ital"); e.setAttribute("style", (e.getAttribute("style") || "") + "text-anchor:start;"); return e; }); const whyN = why.map((s, i) => D(g14, 122, 196 + i * 44, String(i + 1), 26, "disp", MUSTARD));
+  const people14 = [...Array(18)].map((_, i) => ({ x: 120 + i * 60 + (R() - 0.5) * 16, e: dot(g14, 0, 0, 8) }));
+  const col = el("rect", { x: 632, y: 150, width: 16, height: 0, fill: MUSTARD }, g14);
+  const b14 = bar(g14, 96, 16);
+  const draw14 = (t) => {
+    const v = span(t, CS("answer") - 0.2, TL.length + 1, 0.7, 0.8); op(g14, v); if (v <= 0) return;
+    const A = S("answer", 1); whyL.forEach((l, i) => op(l, span(t, at("answer", 1, [0.02, 0.15, 0.48, 0.7, 0.8][i]), S("answer", 2) + 0.3, 0.5, 0.6))); whyN.forEach((n, i) => op(n, span(t, at("answer", 1, [0.02, 0.15, 0.48, 0.7, 0.8][i]), S("answer", 2) + 0.3, 0.5, 0.6)));
+    const gather = up(t, S("answer", 2), 6.0);
+    people14.forEach((p, i) => { const tx = 640 + (i - 8.5) * 34 + (i < 9 ? -14 : 14); set(p.e, { cx: mix(p.x, tx, gather).toFixed(1), cy: (GY - 9 + 1.5 * Math.sin(t * 1.2 + i)).toFixed(1) }); op(p.e, up(t, A + 0.2 + i * 0.05, 0.5)); });
+    move(b14.g, 640, GY); op(b14.g, up(t, S("answer", 0), 0.8)); op(b14.glow, 0.5 + 0.5 * Math.sin(t * 1.6));
+    const c = up(t, S("answer", 3) - 0.2, 2.2); set(col, { y: (150).toFixed(1), height: (c * (GY - 96 - 150)).toFixed(1) }); op(col, c > 0 ? 0.75 : 0);
+  };
+
+  // ================= the light, the ground and the distance, film-wide =================
+  const cur = { light: 1 };
+  F.title("Why did God become human?", 66);
+  F.endCard(window.SCRIPT.chapters.at(-1).titleCard, E("answer") + 2.2);
+  return (t) => {
+    // the light: present from the first line; brighter where the voice speaks of God's presence; never above 0.11 in the inner band
+    const dim = 1 - 0.55 * (span(t, S("fathers", 1), CS("objection"), 1, 1));
+    cur.light = (0.6 + 0.4 * up(t, S("question", 0) + 0.4, 2)) * dim * (1 - 0.6 * span(t, S("distance", 1), CS("word"), 1.5, 1.5));
+    lightAt(cur.light); op(ground, 1);
+    draw(ground, up(t, 0.4, 2.0)); op(ground, 1 - 0.85 * span(t, CS("fathers") + 0.4, CS("objection"), 0.8, 0.8));
+    // the distance mark: it opens with the question, stretches with sin, and closes at the end
+    const gv = span(t, S("question", 0) + 1.0, CS("image") + 0.2, 0.8, 0.8) + span(t, S("distance", 2), CS("mistakes"), 0.8, 0.8) + up(t, S("answer", 3) - 0.4, 0.6);
+    op(gapG, Math.min(1, gv)); const shut = up(t, S("answer", 3) - 0.2, 2.2), top = mix(196, GY - 26, shut);
+    gapLine.setAttribute("d", `M1150 ${top.toFixed(1)} V444`); gapLine.setAttribute("stroke-dashoffset", 0); gapT.setAttribute("d", `M1136 ${top.toFixed(1)} H1164`);
+    [gapLine, gapT, gapB].forEach((e) => draw(e, 1)); op(gapLab, 1 - shut);
+    draw1(t); draw2(t); draw3(t); draw4(t); draw5(t); draw6(t); draw7(t); draw8(t); draw9(t); draw10(t); draw11(t); draw12(t); draw13(t); draw14(t);
+  };
+});
+</script>
+</body></html>

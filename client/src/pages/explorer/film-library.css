@@ -161,3 +161,18 @@
 /* A quotation's own footer (its reference and time), not the site footer: index.css's bare footer{} rule gave it a charcoal box, and its muted words read at 2.3:1 on it (the audit of 2026-12-02). */
 .rw__words blockquote footer { font-family: var(--U); font-size: 13px; color: var(--ink-muted); background: none; padding: 0; }
 .rw__all { margin: var(--s-3) 0 0; }
+
+/* LiveWell Bible Films (BibleFilmsCollection.tsx, BibleFilmWatch.tsx). */
+.bf-list { list-style: none; margin: var(--s-2) 0 0; padding: 0; max-width: var(--w-read); }
+.bf-list__item { display: flex; gap: var(--s-2); align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.bf-list__n { font-family: var(--U); font-size: 13px; letter-spacing: 0.12em; color: var(--ink-muted); min-width: 2.2em; }
+.bf-list__title { font-family: var(--F); font-size: 1.35rem; line-height: 1.3; color: var(--ink); display: inline-flex; gap: 8px; align-items: baseline; }
+a.bf-list__title { text-decoration: underline; text-decoration-color: var(--mustard); text-underline-offset: 4px; }
+.bf-list__title--later { color: var(--ink-muted); display: inline; }
+.bf-list__soon { font-family: var(--U); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin-left: 6px; }
+.bf-notes { padding-top: 0; }
+.bf-notes__read { font-family: var(--font-reading); font-size: var(--fs-read); line-height: var(--lh-read); color: var(--ink); max-width: var(--w-read); margin: 0; }
+.bf-notes__refs { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 18px; max-width: var(--w-read); }
+.bf-notes__refs a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--mustard); text-underline-offset: 3px; }
+.bf-notes__list { font-family: var(--font-reading); font-size: var(--fs-read); line-height: var(--lh-read); color: var(--ink); max-width: var(--w-read); margin: 0; padding-left: 1.3em; }
+.bf-notes__list li + li { margin-top: 0.5em; }

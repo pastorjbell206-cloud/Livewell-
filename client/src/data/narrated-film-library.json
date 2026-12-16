@@ -89,7 +89,8 @@
     "doc-repentance",
     "doc-sabbath",
     "doc-worship",
-    "doc-return"
+    "doc-return",
+    "why-god-became-human"
    ]
   },
   {
@@ -1147,6 +1148,14 @@
    "line": "People talk about keeping a Sabbath. Some mean Saturday. Some mean Sunday.",
    "page": "/study/bible/doctrines/sabbath",
    "seconds": 230,
+   "series": "believe"
+  },
+  {
+   "slug": "why-god-became-human",
+   "title": "Why did God become human?",
+   "line": "If God is eternal and all-powerful, and needs nothing from the world He made, why would He become a human being?",
+   "page": "/study/films/bible/why-god-became-human",
+   "seconds": 482,
    "series": "believe"
   }
  ]
