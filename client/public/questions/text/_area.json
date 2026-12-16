@@ -2,7 +2,7 @@
   "slug": "text",
   "title": "Can we trust the text of the New Testament?",
   "record": "docs/work/elite/apol-pilot/index.md",
-  "intro": "The New Testament was written in Greek in the first century and copied by hand for nearly fifteen hundred years before it was printed. None of the original pages survives. The copies we have number in the thousands, most of them medieval, the earliest of them fragments, and they differ from one another in hundreds of thousands of small ways. Those are the facts, and they are not in dispute between believers and skeptics. The question is what they add up to.\n\nThe pages in this part of the library take the hardest forms of that question one at a time. Each states the objection the way its strongest proponent would, most often Bart Ehrman, whose books have done more than anyone's to bring these questions to ordinary readers. Each says plainly what is true in it, sets out the evidence with names and dates a reader can check, lays out the argument in steps, answers the best reply, and says what is still unresolved and where Christians themselves disagree. Each ends with books on both sides.\n\nThe case these pages make is a modest one, and it is meant to be. They don't claim that we have every word the apostles wrote, or that no copyist ever changed anything on purpose. They argue that the New Testament's text is known with high confidence in nearly every place, that the places where it is uncertain are known and marked, and that none of the faith the church confesses rests on a reading in doubt. Whether what the text says is true is a different question, and the site's other pages take it up.",
+  "intro": "The case for the faith\n\nThe New Testament was written in Greek in the first century and copied by hand for nearly fifteen hundred years before it was printed. None of the original pages survives. The copies we have number in the thousands, most of them medieval, the earliest of them fragments, and they differ from one another in hundreds of thousands of small ways. Those are the facts, and they are not in dispute between believers and skeptics. The question is what they add up to.\n\nThe pages in this part of the library take the hardest forms of that question one at a time. Each states the objection the way its strongest proponent would, most often Bart Ehrman, whose books have done more than anyone’s to bring these questions to ordinary readers. Each says plainly what is true in it, sets out the evidence with names and dates a reader can check, lays out the argument in steps, answers the best reply, and says what is still unresolved and where Christians themselves disagree. Each ends with books on both sides.\n\nThe case these pages make is a modest one, and it is meant to be. They don’t claim that we have every word the apostles wrote, or that no copyist ever changed anything on purpose. They argue that the New Testament’s text is known with high confidence in nearly every place, that the places where it is uncertain are known and marked, and that none of the faith the church confesses rests on a reading in doubt. Whether what the text says is true is a different question, and the site’s other pages take it up.",
   "pieces": [
     {
       "slug": "more-variants-than-words",
@@ -81,12 +81,12 @@
     },
     {
       "term": "Textus Receptus",
-      "meaning": "the \"received text\" of the printed Greek New Testament from Erasmus (1516) onward, behind the King James Version."
+      "meaning": "the “received text” of the printed Greek New Testament from Erasmus (1516) onward, behind the King James Version."
     }
   ],
   "elsewhere": [
-    "The argued answer \"Why would anyone trust the Bible?\" (/answers/why-would-anyone-trust-the-bible), the short form of the whole case.",
-    "The Study Bible's text notes, which give the manuscript evidence at each hard place: Mark 1 and 16, John 7 and 8, Luke 22, Acts 8 and 1 John 5.",
+    "The argued answer “Why would anyone trust the Bible?” (/answers/why-would-anyone-trust-the-bible), the short form of the whole case.",
+    "The Study Bible’s text notes, which give the manuscript evidence at each hard place: Mark 1 and 16, John 7 and 8, Luke 22, Acts 8 and 1 John 5.",
     "For a younger reader: the Bible Explorer (/study/explorer) has a card on the Bible that names these questions as fair ones. It has no stop yet on how the Bible was copied."
   ]
 }

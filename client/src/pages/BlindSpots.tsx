@@ -79,13 +79,19 @@ export default function BlindSpots() {
           </p>
           <div style={{ fontFamily: "var(--B)", fontSize: "18px", lineHeight: 1.75, color: "var(--ink)" }}>
             <p style={{ margin: "0 0 1.2em" }}>
-              Every generation of Christians has been sure it was reading the Bible correctly. Some defended slavery from the pulpit. Some tied their churches to a nationalist movement. The Pharisees knew the law by heart and still missed the Messiah standing in front of them. None of them thought he was a villain. Each thought he was faithful.
+              The slaveholder kept a Bible on his desk. The German Christian sang in church. The Pharisee knew the Law by heart. None of them thought he was resisting God. Each one read Scripture sincerely, wrapped his culture’s conviction in chapter and verse, and called the result obedience.
             </p>
             <p style={{ margin: "0 0 1.2em" }}>
-              <em>Blind Spots</em> asks what that history means for the rest of us. In plain language and with careful history, James C. Bell explains how the room we read in shapes what we can hear in Scripture, why good people excuse in themselves what they condemn in others, how fear turns into theology, and how a whole church can organize itself around something it cannot see. He gives the same honest attention to progressive and conservative readers.
+              <em>Blind Spots</em> is about how that happens, and how it is happening now. American Christianity has been captured by political and cultural frameworks, on the right and on the left. The capture doesn’t feel like capture from the inside. It feels like faithfulness. This book is a diagnosis, not a denunciation. It turns the lamp on the reader’s own camp first, and on the writer’s.
             </p>
             <p style={{ margin: "0 0 1.2em" }}>
-              Then the book turns to the remedy Scripture itself offers. The Bible assumes its readers will be wrong, and God built correction into the life of his people. Through Stephen's sermon in Acts 7, Bell shows how a person can know the whole story and still miss the Savior. You will not be asked to give up your convictions. You will be asked to hold them in a way God can still correct.
+              The question it presses is simple and uncomfortable: what will our grandchildren say we missed?
+            </p>
+            <p style={{ margin: "0 0 1.2em", fontStyle: "italic" }}>
+              Every generation is sure it is the exception. Ours is not.
+            </p>
+            <p style={{ margin: "0 0 1.2em" }}>
+              The book doesn’t end in accusation. Scripture assumes God’s people will be wrong, and it builds in the means of correction: prophets, confession, and a community that reads the Bible together and against itself. The way out is not certainty. It’s accountability, before God and before one another.
             </p>
             <p style={{ margin: 0 }}>
               <Link href="/writing/blind-spots">Read a free essay first</Link>.
