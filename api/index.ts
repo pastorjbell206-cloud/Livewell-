@@ -3096,7 +3096,7 @@ type RssPostRow = RssRow & { title?: string | null; excerpt?: string | null; bod
 export function rssItems(
   rows: RssPostRow[],
   overrides: { slug: string; title: string; excerpt: string; updated: string }[] = ESSAY_OVERRIDES,
-  limit = 100,
+  limit = 250,
 ): RssItem[] {
   const files = overrides.filter((o) => RSS_SHELF_SLUGS.has(o.slug));
   const fromFiles = new Set(files.map((o) => o.slug));
