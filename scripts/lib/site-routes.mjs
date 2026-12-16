@@ -100,6 +100,8 @@ function paramSources() {
     // Watch and learn: a moving picture has its own page once it is made.
     "/study/explorer/watch/:slug": new Set((json("client/public/explorer/index.json")?.films || []).filter((f) => f.status === "finished").map((f) => f.slug)),
     "/study/explorer/:slug": new Set((json("client/public/explorer/index.json")?.stops || []).filter((s) => s.status === "finished").map((s) => s.slug)),
+    // LiveWell Bible Films: a film has its page once its notes are ready and the film is live there (lib/bibleFilms.ts).
+    "/study/films/bible/:slug": new Set((json("client/src/data/bible-films.json")?.films || []).filter((f) => f.slug && f.ready && (json("client/src/data/narrated-film-pages.json") || {})[`/study/films/bible/${f.slug}`]).map((f) => f.slug)),
     "/study/bible/:book": new Set(books.keys()),
     // The Study Bible's own pages a track can open (added for the Academy, 2026-11-27).
     "/study/bible/doctrines/:id": filesIn("client/public/bible/doctrines"),
