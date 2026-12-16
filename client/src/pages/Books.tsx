@@ -32,9 +32,7 @@ export default function Books() {
 
       <PageHead door="About" doorHref="/about" title="Books by James C. Bell" line="I wrote all three of these myself." plate="books">
         <p className="pg-head__lede">
-          I write about the church and the country, about reading the Bible without
-          flattering ourselves, and about whether any of this holds up under honest
-          questions. {PRESS_PUBLISHER}. Coming soon.
+          Three books on the same conviction. The church in America has confused its culture with its faith, and the way back is through Scripture read honestly and the kingdom of God loved more than any nation. Each comes as an ebook: a PDF to read anywhere and an EPUB for e-readers.
         </p>
       </PageHead>
 

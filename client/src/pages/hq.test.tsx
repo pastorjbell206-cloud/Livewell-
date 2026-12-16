@@ -314,7 +314,7 @@ describe("/skeptics", () => {
   it("opens on the first question and the skeptic's track by its own title", () => {
     renderAt("/skeptics");
     const about = fs.readFileSync(path.join(process.cwd(), "client/src/pages/About.tsx"), "utf8");
-    expect(about).toContain("I am not willing to answer objections with something thin");
+    expect(about).toContain("I don't believe Christianity needs to be made smaller to survive a skeptical age");
     expect(screen.getByText(/Weigh the case at your own pace/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "Start with the first question" }).getAttribute("href")).toBe("/tools/test-the-case");
     const track = JSON.parse(fs.readFileSync(path.join(process.cwd(), "client/public/tracks/skeptical.json"), "utf8"));

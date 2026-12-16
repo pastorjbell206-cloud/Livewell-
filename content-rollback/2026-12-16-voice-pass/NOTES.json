@@ -1,0 +1,126 @@
+[
+  {
+    "url": "/questions/claims",
+    "reason": "missing area file"
+  },
+  {
+    "url": "/questions/morality/what-the-bible-says-about-homosexuality",
+    "reason": "unmapped question headings: The challenge at its strongest"
+  },
+  {
+    "url": "/questions/science/evolution-and-genesis",
+    "reason": "unmapped question headings: The main Christian readings, and what they confess together"
+  },
+  {
+    "url": "/questions/text/copies-of-copies",
+    "reason": "unmapped question headings: How copying actually worked"
+  },
+  {
+    "url": "/questions/text/did-scribes-make-jesus-more-divine",
+    "reason": "unmapped question headings: What the evidence shows; Where the high view of Jesus comes from"
+  },
+  {
+    "url": "/questions/text/passages-not-in-the-earliest-bibles",
+    "reason": "unmapped question headings: The evidence, passage by passage"
+  },
+  {
+    "url": "/questions/text/who-decides-what-the-text-says",
+    "reason": "unmapped question headings: The evidence: how an edition is made"
+  },
+  {
+    "url": "https://www.livewellbyjamesbell.co/writing/the-bible-assumes-you-will-be-wrong",
+    "reason": "left unchanged by James's instruction"
+  },
+  {
+    "url": "/about",
+    "reason": "site page; body applied in the component pass"
+  },
+  {
+    "url": "/academy",
+    "reason": "site page; body applied in the component pass"
+  },
+  {
+    "url": "/books/a-higher-allegiance",
+    "reason": "site page; body applied in the component pass"
+  },
+  {
+    "url": "/books/blind-spots",
+    "reason": "site page; body applied in the component pass"
+  },
+  {
+    "url": "/books/believe",
+    "reason": "site page; body applied in the component pass"
+  },
+  {
+    "url": "/books",
+    "reason": "site page; body applied in the component pass"
+  },
+  {
+    "url": "/connect",
+    "reason": "site page; body applied in the component pass"
+  },
+  {
+    "url": "/",
+    "reason": "site page; body applied in the component pass"
+  },
+  {
+    "url": "/theology/doctrine/impassibility",
+    "reason": "evidence not matched: John 11:35"
+  },
+  {
+    "url": "/theology/doctrine/last-things",
+    "reason": "position not matched: Amillennialism"
+  },
+  {
+    "url": "/theology/doctrine/last-things",
+    "reason": "position not matched: Postmillennialism"
+  },
+  {
+    "url": "/theology/doctrine/last-things",
+    "reason": "position not matched: Historic Premillennialism"
+  },
+  {
+    "url": "/theology/doctrine/last-things",
+    "reason": "position not matched: Dispensational Premillennialism"
+  },
+  {
+    "url": "/theology/doctrine/last-things",
+    "reason": "evidence not matched: Revelation 20:1-6"
+  },
+  {
+    "url": "/theology/doctrine/last-things",
+    "reason": "evidence not matched: 1 Thessalonians 4:13-18"
+  },
+  {
+    "url": "/theology/doctrine/last-things",
+    "reason": "evidence not matched: Matthew 24"
+  },
+  {
+    "url": "/theology/doctrine/last-things",
+    "reason": "evidence not matched: 1 Corinthians 15:20-28"
+  },
+  {
+    "url": "/theology/doctrine/last-things",
+    "reason": "evidence not matched: Daniel 9:24-27"
+  },
+  {
+    "url": "/theology/doctrine/last-things",
+    "reason": "evidence not matched: Romans 11:25-27"
+  },
+  {
+    "url": "/theology/doctrine/last-things",
+    "reason": "evidence not matched: Acts 1:11"
+  },
+  {
+    "url": "/theology/doctrine/last-things",
+    "reason": "evidence not matched: Romans 8:18-23"
+  },
+  {
+    "url": "/theology/doctrine/sacraments",
+    "reason": "position not matched: Memorialism (the Zwinglian and free-church view)"
+  },
+  {
+    "url": "/tools",
+    "reason": "site page; body applied in the component pass"
+  }
+]

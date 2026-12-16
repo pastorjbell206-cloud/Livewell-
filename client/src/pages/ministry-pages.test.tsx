@@ -40,8 +40,8 @@ describe("/about", () => {
     stubContact(new Response("{}"));
     renderWithProviders(<About />);
     expect(screen.getByRole("heading", { level: 1, name: "James Bell" })).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "My story in my own words" })).toBeTruthy();
-    expect(screen.getByText(/I am not willing to answer objections with something thin/, { selector: "section p" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Who I am" })).toBeTruthy();
+    expect(screen.getByText(/I grew up without a father and without God/, { selector: "section p" })).toBeTruthy();
     // The long version links only once the essay is on the shelf; today it is not.
     expect(screen.queryByText(/Read the long version/)).toBeNull();
   });

@@ -101,7 +101,7 @@ export default function WhenGodBlessAmerica() {
               Many believers have quietly begun to place their practical trust in power, policy, and national strength rather than in Christ. The language of faith is still there, and so are the rituals and the worship, but the heart has moved.
             </p>
             <p style={{ margin: "0 0 1.2em" }}>
-              In <em>A Higher Allegiance</em>, James C. Bell writes to the church in America as a pastor inside it, drawing on Scripture, church history, and what he has watched happen in his own sanctuary. He exposes how patriotism can become practical salvation, how fear can rewrite doctrine, and how the cross confronts every attempt to turn Jesus into a mascot for political power.
+              In <em>A Higher Allegiance</em>, James C. Bell writes to the church in America as a pastor, drawing on Scripture and church history. The book shows how patriotism can become a practical salvation, how fear can rewrite doctrine, and how the cross confronts every attempt to turn Jesus into a mascot for political power.
             </p>
             <p style={{ margin: 0, fontWeight: 600 }}>
               This book won't tell you who to vote for. It asks who you worship.

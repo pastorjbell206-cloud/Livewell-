@@ -270,7 +270,7 @@ export const DOORS: Door[] = [
     page: { id: "tools", name: "Tools and resources", line: "Every tool on LiveWell, free, and each one works on a phone.", href: "/tools", icon: "Compass" },
     rooms: [
       {
-        id: "tools.study", name: "Study", line: "Read, search and understand the Bible.", href: "/tools#study", icon: "BookMarked", count: { n: 7, of: "tools" },
+        id: "tools.study", name: "Study", line: "Read, search and understand the Bible.", href: "/tools#study", icon: "BookMarked", count: { n: 6, of: "tools" },
         inside: [
           { id: "tools.questions", name: "Tools for hard questions", line: "Argue the case, compare the views, test how you read.", href: "/tools#hard-questions", icon: "Scale", count: { n: 7, of: "tools" } },
         ],

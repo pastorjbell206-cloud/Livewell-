@@ -46,6 +46,7 @@ import {
 
 const LIVE_KEEP = "when-the-church-married-empire";
 const PENDING = "when-god-bless-america-replaces-thy-kingdom-come";
+const PENDING_HELD = "the-end-of-home-field-advantage";
 const RETIRED = "the-atheist-in-the-pulpit";
 const BEFORE = "2026-07-08T01:06:22.000Z";
 const AFTER = "2026-10-20T15:00:00.000Z";
@@ -61,11 +62,11 @@ describe("shelf.json", () => {
     }
   });
 
-  it("holds the 110 shelf essays: 61 live, 49 pending, each filed to a real section", () => {
-    expect(SHELF_ESSAYS).toHaveLength(110);
-    expect(new Set(SHELF_ESSAYS.map((e) => e.slug)).size).toBe(110);
+  it("holds the 128 shelf essays: 61 live, 67 pending, each filed to a real section", () => {
+    expect(SHELF_ESSAYS).toHaveLength(128);
+    expect(new Set(SHELF_ESSAYS.map((e) => e.slug)).size).toBe(128);
     expect(SHELF_ESSAYS.filter((e) => e.status === "live")).toHaveLength(61);
-    expect(SHELF_ESSAYS.filter((e) => e.status === "pending")).toHaveLength(49);
+    expect(SHELF_ESSAYS.filter((e) => e.status === "pending")).toHaveLength(67);
     const sections = new Set(SHELF_SECTIONS.map((s) => s.slug));
     for (const e of SHELF_ESSAYS) {
       expect(sections.has(e.section), e.slug).toBe(true);
@@ -97,9 +98,9 @@ describe("essay visibility", () => {
   });
 
   it("holds a pending shelf essay back until its rewrite exists", () => {
-    expect(ESSAY_OVERRIDES.find((o) => o.slug === PENDING)).toBeUndefined();
-    expect(essayVisibility(PENDING)).toBe("pending");
-    expect(isPublicEssay(PENDING, AFTER)).toBe(false);
+    expect(ESSAY_OVERRIDES.find((o) => o.slug === PENDING_HELD)).toBeUndefined();
+    expect(essayVisibility(PENDING_HELD)).toBe("pending");
+    expect(isPublicEssay(PENDING_HELD, AFTER)).toBe(false);
   });
 
   it("retires an essay off the shelf that predates the cutoff", () => {
@@ -119,7 +120,7 @@ describe("essay visibility", () => {
   it("filters any post list to the public essays", () => {
     const rows = [
       { slug: LIVE_KEEP, createdAt: new Date(BEFORE) },
-      { slug: PENDING, createdAt: new Date(BEFORE) },
+      { slug: PENDING_HELD, createdAt: new Date(BEFORE) },
       { slug: RETIRED, createdAt: new Date(BEFORE) },
       { slug: "a-new-admin-post", createdAt: new Date(AFTER) },
     ];
@@ -147,7 +148,7 @@ describe("essay visibility", () => {
   it("drops hand-written links to essays off the shelf, and nothing else", () => {
     expect(isPublicEssayHref(`/writing/${LIVE_KEEP}`)).toBe(true);
     expect(isPublicEssayHref(`/writing/${LIVE_KEEP}?path=x#top`)).toBe(true);
-    expect(isPublicEssayHref(`/writing/${PENDING}`)).toBe(false);
+    expect(isPublicEssayHref(`/writing/${PENDING_HELD}`)).toBe(false);
     expect(isPublicEssayHref(`/writing/${RETIRED}`)).toBe(false);
     expect(isPublicEssayHref("/writing")).toBe(true);
     expect(isPublicEssayHref("/writing?section=the-mirror")).toBe(true);
@@ -157,7 +158,7 @@ describe("essay visibility", () => {
 
   it("orders the live shelf by section, then shelf order", () => {
     const live = liveShelfEssays();
-    expect(live).toHaveLength(86);
+    expect(live).toHaveLength(105);
     expect(live[0].slug).toBe("every-generation-was-sure-it-was");
     const ranks = live.map((e) => SHELF_SECTIONS.findIndex((s) => s.slug === e.section));
     expect([...ranks].sort((a, b) => a - b)).toEqual(ranks);

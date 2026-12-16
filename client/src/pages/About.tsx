@@ -8,9 +8,8 @@
  * It also absorbs /connect, so the outside channels live here now.
  *
  * Standing rule (docs/work/NOTES.md): this page states no title and no book
- * count until James gives one set of facts. On 2026-11-18 he gave one: he
- * has been a pastor for 16 years, said once in the lines under his name. Those numbers were taken out of his paragraphs on 2026-11-17 and
- * nothing else in them was reworded. The Pastors Connection Network is kept
+ * count until James gives one set of facts. The "16 years" line was dropped
+ * on 2026-12-16 with the voice pass. The Pastors Connection Network is kept
  * off this site at his word of the same day, so the paragraph about it and
  * its link are gone; git history holds his words if he wants them back.
  */
@@ -24,7 +23,7 @@ import { HubGroup, HubStyles, type HubLink } from "@/components/HubGroup";
 import WorksRow from "@/components/WorksRow";
 import { SITE_URL, ogImageUrl } from "@/lib/site";
 import { SAME_AS, liveChannels } from "@/lib/channels";
-import { HOME_WHY, PORTRAIT_URL } from "@/lib/positioning";
+import { PORTRAIT_URL } from "@/lib/positioning";
 import { isPublicEssay, shelfEntry } from "@/lib/shelf";
 
 const gutter = "var(--gutter)";
@@ -109,16 +108,16 @@ export default function About() {
         }
       >
         <p className="about-roles">
-          Pastor and author<br />
-          A pastor for 16 years<br />
-          Founder,{" "}
+          Pastor and writer
+          <br />
+          Founder of{" "}
           <a href="https://endsinitiative.org" target="_blank" rel="noopener noreferrer" className="about-roles__ends">
-            ENDS (Ends of the Earth Initiative)<span className="sr-only"> (opens in a new tab)</span>
+            ENDS<span className="sr-only"> (opens in a new tab)</span>
           </a>
-          , which trains local shepherds and sends them out<br />
-          Writer
         </p>
-        <p className="about-why">{HOME_WHY}</p>
+        <p className="about-why">
+          LiveWell exists to help people understand what Christians believe, why we believe it, and how to live it well. That's where the name comes from.
+        </p>
       </PageHead>
 
       {/* EVERYTHING HE DOES: the same list /connect draws as cards, as one row. */}
@@ -136,13 +135,13 @@ export default function About() {
         client/src/lib/shelf.json, or a rewrite in client/public/essays/),
         the link below appears on its own.
       */}
-      <Band tone="bone" title="My story in my own words" id="about-story">
-        <p>I am a pastor, and I write. Most weeks that is the whole job description.</p>
+      <Band tone="bone" title="Who I am" id="about-story">
+        <p>I grew up without a father and without God.</p>
         <p>
-          I am not willing to answer objections with something thin. If you do not believe any of this, I am not going to pretend your reasons are stupid.
+          I'm a Baptist pastor. I have five sons, and I've spent years working with people who are hurting, searching, and trying to rebuild their lives. I'm not writing from a distance. I'm writing from inside the church, after years of walking with people through doubt, grief, marriage, parenting, and the slow work of faith.
         </p>
         <p>
-          The rest is fairly ordinary. I have been at the same church long enough to have buried people I loved and married their children. Almost everything I write started as something I had to figure out for an actual person sitting across from me, usually on a week when I did not feel qualified to answer.
+          I write as a father who knows what it means to grow up without one, and as a pastor who has sat with people when the answers they were given stopped being enough.
         </p>
         {storyOnShelf && storyTitle && (
           <p>
@@ -153,44 +152,44 @@ export default function About() {
         )}
       </Band>
 
-      <Band tone="warm" title="The heart behind it" id="about-heart">
+      <Band tone="warm" title="What this work is about" id="about-heart">
         <p>
-          LiveWell is for the person whose faith has grown larger than the answers they were handed as a child. It's for the pastor who is quietly running on empty, for the husband and wife still keeping a promise they're no longer sure they understand, and for the skeptic who keeps reading the words of a faith they haven't decided to trust.
+          LiveWell exists because I kept meeting the same person in different circumstances. Someone whose faith was real, but whose questions had outgrown the answers they were given. Someone whose marriage was harder than the advice they had heard. Someone who loved the church and was tired of watching it get used. Someone who wanted to believe, and needed more than slogans.
         </p>
         <p>
-          America isn't the churched country it used to be, and I don't spend much energy grieving that. The old assumptions are gone. Nobody owes Christianity a hearing anymore, which means the faith has to be commended the old way. It has to be argued, lived where people can see it, and offered without pressure. That's the world my church opens its doors into every Sunday, and I'd rather meet it plainly than pretend it's 1955.
+          The work here is an attempt to connect the depth of Christian theology to the weight of ordinary life. Not theory for its own sake. Not advice detached from Scripture. The aim is to help people see what the Christian faith actually says, why it has endured, and what it asks of a real life.
         </p>
         <p>
-          What I want is simple to say. I want the historic faith (the creed, the cross, the resurrection, the kingdom) held out in ordinary language to people who have every cultural permission to ignore it. I don't mean a Christianity bent to fit American politics, or the self-help shelf, or whatever the culture is anxious about this year. I mean the older thing underneath, what the church has confessed for two thousand years, put back in the same room as a Tuesday afternoon. I want the skeptic to find the argument honest even if they walk away. I want the tired Christian to find something sturdier than the last twenty years of American church life. And I'm trying, unevenly, to be the kind of man who can commend it because it's visibly holding him up, not because it's his product.
+          I write for skeptics who are willing to think carefully, for Christians who are carrying questions the church often rushes past, and for pastors who need material they can trust with their people. I also write for parents, husbands, wives, and anyone trying to live faithfully when life is not simple.
         </p>
       </Band>
 
-      <Band tone="dark" title="The church and the ends of the earth" id="about-church">
+      <Band tone="dark" title="What I believe" id="about-church">
+        <p>I am a Christian. I believe the Bible is true, that Jesus Christ is Lord, and that the gospel is the power of God for salvation.</p>
         <p>
-          I pastor, and that's the room where everything here gets tested. These essays weren't written in a quiet study with the commentaries open and the whole afternoon free. They were written around hospital visits and budget meetings, after funerals, in the days on either side of the counseling appointments where what a person believes about God either holds or it comes apart. Years in that room will take the abstraction out of almost anyone.
+          I believe the historic Christian faith is deeper than our politics, older than our culture, and wiser than our assumptions. I believe it is also more demanding, and more beautiful, than most of us were told.
         </p>
         <p>
-          I also founded ENDS, which equips pastors in remote regions around the world. The aim isn't to send Americans to do their work for them or to hand them a translated version of our assumptions. It's to put training in the hands of the men already there, who know the language and the terrain and the cost, and who will still be there long after any visitor has gone home.
+          I don't believe Christianity needs to be made smaller to survive a skeptical age. I believe it needs to be told truthfully. That means naming the church's failures without abandoning the faith. It means refusing political captivity, sentimental religion, and the habit of using God to bless whatever we already wanted.
         </p>
         <p>
-          The rest of it is writing. There are books on theology, church history, justice, marriage, parenting, and the slow unglamorous business of following Jesus over a long stretch of time. There are the essays here, the Following the Way podcast, and the notes I write most days for whoever is reading. It's all one project, really: taking the depth of theology and putting it back in contact with the weight of an ordinary life.{" "}
-          <Link href="/books">The books are here</Link>.
+          I founded{" "}
+          <a href="https://endsinitiative.org" target="_blank" rel="noopener noreferrer">
+            ENDS<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          , the Ends of the Earth Initiative, to train and send local pastors. The work of the church doesn't belong to one country, one personality, or one platform. It belongs to Christ, and it moves through ordinary churches and faithful shepherds.
         </p>
       </Band>
 
       <Band tone="bone" title="How the writing works" id="about-writing">
-        {[
-          { name: "It starts at the root", def: "Every essay reaches for the beginning of a thing instead of the symptom in front of us. The church's silence on justice did not start in 2020; it goes back much further. The marriage that is drifting did not start with last Tuesday's argument; it started with a vow neither person fully understood when they made it." },
-          { name: "The writer is inside it", def: "When a piece names what the church has gotten wrong, I am part of the church that got it wrong. When it names what pastors tend to hide, I am a pastor who has hidden it. I am not pointing from across the room." },
-          { name: "It ends on a verdict, not a recap", def: "The last paragraph does not restate the argument. It names what is left once the evidence is on the table, in a few words, and lets you carry it out of the room with you." },
-        ].map((v) => (
-          <div key={v.name} className="about-prose__item">
-            <h3 className="about-prose__h3">{v.name}</h3>
-            <p>{v.def}</p>
-          </div>
-        ))}
         <p>
-          LiveWell isn't therapy and it isn't Christian self-help. It won't hand you something to think so you can stop thinking. It's closer to a writing desk, where a pastor with years of mistakes behind him tries to think out loud about what it means to follow Jesus in a country that has mostly forgotten what his kingdom was about.
+          The essays, books, Bible tools, church history, and family resources on this site come out of the same conviction: people need more than fragments. They need context, Scripture, history, and a voice that will tell them the truth without talking down to them.
+        </p>
+        <p>
+          Some of what I write is for people who are new to the faith. Some of it is for people who have been in church their whole lives and are realizing how much they were never taught. All of it is meant to be read slowly.
+        </p>
+        <p>
+          If you are new here, start with the Bible, the questions, or the essays. If you are a pastor, use whatever serves your people. If you are skeptical, read the argument and test it.
         </p>
       </Band>
 
@@ -211,7 +210,7 @@ export default function About() {
       <section style={{ background: "var(--charcoal)", padding: `var(--s-6) ${gutter}` }}>
         <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
           <p style={{ fontFamily: "var(--F)", fontSize: "clamp(20px, 2vw, 24px)", lineHeight: 1.55, color: "var(--charcoal-fg)", margin: "0 0 var(--s-4)" }}>
-            You may still be deciding whether to trust me. That's the right instinct, and you should keep it. The writing will either hold up for you or it won't, and I'd rather you find that out for yourself than be talked into it.
+            Christianity is deeper than our politics, older than our culture, and wiser than our assumptions. It is also more demanding, and more beautiful, than most of us were told.
           </p>
           <Link href="/writing" className="about-more about-more--dark">
             Read the essays

@@ -82,7 +82,7 @@ export default function Connect() {
         doorHref="/about"
         title="Find James"
         titleId="connect-title"
-        line="James Bell has been a pastor for 16 years. Everything he does is here, in one place."
+        line="Everything James Bell does is here, in one place."
         plate="tree"
       />
 
