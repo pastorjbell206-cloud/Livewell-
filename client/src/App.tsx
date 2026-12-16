@@ -218,6 +218,8 @@ const AnswerPage = lazy(() => import("./pages/AnswerPage"));
 // The apologetics library (lib/questions): pending until James reads it, so
 // it is in no menu yet (siteCatalog.ts) and its pages say noindex.
 const QuestionsRoom = lazy(() => import("./pages/questions/QuestionsRoom"));
+// /tiktok: the page the TikTok profile links to (pages/TikTok.tsx).
+const TikTok = lazy(() => import("./pages/TikTok"));
 const QuestionsClaims = lazy(() => import("./pages/questions/QuestionsClaims"));
 const QuestionsArea = lazy(() => import("./pages/questions/QuestionsArea"));
 const QuestionPiece = lazy(() => import("./pages/questions/QuestionPiece"));
@@ -574,6 +576,7 @@ function Router() {
         <Route path="/pathways/discipleship" component={ToStartRedirect} />
         <Route path="/pathways/:slug" component={TopicPathway} />
         <Route path="/subscribe" component={EmailSignup} />
+        <Route path="/tiktok" component={TikTok} />
         <Route path="/authors/:slug" component={ToAboutRedirect} />
         <Route path="/article-collections" component={ToWritingRedirect} />
         <Route path="/resources/hard-issues-series" component={HardIssuesSeries} />
