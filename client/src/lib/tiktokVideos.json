@@ -310,5 +310,173 @@
   "date": "2027-01-31",
   "question": "Did Moses write the first five books of the Bible?",
   "href": "/questions/old-testament/who-wrote-the-first-five-books"
+ },
+ {
+  "id": "b53",
+  "date": "2027-02-01",
+  "question": "Do miracles break the laws of nature?",
+  "href": "/questions/science/miracles-and-the-laws-of-nature"
+ },
+ {
+  "id": "b54",
+  "date": "2027-02-02",
+  "question": "Why were the other gospels left out of the Bible?",
+  "href": "/questions/authors/four-gospels-and-the-rest"
+ },
+ {
+  "id": "b55",
+  "date": "2027-02-03",
+  "question": "Why does God allow natural disasters?",
+  "href": "/questions/evil/natural-evil-and-animal-suffering"
+ },
+ {
+  "id": "b56",
+  "date": "2027-02-04",
+  "question": "Hasn't the Bible been translated so many times the meaning was lost?",
+  "href": "/questions/text/lost-in-translation"
+ },
+ {
+  "id": "b57",
+  "date": "2027-02-05",
+  "question": "Can you be good without God?",
+  "href": "/questions/god/the-moral-argument-and-euthyphro"
+ },
+ {
+  "id": "b58",
+  "date": "2027-02-06",
+  "question": "Why are Jesus' genealogies in Matthew and Luke different?",
+  "href": "/questions/contradictions/the-two-genealogies"
+ },
+ {
+  "id": "b59",
+  "date": "2027-02-07",
+  "question": "Do near-death experiences prove there's life after death?",
+  "href": "/questions/science/near-death-experiences"
+ },
+ {
+  "id": "b60",
+  "date": "2027-02-08",
+  "question": "Was the woman caught in adultery added to John?",
+  "href": "/questions/text/passages-not-in-the-earliest-bibles"
+ },
+ {
+  "id": "b61",
+  "date": "2027-02-09",
+  "question": "Why is there something rather than nothing?",
+  "href": "/questions/god/the-cosmological-argument"
+ },
+ {
+  "id": "b62",
+  "date": "2027-02-10",
+  "question": "Were the Gospels just a game of telephone?",
+  "href": "/questions/authors/stories-changed-in-the-telling"
+ },
+ {
+  "id": "b63",
+  "date": "2027-02-11",
+  "question": "Does archaeology prove the Bible?",
+  "href": "/questions/old-testament/what-archaeology-shows"
+ },
+ {
+  "id": "b64",
+  "date": "2027-02-12",
+  "question": "Is the mind just the brain?",
+  "href": "/questions/science/is-the-mind-just-the-brain"
+ },
+ {
+  "id": "b65",
+  "date": "2027-02-13",
+  "question": "What day did Jesus die?",
+  "href": "/questions/contradictions/the-day-of-the-crucifixion"
+ },
+ {
+  "id": "b66",
+  "date": "2027-02-14",
+  "question": "Why does God allow suffering?",
+  "href": "/questions/evil/the-evidential-problem-of-evil"
+ },
+ {
+  "id": "b67",
+  "date": "2027-02-15",
+  "question": "Did scribes change the Bible to make Jesus God?",
+  "href": "/questions/text/did-scribes-make-jesus-more-divine"
+ },
+ {
+  "id": "b68",
+  "date": "2027-02-16",
+  "question": "Does the Big Bang prove God?",
+  "href": "/questions/science/the-beginning-and-fine-tuning"
+ },
+ {
+  "id": "b69",
+  "date": "2027-02-17",
+  "question": "Is the Gospel of John history or just theology?",
+  "href": "/questions/authors/is-john-history-or-theology"
+ },
+ {
+  "id": "b70",
+  "date": "2027-02-18",
+  "question": "When was the book of Daniel written?",
+  "href": "/questions/old-testament/when-was-daniel-written"
+ },
+ {
+  "id": "b71",
+  "date": "2027-02-19",
+  "question": "If we evolved, can we trust our own minds?",
+  "href": "/questions/god/the-argument-from-reason"
+ },
+ {
+  "id": "b72",
+  "date": "2027-02-20",
+  "question": "Was the ending of Mark added later?",
+  "href": "/questions/text/passages-not-in-the-earliest-bibles"
+ },
+ {
+  "id": "b73",
+  "date": "2027-02-21",
+  "question": "Has neuroscience proved free will is an illusion?",
+  "href": "/questions/science/neuroscience-and-free-will"
+ },
+ {
+  "id": "b74",
+  "date": "2027-02-22",
+  "question": "Is the New Testament really better preserved than Homer or Caesar?",
+  "href": "/questions/text/compared-with-other-ancient-books"
+ },
+ {
+  "id": "b75",
+  "date": "2027-02-23",
+  "question": "Are the Gospels history, or are they legend?",
+  "href": "/questions/authors/what-kind-of-writing-are-the-gospels"
+ },
+ {
+  "id": "b76",
+  "date": "2027-02-24",
+  "question": "Does the Bible contradict itself on its own numbers?",
+  "href": "/questions/contradictions/numbers-in-samuel-kings-and-chronicles"
+ },
+ {
+  "id": "b77",
+  "date": "2027-02-25",
+  "question": "Can you prove God exists just by thinking about God?",
+  "href": "/questions/god/the-ontological-argument"
+ },
+ {
+  "id": "b78",
+  "date": "2027-02-26",
+  "question": "Who decides what the Bible actually says?",
+  "href": "/questions/text/who-decides-what-the-text-says"
+ },
+ {
+  "id": "b79",
+  "date": "2027-02-27",
+  "question": "If Matthew and Luke copied Mark, aren't the first three Gospels one witness?",
+  "href": "/questions/authors/the-synoptic-problem"
+ },
+ {
+  "id": "b80",
+  "date": "2027-02-28",
+  "question": "Was Jesus angry or compassionate when he healed the leper in Mark 1:41?",
+  "href": "/questions/text/an-angry-jesus-mark-1-41"
  }
 ]
