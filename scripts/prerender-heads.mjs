@@ -2337,12 +2337,19 @@ async function main() {
     const box = answerBox(page.path);
     let nationLead = "";
     if (box && page.path.startsWith("/nation/")) {
-      const data = readJsonSafe(`client/public/nation/${page.path.slice("/nation/".length)}.json`);
-      nationLead = article([
-        data?.title ? `<h1>${escapeHtml(data.title)}</h1>` : "",
-        data?.subtitle ? `<p class="pre-subtitle">${escapeHtml(data.subtitle)}</p>` : "",
-        inShortHtml(box),
-      ]);
+      // The essay body already carries the one H1. Repeating it here left two
+      // headings in the raw HTML, which crawlers treat as a broken page.
+      const ownHtml = own?.html || "";
+      if (/<h1\b/i.test(ownHtml)) {
+        nationLead = inShortHtml(box);
+      } else {
+        const data = readJsonSafe(`client/public/nation/${page.path.slice("/nation/".length)}.json`);
+        nationLead = article([
+          data?.title ? `<h1>${escapeHtml(data.title)}</h1>` : "",
+          data?.subtitle ? `<p class="pre-subtitle">${escapeHtml(data.subtitle)}</p>` : "",
+          inShortHtml(box),
+        ]);
+      }
     }
     const head = buildHead({
       title: SEARCH_TITLES[page.path] || page.title,
