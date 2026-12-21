@@ -55,7 +55,7 @@ function titleFontSize(title: string): number {
 export function GeneratedCover({
   title,
   eyebrow,
-  kicker = "LIVEWELL BY JAMES BELL",
+  kicker = "LIVEWELL",
   variant = "cream",
   subtitle,
   style,
