@@ -84,6 +84,14 @@ describe("prerender text for the five thin hubs", () => {
     });
   }
 
+  it("gives each nation essay one heading from its own JSON", async () => {
+    for (const route of ["/nation/christian-nationalism", "/nation/christian-nation", "/nation/render"]) {
+      expect(PAGE_BODIES[route], route).toBeTypeOf("function");
+      const { html } = await PAGE_BODIES[route]();
+      expect((html.match(/<h1\b/g) || []).length, route).toBe(1);
+    }
+  });
+
   it("lists every doctrine, guide and story act the indexes name", async () => {
     const doctrines = readJson("client/public/bible/doctrines.json").doctrines;
     const guides = readJson("client/public/bible/guides/index.json").groups.flatMap((g: { guides: { id: string }[] }) => g.guides);
