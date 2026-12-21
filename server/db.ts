@@ -13,6 +13,7 @@ import {
   InsertTeam, InsertTeamMember, InsertTeamChannel, InsertTeamPost, InsertTeamTask, InsertTeamAnnouncement,
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
+import { correctGalatiansQuote } from "../shared/galatiansQuote";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -176,6 +177,7 @@ export async function getPostBySlug(slug: string) {
   // honor it at the direct URL too, not only in listings — otherwise the essay
   // stays fully readable at /writing/:slug and the takedown is a false comfort.
   if (row && !row.published) return null;
+  if (row?.body) return { ...row, body: correctGalatiansQuote(row.slug, row.body) ?? row.body };
   return row;
 }
 
