@@ -90,7 +90,7 @@ export function ChapterHead({ note, place, shown }: { note: ChapterNote | null |
       <h2 style={{ fontFamily: "var(--F)", fontSize: "clamp(1.5rem, 3vw, 1.9rem)", fontWeight: 400, lineHeight: 1.2, color: "var(--ink)", margin: "0 0 8px", textWrap: "balance" }}>{note.title}</h2>
       <p ref={summary} className="sb-summary" data-whole={whole || undefined} style={{ fontFamily: "var(--B)", fontSize: "16.5px", lineHeight: 1.65, color: "var(--ink-muted)", margin: "0 0 4px" }}>{note.summary}</p>
       {keyQuestions(note, note.title).length > 0 && (
-        <section aria-label={`Key questions in ${note.title}`} style={{ margin: "12px 0 4px" }}>
+        <section className="sb-keybox" aria-label={`Key questions in ${note.title}`}>
           <h3 style={{ fontFamily: "var(--F)", fontSize: "1.15rem", fontWeight: 500, margin: "0 0 8px", color: "var(--ink)" }}>Key questions</h3>
           {keyQuestions(note, note.title).map((item) => (
             <div key={item.q} style={{ margin: "0 0 10px" }}>

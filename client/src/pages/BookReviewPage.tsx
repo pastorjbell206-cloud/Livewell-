@@ -4,6 +4,7 @@
  */
 import { Link, useRoute } from "wouter";
 import Layout from "@/components/Layout";
+import ReadingProgressBar from "@/components/ReadingProgressBar";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
 import { SITE_URL, ogImageUrl } from "@/lib/site";
@@ -85,10 +86,12 @@ export default function BookReviewPage() {
         width="var(--w-default)"
       />
 
+      <ReadingProgressBar />
       <section className="home-sec qa-page">
         <div className="qa-page__wrap">
           <article className="qa-page__answer">
             <h2 className="sr-only">The review</h2>
+            <p className="qa-byline">James C. Bell</p>
             {review.paragraphs.map((p, n) => (
               <p key={n}>{p}</p>
             ))}
@@ -112,6 +115,20 @@ export default function BookReviewPage() {
             )}
           </nav>
 
+          <section className="keep-cards" aria-label="Keep reading">
+            <h2>Keep reading</h2>
+            <ul>
+              {BOOK_REVIEWS.filter((r) => r.slug !== review.slug).slice(0, 3).map((r) => (
+                <li key={r.slug}>
+                  <Link href={r.href}>
+                    <span className="keep-cards__k">Review</span>
+                    <span className="keep-cards__t">{r.title}</span>
+                    <span className="keep-cards__l">{r.author}, {r.year}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
           <div className="qa-page__foot">
             <Link href={BOOK_REVIEW_SHELF.href} className="btn btn--quiet">
               All the reviews

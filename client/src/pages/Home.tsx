@@ -1,47 +1,28 @@
 /**
- * Home: the front door, five sections (redesign Round 2, 2026-12-09; James,
- * 2026-12-07: "jumbled and wordy ... I like the video at the very top").
+ * Home: a first screen you can read in a few seconds, then the film, the
+ * newest essay, the three shelf books, one review, and one email field.
  *
- * 1. The welcome film first, on a black stage; then the need, the headline,
- *    Find, the three steps as black cards with a film still each, tonight's
- *    line (and Continue, when this device has something to pick up) and the
- *    choices of /start.
- * 2. One email field. Substack sends the essays. Nothing pops up.
- * 3. The three books, Blind Spots first.
- * 4. The Bible films, playing in place.
- * 5. The Academy: five levels, one road.
- * 6. A hard question, asked straight.
- * 7. Tonight at the table.
- *
- * Everything that used to follow (the eight doors, the Bible shelf, the
- * history strip, the latest writing and books, Find James) has its own page
- * and stays in the menu and the footer. The hero's markup and classes are
- * mirrored by the static hero scripts/prerender-heads.mjs writes into "/", so
- * the first paint is the real hero and React's mount moves nothing; each
- * interactive piece below is its own lazy chunk in a box that holds its
- * height (home.css). No photograph of James here; /about has it.
+ * The hero is one headline, one sentence, and two actions, then four paths.
+ * The welcome film follows and waits for a tap. Tonight's line still arrives
+ * in its slot. The hero's markup is mirrored by scripts/prerender-heads.mjs.
+ * No photograph of James here; /about has it.
  */
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
 
 import Layout from "@/components/Layout";
 import { SEOMeta, getOrganizationSchema, getWebSiteSchema } from "@/components/SEOMeta";
 import RoadPlate from "@/components/art/RoadPlate";
 import PlateFrame from "@/components/art/PlateFrame";
-import Plate from "@/components/art/Plate";
 import { useNear } from "@/components/art/useNear";
-import { ACADEMY_LINE } from "@/lib/academy";
-import { HOME_HEADLINE, HOME_LINE, HOME_LINKED_HREF, HOME_LINKED_WORD, META_DESCRIPTION } from "@/lib/positioning";
-import { followHash } from "@/lib/followHash";
+import { HOME_ORIENT_LINE, HOME_ORIENT_TITLE, META_DESCRIPTION } from "@/lib/positioning";
+import { entryById } from "@/lib/siteCatalog";
 import { channelUrl } from "@/lib/channels";
 import { SUBSTACK_URL } from "@/lib/site";
 import { SubstackSignupForm } from "@/components/SubstackSignupForm";
 import HomeFind from "./home/HomeFind";
 import TonightSlot, { readShellLines } from "./home/TonightSlot";
-import { ROAD_CHIPS } from "./home/roadChips";
 import HomeIntro from "./home/HomeIntro";
-import HomeSteps from "./home/HomeSteps";
 import HomeBooks from "./home/HomeBooks";
 import "./home/home.css";
 
@@ -89,12 +70,7 @@ function Tonight() {
   return <HomeTonight />;
 }
 
-/* The things to touch, each its own chunk. */
-const QuestionPicker = lazy(() => import("./home/QuestionPicker"));
-const TonightTable = lazy(() => import("./home/TonightTable"));
-const FilmReel = lazy(() => import("./preview/PreviewFilms"));
-/* Your path (the road picked on /start): its own chunk, read after mount, so the first paint never waits on it. */
-const PathCard = lazy(() => import("@/components/PathCard"));
+const FeaturedEssay = lazy(() => import("./home/FeaturedEssay"));
 
 /** A box that holds the piece's height (home.css) until the piece arrives. */
 function Piece({ name, children }: { name: string; children: ReactNode }) {
@@ -109,56 +85,16 @@ function Piece({ name, children }: { name: string; children: ReactNode }) {
 
 
 
-/**
- * "Start where you are": the choices of /start as one quiet row of chips
- * (home/roadChips.ts). A road opens on /start; the doubter's and the pastor's
- * chips open their one page.
- */
-function RoadChips() {
-  return (
-    <nav className="home-roads" aria-labelledby="home-roads-label">
-      <p id="home-roads-label" className="home-roads__label">
-        Start where you are
-      </p>
-      <ul className="home-roads__list">
-        {ROAD_CHIPS.map((r) => (
-          <li key={r.id}>
-            <Link href={r.href} className="home-road" onClick={() => followHash(r.href)}>
-              {r.chip}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
+const PATHS = [
+  { href: "/tracks/new-to-this", kicker: "Start", title: "New to Faith", line: "A short track for a first faith, or a return.", cue: "Begin" },
+  { href: "/study/bible", kicker: "Bible", title: "Bible Study", line: "Notes beside every chapter of the Bible.", cue: "Read" },
+  { href: "/books", kicker: "Shelf", title: "Books & Guides", line: "Three books, study guides, and reviews.", cue: "Open" },
+  { href: "/help/pastors", kicker: "Pastors", title: "For Pastors", line: "When the work has worn you thin.", cue: "Care" },
+] as const;
 
-
-function SectionHead({ eyebrow, title, link, id }: { eyebrow: string; title: string; link?: { href: string; label: string }; id: string }) {
-  return (
-    <div className="home-head">
-      <div>
-        <p className="home-eyebrow">{eyebrow}</p>
-        <h2 id={id} className="home-h2">
-          {title}
-        </h2>
-      </div>
-      {link && (
-        <Link href={link.href} className="home-tlink">
-          {link.label} <ArrowRight aria-hidden="true" size={18} strokeWidth={1.75} />
-        </Link>
-      )}
-    </div>
-  );
-}
-
-
+const REVIEW = entryById("review.wolfe-christian-nationalism");
 
 export default function Home() {
-  // "believe" in the headline opens the page that explains it.
-  // A dash keeps to the word before it, so no line of the headline opens on one.
-  const [headBefore, headAfter = ""] = HOME_HEADLINE.replace(/ \u2014/g, "\u00A0\u2014").split(HOME_LINKED_WORD);
-
   return (
     <Layout hideFooterSignup>
       <SEOMeta
@@ -169,56 +105,76 @@ export default function Home() {
         structuredData={[getOrganizationSchema(), getWebSiteSchema()]}
       />
 
-      {/* Film first on phones and in keyboard order. Mirror this layout in prerender-heads.mjs. */}
+      {/* First screen: one headline, one sentence, two actions. The film follows. Mirror this in prerender-heads.mjs. */}
       <section className="home-hero">
-        <div className="home-hero__inner">
-          {/* The welcome film first (James, 2026-12-07: "when people open it, that's the first thing they see"). */}
-          <div className="home-hero__side">
-            <HomeIntro>
-              <PlateFrame className="home-hero__art" ratio={null} number="Plate I" title="The road">
-                <RoadPlate decorative />
-              </PlateFrame>
-            </HomeIntro>
+        <div className="home-hero__inner home-orient">
+          <h1 className="home-hero__title">{HOME_ORIENT_TITLE}</h1>
+          <p className="home-hero__line">{HOME_ORIENT_LINE}</p>
+          <div className="home-orient__actions">
+            <Link href="/study/bible" className="btn">Open the Bible</Link>
+            <Link href="/start" className="btn btn--quiet">Start here</Link>
           </div>
-          <div className="home-hero__words">
-            {/* The need first, in the welcome film's opening words; then the three steps. */}
-            <p className="welcome-label">Theology for everyday life</p>
-            <p className="home-hero__line">{HOME_LINE}</p>
-            <h1 className="home-hero__title">
-              {headBefore}
-              <Link href={HOME_LINKED_HREF}>{HOME_LINKED_WORD}</Link>
-              {headAfter.split(". ").map((part, i, parts) => (
-                <span key={i}>{i > 0 && " "}{part}{i < parts.length - 1 && "."}</span>
-              ))}
-            </h1>
-            <HomeFind />
-          </div>
-          <div className="home-hero__more">
-            {/* Know what you believe, understand why, learn to live it well: one room each. */}
-            <HomeSteps />
-            {/* Your path, when this device has picked a road on /start (components/PathCard). */}
-            <Suspense fallback={null}>
-              <PathCard />
-            </Suspense>
-            {/* Tonight's devotion, Continue, and the Advent line; empty when there is nothing to show. */}
-            <Tonight />
-            {/* The choices of /start, one chip each: five roads, and the doubter's and the pastor's page. */}
-            <RoadChips />
-          </div>
+          <ul className="home-paths">
+            {PATHS.map((p) => (
+              <li key={p.href}>
+                <Link href={p.href} className="home-path">
+                  <span className="home-path__k">{p.kicker}</span>
+                  <span className="home-path__t">{p.title}</span>
+                  <span className="home-path__l">{p.line}</span>
+                  <span className="home-path__c">{p.cue}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <HomeFind />
+          <Tonight />
         </div>
       </section>
 
-      {/* EMAIL: one field, directly under the hero. No popup, no timer. */}
+      <section className="home-sec home-sec--dark" aria-labelledby="home-film-title">
+        <div className="home-wrap home-filmband">
+          <div>
+            <p className="home-eyebrow">A short film</p>
+            <h2 id="home-film-title" className="home-h2">Welcome, when you want it.</h2>
+            <p className="home-p">Two minutes. It waits until you press play.</p>
+          </div>
+          <HomeIntro>
+            <PlateFrame className="home-hero__art" ratio={null} number="Plate I" title="The road">
+              <RoadPlate decorative />
+            </PlateFrame>
+          </HomeIntro>
+        </div>
+      </section>
+
+      <section className="home-sec" aria-labelledby="home-latest-title">
+        <div className="home-wrap">
+          <p className="home-eyebrow">Writing</p>
+          <h2 id="home-latest-title" className="home-h2">The latest essay.</h2>
+          <Piece name="essay">
+            <FeaturedEssay />
+          </Piece>
+        </div>
+      </section>
+
+      <HomeBooks />
+
+      {REVIEW && (
+        <section className="home-sec home-sec--warm" aria-labelledby="home-review-title">
+          <div className="home-wrap">
+            <p className="home-eyebrow">Review</p>
+            <h2 id="home-review-title" className="home-h2">{REVIEW.name}</h2>
+            <p className="home-p">{REVIEW.line}</p>
+            <Link href={REVIEW.href} className="btn btn--quiet">Read the review</Link>
+          </div>
+        </section>
+      )}
+
       <section className="home-sec home-sec--warm home-signup" aria-labelledby="home-signup-title">
         <div className="home-wrap home-signup__inner">
           <div>
             <p className="home-eyebrow">By email</p>
-            <h2 id="home-signup-title" className="home-h2">
-              New essays, sent to you.
-            </h2>
-            <p className="home-p">
-              Serious writing on what Christians believe, why it holds, and how to live it. Sent from Substack. Leave whenever you like.
-            </p>
+            <h2 id="home-signup-title" className="home-h2">New essays, sent to you.</h2>
+            <p className="home-p">Serious writing on what Christians believe, and how to live it. Leave whenever you like.</p>
           </div>
           <div>
             <SubstackSignupForm source="home" />
@@ -231,72 +187,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* THE BOOKS: Blind Spots first, then the other two on the shelf. */}
-      <HomeBooks />
-
-      {/* THE FILMS: one group at a time, playing in place. */}
-      <section className="home-sec home-sec--dark" aria-labelledby="home-films-title">
-        <div className="home-wrap">
-          <SectionHead id="home-films-title" eyebrow="Bible films" title="Press play on the whole story." link={{ href: "/study/films", label: "Every film" }} />
-          <Piece name="reel">
-            <FilmReel start="story" />
-          </Piece>
-        </div>
-      </section>
-
-      {/* THE ACADEMY: the road from first opening the Bible to explaining it (redesign, 2026-12-09). */}
-      <section className="home-sec home-sec--stage" aria-labelledby="home-academy-title">
-        <div className="home-wrap home-two">
-          <PlateFrame className="home-two__art">
-            <Plate name="lectern" />
-          </PlateFrame>
-          <div>
-            <p className="home-eyebrow">The Academy</p>
-            <h2 id="home-academy-title" className="home-h2">
-              Five levels, one road.
-            </h2>
-            <p className="home-p">{ACADEMY_LINE}</p>
-            <Link href="/academy" className="btn home-academy__go">
-              Open the Academy
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* A HARD QUESTION, ASKED STRAIGHT */}
-      <section className="home-sec" aria-labelledby="home-ask-title">
-        <div className="home-wrap home-two">
-          <PlateFrame className="home-two__art">
-            <Plate name="tomb" />
-          </PlateFrame>
-          <div>
-            <p className="home-eyebrow">Hard questions</p>
-            <h2 id="home-ask-title" className="home-h2">
-              Ask it straight.
-            </h2>
-            <Piece name="ask">
-              <QuestionPicker />
-            </Piece>
-          </div>
-        </div>
-      </section>
-
-      {/* TONIGHT AT THE TABLE */}
-      <section className="home-sec home-sec--warm" aria-labelledby="home-table-title">
-        <div className="home-wrap home-two home-two--flip">
-          <div>
-            <p className="home-eyebrow">Tonight at the table</p>
-            <Piece name="table">
-              <TonightTable />
-            </Piece>
-          </div>
-          <PlateFrame className="home-two__art">
-            <Plate name="table" />
-          </PlateFrame>
-        </div>
-      </section>
-
     </Layout>
   );
 }

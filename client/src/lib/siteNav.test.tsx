@@ -11,7 +11,7 @@
 import { DISCIPLINES } from "@/pages/preview/disciplines";
 import filmHeads from "@/data/narrated-film-heads.json";
 import filmPages from "@/data/narrated-film-pages.json";
-import { ACADEMY_PROGRAMS, ACADEMY_ROOMS, MENU_DOORS, menuDoorForPath } from "@/components/nav/menu";
+import { ACADEMY_PROGRAMS, ACADEMY_ROOMS, MENU_DOORS } from "@/components/nav/menu";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -19,11 +19,11 @@ import { act, fireEvent, screen, within } from "@testing-library/react";
 
 import { renderWithProviders, offlineFetch } from "@/test/harness";
 import { HELP_LINK, LIBRARY_LINK, SEARCH_SHORTCUTS, SITE_NAV_GROUPS, headerLinks, soleHeaderLink } from "./siteNav";
-import { DOORS, EVERYTHING_ENTRY, START_LINK, nameForHref } from "./siteCatalog";
+import { DOORS, EVERYTHING_ENTRY } from "./siteCatalog";
 import { GIVING, supportRooms } from "./giving";
 import { BOOK_SHELF, isShelfBookHref } from "./bookShelf";
-import { START_WITH, SHELF_ESSAYS, isPublicEssay } from "./shelf";
-import { HOME_HEADLINE, HOME_LINE, HOME_LINKED_HREF, HOME_LINKED_WORD } from "./positioning";
+import { SHELF_ESSAYS } from "./shelf";
+import { HOME_HEADLINE, HOME_LINE, HOME_ORIENT_LINE, HOME_ORIENT_TITLE } from "./positioning";
 import { ANSWERS } from "@/data/answers";
 import { bookFor } from "@/components/KeepReadingBook";
 import MinimalNav from "@/components/MinimalNav";
@@ -56,8 +56,6 @@ const internal = (href: string) => href.startsWith("/");
 
 const group = (title: string) => SITE_NAV_GROUPS.find((g) => g.title === title)!;
 /** The bar's six doors (James, 2026-11-27; components/nav/menu.ts). */
-const MENU_NAMES = ["Explore", "Academy", "Bible Tools", "Families", "Churches", "Essays and books"];
-
 afterEach(() => {
   vi.unstubAllGlobals();
   window.history.pushState({}, "", "/");
@@ -103,15 +101,16 @@ describe("the nav map", () => {
 });
 
 describe("the header", () => {
-  it("renders the six doors James chose, then Find Help, search and Subscribe", () => {
+  it("renders five items, search and Subscribe, with LiveWell alone as the name", () => {
     renderWithProviders(<MinimalNav />);
-    expect(MENU_DOORS.map((d) => d.name)).toEqual(MENU_NAMES);
-    expect(screen.getAllByRole("link", { name: "Find Help" })[0].getAttribute("href")).toBe("/help");
-    expect(screen.getAllByRole("button", { name: /search/i }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("link", { name: "Subscribe" })[0].getAttribute("href")).toBe("/subscribe");
-    for (const name of MENU_NAMES) {
+    expect(screen.getByRole("link", { name: "LiveWell, home" }).textContent).toBe("LiveWell");
+    expect(screen.getByRole("link", { name: /^Bible/ }).getAttribute("href")).toBe("/study/bible");
+    expect(screen.getByRole("link", { name: "Essays" }).getAttribute("href")).toBe("/writing");
+    for (const name of ["Explore", "Books & Guides", "About"]) {
       expect(screen.getByRole("button", { name: new RegExp(`^${name}$`) }).getAttribute("aria-expanded"), name).toBe("false");
     }
+    expect(screen.getAllByRole("button", { name: /search/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "Subscribe" })[0].getAttribute("href")).toBe("/subscribe");
   });
 
   it("builds every room from a real page, the Academy's rooms from its programs' own titles", () => {
@@ -130,37 +129,35 @@ describe("the header", () => {
     expect(MENU_DOORS[0].rooms.map((r) => r.href)).toEqual(DISCIPLINES.map((d) => `/explore/${d.id}`));
   });
 
-  it("opens each door's panel on its rooms in pictures, then Everything in the door and Start here", () => {
+  it("opens Explore on three columns, and Books and About on their own links", () => {
     renderWithProviders(<MinimalNav />);
-    for (const door of MENU_DOORS) {
-      const button = screen.getByRole("button", { name: new RegExp(`^${door.name}$`) });
-      fireEvent.click(button);
-      expect(button.getAttribute("aria-expanded")).toBe("true");
-      const panel = document.getElementById(`sn-panel-${door.id}`)!;
-      const shown = within(panel).getAllByRole("link").map((a) => a.getAttribute("href"));
-      expect(shown, door.name).toEqual([...door.rooms.map((r) => r.href), door.page.href, START_LINK.href]);
-      expect(panel.querySelectorAll(".sn-way__art"), door.name).toHaveLength(door.rooms.length);
-      for (const r of door.rooms) {
-        const a = within(panel).getByRole("link", { name: new RegExp(`^${r.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`) });
-        expect(a.textContent).toContain(r.line);
-      }
-      fireEvent.click(button);
-      expect(document.getElementById(`sn-panel-${door.id}`)).toBeNull();
-    }
+    fireEvent.click(screen.getByRole("button", { name: /^Explore$/ }));
+    const explore = document.getElementById("sn-panel-explore")!;
+    expect(within(explore).getByText("Bible & Theology")).toBeTruthy();
+    expect(within(explore).getByText("Everyday Life & Family")).toBeTruthy();
+    expect(within(explore).getByText("Start Here / Pathways")).toBeTruthy();
+    expect(within(explore).getByRole("link", { name: /Study Bible/ }).getAttribute("href")).toBe("/study/bible");
+    expect(within(explore).getByRole("link", { name: /Find Help/ }).getAttribute("href")).toBe("/help");
+    fireEvent.click(screen.getByRole("button", { name: /^Books & Guides$/ }));
+    const books = document.getElementById("sn-panel-books")!;
+    expect(within(books).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/books", "/studyguides", "/books/reviews"]);
+    fireEvent.click(screen.getByRole("button", { name: /^About$/ }));
+    const about = document.getElementById("sn-panel-about")!;
+    expect(within(about).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/about", "/speaking", "/contact"]);
   });
 
-  it("keeps a door's panel open when a mouse hovers and then clicks it", () => {
+  it("keeps a menu open when a mouse hovers and then clicks it", () => {
     renderWithProviders(<MinimalNav />);
-    const pub = screen.getByRole("button", { name: /^Essays and books$/ });
-    fireEvent.mouseEnter(pub.parentElement!);
-    expect(document.getElementById("sn-panel-publishing")).not.toBeNull();
-    fireEvent.click(pub);
-    expect(document.getElementById("sn-panel-publishing")).not.toBeNull();
-    fireEvent.click(pub);
-    expect(document.getElementById("sn-panel-publishing")).toBeNull();
+    const books = screen.getByRole("button", { name: /^Books & Guides$/ });
+    fireEvent.mouseEnter(books.parentElement!);
+    expect(document.getElementById("sn-panel-books")).not.toBeNull();
+    fireEvent.click(books);
+    expect(document.getElementById("sn-panel-books")).not.toBeNull();
+    fireEvent.click(books);
+    expect(document.getElementById("sn-panel-books")).toBeNull();
   });
 
-  it("works by keyboard: arrows between doors, Down into a panel, Up and Down inside, Escape back", () => {
+  it("works by keyboard: arrows between items, Down into Explore, Escape back", () => {
     vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => {
       cb(0);
       return 0;
@@ -169,11 +166,9 @@ describe("the header", () => {
     const explore = screen.getByRole("button", { name: /^Explore$/ });
     explore.focus();
     fireEvent.keyDown(explore, { key: "ArrowRight" });
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: /^Academy$/ }));
-    fireEvent.keyDown(document.activeElement!, { key: "ArrowLeft" });
-    fireEvent.keyDown(document.activeElement!, { key: "ArrowLeft" });
-    // Left from Explore wraps to the last door.
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: /^Essays and books$/ }));
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: /^Bible/ }));
+    fireEvent.keyDown(explore, { key: "ArrowLeft" });
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: /^About$/ }));
     explore.focus();
     act(() => {
       fireEvent.keyDown(explore, { key: "ArrowDown" });
@@ -192,78 +187,51 @@ describe("the header", () => {
     vi.restoreAllMocks();
   });
 
-  it("marks the door that holds the page in view", () => {
+  it("marks the item that holds the page in view", () => {
     const cases = [
-      ["/books/why-believe", "Essays and books"],
-      ["/writing", "Essays and books"],
-      ["/family/tonight", "Families"],
-      ["/resources/creeds", "Explore"],
-      ["/explore/history", "Explore"],
-      ["/answers", "Explore"],
-      ["/tracks/mark", "Academy"],
-      ["/study/bible/john/3", "Bible Tools"],
-      ["/tools", "Bible Tools"],
-      ["/studyguides", "Churches"],
-      ["/plans", "Churches"],
-      ["/help", ""],
+      ["/books/why-believe", "Books & Guides"],
+      ["/writing", "Essays"],
+      ["/family/tonight", "Explore"],
+      ["/study/bible/john/3", "Bible"],
+      ["/studyguides", "Books & Guides"],
+      ["/about", "About"],
+      ["/speaking", "About"],
+      ["/help", "Explore"],
     ] as const;
-    for (const [where, door] of cases) {
-      expect(menuDoorForPath(where) ? MENU_DOORS.find((d) => (d.id as string) === menuDoorForPath(where))?.name : "", where).toBe(door);
+    for (const [where, item] of cases) {
       window.history.pushState({}, "", where);
       const { unmount } = renderWithProviders(<MinimalNav />);
-      for (const name of MENU_NAMES) {
-        const current = screen.getByRole("button", { name: new RegExp(`^${name}$`) }).getAttribute("aria-current");
-        expect(current, `${where}: ${name}`).toBe(name === door ? "true" : null);
-      }
+      const marked =
+        screen.queryByRole("button", { name: new RegExp(`^${item}$`) })?.getAttribute("aria-current") === "true" ||
+        screen.queryByRole("link", { name: item === "Bible" ? /^Bible/ : item })?.getAttribute("aria-current") === "page";
+      expect(marked, where).toBe(true);
       unmount();
     }
   });
 });
 
 describe("the phone sheet", () => {
-  it("leads with Start here, the eight disciplines as pictures, the other five doors, then Find Help, My Library, Everything and Subscribe", () => {
+  it("opens a full drawer with search first, then the five items, Find Help and Subscribe", () => {
     renderWithProviders(<MinimalNav />);
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
     const sheet = document.getElementById("mobile-nav-panel")!;
-    const links = within(sheet).getAllByRole("link");
-    expect(links[0].getAttribute("href")).toBe("/start");
-    expect(links.slice(1, 9).map((a) => a.getAttribute("href"))).toEqual(DISCIPLINES.map((d) => `/explore/${d.id}`));
-    expect(sheet.querySelectorAll(".sn-sheet-way__art")).toHaveLength(8);
-    const doorNames = Array.from(sheet.querySelectorAll(".sn-sheet-door")).map((el) => el.textContent);
-    expect(doorNames).toEqual(MENU_NAMES.slice(1));
-    for (const [name, href] of [["Find Help", "/help"], ["My Library", "/my-library"], [EVERYTHING_ENTRY.name, "/explore"], ["Subscribe", "/subscribe"]]) {
+    expect(within(sheet).getByRole("searchbox", { name: "Search LiveWell" })).toBeTruthy();
+    expect(within(sheet).getByRole("link", { name: "Bible" }).getAttribute("href")).toBe("/study/bible");
+    expect(within(sheet).getByRole("link", { name: "Essays" }).getAttribute("href")).toBe("/writing");
+    for (const [name, href] of [["Find Help", "/help"], ["My Library", "/my-library"], [EVERYTHING_ENTRY.name, "/explore"], ["Subscribe", "/subscribe"], ["Read the Study Bible", "/study/bible"]]) {
       expect(within(sheet).getAllByRole("link", { name }).some((a) => a.getAttribute("href") === href), name).toBe(true);
     }
-  });
-
-  it("opens a door to its rooms in pictures with the whole row, and a tap on the next door does not first fold the open one", () => {
-    renderWithProviders(<MinimalNav />);
-    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
-    const sheet = document.getElementById("mobile-nav-panel")!;
-    fireEvent.click(within(sheet).getByRole("button", { name: "Churches" }));
-    expect(within(sheet).getByRole("link", { name: "Small group study guides" }).getAttribute("href")).toBe("/studyguides");
-    expect(sheet.querySelectorAll(".sn-sheet-room__art").length).toBeGreaterThan(0);
-    const families = within(sheet).getByRole("button", { name: "Families" });
-    fireEvent.mouseDown(families);
-    expect(within(sheet).getByRole("link", { name: "Small group study guides" })).toBeTruthy();
-    fireEvent.click(families);
-    expect(within(sheet).getByRole("link", { name: "Tonight's devotion" }).getAttribute("href")).toBe("/family/tonight");
-    expect(within(sheet).queryByRole("link", { name: "Small group study guides" })).toBeNull();
   });
 });
 
 describe("the footer", () => {
-  it("shows the seven doors with each door's page and rooms, then My Library, Everything and the legal line", () => {
+  it("shows four columns, then Find Help and the legal line", () => {
     renderWithProviders(<Footer />);
     const footer = screen.getByRole("contentinfo");
-    for (const door of DOORS) {
-      expect(within(footer).getByRole("heading", { name: door.name })).toBeTruthy();
-      for (const e of [door.page, ...door.rooms]) {
-        const found = within(footer).getAllByRole("link", { name: e.name });
-        expect(found.some((a) => a.getAttribute("href") === e.href), e.name).toBe(true);
-      }
+    for (const title of ["Read & Study", "Publishing", "Start Here", "LiveWell"]) {
+      expect(within(footer).getByRole("heading", { name: title })).toBeTruthy();
     }
-    for (const [name, href] of [["Find Help", "/help"], ["My Library", "/my-library"], ["Everything on LiveWell", "/explore"], ["Downloads", "/downloads"], ["Privacy", "/privacy"], ["Terms", "/terms"], ["Accessibility", "/accessibility"]]) {
+    for (const [name, href] of [["Find Help", "/help"], ["My Library", "/my-library"], ["Explore", "/explore"], ["Downloads", "/downloads"], ["Privacy", "/privacy"], ["Terms", "/terms"], ["Accessibility", "/accessibility"], ["Book reviews", "/books/reviews"]]) {
       const found = within(footer).getAllByRole("link", { name });
       expect(found.some((a) => a.getAttribute("href") === href), name).toBe(true);
     }
@@ -306,68 +274,40 @@ describe("book links", () => {
 });
 
 describe("the home page", () => {
-  it("says James's headline beside Plate I, with no photograph, opens the doors, and leads the desk with a shelf essay", () => {
+  it("opens with one headline, one sentence, two actions and four paths, and keeps the film", () => {
     vi.stubGlobal("fetch", offlineFetch());
     renderWithProviders(<Home />);
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1.textContent?.replace(/\u00A0/g, " ")).toBe(HOME_HEADLINE);
-    // "believe" in the headline opens the page that explains it: what Christians believe.
-    expect(within(h1).getByRole("link", { name: HOME_LINKED_WORD }).getAttribute("href")).toBe(HOME_LINKED_HREF);
-    expect(isRoute(HOME_LINKED_HREF)).toBe(true);
-    // The need, in the welcome film's own opening words (James approved the film on 2026-12-01),
-    // stands before the headline: need first, then the three steps.
+    expect(h1.textContent).toBe(HOME_ORIENT_TITLE);
+    expect(document.querySelector(".home-hero__line")?.textContent).toBe(HOME_ORIENT_LINE);
+    expect(screen.getByRole("link", { name: "Open the Bible" }).getAttribute("href")).toBe("/study/bible");
+    expect(screen.getAllByRole("link", { name: "Start here" }).some((a) => a.getAttribute("href") === "/start")).toBe(true);
+    for (const [name, href] of [["New to Faith", "/tracks/new-to-this"], ["Bible Study", "/study/bible"], ["Books & Guides", "/books"], ["For Pastors", "/help/pastors"]]) {
+      expect(screen.getByRole("link", { name: new RegExp(name) }).getAttribute("href")).toBe(href);
+    }
     const film = JSON.parse(fs.readFileSync(path.join(ROOT, "film/livewell-welcome-2/script.json"), "utf8"));
     const need = film.chapters.find((c: { id: string }) => c.id === "need").lines as string[];
     expect(HOME_LINE).toBe(`${need[0]} ${need[1]}`);
-    expect(document.querySelector(".home-hero__line")?.textContent).toBe(HOME_LINE);
-    expect(!!(document.querySelector(".home-hero__line")!.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
-    // The headline is the film's three steps, word for word.
     expect(need[3]).toBe(HOME_HEADLINE);
-    // The hero's picture is the drawn plate, never a photograph; the film's card is type.
-    // No photograph: the only pictures are the steps' film stills, loaded when near (redesign, 2026-12-07).
-    expect(document.querySelector(".home-hero img:not(.hero-step__art img)")).toBeNull();
-    expect(document.querySelector(".home-hero svg.lw-plate")).not.toBeNull();
-    // The welcome film first (James, 2026-12-07), then the sentence, the headline and Find, then the steps.
-    const follows = (a: string, b: string) => !!(document.querySelector(a)!.compareDocumentPosition(document.querySelector(b)!) & Node.DOCUMENT_POSITION_FOLLOWING);
-    expect(Array.from(document.querySelector(".home-hero__inner")!.children).map((c) => c.className)).toEqual(["home-hero__side", "home-hero__words", "home-hero__more"]);
-    expect(follows(".home-hero__line", ".home-find")).toBe(true);
-    expect(follows(".home-film", ".home-hero__line")).toBe(true);
-    expect(follows(".home-find", ".hero-steps")).toBe(true);
-    // Three steps under the headline, in the headline's own words, each a room of the catalogue by its own name.
-    const steps = Array.from(document.querySelectorAll(".hero-steps a"));
-    expect(steps.map((a) => `${a.querySelector(".hero-step__t")?.textContent}.`).join(" ")).toBe(HOME_HEADLINE);
-    for (const a of steps) {
-      const href = a.getAttribute("href") ?? "";
-      expect(isRoute(href), href).toBe(true);
-      expect(a.querySelector(".hero-step__r")?.textContent).toBe(nameForHref(href));
-    }
-
-    // Five sections (redesign Round 2, 2026-12-09): the doors, the desk and Find James moved to their own pages.
-    expect(screen.queryByRole("region", { name: "Where to begin." })).toBeNull();
-    expect(screen.getByRole("region", { name: "Five levels, one road." })).toBeTruthy();
-    // Find Help stays one tap away in the header on every page.
-    expect(document.querySelector('header a[href="/help"]')).not.toBeNull();
+    expect(document.querySelector(".home-hero img")).toBeNull();
+    expect(document.querySelector(".home-film")).not.toBeNull();
+    expect(screen.getByRole("region", { name: "The latest essay." })).toBeTruthy();
+    expect(screen.getByRole("region", { name: "Welcome, when you want it." })).toBeTruthy();
+    expect(document.querySelector('footer a[href="/help"]')).not.toBeNull();
   });
 
   it("mirrors the hero strings in the prerendered HTML", () => {
     const src = fs.readFileSync(path.join(ROOT, "scripts/prerender-heads.mjs"), "utf8");
-    for (const name of ["HOME_HEADLINE", "HOME_LINE", "HOME_LINKED_WORD", "HOME_LINKED_HREF"]) {
+    for (const name of ["HOME_ORIENT_TITLE", "HOME_ORIENT_LINE"]) {
       expect(src, name).toContain(`positioningString("${name}")`);
     }
-    expect(src).toContain('class="lw-frame-fig home-hero__art"');
-    for (const cls of ["home-hero", "home-hero__title", "home-hero__line", "home-find", "home-find__input", "lw-frame__in"]) {
-      expect(src, cls).toContain(`class="${cls}"`);
+    for (const cls of ["home-hero", "home-orient", "home-hero__title", "home-hero__line", "home-find", "home-find__input", "home-paths", "home-tonight--slot"]) {
+      expect(src, cls).toContain(cls);
     }
-    // No photograph of James on the front page, in either copy.
-    const hero = src.slice(src.indexOf("function homeHeroHtml"), src.indexOf("function writeRoute")).replace(/<span class="hero-step__art" aria-hidden="true"><img [^>]*loading="lazy"[^>]*><\/span>/g, "");
+    const hero = src.slice(src.indexOf("function homeHeroHtml"), src.indexOf("function homeFilmHtml"));
     expect(hero).not.toContain("<img");
-    // The welcome film's card and the three steps, in the classes HomeIntro and HomeSteps draw.
-    for (const cls of ["home-film", "home-film__play", "home-film__card", "home-film__title", "home-film__pill", "home-film__note", "hero-steps", "hero-step"]) {
-      expect(hero, cls).toContain(`class="${cls}"`);
-    }
-    // ...in Home's order: the side (film, Plate I) first (James, 2026-12-07), the words (the need, the headline, Find), then the steps and the rest.
     const tpl = hero.slice(hero.indexOf('<section class="home-hero">'), hero.indexOf("</section>"));
-    const at = ['class="home-hero__side"', "homeFilmHtml(esc)", 'home-hero__art"', 'class="home-hero__words"', 'class="home-hero__line"', 'class="home-hero__title"', 'class="home-find"', 'class="home-hero__more"', "homeStepsHtml(esc)", "home-tonight--slot"].map((m) => tpl.indexOf(m));
+    const at = ['class="home-hero__title"', 'class="home-hero__line"', 'class="home-orient__actions"', 'class="home-paths"', 'class="home-find"', "home-tonight--slot"].map((m) => tpl.indexOf(m));
     expect(at.every((i) => i > -1), at.join()).toBe(true);
     expect(at).toEqual([...at].sort((a, b) => a - b));
   });

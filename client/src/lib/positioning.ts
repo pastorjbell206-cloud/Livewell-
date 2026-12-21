@@ -42,6 +42,10 @@ export const META_DESCRIPTION =
 export const HOME_HEADLINE =
   "Know what you believe. Understand why. Learn to live it well.";
 
+/** The front page's first screen: one line, then one sentence. */
+export const HOME_ORIENT_TITLE = "Know what you believe and why.";
+export const HOME_ORIENT_LINE = "Scripture, history, and a faith that can carry Tuesday.";
+
 /**
  * Why the site exists: the pull quote at the top of /about. Rewritten on
  * 2026-12-02 at James's request ("i want you to write a new one") from his own

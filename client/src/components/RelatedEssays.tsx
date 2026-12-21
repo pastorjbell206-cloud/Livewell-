@@ -48,87 +48,23 @@ export function pickRelated(post: PostLike): RelatedItem[] {
 }
 
 export function RelatedEssays({ post }: { post: PostLike }) {
-  const items = pickRelated(post);
+  const items = pickRelated(post).slice(0, 3);
   if (items.length === 0) return null;
 
   return (
-    <section
-      style={{
-        background: "var(--bone)",
-        padding: "var(--s-6) var(--s-4)",
-        borderTop: "1px solid var(--border)",
-      }}
-    >
-      <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
-        <div
-          style={{
-            fontFamily: "var(--U)",
-            fontSize: "11px",
-            fontWeight: 600,
-            textTransform: "uppercase",
-            letterSpacing: "0.18em",
-            color: "var(--mustard-text)",
-            marginBottom: "20px",
-          }}
-        >
-          Keep reading · Another essay
-        </div>
-        <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
-          {items.map((item, i) => (
-            <li
-              key={item.slug}
-              style={{ borderTop: i === 0 ? "none" : "1px solid var(--border)" }}
-            >
-              <Link
-                href={`/writing/${item.slug}`}
-                style={{
-                  display: "block",
-                  padding: "18px 0",
-                  textDecoration: "none",
-                  color: "var(--ink)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "var(--mustard-text)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "var(--ink)";
-                }}
-              >
-                <span
-                  style={{
-                    display: "block",
-                    fontFamily: "var(--F)",
-                    fontSize: "22px",
-                    fontWeight: 500,
-                    lineHeight: 1.25,
-                    letterSpacing: "-0.01em",
-                    color: "inherit",
-                  }}
-                >
-                  {item.title}
-                </span>
-                {item.blurb && (
-                  <span
-                    style={{
-                      display: "block",
-                      marginTop: "6px",
-                      fontFamily: "var(--B)",
-                      fontSize: "15px",
-                      lineHeight: 1.5,
-                      color: "var(--ink-muted)",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {item.blurb}
-                  </span>
-                )}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <section className="keep-cards" aria-label="Keep reading" style={{ padding: "0 var(--gutter) var(--s-6)" }}>
+      <h2>Keep reading</h2>
+      <ul>
+        {items.map((item) => (
+          <li key={item.slug}>
+            <Link href={`/writing/${item.slug}`}>
+              <span className="keep-cards__k">Essay</span>
+              <span className="keep-cards__t">{item.title}</span>
+              {item.blurb && <span className="keep-cards__l">{item.blurb}</span>}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

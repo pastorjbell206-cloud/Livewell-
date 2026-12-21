@@ -20,6 +20,7 @@ import type { LucideIcon } from "lucide-react";
 
 import ApologeticsLink from "@/components/ApologeticsLink";
 import Layout from "@/components/Layout";
+import ReadingProgressBar from "@/components/ReadingProgressBar";
 import PushBack from "@/components/PushBack";
 import { SEOMeta } from "@/components/SEOMeta";
 import { InShortFor } from "@/components/InShortBox";
@@ -115,6 +116,7 @@ export default function AnswerPage() {
         }
       />
 
+      <ReadingProgressBar />
       <PageHead door="Honest answers" doorHref="/answers" title={a.question} plate="tomb" width="var(--w-default)" />
 
       <ApologeticsLink answer={a.slug} />
@@ -123,6 +125,7 @@ export default function AnswerPage() {
         <div className="qa-page__wrap">
           <article className="qa-page__answer">
             <h2 className="sr-only">{a.sections ? "The short answer" : "The answer"}</h2>
+            <p className="qa-byline">James Bell</p>
             {a.paragraphs.map((p, j) => (
               <p key={j}>{p}</p>
             ))}
@@ -220,6 +223,19 @@ export default function AnswerPage() {
             )}
           </nav>
 
+          <section className="keep-cards" aria-label="Keep reading">
+            <h2>Keep reading</h2>
+            <ul>
+              {ANSWERS.filter((item) => item.slug !== a.slug).slice(0, 3).map((item) => (
+                <li key={item.slug}>
+                  <Link href={answerHref(item.slug)}>
+                    <span className="keep-cards__k">Answer</span>
+                    <span className="keep-cards__t">{item.question}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
           <div className="qa-page__foot">
             <Link href="/answers" className="btn btn--quiet">
               <Rows3 aria-hidden="true" size={18} strokeWidth={1.75} /> All the questions

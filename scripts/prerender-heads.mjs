@@ -1817,64 +1817,39 @@ let welcomeArt = "";
 function homeHeroHtml() {
   const esc = (s) =>
     s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  // A dash keeps to the word before it, as in Home.tsx.
-  const headline = positioningString("HOME_HEADLINE").replace(/ \u2014/g, "\u00A0\u2014");
-  const word = positioningString("HOME_LINKED_WORD");
-  const href = positioningString("HOME_LINKED_HREF");
-  // The need, before the headline, in the welcome film's opening words, as in Home.tsx.
-  const line = positioningString("HOME_LINE");
+  const headline = positioningString("HOME_ORIENT_TITLE");
+  const line = positioningString("HOME_ORIENT_LINE");
   if (!headline) return "";
-  // "believe" in the headline opens the page that explains it, as in Home.tsx.
-  const [before, after] = word && href && headline.includes(word) ? headline.split(word) : [headline, null];
-  const lines = after?.split(". ").map((part, i, parts) => `<span>${i ? " " : ""}${esc(part)}${i < parts.length - 1 ? "." : ""}</span>`).join("");
-  const title = after === null ? esc(headline) : `${esc(before)}<a href="${esc(href)}">${esc(word)}</a>${lines}`;
-  // Find works before the app runs: a plain GET to /search. Plate I's frame is
-  // here, empty, at the size the drawing fills when React mounts.
+  // Find works before the app runs: a plain GET to /search.
   const label = "Look up a passage or ask a question";
-  // Tonight's line arrives with the app into a slot of the same height (Home.tsx):
-  // a script in the head of "/" (homeSlotScript, below) writes the line's own words
-  // into it, unseen, as the parser inserts it, on the nights an ordinary line's room
-  // would not fit them (lib/home-tonight-slot.mjs). No script sits inside the hero:
-  // the parser waits at a script for the stylesheet and may paint what it has, and on
-  // a phone that painted the words before Plate I, which then pushed them down. Under
-  // the slot, the choices of /start as one
-  // row of chips, as Home draws them (pages/home/roadChips.ts): a road opens on /start,
-  // a reader's page opens itself.
-  const start = readJsonSafe("client/src/lib/startRoad.json") || {};
-  const choice = new Map([
-    ...(start.roads || []).map((r) => [r.id, { chip: r.chip, href: `/start#${r.id}` }]),
-    ...(start.pages || []).map((p) => [p.id, { chip: p.chip, href: p.href }]),
-  ]);
-  const chips = (start.order || (start.roads || []).map((r) => r.id))
-    .map((id) => choice.get(id))
-    .filter(Boolean)
-    .map((c) => `<li><a class="home-road" href="${esc(c.href)}">${esc(c.chip)}</a></li>`)
+  const roads = "";
+  // Tonight's line arrives with the app into a slot of the same height.
+  const paths = [
+    ["/tracks/new-to-this", "Start", "New to Faith", "A short track for a first faith, or a return.", "Begin"],
+    ["/study/bible", "Bible", "Bible Study", "Notes beside every chapter of the Bible.", "Read"],
+    ["/books", "Shelf", "Books & Guides", "Three books, study guides, and reviews.", "Open"],
+    ["/help/pastors", "Pastors", "For Pastors", "When the work has worn you thin.", "Care"],
+  ]
+    .map(
+      ([href, kicker, title, text, cue]) =>
+        `<li><a class="home-path" href="${esc(href)}"><span class="home-path__k">${esc(kicker)}</span><span class="home-path__t">${esc(title)}</span><span class="home-path__l">${esc(text)}</span><span class="home-path__c">${esc(cue)}</span></a></li>`
+    )
     .join("");
-  const roads = chips
-    ? `
-              <nav class="home-roads" aria-labelledby="home-roads-label"><p id="home-roads-label" class="home-roads__label">Start where you are</p><ul class="home-roads__list">${chips}</ul></nav>`
-    : "";
   return `
         <section class="home-hero">
-          <div class="home-hero__inner">
-            <div class="home-hero__side">${homeFilmHtml(esc)}
-              <figure class="lw-frame-fig home-hero__art"><div class="lw-frame"><div class="lw-frame__in">${welcomeArt}</div></div><figcaption class="lw-cap"><span>Plate I</span><span>The road</span></figcaption></figure>
-            </div>
-            <div class="home-hero__words">
-              <p class="welcome-label">Theology for everyday life</p>
+          <div class="home-hero__inner home-orient">
+            <h1 class="home-hero__title">${esc(headline)}</h1>
 ${line ? `
-              <p class="home-hero__line">${esc(line)}</p>` : ""}
-              <h1 class="home-hero__title">${title}</h1>
-              <form role="search" class="home-find" action="/search" method="get" aria-label="${label}">
-                <div class="home-find__row">
-                  <input class="home-find__input" type="search" name="q" autocomplete="off" placeholder="John 3:16, or your question" aria-label="${label}">
-                  <button type="submit" class="home-find__go" aria-label="Find"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
-                </div>
-              </form>
-            </div>
-            <div class="home-hero__more">${homeStepsHtml(esc)}
-              <div class="home-tonight home-tonight--slot" aria-hidden="true"></div>${roads}
-            </div>
+            <p class="home-hero__line">${esc(line)}</p>` : ""}
+            <div class="home-orient__actions"><a class="btn" href="/study/bible">Open the Bible</a><a class="btn btn--quiet" href="/start">Start here</a></div>
+            <ul class="home-paths">${paths}</ul>
+            <form role="search" class="home-find" action="/search" method="get" aria-label="${label}">
+              <div class="home-find__row">
+                <input class="home-find__input" type="search" name="q" autocomplete="off" placeholder="John 3:16, or your question" aria-label="${label}">
+                <button type="submit" class="home-find__go" aria-label="Find"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+              </div>
+            </form>
+            <div class="home-tonight home-tonight--slot" aria-hidden="true"></div>${roads}
           </div>
         </section>`;
 }

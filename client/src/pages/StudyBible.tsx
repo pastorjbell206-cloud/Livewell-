@@ -14,7 +14,7 @@
  * The story and doctrine pages live in StudyBibleStory and StudyBibleDoctrines.
  */
 import { Fragment, lazy, Suspense, useEffect, useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
-import { Link, useRoute, useSearch } from "wouter";
+import { Link, useLocation, useRoute, useSearch } from "wouter";
 import { useLocationProperty } from "wouter/use-browser-location";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Copy, Link2, NotebookPen, PencilLine, SlidersHorizontal, X } from "lucide-react";
 
@@ -213,6 +213,7 @@ function focusVerseNumber(n: number) {
 }
 
 function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook; chapter: number }) {
+  const [, navigate] = useLocation();
   // Each loaded chapter and each selection carries the chapter it belongs to,
   // so moving to another chapter shows nothing stale without resetting state
   // inside an effect.
@@ -464,6 +465,24 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
       />
       <section className="sb-head" style={{ background: "var(--bone)", padding: "var(--s-3) var(--gutter) var(--s-2)", borderBottom: "1px solid var(--border)" }}>
         <div style={frame}>
+          <nav className="sb-jump" aria-label="Choose a book and chapter">
+            <label>
+              Book
+              <select aria-label="Book" value={book.slug} onChange={(e) => navigate(`/study/bible/${e.target.value}/1`)}>
+                {books.map((b) => (
+                  <option key={b.slug} value={b.slug}>{chapterBookName(b)}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Chapter
+              <select aria-label="Chapter" value={String(chapter)} onChange={(e) => navigate(chapterHref(book.slug, Number(e.target.value)))}>
+                {Array.from({ length: book.chapters }, (_, i) => (
+                  <option key={i + 1} value={i + 1}>{i + 1}</option>
+                ))}
+              </select>
+            </label>
+          </nav>
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "14px" }}>
             <div style={{ minWidth: 0 }}>
               <div className="eyebrow" style={{ color: "var(--mustard-text)", marginBottom: "4px" }}>
