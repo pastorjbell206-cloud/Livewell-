@@ -481,7 +481,7 @@ export default function MinimalNav() {
               <div
                 style={{
                   fontFamily: "var(--F)",
-                  fontSize: "1.85rem",
+                  fontSize: "1.7rem",
                   fontWeight: 600,
                   letterSpacing: "-0.045em",
                   color: "var(--ink)",
@@ -491,6 +491,21 @@ export default function MinimalNav() {
               >
                 LiveWell
               </div>
+              {(location === "/books" || location.startsWith("/books/") || location === "/study-guides" || location.startsWith("/studyguides")) && (
+                <div
+                  style={{
+                    fontFamily: "var(--U)",
+                    fontSize: "10px",
+                    fontWeight: 500,
+                    letterSpacing: "0.16em",
+                    textTransform: "uppercase",
+                    color: "var(--ink-muted)",
+                    lineHeight: 1.2,
+                  }}
+                >
+                  Publishing
+                </div>
+              )}
             </div>
           </Link>
           </div>

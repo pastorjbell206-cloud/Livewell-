@@ -76,7 +76,7 @@ const CreedDocument = lazy(() => import("./pages/resources/CreedDocument"));
 const ContextGuide = lazy(() => import("./pages/resources/ContextGuide"));
 const ContextWorld = lazy(() => import("./pages/resources/ContextWorld"));
 const StudyGuide = lazy(() => import("./pages/studyguides/StudyGuide"));
-const StudyGuidesIndex = lazy(() => import("./pages/studyguides/StudyGuidesIndex"));
+const StudyGuideCatalog = lazy(() => import("./pages/studyguides/StudyGuideCatalog"));
 const SkepticTrack = lazy(() => import("./pages/SkepticTrack"));
 const HardIssuesSeries = lazy(() => import("./pages/HardIssuesSeries"));
 const RoadMap = lazy(() => import("./pages/RoadMap"));
@@ -565,7 +565,8 @@ function Router() {
         <Route path="/wisdom/:id" component={WisdomTopic} />
         <Route path="/how-tos" component={HowTos} />
         <Route path="/how-tos/:slug" component={HowToArticle} />
-        <Route path="/studyguides" component={StudyGuidesIndex} />
+        <Route path="/study-guides" component={StudyGuideCatalog} />
+        <Route path="/studyguides" component={StudyGuideCatalog} />
         <Route path="/studyguides/:slug" component={StudyGuide} />
         <Route path="/writing" component={Writing} />
         <Route path="/writing/:slug" component={ArticleDetail} />

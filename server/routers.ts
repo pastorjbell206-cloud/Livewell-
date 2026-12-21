@@ -8,6 +8,7 @@ import { storagePut } from "./storage";
 import { syncAllFeeds } from "./rss-service";
 import { stripeRouter } from "./stripe-router";
 import { givingRouter } from "./giving-router";
+import { storefrontRouter } from "./storefront-router";
 import { syndicationRouter } from "./syndication-router";
 import { searchRouter } from "./search-router";
 import { communityRouter } from "./community-router";
@@ -48,6 +49,7 @@ export const appRouter = router({
   system: systemRouter,
   stripe: stripeRouter,
   giving: givingRouter,
+  storefront: storefrontRouter,
   email: emailRouter,
   syndication: syndicationRouter,
   search: searchRouter,

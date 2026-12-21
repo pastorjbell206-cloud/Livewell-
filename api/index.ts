@@ -29,6 +29,11 @@ import GIVING_FACTS from "../client/src/lib/giving.json" with { type: "json" };
 // Suggested gifts on downloads: the amounts, the check and the Stripe request
 // (shared with the dev router), and the list of what can be downloaded.
 import { checkDownloadGift, downloadGiftCheckoutParams } from "../shared/downloads.js";
+import {
+  STOREFRONT_CHECKOUT_STAGED_MESSAGE,
+  storefrontCheckoutDecision,
+  storefrontSessionParams,
+} from "../shared/storefrontCheckout.js";
 import DOWNLOAD_ITEMS from "../shared/download-items.json" with { type: "json" };
 import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -1688,6 +1693,7 @@ const MUTATION_PROCS = new Set<string>([
   "adminNotifications.markAsRead",
   "stripe.createMembershipCheckout", "stripe.createCheckoutSession",
   "giving.createCheckout", "giving.createDownloadCheckout",
+  "storefront.createCheckout",
   "files.upload", "files.updateDescription", "files.delete",
 ]);
 
@@ -2440,6 +2446,30 @@ async function trpcHandler(req: VercelRequest, res: VercelResponse, proc: string
           )
         ).catch((err: any) => console.error("[stripe] purchase record failed:", err?.message));
         return trpcOk(res, { success: true, sessionUrl: session.url || "", sessionId: session.id });
+      }
+
+      // ─── Storefront (/study-guides). Mirrors server/storefront-router.ts.
+      // Staged until STAGED_CHECKOUT_ENABLED is true and a Price ID exists.
+      // Refuses before Stripe. No inline price, nothing stored.
+      case "storefront.createCheckout": {
+        const slug = typeof input?.slug === "string" ? input.slug : "";
+        const tier = input?.tier === "individual" || input?.tier === "church" ? input.tier : "";
+        if (!slug || !tier) return trpcErr(res, "BAD_REQUEST", STOREFRONT_CHECKOUT_STAGED_MESSAGE, 400);
+        const decision = storefrontCheckoutDecision(slug, tier);
+        if (!decision.ok) return trpcErr(res, "BAD_REQUEST", STOREFRONT_CHECKOUT_STAGED_MESSAGE, 400);
+        const stripe = getStripe();
+        if (!stripe || !stripeConfigured()) return trpcErr(res, "BAD_REQUEST", STOREFRONT_CHECKOUT_STAGED_MESSAGE, 400);
+        let sessionUrl = "";
+        try {
+          const session = await stripe.checkout.sessions.create(
+            storefrontSessionParams(decision.priceId, siteOrigin(req), { slug, tier }),
+          );
+          sessionUrl = session.url || "";
+        } catch {
+          console.error("[storefront] checkout was not started");
+        }
+        if (!sessionUrl) return trpcErr(res, "BAD_REQUEST", STOREFRONT_CHECKOUT_STAGED_MESSAGE, 400);
+        return trpcOk(res, { sessionUrl });
       }
 
       // ─── Gifts (/support). Mirrors server/giving-router.ts. ─────────

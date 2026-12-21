@@ -1,67 +1,72 @@
 /**
- * /books/reviews: the shelf of books James Bell has reviewed. Each card
- * opens that book's review page. The list is client/src/data/book-reviews.json.
+ * /books/reviews: theological reviews and the Amazon referral shelf.
+ * The review text stays in book-reviews.json. This page only lists it.
  */
 import { Link } from "wouter";
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
+import AmazonDisclosure from "@/components/storefront/AmazonDisclosure";
+import { withAmazonTag } from "@shared/amazonAssociate";
 import { SITE_URL, ogImageUrl } from "@/lib/site";
 import { BOOK_REVIEW_SHELF, BOOK_REVIEWS } from "@/lib/bookReviews";
-import "@/components/bookshelf.css";
+import "@/components/storefront/storefront.css";
 
 export default function BookReviews() {
   return (
     <Layout>
       <SEOMeta
-        title="Books James Bell Has Reviewed"
+        title="Theological Book Reviews"
         description="Critical reviews by James C. Bell. Each book is stated at its strongest, then weighed."
-        image={ogImageUrl("Books James Bell Has Reviewed", "LiveWell")}
+        image={ogImageUrl("Theological Book Reviews", "LiveWell Publishing")}
         url={`${SITE_URL}${BOOK_REVIEW_SHELF.href}`}
       />
 
-      <PageHead
-        door="About"
-        doorHref="/about"
-        title={BOOK_REVIEW_SHELF.title}
-        line={BOOK_REVIEW_SHELF.line}
-        plate="books"
-      >
-        <p className="pg-head__lede">
-          Each review states the book at its strongest, then names where it parts from Scripture. The books James wrote are on the books page.
-        </p>
+      <PageHead door="LiveWell Publishing" doorHref="/" title="Theological book reviews" line="James Bell" plate="books">
+        <p className="pg-head__lede">A fair hearing, then a verdict. More reviews will join this shelf.</p>
       </PageHead>
 
-      <section className="home-sec home-sec--warm" aria-label="The reviewed books">
-        <div className="home-wrap">
-          <ul className="bk-shelf">
-            {BOOK_REVIEWS.map((r) => (
-              <li key={r.slug}>
-                <article className="ed-card bk-card">
-                  <div className="bk-body">
-                    <p className="eyebrow bk-kicker">{r.kicker}</p>
-                    <h2 className="bk-title">
-                      <Link href={r.href}>{r.title}</Link>
+      <section className="sf-sec" aria-label="The reviewed books">
+        <div className="sf-wrap">
+          <ul className="sf-grid sf-grid--flagship">
+            {BOOK_REVIEWS.map((review) => {
+              const amazon = review.amazonUrl ? withAmazonTag(review.amazonUrl) : null;
+              return (
+                <li key={review.slug}>
+                  <article className="sf-card sf-card--flagship">
+                    <p className="sf-kicker">{review.kicker}</p>
+                    <h2 className="sf-title">
+                      <Link href={review.href}>{review.title}</Link>
                     </h2>
-                    <p className="bk-sub">
-                      {r.author}. {r.publisher}, {r.year}.
+                    <p className="sf-sub">
+                      {review.author}. {review.publisher}, {review.year}.
                     </p>
-                    <p className="bk-line">{r.paragraphs[0]}</p>
-                    <p className="bk-more">
-                      <Link href={r.href} className="btn--text">
+                    <p className="sf-summary">{review.paragraphs[0]}</p>
+                    <div className="sf-links">
+                      <Link href={review.href} className="btn">
                         Read the review
                       </Link>
-                    </p>
-                  </div>
-                </article>
-              </li>
-            ))}
+                      {amazon && (
+                        <a className="btn btn--quiet" href={amazon} target="_blank" rel="noopener noreferrer">
+                          Find it on Amazon
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
           </ul>
-          <p className="bk-note" style={{ marginTop: "var(--s-4)" }}>
+          <div className="sf-links">
             <Link href="/books" className="btn--text">
-              The books James wrote
+              Books by James Bell
             </Link>
-          </p>
+            <Link href="/study-guides" className="btn--text">
+              Downloadable study guides and pastor resources
+            </Link>
+          </div>
+          <AmazonDisclosure />
         </div>
       </section>
     </Layout>

@@ -246,7 +246,8 @@ const MAIN_PAGES = [
   { title: "Theology glossary", href: "/theology/glossary", blurb: "The words theology uses, each defined plainly.", keywords: "dictionary terms definitions meaning words" },
   { title: "Creeds and confessions", href: "/resources/creeds", blurb: "The creeds and confessions of the church, with where each came from.", keywords: "apostles creed nicene creed confession of faith" },
   { title: "The Bible in its context", href: "/resources/context", blurb: "Guides to the world each part of the Bible was written in.", keywords: "background culture history context guides" },
-  { title: "Study guides for groups", href: "/studyguides", blurb: "Bible studies to work through with a group, a class, or on your own.", keywords: "small group bible study sunday school class discussion" },
+  { title: "Study guides for groups", href: "/studyguides", blurb: "Downloadable study guides and pastor resources from LiveWell Publishing. Individual PDF and church license prices are staged for review.", keywords: "small group bible study sunday school class discussion study guide pastor handbook download pdf" },
+  { title: "Downloadable study guides", href: "/study-guides", blurb: "Downloadable study guides and pastor resources from LiveWell Publishing. Individual PDF and church license prices are staged for review.", keywords: "study guides pastor resources download pdf church license" },
   { title: "Everything on LiveWell", href: "/explore", blurb: "Every door, room and tool on LiveWell, on one page.", keywords: "everything site map all pages index directory list what is on this site" },
   { title: "New to faith? Start here", href: "/start", blurb: "Where to begin if you are new to the faith or coming back to it.", keywords: "start here new christian beginner begin discipleship first steps coming back where to start" },
   // Its keywords are the page's own words: its title, James's line, the case it tests and the first questions it lists.
@@ -269,7 +270,7 @@ const MAIN_PAGES = [
   { title: "The family catechism", href: "/family/catechism", blurb: "Questions and answers for teaching the faith at home.", keywords: "catechism questions answers kids children memorize teach" },
   { title: "Family reading plans", href: "/family/reading-plans", blurb: "Plans for reading the Bible together as a family.", keywords: "family bible reading plan kids children" },
   { title: "Essays", href: "/writing", blurb: "The essays of James Bell.", keywords: "essays articles writing blog posts james bell" },
-  { title: "Books", href: "/books", blurb: "Three books by James C. Bell, from LiveWell Press. Coming soon.", keywords: "books author james bell james c bell book" },
+  { title: "Books", href: "/books", blurb: "Books by James Bell from LiveWell Publishing. The End of Christian America and A Higher Allegiance lead. Kindle and paperback wait on Amazon.", keywords: "books author james bell james c bell book the end of christian america a higher allegiance blind spots why believe kindle paperback" },
   { title: "About James", href: "/about", blurb: "Who James Bell is, and why he writes.", keywords: "about james bell author bio who is" },
   { title: "Contact", href: "/contact", blurb: "Write to James.", keywords: "contact email message reach get in touch james bell" },
   { title: "Find James", href: "/connect", blurb: "Everything James does, in one place: ENDS (Ends of the Earth Initiative), his Substack, Facebook, his books, speaking, and how to write to him.", keywords: "connect follow social media facebook substack ends initiative ends of the earth missions shepherds books speaking contact find james bell" },

@@ -1,103 +1,94 @@
 /**
- * The books — all three of them.
- *
- * This page used to stack twenty-two promotional bands for a catalog of
- * AI-assisted titles. James reduced the shelf to the books he wrote by hand,
- * and the page now does what a three-book shelf should: present each book
- * with room to breathe and send the reader to its own page. The retired
- * drafts are archived in the repo (content/archive/) for his rewrite work;
- * as a book becomes his, it can return.
+ * /books: James's KDP shelf. None of the editions are live on Amazon yet.
+ * Flagship titles keep Kindle and paperback slots that stay dark until an
+ * ASIN is set in client/src/lib/kdpBooks.ts.
  */
+import { Link } from "wouter";
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
+import AmazonDisclosure from "@/components/storefront/AmazonDisclosure";
+import AmazonSlots from "@/components/storefront/AmazonSlots";
 import { SITE_URL, ogImageUrl } from "@/lib/site";
-import { BOOK_SHELF } from "@/lib/bookShelf";
-import { PRESS_AUTHOR, PRESS_PUBLISHER } from "@/lib/pressBooks";
-import { SHELF_ITEMS } from "@/lib/shelfItems";
-import SupportNote from "@/components/SupportNote";
-import { Link } from "wouter";
+import { KDP_BOOKS, KDP_COMING_SOON, KDP_FLAGSHIPS, type KdpBook } from "@/lib/kdpBooks";
+import "@/components/storefront/storefront.css";
 
-const BOOKS = BOOK_SHELF;
+function Cover({ book }: { book: KdpBook }) {
+  if (book.cover) {
+    return <img className="sf-cover" src={book.cover} alt={book.alt} width={400} height={640} />;
+  }
+  return (
+    <div className="sf-plate" aria-hidden="true">
+      <span>LiveWell</span>
+      <strong>{book.title}</strong>
+    </div>
+  );
+}
 
 export default function Books() {
   return (
     <Layout>
       <SEOMeta
-        title="Books by James C. Bell | LiveWell"
-        description="Three books by James C. Bell, from LiveWell Press: Blind Spots, Why Believe?, and A Higher Allegiance. Coming soon."
-        image={ogImageUrl("Books by James C. Bell", "LiveWell")}
+        title="Books by James Bell | LiveWell Publishing"
+        description="The End of Christian America and A Higher Allegiance, with Kindle and paperback ready for Amazon. Blind Spots and Why Believe? are coming soon."
+        image={ogImageUrl("Books by James Bell", "LiveWell Publishing")}
         url={`${SITE_URL}/books`}
       />
 
-      <PageHead door="About" doorHref="/about" title="Books by James C. Bell" line="I wrote all three of these myself." plate="books">
-        <p className="pg-head__lede">
-          Three books on the same conviction. The church in America has confused its culture with its faith, and the way back is through Scripture read honestly and the kingdom of God loved more than any nation. Each comes as an ebook: a PDF to read anywhere and an EPUB for e-readers.
-        </p>
+      <PageHead door="LiveWell Publishing" doorHref="/" title="Books" line="James Bell" plate="books">
+        <p className="pg-head__lede">Four books. None of them are on Amazon yet.</p>
       </PageHead>
 
-      <section className="home-sec home-sec--warm" aria-label="The books">
-        <div className="home-wrap">
-          <ul className="bk-shelf bk-shelf--three">
-            {BOOKS.map((b) => (
-              <li key={b.slug}>
-                <article className="ed-card bk-card">
-                  <Link href={b.href} className="bk-cover-link">
-                    <img className="bk-cover" src={b.thumb} alt={b.alt} width={400} height={640} />
-                  </Link>
-                  <div className="bk-body">
-                    <p className="eyebrow bk-kicker">{b.kicker}</p>
-                    <h2 className="bk-title">
-                      <Link href={b.href}>{b.title}</Link>
-                    </h2>
-                    <p className="bk-sub">{b.sub}</p>
-                    <p className="bk-line">{b.blurb}</p>
-                    <p className="bk-meta">Coming soon. {PRESS_AUTHOR}.</p>
-                    <p className="bk-more">
-                      <Link href={b.href} className="btn--text">See what is in the book</Link>
-                    </p>
-                  </div>
+      <section className="sf-sec" aria-label="The books">
+        <div className="sf-wrap">
+          <p className="sf-kicker">Flagship</p>
+          <h2 className="sf-h2">Start here</h2>
+          <ul className="sf-grid sf-grid--flagship">
+            {KDP_FLAGSHIPS.map((book) => (
+              <li key={book.slug}>
+                <article className="sf-card sf-card--flagship">
+                  <Cover book={book} />
+                  <h3 className="sf-title">{book.href ? <Link href={book.href}>{book.title}</Link> : book.title}</h3>
+                  <p className="sf-sub">{book.subtitle}</p>
+                  <p className="sf-summary">{book.blurb}</p>
+                  <p className="sf-meta">James Bell. LiveWell Publishing.</p>
+                  <AmazonSlots book={book} />
                 </article>
               </li>
             ))}
           </ul>
-          <SupportNote>
-            <Link href="/downloads#ebooks" className="btn--text">
-              All {SHELF_ITEMS.length} books and booklets
+
+          <p className="sf-kicker">Not for sale yet</p>
+          <h2 className="sf-h2">Coming soon</h2>
+          <ul className="sf-grid">
+            {KDP_COMING_SOON.map((book) => (
+              <li key={book.slug}>
+                <article className="sf-card">
+                  {book.cover ? <Cover book={book} /> : null}
+                  <h3 className="sf-title">{book.href ? <Link href={book.href}>{book.title}</Link> : book.title}</h3>
+                  <p className="sf-sub">{book.subtitle}</p>
+                  <p className="sf-summary">{book.blurb}</p>
+                  <p className="sf-status">Coming soon. Unavailable to purchase.</p>
+                </article>
+              </li>
+            ))}
+          </ul>
+
+          <p className="sf-lead" style={{ marginTop: "var(--s-4)" }}>
+            Kindle and paperback buttons turn on when an ASIN is set. Until then they are not links.
+          </p>
+          <div className="sf-links">
+            <Link href="/study-guides" className="btn--text">
+              Downloadable study guides and pastor resources
             </Link>
             <Link href="/books/reviews" className="btn--text">
-              Books James has reviewed
-            </Link>
-          </SupportNote>
-        </div>
-      </section>
-
-      {/* WHERE THE REST WENT — honest, brief, prose */}
-      <section style={{ background: "var(--charcoal)", color: "var(--charcoal-fg)", padding: "var(--s-6) var(--gutter)" }}>
-        <div style={{ maxWidth: "var(--w-content)", margin: "0 auto" }}>
-          <h2
-            style={{
-              fontFamily: "var(--F)",
-              fontSize: "clamp(24px, 3.2vw, 32px)",
-              fontWeight: 400,
-              letterSpacing: "-0.015em",
-              marginBottom: "14px",
-            }}
-          >
-            Looking for a book that used to be here?
-          </h2>
-          <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.75, color: "rgba(245,240,230,0.78)", maxWidth: "62ch", marginBottom: "20px" }}>
-            I took the rest of the shelf down to rewrite it in my own hand, one book at
-            a time. When a book is finished, it comes back.
-          </p>
-          <div style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
-            <Link
-              href="/writing"
-              style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontFamily: "var(--U)", fontSize: "14px", fontWeight: 600, color: "var(--charcoal-fg)", textDecoration: "underline", textDecorationColor: "var(--mustard)", textDecorationThickness: "1px", textUnderlineOffset: "6px" }}
-            >
-              Read the essays
+              Theological book reviews
             </Link>
           </div>
+          <AmazonDisclosure />
+          <p className="sf-meta" hidden>
+            {KDP_BOOKS.length} books on the shelf.
+          </p>
         </div>
       </section>
     </Layout>
