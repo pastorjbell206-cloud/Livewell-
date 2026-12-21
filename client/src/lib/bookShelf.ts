@@ -39,7 +39,7 @@ export const BOOK_SHELF: ShelfBook[] = [
     sub: "Reclaiming Jesus from Political Idolatry",
     kicker: "Politics and the church",
     blurb:
-      "A pastor's critique of political idolatry in the American church, drawn from Scripture, from church history, and from inside the sanctuary. Not a case for the other party. A case for the kingdom that does not run for office.",
+      "American Christianity is not mainly being persecuted. It is being seduced. This book traces how patriotism becomes a practical savior, how fear rewrites doctrine, and how the cross confronts every attempt to make Jesus the mascot of a party.",
   },
   {
     slug: "blind-spots",
@@ -51,7 +51,7 @@ export const BOOK_SHELF: ShelfBook[] = [
     sub: "How Christians Misread the Bible and How to See Clearly",
     kicker: "Reading the Bible honestly",
     blurb:
-      "Every generation of Christians has been sure it was reading the Bible correctly. This book asks what that history means for the rest of us.",
+      "The slaveholder kept a Bible on his desk. The German Christian sang in church. The Pharisee knew the Law by heart. Blind Spots asks the harder question: what will our grandchildren say we missed?",
   },
   {
     slug: "why-believe",
@@ -63,7 +63,7 @@ export const BOOK_SHELF: ShelfBook[] = [
     sub: "Honest Answers to the Hard Questions About God",
     kicker: "For skeptics",
     blurb:
-      "Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell.",
+      "Twelve questions, from why there is something rather than nothing to what God actually wants from you. Each objection is stated the way the people who hold it would state it, and then answered from evidence and Scripture.",
   },
 ];
 

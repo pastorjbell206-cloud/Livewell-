@@ -47,7 +47,7 @@ export default function ToolsHub() {
         size="door"
         door="Tools"
         title="Tools and resources"
-        line="Every tool on LiveWell, free, and each one works on a phone."
+        line="The tools on LiveWell, free, in one place. Each one works on a phone."
         plate="compass"
         action={
           <a href="#tl-find" className="btn">

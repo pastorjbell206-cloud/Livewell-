@@ -218,9 +218,9 @@ const robots = () => document.head.querySelector('meta[name="robots"]')?.getAttr
 describe("/writing/:slug off the shelf", () => {
   it("answers a pending shelf essay at once, noindex, pointing to its section and the Study Bible", () => {
     vi.stubGlobal("fetch", vi.fn(offlineFetch()));
-    renderEssay("/writing/when-god-bless-america-replaces-thy-kingdom-come");
+    renderEssay("/writing/when-the-pulpit-became-a-precinct");
 
-    expect(screen.getByRole("heading", { level: 1, name: "When God Bless America Replaces Thy Kingdom Come" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "When Your Church Becomes a Voting Bloc" })).toBeInTheDocument();
     expect(screen.getByText(/James is revising this essay/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Read the essays" })).toHaveAttribute("href", "/writing");
     expect(screen.getByRole("link", { name: /Go to Faith and Power/ })).toHaveAttribute("href", "/writing?section=faith-and-power");

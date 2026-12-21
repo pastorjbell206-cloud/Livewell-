@@ -86,12 +86,11 @@ export default function Believe() {
         <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
           <div style={{ fontFamily: "var(--B)", fontSize: "18px", lineHeight: 1.75, color: "var(--ink)" }}>
             <p style={{ margin: "0 0 1.2em" }}>
-              Why Believe? is for the reader whose questions have outgrown the answers they were handed in church, and for the skeptic who suspects Christianity can't survive an honest cross-examination. James C. Bell takes the hardest questions one at a time: why there is something rather than nothing, whether the Bible can be trusted, who Jesus thought he was, whether the resurrection happened, why a good God allows suffering, and how anyone could speak of hell.
+              <em>Why Believe?</em> is for the reader whose questions have outgrown the answers they were handed in church, and for the skeptic who suspects Christianity can’t survive an honest cross-examination. The book takes the hardest questions one at a time: why there is something rather than nothing, whether the Bible can be trusted, who Jesus thought he was, whether the resurrection happened, why a good God allows suffering, and how anyone could speak of hell.
             </p>
-            <p style={{ margin: "0 0 1.2em" }}>
-              Every objection is stated the way the people who hold it would state it, and the atheists are quoted at their strongest.
+            <p style={{ margin: 0 }}>
+              The book is written for people who want to follow an argument to the end and make up their own minds about where it leads.
             </p>
-            <p style={{ margin: 0, fontWeight: 600 }}>It doesn't ask you to stop thinking. It asks you to keep going.</p>
           </div>
         </div>
       </section>

@@ -152,6 +152,7 @@ export const TOOL_LIST: Tool[] = [
     group: "study",
     icon: Quote,
     href: "/tools/quotes",
+    replacedBy: "wisdom-finder",
   },
 
   /* ── Tools for hard questions ──────────────────────────────────── */
