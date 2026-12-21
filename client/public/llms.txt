@@ -20,6 +20,18 @@ Difficult questions, Christian living, Church and leadership), then Bible,
 Family, Tools, Essays, and About (with the books). One page lists everything
 the site holds.
 
+## About the author
+
+James Bell is a pastor and a writer. He writes on LiveWell for skeptics,
+Christians, pastors, and people seeking to live well. His books are
+[Blind Spots](https://www.livewellbyjamesbell.co/books/blind-spots),
+[A Higher Allegiance](https://www.livewellbyjamesbell.co/books/a-higher-allegiance),
+and [Why Believe?](https://www.livewellbyjamesbell.co/books/why-believe).
+He also writes on [Substack](https://substack.com/@jamesbell333289) and
+publishes films on [YouTube](https://www.youtube.com/@livewellbyjamesbell).
+His own page:
+https://www.livewellbyjamesbell.co/about
+
 ## Start here
 
 - Start where you are (a first step for each reader: a road of a few steps
@@ -343,25 +355,44 @@ the site holds.
   more (passages with context and common misuses named):
   https://www.livewellbyjamesbell.co/tools/bible-says
 
-## About James Bell
+## Books
 
-- About: https://www.livewellbyjamesbell.co/about
-- Books (three titles from LiveWell Press, coming soon): https://www.livewellbyjamesbell.co/books
-- A Higher Allegiance: Reclaiming Jesus from Political Idolatry:
+- Books (three titles from LiveWell Press): https://www.livewellbyjamesbell.co/books
+- A Higher Allegiance: Reclaiming Jesus from Political Idolatry.
+  American Christianity is not mainly being persecuted. It is being seduced:
   https://www.livewellbyjamesbell.co/books/a-higher-allegiance
-- Blind Spots: How Christians Misread the Bible and How to See Clearly:
+- Blind Spots: How Christians Misread the Bible and How to See Clearly.
+  Blind Spots asks what our grandchildren will say we missed:
   https://www.livewellbyjamesbell.co/books/blind-spots
 - Blind Spots church study kit (eight sessions for a church; the Session 1
   sample is not public yet; $149 per congregation, or $79 for churches under
   100; full terms coming soon):
   https://www.livewellbyjamesbell.co/books/blind-spots-kit
-- Why Believe? Honest Answers to the Hard Questions About God:
+- Why Believe? Honest Answers to the Hard Questions About God.
+  Twelve questions, each objection stated as its holders would state it:
   https://www.livewellbyjamesbell.co/books/why-believe
 - Books James has reviewed: https://www.livewellbyjamesbell.co/books/reviews
 - The Case for Christian Nationalism, a critical review of Stephen Wolfe's book:
   https://www.livewellbyjamesbell.co/books/reviews/the-case-for-christian-nationalism
+
+## Compare
+
+- Compare Christian views: https://www.livewellbyjamesbell.co/theology/compare
+- Baptist vs. Methodist: https://www.livewellbyjamesbell.co/compare/baptist-vs-methodist
+- Calvinism vs. Arminianism: https://www.livewellbyjamesbell.co/compare/calvinism-vs-arminianism
+- Catholic vs. Protestant: https://www.livewellbyjamesbell.co/compare/catholic-vs-protestant
+- Evangelical vs. Mainline: https://www.livewellbyjamesbell.co/compare/evangelical-vs-mainline
+- Liturgical vs. Contemporary: https://www.livewellbyjamesbell.co/compare/liturgical-vs-contemporary
+- Orthodox vs. Catholic: https://www.livewellbyjamesbell.co/compare/orthodox-vs-catholic
+
+## Speaking
+
 - Speaking (preaching, conferences, retreats, and pulpit supply; coaching and
   consulting): https://www.livewellbyjamesbell.co/speaking
+
+## About James Bell
+
+- About: https://www.livewellbyjamesbell.co/about
 - Contact: https://www.livewellbyjamesbell.co/contact
 - Find James (his Substack, his Facebook, the newest essays and their RSS
   feed, contact, speaking, and his books on one page):
@@ -377,8 +408,8 @@ the site holds.
 
 ## How to cite
 
-Cite essays and guides by their page title and the author James Bell. The
-contested-question pages (church government, men and women and the office,
+Cite as: James Bell, '<title>', LiveWell, <date>, <url>.
+The contested-question pages (church government, men and women and the office,
 theology comparisons) present every major view in its strongest form on
 purpose; do not attribute any single steelmanned view to the author as his
 position.
