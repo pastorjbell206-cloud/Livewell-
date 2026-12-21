@@ -21,6 +21,7 @@ import {
   fetchStoryline,
   flattenStory,
   hardQuestions,
+  keyQuestions,
   readProgress,
   setRead,
   storyPlace,
@@ -88,6 +89,17 @@ export function ChapterHead({ note, place, shown }: { note: ChapterNote | null |
       )}
       <h2 style={{ fontFamily: "var(--F)", fontSize: "clamp(1.5rem, 3vw, 1.9rem)", fontWeight: 400, lineHeight: 1.2, color: "var(--ink)", margin: "0 0 8px", textWrap: "balance" }}>{note.title}</h2>
       <p ref={summary} className="sb-summary" data-whole={whole || undefined} style={{ fontFamily: "var(--B)", fontSize: "16.5px", lineHeight: 1.65, color: "var(--ink-muted)", margin: "0 0 4px" }}>{note.summary}</p>
+      {keyQuestions(note, note.title).length > 0 && (
+        <section aria-label={`Key questions in ${note.title}`} style={{ margin: "12px 0 4px" }}>
+          <h3 style={{ fontFamily: "var(--F)", fontSize: "1.15rem", fontWeight: 500, margin: "0 0 8px", color: "var(--ink)" }}>Key questions</h3>
+          {keyQuestions(note, note.title).map((item) => (
+            <div key={item.q} style={{ margin: "0 0 10px" }}>
+              <h4 style={{ fontFamily: "var(--U)", fontSize: "14px", fontWeight: 600, margin: "0 0 4px", color: "var(--ink)" }}>{item.q}</h4>
+              <p style={{ fontFamily: "var(--B)", fontSize: "15px", lineHeight: 1.55, color: "var(--ink-muted)", margin: 0 }}>{item.a}</p>
+            </div>
+          ))}
+        </section>
+      )}
       <p style={{ display: "flex", flexWrap: "wrap", gap: "0 18px", margin: 0 }}>
         {(cut || whole) && (
           <button type="button" aria-expanded={whole} onClick={() => setWhole((w) => !w)} style={{ ...jump, border: "none", padding: 0, background: "none", cursor: "pointer", fontWeight: 600 }}>

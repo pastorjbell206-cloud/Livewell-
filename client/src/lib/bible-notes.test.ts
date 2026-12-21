@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 
 import type { CatalogueItem } from "./catalogue";
-import { flattenStory, itemsForPassage, noteForVerse, paragraphs, refChapters, spreadKinds, storyPlace, translationHref, verseRange, type Story, type VerseNote } from "./bible-notes";
+import { flattenStory, itemsForPassage, keyQuestions, noteForVerse, paragraphs, refChapters, spreadKinds, storyPlace, translationHref, verseRange, type ChapterNote, type Story, type VerseNote } from "./bible-notes";
 
 describe("refChapters", () => {
   it("reads the site's reference styles, including singular Psalm and Song of Songs", () => {
@@ -85,6 +85,30 @@ describe("small helpers", () => {
     expect(verseRange("3-9")).toEqual([3, 9]);
     expect(verseRange("12")).toEqual([12, 12]);
     expect(translationHref("1 John", 4, "ESV")).toBe("https://www.biblegateway.com/passage/?search=1%20John%204&version=ESV");
+  });
+});
+
+describe("key questions", () => {
+  it("answers from the chapter's own teaching line and hard questions", () => {
+    const note = {
+      title: "In the Beginning",
+      summary: "God speaks.",
+      story: "",
+      historical: "",
+      cultural: "",
+      literary: "",
+      outline: [],
+      doctrines: [],
+      words: [],
+      christ: "",
+      questions: [],
+      teach: { big: "God made the world by his word.", outline: [], pitfalls: "" },
+      hard: [{ q: "Are these six literal days?", a: "Christians differ on the days. The chapter still teaches who made the world. A third sentence stays. A fourth is cut." }],
+    } as ChapterNote;
+    const items = keyQuestions(note, "Genesis 1");
+    expect(items[0]).toEqual({ q: "What does Genesis 1 teach?", a: "God made the world by his word." });
+    expect(items[1].q).toBe("Are these six literal days?");
+    expect(items[1].a).toBe("Christians differ on the days. The chapter still teaches who made the world. A third sentence stays.");
   });
 });
 

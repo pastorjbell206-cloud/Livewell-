@@ -59,8 +59,12 @@ for (const r of routes) {
   const hasDesc = /<meta\s+name="description"\s+content="[^"]{20,}"/.test(html);
   const hasCanonical = /<link\s+rel="canonical"/.test(html);
   const hasOg = /<meta\s+property="og:title"/.test(html);
+  const noindex = /name="robots"\s+content="[^"]*noindex/i.test(html);
 
   if (r.kind === "essay") {
+    // Retired essays stay in the static library as noindex notices. They are
+    // not public pages, so they do not need Article JSON-LD.
+    if (noindex) continue;
     if (!title || title.trim() === GENERIC_TITLE) problems.push(`${r.path}: generic/empty <title> ("${title}")`);
     if (!hasDesc) problems.push(`${r.path}: missing meta description`);
     if (!hasCanonical) problems.push(`${r.path}: missing canonical`);

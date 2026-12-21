@@ -301,6 +301,22 @@ function webSiteSchema() {
   };
 }
 
+function firstSentences(text, n = 3) {
+  return String(text ?? "").trim().split(/(?<=[.!?])\s+/).filter(Boolean).slice(0, n).join(" ");
+}
+
+function keyQuestionsHtml(note, chapterLabel) {
+  const items = [];
+  if (note?.teach?.big) items.push({ q: `What does ${chapterLabel} teach?`, a: note.teach.big });
+  const hard = note?.hard == null ? [] : Array.isArray(note.hard) ? note.hard : [note.hard];
+  for (const h of hard) {
+    if (items.length >= 5) break;
+    if (h?.q && h?.a) items.push({ q: h.q, a: firstSentences(h.a, 3) });
+  }
+  if (!items.length) return "";
+  return `<section><h2>Key questions in ${escapeHtml(chapterLabel)}</h2>\n${items.slice(0, 5).map((item) => `<h3>${escapeHtml(item.q)}</h3>\n<p>${escapeHtml(item.a)}</p>`).join("\n")}\n</section>`;
+}
+
 function learningResourceSchema(name, url, about) {
   return {
     "@context": "https://schema.org",
@@ -2189,6 +2205,7 @@ function prerenderStudyBible(template) {
       const body = [
         `<h1>${escapeHtml(`${chName(b)} ${c}`)}${note ? `: ${escapeHtml(note.title)}` : ""}</h1>`,
         note ? `<p>${escapeHtml(note.summary)}</p>` : "",
+        note ? keyQuestionsHtml(note, `${chName(b)} ${c}`) : "",
         verses ? section(`${chName(b)} ${c} (Berean Standard Bible)`, `<p>\n${verses}\n</p>`) : "",
         note ? section("Where we are in the story", para(note.story)) : "",
         note ? section("The historical setting", para(note.historical)) : "",
