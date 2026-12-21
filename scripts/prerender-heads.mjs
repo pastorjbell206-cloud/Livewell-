@@ -58,6 +58,9 @@ const OG_DEFAULT = ogImageUrl("LiveWell by James Bell", "Theology for everyday l
 const SEARCH_TITLES = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "client/src/lib/searchTitles.json"), "utf8"));
 const FALLBACK_DESC =
   "Study the Bible, church history, family devotions, and honest answers to hard questions, by James Bell.";
+const PERSON_ID = `${SITE_URL}/about#james-bell`;
+const ORG_ID = `${SITE_URL}/#organization`;
+const SITE_ID = `${SITE_URL}/#website`;
 
 const STATIC_PAGES = [
   {
@@ -229,10 +232,6 @@ const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "why-bel
  * The live outside channels (client/src/lib/channels.ts, SAME_AS), read as text
  * so the static head names the same profiles as the page's own schema.
  */
-const PERSON_ID = `${SITE_URL}/about#james-bell`;
-const ORG_ID = `${SITE_URL}/#organization`;
-const SITE_ID = `${SITE_URL}/#website`;
-
 function channelUrls(owner) {
   const src = fs.readFileSync(path.join(REPO_ROOT, "client/src/lib/channels.ts"), "utf8");
   const out = [];
