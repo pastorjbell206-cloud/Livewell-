@@ -76,7 +76,7 @@ export default function PlansIndex() {
       <SEOMeta
         title="8-Week Plans for Anxiety, Grief, Marriage, Doubt"
         description="Guided eight-week plans for anxiety, grief, marriage, doubt, new faith, and more. One practice, one reading, one tool, and one honest question each week."
-        url="https://www.livewellbyjamesbell.co/plans"
+        url="https://readlivewell.com/plans"
       />
 
       <InnerHead path="/plans" title="Eight-week plans" line="Eight-week plans for a hard season" plate="lantern">

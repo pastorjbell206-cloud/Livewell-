@@ -113,7 +113,7 @@ export default function LeaderAssessment() {
 
   return (
     <Layout>
-      {data && <SEOMeta title={`${data.title} — A Leadership Self-Examination`} description={data.subtitle} url={`https://www.livewellbyjamesbell.co/leadership/assessment/${slug}`} />}
+      {data && <SEOMeta title={`${data.title} — A Leadership Self-Examination`} description={data.subtitle} url={`https://readlivewell.com/leadership/assessment/${slug}`} />}
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

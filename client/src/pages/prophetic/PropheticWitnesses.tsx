@@ -37,7 +37,7 @@ export default function PropheticWitnesses({ config }: { config: SectionConfig }
 
   return (
     <Layout>
-      <SEOMeta title={justice ? "Christians Who Fought Injustice, and What It Cost" : "Christians Who Told the Church the Truth"} description={justice ? "The people who did justice at real cost, across the church's history. Hopeful, concrete, and honest about their flaws." : "The people who told the church a costly truth, across its history. Hopeful, concrete, and honest about their flaws."} url={`https://www.livewellbyjamesbell.co${config.base}/witnesses`} />
+      <SEOMeta title={justice ? "Christians Who Fought Injustice, and What It Cost" : "Christians Who Told the Church the Truth"} description={justice ? "The people who did justice at real cost, across the church's history. Hopeful, concrete, and honest about their flaws." : "The people who told the church a costly truth, across its history. Hopeful, concrete, and honest about their flaws."} url={`https://readlivewell.com${config.base}/witnesses`} />
 
       <InnerHead path={`${config.base}/witnesses`} title={name} line="It has been done before." plate="basilica">
         {data && data.intro.split("\n\n").map((p, i) => <p key={i} className="pg-head__lede">{p}</p>)}

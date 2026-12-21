@@ -50,9 +50,9 @@ export default function Theology() {
       name: "Theological Depth — Learn the Faith Fairly",
       description:
         "Learn contested Christian doctrines fairly. Every disagreement is sorted by how much it matters and every position is stated in its own strongest voice.",
-      url: "https://www.livewellbyjamesbell.co/theology",
-      author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
-      publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+      url: "https://readlivewell.com/theology",
+      author: { "@type": "Person", name: "James Bell", url: "https://readlivewell.com/about" },
+      publisher: { "@type": "Organization", name: "LiveWell" },
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: readyDoctrines.length,
@@ -60,7 +60,7 @@ export default function Theology() {
           "@type": "ListItem",
           position: i + 1,
           name: d.title,
-          url: `https://www.livewellbyjamesbell.co/theology/doctrine/${d.slug}`,
+          url: `https://readlivewell.com/theology/doctrine/${d.slug}`,
         })),
       },
     },
@@ -68,8 +68,8 @@ export default function Theology() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.livewellbyjamesbell.co/" },
-        { "@type": "ListItem", position: 2, name: "Theological Depth", item: "https://www.livewellbyjamesbell.co/theology" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://readlivewell.com/" },
+        { "@type": "ListItem", position: 2, name: "Theological Depth", item: "https://readlivewell.com/theology" },
       ],
     },
   ];
@@ -79,7 +79,7 @@ export default function Theology() {
       <SEOMeta
         title="Theological Depth — Learn the Faith Fairly"
         description="Learn contested Christian doctrines fairly. Every disagreement is sorted by how much it matters and every position is stated in its own strongest voice."
-        url="https://www.livewellbyjamesbell.co/theology"
+        url="https://readlivewell.com/theology"
         structuredData={structuredData}
       />
 

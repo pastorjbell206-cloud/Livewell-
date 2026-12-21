@@ -117,9 +117,9 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Baptist vs. Methodist: What's the Difference?",
   description: "Baptists baptize after a profession of faith and govern each church locally. Methodists baptize infants and are connected through conferences.",
-  url: "https://www.livewellbyjamesbell.co/compare/baptist-vs-methodist",
-  author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
-  publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+  url: "https://readlivewell.com/compare/baptist-vs-methodist",
+  author: { "@type": "Person", name: "James Bell", url: "https://readlivewell.com/about" },
+  publisher: { "@type": "Organization", name: "LiveWell" },
 };
 
 /* ── styles ───────────────────────────────────────────────────────── */

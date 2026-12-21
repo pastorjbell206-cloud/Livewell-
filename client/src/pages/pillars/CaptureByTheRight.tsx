@@ -10,7 +10,7 @@ export default function CaptureByTheRight() {
       <SEOMeta
         title="The Capture by the Right"
         description="Christian nationalism named from inside the church: how the cross got traded for a flag, the history of the fusion, and the ordered path out of it."
-        url="https://www.livewellbyjamesbell.co/capture-by-the-right"
+        url="https://readlivewell.com/capture-by-the-right"
       />
       <PillarLanding
         pillar={PILLAR}

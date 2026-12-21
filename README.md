@@ -1,8 +1,8 @@
-# LiveWell by James Bell
+# LiveWell
 
 Connecting the depth of theology to the weight of everyday life. 880+ essays on marriage, parenting, faith, justice, and pastoral ministry.
 
-**Live site:** [livewellbyjamesbell.co](https://www.livewellbyjamesbell.co)
+**Live site:** [readlivewell.com](https://readlivewell.com)
 
 ---
 
@@ -12,7 +12,7 @@ Before making any changes, confirm Vercel is deploying to the live domain:
 
 1. Go to [vercel.com/dashboard](https://vercel.com/dashboard)
 2. Find the LiveWell project
-3. Confirm the production domain is `www.livewellbyjamesbell.co`
+3. Confirm the production domain is `readlivewell.com`
 4. After merging a PR, wait 1-2 minutes, then hard refresh (`Ctrl+Shift+R`)
 
 ---

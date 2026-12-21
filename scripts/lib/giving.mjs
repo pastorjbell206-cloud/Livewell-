@@ -15,7 +15,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const SITE = "https://www.livewellbyjamesbell.co";
+const SITE = "https://readlivewell.com";
 
 export const SUPPORT_PATH = "/support";
 

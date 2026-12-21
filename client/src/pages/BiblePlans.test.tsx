@@ -27,7 +27,7 @@ describe("/study/plans", () => {
   it("is a route of its own, in the sitemap and in llms.txt", () => {
     expect(ROUTES).toContain("/study/plans");
     expect(fs.readFileSync(path.join(ROOT, "scripts/generate-sitemap.mjs"), "utf8")).toContain('url: "/study/plans"');
-    expect(fs.readFileSync(path.join(ROOT, "client/public/llms.txt"), "utf8")).toContain("https://www.livewellbyjamesbell.co/study/plans");
+    expect(fs.readFileSync(path.join(ROOT, "client/public/llms.txt"), "utf8")).toContain("https://readlivewell.com/study/plans");
   });
 
   it("names every plan the site has, as its own files name them", () => {

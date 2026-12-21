@@ -214,7 +214,7 @@ export function getOrganizationSchema() {
     "@type": "Organization",
     "@id": ORG_ID,
     name: SITE_NAME,
-    alternateName: "LiveWell",
+    alternateName: "LiveWell Publishing",
     url: SITE_URL,
     description:
       "Connecting the depth of theology to the weight of everyday life.",

@@ -24,7 +24,7 @@ const MUTED = "#5A5448";
 const MUSTARD = "#9A7412";
 const RULE = "#C9C2B4";
 const FIXED_DATE = new Date("2026-01-01T00:00:00Z");
-const SITE = "livewellbyjamesbell.co";
+const SITE = "readlivewell.com";
 const SIZES = { letter: "LETTER", a4: "A4" };
 
 function newDoc(size, title) {
@@ -36,7 +36,7 @@ function newDoc(size, title) {
     lang: "en-US",
     displayTitle: true,
     pdfVersion: "1.7",
-    info: { Title: title, Author: "James Bell", Creator: "LiveWell by James Bell", CreationDate: FIXED_DATE, ModDate: FIXED_DATE },
+    info: { Title: title, Author: "James Bell", Creator: "LiveWell", CreationDate: FIXED_DATE, ModDate: FIXED_DATE },
   });
 }
 

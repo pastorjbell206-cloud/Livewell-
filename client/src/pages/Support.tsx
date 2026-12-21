@@ -275,7 +275,7 @@ export function SupportPage({ facts = GIVING }: { facts?: GivingFacts }) {
       <SEOMeta
         title="Support This Work"
         description="LiveWell is free to read and stays free. Readers who want to help keep it going can give once or each month."
-        url="https://www.livewellbyjamesbell.co/support"
+        url="https://readlivewell.com/support"
         noindex={!facts.open}
       />
 

@@ -899,7 +899,7 @@ export default function FamilyDevotionBuilder() {
       ...bandContent.questions.map((q, i) => `${i + 1}. ${q}`),
       `Do: ${bandContent.activity}`,
       `Pray: ${themeData.prayer}`,
-      "From LiveWell by James Bell (livewellbyjamesbell.co/tools/family-devotions)",
+      "From LiveWell (readlivewell.com/tools/family-devotions)",
     ].join("\n\n");
     const ok = await copyToClipboard(text);
     if (!ok) {
@@ -937,7 +937,7 @@ export default function FamilyDevotionBuilder() {
           name: "Family Devotion Builder",
           description:
             "Pick your kids' ages and a theme and get a complete 15-minute devotion with Scripture, teaching, an activity, and a prayer.",
-          url: "https://www.livewellbyjamesbell.co/tools/family-devotions",
+          url: "https://readlivewell.com/tools/family-devotions",
           applicationCategory: "ReligiousApp",
           offers: { "@type": "Offer", price: "0" },
         }}
@@ -1381,7 +1381,7 @@ export default function FamilyDevotionBuilder() {
         <div className="fdb-print">
           <h1>Family Devotions — Your Series</h1>
           <div className="fdb-print-meta">
-            {bandLabelOf(series.ageBand)} · {series.weeks.length} weeks · started {fmtDate(series.created)} · printed {fmtDate(new Date().toISOString())} · livewellbyjamesbell.co
+            {bandLabelOf(series.ageBand)} · {series.weeks.length} weeks · started {fmtDate(series.created)} · printed {fmtDate(new Date().toISOString())} · readlivewell.com
           </div>
           {series.weeks.map((w, i) => {
             const td = THEMES[w.theme];
@@ -1416,7 +1416,7 @@ export default function FamilyDevotionBuilder() {
             );
           })}
           <div className="fdb-print-foot">
-            From the Family Devotion Builder at livewellbyjamesbell.co/tools/family-devotions. Scripture quotations are from the King James Version, public domain. The plan and the done-marks are yours.
+            From the Family Devotion Builder at readlivewell.com/tools/family-devotions. Scripture quotations are from the King James Version, public domain. The plan and the done-marks are yours.
           </div>
         </div>
       )}

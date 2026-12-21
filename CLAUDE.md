@@ -1,4 +1,4 @@
-# CLAUDE.md — LiveWell by James Bell
+# CLAUDE.md — LiveWell
 
 > Read this file first. Do not deviate from voice or palette.
 >
@@ -10,11 +10,11 @@
 
 ## Platform & Founder
 
-**LiveWell by James Bell** is the digital home of James Bell, a pastor, founder of the Pastors Connection Network (PCN), author of 21 books. He was raised without a father. He has five sons. Those two facts shape everything he writes.
+**LiveWell** is the digital home of James Bell, a pastor, founder of the Pastors Connection Network (PCN), author of 21 books. He was raised without a father. He has five sons. Those two facts shape everything he writes.
 
 **Tagline:** Connecting the depth of theology to the weight of everyday life.
 
-**Domain:** livewellbyjamesbell.co
+**Domain:** readlivewell.com
 
 **Stack:** React + Vite + tRPC + Drizzle ORM + MySQL, deployed on Vercel.
 
@@ -31,7 +31,7 @@
 
 ## Positioning Statement
 
-For the reader whose faith has outgrown the answers they were given — whose marriage needs more than tips, whose doubts deserve more than platitudes, whose calling costs more than anyone told them — LiveWell by James Bell is the theological writing platform that refuses to separate intellectual depth from lived experience, unlike the devotional mills that offer comfort without cost and the academic journals that offer rigor without warmth, because Bell writes from inside the room where people fall apart, not from a safe distance — as a working pastor with 15 years of ministry, five sons, and 25 books that prove theology can carry the weight of a Tuesday afternoon.
+For the reader whose faith has outgrown the answers they were given — whose marriage needs more than tips, whose doubts deserve more than platitudes, whose calling costs more than anyone told them — LiveWell is the theological writing platform that refuses to separate intellectual depth from lived experience, unlike the devotional mills that offer comfort without cost and the academic journals that offer rigor without warmth, because Bell writes from inside the room where people fall apart, not from a safe distance — as a working pastor with 15 years of ministry, five sons, and 25 books that prove theology can carry the weight of a Tuesday afternoon.
 
 ---
 
@@ -380,7 +380,7 @@ plays by itself; the welcome film waits for a tap.
 
 ## Emotional Brief
 
-The first three seconds of arrival on livewellbyjamesbell.co:
+The first three seconds of arrival on readlivewell.com:
 
 **Unhurried. Weighted. Grown-up.**
 
@@ -698,10 +698,11 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
 - **Stack stays React + Vite + tRPC + Drizzle + MySQL on Vercel.** Not migrated
   to Next.js: the platform is working, deployed, and content-heavy; rewrite
   risk outweighs framework preference. Canonical host is
-  **`https://www.livewellbyjamesbell.co`** — the `www` subdomain. The bare apex
-  `livewellbyjamesbell.co` 301s to it (`vercel.json` host redirect, verified
-  against the Vercel project), and all code emits `www` canonicals (`SITE_URL`,
-  sitemap, robots, `llms.txt`). The `.com` in older briefs is incorrect.
+  **`https://readlivewell.com`** (apex, no `www`). `www.readlivewell.com` 301s
+  to it. The former hosts `livewellbyjamesbell.co` and
+  `www.livewellbyjamesbell.co` 301 to `https://readlivewell.com/:path*`
+  (`vercel.json` host redirects). All code emits apex canonicals (`SITE_URL`,
+  sitemap, robots, `llms.txt`).
 - **Black and gold (James, 2026-12-09: "Yes, build it out")**: on 2026-12-07
   James said the site looked "jumbled and wordy" and "bland with just the
   black words and the cream", and asked for an elite, interactive site for

@@ -100,7 +100,7 @@ export default function HistoryEssay() {
 
   return (
     <Layout>
-      {data && <SEOMeta title={`${data.title} — Church History`} description={answerBoxFor(`/theology/history/${slug}`)?.description || data.subtitle} url={`https://www.livewellbyjamesbell.co/theology/history/${slug}`} />}
+      {data && <SEOMeta title={`${data.title} — Church History`} description={answerBoxFor(`/theology/history/${slug}`)?.description || data.subtitle} url={`https://readlivewell.com/theology/history/${slug}`} />}
 
       {/* On a first load the prerendered essay stays on screen until the
           essay itself has arrived (lib/prerender-hold.ts), so the top does

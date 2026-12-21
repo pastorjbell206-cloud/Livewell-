@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * classify-article-library.mjs — LiveWell by James Bell
+ * classify-article-library.mjs — LiveWell
  *
  * Files the 115 articles in api/_data/article-library.json into the
  * two-movement / six-pillar taxonomy by APPENDING entries to

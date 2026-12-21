@@ -73,7 +73,7 @@ export default function ContextGuide() {
 
   return (
     <Layout>
-      {data && <SEOMeta title={`${data.title} — Reading Scripture in Context`} description={data.subtitle} url={`https://www.livewellbyjamesbell.co/resources/context/${slug}`} />}
+      {data && <SEOMeta title={`${data.title} — Reading Scripture in Context`} description={data.subtitle} url={`https://readlivewell.com/resources/context/${slug}`} />}
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

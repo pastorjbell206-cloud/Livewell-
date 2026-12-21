@@ -31,7 +31,7 @@ export default function NationPolicy() {
 
   return (
     <Layout>
-      <SEOMeta title="What Would a Biblical Government Look Like?" description="If biblical law shaped policy in America, from Jubilee to the gleaning laws to the warning against kings, what would it look like? Neither party fits." url="https://www.livewellbyjamesbell.co/nation/policy" />
+      <SEOMeta title="What Would a Biblical Government Look Like?" description="If biblical law shaped policy in America, from Jubilee to the gleaning laws to the warning against kings, what would it look like? Neither party fits." url="https://readlivewell.com/nation/policy" />
 
       <InnerHead path="/nation/policy" title="What would a biblical government look like?" line="If we actually had a biblical government." plate="arch">
         {data && data.intro.split("\n\n").map((p, i) => <p key={i} className="pg-head__lede">{p}</p>)}

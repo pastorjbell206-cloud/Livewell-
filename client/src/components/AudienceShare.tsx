@@ -45,7 +45,7 @@ const NOTES: Record<Recipient, { label: string; icon: typeof Mail; subject: stri
 /** The email a reader sends to one of the three: the note, the essay's title and link. */
 export function audienceMailto(recipient: Recipient, title: string, url: string): string {
   const { subject, body } = NOTES[recipient];
-  const fullBody = `${body}"${title}"\n${url}\n\nForwarded from LiveWell by James Bell`;
+  const fullBody = `${body}"${title}"\n${url}\n\nForwarded from LiveWell`;
   return `mailto:?subject=${encodeURIComponent(`${subject}: "${title}"`)}&body=${encodeURIComponent(fullBody)}`;
 }
 

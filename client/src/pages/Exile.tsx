@@ -56,7 +56,7 @@ export default function Exile() {
       <SEOMeta
         title="Exiles — Living Well in a Post-Christian World"
         description="The church is in exile again, not persecuted but displaced. What Jeremiah 29 and 1 Peter taught God's people about living well in a land they did not choose."
-        url="https://www.livewellbyjamesbell.co/exile"
+        url="https://readlivewell.com/exile"
       />
 
       {/* Hero */}

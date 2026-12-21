@@ -16,7 +16,7 @@
  *     crawler receives, since Vercel serves that file directly. Requires
  *     `pnpm build && node scripts/prerender-heads.mjs` to have run.
  *
- *   node scripts/audit-canonicals.mjs --live [https://www.livewellbyjamesbell.co]
+ *   node scripts/audit-canonicals.mjs --live [https://readlivewell.com]
  *     Fetches each URL over the network instead. Slower, needs outbound
  *     access, and is the stronger check because it also catches host
  *     misconfiguration and redirects. Use it in CI against a Vercel preview.
@@ -43,7 +43,7 @@ const SITEMAP_CANDIDATES = [
   path.join(DIST_DIR, "sitemap.xml"),
 ];
 const SITEMAP = SITEMAP_CANDIDATES.find((p) => fs.existsSync(p));
-const DEFAULT_ORIGIN = "https://www.livewellbyjamesbell.co";
+const DEFAULT_ORIGIN = "https://readlivewell.com";
 
 const argv = process.argv.slice(2);
 const LIVE = argv.includes("--live");

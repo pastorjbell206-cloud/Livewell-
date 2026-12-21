@@ -56,7 +56,7 @@ export default function LivingWell() {
       <SEOMeta
         title="Living Well After Christendom — Marriage, Family & Formation"
         description="The formation pillar: marriage, fatherhood, parenting, friendship, vocation, and the daily practices that form a faithful life now that cultural Christianity is gone and the old scaffolding no longer forms us by default."
-        url="https://www.livewellbyjamesbell.co/living-well"
+        url="https://readlivewell.com/living-well"
       />
 
       {/* HERO */}

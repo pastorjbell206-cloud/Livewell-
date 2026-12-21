@@ -282,7 +282,7 @@ async function publishOne(
       .insert(posts)
       .values(insertRow)
       .onDuplicateKeyUpdate({ set: updateRow });
-    const liveUrl = `https://www.livewellbyjamesbell.co/writing/${slug}`;
+    const liveUrl = `https://readlivewell.com/writing/${slug}`;
     console.log(`  ok: upserted -> posts (slug: ${slug})`);
     if (publishedFlag) {
       console.log(`  url: ${liveUrl}`);

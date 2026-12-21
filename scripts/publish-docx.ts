@@ -535,7 +535,7 @@ async function publishOne(db: Db, file: string, args: Args): Promise<void> {
     .values(insertRow)
     .onDuplicateKeyUpdate({ set: updateRow });
 
-  const liveUrl = `https://www.livewellbyjamesbell.co/writing/${slug}`;
+  const liveUrl = `https://readlivewell.com/writing/${slug}`;
   console.log(`  ok: upserted -> posts (slug: ${slug})`);
   console.log(
     `  url: ${args.draft ? `(draft — review at /admin then publish; will live at ${liveUrl})` : liveUrl}`

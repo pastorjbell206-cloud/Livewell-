@@ -31,7 +31,7 @@ export default function TheologyPaths() {
       <SEOMeta
         title="Where to Start — Guided Learning Paths"
         description="Not sure where to begin? Follow a guided path: start here for new believers, the gospel traced through Scripture, the whole Bible, or the doctrines that divide."
-        url="https://www.livewellbyjamesbell.co/theology/paths"
+        url="https://readlivewell.com/theology/paths"
       />
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>

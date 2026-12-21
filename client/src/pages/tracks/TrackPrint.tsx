@@ -190,7 +190,7 @@ export default function TrackPrint() {
         <SEOMeta
           title={`${track.title}: The Whole Track, to Print`}
           description={`All ${total} sessions of ${track.title} on one page, to print or keep: the teaching, the page each session opens, one question, one thing to do, one verse, and the group guide.`}
-          url={`https://www.livewellbyjamesbell.co${printHref(slug)}`}
+          url={`https://readlivewell.com${printHref(slug)}`}
         />
       )}
       <div className="tk-page tk-page--paper">

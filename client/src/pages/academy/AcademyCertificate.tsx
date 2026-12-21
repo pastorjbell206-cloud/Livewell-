@@ -253,7 +253,7 @@ export default function AcademyCertificate() {
                       </span>
                       <span>
                         <span className="ac-cert__rule" />
-                        LiveWell by James Bell
+                        LiveWell
                       </span>
                     </div>
                     <p className="ac-cert__notice">{UNACCREDITED}</p>

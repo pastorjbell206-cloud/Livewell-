@@ -405,7 +405,7 @@ export default function Discipleship() {
       <SEOMeta
         title="The Discipleship Pathway — A Guided Path from New Believer to Disciple-Maker"
         description="A four-stage discipleship pathway: begin with the gospel, take root in Scripture and the church, go deep into doctrine, and pass it on by discipling others."
-        url="https://www.livewellbyjamesbell.co/discipleship"
+        url="https://readlivewell.com/discipleship"
       />
 
       {/* HERO */}

@@ -263,7 +263,7 @@ export default function BibleTimeline() {
       <SEOMeta
         title="The Bible's Timeline: Every Book's Dates on One Line"
         description="Every date the Study Bible's book pages give, on one line of time: the story each book tells, the world around it, and how the book came to be, with links."
-        url="https://www.livewellbyjamesbell.co/study/timeline"
+        url="https://readlivewell.com/study/timeline"
       />
       <InnerHead path="/study/timeline" title="The Bible's timeline" line="Every date the book pages give, on one line of time. Each entry opens its book." plate="sundial" />
       {data === undefined && (

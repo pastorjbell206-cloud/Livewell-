@@ -136,9 +136,9 @@ export default function HistoricFaith() {
   return (
     <Layout>
       <SEOMeta
-        title="The Historic Faith — LiveWell by James Bell"
+        title="The Historic Faith — LiveWell"
         description="A deep, creedal, historically grounded Christianity recovered from underneath the lenses of nationalism, consumerism, and the self. Church history, the creeds, the Bible read in its own world, and the books that expose the American lens."
-        url="https://www.livewellbyjamesbell.co/historic-faith"
+        url="https://readlivewell.com/historic-faith"
       />
 
       {/* HERO */}

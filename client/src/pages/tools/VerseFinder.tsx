@@ -197,7 +197,7 @@ export default function VerseFinder() {
   };
 
   const handleShare = async (ref: string, text: string) => {
-    const shareText = `${ref} — ${text} — via LiveWell by James Bell (livewellbyjamesbell.co/tools/verse-finder)`;
+    const shareText = `${ref} — ${text} — via LiveWell (readlivewell.com/tools/verse-finder)`;
     const ok = await copyToClipboard(shareText);
     if (!ok) {
       setCopyFailed(ref);
@@ -219,7 +219,7 @@ export default function VerseFinder() {
           "@type": "WebApplication",
           name: "Bible Verse Finder",
           description: "Find curated Bible verses organized by life topic and emotion.",
-          url: "https://www.livewellbyjamesbell.co/tools/verse-finder",
+          url: "https://readlivewell.com/tools/verse-finder",
           applicationCategory: "ReligiousApp",
           offers: { "@type": "Offer", price: "0" },
         }}

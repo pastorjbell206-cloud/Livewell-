@@ -364,7 +364,7 @@ describe("/tracks/:slug/print", () => {
     for (const s of sessions) {
       const sec = screen.getByRole("heading", { level: 2, name: s.title }).closest("section") as HTMLElement;
       expect(within(sec).getByText(s.question)).toBeInTheDocument();
-      expect(sec.textContent).toContain(`livewellbyjamesbell.co${s.open.href}`);
+      expect(sec.textContent).toContain(`readlivewell.com${s.open.href}`);
       expect(sec.textContent).toContain(s.verse.text);
     }
     // Nothing to type into or tick on the page itself (the site's own footer has its sign-up box).

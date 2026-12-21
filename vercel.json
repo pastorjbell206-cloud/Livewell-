@@ -80,14 +80,15 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "livewellbyjamesbell.co"
-        }
-      ],
-      "destination": "https://www.livewellbyjamesbell.co/$1",
-      "permanent": true
+      "has": [{ "type": "host", "value": "livewellbyjamesbell.co" }],
+      "destination": "https://readlivewell.com/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.livewellbyjamesbell.co" }],
+      "destination": "https://readlivewell.com/$1",
+      "statusCode": 301
     },
     {
       "source": "/church-history",

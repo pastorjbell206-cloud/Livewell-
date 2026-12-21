@@ -16,7 +16,7 @@ import { QUESTIONS_ROOM, areaHref, fetchQuestionsArea, fetchQuestionsIndex, piec
 import { QMd, ReviewLine, Waiting, useQFile } from "./parts";
 import "./questions.css";
 
-const SITE = "https://www.livewellbyjamesbell.co";
+const SITE = "https://readlivewell.com";
 
 export default function QuestionsArea() {
   const [, params] = useRoute("/questions/:area");

@@ -61,7 +61,7 @@ export default function Skeptics() {
       <SEOMeta
         title="Is Christianity True?"
         description="The case for Christianity one step at a time, short answers to the first questions a skeptic asks, and an eight-week reading plan. Read at your own pace."
-        url="https://www.livewellbyjamesbell.co/skeptics"
+        url="https://readlivewell.com/skeptics"
       />
 
       <PageHead

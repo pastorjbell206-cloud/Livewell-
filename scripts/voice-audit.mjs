@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * voice-audit.mjs — LiveWell by James Bell
+ * voice-audit.mjs — LiveWell
  *
  * Mechanical check against the forbidden language in CLAUDE.md. This does NOT
  * judge whether a sentence sounds like Bell — that needs a human. What it does

@@ -52,7 +52,7 @@ export default function TheologyExplorer() {
       <SEOMeta
         title="The Doctrine Explorer — Every Contested Doctrine, Sorted by Weight"
         description="Filter every contested doctrine by how much it binds: first order the creeds hold, second that divides churches, third with room in one pew. Search and compare."
-        url="https://www.livewellbyjamesbell.co/theology/explorer"
+        url="https://readlivewell.com/theology/explorer"
       />
 
       {/* HERO */}

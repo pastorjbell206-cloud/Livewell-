@@ -34,7 +34,7 @@ const plugins = [
     // manifest cannot read a CSS variable). Icons: scripts/generate-pwa-icons.mjs.
     manifest: {
       id: "/",
-      name: "LiveWell by James Bell",
+      name: "LiveWell",
       short_name: "LiveWell",
       description:
         "Study the Bible, church history, family devotions, and honest answers to hard questions, by James Bell.",

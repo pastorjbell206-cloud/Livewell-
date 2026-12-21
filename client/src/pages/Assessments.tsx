@@ -25,12 +25,12 @@ const assessmentsSchema = {
   "@type": "ItemList",
   name: "Assessments",
   description: "Honest self-checks: where you are with God, the whole of life, marriage, emotional and financial health, spiritual gifts, and belief.",
-  url: "https://www.livewellbyjamesbell.co/assessments",
+  url: "https://readlivewell.com/assessments",
   itemListElement: CHECKS.tools.map((t, i) => ({
     "@type": "ListItem",
     position: i + 1,
     name: t.name,
-    url: `https://www.livewellbyjamesbell.co${t.href}`,
+    url: `https://readlivewell.com${t.href}`,
   })),
 };
 
@@ -40,7 +40,7 @@ export default function Assessments() {
       <SEOMeta
         title="Self-Checks for Faith, Marriage, and Daily Life"
         description="Every self-check on the site in one place: faith, the whole of life, marriage, emotional and financial health, and belief. None of them grades you."
-        url="https://www.livewellbyjamesbell.co/assessments"
+        url="https://readlivewell.com/assessments"
         structuredData={assessmentsSchema}
       />
 

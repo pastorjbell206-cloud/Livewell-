@@ -54,7 +54,7 @@ import { filmForDevotion, useFamilyFilms, type FamilyFilm } from "@/lib/familyFi
 import WatchFirst, { WatchFirstPrintLine } from "./WatchFirst";
 import { toolsOfferedAt } from "@/lib/toolOffers";
 
-const SITE = "https://www.livewellbyjamesbell.co";
+const SITE = "https://readlivewell.com";
 
 /** The devotion before and after this one in its own set (or strand). */
 function neighbours(row: FamilyIndexRow, index: FamilyIndex): { prev?: FamilyIndexRow; next?: FamilyIndexRow } {

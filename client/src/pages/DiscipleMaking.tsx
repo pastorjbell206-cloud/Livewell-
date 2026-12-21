@@ -90,7 +90,7 @@ export default function DiscipleMaking() {
       <SEOMeta
         title="Make Disciples — Around Tables, in Living Rooms, Over Coffee"
         description="Disciple-making the way Jesus actually did it, with a few people, a shared meal, and time. Nine guides and a tool for the ordinary believer who wants to start a table."
-        url="https://www.livewellbyjamesbell.co/disciple-making"
+        url="https://readlivewell.com/disciple-making"
       />
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>

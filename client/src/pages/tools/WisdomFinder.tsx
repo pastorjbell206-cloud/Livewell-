@@ -209,7 +209,7 @@ export default function WisdomFinder() {
       <SEOMeta
         title="What Does the Bible Say About My Situation?"
         description="Type in what you are struggling with and find the Bible's wisdom for it: the verses, the world they were written in, and the practical application for now."
-        url="https://www.livewellbyjamesbell.co/tools/wisdom-finder"
+        url="https://readlivewell.com/tools/wisdom-finder"
       />
 
       <ToolHead

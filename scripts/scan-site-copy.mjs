@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * scan-site-copy.mjs — LiveWell by James Bell
+ * scan-site-copy.mjs — LiveWell
  *
  * Audits the user-facing copy baked into the React app (client/src) for the
  * same forbidden language as voice-audit.mjs. The hard part is telling prose

@@ -37,8 +37,8 @@ dotenv.config();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 const DIST_DIR = path.join(REPO_ROOT, "dist/public");
-const SITE_URL = "https://www.livewellbyjamesbell.co";
-const SITE_NAME = "LiveWell by James Bell";
+const SITE_URL = "https://readlivewell.com";
+const SITE_NAME = "LiveWell";
 // The short ending every search title carries (SEOMeta.tsx has the same).
 const TITLE_SUFFIX = "LiveWell";
 const AUTHOR_NAME = "James Bell";
@@ -52,7 +52,7 @@ const BING_VERIFICATION =
   process.env.VITE_BING_SITE_VERIFICATION || process.env.BING_SITE_VERIFICATION || "";
 // Branded default card rendered by the dynamic OG Edge function (api/og.tsx).
 // There is no static og-default.png in the repo; this endpoint always renders.
-const OG_DEFAULT = ogImageUrl("LiveWell by James Bell", "Theology for everyday life");
+const OG_DEFAULT = ogImageUrl("LiveWell", "Theology for everyday life");
 // Search titles that differ from a page's own headline (the question or the
 // essay title stays as the H1). The pages read the same file.
 const SEARCH_TITLES = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "client/src/lib/searchTitles.json"), "utf8"));
@@ -274,7 +274,7 @@ function orgSchema() {
     "@type": "Organization",
     "@id": ORG_ID,
     name: SITE_NAME,
-    alternateName: "LiveWell",
+    alternateName: "LiveWell Publishing",
     url: SITE_URL,
     description: "Connecting the depth of theology to the weight of everyday life.",
     logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-512.png`, width: 512, height: 512 },
@@ -397,12 +397,11 @@ function mdToHtml(md) {
 /** The hubs a crawler can follow from every prerendered page. */
 const SHELL_FOOTER = `
 <nav class="lw-shell-foot" aria-label="Sections">
-  <a href="/study">Bible</a> <a href="/theology">Theology</a> <a href="/theology/history">Church history</a>
-  <a href="/questions">Questions</a> <a href="/answers">Answers</a> <a href="/help">Find Help</a>
-  <a href="/wisdom">Wisdom</a> <a href="/how-tos">How-tos</a> <a href="/plans">Plans</a>
-  <a href="/life">Life</a> <a href="/family">Family</a> <a href="/topics">Topics</a>
-  <a href="/academy">Academy</a> <a href="/downloads">Downloads</a> <a href="/books">Books</a>
-  <a href="/about">About</a> <a href="/contact">Contact</a> <a href="/connect">Find James</a> <a href="/privacy">Privacy</a>
+  <a href="/study/bible">Read the Study Bible</a> <a href="/writing">Essays</a> <a href="/theology/history">Church history</a>
+  <a href="/family">Family</a> <a href="/topics">Hard questions</a> <a href="/help">Find Help</a>
+  <a href="/books">Books</a> <a href="/studyguides">Study guides</a> <a href="/books/reviews">Book reviews</a>
+  <a href="/downloads">Downloads</a> <a href="/start">The starting road</a> <a href="/academy">The Academy</a>
+  <a href="/explore">Explore</a> <a href="/about">About James</a> <a href="/contact">Contact</a> <a href="/subscribe">Subscribe</a> <a href="/privacy">Privacy</a>
 </nav>`;
 
 /** Recursively collect prose from an arbitrary content-JSON object, in order.
@@ -451,7 +450,7 @@ function safeProseHtml(html) {
       if (level === "a" && !close) {
         const href = (attrs.match(/href="([^"]*)"/i) || [])[1] || "";
         const ok = /^(https?:\/\/|\/(?!\/)|mailto:)/i.test(href) && !/^javascript:/i.test(href);
-        const local = ok ? href.replace(/^https?:\/\/(www\.)?livewellbyjamesbell\.co/i, "") || "/" : "";
+        const local = ok ? href.replace(/^https?:\/\/(www\.)?(readlivewell\.com|livewellbyjamesbell\.co)/i, "") || "/" : "";
         return local ? `<a href="${escapeHtml(local)}">` : "";
       }
       return `<${close}${level}>`;

@@ -13,7 +13,7 @@ export default function ExploreBible() {
         <SEOMeta
           title="Study the Bible: The Study Bible, Films, Atlas and Guides"
           description="Read every book of the Bible with notes beside the text, watch the Bible films, explore the atlas and background guides, and learn how to study a passage."
-          url="https://www.livewellbyjamesbell.co/explore/bible"
+          url="https://readlivewell.com/explore/bible"
         />
       }
     />

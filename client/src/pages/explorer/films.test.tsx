@@ -749,7 +749,7 @@ describe("the data", () => {
     for (const f of READY) {
       expect(search, f.slug).toContain(`/study/explorer/watch/${f.slug}"`);
       expect(llms, f.slug).toContain(
-        `https://www.livewellbyjamesbell.co/study/explorer/watch/${f.slug}\n`
+        `https://readlivewell.com/study/explorer/watch/${f.slug}\n`
       );
     }
     for (const f of READY) {
@@ -788,7 +788,7 @@ describe("the data", () => {
     ]);
     const last = gospel.frames[gospel.frames.length - 1];
     for (const l of ["younger", "older"] as const) {
-      expect(last[l]).toContain("www.livewellbyjamesbell.co");
+      expect(last[l]).toContain("readlivewell.com");
       expect(last[l]).toMatch(/pastor/);
     }
   });
@@ -963,7 +963,7 @@ describe("the pages", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Share" }));
     await waitFor(() => expect(screen.getByText(/Link copied/)).toBeTruthy());
     expect(writeText).toHaveBeenCalledWith(
-      "https://www.livewellbyjamesbell.co/study/explorer/watch/who-made-god"
+      "https://readlivewell.com/study/explorer/watch/who-made-god"
     );
   });
 
@@ -978,9 +978,9 @@ describe("the pages", () => {
     expect(
       within(main).getByRole("heading", { level: 1, name: FILM.title })
     ).toBeTruthy();
-    expect(main.textContent).toContain("LiveWell by James Bell");
+    expect(main.textContent).toContain("LiveWell");
     expect(main.textContent).toContain(
-      "www.livewellbyjamesbell.co/study/explorer/watch/who-made-god"
+      "readlivewell.com/study/explorer/watch/who-made-god"
     );
     window.history.pushState({}, "", "/");
   });

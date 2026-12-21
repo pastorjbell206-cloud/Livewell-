@@ -68,7 +68,7 @@ export default function ConsiderTheBirds() {
             bookFormat: "https://schema.org/EBook",
             inLanguage: "en",
             author: { "@type": "Person", name: "James Bell", url: `${SITE_URL}/about` },
-            publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+            publisher: { "@type": "Organization", name: "LiveWell" },
             image: `${SITE_URL}${COVER}`,
             url: `${SITE_URL}/${SLUG}`,
             offers: {

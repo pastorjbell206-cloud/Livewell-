@@ -10,7 +10,7 @@ export default function ReadingScripturePastOurPolitics() {
       <SEOMeta
         title="Reading Scripture Past Our Politics"
         description="Tribe, translation, and tradition edit the Bible before you open it. A pillar on catching the edit and hearing Scripture on its own terms again."
-        url="https://www.livewellbyjamesbell.co/reading-scripture-past-our-politics"
+        url="https://readlivewell.com/reading-scripture-past-our-politics"
       />
       <PillarLanding
         pillar={PILLAR}

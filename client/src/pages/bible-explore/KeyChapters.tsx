@@ -129,7 +129,7 @@ export default function KeyChapters() {
       <SEOMeta
         title="Where to Start in Every Book of the Bible"
         description="The key chapters of all 66 books of the Bible, each with the reason it matters. Say how much time you have, one chapter or three, and open the chapter."
-        url="https://www.livewellbyjamesbell.co/study/key-chapters"
+        url="https://readlivewell.com/study/key-chapters"
       />
       <InnerHead path="/study/key-chapters" title="Where to start in every book" line="The key chapters of all 66 books, each with its book's own reason. Choose one to open it." plate="book" />
       {data === undefined && (

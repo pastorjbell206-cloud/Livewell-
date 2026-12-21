@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * apply-excerpts.mjs — LiveWell by James Bell
+ * apply-excerpts.mjs — LiveWell
  *
  * Applies the drafted excerpts in scripts/excerpts-draft.json to posts.excerpt.
  * Safety: only fills rows whose excerpt is currently empty (never overwrites

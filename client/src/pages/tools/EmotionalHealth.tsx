@@ -666,7 +666,7 @@ export default function EmotionalHealth() {
           name: "Emotional Health Self-Check",
           description:
             "A 15-question self-check on emotional and spiritual health, not a diagnosis. Honest results, Scripture, and practical steps for each category.",
-          url: "https://www.livewellbyjamesbell.co/tools/emotional-health",
+          url: "https://readlivewell.com/tools/emotional-health",
           applicationCategory: "HealthApplication",
           offers: { "@type": "Offer", price: "0" },
         }}

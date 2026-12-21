@@ -35,7 +35,7 @@ export default function MembershipSuccess() {
 
   return (
     <Layout>
-      <SEOMeta title="Welcome to the membership — LiveWell by James Bell" description="Your membership is active." type="webpage" />
+      <SEOMeta title="Welcome to the membership — LiveWell" description="Your membership is active." type="webpage" />
       <section style={{ background: "var(--charcoal)", padding: "7rem 1.5rem", minHeight: "55vh" }}>
         <div style={{ maxWidth: "620px", margin: "0 auto", textAlign: "center" }}>
           <div style={{ width: "40px", height: "2px", background: "var(--mustard)", margin: "0 auto 2rem" }} />

@@ -13,7 +13,7 @@ export default function ExploreQuestions() {
         <SEOMeta
           title="Difficult Questions About God, Suffering and Faith"
           description="Honest answers to the hardest questions: suffering, hell, doubt, the silence of God, and what happens after death, answered without hurry."
-          url="https://www.livewellbyjamesbell.co/explore/questions"
+          url="https://readlivewell.com/explore/questions"
         />
       }
     />

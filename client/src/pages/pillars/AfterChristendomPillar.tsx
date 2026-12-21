@@ -10,7 +10,7 @@ export default function AfterChristendomPillar() {
       <SEOMeta
         title="After Christendom"
         description="Cultural Christianity is dead, and the panic is misplaced. What the church loses with Christendom, what it never needed, and what comes after the end."
-        url="https://www.livewellbyjamesbell.co/after-christendom"
+        url="https://readlivewell.com/after-christendom"
       />
       <PillarLanding
         pillar={PILLAR}

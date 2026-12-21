@@ -33,7 +33,7 @@ export default function PropheticQuestions({ config }: { config: SectionConfig }
 
   return (
     <Layout>
-      <SEOMeta title={`Hard Questions — ${config.label}`} description="Is the gospel political? Is Christianity left or right? What even is social justice? Honest answers that take the suspicion seriously from every direction." url={`https://www.livewellbyjamesbell.co${config.base}/questions`} />
+      <SEOMeta title={`Hard Questions — ${config.label}`} description="Is the gospel political? Is Christianity left or right? What even is social justice? Honest answers that take the suspicion seriously from every direction." url={`https://readlivewell.com${config.base}/questions`} />
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

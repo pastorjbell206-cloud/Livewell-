@@ -33,7 +33,7 @@ export default function HowToStudy() {
       <SEOMeta
         title="How to Study the Bible, in Seven Steps"
         description="A simple way to study any chapter of the Bible in seven steps, with a free guided study that walks you through John 3 one screen at a time."
-        url="https://www.livewellbyjamesbell.co/study/how-to-study"
+        url="https://readlivewell.com/study/how-to-study"
       />
 
       <PageHead

@@ -53,7 +53,7 @@ export default function StudyBibleStory() {
         <SEOMeta
           title="The Story of the Bible in Eleven Parts"
           description="The whole Bible as one story in eleven parts, with the history behind each and every chapter placed where it happened. Start here if you are new."
-          url="https://www.livewellbyjamesbell.co/study/bible/story"
+          url="https://readlivewell.com/study/bible/story"
         />
       )}
       {data === null ? (
@@ -156,7 +156,7 @@ function ActPage({ data, actId, progress, toggle, saveFailed }: { data: Data; ac
       <SEOMeta
         title={line?.act ? `${line.title ?? act.id}: ${line.act.replace(/^Act /, "Part ")} of the Bible's Story` : `${line?.title ?? act.id}: The Story of the Bible`}
         description={line?.turning ?? act.watch.slice(0, 160)}
-        url={`https://www.livewellbyjamesbell.co/study/bible/story/${act.id}`}
+        url={`https://readlivewell.com/study/bible/story/${act.id}`}
       />
       <Hero eyebrow={`The Story of the Bible · ${line?.act ?? ""}`} eyebrowHref="/study/bible/story" title={line?.title ?? act.id}>
         <p style={{ margin: "0 0 12px", fontFamily: "var(--U)", fontSize: "14px", color: "var(--ink-muted)" }}>{act.dates} · {line?.range} · {total} chapter{total === 1 ? "" : "s"}</p>

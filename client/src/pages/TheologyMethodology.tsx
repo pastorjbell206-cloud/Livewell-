@@ -53,7 +53,7 @@ export default function TheologyMethodology() {
       <SEOMeta
         title="How to Use the Doctrine Studies"
         description="Before the doctrines, the ground rules: the first, second, and third order triage framework, the author's interpretive lens, and how to disagree well."
-        url="https://www.livewellbyjamesbell.co/theology/how-to-use"
+        url="https://readlivewell.com/theology/how-to-use"
       />
 
       <InnerHead path="/theology/how-to-use" title="How to use the doctrine studies" line={<>{m?.subtitle ?? "Before the doctrines, the ground rules."}</>} plate="lantern" />

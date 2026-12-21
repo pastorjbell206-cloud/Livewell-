@@ -75,7 +75,7 @@ export default function TheologyQuestions() {
       <SEOMeta
         title="Hard Questions — Honest Answers to What You Actually Ask"
         description="Can I lose my salvation? Why does God allow suffering? Is the Bible reliable? The questions people really arrive with, answered warmly and fairly."
-        url="https://www.livewellbyjamesbell.co/theology/questions"
+        url="https://readlivewell.com/theology/questions"
         structuredData={faqSchema}
       />
 

@@ -1,8 +1,8 @@
 // Single source of truth for site-wide constants. Use these everywhere
 // instead of hardcoding URLs, the article count, or default images.
 
-export const SITE_URL = "https://www.livewellbyjamesbell.co";
-export const SITE_NAME = "LiveWell by James Bell";
+export const SITE_URL = "https://readlivewell.com";
+export const SITE_NAME = "LiveWell";
 export const AUTHOR_NAME = "James Bell";
 
 // The canonical author bio for book/funnel pages. One sentence pair, one
@@ -37,7 +37,7 @@ export function substackSubscribeUrl(email?: string, source?: string): string {
 // Default open-graph image when an article has no coverImage of its own.
 // Rendered by the dynamic OG Edge function (see api/og.tsx) so the brand card
 // always exists — there is no static og-default.png in the repo.
-export const OG_DEFAULT_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent("LiveWell by James Bell")}&pillar=${encodeURIComponent("Theology for everyday life")}`;
+export const OG_DEFAULT_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent("LiveWell")}&pillar=${encodeURIComponent("Theology for everyday life")}`;
 
 // Canonical URL for an article slug.
 export function articleUrl(slug: string): string {

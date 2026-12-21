@@ -127,15 +127,15 @@ const webPageSchema = {
   "@type": "CollectionPage",
   name: "The Post-Christian Series: 60 Essays on Faith, Doubt, and What Remains",
   description: "Sixty essays tracing what happens when a culture built on Christianity begins to move past it. History, deconstruction, hard questions, and what still holds.",
-  url: "https://www.livewellbyjamesbell.co/post-christian",
+  url: "https://readlivewell.com/post-christian",
   author: {
     "@type": "Person",
     name: "James Bell",
-    url: "https://www.livewellbyjamesbell.co/about",
+    url: "https://readlivewell.com/about",
   },
   publisher: {
     "@type": "Organization",
-    name: "LiveWell by James Bell",
+    name: "LiveWell",
   },
   numberOfItems: 60,
 };

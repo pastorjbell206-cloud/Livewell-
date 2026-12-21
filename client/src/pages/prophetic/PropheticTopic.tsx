@@ -74,7 +74,7 @@ export default function PropheticTopic({ config }: { config: SectionConfig }) {
 
   return (
     <Layout>
-      <SEOMeta title={`${t.title} — ${config.label}`} description={t.subtitle} url={`https://www.livewellbyjamesbell.co${config.base}/topic/${t.slug}`} />
+      <SEOMeta title={`${t.title} — ${config.label}`} description={t.subtitle} url={`https://readlivewell.com${config.base}/topic/${t.slug}`} />
       <ArticleProgress readTime={readTime} />
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
@@ -196,7 +196,7 @@ export default function PropheticTopic({ config }: { config: SectionConfig }) {
           <div ref={bodyEndRef} aria-hidden="true" style={{ height: 1 }} />
           <div className="eyebrow" style={{ color: "var(--mustard-text)", marginBottom: "12px" }}>Send this to someone who needs it</div>
           <div style={{ display: "flex", justifyContent: "center" }}>
-            <AudienceShare title={t.title} url={`https://www.livewellbyjamesbell.co${config.base}/topic/${t.slug}`} />
+            <AudienceShare title={t.title} url={`https://readlivewell.com${config.base}/topic/${t.slug}`} />
           </div>
         </div>
       </section>

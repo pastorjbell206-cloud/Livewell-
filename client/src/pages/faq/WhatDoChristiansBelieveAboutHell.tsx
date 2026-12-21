@@ -63,18 +63,18 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "What Do Christians Believe About Hell? 8 Questions Answered",
   description: "What does the Bible say about hell? Eternal torment vs. annihilation vs. universalism, who goes there, and whether a loving God sends people to hell. Honest answers.",
-  url: "https://www.livewellbyjamesbell.co/faq/what-do-christians-believe-about-hell",
-  author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
-  publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+  url: "https://readlivewell.com/faq/what-do-christians-believe-about-hell",
+  author: { "@type": "Person", name: "James Bell", url: "https://readlivewell.com/about" },
+  publisher: { "@type": "Organization", name: "LiveWell" },
 };
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.livewellbyjamesbell.co/" },
-    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://www.livewellbyjamesbell.co/faq" },
-    { "@type": "ListItem", position: 3, name: "What do Christians believe about hell?", item: "https://www.livewellbyjamesbell.co/faq/what-do-christians-believe-about-hell" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://readlivewell.com/" },
+    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://readlivewell.com/faq" },
+    { "@type": "ListItem", position: 3, name: "What do Christians believe about hell?", item: "https://readlivewell.com/faq/what-do-christians-believe-about-hell" },
   ],
 };
 

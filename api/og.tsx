@@ -3,9 +3,9 @@
 // Renders a 1200×630 branded card from query params:
 //   /api/og?title=Essay%20Title&pillar=Theological%20Depth
 //
-// Brand: dark #1a1814 surface, mustard accent, "Live Well / by James Bell"
-// wordmark. Cached immutably for a year (the title/pillar are the only inputs,
-// so a given URL always renders the same card).
+// Brand: dark #1a1814 surface, mustard accent, standalone LiveWell wordmark.
+// Cached immutably for a year (the title/pillar are the only inputs, so a
+// given URL always renders the same card).
 import { ImageResponse } from "@vercel/og";
 
 export const config = { runtime: "edge" };
@@ -13,12 +13,11 @@ export const config = { runtime: "edge" };
 const CHARCOAL = "#1a1814";
 const MUSTARD = "#D4A017";
 const CREAM = "#F4F1EA";
-const CREAM_MUTED = "rgba(244,241,234,0.55)";
 
 export default function handler(req: Request) {
   const { searchParams } = new URL(req.url);
 
-  const rawTitle = (searchParams.get("title") || "LiveWell by James Bell").trim();
+  const rawTitle = (searchParams.get("title") || "LiveWell").trim();
   // Keep the card readable — long headlines get clamped.
   const title = rawTitle.length > 140 ? `${rawTitle.slice(0, 137)}…` : rawTitle;
   const pillar = (searchParams.get("pillar") || "").trim();
@@ -74,17 +73,6 @@ export default function handler(req: Request) {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", color: CREAM, fontSize: 40, letterSpacing: -0.5 }}>
             Live<span style={{ color: MUSTARD }}>Well</span>
-          </div>
-          <div
-            style={{
-              color: CREAM_MUTED,
-              fontSize: 22,
-              marginTop: 6,
-              fontFamily: "sans-serif",
-              letterSpacing: 1,
-            }}
-          >
-            by James Bell
           </div>
         </div>
       </div>

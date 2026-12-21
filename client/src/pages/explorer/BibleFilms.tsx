@@ -294,7 +294,7 @@ export default function BibleFilms() {
       <SEOMeta
         title="Bible Films: The Story, the Books and the Big Ideas"
         description="Short narrated films on the whole story of the Bible, its books, what Christians believe, church history and the hard questions people ask. Search them, or choose a series."
-        url="https://www.livewellbyjamesbell.co/study/films"
+        url="https://readlivewell.com/study/films"
       />
       <InnerHead
         path={LIBRARY_PATH}

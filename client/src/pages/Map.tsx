@@ -31,7 +31,7 @@ export default function Map() {
       <SEOMeta
         title="The Map — Two Movements, Six Pillars | LiveWell"
         description="The whole site in one screen: five pillars of diagnosis — the captures, Scripture, Christendom, the pastoral weight — flowing into one pillar of formation."
-        url="https://www.livewellbyjamesbell.co/map"
+        url="https://readlivewell.com/map"
       />
 
       {/* HERO */}

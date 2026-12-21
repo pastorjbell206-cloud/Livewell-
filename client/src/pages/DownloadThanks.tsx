@@ -58,7 +58,7 @@ export default function DownloadThanks() {
       <SEOMeta
         title="Your Download"
         description="Where a reader returns after giving with a download: the file, and a thank-you."
-        url="https://www.livewellbyjamesbell.co/downloads/thanks"
+        url="https://readlivewell.com/downloads/thanks"
         noindex
       />
 

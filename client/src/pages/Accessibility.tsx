@@ -14,7 +14,7 @@ export default function Accessibility() {
       <SEOMeta
         title="Accessibility Statement"
         description="Our commitment to an accessible site: WCAG 2.1 AA as the working standard, what is in place, and how to tell us when something is in your way."
-        url="https://www.livewellbyjamesbell.co/accessibility"
+        url="https://readlivewell.com/accessibility"
       />
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

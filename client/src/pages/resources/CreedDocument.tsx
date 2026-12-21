@@ -59,7 +59,7 @@ export default function CreedDocument() {
 
   return (
     <Layout>
-      {data && <SEOMeta title={`${data.title} — Full Text with Notes`} description={data.subtitle} url={`https://www.livewellbyjamesbell.co/resources/creeds/${slug}`} />}
+      {data && <SEOMeta title={`${data.title} — Full Text with Notes`} description={data.subtitle} url={`https://readlivewell.com/resources/creeds/${slug}`} />}
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

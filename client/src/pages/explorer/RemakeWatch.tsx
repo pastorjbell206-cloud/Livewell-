@@ -28,7 +28,7 @@ import { moreById, moreHref } from "@/lib/moreFilms";
 import { REMAKES, REMAKE_WATCH, loadRemakeWords, remakeBySlug, remakeHref, remakeKey, remakePicture, remakePoster, remakeVideo, sourceLine, watchedRemake, type Remake, type RemakeSection } from "@/lib/remakes";
 import "./film-library.css";
 
-const SITE = "https://www.livewellbyjamesbell.co";
+const SITE = "https://readlivewell.com";
 const SERIES = moreById("remakes")!;
 
 export default function RemakeWatch() {

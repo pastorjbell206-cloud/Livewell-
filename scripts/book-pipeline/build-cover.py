@@ -105,7 +105,7 @@ def back(d,x0,cfg):
     bw,bh=px(2.0),px(1.2); bx=R-bw; by=px(PH)-px(1.55)
     d.rectangle([bx,by,bx+bw,by+bh],fill=WHITE,outline=(180,180,180),width=3)
     d.text((bx+px(0.15),by+bh-px(0.3)),"ISBN / barcode",font=F("IBMPlexSerif-Regular.ttf",22),fill=(150,150,150))
-    d.text((L,px(PH)-px(0.55)),"livewellbyjamesbell.co",font=F("IBMPlexSerif-Italic.ttf",26),fill=MUT)
+    d.text((L,px(PH)-px(0.55)),"readlivewell.com",font=F("IBMPlexSerif-Italic.ttf",26),fill=MUT)
     d.rectangle([L-px(0.12),px(0.125+0.12),R+px(0.12),px(PH)-px(0.12)],outline=MUST,width=5)
 
 def spine(d,x0,sw,cfg,im):

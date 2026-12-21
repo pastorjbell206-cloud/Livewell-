@@ -60,18 +60,18 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "What Denomination Should I Join? 8 Questions Answered",
   description: "How to choose a church denomination. Main differences, what to look for, non-denominational pros and cons, and questions to ask before joining. Honest guidance from a working pastor.",
-  url: "https://www.livewellbyjamesbell.co/faq/what-denomination-should-i-join",
-  author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
-  publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+  url: "https://readlivewell.com/faq/what-denomination-should-i-join",
+  author: { "@type": "Person", name: "James Bell", url: "https://readlivewell.com/about" },
+  publisher: { "@type": "Organization", name: "LiveWell" },
 };
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.livewellbyjamesbell.co/" },
-    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://www.livewellbyjamesbell.co/faq" },
-    { "@type": "ListItem", position: 3, name: "What denomination should I join?", item: "https://www.livewellbyjamesbell.co/faq/what-denomination-should-i-join" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://readlivewell.com/" },
+    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://readlivewell.com/faq" },
+    { "@type": "ListItem", position: 3, name: "What denomination should I join?", item: "https://readlivewell.com/faq/what-denomination-should-i-join" },
   ],
 };
 

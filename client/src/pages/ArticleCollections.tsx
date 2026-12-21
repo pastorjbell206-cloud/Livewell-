@@ -217,7 +217,7 @@ export function ArticleCollections() {
   return (
     <Layout>
       <SEOMeta
-        title="Article Collections — LiveWell by James Bell"
+        title="Article Collections — LiveWell"
         description="Collections of articles on pastoral health, leadership, marriage, prophetic witness, and spiritual formation, gathered as downloadable guides you own."
         url={`${SITE_URL}/article-collections`}
       />

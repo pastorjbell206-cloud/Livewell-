@@ -201,7 +201,7 @@ export default function PastorsResourceWall() {
       <SEOMeta
         title="Pastor's Resource Wall"
         description="Sermon prep, citation tools, discussion guides, and the Pastors Connection Network — built so pastors don't have to do it alone."
-        url="https://www.livewellbyjamesbell.co/pastors-resource-wall"
+        url="https://readlivewell.com/pastors-resource-wall"
       />
 
       {/* HERO */}

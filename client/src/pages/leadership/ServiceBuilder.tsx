@@ -151,7 +151,7 @@ export default function ServiceBuilder() {
 
   return (
     <Layout>
-      {data && <SEOMeta title={`${data.title} — Build the Order of Service`} description={data.subtitle} url={`https://www.livewellbyjamesbell.co/leadership/service/${slug}`} />}
+      {data && <SEOMeta title={`${data.title} — Build the Order of Service`} description={data.subtitle} url={`https://readlivewell.com/leadership/service/${slug}`} />}
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

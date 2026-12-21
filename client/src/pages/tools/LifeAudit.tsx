@@ -892,7 +892,7 @@ export default function LifeAudit() {
           name: "Life Audit",
           description:
             "A self-check across eight areas of life, for reflection rather than diagnosis, with an honest reading of each area and practical next steps.",
-          url: "https://www.livewellbyjamesbell.co/tools/life-audit",
+          url: "https://readlivewell.com/tools/life-audit",
           applicationCategory: "LifestyleApplication",
           offers: { "@type": "Offer", price: "0" },
         }}

@@ -104,7 +104,7 @@ export const sessionHref = (slug: string, n: number) => `/tracks/${slug}/${n}`;
 export const leaderHref = (slug: string) => `/tracks/${slug}/leader`;
 export const printHref = (slug: string) => `/tracks/${slug}/print`;
 /** A link's address written out for paper, where it can't be tapped. */
-export const paperAddress = (href: string) => `livewellbyjamesbell.co${href}`;
+export const paperAddress = (href: string) => `readlivewell.com${href}`;
 
 /** The kinds of page a session opens, in a reader's words (the keys are KINDS in scripts/lib/tracks.mjs). */
 export const KIND_LABEL: Record<string, string> = {

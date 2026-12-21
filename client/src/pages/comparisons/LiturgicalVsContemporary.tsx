@@ -113,9 +113,9 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Liturgical vs. Contemporary Worship: What's the Difference?",
   description: "Liturgical worship follows a fixed order and forms by repetition. Contemporary worship follows a flexible order and forms by encounter.",
-  url: "https://www.livewellbyjamesbell.co/compare/liturgical-vs-contemporary",
-  author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
-  publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+  url: "https://readlivewell.com/compare/liturgical-vs-contemporary",
+  author: { "@type": "Person", name: "James Bell", url: "https://readlivewell.com/about" },
+  publisher: { "@type": "Organization", name: "LiveWell" },
 };
 
 /* ── styles ───────────────────────────────────────────────────────── */

@@ -165,7 +165,7 @@ export default function FamilyCatechism() {
       <SEOMeta
         title="Family Catechism: 76 Questions and Answers"
         description="Seventy-six short questions and answers that teach the faith. Each week: a question, answers for adults and children, a verse, a reflection, a prayer."
-        url="https://www.livewellbyjamesbell.co/family/catechism"
+        url="https://readlivewell.com/family/catechism"
       />
 
       <PageHead

@@ -13,7 +13,7 @@ export default function ExploreTheology() {
         <SEOMeta
           title="Theology: What Christians Believe and Where They Differ"
           description="What Christians confess, where faithful churches differ on baptism, the Supper and more, the glossary of the faith, and the creeds in full."
-          url="https://www.livewellbyjamesbell.co/explore/theology"
+          url="https://readlivewell.com/explore/theology"
         />
       }
     />

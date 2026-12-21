@@ -129,7 +129,7 @@ export default function Wisdom() {
       <SEOMeta
         title="Bible Wisdom for Money, Work, Anger, Marriage"
         description="A guide to Proverbs, Ecclesiastes, and Job, a map of Scripture on money, work, words, anger, and marriage, and a chapter of Proverbs for each day."
-        url="https://www.livewellbyjamesbell.co/wisdom"
+        url="https://readlivewell.com/wisdom"
       />
 
       <InnerHead

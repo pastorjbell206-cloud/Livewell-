@@ -164,7 +164,7 @@ export default function ExplorerMap() {
       <SEOMeta
         title="Bible Explorer: The Whole Bible in Pictures for Ages 7 to 16"
         description="The Bible as one story on one illustrated map, for ages 7 to 16. Tap a stop to see it drawn, read it at your age, and try something to do."
-        url="https://www.livewellbyjamesbell.co/study/explorer"
+        url="https://readlivewell.com/study/explorer"
       />
 
       <PageHead

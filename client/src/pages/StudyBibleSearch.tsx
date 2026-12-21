@@ -73,7 +73,7 @@ export default function StudyBibleSearch() {
       <SEOMeta
         title="Search the Bible: Find Any Word or Phrase"
         description="Type a word or a phrase and see every verse of the Bible that holds it, in the Berean Standard Bible, each one a tap from its chapter and its study notes."
-        url="https://www.livewellbyjamesbell.co/study/bible/search"
+        url="https://readlivewell.com/study/bible/search"
       />
       <Hero eyebrow="The Study Bible" eyebrowHref="/study/bible" title="Search the Bible">
         <Lede>Type a word or a phrase and every verse that holds it is listed here, in the Bible’s own order. The words searched are the {BIBLE_TRANSLATION}’s.</Lede>

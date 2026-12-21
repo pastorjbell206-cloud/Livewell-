@@ -9,7 +9,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { AudienceShare, audienceMailto, menuPlacement } from "./AudienceShare";
 
 const TITLE = "When the Church Married Empire";
-const URL_ = "https://www.livewellbyjamesbell.co/writing/when-the-church-married-empire";
+const URL_ = "https://readlivewell.com/writing/when-the-church-married-empire";
 
 function subjectOf(href: string): string {
   return decodeURIComponent(/subject=([^&]*)/.exec(href)?.[1] ?? "");

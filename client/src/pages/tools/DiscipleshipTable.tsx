@@ -163,7 +163,7 @@ export default function DiscipleshipTable() {
       <SEOMeta
         title="Start a Table — A Discipleship Table Starter Kit"
         description="Build a plan for making disciples around a table: an invitation, a weekly rhythm of meal, Scripture, and prayer, and how to help it multiply. No training."
-        url="https://www.livewellbyjamesbell.co/tools/discipleship-table"
+        url="https://readlivewell.com/tools/discipleship-table"
       />
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>

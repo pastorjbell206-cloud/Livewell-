@@ -84,7 +84,7 @@ export default function AcademyProgram() {
         <SEOMeta
           title={`${p.title}: an Academy Program | LiveWell`}
           description={`${p.reader} ${p.outcome}`}
-          url={`https://www.livewellbyjamesbell.co${programHref(p.slug)}`}
+          url={`https://readlivewell.com${programHref(p.slug)}`}
         />
       )}
       <div className="tk-page ac-page">

@@ -149,7 +149,7 @@ export default function Help() {
       <SEOMeta
         title="Find Help: Anxiety, Grief, Doubt, Marriage"
         description="Anxious, grieving, doubting, lonely, a marriage in trouble? Say it in your own words. Honest help, Scripture in context, and real people to call."
-        url="https://www.livewellbyjamesbell.co/help"
+        url="https://readlivewell.com/help"
       />
 
       {/* The crisis lines first, unchanged, with nothing above them. */}

@@ -176,8 +176,8 @@ describe("a link instead of a file", () => {
   });
 
   it("never lets a page counter send a link's data", () => {
-    expect(withoutCarry({ type: "pageview", url: "https://www.livewellbyjamesbell.co/my-library#carry=zAbC" })).toEqual({ type: "pageview", url: "https://www.livewellbyjamesbell.co/my-library" });
-    const plain = { url: "https://www.livewellbyjamesbell.co/answers#does-god-actually-exist" };
+    expect(withoutCarry({ type: "pageview", url: "https://readlivewell.com/my-library#carry=zAbC" })).toEqual({ type: "pageview", url: "https://readlivewell.com/my-library" });
+    const plain = { url: "https://readlivewell.com/answers#does-god-actually-exist" };
     expect(withoutCarry(plain)).toBe(plain);
   });
 });

@@ -167,7 +167,7 @@ export default function ParentTeenConversation() {
       <SEOMeta
         title="A Parent and Teen Conversation Guide"
         description="A parent and a teenager each answer twelve short statements on their own, compare, and get a guided conversation where they see home differently. Private to your device."
-        url="https://www.livewellbyjamesbell.co/tools/parent-teen-conversation"
+        url="https://readlivewell.com/tools/parent-teen-conversation"
       />
 
       <InnerHead path="/tools/parent-teen-conversation" title="The Parent and Teen Conversation" line="A parent and a teenager each answer twelve short statements about home, on their own and without looking at each other's. Then you swap codes and see where you see things the same and where you don't, with a few questions to ask each other in the places that matter. About five minutes each." plate="house">

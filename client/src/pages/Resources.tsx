@@ -81,7 +81,7 @@ export default function Resources() {
       <SEOMeta
         title="Free Christian Resources: Downloads, Tools, Help"
         description="Free downloads and PDFs, booklets for church leaders, the tools, help for a hard season with eight-week plans, and resources for families."
-        url="https://www.livewellbyjamesbell.co/resources"
+        url="https://readlivewell.com/resources"
       />
       <HubStyles />
 

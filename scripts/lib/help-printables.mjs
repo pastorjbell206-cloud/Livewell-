@@ -34,7 +34,7 @@ const MUTED = "#5A5448";
 const MUSTARD = "#9A7412"; // darkened mustard so it reads on white paper
 const RULE = "#C9C2B4";
 const FIXED_DATE = new Date("2026-01-01T00:00:00Z");
-const SITE = "livewellbyjamesbell.co";
+const SITE = "readlivewell.com";
 
 export const SIZES = { letter: "LETTER", a4: "A4" };
 export const KINDS = ["guide", "prayer", "scripture", "week"];
@@ -48,7 +48,7 @@ function newDoc(size, title, margins = 54) {
     lang: "en-US",
     displayTitle: true,
     pdfVersion: "1.7",
-    info: { Title: title, Author: "James Bell", Creator: "LiveWell by James Bell", CreationDate: FIXED_DATE, ModDate: FIXED_DATE },
+    info: { Title: title, Author: "James Bell", Creator: "LiveWell", CreationDate: FIXED_DATE, ModDate: FIXED_DATE },
   });
 }
 
@@ -212,7 +212,7 @@ export async function prayerPdf(need, size) {
     tag(doc, root, "P", () => doc.font("Times-Roman").fontSize(8).fillColor(MUSTARD).text("A PRAYER", pad, top + 42, { width: W - pad * 2, characterSpacing: 2 }));
     tag(doc, root, "H1", () => doc.font("Times-Bold").fontSize(15).fillColor(INK).text(need.title, pad, doc.y + 4, { width: W - pad * 2 }));
     tag(doc, root, "P", () => doc.font("Times-Italic").fontSize(fs).fillColor(INK).text(text, pad, doc.y + 8, { width: W - pad * 2, lineGap: 2 }));
-    tag(doc, root, "P", () => doc.font("Times-Roman").fontSize(7.5).fillColor(MUTED).text(`LiveWell by James Bell · ${SITE}/help/${need.slug}`, pad, top + H / 2 - 40, { width: W - pad * 2, lineBreak: false }));
+    tag(doc, root, "P", () => doc.font("Times-Roman").fontSize(7.5).fillColor(MUTED).text(`LiveWell · ${SITE}/help/${need.slug}`, pad, top + H / 2 - 40, { width: W - pad * 2, lineBreak: false }));
   }
   rule(doc, 24, W - 24, H / 2, MUTED, 0.5, { len: 4, space: 4 });
   artifact(doc, () => doc.font("Times-Roman").fontSize(6.5).fillColor(MUTED).text("cut here", W - 60, H / 2 - 10, { lineBreak: false }));
@@ -245,7 +245,7 @@ export async function scripturePdf(need, size) {
     const top = Math.max(y, row * ch + (ch - 40 - blockH) / 2);
     tag(doc, root, "P", () => doc.font("Times-Roman").fontSize(fs).fillColor(INK).text(p.text, x, top, { width, lineGap: 2 }));
     tag(doc, root, "P", () => doc.font("Times-Bold").fontSize(10).fillColor(MUSTARD).text(`${p.ref} (BSB)`, x, doc.y + 8, { width }));
-    tag(doc, root, "P", () => doc.font("Times-Roman").fontSize(7).fillColor(MUTED).text(`LiveWell by James Bell · ${SITE}/help/${need.slug}`, x, row * ch + ch - pad - 6, { width, lineBreak: false }));
+    tag(doc, root, "P", () => doc.font("Times-Roman").fontSize(7).fillColor(MUTED).text(`LiveWell · ${SITE}/help/${need.slug}`, x, row * ch + ch - pad - 6, { width, lineBreak: false }));
     if (i % 4 === 3 || i === need.scripture.passages.length - 1) {
       rule(doc, 18, W - 18, ch, MUTED, 0.5, { len: 4, space: 4 });
       artifact(doc, () => { doc.save().lineWidth(0.5).strokeColor(MUTED).dash(4, { space: 4 }).moveTo(cw, 18).lineTo(cw, H - 18).stroke().undash().restore(); });
@@ -1068,7 +1068,7 @@ export async function memoryCardsPdf(cards, size) {
     tag(doc, root, "H2", () => doc.font("Times-Italic").fontSize(9).fillColor(MUTED).text(c.title, x, row * ch + pad + 4, { width: w }));
     tag(doc, root, "P", () => doc.font("Times-Roman").fontSize(fs).fillColor(INK).text(c.text, x, top, { width: w, lineGap: 2 }));
     tag(doc, root, "P", () => doc.font("Times-Bold").fontSize(10).fillColor(MUSTARD).text(`${c.ref} (BSB)`, x, doc.y + 8, { width: w }));
-    tag(doc, root, "P", () => doc.font("Times-Roman").fontSize(7).fillColor(MUTED).text(`LiveWell by James Bell · ${SITE}/help/${c.slug}`, x, row * ch + ch - pad - 6, { width: w, lineBreak: false }));
+    tag(doc, root, "P", () => doc.font("Times-Roman").fontSize(7).fillColor(MUTED).text(`LiveWell · ${SITE}/help/${c.slug}`, x, row * ch + ch - pad - 6, { width: w, lineBreak: false }));
     if (i % 4 === 3 || i === cards.length - 1) {
       rule(doc, 18, W - 18, ch, MUTED, 0.5, { len: 4, space: 4 });
       artifact(doc, () => { doc.save().lineWidth(0.5).strokeColor(MUTED).dash(4, { space: 4 }).moveTo(cw, 18).lineTo(cw, H - 18).stroke().undash().restore(); });
@@ -1086,7 +1086,7 @@ export async function memoryCardsPdf(cards, size) {
  * a QR code that opens the card's own page, /family/devotions/<id>. The ids
  * are frozen (scripts/validate-family.mjs), so a printed code keeps working.
  */
-export const cardUrl = (id) => `https://www.${SITE}/family/devotions/${id}`;
+export const cardUrl = (id) => `https://${SITE}/family/devotions/${id}`;
 /** The code's printed size, in points (about 21 mm, above the usual 2 cm floor); never scaled, so a phone can read it. */
 const QR_SIZE = 60;
 
@@ -1183,7 +1183,7 @@ export async function familyCardsPdf(devotions, size) {
     while (scale > 0.7 && draw(d, 0, scale, true) > room) scale -= 0.02;
     if (draw(d, 0, scale, true) > room) throw new Error(`family table card "${d.id}" does not fit on half a page at ${size}; shorten it`);
     draw(d, row * ch + pad - 6, scale, false);
-    tag(doc, root, "P", () => doc.font("Times-Roman").fontSize(7).fillColor(MUTED).text(`LiveWell by James Bell · ${SITE}/family/devotions/${d.id}`, pad, row * ch + ch - 26, { width: w, lineBreak: false }));
+    tag(doc, root, "P", () => doc.font("Times-Roman").fontSize(7).fillColor(MUTED).text(`LiveWell · ${SITE}/family/devotions/${d.id}`, pad, row * ch + ch - 26, { width: w, lineBreak: false }));
     if (row === 0) rule(doc, 18, W - 18, ch, MUTED, 0.5, { len: 4, space: 4 });
   });
   root.end();

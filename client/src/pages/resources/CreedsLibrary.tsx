@@ -66,7 +66,7 @@ export default function CreedsLibrary() {
       <SEOMeta
         title="The Creeds and Confessions, With Plain Notes"
         description="The Apostles' and Nicene Creeds, Chalcedon, the Reformation confessions, and the early classics: full public-domain texts with plain-language notes."
-        url="https://www.livewellbyjamesbell.co/resources/creeds"
+        url="https://readlivewell.com/resources/creeds"
       />
       {items === null && !failed && <span hidden data-lw-loading />}
 

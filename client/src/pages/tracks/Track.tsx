@@ -39,7 +39,7 @@ export default function Track() {
 
   return (
     <Layout>
-      {track && <SEOMeta title={`${track.title}: A Track in ${total} Sessions`} description={track.subtitle} url={`https://www.livewellbyjamesbell.co${trackHref(slug)}`} />}
+      {track && <SEOMeta title={`${track.title}: A Track in ${total} Sessions`} description={track.subtitle} url={`https://readlivewell.com${trackHref(slug)}`} />}
       <div className="tk-page">
         {track === undefined && <div className="tk-wait" data-lw-loading aria-busy="true" />}
         {track === null && (

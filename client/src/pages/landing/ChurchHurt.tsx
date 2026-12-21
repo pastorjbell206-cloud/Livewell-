@@ -70,15 +70,15 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Church Hurt: Resources for Survivors of Spiritual Abuse and Religious Trauma",
   description: "Honest writing for anyone the church has hurt — spiritual abuse, religious trauma, purity culture, and the long road back.",
-  url: "https://www.livewellbyjamesbell.co/church-hurt",
+  url: "https://readlivewell.com/church-hurt",
   author: {
     "@type": "Person",
     name: "James Bell",
-    url: "https://www.livewellbyjamesbell.co/about",
+    url: "https://readlivewell.com/about",
   },
   publisher: {
     "@type": "Organization",
-    name: "LiveWell by James Bell",
+    name: "LiveWell",
   },
 };
 

@@ -123,7 +123,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "content/books-src");
 const ORIGINALS = path.join(ROOT, "content/held-downloads/originals");
 const FONTS = path.join(ROOT, "client/public/fonts");
-const SITE = "livewellbyjamesbell.co";
+const SITE = "readlivewell.com";
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);

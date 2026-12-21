@@ -21,7 +21,7 @@ import { loadEssayShelf } from "./lib/shelf.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const SITE = "https://www.livewellbyjamesbell.co";
+const SITE = "https://readlivewell.com";
 const OUT = path.join(ROOT, "client/public/llms-full.txt");
 
 function readJson(rel) {
@@ -110,9 +110,9 @@ function pickDesc(item, keys) {
   return item.blurb || item.subtitle || item.summary || "";
 }
 
-let out = `# LiveWell by James Bell: Full Content Index
+let out = `# LiveWell: Full Content Index
 
-> The complete, machine-readable index of LiveWell by James Bell
+> The complete, machine-readable index of LiveWell
 > (${SITE}). The short summary lives at ${SITE}/llms.txt; this file lists every
 > essay, book, guide, and reference entry with its URL and a one-line summary,
 > so answer engines can find and cite the right piece. LiveWell connects the
