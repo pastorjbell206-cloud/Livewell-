@@ -1,0 +1,314 @@
+[
+ {
+  "id": "b01",
+  "date": "2026-12-10",
+  "question": "Did Constantine decide what's in the Bible?",
+  "href": "/questions/authors/did-constantine-decide-the-bible"
+ },
+ {
+  "id": "b02",
+  "date": "2026-12-11",
+  "question": "Did Jesus really exist?",
+  "href": "/questions/jesus/did-jesus-exist"
+ },
+ {
+  "id": "b03",
+  "date": "2026-12-12",
+  "question": "Was Jesus' tomb really empty?",
+  "href": "/questions/jesus/the-empty-tomb"
+ },
+ {
+  "id": "b04",
+  "date": "2026-12-13",
+  "question": "What does the Bible actually say about homosexuality?",
+  "href": "/questions/morality/what-the-bible-says-about-homosexuality"
+ },
+ {
+  "id": "b05",
+  "date": "2026-12-14",
+  "question": "Did the apostles really die for their faith?",
+  "href": "/questions/jesus/did-the-disciples-die-for-their-belief"
+ },
+ {
+  "id": "b06",
+  "date": "2026-12-15",
+  "question": "Does slavery discredit Christianity?",
+  "href": "/questions/morality/slavery-and-conquest"
+ },
+ {
+  "id": "b07",
+  "date": "2026-12-16",
+  "question": "Has the Bible been changed over time?",
+  "href": "/questions/text/copies-of-copies"
+ },
+ {
+  "id": "b08",
+  "date": "2026-12-17",
+  "question": "Were the Crusades Christianity's worst moment?",
+  "href": "/questions/morality/the-crusades"
+ },
+ {
+  "id": "b09",
+  "date": "2026-12-18",
+  "question": "Did Paul invent Christianity?",
+  "href": "/questions/authors/did-paul-invent-christianity"
+ },
+ {
+  "id": "b10",
+  "date": "2026-12-19",
+  "question": "What did the first Christians believe about abortion?",
+  "href": "/questions/morality/the-first-christians-on-abortion-and-exposure"
+ },
+ {
+  "id": "b11",
+  "date": "2026-12-20",
+  "question": "Did the church turn Jesus into God over time?",
+  "href": "/questions/jesus/how-did-jesus-become-god"
+ },
+ {
+  "id": "b12",
+  "date": "2026-12-21",
+  "question": "Has religion always been at war with science?",
+  "href": "/questions/science/galileo-and-the-war"
+ },
+ {
+  "id": "b13",
+  "date": "2026-12-22",
+  "question": "Is the virgin birth a pagan myth?",
+  "href": "/questions/jesus/the-virgin-birth"
+ },
+ {
+  "id": "b14",
+  "date": "2026-12-23",
+  "question": "Did Luke get the date of Jesus' birth wrong?",
+  "href": "/questions/contradictions/the-census-of-quirinius"
+ },
+ {
+  "id": "b15",
+  "date": "2026-12-24",
+  "question": "Did Jesus ever claim to be God?",
+  "href": "/questions/jesus/did-jesus-claim-to-be-god"
+ },
+ {
+  "id": "b16",
+  "date": "2026-12-26",
+  "question": "Is it arrogant to say Jesus is the only way?",
+  "href": "/questions/religions/is-it-arrogant-to-say-jesus-is-the-only-way"
+ },
+ {
+  "id": "b17",
+  "date": "2026-12-27",
+  "question": "Is Christianity bad for women?",
+  "href": "/questions/morality/is-christianity-bad-for-women"
+ },
+ {
+  "id": "b18",
+  "date": "2026-12-28",
+  "question": "Did God command genocide in the Old Testament?",
+  "href": "/questions/old-testament/the-command-to-destroy-the-canaanites"
+ },
+ {
+  "id": "b19",
+  "date": "2026-12-29",
+  "question": "How could a loving God send anyone to hell?",
+  "href": "/questions/evil/hell-and-the-justice-of-god"
+ },
+ {
+  "id": "b20",
+  "date": "2026-12-30",
+  "question": "Does religion poison everything?",
+  "href": "/questions/morality/does-religion-poison-everything"
+ },
+ {
+  "id": "b21",
+  "date": "2026-12-31",
+  "question": "If God is good, why is there evil?",
+  "href": "/questions/evil/the-logical-problem-of-evil"
+ },
+ {
+  "id": "b22",
+  "date": "2027-01-01",
+  "question": "Are the Gospels anonymous?",
+  "href": "/questions/authors/the-gospels-are-anonymous"
+ },
+ {
+  "id": "b23",
+  "date": "2027-01-02",
+  "question": "Did the exodus happen?",
+  "href": "/questions/old-testament/did-the-exodus-happen"
+ },
+ {
+  "id": "b24",
+  "date": "2027-01-03",
+  "question": "Is Christian nationalism Christian?",
+  "href": "/questions/morality/is-christian-nationalism-christian"
+ },
+ {
+  "id": "b25",
+  "date": "2027-01-04",
+  "question": "How old is the earth, and does the Bible say?",
+  "href": "/questions/science/how-old-is-the-earth"
+ },
+ {
+  "id": "b26",
+  "date": "2027-01-05",
+  "question": "Do the four Easter accounts contradict each other?",
+  "href": "/questions/jesus/the-resurrection-accounts-disagree"
+ },
+ {
+  "id": "b27",
+  "date": "2027-01-06",
+  "question": "Are you only a Christian because of where you were born?",
+  "href": "/questions/religions/only-a-christian-because-of-where-you-were-born"
+ },
+ {
+  "id": "b28",
+  "date": "2027-01-07",
+  "question": "How can a faith that ran the Inquisition claim to be good?",
+  "href": "/questions/morality/the-inquisition"
+ },
+ {
+  "id": "b29",
+  "date": "2027-01-08",
+  "question": "If everything needs a cause, who made God?",
+  "href": "/questions/god/who-made-god"
+ },
+ {
+  "id": "b30",
+  "date": "2027-01-09",
+  "question": "Were some New Testament letters forged?",
+  "href": "/questions/authors/forgeries-in-the-new-testament"
+ },
+ {
+  "id": "b31",
+  "date": "2027-01-10",
+  "question": "Did God really command Abraham to kill Isaac?",
+  "href": "/questions/old-testament/abraham-and-isaac"
+ },
+ {
+  "id": "b32",
+  "date": "2027-01-11",
+  "question": "How can anyone trust a church after abuse cover-ups?",
+  "href": "/questions/morality/abuse-and-cover-up"
+ },
+ {
+  "id": "b33",
+  "date": "2027-01-12",
+  "question": "Did evolution disprove Genesis?",
+  "href": "/questions/science/evolution-and-genesis"
+ },
+ {
+  "id": "b34",
+  "date": "2027-01-13",
+  "question": "Matthew and Acts disagree on how Judas died. Is that a problem?",
+  "href": "/questions/contradictions/how-did-judas-die"
+ },
+ {
+  "id": "b35",
+  "date": "2027-01-14",
+  "question": "What happens to people who never heard of Jesus?",
+  "href": "/questions/religions/those-who-never-heard"
+ },
+ {
+  "id": "b36",
+  "date": "2027-01-15",
+  "question": "Is the Old Testament God different from the God of Jesus?",
+  "href": "/questions/old-testament/the-god-of-the-old-testament"
+ },
+ {
+  "id": "b37",
+  "date": "2027-01-16",
+  "question": "Can historians say the resurrection happened?",
+  "href": "/questions/jesus/can-historians-affirm-a-miracle"
+ },
+ {
+  "id": "b38",
+  "date": "2027-01-17",
+  "question": "Weren't the Gospels written decades after Jesus?",
+  "href": "/questions/authors/written-decades-later"
+ },
+ {
+  "id": "b39",
+  "date": "2027-01-18",
+  "question": "Why do Christians quote Leviticus but eat shrimp?",
+  "href": "/questions/old-testament/which-old-testament-laws"
+ },
+ {
+  "id": "b40",
+  "date": "2027-01-19",
+  "question": "Has science made God unnecessary?",
+  "href": "/questions/science/has-science-made-god-unnecessary"
+ },
+ {
+  "id": "b41",
+  "date": "2027-01-20",
+  "question": "Was Easter just grief, legend or fraud?",
+  "href": "/questions/jesus/the-appearances-and-the-alternatives"
+ },
+ {
+  "id": "b42",
+  "date": "2027-01-21",
+  "question": "Is Christian morality just a product of its culture?",
+  "href": "/questions/morality/is-christian-morality-a-product-of-its-culture"
+ },
+ {
+  "id": "b43",
+  "date": "2027-01-22",
+  "question": "Was the conquest of Jericho a legend?",
+  "href": "/questions/old-testament/jericho-and-the-conquest"
+ },
+ {
+  "id": "b44",
+  "date": "2027-01-23",
+  "question": "Did modern Bibles take verses out of God's word?",
+  "href": "/questions/text/king-james-and-the-missing-verses"
+ },
+ {
+  "id": "b45",
+  "date": "2027-01-24",
+  "question": "Aren't all religions just different paths to the same God?",
+  "href": "/questions/religions/are-all-religions-the-same"
+ },
+ {
+  "id": "b46",
+  "date": "2027-01-25",
+  "question": "Did Jesus predict the end of the world within a generation?",
+  "href": "/questions/jesus/did-jesus-predict-the-end-within-a-generation"
+ },
+ {
+  "id": "b47",
+  "date": "2027-01-26",
+  "question": "Does genetics disprove Adam, the fall and the need for a Savior?",
+  "href": "/questions/science/adam-eve-and-human-origins"
+ },
+ {
+  "id": "b48",
+  "date": "2027-01-27",
+  "question": "If God is real and loving, why is he so hard to find?",
+  "href": "/questions/evil/the-hiddenness-of-god"
+ },
+ {
+  "id": "b49",
+  "date": "2027-01-28",
+  "question": "Did Genesis borrow the flood from a Babylonian myth?",
+  "href": "/questions/old-testament/the-flood-and-babylon"
+ },
+ {
+  "id": "b50",
+  "date": "2027-01-29",
+  "question": "More variants than words in the New Testament. Can you still trust it?",
+  "href": "/questions/text/more-variants-than-words"
+ },
+ {
+  "id": "b51",
+  "date": "2027-01-30",
+  "question": "Did Christianity leave the one God of Abraham?",
+  "href": "/questions/religions/judaism-islam-and-jesus"
+ },
+ {
+  "id": "b52",
+  "date": "2027-01-31",
+  "question": "Did Moses write the first five books of the Bible?",
+  "href": "/questions/old-testament/who-wrote-the-first-five-books"
+ }
+]
