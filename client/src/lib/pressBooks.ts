@@ -149,12 +149,13 @@ export function pressBookSchema(book: PressBook): Record<string, unknown> {
     inLanguage: "en-US",
     author: {
       "@type": "Person",
-      "@id": `${SITE_URL}/about#james-c-bell`,
+      "@id": `${SITE_URL}/about#james-bell`,
       name: PRESS_AUTHOR,
       url: `${SITE_URL}/about`,
     },
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: PRESS_PUBLISHER,
       url: SITE_URL,
     },

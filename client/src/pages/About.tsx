@@ -16,13 +16,13 @@
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 import Layout from "@/components/Layout";
-import { SEOMeta } from "@/components/SEOMeta";
+import { SEOMeta, getPersonSchema } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
 import { Figure } from "@/components/Figure";
 import { HubGroup, HubStyles, type HubLink } from "@/components/HubGroup";
 import WorksRow from "@/components/WorksRow";
-import { SITE_URL, ogImageUrl } from "@/lib/site";
-import { SAME_AS, liveChannels } from "@/lib/channels";
+import { ogImageUrl } from "@/lib/site";
+import { liveChannels } from "@/lib/channels";
 import { PORTRAIT_URL } from "@/lib/positioning";
 import { isPublicEssay, shelfEntry } from "@/lib/shelf";
 
@@ -81,15 +81,7 @@ export default function About() {
         description="Who James Bell is and why he writes: his story in his own words, the church he pastors, and how to reach him."
         image={ogImageUrl("About James Bell", "LiveWell")}
         type="website"
-        structuredData={{
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: "James Bell",
-          url: `${SITE_URL}/about`,
-          jobTitle: "Pastor and writer",
-          description: "James Bell is a pastor and a writer.",
-          sameAs: SAME_AS,
-        }}
+        structuredData={getPersonSchema()}
       />
       <HubStyles />
 

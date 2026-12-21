@@ -58,6 +58,9 @@ const OG_DEFAULT = ogImageUrl("LiveWell by James Bell", "Theology for everyday l
 const SEARCH_TITLES = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "client/src/lib/searchTitles.json"), "utf8"));
 const FALLBACK_DESC =
   "Study the Bible, church history, family devotions, and honest answers to hard questions, by James Bell.";
+const PERSON_ID = `${SITE_URL}/about#james-bell`;
+const ORG_ID = `${SITE_URL}/#organization`;
+const SITE_ID = `${SITE_URL}/#website`;
 
 const STATIC_PAGES = [
   {
@@ -236,9 +239,16 @@ const SHELF_BOOK_SLUGS = new Set(["a-higher-allegiance", "blind-spots", "why-bel
  * The live outside channels (client/src/lib/channels.ts, SAME_AS), read as text
  * so the static head names the same profiles as the page's own schema.
  */
-function sameAs() {
+function channelUrls(owner) {
   const src = fs.readFileSync(path.join(REPO_ROOT, "client/src/lib/channels.ts"), "utf8");
-  return Array.from(src.matchAll(/url: "(https:\/\/[^"]+)",[\s\S]*?live: (true|false)/g)).filter((m) => m[2] === "true").map((m) => m[1]);
+  const out = [];
+  for (const block of src.split(/\{\s*\n\s*id:/).slice(1)) {
+    const url = (block.match(/url: "(https:\/\/[^"]+)"/) || [])[1];
+    const live = /live: true/.test(block);
+    const own = (block.match(/owner: "(person|org)"/) || [])[1];
+    if (url && live && (!owner || own === owner)) out.push(url);
+  }
+  return out;
 }
 
 // The same Person the About page gives (pages/About.tsx): his page is /about.
@@ -246,12 +256,15 @@ function personSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": PERSON_ID,
     name: AUTHOR_NAME,
     url: `${SITE_URL}/about`,
+    image: `${SITE_URL}/images/james-bell-portrait.jpg`,
     jobTitle: "Pastor and writer",
-    description:
-      "James Bell is a pastor and a writer.",
-    sameAs: sameAs(),
+    description: "James Bell is a pastor and a writer.",
+    knowsAbout: ["Christian theology", "Church history", "Secularization", "Christian nationalism", "Biblical interpretation", "Pastoral ministry", "Covocational ministry"],
+    sameAs: channelUrls("person"),
+    mainEntityOfPage: `${SITE_URL}/about`,
   };
 }
 
@@ -259,11 +272,14 @@ function orgSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORG_ID,
     name: SITE_NAME,
+    alternateName: "LiveWell",
     url: SITE_URL,
     description: "Connecting the depth of theology to the weight of everyday life.",
-    founder: { "@type": "Person", name: AUTHOR_NAME, url: `${SITE_URL}/about` },
-    sameAs: sameAs(),
+    logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-512.png`, width: 512, height: 512 },
+    founder: { "@id": PERSON_ID },
+    sameAs: channelUrls("org"),
   };
 }
 
@@ -271,14 +287,31 @@ function webSiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": SITE_ID,
     name: SITE_NAME,
     url: SITE_URL,
     description: FALLBACK_DESC,
+    publisher: { "@id": ORG_ID },
+    inLanguage: "en",
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE_URL}/search?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
+  };
+}
+
+function learningResourceSchema(name, url, about) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name,
+    url,
+    about,
+    isPartOf: { "@type": "CreativeWork", name: "The Study Bible", url: `${SITE_URL}/study/bible` },
+    learningResourceType: "Study notes",
+    inLanguage: "en",
+    publisher: { "@id": ORG_ID },
   };
 }
 
@@ -490,14 +523,17 @@ function articleSchema(post, url, image) {
     ...(bodyText ? { articleBody: bodyText, wordCount: countWords(bodyText) } : {}),
     author: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: AUTHOR_NAME,
       url: `${SITE_URL}/about`,
     },
     publisher: {
       "@type": "Organization",
+      "@id": ORG_ID,
       name: SITE_NAME,
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon.svg` },
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-512.png`, width: 512, height: 512 },
     },
+    isPartOf: { "@id": SITE_ID },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
   };
 }
@@ -508,7 +544,8 @@ function bookSchema(book, url, image) {
     "@type": "Book",
     name: book.title,
     description: book.description || book.title,
-    author: { "@type": "Person", name: book.author || AUTHOR_NAME },
+    author: { "@type": "Person", "@id": PERSON_ID, name: book.author || AUTHOR_NAME, url: `${SITE_URL}/about` },
+    publisher: { "@id": ORG_ID },
     image: image || OG_DEFAULT,
     url,
   };
@@ -2101,9 +2138,10 @@ function prerenderStudyBible(template) {
   const chName = (bk) => (bk.slug === "psalms" ? "Psalm" : bk.name);
   const titleOf = (slug, c) => index.titles?.[slug]?.[c - 1] ?? null;
   let n = 0;
-  const emit = (routePath, title, description, crumbs, body, type = "website") => {
+  const emit = (routePath, title, description, crumbs, body, type = "website", extraSchema = null) => {
     const url = `${SITE_URL}${routePath}`;
-    const head = buildHead({ title, description, url, image: ogImageUrl(title), type, schemas: [breadcrumbSchema([{ name: "Home", path: "" }, ...crumbs])] });
+    const schemas = [breadcrumbSchema([{ name: "Home", path: "" }, ...crumbs]), ...(extraSchema ? [extraSchema] : [])];
+    const head = buildHead({ title, description, url, image: ogImageUrl(title), type, schemas });
     writeRoute(template, { path: routePath }, head, `<article>\n${body}\n</article>`);
     n++;
   };
@@ -2182,7 +2220,12 @@ function prerenderStudyBible(template) {
         CHAPTER_HEAD.chapterSearchDescription(chName(b), c, note, lang),
         [root, { name: b.name, path: `/study/bible/${b.slug}` }, { name: `${chName(b)} ${c}`, path: `/study/bible/${b.slug}/${c}` }],
         body,
-        "article"
+        "article",
+        learningResourceSchema(
+          `${chName(b)} ${c}${note?.title ? `: ${note.title}` : ""}`,
+          `${SITE_URL}/study/bible/${b.slug}/${c}`,
+          `${chName(b)} ${c}`,
+        )
       );
     }
   }

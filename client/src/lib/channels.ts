@@ -19,6 +19,8 @@ export interface Channel {
   url: string;
   /** false → not rendered anywhere. Awaiting a real URL from James. */
   live: boolean;
+  /** Person profiles belong on James. Organization profiles belong on LiveWell. */
+  owner: "person" | "org";
 }
 
 export const CHANNELS: Channel[] = [
@@ -28,6 +30,7 @@ export const CHANNELS: Channel[] = [
     blurb: "New essays by email. Subscribe there, or read before you decide.",
     url: "https://substack.com/@jamesbell333289",
     live: true,
+    owner: "person",
   },
   {
     id: "facebook",
@@ -35,6 +38,7 @@ export const CHANNELS: Channel[] = [
     blurb: "Short pastoral notes, most days. The largest room James writes into.",
     url: "https://www.facebook.com/james.bell.609252",
     live: true,
+    owner: "person",
   },
   {
     id: "livewell-facebook",
@@ -43,6 +47,7 @@ export const CHANNELS: Channel[] = [
     // The Page James created on 2026-12-01; he asked for it in the footer that day.
     url: "https://www.facebook.com/livewellbyjamesbell",
     live: true,
+    owner: "org",
   },
   {
     id: "youtube",
@@ -51,6 +56,7 @@ export const CHANNELS: Channel[] = [
     // The LiveWell channel (handle set 2026-11-26), read on 2026-12-01.
     url: "https://www.youtube.com/@livewellbyjamesbell",
     live: true,
+    owner: "org",
   },
   {
     id: "ends",
@@ -60,6 +66,7 @@ export const CHANNELS: Channel[] = [
     // page only: ENDS is not taking gifts, and LiveWell sends no one to give.
     url: "https://endsinitiative.org",
     live: true,
+    owner: "person",
   },
   // The Following the Way podcast is off the site for now (James,
   // 2026-11-18): it has no address yet. Add it back here when it has one.
@@ -109,3 +116,14 @@ export function channelUrl(id: string): string | null {
 
 /** Canonical external profiles, for the Person schema's sameAs. */
 export const SAME_AS: string[] = liveChannels().map((c) => c.url);
+
+/** Profiles that identify James himself. */
+export const PERSON_SAME_AS: string[] = liveChannels().filter((c) => c.owner === "person").map((c) => c.url);
+
+/** Profiles that identify LiveWell as a publication. */
+export const ORG_SAME_AS: string[] = liveChannels().filter((c) => c.owner === "org").map((c) => c.url);
+
+/** Stable entity IDs. Do not change these once they have shipped. */
+export const PERSON_ID = "https://www.livewellbyjamesbell.co/about#james-bell";
+export const ORG_ID = "https://www.livewellbyjamesbell.co/#organization";
+export const SITE_ID = "https://www.livewellbyjamesbell.co/#website";

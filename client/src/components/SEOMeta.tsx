@@ -15,7 +15,7 @@ import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { META_DESCRIPTION } from "@/lib/positioning";
 import { SITE_URL, SITE_NAME, AUTHOR_NAME, OG_DEFAULT_IMAGE } from "@/lib/site";
-import { SAME_AS } from "@/lib/channels";
+import { ORG_ID, ORG_SAME_AS, PERSON_ID, PERSON_SAME_AS, SITE_ID } from "@/lib/channels";
 
 interface SEOMetaProps {
   title: string;
@@ -184,20 +184,48 @@ export function dropStaticCopies(doc: Document): void {
 
 // ─── Schema helpers ─────────────────────────────────────────────────────
 
+export function getPersonSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: AUTHOR_NAME,
+    url: `${SITE_URL}/about`,
+    image: `${SITE_URL}/images/james-bell-portrait.jpg`,
+    jobTitle: "Pastor and writer",
+    description: "James Bell is a pastor and a writer.",
+    knowsAbout: [
+      "Christian theology",
+      "Church history",
+      "Secularization",
+      "Christian nationalism",
+      "Biblical interpretation",
+      "Pastoral ministry",
+      "Covocational ministry",
+    ],
+    sameAs: PERSON_SAME_AS,
+    mainEntityOfPage: `${SITE_URL}/about`,
+  };
+}
+
 export function getOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORG_ID,
     name: SITE_NAME,
+    alternateName: "LiveWell",
     url: SITE_URL,
     description:
       "Connecting the depth of theology to the weight of everyday life.",
-    founder: {
-      "@type": "Person",
-      name: AUTHOR_NAME,
-      url: `${SITE_URL}/about`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/logo-512.png`,
+      width: 512,
+      height: 512,
     },
-    sameAs: SAME_AS,
+    founder: { "@id": PERSON_ID },
+    sameAs: ORG_SAME_AS,
   };
 }
 
@@ -205,14 +233,31 @@ export function getWebSiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": SITE_ID,
     name: SITE_NAME,
     url: SITE_URL,
     description: META_DESCRIPTION,
+    publisher: { "@id": ORG_ID },
+    inLanguage: "en",
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE_URL}/search?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
+  };
+}
+
+export function getLearningResourceSchema(name: string, url: string, about: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name,
+    url,
+    about,
+    isPartOf: { "@type": "CreativeWork", name: "The Study Bible", url: `${SITE_URL}/study/bible` },
+    learningResourceType: "Study notes",
+    inLanguage: "en",
+    publisher: { "@id": ORG_ID },
   };
 }
 
@@ -245,17 +290,22 @@ export function getArticleSchema(
     ...(wordCount ? { wordCount } : {}),
     author: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: authorName ?? AUTHOR_NAME,
       url: `${SITE_URL}/about`,
     },
     publisher: {
       "@type": "Organization",
+      "@id": ORG_ID,
       name: SITE_NAME,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/favicon.svg`,
+        url: `${SITE_URL}/logo-512.png`,
+        width: 512,
+        height: 512,
       },
     },
+    isPartOf: { "@id": SITE_ID },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": url ?? SITE_URL,
@@ -275,7 +325,8 @@ export function getBookSchema(
     "@type": "Book",
     name: title,
     description,
-    author: { "@type": "Person", name: author },
+    author: { "@type": "Person", "@id": PERSON_ID, name: author, url: `${SITE_URL}/about` },
+    publisher: { "@id": ORG_ID },
     image,
     url,
   };
