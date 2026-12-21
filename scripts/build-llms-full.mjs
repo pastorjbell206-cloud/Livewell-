@@ -121,7 +121,7 @@ let out = `# LiveWell by James Bell: Full Content Index
 
 ## About the author
 
-James Bell is a pastor and a writer. He writes on LiveWell for skeptics, Christians, pastors, and people seeking to live well. His books are Blind Spots (${SITE}/books/blind-spots), A Higher Allegiance (${SITE}/books/a-higher-allegiance), and Why Believe? (${SITE}/books/why-believe). He also writes on Substack (https://substack.com/@jamesbell333289) and publishes films on YouTube (https://www.youtube.com/@livewellbyjamesbell). His own page is ${SITE}/about.
+James Bell is a pastor and a writer. He writes on LiveWell for skeptics, Christians, pastors, and people seeking to live well. His books are Blind Spots (${SITE}/books/blind-spots), A Higher Allegiance (${SITE}/books/a-higher-allegiance), and Why Believe? (${SITE}/books/why-believe). He also writes on Substack (https://substack.com/@jamesbell333289) and publishes films on YouTube (https://www.youtube.com/@livewellbyjamesbell). His own page is ${SITE}/about
 
 ## How to cite
 
