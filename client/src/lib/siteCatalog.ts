@@ -317,6 +317,8 @@ export const DOORS: Door[] = [
           { id: "book.when-god-bless-america", name: "A Higher Allegiance", line: "A book by James C. Bell.", href: "/books/a-higher-allegiance", icon: "Library" },
           { id: "book.blind-spots", name: "Blind Spots", line: "A book by James C. Bell.", href: "/books/blind-spots", icon: "Library" },
           { id: "book.believe", name: "Why Believe?", line: "A book by James C. Bell.", href: "/books/why-believe", icon: "Library" },
+          { id: "book.reviews", name: "Books James has reviewed", line: "A fair hearing of a book, then a verdict.", href: "/books/reviews", icon: "Library" },
+          { id: "review.wolfe-christian-nationalism", name: "The Case for Christian Nationalism", line: "Stephen Wolfe, Canon Press, 2022. A critical review.", href: "/books/reviews/the-case-for-christian-nationalism", icon: "Library" },
         ],
       },
       { id: "about.speaking", name: "Speaking", line: "Ask James to speak or preach.", href: "/speaking", icon: "Mic" },

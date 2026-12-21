@@ -1,0 +1,35 @@
+{
+  "$comment": "Critical reviews of books James Bell has read. The review text is the approved copy and is never rewritten by a page. Adding a book is one object in reviews.",
+  "shelf": {
+    "href": "/books/reviews",
+    "title": "Books James has reviewed",
+    "line": "A fair hearing of a book, then a verdict.",
+    "seoTitle": "Books James Bell Has Reviewed",
+    "seoDescription": "Critical reviews by James C. Bell. Each book is stated at its strongest, then weighed."
+  },
+  "esvNotice": "Scripture quotations are from the ESV Bible (The Holy Bible, English Standard Version), copyright 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. ESV Text Edition: 2025. The ESV text may not be quoted in any publication made available to the public by a Creative Commons license.",
+  "reviews": [
+    {
+      "slug": "the-case-for-christian-nationalism",
+      "title": "The Case for Christian Nationalism",
+      "author": "Stephen Wolfe",
+      "publisher": "Canon Press",
+      "year": 2022,
+      "isbn": "9781957905334",
+      "kicker": "A critical review",
+      "href": "/books/reviews/the-case-for-christian-nationalism",
+      "seoTitle": "The Case for Christian Nationalism, reviewed",
+      "seoDescription": "Stephen Wolfe's The Case for Christian Nationalism deserves a fair hearing.",
+      "paragraphs": [
+        "Stephen Wolfe's The Case for Christian Nationalism deserves a fair hearing.",
+        "Here is the strongest version of his case. For Wolfe, nations are natural. Belonging to a people did not begin with sin, so nations, he argues, are good, though he grants this can be abused, and a nation may rightly seek its good together. A Christian nation's laws can aim at its good in Christ, so government should care about God's whole law, duties to God included. He also describes a Christian prince who leads his people toward that good. Keeping faith private forgets that Jesus is Lord of all of life. Loving your people and place is not itself a sin. And no society is neutral. Wolfe is right to press those points.",
+        "But that is only part of the story.",
+        "My first concern is the prince. Wolfe calls him \"a sort of national god,\" though he adds that the prince is not divine, not an object of worship, and not a means of saving grace. He also calls him \"the closest image of God on earth,\" who \"brings God near to the people\" (pp. 287-88, as quoted in Shenvi's review). He says elsewhere that \"civil leaders exercise civil power only\" (p. 300, as quoted in Brad Green's review). Still, this language gives a civil office a spiritual weight Scripture gives to Christ and his church. A ruler is God's servant for your good (Romans 13:4), but God draws near through his Son, Word and Spirit, not a throne.",
+        "My second concern is the sword. Wolfe argues that a Christian magistrate may punish false teachers, heretics, blasphemers and idolaters for outward expressions of error. He agrees the state cannot force belief. His claim is narrower: outward teaching and worship he judges harmful may be restrained by civil power. Here Baptists part ways with him. The Baptist Faith and Message 2000 says the state has \"no right to impose penalties for religious opinions of any kind.\" It calls a free church in a free state the Christian ideal, which implies \"the right to form and propagate opinions in the sphere of religion without interference by the civil power.\" That right covers what people say and teach, not only private belief. When the state guards true religion by force, the church may lean on the sword instead of the Word.",
+        "My third concern is the Fall. Wolfe says fallen man keeps his original instincts and that preferring one's own nation and countrymen \"is natural and, therefore, good\" (pp. 150-51, as quoted in Shenvi's review). He grants that these instincts are often abused. But the heart is deceitful above all things (Jeremiah 17:9), and what is natural is not therefore safe. Love of people and place is a gift, easily bent into pride and contempt for the stranger.",
+        "My fourth concern is the church. God gathers one people \"from every nation, from all tribes and peoples and languages\" (Revelation 7:9). Our deepest belonging is not to any earthly nation.",
+        "Christians need not withdraw from public life. Vote, serve, speak, and pray for your leaders, as witnesses to a kingdom no prince can build. Read Wolfe. Then read the Gospels and see how Jesus handled power. He did not take the throne the crowds offered. He took up a cross."
+      ]
+    }
+  ]
+}
