@@ -139,7 +139,7 @@ export default function MeetingBuilder() {
 
   return (
     <Layout>
-      <SEOMeta title="The Meeting Builder — Agendas That End in Decisions" description="Build a church meeting agenda that ends in decisions, not fog. Templates for elder, staff, deacon, and vision meetings. Saves to your browser." url="https://www.livewellbyjamesbell.co/leadership/meeting" />
+      <SEOMeta title="The Meeting Builder — Agendas That End in Decisions" description="Build a church meeting agenda that ends in decisions, not fog. Templates for elder, staff, deacon, and vision meetings. Saves to your browser." url="https://readlivewell.com/leadership/meeting" />
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

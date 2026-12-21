@@ -515,7 +515,7 @@ export default function ChurchHealth() {
           name: "Church Health Check",
           description:
             "An 18-question diagnostic for pastors to assess church health across six dimensions of congregational vitality.",
-          url: "https://www.livewellbyjamesbell.co/tools/church-health",
+          url: "https://readlivewell.com/tools/church-health",
           applicationCategory: "LifestyleApplication",
           offers: { "@type": "Offer", price: "0" },
         }}

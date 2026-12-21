@@ -7,26 +7,26 @@ describe("IndexNow", () => {
   it("keeps the public key file equal to the key the ping sends", () => {
     const file = fs.readFileSync(path.resolve(__dirname, `../../../client/public/${KEY}.txt`), "utf8").trim();
     expect(file).toBe(KEY);
-    expect(KEY_LOCATION).toBe(`https://www.livewellbyjamesbell.co/${KEY}.txt`);
+    expect(KEY_LOCATION).toBe(`https://readlivewell.com/${KEY}.txt`);
   });
 
   it("submits a new or redated URL, and the first run stays on the core pages", () => {
     const xml = `<?xml version="1.0"?>
 <urlset>
-  <url><loc>https://www.livewellbyjamesbell.co/</loc><lastmod>2026-01-01</lastmod></url>
-  <url><loc>https://www.livewellbyjamesbell.co/writing/one</loc><lastmod>2026-02-01</lastmod></url>
-  <url><loc>https://www.livewellbyjamesbell.co/wisdom/money</loc></url>
+  <url><loc>https://readlivewell.com/</loc><lastmod>2026-01-01</lastmod></url>
+  <url><loc>https://readlivewell.com/writing/one</loc><lastmod>2026-02-01</lastmod></url>
+  <url><loc>https://readlivewell.com/wisdom/money</loc></url>
 </urlset>`;
     const next = parseSitemap(xml);
-    const prev = new Map([["https://www.livewellbyjamesbell.co/", "2026-01-01"]]);
+    const prev = new Map([["https://readlivewell.com/", "2026-01-01"]]);
     expect(changedLocs(prev, next)).toEqual([
-      "https://www.livewellbyjamesbell.co/writing/one",
-      "https://www.livewellbyjamesbell.co/wisdom/money",
+      "https://readlivewell.com/writing/one",
+      "https://readlivewell.com/wisdom/money",
     ]);
     const first = coreUrls([...next.keys()]);
     expect(first).toEqual([
-      "https://www.livewellbyjamesbell.co/",
-      "https://www.livewellbyjamesbell.co/writing/one",
+      "https://readlivewell.com/",
+      "https://readlivewell.com/writing/one",
     ]);
     expect(first.some((u) => u.includes("/wisdom/"))).toBe(false);
     expect(payload(first).urlList).toHaveLength(2);

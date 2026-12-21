@@ -68,7 +68,7 @@ export default function TheologyReadingTheBible() {
       <SEOMeta
         title="How Culture Reads the Bible: Eras, Regions and Interpreters"
         description="How Alexandria and Antioch, the medieval church, the Reformers, the Enlightenment, the American slavery debate and the churches of the global South have read the same Bible, and the scholars who help us see our own lens."
-        url="https://www.livewellbyjamesbell.co/theology/reading-the-bible"
+        url="https://readlivewell.com/theology/reading-the-bible"
       />
       <InnerHead path="/theology/reading-the-bible" title="How culture reads the Bible" line="The same Bible, read in different centuries and places, and the scholars who help us see the lens we read through." plate="lens" />
 

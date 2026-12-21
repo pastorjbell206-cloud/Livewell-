@@ -55,7 +55,7 @@ export default function Framework() {
       <SEOMeta
         title="The Framework — How the Library Fits Together"
         description="The one arc through the library's five reference wings: know the truth, trace it through Scripture, renounce the idols, do justice, and live it as one life."
-        url="https://www.livewellbyjamesbell.co/framework"
+        url="https://readlivewell.com/framework"
       />
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-7) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>

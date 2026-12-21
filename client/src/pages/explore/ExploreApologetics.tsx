@@ -13,7 +13,7 @@ export default function ExploreApologetics() {
         <SEOMeta
           title="Apologetics: The Case for the Christian Faith"
           description="The case for the Christian faith weighed fairly: the resurrection, the reliability of the Bible, science and God, with the objections stated at full strength."
-          url="https://www.livewellbyjamesbell.co/explore/apologetics"
+          url="https://readlivewell.com/explore/apologetics"
         />
       }
     />

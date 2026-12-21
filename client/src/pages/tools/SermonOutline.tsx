@@ -413,7 +413,7 @@ export default function SermonOutline() {
           name: "Sermon Outline Generator",
           description:
             "Generate structured sermon outlines with theological depth. Title suggestions, three-point framework, illustrations, and application questions.",
-          url: "https://www.livewellbyjamesbell.co/tools/sermon-outline",
+          url: "https://readlivewell.com/tools/sermon-outline",
           applicationCategory: "ReligiousApp",
           offers: { "@type": "Offer", price: "0" },
         }}

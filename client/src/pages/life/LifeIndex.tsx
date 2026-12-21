@@ -70,7 +70,7 @@ export default function LifeIndex() {
       <SEOMeta
         title="Christian Living: Home, Work, Money, Body, Soul"
         description="One undivided life before God: the inner life, the body, the home, work and money, and the world. Scripture, tradition, and tested knowledge."
-        url="https://www.livewellbyjamesbell.co/life"
+        url="https://readlivewell.com/life"
       />
 
       <InnerHead path="/life" title="Everyday life" line="Following Jesus in every part of life" plate="tree" action={

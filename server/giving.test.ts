@@ -92,7 +92,7 @@ describe("the one check every gift passes", () => {
 
 describe("the Stripe request for a gift", () => {
   it("a one-time gift is a payment, in cents, in US dollars, priced inline", () => {
-    const p = giftCheckoutParams({ frequency: "once", amountUsd: 25 }, "https://www.livewellbyjamesbell.co");
+    const p = giftCheckoutParams({ frequency: "once", amountUsd: 25 }, "https://readlivewell.com");
     expect(p.mode).toBe("payment");
     expect(p.line_items).toHaveLength(1);
     expect(p.line_items[0].quantity).toBe(1);
@@ -103,7 +103,7 @@ describe("the Stripe request for a gift", () => {
   });
 
   it("a monthly gift is a subscription that renews each month", () => {
-    const p = giftCheckoutParams({ frequency: "monthly", amountUsd: 10 }, "https://www.livewellbyjamesbell.co");
+    const p = giftCheckoutParams({ frequency: "monthly", amountUsd: 10 }, "https://readlivewell.com");
     expect(p.mode).toBe("subscription");
     expect(p.line_items[0].price_data.unit_amount).toBe(1000);
     expect(p.line_items[0].price_data).toMatchObject({ recurring: { interval: "month" } });
@@ -111,9 +111,9 @@ describe("the Stripe request for a gift", () => {
   });
 
   it("sends the giver back to this site, and says nothing about who they are", () => {
-    const p = giftCheckoutParams({ frequency: "once", amountUsd: 50 }, "https://www.livewellbyjamesbell.co");
-    expect(p.success_url).toBe("https://www.livewellbyjamesbell.co/support/thanks");
-    expect(p.cancel_url).toBe("https://www.livewellbyjamesbell.co/support?cancelled=1");
+    const p = giftCheckoutParams({ frequency: "once", amountUsd: 50 }, "https://readlivewell.com");
+    expect(p.success_url).toBe("https://readlivewell.com/support/thanks");
+    expect(p.cancel_url).toBe("https://readlivewell.com/support?cancelled=1");
     expect(p.metadata).toEqual({ kind: "gift", frequency: "once" });
     expect(JSON.stringify(p)).not.toMatch(/email|customer|name":\s*"[^"]*@/i);
   });
@@ -187,7 +187,7 @@ describe("giving in both runtimes, open", () => {
       {
         method: mutation ? "POST" : "GET",
         url: `/api/trpc/${proc}?batch=1`,
-        headers: { host: "www.livewellbyjamesbell.co", "x-forwarded-proto": "https" },
+        headers: { host: "readlivewell.com", "x-forwarded-proto": "https" },
         query: {},
         body: mutation ? { "0": { json: input } } : undefined,
       },
@@ -234,7 +234,7 @@ describe("giving in both runtimes, open", () => {
     expect(out.headers["cache-control"]).toBe("no-store");
     expect(create).toHaveBeenCalledTimes(1);
     const sent = create.mock.calls[0][0];
-    expect(sent).toEqual(giftCheckoutParams({ frequency: "once", amountUsd: 25 }, "https://www.livewellbyjamesbell.co"));
+    expect(sent).toEqual(giftCheckoutParams({ frequency: "once", amountUsd: 25 }, "https://readlivewell.com"));
     expect(JSON.stringify(sent)).not.toContain("elsewhere.example");
   });
 

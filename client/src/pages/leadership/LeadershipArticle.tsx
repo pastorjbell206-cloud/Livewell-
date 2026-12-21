@@ -54,7 +54,7 @@ export default function LeadershipArticle() {
 
   return (
     <Layout>
-      {data && <SEOMeta title={`${data.title} — Leadership Formation`} description={data.subtitle} url={`https://www.livewellbyjamesbell.co/leadership/article/${slug}`} />}
+      {data && <SEOMeta title={`${data.title} — Leadership Formation`} description={data.subtitle} url={`https://readlivewell.com/leadership/article/${slug}`} />}
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

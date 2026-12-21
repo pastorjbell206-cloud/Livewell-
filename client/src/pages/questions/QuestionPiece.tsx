@@ -32,7 +32,7 @@ import "./questions.css";
 /** The page's one-minute films, in their own chunk (components/ShortAnswers.tsx reads which, from the Shorts' own data). */
 const ShortAnswers = lazy(() => import("@/components/ShortAnswers"));
 
-const SITE = "https://www.livewellbyjamesbell.co";
+const SITE = "https://readlivewell.com";
 
 const bookName = (slug: string) => SCRIPTURE_BOOKS.find((b) => b.slug === slug)?.name ?? slug;
 

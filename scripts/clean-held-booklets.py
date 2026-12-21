@@ -12,7 +12,7 @@ FONT = os.path.join(REPO, "scripts/book-pipeline/fonts/IBMPlexSerif-Regular.ttf"
 RIGHT = 375.9  # right edge of the justified text block
 
 PUB = "LiveWell by James Bell"
-URL = "livewellbyjamesbell.co"
+URL = "readlivewell.com"
 
 # (slug, file stem): [(page, line text as printed, new line text or None to drop, justify)]
 TITLE_LINES = [("Pastors Connection Network", PUB, False), ("pastorsconnectionnetwork.com", URL, False)]

@@ -139,7 +139,7 @@ export default function FamilyDevotions() {
       <SEOMeta
         title="Family Devotions for Every Week of the Year"
         description="Seventy-two weekly family devotions, plus daily ones for Thanksgiving week, Advent, and Holy Week, each with a passage, a question, and a prayer."
-        url="https://www.livewellbyjamesbell.co/family/devotions"
+        url="https://readlivewell.com/family/devotions"
       />
 
       <PageHead

@@ -1,11 +1,11 @@
-# LiveWell by James Bell
+# LiveWell
 
 > Connecting the depth of theology to the weight of everyday life.
 >
 > Full machine-readable index of the public essays, books, and guides:
-> https://www.livewellbyjamesbell.co/llms-full.txt
+> https://readlivewell.com/llms-full.txt
 
-LiveWell by James Bell (https://www.livewellbyjamesbell.co) is the writing and
+LiveWell (https://readlivewell.com) is the writing and
 discipleship platform of James C. Bell. James C. Bell is a pastor and author
 who writes about how Christians read the Bible and live faithfully in their
 culture. The platform writes for four audiences: skeptics, Christians,
@@ -24,13 +24,13 @@ the site holds.
 
 James Bell is a pastor and a writer. He writes on LiveWell for skeptics,
 Christians, pastors, and people seeking to live well. His books are
-[Blind Spots](https://www.livewellbyjamesbell.co/books/blind-spots),
-[A Higher Allegiance](https://www.livewellbyjamesbell.co/books/a-higher-allegiance),
-and [Why Believe?](https://www.livewellbyjamesbell.co/books/why-believe).
+[Blind Spots](https://readlivewell.com/books/blind-spots),
+[A Higher Allegiance](https://readlivewell.com/books/a-higher-allegiance),
+and [Why Believe?](https://readlivewell.com/books/why-believe).
 He also writes on [Substack](https://substack.com/@jamesbell333289) and
 publishes films on [YouTube](https://www.youtube.com/@livewellbyjamesbell).
 His own page:
-https://www.livewellbyjamesbell.co/about
+https://readlivewell.com/about
 
 ## Start here
 
@@ -41,25 +41,25 @@ https://www.livewellbyjamesbell.co/about
   leader. The road for someone new is built from pages already on the site:
   the Gospel of John in the Study Bible, learning to pray, finding a church,
   the eight-week plan for a new Christian, the catechism, and a study to go
-  through with someone): https://www.livewellbyjamesbell.co/start
+  through with someone): https://readlivewell.com/start
 - Everything on LiveWell (every door, room and tool on one page, with a box
-  to find one): https://www.livewellbyjamesbell.co/explore
+  to find one): https://readlivewell.com/explore
 
 ## Study
 
 - Study the Bible (the hub for everything below):
-  https://www.livewellbyjamesbell.co/study
+  https://readlivewell.com/study
 - The Study Bible (an introduction to all 66 books, notes on all 1,189
   chapters, the story of the Bible in eleven acts, doctrine studies, and
   guides to reading each kind of writing; verse-by-verse notes are written for
   Genesis and the four Gospels so far):
-  https://www.livewellbyjamesbell.co/study/bible
+  https://readlivewell.com/study/bible
 - Search the Bible (type a word or a phrase and see every verse that holds
   it, in the Berean Standard Bible):
-  https://www.livewellbyjamesbell.co/study/bible/search
+  https://readlivewell.com/study/bible/search
 - How to study the Bible (seven steps that work on any chapter, and a guided
   study that walks a reader through them on one chapter, one screen at a
-  time): https://www.livewellbyjamesbell.co/study/how-to-study
+  time): https://readlivewell.com/study/how-to-study
 - The LiveWell Academy (a free curriculum laid out as one road in five
   levels, from first opening the Bible to explaining it to others: Start
   (Exploring Christianity, New to Faith); Read the whole Bible (the Bible's
@@ -70,19 +70,19 @@ https://www.livewellbyjamesbell.co/about
   beside the road. Each program is a few tracks in order, progress is kept on
   the reader's device, and a reader who finishes a track, a program or the
   whole road can print a certificate, which is unaccredited):
-  https://www.livewellbyjamesbell.co/academy
+  https://readlivewell.com/academy
 - Tracks (the Academy's unit of learning: a few short sessions in order;
   every session opens a page or tool on the site and ends with one question,
   one thing to do and one verse to keep, with a guide for a group; every
   track has a leader's guide at /tracks/<slug>/leader, and prints whole at
   /tracks/<slug>/print):
-  https://www.livewellbyjamesbell.co/tracks
+  https://readlivewell.com/tracks
 - Bible Explorer (the whole Bible as one story on one illustrated map, for
   ages 7 to 16, written at two reading levels, with a drawn scene, verses and
   an activity at each finished stop, six themes traced through the stops (God
   with his people, the king, the Holy Spirit, the promise, the lamb, and a
   blessing for every nation), and short cards on what Christians believe):
-  https://www.livewellbyjamesbell.co/study/explorer
+  https://readlivewell.com/study/explorer
 - Watch and learn, in the Bible Explorer (short moving pictures drawn in the
   browser, with every word as text under the picture at two reading levels:
   the whole Bible in two minutes, the Holy Spirit through the Bible, God with
@@ -102,141 +102,141 @@ https://www.livewellbyjamesbell.co/about
   take one whole book of the Bible (what it is, how it is laid out, what to
   watch for, where to start), and three short ones made to share: the Bible
   in a minute, the gospel in a minute, and Does God exist?):
-  https://www.livewellbyjamesbell.co/study/explorer/watch/bible-two-minutes
-  https://www.livewellbyjamesbell.co/study/explorer/watch/holy-spirit
-  https://www.livewellbyjamesbell.co/study/explorer/watch/god-with-his-people
-  https://www.livewellbyjamesbell.co/study/explorer/watch/who-god-is
-  https://www.livewellbyjamesbell.co/study/explorer/watch/why-jesus-died
-  https://www.livewellbyjamesbell.co/study/explorer/watch/how-salvation-works
-  https://www.livewellbyjamesbell.co/study/explorer/watch/bible-in-a-minute
-  https://www.livewellbyjamesbell.co/study/explorer/watch/gospel-in-a-minute
-  https://www.livewellbyjamesbell.co/study/explorer/watch/who-made-god
-  https://www.livewellbyjamesbell.co/study/explorer/watch/does-god-exist
-  https://www.livewellbyjamesbell.co/study/explorer/watch/sixty-six-books
-  https://www.livewellbyjamesbell.co/study/explorer/watch/the-church
-  https://www.livewellbyjamesbell.co/study/explorer/watch/did-jesus-come-back-to-life
-  https://www.livewellbyjamesbell.co/study/explorer/watch/why-bad-things-happen
-  https://www.livewellbyjamesbell.co/study/explorer/watch/is-the-bible-true
-  https://www.livewellbyjamesbell.co/study/explorer/watch/spirit-in-a-believer
-  https://www.livewellbyjamesbell.co/study/explorer/watch/image-of-god
-  https://www.livewellbyjamesbell.co/study/explorer/watch/what-sin-is
-  https://www.livewellbyjamesbell.co/study/explorer/watch/who-jesus-is
-  https://www.livewellbyjamesbell.co/study/explorer/watch/prayer
-  https://www.livewellbyjamesbell.co/study/explorer/watch/baptism-and-supper
-  https://www.livewellbyjamesbell.co/study/explorer/watch/life-to-come
-  https://www.livewellbyjamesbell.co/study/explorer/watch/so-many-churches
-  https://www.livewellbyjamesbell.co/study/explorer/watch/the-resurrection
-  https://www.livewellbyjamesbell.co/study/explorer/watch/the-bible
-  https://www.livewellbyjamesbell.co/study/explorer/watch/the-king
-  https://www.livewellbyjamesbell.co/study/explorer/watch/love-when-i-do-wrong
-  https://www.livewellbyjamesbell.co/study/explorer/watch/covenant
-  https://www.livewellbyjamesbell.co/study/explorer/watch/the-lamb
-  https://www.livewellbyjamesbell.co/study/explorer/watch/exile-and-home
-  https://www.livewellbyjamesbell.co/study/explorer/watch/kingdom-of-god
-  https://www.livewellbyjamesbell.co/study/explorer/watch/why-cant-i-see-god
-  https://www.livewellbyjamesbell.co/study/explorer/watch/when-we-die
-  https://www.livewellbyjamesbell.co/study/explorer/watch/god-silent
-  https://www.livewellbyjamesbell.co/study/explorer/watch/science-and-the-bible
-  https://www.livewellbyjamesbell.co/study/explorer/watch/never-heard
-  https://www.livewellbyjamesbell.co/study/explorer/watch/temple-destroyed
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-genesis
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-psalms
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-john
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-romans
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-exodus
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-proverbs
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-isaiah
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-matthew
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-mark
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-luke
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-acts
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-revelation
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-ruth
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-jonah
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-daniel
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-1-corinthians
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-ephesians
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-philippians
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-hebrews
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-james
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-joshua
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-judges
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-1-samuel
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-jeremiah
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-galatians
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-colossians
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-1-peter
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-1-john
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-leviticus
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-numbers
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-deuteronomy
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-2-samuel
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-nehemiah
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-amos
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-2-corinthians
-  https://www.livewellbyjamesbell.co/study/explorer/watch/book-1-thessalonians
-  https://www.livewellbyjamesbell.co/study/explorer/watch/why-blood
-  https://www.livewellbyjamesbell.co/study/explorer/watch/grace
-  https://www.livewellbyjamesbell.co/study/explorer/watch/faith
-  https://www.livewellbyjamesbell.co/study/explorer/watch/the-exodus
-  https://www.livewellbyjamesbell.co/study/explorer/watch/david-and-goliath
-  https://www.livewellbyjamesbell.co/study/explorer/watch/john-3-16
-  https://www.livewellbyjamesbell.co/study/explorer/watch/psalm-23
-  https://www.livewellbyjamesbell.co/study/explorer/watch/romans-8-28
-  https://www.livewellbyjamesbell.co/study/explorer/watch/all-nations
-  https://www.livewellbyjamesbell.co/study/explorer/watch/light-and-darkness
+  https://readlivewell.com/study/explorer/watch/bible-two-minutes
+  https://readlivewell.com/study/explorer/watch/holy-spirit
+  https://readlivewell.com/study/explorer/watch/god-with-his-people
+  https://readlivewell.com/study/explorer/watch/who-god-is
+  https://readlivewell.com/study/explorer/watch/why-jesus-died
+  https://readlivewell.com/study/explorer/watch/how-salvation-works
+  https://readlivewell.com/study/explorer/watch/bible-in-a-minute
+  https://readlivewell.com/study/explorer/watch/gospel-in-a-minute
+  https://readlivewell.com/study/explorer/watch/who-made-god
+  https://readlivewell.com/study/explorer/watch/does-god-exist
+  https://readlivewell.com/study/explorer/watch/sixty-six-books
+  https://readlivewell.com/study/explorer/watch/the-church
+  https://readlivewell.com/study/explorer/watch/did-jesus-come-back-to-life
+  https://readlivewell.com/study/explorer/watch/why-bad-things-happen
+  https://readlivewell.com/study/explorer/watch/is-the-bible-true
+  https://readlivewell.com/study/explorer/watch/spirit-in-a-believer
+  https://readlivewell.com/study/explorer/watch/image-of-god
+  https://readlivewell.com/study/explorer/watch/what-sin-is
+  https://readlivewell.com/study/explorer/watch/who-jesus-is
+  https://readlivewell.com/study/explorer/watch/prayer
+  https://readlivewell.com/study/explorer/watch/baptism-and-supper
+  https://readlivewell.com/study/explorer/watch/life-to-come
+  https://readlivewell.com/study/explorer/watch/so-many-churches
+  https://readlivewell.com/study/explorer/watch/the-resurrection
+  https://readlivewell.com/study/explorer/watch/the-bible
+  https://readlivewell.com/study/explorer/watch/the-king
+  https://readlivewell.com/study/explorer/watch/love-when-i-do-wrong
+  https://readlivewell.com/study/explorer/watch/covenant
+  https://readlivewell.com/study/explorer/watch/the-lamb
+  https://readlivewell.com/study/explorer/watch/exile-and-home
+  https://readlivewell.com/study/explorer/watch/kingdom-of-god
+  https://readlivewell.com/study/explorer/watch/why-cant-i-see-god
+  https://readlivewell.com/study/explorer/watch/when-we-die
+  https://readlivewell.com/study/explorer/watch/god-silent
+  https://readlivewell.com/study/explorer/watch/science-and-the-bible
+  https://readlivewell.com/study/explorer/watch/never-heard
+  https://readlivewell.com/study/explorer/watch/temple-destroyed
+  https://readlivewell.com/study/explorer/watch/book-genesis
+  https://readlivewell.com/study/explorer/watch/book-psalms
+  https://readlivewell.com/study/explorer/watch/book-john
+  https://readlivewell.com/study/explorer/watch/book-romans
+  https://readlivewell.com/study/explorer/watch/book-exodus
+  https://readlivewell.com/study/explorer/watch/book-proverbs
+  https://readlivewell.com/study/explorer/watch/book-isaiah
+  https://readlivewell.com/study/explorer/watch/book-matthew
+  https://readlivewell.com/study/explorer/watch/book-mark
+  https://readlivewell.com/study/explorer/watch/book-luke
+  https://readlivewell.com/study/explorer/watch/book-acts
+  https://readlivewell.com/study/explorer/watch/book-revelation
+  https://readlivewell.com/study/explorer/watch/book-ruth
+  https://readlivewell.com/study/explorer/watch/book-jonah
+  https://readlivewell.com/study/explorer/watch/book-daniel
+  https://readlivewell.com/study/explorer/watch/book-1-corinthians
+  https://readlivewell.com/study/explorer/watch/book-ephesians
+  https://readlivewell.com/study/explorer/watch/book-philippians
+  https://readlivewell.com/study/explorer/watch/book-hebrews
+  https://readlivewell.com/study/explorer/watch/book-james
+  https://readlivewell.com/study/explorer/watch/book-joshua
+  https://readlivewell.com/study/explorer/watch/book-judges
+  https://readlivewell.com/study/explorer/watch/book-1-samuel
+  https://readlivewell.com/study/explorer/watch/book-jeremiah
+  https://readlivewell.com/study/explorer/watch/book-galatians
+  https://readlivewell.com/study/explorer/watch/book-colossians
+  https://readlivewell.com/study/explorer/watch/book-1-peter
+  https://readlivewell.com/study/explorer/watch/book-1-john
+  https://readlivewell.com/study/explorer/watch/book-leviticus
+  https://readlivewell.com/study/explorer/watch/book-numbers
+  https://readlivewell.com/study/explorer/watch/book-deuteronomy
+  https://readlivewell.com/study/explorer/watch/book-2-samuel
+  https://readlivewell.com/study/explorer/watch/book-nehemiah
+  https://readlivewell.com/study/explorer/watch/book-amos
+  https://readlivewell.com/study/explorer/watch/book-2-corinthians
+  https://readlivewell.com/study/explorer/watch/book-1-thessalonians
+  https://readlivewell.com/study/explorer/watch/why-blood
+  https://readlivewell.com/study/explorer/watch/grace
+  https://readlivewell.com/study/explorer/watch/faith
+  https://readlivewell.com/study/explorer/watch/the-exodus
+  https://readlivewell.com/study/explorer/watch/david-and-goliath
+  https://readlivewell.com/study/explorer/watch/john-3-16
+  https://readlivewell.com/study/explorer/watch/psalm-23
+  https://readlivewell.com/study/explorer/watch/romans-8-28
+  https://readlivewell.com/study/explorer/watch/all-nations
+  https://readlivewell.com/study/explorer/watch/light-and-darkness
 - Paul's travels, in the Bible Explorer (a map of Acts that draws Paul's three
   trips and the voyage to Rome place by place, each with what happened there
   and its chapter, and the churches named in those years with the letters
   written to them):
-  https://www.livewellbyjamesbell.co/study/explorer/pauls-travels
+  https://readlivewell.com/study/explorer/pauls-travels
 - Abraham's road, in the Bible Explorer (a map of Genesis that draws
   Abraham's road place by place, from Ur and Haran into Canaan, down to Egypt
   and back, to Hebron, Beersheba and the land of Moriah, each with what
   happened there and its chapter):
-  https://www.livewellbyjamesbell.co/study/explorer/abrahams-road
+  https://readlivewell.com/study/explorer/abrahams-road
 - Read the Bible in a year: the 2027 plan (a daily reading plan: all 1,189 chapters in
   365 days, in the order the story happened, each day linked to its chapters
   and, where one belongs, to a context guide):
-  https://www.livewellbyjamesbell.co/study/bible/guides/whole-story-2027
+  https://readlivewell.com/study/bible/guides/whole-story-2027
 - Bible reading plans (every reading plan on the site in one place: the 2027
   year plan, charts to print for the Psalms, Matthew, Mark in Lent, the New
   Testament and the whole Bible, Proverbs in 31 days, and the family plans):
-  https://www.livewellbyjamesbell.co/study/plans
+  https://readlivewell.com/study/plans
 - Church history (the councils, the figures, the heresies, and the arc from
-  Pentecost to today): https://www.livewellbyjamesbell.co/theology/history
+  Pentecost to today): https://readlivewell.com/theology/history
 - People of church history (A to Z and by age, each with years, place, and
-  why they matter): https://www.livewellbyjamesbell.co/theology/history/people
+  why they matter): https://readlivewell.com/theology/history/people
 - Creeds and confessions (full texts with plain-language notes):
-  https://www.livewellbyjamesbell.co/resources/creeds
+  https://readlivewell.com/resources/creeds
 - Reading Scripture in Context (background guides: Ancient Near East, Second
   Temple Judaism, the Greco-Roman world, honor-shame culture, and reading the
   Bible apart from American political assumptions, all cited to scholarship):
-  https://www.livewellbyjamesbell.co/resources/context
+  https://readlivewell.com/resources/context
 - Jewish life in Jesus's day (a long portrait of the world of the Gospels: the
   land and its rulers, a day and a year, the Temple, the synagogue, the groups,
   what people hoped for, and family, sickness and burial, each part with the
   Gospel passages it opens and every source named):
-  https://www.livewellbyjamesbell.co/resources/context/world/jewish-life-in-jesus-day
+  https://readlivewell.com/resources/context/world/jewish-life-in-jesus-day
 - The Old Testament's world (a long portrait of the world the Old Testament
   was written in: the land between Egypt and Babylon, the village and the
   house, kings and the Temple, the gods next door, covenant and law, scribes
   and prophets, and exile and return, each part with the passages it opens
   and every source named):
-  https://www.livewellbyjamesbell.co/resources/context/world/old-testament-world
+  https://readlivewell.com/resources/context/world/old-testament-world
 - The Roman world (a long portrait of the world of Acts and Paul's letters:
   roads, ships and cities, Caesar and Roman law, households, slaves and
   patrons, the gods and the emperor, clubs and meals, work and the crowded
   city, letters, and how the church looked to Roman writers, each part with
   the passages it opens and every source named):
-  https://www.livewellbyjamesbell.co/resources/context/world/roman-world
+  https://readlivewell.com/resources/context/world/roman-world
 - Honor and shame (a long portrait of the values the Bible's first readers
   lived by: honor as a public verdict, challenge and envy, kin and the church
   as family, gift, gratitude and faith as loyalty, the table and the guest, men
   and women in public, shame and vindication in Israel's Scriptures, and the
   cross, with the scholars' arguments over the model stated plainly, each part
   with the passages it opens and every source named):
-  https://www.livewellbyjamesbell.co/resources/context/world/honor-and-shame
+  https://readlivewell.com/resources/context/world/honor-and-shame
 - Study guides for groups (sixty-eight free small-group curricula, each a
   facilitator-ready course of five or six sessions with full teaching,
   discussion questions, anticipated objections answered, Scripture study, and
@@ -249,162 +249,162 @@ https://www.livewellbyjamesbell.co/about
   grief, suffering, mental health, anger, money, contentment, friendship,
   hospitality, manhood, womanhood, aging and legacy, caring for aging parents,
   divorce and blended families, addiction and recovery, and a guide for
-  teenagers): https://www.livewellbyjamesbell.co/studyguides
+  teenagers): https://readlivewell.com/studyguides
 
 ## Topics
 
 - Topics (the hard questions of faith in post-Christian America, in the words
   people ask them; each question opens the one page on the site that answers
-  it best): https://www.livewellbyjamesbell.co/topics
+  it best): https://readlivewell.com/topics
 - What does it mean that America is post-Christian, and how do we live in it?
-  https://www.livewellbyjamesbell.co/topics/living-after-christendom
+  https://readlivewell.com/topics/living-after-christendom
 - What is Christian nationalism, and how should a Christian think about
-  politics? https://www.livewellbyjamesbell.co/topics/faith-politics-and-the-flag
+  politics? https://readlivewell.com/topics/faith-politics-and-the-flag
 - How do we hand the faith to our kids in a secular age?
-  https://www.livewellbyjamesbell.co/topics/raising-children-in-a-secular-age
+  https://readlivewell.com/topics/raising-children-in-a-secular-age
 - The case for the faith (the hard objections argued at full strength, with the
   evidence, the argument in steps and books on both sides, in ten areas: God,
   faith and reason; the text of the New Testament; who wrote the Gospels and
   who chose the books; contradictions and hard passages; the historical Jesus
   and the resurrection; the Old Testament; science; evil, suffering and
   judgment; morality and the church's record; other religions and those who
-  never heard): https://www.livewellbyjamesbell.co/questions
+  never heard): https://readlivewell.com/questions
 - Honest answers to hard questions (short answers, with the essay or book that
-  goes further where one is on the site): https://www.livewellbyjamesbell.co/answers
+  goes further where one is on the site): https://readlivewell.com/answers
   Each answer has its own page:
-  - Did the resurrection actually happen? https://www.livewellbyjamesbell.co/answers/did-the-resurrection-actually-happen
-  - Why would anyone trust the Bible? https://www.livewellbyjamesbell.co/answers/why-would-anyone-trust-the-bible
-  - If God is good, why is there so much suffering? https://www.livewellbyjamesbell.co/answers/if-god-is-good-why-suffering
-  - What if Christianity is wrong? https://www.livewellbyjamesbell.co/answers/what-if-christianity-is-wrong
-  - Was Jesus just a good teacher? https://www.livewellbyjamesbell.co/answers/was-jesus-just-a-good-teacher
-  - Do I have to choose between faith and science? https://www.livewellbyjamesbell.co/answers/do-i-have-to-choose-between-faith-and-science
-  - Is it okay to be angry at God? https://www.livewellbyjamesbell.co/answers/is-it-okay-to-be-angry-at-god
-  - Can you be a Christian without going to church? https://www.livewellbyjamesbell.co/answers/can-you-be-a-christian-without-church
-  - What if I'm done with church but not with Jesus? https://www.livewellbyjamesbell.co/answers/done-with-church-but-not-jesus
-  - What happens after you deconstruct your faith? https://www.livewellbyjamesbell.co/answers/what-happens-after-deconstruction
-  - How can God be three and one? https://www.livewellbyjamesbell.co/answers/how-can-god-be-three-and-one
-  - Should a Christian follow a political party? https://www.livewellbyjamesbell.co/answers/should-a-christian-follow-a-political-party
-  - What does the Bible actually say about money? https://www.livewellbyjamesbell.co/answers/what-does-the-bible-say-about-money
-  - What does the Bible say about anxiety? https://www.livewellbyjamesbell.co/answers/what-does-the-bible-say-about-anxiety
-  - What do I do when my teenager says they don't believe? https://www.livewellbyjamesbell.co/answers/when-your-teenager-says-they-dont-believe
-  - Is Jesus really the only way to God? https://www.livewellbyjamesbell.co/answers/is-jesus-the-only-way
-  - Does God actually exist? https://www.livewellbyjamesbell.co/answers/does-god-actually-exist
-  - What about those who never heard of Jesus? https://www.livewellbyjamesbell.co/answers/what-about-those-who-never-heard
-  - Can you be good without God? https://www.livewellbyjamesbell.co/answers/can-you-be-good-without-god
-  - Is believing anything on faith irrational? https://www.livewellbyjamesbell.co/answers/is-faith-irrational
-  - Are miracles believable? https://www.livewellbyjamesbell.co/answers/are-miracles-believable
-  - Did God command genocide in the Old Testament? https://www.livewellbyjamesbell.co/answers/did-god-command-genocide
-  - Why didn't the Bible just ban slavery? https://www.livewellbyjamesbell.co/answers/why-didnt-the-bible-just-ban-slavery
-  - Is faith just wishful thinking? https://www.livewellbyjamesbell.co/answers/is-faith-just-wishful-thinking
-  - What did the New Atheists get right? https://www.livewellbyjamesbell.co/answers/what-did-the-new-atheists-get-right
-  - Can a life mean anything without God? https://www.livewellbyjamesbell.co/answers/can-life-mean-anything-without-god
-  - What do Christianity and Islam actually dispute? https://www.livewellbyjamesbell.co/answers/christianity-and-islam-differences
-  - Can you lose your salvation? https://www.livewellbyjamesbell.co/answers/can-you-lose-your-salvation
-  - Is my anxiety a spiritual failure? https://www.livewellbyjamesbell.co/answers/is-anxiety-a-spiritual-failure
-  - Is hell forever, or does it end? https://www.livewellbyjamesbell.co/answers/is-hell-forever-or-does-it-end
-  - Does God choose us, or do we choose him? https://www.livewellbyjamesbell.co/answers/does-god-choose-us-or-do-we-choose-him
-  - How should a Christian read Genesis 1? https://www.livewellbyjamesbell.co/answers/how-should-a-christian-read-genesis-1
-  - What does the Bible say about divorce and remarriage? https://www.livewellbyjamesbell.co/answers/what-does-the-bible-say-about-divorce-and-remarriage
-  - Why does God allow earthquakes, cancer, and animal suffering? https://www.livewellbyjamesbell.co/answers/why-does-god-allow-natural-disasters
-  - What makes us human in the age of AI? https://www.livewellbyjamesbell.co/answers/what-makes-us-human-in-the-age-of-ai
+  - Did the resurrection actually happen? https://readlivewell.com/answers/did-the-resurrection-actually-happen
+  - Why would anyone trust the Bible? https://readlivewell.com/answers/why-would-anyone-trust-the-bible
+  - If God is good, why is there so much suffering? https://readlivewell.com/answers/if-god-is-good-why-suffering
+  - What if Christianity is wrong? https://readlivewell.com/answers/what-if-christianity-is-wrong
+  - Was Jesus just a good teacher? https://readlivewell.com/answers/was-jesus-just-a-good-teacher
+  - Do I have to choose between faith and science? https://readlivewell.com/answers/do-i-have-to-choose-between-faith-and-science
+  - Is it okay to be angry at God? https://readlivewell.com/answers/is-it-okay-to-be-angry-at-god
+  - Can you be a Christian without going to church? https://readlivewell.com/answers/can-you-be-a-christian-without-church
+  - What if I'm done with church but not with Jesus? https://readlivewell.com/answers/done-with-church-but-not-jesus
+  - What happens after you deconstruct your faith? https://readlivewell.com/answers/what-happens-after-deconstruction
+  - How can God be three and one? https://readlivewell.com/answers/how-can-god-be-three-and-one
+  - Should a Christian follow a political party? https://readlivewell.com/answers/should-a-christian-follow-a-political-party
+  - What does the Bible actually say about money? https://readlivewell.com/answers/what-does-the-bible-say-about-money
+  - What does the Bible say about anxiety? https://readlivewell.com/answers/what-does-the-bible-say-about-anxiety
+  - What do I do when my teenager says they don't believe? https://readlivewell.com/answers/when-your-teenager-says-they-dont-believe
+  - Is Jesus really the only way to God? https://readlivewell.com/answers/is-jesus-the-only-way
+  - Does God actually exist? https://readlivewell.com/answers/does-god-actually-exist
+  - What about those who never heard of Jesus? https://readlivewell.com/answers/what-about-those-who-never-heard
+  - Can you be good without God? https://readlivewell.com/answers/can-you-be-good-without-god
+  - Is believing anything on faith irrational? https://readlivewell.com/answers/is-faith-irrational
+  - Are miracles believable? https://readlivewell.com/answers/are-miracles-believable
+  - Did God command genocide in the Old Testament? https://readlivewell.com/answers/did-god-command-genocide
+  - Why didn't the Bible just ban slavery? https://readlivewell.com/answers/why-didnt-the-bible-just-ban-slavery
+  - Is faith just wishful thinking? https://readlivewell.com/answers/is-faith-just-wishful-thinking
+  - What did the New Atheists get right? https://readlivewell.com/answers/what-did-the-new-atheists-get-right
+  - Can a life mean anything without God? https://readlivewell.com/answers/can-life-mean-anything-without-god
+  - What do Christianity and Islam actually dispute? https://readlivewell.com/answers/christianity-and-islam-differences
+  - Can you lose your salvation? https://readlivewell.com/answers/can-you-lose-your-salvation
+  - Is my anxiety a spiritual failure? https://readlivewell.com/answers/is-anxiety-a-spiritual-failure
+  - Is hell forever, or does it end? https://readlivewell.com/answers/is-hell-forever-or-does-it-end
+  - Does God choose us, or do we choose him? https://readlivewell.com/answers/does-god-choose-us-or-do-we-choose-him
+  - How should a Christian read Genesis 1? https://readlivewell.com/answers/how-should-a-christian-read-genesis-1
+  - What does the Bible say about divorce and remarriage? https://readlivewell.com/answers/what-does-the-bible-say-about-divorce-and-remarriage
+  - Why does God allow earthquakes, cancer, and animal suffering? https://readlivewell.com/answers/why-does-god-allow-natural-disasters
+  - What makes us human in the age of AI? https://readlivewell.com/answers/what-makes-us-human-in-the-age-of-ai
 - For skeptics (Test the Case, the first questions, the case for the faith,
   and the eight-week plan for the curious skeptic):
-  https://www.livewellbyjamesbell.co/skeptics
-- Resources (the hub): https://www.livewellbyjamesbell.co/resources
+  https://readlivewell.com/skeptics
+- Resources (the hub): https://readlivewell.com/resources
 - Downloads and PDFs (every ebook and every printable, free: James's books
   and the hard-question books as PDF and EPUB, study-guide leader guides and
   participant handouts, Find Help guides and worksheets, eight-week plan
   booklets, Bible reading plans, workbooks for couples, Scripture cards, the
-  Hard Issues booklets): https://www.livewellbyjamesbell.co/downloads
+  Hard Issues booklets): https://readlivewell.com/downloads
 - The Hard Issues series:
-  https://www.livewellbyjamesbell.co/resources/hard-issues-series
+  https://readlivewell.com/resources/hard-issues-series
 - Tools (every tool on the site, in one registry):
-  https://www.livewellbyjamesbell.co/tools
+  https://readlivewell.com/tools
 - Find Help (for a hard season, with eight-week care plans and a path to real
   help; care pages written in the words people search, for the hard places a
   pastor hears about, among them worry, grief, a marriage in trouble, doubt,
   addiction, and job loss, each with Scripture read in context, steps for this
   week, signs that call for more help, and verified help lines):
-  https://www.livewellbyjamesbell.co/help
+  https://readlivewell.com/help
 - Christian living (one undivided life: the inner life, the body and rhythms,
-  home, work and money, the world): https://www.livewellbyjamesbell.co/life
+  home, work and money, the world): https://readlivewell.com/life
 
 ## Family
 
 - For families (devotions, the catechism, reading plans):
-  https://www.livewellbyjamesbell.co/family
+  https://readlivewell.com/family
 - Tonight's family devotion (always the one for tonight's date, by the church
-  year): https://www.livewellbyjamesbell.co/family/tonight
+  year): https://readlivewell.com/family/tonight
 - Every family devotion, each on its own page (a passage, one idea to talk
   about, questions, something to do, and a prayer), for example
-  https://www.livewellbyjamesbell.co/family/devotions/identity; the full list:
-  https://www.livewellbyjamesbell.co/family/devotions
+  https://readlivewell.com/family/devotions/identity; the full list:
+  https://readlivewell.com/family/devotions
 
 ## Essays
 
 - The essay shelf (a short, curated shelf of essays, in sections from the church after Christendom to the ancient church and
-  reading the Bible in its world): https://www.livewellbyjamesbell.co/writing
+  reading the Bible in its world): https://readlivewell.com/writing
 
 ## Reference tools
 
 - Deep Bible Study Companion (20 books of the Bible, six layers of analysis
-  each): https://www.livewellbyjamesbell.co/tools/deep-bible
+  each): https://readlivewell.com/tools/deep-bible
 - Theological glossary (100 terms with etymologies):
-  https://www.livewellbyjamesbell.co/tools/glossary
+  https://readlivewell.com/tools/glossary
 - What the Bible actually says about money, suffering, marriage, anxiety, and
   more (passages with context and common misuses named):
-  https://www.livewellbyjamesbell.co/tools/bible-says
+  https://readlivewell.com/tools/bible-says
 
 ## Books
 
-- Books (three titles from LiveWell Press): https://www.livewellbyjamesbell.co/books
+- Books (three titles from LiveWell Press): https://readlivewell.com/books
 - A Higher Allegiance: Reclaiming Jesus from Political Idolatry.
   American Christianity is not mainly being persecuted. It is being seduced:
-  https://www.livewellbyjamesbell.co/books/a-higher-allegiance
+  https://readlivewell.com/books/a-higher-allegiance
 - Blind Spots: How Christians Misread the Bible and How to See Clearly.
   Blind Spots asks what our grandchildren will say we missed:
-  https://www.livewellbyjamesbell.co/books/blind-spots
+  https://readlivewell.com/books/blind-spots
 - Blind Spots church study kit (eight sessions for a church; the Session 1
   sample is not public yet; $149 per congregation, or $79 for churches under
   100; full terms coming soon):
-  https://www.livewellbyjamesbell.co/books/blind-spots-kit
+  https://readlivewell.com/books/blind-spots-kit
 - Why Believe? Honest Answers to the Hard Questions About God.
   Twelve questions, each objection stated as its holders would state it:
-  https://www.livewellbyjamesbell.co/books/why-believe
-- Books James has reviewed: https://www.livewellbyjamesbell.co/books/reviews
+  https://readlivewell.com/books/why-believe
+- Books James has reviewed: https://readlivewell.com/books/reviews
 - The Case for Christian Nationalism, a critical review of Stephen Wolfe's book:
-  https://www.livewellbyjamesbell.co/books/reviews/the-case-for-christian-nationalism
+  https://readlivewell.com/books/reviews/the-case-for-christian-nationalism
 
 ## Compare
 
-- Compare Christian views: https://www.livewellbyjamesbell.co/theology/compare
-- Baptist vs. Methodist: https://www.livewellbyjamesbell.co/compare/baptist-vs-methodist
-- Calvinism vs. Arminianism: https://www.livewellbyjamesbell.co/compare/calvinism-vs-arminianism
-- Catholic vs. Protestant: https://www.livewellbyjamesbell.co/compare/catholic-vs-protestant
-- Evangelical vs. Mainline: https://www.livewellbyjamesbell.co/compare/evangelical-vs-mainline
-- Liturgical vs. Contemporary: https://www.livewellbyjamesbell.co/compare/liturgical-vs-contemporary
-- Orthodox vs. Catholic: https://www.livewellbyjamesbell.co/compare/orthodox-vs-catholic
+- Compare Christian views: https://readlivewell.com/theology/compare
+- Baptist vs. Methodist: https://readlivewell.com/compare/baptist-vs-methodist
+- Calvinism vs. Arminianism: https://readlivewell.com/compare/calvinism-vs-arminianism
+- Catholic vs. Protestant: https://readlivewell.com/compare/catholic-vs-protestant
+- Evangelical vs. Mainline: https://readlivewell.com/compare/evangelical-vs-mainline
+- Liturgical vs. Contemporary: https://readlivewell.com/compare/liturgical-vs-contemporary
+- Orthodox vs. Catholic: https://readlivewell.com/compare/orthodox-vs-catholic
 
 ## Speaking
 
 - Speaking (preaching, conferences, retreats, and pulpit supply; coaching and
-  consulting): https://www.livewellbyjamesbell.co/speaking
+  consulting): https://readlivewell.com/speaking
 
 ## About James Bell
 
-- About: https://www.livewellbyjamesbell.co/about
-- Contact: https://www.livewellbyjamesbell.co/contact
+- About: https://readlivewell.com/about
+- Contact: https://readlivewell.com/contact
 - Find James (his Substack, his Facebook, the newest essays and their RSS
   feed, contact, speaking, and his books on one page):
-  https://www.livewellbyjamesbell.co/connect
-- RSS feed of the essays: https://www.livewellbyjamesbell.co/rss.xml
-- The newsletter: https://www.livewellbyjamesbell.co/subscribe
+  https://readlivewell.com/connect
+- RSS feed of the essays: https://readlivewell.com/rss.xml
+- The newsletter: https://readlivewell.com/subscribe
 - ENDS, the Ends of the Earth Initiative (James founded it; it trains local
   shepherds, sends them out, and helps the churches they plant do the same):
   https://endsinitiative.org
 - LiveWell on your phone or computer (how to open the site from an icon; the
   same site, free, nothing from an app store):
-  https://www.livewellbyjamesbell.co/app
+  https://readlivewell.com/app
 
 ## How to cite
 
@@ -416,4 +416,4 @@ position.
 
 ## Contact
 
-Pastorjbell206@gmail.com, or https://www.livewellbyjamesbell.co/contact
+Pastorjbell206@gmail.com, or https://readlivewell.com/contact

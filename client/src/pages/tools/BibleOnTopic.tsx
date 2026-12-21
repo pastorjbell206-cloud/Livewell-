@@ -236,7 +236,7 @@ export default function BibleOnTopic() {
       <SEOMeta
         title="What the Bible Says About Money, Anger, Work"
         description="What Scripture actually says about money, the tongue, anger, anxiety, work, marriage, suffering, and more. A topical guide with the heart of each passage."
-        url="https://www.livewellbyjamesbell.co/tools/bible-on"
+        url="https://readlivewell.com/tools/bible-on"
       />
       <FoldedNote id="bible-on" />
 

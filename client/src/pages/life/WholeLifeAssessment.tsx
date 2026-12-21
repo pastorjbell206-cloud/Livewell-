@@ -786,7 +786,7 @@ function PrintDocument({
       <p className="wla-print-foot">
         Next check-up due {fmtDate(nextDue) || "a year from your last one"}. A year is long enough for the slow work to show.
         <br />
-        livewellbyjamesbell.co/life/assessment
+        readlivewell.com/life/assessment
       </p>
     </div>
   );
@@ -949,7 +949,7 @@ export default function WholeLifeAssessment() {
       <SEOMeta
         title="Whole-Life Self-Check: A Yearly Check-Up"
         description="Thirty statements across five parts of life, taken once a year: the inner life, the body, the home, the work, the world. Scored in your browser."
-        url="https://www.livewellbyjamesbell.co/life/assessment"
+        url="https://readlivewell.com/life/assessment"
       />
 
       {/* The week buttons' focus ring, the drilldown accordion, and the print sheet. */}

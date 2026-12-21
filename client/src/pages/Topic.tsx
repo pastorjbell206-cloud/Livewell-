@@ -50,7 +50,7 @@ import {
   type TopicLink,
 } from "@/lib/topics";
 
-const SITE = "https://www.livewellbyjamesbell.co";
+const SITE = "https://readlivewell.com";
 
 type State = { status: "loading" } | { status: "failed" } | { status: "missing" } | { status: "ready"; topic: TopicData };
 

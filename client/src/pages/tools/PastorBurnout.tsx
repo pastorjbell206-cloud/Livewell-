@@ -867,7 +867,7 @@ export default function PastorBurnout() {
           name: "Pastor Burnout Diagnostic",
           description:
             "A 24-question pastoral burnout assessment across calling clarity, emotional reserves, marriage, physical health, isolation, board relations, congregation dynamics, and financial stress.",
-          url: "https://www.livewellbyjamesbell.co/tools/pastor-burnout",
+          url: "https://readlivewell.com/tools/pastor-burnout",
           applicationCategory: "HealthApplication",
           offers: { "@type": "Offer", price: "0" },
         }}
@@ -2498,16 +2498,16 @@ export default function PastorBurnout() {
               of any night. A person answers.
             </li>
             <li>
-              Pastors Connection Network -- livewellbyjamesbell.co/pastors.
+              Pastors Connection Network -- readlivewell.com/pastors.
               Pastors who tell each other the truth.
             </li>
             <li>
               The Health of the Pastor study guide --
-              livewellbyjamesbell.co/studyguides/pastoral-health
+              readlivewell.com/studyguides/pastoral-health
             </li>
             <li>
               Leadership Formation --
-              livewellbyjamesbell.co/leadership/formation
+              readlivewell.com/leadership/formation
             </li>
             <li>
               Focus on the Family Clergy Care -- free counseling consultation
@@ -2521,7 +2521,7 @@ export default function PastorBurnout() {
               ? "Thirty days, not ninety -- a score in this range moves fast, in either direction."
               : "Ninety days is long enough for the slow work to show."}
             <br />
-            livewellbyjamesbell.co/tools/pastor-burnout
+            readlivewell.com/tools/pastor-burnout
           </p>
         </div>
         </>

@@ -220,7 +220,7 @@ export default function FollowVerse() {
       <SEOMeta
         title="Follow a Verse Through the Bible: Cross-References"
         description="Choose a verse and see the verses the Study Bible links from it, grouped by book, each in the Berean Standard Bible, with one more step outward on request."
-        url="https://www.livewellbyjamesbell.co/study/cross-references"
+        url="https://readlivewell.com/study/cross-references"
       />
       <InnerHead path="/study/cross-references" title="Follow a verse through the Bible" line="Choose a verse and see the verses the Study Bible links from it, book by book." plate="compass" />
       {data === undefined && (

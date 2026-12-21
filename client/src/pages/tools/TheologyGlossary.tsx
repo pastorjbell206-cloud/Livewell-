@@ -1060,7 +1060,7 @@ export default function TheologyGlossary() {
     "@type": "DefinedTermSet",
     name: "Theological Vocabulary Glossary",
     description: "100 essential theological terms explained at three levels of depth for students, pastors, and anyone serious about the language of faith.",
-    url: "https://www.livewellbyjamesbell.co/tools/glossary",
+    url: "https://readlivewell.com/tools/glossary",
     hasDefinedTerm: TERMS.map((t) => ({
       "@type": "DefinedTerm",
       name: t.term,
@@ -1073,7 +1073,7 @@ export default function TheologyGlossary() {
       <SEOMeta
         title="Theological Vocabulary: 100 Terms Explained"
         description="100 essential theological terms explained at three levels of depth. Search by term, filter by category, and expand any entry from a one-liner to a full explanation with historical roots and pastoral significance."
-        url="https://www.livewellbyjamesbell.co/tools/glossary"
+        url="https://readlivewell.com/tools/glossary"
         structuredData={structuredData}
       />
       <FoldedNote id="tools-glossary" />

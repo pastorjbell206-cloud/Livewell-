@@ -49,7 +49,7 @@ export default function StudyBibleDoctrines() {
         <SEOMeta
           title="What the Bible Teaches: 62 Doctrine Studies"
           description="What the whole Bible teaches about God, creation, sin, Christ, salvation, the Spirit, the church, and the last things, with the verses that teach it."
-          url="https://www.livewellbyjamesbell.co/study/bible/doctrines"
+          url="https://readlivewell.com/study/bible/doctrines"
         />
       )}
       {data === null ? (
@@ -192,7 +192,7 @@ function DoctrinePage({ data, id }: { data: Data; id: string }) {
 
   return (
     <>
-      <SEOMeta title={`${d.name}: What the Bible Teaches`} description={firstSentence(d.summary)} url={`https://www.livewellbyjamesbell.co/study/bible/doctrines/${d.id}`} />
+      <SEOMeta title={`${d.name}: What the Bible Teaches`} description={firstSentence(d.summary)} url={`https://readlivewell.com/study/bible/doctrines/${d.id}`} />
       <Hero eyebrow={locus ? `The Doctrines of the Bible · ${locus.name}` : "The Doctrines of the Bible"} eyebrowHref="/study/bible/doctrines" title={d.name}>
         <Prose text={d.summary} size={18} />
         {d.page && (

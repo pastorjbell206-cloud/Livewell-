@@ -42,12 +42,12 @@ export default function Speaking() {
       <SEOMeta
         title="Invite James Bell to Speak or Preach"
         description="Invite James Bell to preach or speak: conferences, retreats, revivals, and pulpit supply. Pastoral coaching and church consulting too, with a form that is saved for him to read."
-        url="https://www.livewellbyjamesbell.co/speaking"
+        url="https://readlivewell.com/speaking"
         structuredData={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
           name: "Speaking — James Bell",
-          url: "https://www.livewellbyjamesbell.co/speaking",
+          url: "https://readlivewell.com/speaking",
         }}
       />
 

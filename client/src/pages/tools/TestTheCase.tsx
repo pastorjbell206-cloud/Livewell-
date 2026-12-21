@@ -129,7 +129,7 @@ export default function TestTheCase() {
       <SEOMeta
         title="Did the Resurrection Happen? Test the Case"
         description="An interactive, honest walkthrough of the case for the resurrection. Raise the objection you actually hold at each move and get the real answer, including what it does not prove. No altar call."
-        url="https://www.livewellbyjamesbell.co/tools/test-the-case"
+        url="https://readlivewell.com/tools/test-the-case"
       />
 
       <ToolHead

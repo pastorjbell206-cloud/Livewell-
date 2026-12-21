@@ -83,7 +83,7 @@ export default function TheologyCompare() {
       <SEOMeta
         title="Compare Christian Views on Disputed Doctrines"
         description="Pick any contested doctrine and see every position side by side: the one-line summary, the case each makes, its advocates, and its key texts."
-        url="https://www.livewellbyjamesbell.co/theology/compare"
+        url="https://readlivewell.com/theology/compare"
       />
 
       {/* One line under the title: a second one said the same thing again (walk 2026-11, finding 17). */}

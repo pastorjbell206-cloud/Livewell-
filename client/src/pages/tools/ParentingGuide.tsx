@@ -385,7 +385,7 @@ export default function ParentingGuide() {
           name: "What Your Child Needs at Each Age",
           description:
             "Age-specific theological parenting guidance from toddler through young adult. Practical, specific, and grounded in real life.",
-          url: "https://www.livewellbyjamesbell.co/tools/parenting-guide",
+          url: "https://readlivewell.com/tools/parenting-guide",
           applicationCategory: "EducationalApplication",
           offers: { "@type": "Offer", price: "0" },
         }}

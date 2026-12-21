@@ -15,7 +15,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const HOST = "www.livewellbyjamesbell.co";
+export const HOST = "readlivewell.com";
 export const KEY = "940938c3493b38188c1322c987e9a6a4";
 export const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const ENDPOINT = "https://api.indexnow.org/indexnow";

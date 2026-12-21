@@ -40,7 +40,7 @@ export default function NationHub() {
   const itemSlug = (href: string) => href.split("/").filter(Boolean).pop() ?? "";
   return (
     <Layout>
-      <SEOMeta title="The Bible and American Politics" description="Was America founded as a Christian nation? How close is each party to the Bible? What would a biblical government mean? An even-handed look." url="https://www.livewellbyjamesbell.co/nation" />
+      <SEOMeta title="The Bible and American Politics" description="Was America founded as a Christian nation? How close is each party to the Bible? What would a biblical government mean? An even-handed look." url="https://readlivewell.com/nation" />
 
       <InnerHead path="/nation" title="Christ and the nation" line="The Bible and American politics" plate="arch">
         <p className="pg-head__lede">The Bible is not a party.</p>

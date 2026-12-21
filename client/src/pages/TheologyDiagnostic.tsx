@@ -118,7 +118,7 @@ export default function TheologyDiagnostic() {
       <SEOMeta
         title="Which Christian View Do You Lean Toward?"
         description="Answer a few plain questions and see which position you lean toward on a contested doctrine. A starting point for understanding yourself, never a verdict."
-        url="https://www.livewellbyjamesbell.co/theology/which-view"
+        url="https://readlivewell.com/theology/which-view"
       />
 
       <InnerHead path="/theology/which-view" title="Where do you lean, and why?" line="Answer a few honest questions and see which view you currently lean toward. This is a mirror, not a verdict. The point is not to box you in but to help you see where you stand, so you can read the full doctrine with open eyes." plate="lantern" />

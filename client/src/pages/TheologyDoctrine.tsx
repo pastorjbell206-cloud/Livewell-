@@ -79,7 +79,7 @@ export default function TheologyDoctrine() {
       <SEOMeta
         title={`${doc.title} — Theological Depth`}
         description={doc.subtitle}
-        url={`https://www.livewellbyjamesbell.co/theology/doctrine/${doc.slug}`}
+        url={`https://readlivewell.com/theology/doctrine/${doc.slug}`}
       />
 
       {/* HERO */}

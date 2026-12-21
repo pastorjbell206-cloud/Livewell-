@@ -64,7 +64,7 @@ export default function Tracks() {
       <SEOMeta
         title="Tracks: Short Sessions in Order, Step by Step"
         description="Every track of the LiveWell Academy: short sessions in order, each with a leader's guide, from first questions and the Bible's story to study, doctrine, history and daily life."
-        url="https://www.livewellbyjamesbell.co/tracks"
+        url="https://readlivewell.com/tracks"
       />
       <div className="tk-page">
         <InnerHead

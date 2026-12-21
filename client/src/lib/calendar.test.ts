@@ -8,7 +8,7 @@ import { buildIcs, foldLine, googleCalendarUrl, icsText, openIcs, type Reminder 
 const reminder: Reminder = {
   title: "Eight Weeks Toward a Quieter Mind",
   details: "This week's step, with the practice, the reading, and the question.",
-  url: "https://www.livewellbyjamesbell.co/plans/anxiety",
+  url: "https://readlivewell.com/plans/anxiety",
   freq: "WEEKLY",
   count: 8,
   hour: 20,

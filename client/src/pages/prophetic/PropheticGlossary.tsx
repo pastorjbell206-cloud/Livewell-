@@ -42,7 +42,7 @@ export default function PropheticGlossary({ config }: { config: SectionConfig })
 
   return (
     <Layout>
-      <SEOMeta title={`Glossary — ${config.label}`} description="The words of biblical justice from mishpat to jubilee, including the politically loaded ones, defined even-handedly." url={`https://www.livewellbyjamesbell.co${config.base}/glossary`} />
+      <SEOMeta title={`Glossary — ${config.label}`} description="The words of biblical justice from mishpat to jubilee, including the politically loaded ones, defined even-handedly." url={`https://readlivewell.com${config.base}/glossary`} />
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

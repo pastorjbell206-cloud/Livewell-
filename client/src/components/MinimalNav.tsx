@@ -491,21 +491,6 @@ export default function MinimalNav() {
               >
                 LiveWell
               </div>
-              <div
-                className="lw-byline"
-                style={{
-                  whiteSpace: "nowrap",
-                  fontFamily: "var(--U)",
-                  fontSize: "11px",
-                  color: "var(--ink-muted)",
-                  letterSpacing: "0.105em",
-                  textTransform: "uppercase",
-                  marginTop: "2px",
-                  fontWeight: 500,
-                }}
-              >
-                by James Bell
-              </div>
             </div>
           </Link>
           </div>

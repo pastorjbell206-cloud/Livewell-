@@ -39,7 +39,7 @@ export default function QuestionsClaims() {
       <SEOMeta
         title="Look up a claim"
         description="Claims made against the Christian faith, each with the work it comes from and a link to the page that answers it."
-        url="https://www.livewellbyjamesbell.co/questions/claims"
+        url="https://readlivewell.com/questions/claims"
         noindex={pending}
       />
       <Waiting when={loading} />

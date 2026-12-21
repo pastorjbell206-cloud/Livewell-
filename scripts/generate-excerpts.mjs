@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * generate-excerpts.mjs — LiveWell by James Bell
+ * generate-excerpts.mjs — LiveWell
  *
  * Drafts the missing essay excerpts/deks. It does NOT invent prose: each draft
  * is derived from the essay's own opening — stripping the "From the PCN Articles

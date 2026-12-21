@@ -50,7 +50,7 @@ function savedOn(iso: string): string {
 /** The saved list as plain text, for the reader's own email app. */
 function listEmail(items: LibraryItem[]): string {
   const body = items.map((i) => `${i.title}\n${absoluteUrl(i.href)}`).join("\n\n");
-  return `mailto:?subject=${encodeURIComponent("My LiveWell library")}&body=${encodeURIComponent(`${body}\n\nFrom LiveWell by James Bell`)}`;
+  return `mailto:?subject=${encodeURIComponent("My LiveWell library")}&body=${encodeURIComponent(`${body}\n\nFrom LiveWell`)}`;
 }
 
 const ESSAY_PATH = /^\/writing\/([^/?#]+)$/;
@@ -130,7 +130,7 @@ export default function MyLibrary() {
       <SEOMeta
         title="My Library: What You've Saved and Started on LiveWell"
         description="Everything you've saved or started on LiveWell in one place: essays, care pages, plans, study guides, tools, and your progress. It stays in your browser."
-        url="https://www.livewellbyjamesbell.co/my-library"
+        url="https://readlivewell.com/my-library"
         noindex
       />
 

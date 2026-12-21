@@ -242,7 +242,7 @@ export default function PrayPsalms() {
       <SEOMeta
         title="Pray the Psalms: A Psalm for Where You Are"
         description="Find a psalm for how you are today, for morning and evening, or from all 150, and pray it slowly, with a guide drawn from the Study Bible's notes."
-        url="https://www.livewellbyjamesbell.co/tools/pray-the-psalms"
+        url="https://readlivewell.com/tools/pray-the-psalms"
         noindex
       />
 

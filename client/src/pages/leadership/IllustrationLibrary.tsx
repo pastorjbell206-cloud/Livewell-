@@ -75,7 +75,7 @@ export default function IllustrationLibrary() {
 
   return (
     <Layout>
-      <SEOMeta title="The Illustration Library — Sermon Illustrations by Theme and Text" description="A searchable bank of sermon illustrations, sorted by theme and text, each with the point it actually serves. Save the ones you want for later." url="https://www.livewellbyjamesbell.co/leadership/illustrations" />
+      <SEOMeta title="The Illustration Library — Sermon Illustrations by Theme and Text" description="A searchable bank of sermon illustrations, sorted by theme and text, each with the point it actually serves. Save the ones you want for later." url="https://readlivewell.com/leadership/illustrations" />
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

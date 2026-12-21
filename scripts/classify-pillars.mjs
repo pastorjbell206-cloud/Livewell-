@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * classify-pillars.mjs — LiveWell by James Bell
+ * classify-pillars.mjs — LiveWell
  *
  * STEP 0 proposal only. Proposes a primaryPillar (+ movement, + Pillar 6
  * sub-themes) for every essay under the new two-movement / six-pillar taxonomy,

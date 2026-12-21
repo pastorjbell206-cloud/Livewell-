@@ -16,7 +16,7 @@ function escapeHtml(s) {
 export function safeHref(href) {
   const raw = String(href ?? "").trim();
   if (!/^(\/(?!\/)|https?:\/\/|mailto:)/.test(raw)) return null;
-  const local = raw.replace(/^https?:\/\/(www\.)?livewellbyjamesbell\.co/, "") || "/";
+  const local = raw.replace(/^https?:\/\/(www\.)?(readlivewell\.com|livewellbyjamesbell\.co)/, "") || "/";
   return local;
 }
 

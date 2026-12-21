@@ -197,7 +197,7 @@ export default function Family() {
       <SEOMeta
         title="Family Devotions and Discipling Your Kids"
         description="For a family growing in faith together: devotions to do with your kids, a catechism, reading plans, help for teenagers' questions, and marriage."
-        url="https://www.livewellbyjamesbell.co/family"
+        url="https://readlivewell.com/family"
       />
 
       <PageHead

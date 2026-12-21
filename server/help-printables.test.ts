@@ -124,7 +124,7 @@ describe("section-wide printables", () => {
     const b: Buffer = await familyCardsPdf(devotions, "LETTER");
     expect(pages(b)).toBe(1 + Math.ceil(devotions.length / 2));
     // The code opens the card's own page, at the canonical host.
-    expect(cardUrl("identity")).toBe("https://www.livewellbyjamesbell.co/family/devotions/identity");
+    expect(cardUrl("identity")).toBe("https://readlivewell.com/family/devotions/identity");
     // A card with one list for the whole table still prints.
     const plain = { ...devotions[0], questions: devotions[0].questions.younger };
     expect(pages(await familyCardsPdf([plain], "A4"))).toBe(2);

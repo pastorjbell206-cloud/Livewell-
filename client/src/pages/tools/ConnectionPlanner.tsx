@@ -314,7 +314,7 @@ export default function ConnectionPlanner() {
       <SEOMeta
         title="A Weekly Plan for When You Feel Lonely"
         description="A private weekly planner for loneliness: name a few people, choose one small step toward each, keep one place to belong, and see how the week went."
-        url="https://www.livewellbyjamesbell.co/tools/connection-planner"
+        url="https://readlivewell.com/tools/connection-planner"
       />
       <style>{PRINT_CSS}</style>
 
@@ -561,7 +561,7 @@ export default function ConnectionPlanner() {
           </>
         )}
         <p className="cp-foot">
-          If the loneliness has turned into thoughts of not wanting to be alive, call or text 988, or call 911 if you're in danger. More help: www.livewellbyjamesbell.co/help/loneliness. This planner: www.livewellbyjamesbell.co/tools/connection-planner.
+          If the loneliness has turned into thoughts of not wanting to be alive, call or text 988, or call 911 if you're in danger. More help: readlivewell.com/help/loneliness. This planner: readlivewell.com/tools/connection-planner.
         </p>
       </div>
     </Layout>

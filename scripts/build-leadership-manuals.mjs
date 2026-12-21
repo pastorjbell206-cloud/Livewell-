@@ -54,7 +54,7 @@ function buildManual(guide, outfile) {
   doc.moveDown(0.4).font(F.ital).fontSize(16).fillColor(MUST).text(guide.subtitle, { align: "left" });
   doc.moveDown(1.5).font(F.body).fontSize(11.5).fillColor(INK).text(guide.intro, { align: "left", lineGap: 3 });
   doc.moveDown(2).font(F.bold).fontSize(11).fillColor(MUTED).text("James Bell", { align: "left" });
-  doc.font(F.body).fontSize(10).fillColor(MUTED).text("livewellbyjamesbell.co  ·  Free to use, copy, and teach.", { align: "left" });
+  doc.font(F.body).fontSize(10).fillColor(MUTED).text("readlivewell.com  ·  Free to use, copy, and teach.", { align: "left" });
 
   if (guide.process) {
     doc.addPage();

@@ -114,7 +114,7 @@ export default function ExplorerAbraham() {
       <SEOMeta
         title="Abraham's road: Bible Explorer"
         description="Abraham's road in Genesis on a map that draws itself, place by place: from Ur to Haran and into Canaan, down to Egypt and back, Hebron, Beersheba and the land of Moriah."
-        url="https://www.livewellbyjamesbell.co/study/explorer/abrahams-road"
+        url="https://readlivewell.com/study/explorer/abrahams-road"
       />
       <PageHead
         door="Bible Explorer"

@@ -42,7 +42,7 @@ export default function FaqIndex() {
       <SEOMeta
         title="Questions People Ask — Honest Answers"
         description="Does God exist? Why are people leaving church? What is deconstruction? Ten hard questions answered honestly by a pastor who plus six traditions compared side by side."
-        url="https://www.livewellbyjamesbell.co/faq"
+        url="https://readlivewell.com/faq"
         structuredData={FAQ_SCHEMA}
       />
 

@@ -179,7 +179,7 @@ export default function BibleHardPassages() {
       <SEOMeta
         title="Hard Passages of the Bible, Book by Book"
         description="The passages where readers stop and ask, gathered from the Study Bible's book pages. Each one opens its chapter, where the notes face the question plainly."
-        url="https://www.livewellbyjamesbell.co/study/hard-passages"
+        url="https://readlivewell.com/study/hard-passages"
       />
       <InnerHead path="/study/hard-passages" title="Hard passages" line="The places where readers stop and ask. Each one opens the chapter where its note faces the question." plate="lantern" />
       {data === undefined && (

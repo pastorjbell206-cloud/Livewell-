@@ -24,7 +24,7 @@ export default function EmailSignup() {
       <SEOMeta
         title="Subscribe"
         description="Get James Bell's new essays by email through Substack. Enter your email, confirm the message Substack sends, and read from your inbox."
-        url="https://www.livewellbyjamesbell.co/subscribe"
+        url="https://readlivewell.com/subscribe"
         keywords="subscribe, Substack, newsletter, theology essays, James Bell"
       />
 

@@ -74,7 +74,7 @@ export default function TheologyGlossary() {
       <SEOMeta
         title="Theology Glossary: Christian Terms in Plain Words"
         description="A searchable glossary of theological terms, from atonement to the Trinity, each defined in plain words and linked to the doctrine it belongs to."
-        url="https://www.livewellbyjamesbell.co/theology/glossary"
+        url="https://readlivewell.com/theology/glossary"
       />
 
       <InnerHead path="/theology/glossary" title="Theology glossary" line="Every word, explained plainly." plate="book">

@@ -91,7 +91,7 @@ export default function TableStudy() {
       <SEOMeta
         title={`${study.title} — A Home Study | The Table`}
         description={study.summary}
-        url={`https://www.livewellbyjamesbell.co/table/${study.slug}`}
+        url={`https://readlivewell.com/table/${study.slug}`}
       />
 
       {/* Header */}

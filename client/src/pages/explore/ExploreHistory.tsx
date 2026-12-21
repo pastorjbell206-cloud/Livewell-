@@ -13,7 +13,7 @@ export default function ExploreHistory() {
         <SEOMeta
           title="Church History: Two Thousand Years in Order"
           description="Church history told in order: a course from the apostles to today, the people, the councils, the Christian traditions and a timeline of two thousand years."
-          url="https://www.livewellbyjamesbell.co/explore/history"
+          url="https://readlivewell.com/explore/history"
         />
       }
     />

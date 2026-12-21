@@ -96,7 +96,7 @@ describe("TakeItWithYou", () => {
 
   it("builds email and text links the reader sends themselves", () => {
     expect(emailHref("A title", "https://x.test/p", "One line.")).toBe(
-      `mailto:?subject=${encodeURIComponent("A title")}&body=${encodeURIComponent("One line.\n\nhttps://x.test/p\n\nFrom LiveWell by James Bell")}`,
+      `mailto:?subject=${encodeURIComponent("A title")}&body=${encodeURIComponent("One line.\n\nhttps://x.test/p\n\nFrom LiveWell")}`,
     );
     expect(textHref("A title", "https://x.test/p")).toBe(`sms:?&body=${encodeURIComponent("A title https://x.test/p")}`);
   });

@@ -36,7 +36,7 @@ export default function WorkWithJames() {
           "@context": "https://schema.org",
           "@type": "ContactPage",
           name: "Work With James Bell",
-          url: "https://www.livewellbyjamesbell.co/work-with-james",
+          url: "https://readlivewell.com/work-with-james",
         }}
       />
 

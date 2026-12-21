@@ -83,7 +83,7 @@ export default function PropheticConsistency({ config }: { config: SectionConfig
 
   return (
     <Layout>
-      <SEOMeta title="Do You Hold Your Own Side to the Same Standard?" description="A self-check on whether you defend truth selectively, with one standard for your side and another for your opponents. A mirror, not a weapon." url={`https://www.livewellbyjamesbell.co${config.base}/consistency`} />
+      <SEOMeta title="Do You Hold Your Own Side to the Same Standard?" description="A self-check on whether you defend truth selectively, with one standard for your side and another for your opponents. A mirror, not a weapon." url={`https://readlivewell.com${config.base}/consistency`} />
       <div className="pc-page">
       <InnerHead path={`${config.base}/consistency`} title="Do you hold your own side to the same standard?" line="One standard, or two?" plate="arch">
         {/* One tap to the first question for a reader who has read the introduction before; the introduction stays as it is. */}

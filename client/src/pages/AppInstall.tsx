@@ -177,7 +177,7 @@ export default function AppInstall() {
       <SEOMeta
         title="Get LiveWell on Your Phone or Computer"
         description="Put LiveWell on your phone or computer and open it from an icon. The same site, free, with nothing to download from an app store."
-        url="https://www.livewellbyjamesbell.co/app"
+        url="https://readlivewell.com/app"
       />
 
       <PageHead

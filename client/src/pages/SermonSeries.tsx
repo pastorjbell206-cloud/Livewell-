@@ -59,14 +59,14 @@ export default function SermonSeriesPage() {
         title="Sermon Series Library — Preaching Plans for Pastors"
         description="Four- to eight-week preaching plans built from the post-Christian essays on this site: a primary text each week, a three-point outline, an illustration, and an application question."
         keywords="sermon series, preaching plans, sermon outlines, post-Christian preaching, pastoral resources, church sermon series"
-        url="https://www.livewellbyjamesbell.co/sermon-series"
+        url="https://readlivewell.com/sermon-series"
         structuredData={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: "Sermon Series Library",
           description:
             "Structured preaching plans for pastors, built from post-Christian theological articles.",
-          url: "https://www.livewellbyjamesbell.co/sermon-series",
+          url: "https://readlivewell.com/sermon-series",
         }}
       />
 

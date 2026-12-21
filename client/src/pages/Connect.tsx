@@ -36,10 +36,10 @@ import { ogImageUrl } from "@/lib/site";
 import { HOME_WORKS, LIVEWELL_WORK, elsewhereWorks, endsWork } from "@/lib/works";
 import "./connect.css";
 
-/** What a reader sees; the apex address forwards to the www one. */
-const SHORT_ADDRESS = "livewellbyjamesbell.co/connect";
+/** What a reader sees. */
+const SHORT_ADDRESS = "readlivewell.com/connect";
 /** What the Copy button puts on the clipboard. */
-const FULL_ADDRESS = "https://www.livewellbyjamesbell.co/connect";
+const FULL_ADDRESS = "https://readlivewell.com/connect";
 
 function CopyAddress() {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
@@ -74,7 +74,7 @@ export default function Connect() {
         title="Find James Bell: Substack, Facebook and Contact | LiveWell"
         description="Everything James Bell does, on one page: LiveWell, ENDS, his Substack, his Facebook, his books, speaking, and contact."
         image={ogImageUrl("Find James Bell", "LiveWell")}
-        url="https://www.livewellbyjamesbell.co/connect"
+        url="https://readlivewell.com/connect"
       />
 
       <PageHead

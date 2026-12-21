@@ -55,7 +55,7 @@ export function getWelcomeEmailTemplate(params: EmailTemplateParams): string {
   <div class="container">
     <div class="header">
       <h1>Livewell</h1>
-      <div class="tagline">by James Bell</div>
+      <div class="tagline">LiveWell Publishing</div>
     </div>
     
     <div class="content">
@@ -84,7 +84,7 @@ export function getWelcomeEmailTemplate(params: EmailTemplateParams): string {
     </div>
     
     <div class="footer">
-      <p style="margin: 0 0 12px 0;">© 2026 Livewell by James Bell. All rights reserved.</p>
+      <p style="margin: 0 0 12px 0;">© 2026 LiveWell. All rights reserved.</p>
       <p style="margin: 0;">
         <a href="${unsubscribeUrl}">Unsubscribe from this list</a>
       </p>
@@ -136,7 +136,7 @@ export function getArticleNotificationTemplate(params: EmailTemplateParams): str
   <div class="container">
     <div class="header">
       <div class="logo">Livewell</div>
-      <div class="tagline">by James Bell</div>
+      <div class="tagline">LiveWell Publishing</div>
     </div>
     
     <div class="content">
@@ -164,7 +164,7 @@ export function getArticleNotificationTemplate(params: EmailTemplateParams): str
     </div>
     
     <div class="footer">
-      <p style="margin: 0 0 12px 0;">© 2026 Livewell by James Bell</p>
+      <p style="margin: 0 0 12px 0;">© 2026 LiveWell</p>
       <p style="margin: 0;">Essays on faith, culture, and the Christian life</p>
     </div>
   </div>
@@ -207,7 +207,7 @@ export function getDigestEmailTemplate(params: EmailTemplateParams): string {
   <div class="container">
     <div class="header">
       <h1>Livewell Digest</h1>
-      <div class="tagline">by James Bell</div>
+      <div class="tagline">LiveWell Publishing</div>
     </div>
     
     <div class="content">
@@ -233,7 +233,7 @@ export function getDigestEmailTemplate(params: EmailTemplateParams): string {
     </div>
     
     <div class="footer">
-      <p style="margin: 0 0 12px 0;">© 2026 Livewell by James Bell</p>
+      <p style="margin: 0 0 12px 0;">© 2026 LiveWell</p>
       <p style="margin: 0;">Essays on faith, culture, and the Christian life</p>
     </div>
   </div>
@@ -271,7 +271,7 @@ export function getManualCampaignTemplate(params: EmailTemplateParams): string {
   <div class="container">
     <div class="header">
       <h1>Livewell</h1>
-      <div style="font-size: 14px; color: ${BRAND_COLORS.gold}; margin-top: 8px; letter-spacing: 0.15em; text-transform: uppercase;">by James Bell</div>
+      <div style="font-size: 14px; color: ${BRAND_COLORS.gold}; margin-top: 8px; letter-spacing: 0.15em; text-transform: uppercase;">LiveWell Publishing</div>
     </div>
     
     <div class="content">
@@ -290,7 +290,7 @@ export function getManualCampaignTemplate(params: EmailTemplateParams): string {
     </div>
     
     <div class="footer">
-      <p style="margin: 0 0 12px 0;">© 2026 Livewell by James Bell</p>
+      <p style="margin: 0 0 12px 0;">© 2026 LiveWell</p>
       <p style="margin: 0;">Essays on faith, culture, and the Christian life</p>
     </div>
   </div>

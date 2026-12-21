@@ -45,7 +45,7 @@ export default function Tonight() {
       <SEOMeta
         title="Tonight's Family Devotion"
         description="Tonight's family devotion: a passage to read, one idea to talk about, questions for the table, and a prayer, in about ten minutes."
-        url="https://www.livewellbyjamesbell.co/family/tonight"
+        url="https://readlivewell.com/family/tonight"
       />
       <PageHead
         door="Family"

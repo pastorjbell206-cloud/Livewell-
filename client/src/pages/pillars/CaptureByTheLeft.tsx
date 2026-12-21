@@ -10,7 +10,7 @@ export default function CaptureByTheLeft() {
       <SEOMeta
         title="The Capture by the Left"
         description="The faith dissolved into a cause: progressive capture, the sins we stopped naming, and the same instrument the right receives — turned the other way."
-        url="https://www.livewellbyjamesbell.co/capture-by-the-left"
+        url="https://readlivewell.com/capture-by-the-left"
       />
       <PillarLanding
         pillar={PILLAR}

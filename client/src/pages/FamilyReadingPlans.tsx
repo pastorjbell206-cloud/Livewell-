@@ -69,7 +69,7 @@ export default function FamilyReadingPlans() {
       <SEOMeta
         title="Family Bible Reading Plans"
         description="Read the Bible together as a family: the life of Jesus, the Old Testament for kids, the Psalms, and a starter plan. A passage and a prompt for each day."
-        url="https://www.livewellbyjamesbell.co/family/reading-plans"
+        url="https://readlivewell.com/family/reading-plans"
       />
 
       <InnerHead path="/family/reading-plans" title="Family reading plans" line="Read the Bible together." plate="sundial">

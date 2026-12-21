@@ -71,7 +71,7 @@ export default function Proverbs31() {
       <SEOMeta
         title="Proverbs in 31 Days: A Chapter a Day"
         description="A chapter of Proverbs a day, matched to the date. A theme, a verse worth knowing, and a reflection that runs the chapter into a real decision."
-        url="https://www.livewellbyjamesbell.co/tools/proverbs-31"
+        url="https://readlivewell.com/tools/proverbs-31"
       />
 
       <InnerHead path="/tools/proverbs-31" title="Proverbs in 31 days" line="Proverbs has thirty-one chapters and most months have thirty-one days, which makes it simple to read one a day, matched to the date. Do not study it. Live in it, and let one line follow you into the day's decisions." plate="sundial">

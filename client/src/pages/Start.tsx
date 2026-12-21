@@ -239,7 +239,7 @@ export default function Start() {
       <SEOMeta
         title="New to Faith, or Coming Back: Where to Start"
         description="Where to start on LiveWell: know what you believe, understand why, and learn to live it well. Pick the road that sounds like you."
-        url="https://www.livewellbyjamesbell.co/start"
+        url="https://readlivewell.com/start"
       />
 
       {/* The three steps of the homepage headline and the welcome film, in the same words. */}

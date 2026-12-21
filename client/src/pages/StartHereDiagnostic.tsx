@@ -420,17 +420,17 @@ export default function StartHereDiagnostic() {
   return (
     <div style={{ background: "var(--bone)", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <SEOMeta
-        title="Start Here — Find Your Path | LiveWell by James Bell"
+        title="Start Here — Find Your Path | LiveWell"
         description="Five questions. One honest recommendation. The Start Here diagnostic points you to the writing on LiveWell that fits where you are: skeptic, wounded, exhausted, curious, or rebuilding."
         keywords="start here, faith diagnostic, where to start, skeptic, church hurt, pastoral burnout, Bible study, deconstruction, LiveWell, James Bell"
-        url="https://www.livewellbyjamesbell.co/start-here"
+        url="https://readlivewell.com/start-here"
         type="website"
         structuredData={{
           "@context": "https://schema.org",
           "@type": "WebApplication",
           name: "Start Here Diagnostic",
           description: "A five-question diagnostic that routes visitors to the right LiveWell content based on where they are spiritually.",
-          url: "https://www.livewellbyjamesbell.co/start-here",
+          url: "https://readlivewell.com/start-here",
           applicationCategory: "ReligiousApp",
           author: { "@type": "Person", name: "James Bell" },
           offers: { "@type": "Offer", price: "0" },

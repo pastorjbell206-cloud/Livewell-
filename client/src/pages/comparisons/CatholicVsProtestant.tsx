@@ -104,9 +104,9 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Catholic vs. Protestant: What's the Difference?",
   description: "Catholics and Protestants share the Trinity and salvation by grace, and differ on final authority and on how a sinner is justified.",
-  url: "https://www.livewellbyjamesbell.co/compare/catholic-vs-protestant",
+  url: "https://readlivewell.com/compare/catholic-vs-protestant",
   author: { "@type": "Person", name: "James Bell", url: `${SITE_URL}/about` },
-  publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+  publisher: { "@type": "Organization", name: "LiveWell" },
 };
 
 /* ── styles ───────────────────────────────────────────────────────── */

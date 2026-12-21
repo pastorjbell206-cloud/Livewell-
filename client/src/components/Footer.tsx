@@ -131,7 +131,7 @@ export default function Footer({ hideSignup = false }: { hideSignup?: boolean })
 
         {/* Bottom Bar */}
         <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: "20px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", fontSize: "12px", color: "rgba(255,255,255,0.75)" }}>
-          <span>&copy; 2026 LiveWell by James Bell. All rights reserved.</span>
+          <span>&copy; 2026 LiveWell. All rights reserved.</span>
           <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
             <Link href={HELP_ENTRY.href} style={{ ...legalLink, color: "var(--mustard)", fontWeight: 600 }}>{HELP_ENTRY.name}</Link>
             {FOOT_LINE.map((l) => (

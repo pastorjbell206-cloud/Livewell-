@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * apply-voice-edits.mjs — LiveWell by James Bell
+ * apply-voice-edits.mjs — LiveWell
  *
  * Applies the reviewed edits in scripts/voice-edits.json. Each edit is an exact
  * find->replace inside ONE essay (matched by slug). Safety rule: an edit is only

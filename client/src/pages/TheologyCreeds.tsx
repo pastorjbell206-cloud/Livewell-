@@ -32,7 +32,7 @@ export default function TheologyCreeds() {
       <SEOMeta
         title="Creeds and Confessions — The Faith in Its Own Words"
         description="The historic creeds in full, from the Apostles' Creed to the Chalcedonian Definition, plus summaries of the great confessions that shaped the traditions."
-        url="https://www.livewellbyjamesbell.co/theology/creeds"
+        url="https://readlivewell.com/theology/creeds"
       />
 
       <InnerHead path="/theology/creeds" title="The creeds in brief" line="The faith, in its own words." plate="basilica">

@@ -310,7 +310,7 @@ export default function PreviewHome() {
       <SEOMeta
         title="Preview: A Reorganised LiveWell Homepage"
         description="A preview of a reorganised LiveWell homepage for review. It is not the live homepage."
-        url="https://www.livewellbyjamesbell.co/preview/home"
+        url="https://readlivewell.com/preview/home"
         noindex
       />
       <p role="note" className="pv-note">

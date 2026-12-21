@@ -36,7 +36,7 @@ export default function GovernanceLibrary() {
 
   return (
     <Layout>
-      <SEOMeta title="The Board Governance and Policy Library — Templates for a Healthy Church" description="The policies a healthy church needs, each with why it matters and a plain starter template you can copy and adapt. Starting points, not legal advice." url="https://www.livewellbyjamesbell.co/leadership/governance" />
+      <SEOMeta title="The Board Governance and Policy Library — Templates for a Healthy Church" description="The policies a healthy church needs, each with why it matters and a plain starter template you can copy and adapt. Starting points, not legal advice." url="https://readlivewell.com/leadership/governance" />
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

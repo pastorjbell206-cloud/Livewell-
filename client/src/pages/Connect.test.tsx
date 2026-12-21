@@ -121,10 +121,10 @@ describe("/connect", () => {
     const writeText = vi.fn(async () => undefined);
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
     renderWithProviders(<Connect />);
-    expect(screen.getByText("livewellbyjamesbell.co/connect")).toBeTruthy();
+    expect(screen.getByText("readlivewell.com/connect")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /^Copy/ }));
     await waitFor(() => expect(screen.getByRole("button", { name: /^Copied/ })).toBeTruthy());
-    expect(writeText).toHaveBeenCalledWith("https://www.livewellbyjamesbell.co/connect");
+    expect(writeText).toHaveBeenCalledWith("https://readlivewell.com/connect");
   });
 
   it("does not say Copied when the copy fails", async () => {

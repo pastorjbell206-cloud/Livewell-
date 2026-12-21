@@ -148,7 +148,7 @@ export default function BooksAtAGlance() {
       <SEOMeta
         title="The 66 Books of the Bible at a Glance"
         description="Every book of the Bible drawn as one band, divided into the parts of its outline, with each part's title and summary. Choose a part to open its chapter."
-        url="https://www.livewellbyjamesbell.co/study/books-at-a-glance"
+        url="https://readlivewell.com/study/books-at-a-glance"
       />
       <InnerHead path="/study/books-at-a-glance" title="The 66 books at a glance" line="Every book drawn as one band, part by part. Choose a part to open its chapter." plate="books" />
       {data === undefined && (

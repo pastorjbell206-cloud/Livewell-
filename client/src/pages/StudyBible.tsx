@@ -140,7 +140,7 @@ export default function StudyBible() {
         <SEOMeta
           title="Free Online Study Bible: Notes on Every Chapter"
           description="A free online Study Bible: the story in eleven parts, an introduction to every book, notes on all 1,189 chapters, and the Hebrew and Greek."
-          url="https://www.livewellbyjamesbell.co/study/bible"
+          url="https://readlivewell.com/study/bible"
         />
       )}
       {!slug ? (
@@ -454,11 +454,11 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
       <SEOMeta
         title={chapterSearchTitle(chapterBookName(book), chapter, note?.title)}
         description={chapterSearchDescription(chapterBookName(book), chapter, note, original)}
-        url={`https://www.livewellbyjamesbell.co/study/bible/${book.slug}/${chapter}`}
+        url={`https://readlivewell.com/study/bible/${book.slug}/${chapter}`}
         type="article"
         structuredData={getLearningResourceSchema(
           `${chapterBookName(book)} ${chapter}${note?.title ? `: ${note.title}` : ""}`,
-          `https://www.livewellbyjamesbell.co/study/bible/${book.slug}/${chapter}`,
+          `https://readlivewell.com/study/bible/${book.slug}/${chapter}`,
           `${chapterBookName(book)} ${chapter}`,
         )}
       />

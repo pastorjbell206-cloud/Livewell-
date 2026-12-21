@@ -32,7 +32,7 @@ export default function TheologyHermeneutics() {
       <SEOMeta
         title="How to Read the Bible Well — A Hermeneutics Trainer"
         description="The rules of sound interpretation, each with a worked example, plus a checklist of the common mistakes and how to avoid them. Learn to read the Bible carefully."
-        url="https://www.livewellbyjamesbell.co/theology/hermeneutics"
+        url="https://readlivewell.com/theology/hermeneutics"
       />
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>

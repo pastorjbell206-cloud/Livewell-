@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-audit-corpus.mjs — LiveWell by James Bell
+ * build-audit-corpus.mjs — LiveWell
  *
  * Builds a dry-run corpus for voice-audit.mjs WITHOUT touching the database, by
  * harvesting the full essay text already committed to the repo:

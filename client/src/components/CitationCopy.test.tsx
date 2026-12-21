@@ -9,7 +9,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { CitationCopy, buildCitation } from "./CitationCopy";
 
 const TITLE = "When the Church Married Empire";
-const URL_ = "https://www.livewellbyjamesbell.co/writing/when-the-church-married-empire";
+const URL_ = "https://readlivewell.com/writing/when-the-church-married-empire";
 const DATE = "2026-06-09T12:00:00.000Z";
 
 function setClipboard(writeText: (text: string) => Promise<void>) {
@@ -25,7 +25,7 @@ afterEach(() => {
 
 describe("buildCitation", () => {
   it("credits the essay's own author", () => {
-    expect(buildCitation("sermon", TITLE, URL_, DATE)).toBe(`James Bell, "${TITLE}," LiveWell by James Bell, 2026. ${URL_}`);
+    expect(buildCitation("sermon", TITLE, URL_, DATE)).toBe(`James Bell, "${TITLE}," LiveWell, 2026. ${URL_}`);
     expect(buildCitation("apa", "A Title", URL_, DATE, "Susanna Bell")).toMatch(/^Bell, Susanna\. \(2026\)/);
   });
 });

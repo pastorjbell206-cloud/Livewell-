@@ -26,7 +26,7 @@ export default function PropheticPosture({ config }: { config: SectionConfig }) 
 
   return (
     <Layout>
-      <SEOMeta title={`${m?.title ?? "Start here"} — ${config.label}`} description={m?.subtitle ?? "Before the questions, the ground rules."} url={`https://www.livewellbyjamesbell.co${config.base}/posture`} />
+      <SEOMeta title={`${m?.title ?? "Start here"} — ${config.label}`} description={m?.subtitle ?? "Before the questions, the ground rules."} url={`https://readlivewell.com${config.base}/posture`} />
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

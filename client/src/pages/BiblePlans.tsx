@@ -234,7 +234,7 @@ export default function BiblePlans() {
       <SEOMeta
         title="Bible Reading Plans: Every Plan in One Place"
         description="Every Bible reading plan on LiveWell: the Bible in a year, the New Testament in ninety days, the Psalms in a month, and plans for families. Free."
-        url="https://www.livewellbyjamesbell.co/study/plans"
+        url="https://readlivewell.com/study/plans"
       />
 
       <PageHead

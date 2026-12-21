@@ -79,15 +79,15 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Church History: The Full Arc from the Early Church to the Post-Christian Age",
   description: "Seventeen essays tracing the full story of Christianity from the apostles to the present collapse of Christendom. History as theology, not trivia.",
-  url: "https://www.livewellbyjamesbell.co/church-history",
+  url: "https://readlivewell.com/church-history",
   author: {
     "@type": "Person",
     name: "James Bell",
-    url: "https://www.livewellbyjamesbell.co/about",
+    url: "https://readlivewell.com/about",
   },
   publisher: {
     "@type": "Organization",
-    name: "LiveWell by James Bell",
+    name: "LiveWell",
   },
 };
 

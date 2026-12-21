@@ -13,7 +13,7 @@ export default function ExploreLiving() {
         <SEOMeta
           title="Christian Living: Marriage, Work, Money and Prayer"
           description="Marriage, work, money, grief, anxiety and prayer: what the Bible says by subject, step-by-step guides, and essays on the questions of ordinary life."
-          url="https://www.livewellbyjamesbell.co/explore/living"
+          url="https://readlivewell.com/explore/living"
         />
       }
     />

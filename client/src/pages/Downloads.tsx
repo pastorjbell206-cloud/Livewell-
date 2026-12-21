@@ -260,7 +260,7 @@ export default function Downloads() {
       <SEOMeta
         title="Printable Bible Study Guides and PDFs"
         description="Every printable in one place: study guides, Find Help guides and worksheets, plan booklets, Bible reading plans, workbooks, and Scripture cards."
-        url="https://www.livewellbyjamesbell.co/downloads"
+        url="https://readlivewell.com/downloads"
       />
 
       <InnerHead path="/downloads" title="Downloads" line="Every printable, in one place" plate="jars">

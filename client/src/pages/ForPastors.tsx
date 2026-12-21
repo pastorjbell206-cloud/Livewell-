@@ -52,7 +52,7 @@ export default function ForPastors() {
       <SEOMeta
         title="For Pastors — Resources for the work"
         description="Essays, sermon-prep helpers, and the Pastors Connection Network — for pastors carrying the weight of the work."
-        url="https://www.livewellbyjamesbell.co/for-pastors"
+        url="https://readlivewell.com/for-pastors"
       />
 
       {/* HERO */}

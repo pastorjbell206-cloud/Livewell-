@@ -76,7 +76,7 @@ export default function HowTos() {
       <SEOMeta
         title="How-To Guides: Marriage, Parenting, Prayer, Money"
         description="Short, practical how-to guides for marriage, parenting, money, the inner life, hard seasons, and making disciples. Plain help, grounded in Scripture."
-        url="https://www.livewellbyjamesbell.co/how-tos"
+        url="https://readlivewell.com/how-tos"
       />
 
       <InnerHead path="/how-tos" title="How-to guides" line="How-to guides for everyday Christian life" plate="table">

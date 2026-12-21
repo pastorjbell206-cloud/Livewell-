@@ -30,7 +30,7 @@ export default function QuestionsRoom() {
       <SEOMeta
         title="The case for the faith"
         description="Hard questions about Christianity, taken one at a time: the objection at its strongest, what is true in it, the evidence, the argument, and books on both sides."
-        url="https://www.livewellbyjamesbell.co/questions"
+        url="https://readlivewell.com/questions"
         noindex={pending}
       />
       <Waiting when={loading} />

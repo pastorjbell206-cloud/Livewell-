@@ -501,8 +501,8 @@ async function main() {
   }
   console.log(`\n=== ${ok} chapter posts written, ${fail} failed ===`);
   console.log(
-    `Inspect: https://www.livewellbyjamesbell.co/books/${bookSlug}` +
-      `\nOr a chapter: https://www.livewellbyjamesbell.co/writing/${bookSlug}-ch01...`
+    `Inspect: https://readlivewell.com/books/${bookSlug}` +
+      `\nOr a chapter: https://readlivewell.com/writing/${bookSlug}-ch01...`
   );
 }
 

@@ -877,7 +877,7 @@ export default function ConflictGuide() {
           name: "Work Through a Fight in Five Steps",
           description:
             "An interactive five-step guide to help couples and families resolve conflict with honesty, Scripture, and concrete action.",
-          url: "https://www.livewellbyjamesbell.co/tools/conflict-guide",
+          url: "https://readlivewell.com/tools/conflict-guide",
           applicationCategory: "LifestyleApplication",
           offers: { "@type": "Offer", price: "0" },
         }}

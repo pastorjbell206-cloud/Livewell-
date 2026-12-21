@@ -100,7 +100,7 @@ export default function TheologySearch() {
       <SEOMeta
         title="Search the Doctrines, Creeds, and Glossary"
         description="One search across every doctrine, passage, glossary term, creed, figure, tradition, and hard question in the doctrine studies."
-        url="https://www.livewellbyjamesbell.co/theology/search"
+        url="https://readlivewell.com/theology/search"
       />
 
       <InnerHead path="/theology/search" title="Search the doctrines, creeds, and glossary" plate="lens" />

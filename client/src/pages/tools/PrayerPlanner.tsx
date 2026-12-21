@@ -125,7 +125,7 @@ export default function PrayerPlanner() {
       <SEOMeta
         title="A Weekly Prayer List You Can Keep"
         description="A private prayer list: give each person or concern a day, see today's names, and keep a dated record of answered prayer. Stays in your browser."
-        url="https://www.livewellbyjamesbell.co/tools/prayer-planner"
+        url="https://readlivewell.com/tools/prayer-planner"
       />
 
       <InnerHead path="/tools/prayer-planner" title="The Prayer Planner" line="Most of us promise to pray for someone and then forget by Thursday. Write down the people and the needs you mean to carry, give each one a day, and each day this page will hand you that day's names. When a prayer is answered, mark it, and keep the record." plate="sundial">

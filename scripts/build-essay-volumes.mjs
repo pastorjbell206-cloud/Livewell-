@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-essay-volumes.mjs — LiveWell by James Bell
+ * build-essay-volumes.mjs — LiveWell
  *
  * Gathers every standalone essay (from the code-shipped article libraries) that
  * is NOT already a chapter in one of James's 22 authored books, groups them into

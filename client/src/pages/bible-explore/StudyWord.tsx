@@ -333,7 +333,7 @@ function Finder({ note }: { note?: string }) {
       <SEOMeta
         title="Study a Bible Word in Hebrew or Greek"
         description="Look up any Hebrew or Greek word of the Bible by its English meaning or Strong's number: its dictionary entry, the books that use it, and every verse."
-        url="https://www.livewellbyjamesbell.co/study/word"
+        url="https://readlivewell.com/study/word"
       />
       <InnerHead path="/study/word" title="Study a Bible word" line="Look up a Hebrew or Greek word: its dictionary entry, the books that use it, and its verses." plate="lens" />
       {data === undefined && (
@@ -361,7 +361,7 @@ function Word({ strong }: { strong: string }) {
       <SEOMeta
         title={data?.lex ? `${data.lex.entry.tr}: ${plainGloss(data.lex.entry.g)} (${strongLabel(data.lex.key)})` : `Study a Bible word: ${strongLabel(strong)}`}
         description={`The ${LANG[lang]} word ${strongLabel(strong)} in the Study Bible: its dictionary entry, the books that use it, and its verses in the Berean Standard Bible.`}
-        url={`https://www.livewellbyjamesbell.co/study/word/${strong}`}
+        url={`https://readlivewell.com/study/word/${strong}`}
         noindex
       />
       <InnerHead

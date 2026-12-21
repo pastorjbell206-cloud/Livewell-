@@ -4,7 +4,7 @@ import { SEOMeta } from "@/components/SEOMeta";
 export default function Terms() {
   return (
     <Layout>
-      <SEOMeta title="Terms of Use" description="Terms of use for LiveWell by James Bell." />
+      <SEOMeta title="Terms of Use" description="Terms of use for LiveWell." />
       <div className="wrap" style={{ maxWidth: "800px", padding: "60px 32px" }}>
         <h1 style={{ fontSize: "clamp(32px, 4vw, 48px)", fontFamily: "var(--F)", fontWeight: 300, marginBottom: "32px", color: "var(--ink)" }}>
           Terms of Use

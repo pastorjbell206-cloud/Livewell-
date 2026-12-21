@@ -104,7 +104,7 @@ describe("validate-questions.mjs", () => {
     }, new RegExp(`outside\\.tsx: links the pending page ${PENDING_RE}`), { QUESTIONS_SCAN: "" }],
     ["a pending page in the sitemap", (_d, e) => {
       e(PENDING_PIECE, (j) => { j.status = "pending"; });
-      fs.writeFileSync(path.join(tmp, "outside.tsx"), `<url><loc>https://www.livewellbyjamesbell.co${PENDING_PATH}</loc></url>\n`);
+      fs.writeFileSync(path.join(tmp, "outside.tsx"), `<url><loc>https://readlivewell.com${PENDING_PATH}</loc></url>\n`);
     }, new RegExp(`outside\\.tsx: links the pending page ${PENDING_RE}`), { QUESTIONS_SCAN: "" }],
   ];
 

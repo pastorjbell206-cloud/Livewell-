@@ -20,7 +20,7 @@ import GIVING_FACTS from "../client/src/lib/giving.json";
 import { publicProcedure, router } from "./_core/trpc";
 import { createDownloadGiftCheckoutSession, createGiftCheckoutSession, isStripeConfigured } from "./stripe-service";
 
-const PRODUCTION_SITE_URL = "https://www.livewellbyjamesbell.co";
+const PRODUCTION_SITE_URL = "https://readlivewell.com";
 
 function givingOpen(): boolean {
   return GIVING_FACTS.open === true && isStripeConfigured();

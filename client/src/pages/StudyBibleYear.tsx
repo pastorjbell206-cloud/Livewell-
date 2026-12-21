@@ -53,7 +53,7 @@ export default function StudyBibleYear() {
       <SEOMeta
         title="Read the Bible in a Year: The 2027 Plan"
         description="A daily Bible reading plan for 2027: all 1,189 chapters in a year, in the order the story happened, with your place kept on this device."
-        url="https://www.livewellbyjamesbell.co/study/bible/guides/whole-story-2027"
+        url="https://readlivewell.com/study/bible/guides/whole-story-2027"
       />
       <PageHead
         eyebrow={

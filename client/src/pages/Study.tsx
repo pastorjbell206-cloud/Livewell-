@@ -83,7 +83,7 @@ export default function Study() {
       <SEOMeta
         title="Study the Bible and Church History"
         description="Study the whole Bible with notes on every chapter, then the church's history, its creeds, and the world the Bible was written in. Free."
-        url="https://www.livewellbyjamesbell.co/study"
+        url="https://readlivewell.com/study"
       />
 
       <PageHead

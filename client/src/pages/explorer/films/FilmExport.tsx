@@ -83,7 +83,7 @@ declare global {
   }
 }
 
-const SITE = "www.livewellbyjamesbell.co";
+const SITE = "readlivewell.com";
 
 export default function FilmExport({
   film,
@@ -238,7 +238,7 @@ export default function FilmExport({
         aria-hidden={at >= n ? undefined : true}
       >
         <Roundel slug={mark} className="fx-card__mark" />
-        <p className="fx-card__site">LiveWell by James Bell</p>
+        <p className="fx-card__site">LiveWell</p>
         <p className="fx-card__url">{SITE}</p>
         <p className="fx-card__more">
           Watch it there, step through it, and read more:

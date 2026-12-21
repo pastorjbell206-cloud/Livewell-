@@ -95,7 +95,7 @@ export default function ExplorerStop() {
           <SEOMeta
             title="Bible Explorer"
             description="The whole Bible as one story, on one map, for ages 7 to 16."
-            url={`https://www.livewellbyjamesbell.co${EXPLORER_PATH}`}
+            url={`https://readlivewell.com${EXPLORER_PATH}`}
             noindex
           />
           <LoadFailed
@@ -150,7 +150,7 @@ function StopPage({
     .reverse()
     .find(s => s.status === "finished");
   const threads = threadsAt(slug, index.threads);
-  const url = `https://www.livewellbyjamesbell.co${stopHref(slug)}`;
+  const url = `https://readlivewell.com${stopHref(slug)}`;
   const actLine = summary ? `${summary.actLabel}: ${summary.actTitle}` : "";
 
   if (!finished) {

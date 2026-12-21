@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist/public");
-const GENERIC_TITLE = "LiveWell by James Bell"; // the shell's default <title>
+const GENERIC_TITLE = "LiveWell"; // the shell's default <title>
 
 if (!fs.existsSync(DIST)) {
   console.error(`[verify-seo] no dist output at ${DIST}. Run: pnpm run build && pnpm run prerender`);

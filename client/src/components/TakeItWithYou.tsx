@@ -56,13 +56,13 @@ function canShare(): boolean {
 /** The page's full address on the site the reader is on. */
 export function absoluteUrl(path: string): string {
   if (/^https?:\/\//i.test(path)) return path;
-  const origin = typeof window !== "undefined" ? window.location.origin : "https://www.livewellbyjamesbell.co";
+  const origin = typeof window !== "undefined" ? window.location.origin : "https://readlivewell.com";
   return `${origin}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 /** A mailto: link the reader sends to themselves (they type their own address). */
 export function emailHref(title: string, url: string, summary?: string): string {
-  const body = `${summary ? `${summary}\n\n` : ""}${url}\n\nFrom LiveWell by James Bell`;
+  const body = `${summary ? `${summary}\n\n` : ""}${url}\n\nFrom LiveWell`;
   return `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
 

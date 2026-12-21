@@ -1005,14 +1005,14 @@ export default function SpiritualGifts() {
         title="Spiritual Gifts Self-Check: Eight Gifts"
         description="An original self-check on eight gifts Scripture names, from teaching and mercy to hospitality and sharing the faith. Not a test. Answers stay on your device."
         keywords="spiritual gifts self-check, spiritual gifts test, spiritual gifts inventory, gifts of the Spirit, Romans 12, 1 Corinthians 12, Ephesians 4, 1 Peter 4, serving in the church"
-        url="https://www.livewellbyjamesbell.co/tools/spiritual-gifts"
+        url="https://readlivewell.com/tools/spiritual-gifts"
         structuredData={{
           "@context": "https://schema.org",
           "@type": "WebApplication",
           name: "Spiritual Gifts Self-Check",
           description:
             "A 32-statement self-check on eight gifts Scripture names, built from Romans 12, 1 Corinthians 12, Ephesians 4, and 1 Peter 4. Not a test or a diagnosis.",
-          url: "https://www.livewellbyjamesbell.co/tools/spiritual-gifts",
+          url: "https://readlivewell.com/tools/spiritual-gifts",
           applicationCategory: "LifestyleApplication",
           offers: { "@type": "Offer", price: "0" },
         }}

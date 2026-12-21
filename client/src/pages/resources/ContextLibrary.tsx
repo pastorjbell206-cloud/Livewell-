@@ -81,7 +81,7 @@ export default function ContextLibrary() {
       <SEOMeta
         title="Bible Background: The World Behind the Bible"
         description="Free guides to the world the Bible was written in: the Old Testament's neighbors, Jewish life in Jesus's day, the Roman world, and honor and shame."
-        url="https://www.livewellbyjamesbell.co/resources/context"
+        url="https://readlivewell.com/resources/context"
       />
       {items === null && !failed && <span hidden data-lw-loading />}
 

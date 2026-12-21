@@ -236,7 +236,7 @@ export default function ReadingPaths() {
   return (
     <>
       <SEOMeta
-        title="Reading Paths — LiveWell by James Bell"
+        title="Reading Paths — LiveWell"
         description="Curated reading paths through marriage, doubt, pastoral life, parenting, justice, and the post-Christian reckoning. Start where the weight is heaviest."
         keywords="reading paths, curated essays, marriage, doubt, pastoral burnout, parenting, justice, theology"
       />

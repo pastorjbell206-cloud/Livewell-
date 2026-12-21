@@ -594,7 +594,7 @@ export default function Diagnostic() {
       <SEOMeta
         title="Where Are You With God? A Short Self-Check"
         description="Eight questions in four areas, for reflection, not a test: how you treat people, handle doubt, work and rest, and pray. Your answers stay on your device."
-        url="https://www.livewellbyjamesbell.co/diagnostic"
+        url="https://readlivewell.com/diagnostic"
       />
 
       <InnerHead path="/diagnostic" title="Where are you with God right now?" line="This is a self-check for honest reflection, not a test or a diagnosis, and your answers stay on this device. Eight questions about how you love, think, work, rest, and pray take about three minutes. At the end you'll get a plain reading of your answers and a few specific places to go next." plate="compass" />

@@ -198,7 +198,7 @@ export default function BibleWords() {
       <SEOMeta
         title="Key Words of the Bible, in Hebrew and Greek"
         description="Every key word the Study Bible's book pages explain, in one searchable list: the Hebrew and Greek behind the English, each in its own book's words, with links."
-        url="https://www.livewellbyjamesbell.co/study/words"
+        url="https://readlivewell.com/study/words"
       />
       <InnerHead path="/study/words" title="Key words of the Bible" line="The words the book pages stop to explain, in one list. Search it, or go by language." plate="lens" />
       {data === undefined && (

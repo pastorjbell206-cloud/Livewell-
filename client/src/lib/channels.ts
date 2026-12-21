@@ -123,7 +123,7 @@ export const PERSON_SAME_AS: string[] = liveChannels().filter((c) => c.owner ===
 /** Profiles that identify LiveWell as a publication. */
 export const ORG_SAME_AS: string[] = liveChannels().filter((c) => c.owner === "org").map((c) => c.url);
 
-/** Stable entity IDs. Do not change these once they have shipped. */
-export const PERSON_ID = "https://www.livewellbyjamesbell.co/about#james-bell";
-export const ORG_ID = "https://www.livewellbyjamesbell.co/#organization";
-export const SITE_ID = "https://www.livewellbyjamesbell.co/#website";
+/** Stable entity IDs on the canonical host. Domain migration updated the host; the fragment stays. */
+export const PERSON_ID = "https://readlivewell.com/about#james-bell";
+export const ORG_ID = "https://readlivewell.com/#organization";
+export const SITE_ID = "https://readlivewell.com/#website";

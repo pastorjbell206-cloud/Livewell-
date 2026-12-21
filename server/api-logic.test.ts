@@ -4,10 +4,10 @@ import { generateRobotsTxt } from "./sitemap-generator";
 
 describe("robots.txt generation", () => {
   it("generates valid robots.txt with sitemap URL", () => {
-    const result = generateRobotsTxt("https://www.livewellbyjamesbell.co");
+    const result = generateRobotsTxt("https://readlivewell.com");
     expect(result).toContain("User-agent: *");
     expect(result).toContain("Allow: /");
-    expect(result).toContain("Sitemap: https://www.livewellbyjamesbell.co/sitemap.xml");
+    expect(result).toContain("Sitemap: https://readlivewell.com/sitemap.xml");
     expect(result).toContain("Disallow: /admin/");
     expect(result).toContain("Disallow: /api/");
   });

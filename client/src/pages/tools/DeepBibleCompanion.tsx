@@ -2451,7 +2451,7 @@ export default function DeepBibleCompanion() {
         <div className="db-print">
           <h1>Deep Bible Study Companion</h1>
           <div className="db-print-meta">
-            {selectedBook.name} — your marked study, printed {fmtDate(new Date().toISOString())} · livewellbyjamesbell.co
+            {selectedBook.name} — your marked study, printed {fmtDate(new Date().toISOString())} · readlivewell.com
           </div>
           {selectedBook.passages.map(p => {
             const layers = bookMarks.filter(m => m.ref === p.ref).map(m => m.layer);

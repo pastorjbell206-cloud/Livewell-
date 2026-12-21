@@ -32,7 +32,7 @@ import { answerHref } from "@/lib/askQuestion";
 import { copyToClipboard } from "@/lib/clipboard";
 import { isPublicEssay } from "@/lib/shelf";
 
-const SITE = "https://www.livewellbyjamesbell.co";
+const SITE = "https://readlivewell.com";
 
 function iconFor(href: string): LucideIcon {
   if (href.startsWith("/tools/test-the-case")) return Scale;

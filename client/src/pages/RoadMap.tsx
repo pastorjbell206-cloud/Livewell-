@@ -115,7 +115,7 @@ export default function RoadMap() {
       <SEOMeta
         title="Books in Progress"
         description="The books James Bell has on the shelf today and the ones he plans to write next, on one page."
-        url="https://www.livewellbyjamesbell.co/roadmap"
+        url="https://readlivewell.com/roadmap"
         noindex
       />
 

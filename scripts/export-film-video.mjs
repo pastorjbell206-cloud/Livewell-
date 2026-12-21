@@ -177,7 +177,7 @@ function recordingScript(f, level, cut) {
     const verse = s.verse ? ` ${refInWords(s.verse.ref)}: ${s.verse.text}` : "";
     lines.push(`${String(k + 1).padStart(2, "0")}-${s.id}: ${said}${verse}`);
   });
-  lines.push("99-end: LiveWell by James Bell. www.livewellbyjamesbell.co.");
+  lines.push("99-end: LiveWell. readlivewell.com.");
   return lines;
 }
 

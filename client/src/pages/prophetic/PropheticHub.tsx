@@ -32,7 +32,7 @@ export default function PropheticHub({ config }: { config: SectionConfig }) {
 
   return (
     <Layout>
-      <SEOMeta title={`${config.label} — ${config.hero.title}`} description={config.hero.text.slice(0, 180)} url={`https://www.livewellbyjamesbell.co${config.base}`} />
+      <SEOMeta title={`${config.label} — ${config.hero.title}`} description={config.hero.text.slice(0, 180)} url={`https://readlivewell.com${config.base}`} />
 
       {/* HERO */}
       <section style={{ background: "var(--charcoal)", padding: "var(--s-7) var(--s-4) var(--s-6)", color: "var(--charcoal-fg)" }}>
