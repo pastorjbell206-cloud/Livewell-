@@ -19,7 +19,7 @@ import { useLocationProperty } from "wouter/use-browser-location";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Copy, Link2, NotebookPen, PencilLine, SlidersHorizontal, X } from "lucide-react";
 
 import Layout from "@/components/Layout";
-import { SEOMeta } from "@/components/SEOMeta";
+import { SEOMeta, getLearningResourceSchema } from "@/components/SEOMeta";
 import { chapterSearchDescription, chapterSearchTitle } from "@/lib/chapterHead";
 import { LoadFailed } from "@/components/LoadFailed";
 import { copyToClipboard } from "@/lib/clipboard";
@@ -456,6 +456,11 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
         description={chapterSearchDescription(chapterBookName(book), chapter, note, original)}
         url={`https://www.livewellbyjamesbell.co/study/bible/${book.slug}/${chapter}`}
         type="article"
+        structuredData={getLearningResourceSchema(
+          `${chapterBookName(book)} ${chapter}${note?.title ? `: ${note.title}` : ""}`,
+          `https://www.livewellbyjamesbell.co/study/bible/${book.slug}/${chapter}`,
+          `${chapterBookName(book)} ${chapter}`,
+        )}
       />
       <section className="sb-head" style={{ background: "var(--bone)", padding: "var(--s-3) var(--gutter) var(--s-2)", borderBottom: "1px solid var(--border)" }}>
         <div style={frame}>
