@@ -59,7 +59,7 @@ export default function LifeDomain() {
 
   return (
     <Layout>
-      {data && <SEOMeta title={`${data.title} — Integrated Life`} description={data.subtitle} url={`https://www.livewellbyjamesbell.co/life/${slug}`} />}
+      {data && <SEOMeta title={`${data.title} — Integrated Life`} description={data.subtitle} url={`https://readlivewell.com/life/${slug}`} />}
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

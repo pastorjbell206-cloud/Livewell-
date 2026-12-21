@@ -19,7 +19,7 @@ import {
 const SAMPLE = `<?xml version="1.0" encoding="UTF-8"?>
 <rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
 <channel>
-  <title><![CDATA[LiveWell by James Bell]]></title>
+  <title><![CDATA[LiveWell]]></title>
   <link>https://jamesbell333289.substack.com</link>
   <item>
     <title><![CDATA[When the Church Forgot Its Name: Faith & “Power” in 1789]]></title>

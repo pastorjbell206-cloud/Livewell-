@@ -102,9 +102,9 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Evangelical vs. Mainline: What's the Difference?",
   description: "Evangelicals and mainline Protestants differ on the Bible and on doctrinal boundaries. The Chicago Statement (1978) marks the evangelical position.",
-  url: "https://www.livewellbyjamesbell.co/compare/evangelical-vs-mainline",
-  author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
-  publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+  url: "https://readlivewell.com/compare/evangelical-vs-mainline",
+  author: { "@type": "Person", name: "James Bell", url: "https://readlivewell.com/about" },
+  publisher: { "@type": "Organization", name: "LiveWell" },
 };
 
 /* ── styles ───────────────────────────────────────────────────────── */

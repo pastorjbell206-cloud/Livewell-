@@ -144,7 +144,7 @@ export default function Library() {
       <SEOMeta
         title="The Library — A commonplace book"
         description="A working commonplace book — quotes from Keller, Brueggemann, Peterson, Bonhoeffer, Newbigin, Bellah, Taylor, Haidt and others, curated by James Bell."
-        url="https://www.livewellbyjamesbell.co/library"
+        url="https://readlivewell.com/library"
       />
 
       {/* HERO */}

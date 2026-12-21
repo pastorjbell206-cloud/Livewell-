@@ -69,7 +69,7 @@ function newDoc(meta = {}) {
     margins: { top: MARGIN, bottom: MARGIN, left: MARGIN, right: MARGIN },
     bufferPages: true,
     info: {
-      Title: meta.Title || meta.title, Author: "James Bell", Creator: "LiveWell by James Bell",
+      Title: meta.Title || meta.title, Author: "James Bell", Creator: "LiveWell",
       CreationDate: FIXED_DATE, ModDate: FIXED_DATE,
     },
   });
@@ -146,7 +146,7 @@ function coverPage(doc, { kicker, title, subtitle }, breakAfter = true) {
   doc.fillColor(MUTED).font("Times-Italic").fontSize(10.5)
     .text("Connecting the depth of theology to the weight of everyday life.", left, 672, { width: cw, align: "center" });
   doc.fillColor(MUTED).font("Times-Roman").fontSize(9)
-    .text("livewellbyjamesbell.co", left, 706, { width: cw, align: "center", characterSpacing: 1.5 });
+    .text("readlivewell.com", left, 706, { width: cw, align: "center", characterSpacing: 1.5 });
 
   if (breakAfter) doc.addPage();
 }
@@ -395,7 +395,7 @@ function stampFooters(doc) {
     doc.page.margins.bottom = 0; // allow writing inside the bottom margin
     const w = doc.page.width;
     doc.font("Times-Roman").fontSize(8).fillColor(MUTED)
-      .text("livewellbyjamesbell.co", 0, doc.page.height - 54, {
+      .text("readlivewell.com", 0, doc.page.height - 54, {
         width: w, align: "center", lineBreak: false, characterSpacing: 1,
       });
     doc.fontSize(8).fillColor(MUTED)

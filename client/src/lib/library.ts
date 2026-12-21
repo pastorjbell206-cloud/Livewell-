@@ -57,7 +57,7 @@ function storedItems(): LibraryItem[] {
   return readStoredJSON(LIBRARY_KEY, isList, []).filter(isItem);
 }
 
-const SITE_HOST = /(^|\.)livewellbyjamesbell\.co$/i;
+const SITE_HOST = /(^|\.)(readlivewell\.com|livewellbyjamesbell\.co)$/i;
 /** Tags a shared link picks up (Facebook, Google, Mailchimp); never part of the page itself. */
 const TRACKING = /^(utm_\w+|fbclid|gclid|mc_cid|mc_eid)$/i;
 
@@ -65,7 +65,7 @@ const TRACKING = /^(utm_\w+|fbclid|gclid|mc_cid|mc_eid)$/i;
 export function libraryPath(href: string): string {
   let path = href.trim();
   try {
-    const url = new URL(path, "https://www.livewellbyjamesbell.co");
+    const url = new URL(path, "https://readlivewell.com");
     const sameHost = SITE_HOST.test(url.hostname) || (typeof window !== "undefined" && url.host === window.location.host);
     if (!sameHost) return url.toString();
     for (const key of Array.from(url.searchParams.keys())) if (TRACKING.test(key)) url.searchParams.delete(key);

@@ -113,7 +113,7 @@ describe("on a devotion's page", () => {
   it("prints the film's address in one line", async () => {
     renderAt("/family/devotions/prayer");
     await screen.findByRole("button", { name: /Watch first/ });
-    expect(document.querySelector(".tb-watch__print")?.textContent).toContain("livewellbyjamesbell.co/study/explorer/watch/prayer");
+    expect(document.querySelector(".tb-watch__print")?.textContent).toContain("readlivewell.com/study/explorer/watch/prayer");
   });
 
   it("opens the film straight away when the link asked for it", async () => {

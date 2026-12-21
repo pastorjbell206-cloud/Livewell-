@@ -1,4 +1,4 @@
-# Robots.txt for LiveWell by James Bell
+# Robots.txt for LiveWell
 
 User-agent: *
 Allow: /
@@ -38,4 +38,4 @@ Disallow: /admin
 Disallow: /api
 
 # Sitemap
-Sitemap: https://www.livewellbyjamesbell.co/sitemap.xml
+Sitemap: https://readlivewell.com/sitemap.xml

@@ -158,7 +158,7 @@ export default function TrackLeader() {
         <SEOMeta
           title={`Leader's Guide: ${track.title}`}
           description={`How to run a small group through ${track.title}, ${total} sessions: the group, the room, the order of a meeting, hard questions, and each session's group guide.`}
-          url={`https://www.livewellbyjamesbell.co${leaderHref(slug)}`}
+          url={`https://readlivewell.com${leaderHref(slug)}`}
         />
       )}
       <div className="tk-page tk-page--paper">

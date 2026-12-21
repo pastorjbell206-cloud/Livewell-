@@ -43,7 +43,7 @@ export default function NationScorecard() {
 
   return (
     <Layout>
-      <SEOMeta title="How Close Is Each Party to the Bible?" description="An even-handed measure, theme by theme, of how near the left, center, and right come to the teaching of Scripture. No party is the kingdom of God." url="https://www.livewellbyjamesbell.co/nation/scorecard" />
+      <SEOMeta title="How Close Is Each Party to the Bible?" description="An even-handed measure, theme by theme, of how near the left, center, and right come to the teaching of Scripture. No party is the kingdom of God." url="https://readlivewell.com/nation/scorecard" />
 
       <InnerHead path="/nation/scorecard" title="How close is each party to the Bible?" plate="arch">
         {data && data.intro.split("\n\n").map((p, i) => <p key={i} className="pg-head__lede">{p}</p>)}

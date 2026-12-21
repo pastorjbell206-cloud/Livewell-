@@ -118,7 +118,7 @@ function parseSearchParams(): URLSearchParams {
   return new URLSearchParams(window.location.search);
 }
 
-const SITE = "https://www.livewellbyjamesbell.co";
+const SITE = "https://readlivewell.com";
 
 /** The listing rows this page can use: the public shelf by slug, and Latest. */
 const SHELF_LISTING = shelfListingInput();

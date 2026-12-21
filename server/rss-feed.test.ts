@@ -91,7 +91,7 @@ describe("/rss.xml with no database", () => {
     expect(status).toBe(200);
     expect(headers["content-type"]).toContain("application/rss+xml");
     for (const o of ESSAY_OVERRIDES) {
-      expect(body).toContain(`<link>https://www.livewellbyjamesbell.co/writing/${o.slug}</link>`);
+      expect(body).toContain(`<link>https://readlivewell.com/writing/${o.slug}</link>`);
     }
     expect(body).not.toContain("<content:encoded>");
   });

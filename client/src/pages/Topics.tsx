@@ -90,7 +90,7 @@ export default function Topics() {
       <SEOMeta
         title="Hard Questions About Faith, by Topic"
         description="Christian nationalism, raising children in a secular age, doubt, suffering, and more. Each question opens the one page on the site that answers it best."
-        url="https://www.livewellbyjamesbell.co/topics"
+        url="https://readlivewell.com/topics"
       />
 
       <PageHead

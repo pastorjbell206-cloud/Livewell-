@@ -91,16 +91,16 @@ export default function Table() {
       name: "The Table — Disciplemaking in Homes",
       description:
         "One place for making disciples where people actually live: a free home-study curriculum, leader equipping, books, and study guides. The living room, not the classroom.",
-      url: "https://www.livewellbyjamesbell.co/table",
-      author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
-      publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+      url: "https://readlivewell.com/table",
+      author: { "@type": "Person", name: "James Bell", url: "https://readlivewell.com/about" },
+      publisher: { "@type": "Organization", name: "LiveWell" },
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.livewellbyjamesbell.co/" },
-        { "@type": "ListItem", position: 2, name: "The Table", item: "https://www.livewellbyjamesbell.co/table" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://readlivewell.com/" },
+        { "@type": "ListItem", position: 2, name: "The Table", item: "https://readlivewell.com/table" },
       ],
     },
   ];
@@ -110,7 +110,7 @@ export default function Table() {
       <SEOMeta
         title="The Table — Disciplemaking in Homes"
         description="One place for making disciples where people actually live: a free home-study curriculum, leader equipping, books, and study guides. The living room, not the classroom."
-        url="https://www.livewellbyjamesbell.co/table"
+        url="https://readlivewell.com/table"
         structuredData={structuredData}
       />
 

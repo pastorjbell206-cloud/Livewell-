@@ -321,7 +321,7 @@ export default function WisdomBooks() {
       <SEOMeta
         title="The Wisdom Books Explorer: Proverbs by Theme"
         description="Every verse of Proverbs gathered under twenty themes, a chapter for each day of the month, and the Study Bible's notes beside each chapter."
-        url="https://www.livewellbyjamesbell.co/tools/wisdom-books"
+        url="https://readlivewell.com/tools/wisdom-books"
         noindex
       />
 

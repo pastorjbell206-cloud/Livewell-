@@ -73,7 +73,7 @@ describe("the Support page, open", () => {
   it("is added to llms.txt after the newsletter, once", () => {
     const llms = read("client/public/llms.txt");
     const out = llmsWithSupport(llms, true);
-    expect(out).toContain("https://www.livewellbyjamesbell.co/support");
+    expect(out).toContain("https://readlivewell.com/support");
     expect(out.indexOf("/subscribe\n- Support this work")).toBeGreaterThan(0);
     expect(out.length).toBeGreaterThan(llms.length);
     expect(llmsWithSupport(out, true)).toBe(out);

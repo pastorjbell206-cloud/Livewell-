@@ -58,15 +58,15 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Honest Questions About Christianity: Essays for Skeptics and Seekers",
   description: "Ten hard questions about God, the Bible, suffering, and the church, answered at length by a pastor.",
-  url: "https://www.livewellbyjamesbell.co/honest-questions",
+  url: "https://readlivewell.com/honest-questions",
   author: {
     "@type": "Person",
     name: "James Bell",
-    url: "https://www.livewellbyjamesbell.co/about",
+    url: "https://readlivewell.com/about",
   },
   publisher: {
     "@type": "Organization",
-    name: "LiveWell by James Bell",
+    name: "LiveWell",
   },
 };
 

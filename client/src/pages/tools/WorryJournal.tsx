@@ -124,7 +124,7 @@ export default function WorryJournal() {
       <SEOMeta
         title="A Bedtime Worry Journal (Five Minutes)"
         description="A private evening journal for worry: name it, sort what is yours to do from what is not, pray, and later see how your worries turned out."
-        url="https://www.livewellbyjamesbell.co/tools/worry-journal"
+        url="https://readlivewell.com/tools/worry-journal"
       />
 
       <InnerHead path="/tools/worry-journal" title="The Worry Journal" line="Five minutes before bed. Name what you are worried about, sort the one thing that is yours to do tomorrow from what is not yours to carry, and hand the rest to God in a sentence of prayer. After a few days, each worry will ask how it turned out." plate="sundial">

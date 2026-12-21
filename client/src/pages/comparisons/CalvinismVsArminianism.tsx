@@ -111,9 +111,9 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Calvinism vs. Arminianism: What's the Difference?",
   description: "Calvinists say God chose the saved before the world began. Arminians say God elects on foreseen faith. Dort (1618-1619) answered the Remonstrance.",
-  url: "https://www.livewellbyjamesbell.co/compare/calvinism-vs-arminianism",
-  author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
-  publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+  url: "https://readlivewell.com/compare/calvinism-vs-arminianism",
+  author: { "@type": "Person", name: "James Bell", url: "https://readlivewell.com/about" },
+  publisher: { "@type": "Organization", name: "LiveWell" },
 };
 
 /* ── styles ───────────────────────────────────────────────────────── */

@@ -136,7 +136,7 @@ export default function HistoryPeople() {
       <SEOMeta
         title="People of Church History, A to Z"
         description="The people who carried the faith from the apostles to today, A to Z and by the age they lived in: their years, their place, and why they matter."
-        url="https://www.livewellbyjamesbell.co/theology/history/people"
+        url="https://readlivewell.com/theology/history/people"
       />
       {!failed && figures.length === 0 && <span hidden data-lw-loading />}
 

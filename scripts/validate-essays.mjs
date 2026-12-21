@@ -98,8 +98,8 @@ function proseProblems(field, text, strictDashes) {
   return out;
 }
 
-/** The site by its full address (CLAUDE.md Decision Log: the www host, and the apex that 301s to it). */
-const OWN_SITE = /^https?:\/\/(?:www\.)?livewellbyjamesbell\.com?(?=[/?#]|$)/i;
+/** The site by its full address (canonical apex, www, and the former host that 301s here). */
+const OWN_SITE = /^https?:\/\/(?:www\.)?(?:readlivewell\.com|livewellbyjamesbell\.com?)(?=[/?#]|$)/i;
 
 /** Does an internal link reach a public page directly? null when it does. */
 function linkProblem(href, shelf) {

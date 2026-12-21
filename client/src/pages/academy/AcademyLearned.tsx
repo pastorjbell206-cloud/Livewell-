@@ -64,7 +64,7 @@ export default function AcademyLearned() {
       <SEOMeta
         title="What I've Learned: Your Academy Record | LiveWell"
         description="Your sessions, your answers and your certificates from the LiveWell Academy, kept on this device only."
-        url="https://www.livewellbyjamesbell.co/academy/learned"
+        url="https://readlivewell.com/academy/learned"
         noindex
       />
       <div className="tk-page ac-page">

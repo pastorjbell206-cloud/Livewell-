@@ -41,7 +41,7 @@ import "@/pages/bible-explore/explore.css";
  */
 const isLiveHref = (href: string) => isPublicEssayHref(href) && (SKEPTIC_TRACK_LIVE || !/^\/skeptic-track(?:[/?#]|$)/.test(href));
 
-const SITE = "https://www.livewellbyjamesbell.co";
+const SITE = "https://readlivewell.com";
 const wrap = { maxWidth: "var(--w-default)", margin: "0 auto" } as const;
 const column = { maxWidth: "var(--w-prose)", margin: "0 auto" } as const;
 

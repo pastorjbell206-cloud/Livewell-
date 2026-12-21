@@ -64,15 +64,15 @@ const webPageSchema = {
   name: "Why Are People Leaving Church? 8 Questions Answered Honestly",
   description:
     "Why are people leaving the church? Statistics, reasons by age group, denominational losses, and what congregations can do. Honest answers from a working pastor.",
-  url: "https://www.livewellbyjamesbell.co/faq/why-are-people-leaving-church",
+  url: "https://readlivewell.com/faq/why-are-people-leaving-church",
   author: {
     "@type": "Person",
     name: "James Bell",
-    url: "https://www.livewellbyjamesbell.co/about",
+    url: "https://readlivewell.com/about",
   },
   publisher: {
     "@type": "Organization",
-    name: "LiveWell by James Bell",
+    name: "LiveWell",
   },
 };
 
@@ -80,9 +80,9 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.livewellbyjamesbell.co/" },
-    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://www.livewellbyjamesbell.co/faq" },
-    { "@type": "ListItem", position: 3, name: "Why are people leaving church?", item: "https://www.livewellbyjamesbell.co/faq/why-are-people-leaving-church" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://readlivewell.com/" },
+    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://readlivewell.com/faq" },
+    { "@type": "ListItem", position: 3, name: "Why are people leaving church?", item: "https://readlivewell.com/faq/why-are-people-leaving-church" },
   ],
 };
 

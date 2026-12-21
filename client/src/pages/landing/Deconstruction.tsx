@@ -110,15 +110,15 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Faith Deconstruction: When Questions Become the Path Forward",
   description: "Honest theology for anyone deconstructing, questioning, or rebuilding their faith. Essays from a pastor who believes your questions are not the enemy.",
-  url: "https://www.livewellbyjamesbell.co/deconstruction",
+  url: "https://readlivewell.com/deconstruction",
   author: {
     "@type": "Person",
     name: "James Bell",
-    url: "https://www.livewellbyjamesbell.co/about",
+    url: "https://readlivewell.com/about",
   },
   publisher: {
     "@type": "Organization",
-    name: "LiveWell by James Bell",
+    name: "LiveWell",
   },
 };
 

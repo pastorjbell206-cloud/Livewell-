@@ -61,7 +61,7 @@ vi.mock("../client/src/lib/giving.json", () => ({
 
 const TEST_KEY = "sk_test_made_up_for_the_giving_tests";
 const CHECKOUT_URL = "https://checkout.stripe.com/c/pay/cs_test_download_gift";
-const SITE = "https://www.livewellbyjamesbell.co";
+const SITE = "https://readlivewell.com";
 
 describe("the amounts data", () => {
   it("every download has a known kind, a title, and a suggested gift on the ladder", () => {
@@ -301,7 +301,7 @@ describe("giving with a download, in both runtimes, open", () => {
       {
         method: method ?? (mutation ? "POST" : "GET"),
         url: `/api/trpc/${proc}?batch=1`,
-        headers: { host: "www.livewellbyjamesbell.co", "x-forwarded-proto": "https" },
+        headers: { host: "readlivewell.com", "x-forwarded-proto": "https" },
         query: {},
         body: mutation ? { "0": { json: input } } : undefined,
       },

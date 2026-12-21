@@ -113,9 +113,9 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Orthodox vs. Catholic: What's the Difference?",
   description: "Orthodox and Catholic Christians differ mainly on authority: seven ecumenical councils for the Orthodox, universal papal jurisdiction for Catholics.",
-  url: "https://www.livewellbyjamesbell.co/compare/orthodox-vs-catholic",
+  url: "https://readlivewell.com/compare/orthodox-vs-catholic",
   author: { "@type": "Person", name: "James Bell", url: `${SITE_URL}/about` },
-  publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+  publisher: { "@type": "Organization", name: "LiveWell" },
 };
 
 /* ── styles ───────────────────────────────────────────────────────── */

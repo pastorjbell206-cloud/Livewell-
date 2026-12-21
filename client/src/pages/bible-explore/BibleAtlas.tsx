@@ -182,7 +182,7 @@ export default function BibleAtlas() {
       <SEOMeta
         title="The Bible Atlas: Every Place the Book Pages Map"
         description="Every place the Study Bible's book pages put on a map, on four drawn maps from Rome to Ur. Choose a place to see the books and chapters that name it."
-        url="https://www.livewellbyjamesbell.co/study/atlas"
+        url="https://readlivewell.com/study/atlas"
       />
       <InnerHead path="/study/atlas" title="The Bible atlas" line="Every place the book pages put on a map. Choose one to see the books and chapters that name it." plate="compass" />
       {data === undefined && (

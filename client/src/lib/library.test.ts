@@ -13,7 +13,7 @@ afterEach(() => {
 
 describe("libraryPath", () => {
   it("keeps one spelling per page", () => {
-    expect(libraryPath("https://www.livewellbyjamesbell.co/help/grief/")).toBe("/help/grief");
+    expect(libraryPath("https://readlivewell.com/help/grief/")).toBe("/help/grief");
     expect(libraryPath("/plans/anxiety#week-3")).toBe("/plans/anxiety");
     expect(libraryPath("/tools/test-the-case?case=evil")).toBe("/tools/test-the-case?case=evil");
     expect(libraryPath("/")).toBe("/");

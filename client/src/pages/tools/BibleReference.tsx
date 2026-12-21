@@ -1347,7 +1347,7 @@ export default function BibleReference() {
           name: "What the Bible Actually Says About…",
           description:
             "A comprehensive topical reference covering 15 life topics with full biblical data, interpretive range, and practical application.",
-          url: "https://www.livewellbyjamesbell.co/tools/bible-says",
+          url: "https://readlivewell.com/tools/bible-says",
           applicationCategory: "ReligiousApp",
           offers: { "@type": "Offer", price: "0" },
         }}

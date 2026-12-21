@@ -85,7 +85,7 @@ export default function TheologyBiblical() {
       <SEOMeta
         title="Biblical Theology — How the Whole Bible Fits"
         description="The Bible as one story that climaxes in Christ: the storyline in acts, the great themes from Genesis to Revelation, and how the New Testament reads the Old."
-        url="https://www.livewellbyjamesbell.co/theology/biblical"
+        url="https://readlivewell.com/theology/biblical"
       />
 
       {/* HERO */}

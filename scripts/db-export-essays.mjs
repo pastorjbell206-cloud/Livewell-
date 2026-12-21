@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * db-export-essays.mjs — LiveWell by James Bell
+ * db-export-essays.mjs — LiveWell
  *
  * Pulls every essay (full body) out of the live database into
  * scripts/.essays-export.json, which voice-audit.mjs then reads. Connects with

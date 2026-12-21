@@ -164,7 +164,7 @@ export default function Home() {
       <SEOMeta
         title="LiveWell: Know What You Believe, and Why | James Bell"
         description={META_DESCRIPTION}
-        url="https://www.livewellbyjamesbell.co"
+        url="https://readlivewell.com"
         type="website"
         structuredData={[getOrganizationSchema(), getWebSiteSchema()]}
       />

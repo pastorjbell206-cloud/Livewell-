@@ -682,7 +682,7 @@ export default function MarriageAssessment() {
           name: "Marriage Health Self-Check",
           description:
             "A private self-check for reflection: fifteen statements across five areas of marriage, with specific next steps and safety first.",
-          url: "https://www.livewellbyjamesbell.co/tools/marriage-assessment",
+          url: "https://readlivewell.com/tools/marriage-assessment",
           applicationCategory: "LifestyleApplication",
           offers: { "@type": "Offer", price: "0" },
         }}

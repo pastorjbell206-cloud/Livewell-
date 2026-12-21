@@ -145,6 +145,8 @@ function rateLimited(req: VercelRequest, bucket: string, limit: number, windowMs
 function getAllowedOrigin(req: VercelRequest): string {
   const origin = req.headers.origin || "";
   const allowed = [
+    "https://readlivewell.com",
+    "https://www.readlivewell.com",
     "https://www.livewellbyjamesbell.co",
     "https://livewellbyjamesbell.co",
   ];
@@ -1132,7 +1134,7 @@ async function leadMagnetSignup(req: VercelRequest, res: VercelResponse) {
 
 async function sitemap(_req: VercelRequest, res: VercelResponse) {
   try {
-    const base = "https://www.livewellbyjamesbell.co";
+    const base = "https://readlivewell.com";
     // Fallback sitemap only (vercel serves the committed file first). No
     // redirect sources here: a 301ing URL must never be advertised.
     const staticPaths = ["/", "/writing", "/books", "/about", "/search", "/start", "/tools", "/membership", "/resources"];
@@ -2566,7 +2568,7 @@ async function robotsTxt(_req: VercelRequest, res: VercelResponse) {
     "Allow: /",
     "Disallow: /api/admin/",
     "",
-    "Sitemap: https://www.livewellbyjamesbell.co/api/sitemap.xml",
+    "Sitemap: https://readlivewell.com/api/sitemap.xml",
     "",
   ].join("\n");
   res.setHeader("Content-Type", "text/plain; charset=utf-8");
@@ -3117,8 +3119,8 @@ export function rssItems(
 }
 
 async function rssLiveWell(_req: VercelRequest, res: VercelResponse) {
-  const SITE_URL = "https://www.livewellbyjamesbell.co";
-  const SITE_NAME = "LiveWell by James Bell";
+  const SITE_URL = "https://readlivewell.com";
+  const SITE_NAME = "LiveWell";
   const DESC = "Theology that carries the weight of everyday life. Essays on faith, justice, marriage, parenting, and pastoral ministry by James Bell.";
   try {
     // The essay files need no database, so a database failure still leaves a
@@ -3344,7 +3346,7 @@ const EBOOKS: Record<string, EbookConfig> = {
   },
 };
 
-const PRODUCTION_SITE_URL = "https://www.livewellbyjamesbell.co";
+const PRODUCTION_SITE_URL = "https://readlivewell.com";
 
 function getStripe(): Stripe | null {
   const key = process.env.STRIPE_SECRET_KEY?.trim();
@@ -3716,7 +3718,7 @@ async function adminAnalytics(req: VercelRequest, res: VercelResponse) {
           "GROUP BY host ORDER BY n DESC LIMIT 20"
         );
         referrers = (rows as any[])
-          .filter((x) => x.host && !String(x.host).includes("livewellbyjamesbell"))
+          .filter((x) => x.host && !String(x.host).includes("livewellbyjamesbell") && !String(x.host).includes("readlivewell"))
           .slice(0, 10)
           .map((x) => ({ host: String(x.host), views: Number(x.n) }));
       } catch { /* noop */ }

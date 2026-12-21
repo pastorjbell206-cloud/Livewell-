@@ -160,7 +160,7 @@ export default function BibleThemes() {
       <SEOMeta
         title="Themes of the Bible, Book by Book"
         description="Every theme the Study Bible's 66 book pages name, in one searchable list, each with its own book's paragraph and a link to the book."
-        url="https://www.livewellbyjamesbell.co/study/themes"
+        url="https://readlivewell.com/study/themes"
       />
       <InnerHead path="/study/themes" title="Themes of the Bible" line="Every theme the book pages name, each in its own book's words. Search them, or go by letter." plate="tree" />
       {data === undefined && (

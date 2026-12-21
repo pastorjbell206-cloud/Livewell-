@@ -214,7 +214,7 @@ export default function RuleOfLife() {
       <SEOMeta
         title="Build a Weekly Rhythm of Prayer and Rest"
         description="A rule of life is a trellis, a few rhythms you return to so grace can reach you. Choose practices across prayer, rest, and more, and build one to keep."
-        url="https://www.livewellbyjamesbell.co/tools/rule-of-life"
+        url="https://readlivewell.com/tools/rule-of-life"
       />
 
       <InnerHead path="/tools/rule-of-life" title="Build a rule of life" line="You are formed by what you repeatedly do. A rule of life is not a list of demands to fail at. It is a trellis, a few chosen rhythms you keep returning to, so that the life of God can grow up them. Choose what you can actually sustain. Begin small." plate="sundial" />

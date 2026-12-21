@@ -240,7 +240,7 @@ export default function PassageContext() {
       <SEOMeta
         title="Read Any Bible Verse in Context"
         description="Enter any Bible reference and see it in context: who wrote it and why, its genre, the flow of the argument, and the questions to ask of it."
-        url="https://www.livewellbyjamesbell.co/theology/passage"
+        url="https://readlivewell.com/theology/passage"
       />
 
       {/* HERO + INPUT */}

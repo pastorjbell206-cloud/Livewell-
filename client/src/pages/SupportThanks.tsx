@@ -18,7 +18,7 @@ export default function SupportThanks() {
       <SEOMeta
         title="Thank You for Your Gift"
         description="A thank-you to readers who give to keep LiveWell free for everyone."
-        url="https://www.livewellbyjamesbell.co/support/thanks"
+        url="https://readlivewell.com/support/thanks"
         noindex
       />
 

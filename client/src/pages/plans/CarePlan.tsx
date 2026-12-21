@@ -116,7 +116,7 @@ export default function CarePlan() {
 
   return (
     <Layout>
-      {data && <SEOMeta title={`${data.title} — An Eight-Week Guided Plan`} description={data.subtitle} url={`https://www.livewellbyjamesbell.co/plans/${slug}`} />}
+      {data && <SEOMeta title={`${data.title} — An Eight-Week Guided Plan`} description={data.subtitle} url={`https://readlivewell.com/plans/${slug}`} />}
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

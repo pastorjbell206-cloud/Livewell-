@@ -13,7 +13,7 @@ export default function ExploreCulture() {
         <SEOMeta
           title="Christianity and Culture: Faith, Nation and History"
           description="How every age and place has read the Bible, Christ and the nation, and the wrongs done inside the church and out, faced honestly."
-          url="https://www.livewellbyjamesbell.co/explore/culture"
+          url="https://readlivewell.com/explore/culture"
         />
       }
     />

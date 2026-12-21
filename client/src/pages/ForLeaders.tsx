@@ -47,7 +47,7 @@ export default function ForLeaders() {
       <SEOMeta
         title="For Church Leaders — Resources for the Work"
         description="Leadership formation, prophetic witness, and pastoral wisdom for elders, deacons, and ministry leaders."
-        url="https://www.livewellbyjamesbell.co/for-leaders"
+        url="https://readlivewell.com/for-leaders"
       />
 
       {/* HERO */}

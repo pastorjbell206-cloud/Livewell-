@@ -197,7 +197,7 @@ describe("validate-essays", () => {
     expect(problems("The steel manufacturing towns of Ohio emptied.")).toBe("");
     expect(problems("That is self implication.")).toContain('rulebook leakage "self implication"');
     expect(problems("Steelmanning it would help.")).toContain('rulebook leakage "Steelmanning"');
-    expect(problems(`Read [it](https://www.livewellbyjamesbell.co/writing/${LIVE}).`)).toContain(`use the path alone (/writing/${LIVE})`);
+    expect(problems(`Read [it](https://readlivewell.com/writing/${LIVE}).`)).toContain(`use the path alone (/writing/${LIVE})`);
     expect(problems("\n\nA Second Title\n=====\n\nMore.")).toContain("underlined with =");
     expect(problems("\n\n> You only have I known.\n> — Amos 3:2")).toContain("em-dash");
     expect(problems("\n\n> You only have I known!\n> (Amos 3:2)")).toBe("");

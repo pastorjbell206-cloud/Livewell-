@@ -8,7 +8,7 @@ const link: React.CSSProperties = { color: "var(--mustard-text)", textDecoration
 export default function Privacy() {
   return (
     <Layout>
-      <SEOMeta title="Privacy Policy" description="How LiveWell by James Bell handles your data: what we collect, how visits are measured, payments, and your choices." />
+      <SEOMeta title="Privacy Policy" description="How LiveWell handles your data: what we collect, how visits are measured, payments, and your choices." />
       <div className="wrap" style={{ maxWidth: "800px", padding: "60px 32px" }}>
         <h1 style={{ fontSize: "clamp(32px, 4vw, 48px)", fontFamily: "var(--F)", fontWeight: 300, marginBottom: "32px", color: "var(--ink)" }}>
           Privacy Policy
@@ -16,7 +16,7 @@ export default function Privacy() {
         <div style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: "1.8", color: "var(--ink2)" }}>
           <p style={p}><strong>Last updated:</strong> November 2026</p>
           <p style={p}>
-            This policy explains what LiveWell by James Bell collects, how it is used, and the choices you have. The short version: we collect the
+            This policy explains what LiveWell collects, how it is used, and the choices you have. The short version: we collect the
             least we can, we never sell your information, and the only personal detail we ask for is an email address you choose to give.
           </p>
 

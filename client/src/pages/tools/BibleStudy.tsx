@@ -312,7 +312,7 @@ export default function BibleStudy() {
           name: "Bible Study Guide",
           description:
             "Study any book of the Bible with theological depth. Key themes, study questions, and reading strategies for 12 essential books.",
-          url: "https://www.livewellbyjamesbell.co/tools/bible-study",
+          url: "https://readlivewell.com/tools/bible-study",
           applicationCategory: "ReligiousApp",
           offers: { "@type": "Offer", price: "0" },
         }}

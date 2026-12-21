@@ -131,7 +131,7 @@ export default function ProfileSurvey() {
 
   return (
     <Layout>
-      {data && <SEOMeta title={`${data.title} — A Survey for Leaders`} description={data.subtitle} url={`https://www.livewellbyjamesbell.co/leadership/survey/${slug}`} />}
+      {data && <SEOMeta title={`${data.title} — A Survey for Leaders`} description={data.subtitle} url={`https://readlivewell.com/leadership/survey/${slug}`} />}
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

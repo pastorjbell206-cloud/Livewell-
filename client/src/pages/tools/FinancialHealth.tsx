@@ -578,7 +578,7 @@ export default function FinancialHealth() {
           name: "Financial Health Self-Check",
           description:
             "A 12-question self-check on money and faith covering generosity, contentment, stewardship, and family provision. Not a diagnosis or financial advice.",
-          url: "https://www.livewellbyjamesbell.co/tools/financial-health",
+          url: "https://readlivewell.com/tools/financial-health",
           applicationCategory: "FinanceApplication",
           offers: { "@type": "Offer", price: "0" },
         }}

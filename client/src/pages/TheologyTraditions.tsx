@@ -44,7 +44,7 @@ export default function TheologyTraditions() {
       <SEOMeta
         title="Why Are There So Many Churches?"
         description="An honest, charitable guide to the major Christian traditions, Catholic to Pentecostal: what each one treasures, and the deep core they all share."
-        url="https://www.livewellbyjamesbell.co/theology/traditions"
+        url="https://readlivewell.com/theology/traditions"
       />
 
       <InnerHead path="/theology/traditions" title="Christian traditions" line="Why are there so many churches?" plate="basilica">

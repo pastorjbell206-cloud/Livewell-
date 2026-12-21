@@ -248,7 +248,7 @@ function scan(rel, abs = path.join(ROOT, rel)) {
   }
   if (!/\.(tsx?|json|txt|xml|md|html|mjs)$/.test(rel) || OWN.some((re) => re.test(rel))) return;
   // The sitemap and llms.txt write whole addresses; read them as paths.
-  const text = fs.readFileSync(abs, "utf8").replace(/https?:\/\/(?:www\.)?livewellbyjamesbell\.co(?=\/)/g, " ");
+  const text = fs.readFileSync(abs, "utf8").replace(/https?:\/\/(?:www\.)?(?:readlivewell\.com|livewellbyjamesbell\.co)(?=\/)/g, " ");
   const m = pendingRe && text.match(pendingRe);
   if (m) fail(rel, `links the pending page ${m[1]}`);
 }

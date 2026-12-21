@@ -135,7 +135,7 @@ function CareLine({ text }: { text: string }) {
 export function WatchFirstPrintLine({ film }: { film: FamilyFilm }) {
   return (
     <p className="tb-watch__print" aria-hidden="true">
-      Watch first, {aboutMinutes(film.minutes)}: livewellbyjamesbell.co{filmHref(film.slug)}
+      Watch first, {aboutMinutes(film.minutes)}: readlivewell.com{filmHref(film.slug)}
     </p>
   );
 }

@@ -188,7 +188,7 @@ export default function TheologyHistory() {
       <SEOMeta
         title="Church History, From the Apostles to Today"
         description="The church across two thousand years: the timeline by era, the councils, the heresies it rejected, and the people who carried the faith."
-        url="https://www.livewellbyjamesbell.co/theology/history"
+        url="https://readlivewell.com/theology/history"
       />
       {/* On a first load the prerendered page stays on screen until the ages
           and the course have arrived (lib/prerender-hold.ts). */}

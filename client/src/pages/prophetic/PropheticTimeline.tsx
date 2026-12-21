@@ -119,7 +119,7 @@ export default function PropheticTimeline() {
       <SEOMeta
         title="Timeline of Injustice, Inside the Church and Out"
         description="A long reckoning with the injustices of history: those done in the name of Christ, of empire, of markets, of forced utopia. No system is the kingdom."
-        url="https://www.livewellbyjamesbell.co/justice/timeline"
+        url="https://readlivewell.com/justice/timeline"
       />
 
       <InnerHead path="/justice/timeline" title="A timeline of injustice, in the church and outside it" line="No one's hands are clean." plate="basilica">

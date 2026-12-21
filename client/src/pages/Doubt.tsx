@@ -77,10 +77,10 @@ export default function Doubt() {
   return (
     <div style={{ background: "var(--paper)" }}>
       <SEOMeta
-        title="Faith Crisis & Doubt | LiveWell by James Bell"
+        title="Faith Crisis & Doubt | LiveWell"
         description="Honest theology for those with questions. Articles on faith crisis, doubting God, deconstructing faith, and finding honest belief when doubt won't go away."
         keywords="faith crisis, doubting God, deconstructing faith, is it okay to doubt, hard questions about Christianity, faith and doubt"
-        url="https://www.livewellbyjamesbell.co/doubt"
+        url="https://readlivewell.com/doubt"
         type="webpage"
       />
 

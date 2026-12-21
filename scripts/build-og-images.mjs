@@ -77,7 +77,7 @@ function svg(eyebrow, title) {
   <text x="90" y="120" fill="${MUSTARD}" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" letter-spacing="4">${esc(eyebrow.toUpperCase())}</text>
   <rect x="90" y="140" width="64" height="3" fill="${MUSTARD}"/>
   ${tspans}
-  <text x="90" y="565" fill="${MUTED}" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="1">livewellbyjamesbell.co</text>
+  <text x="90" y="565" fill="${MUTED}" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="1">readlivewell.com</text>
 </svg>`;
 }
 

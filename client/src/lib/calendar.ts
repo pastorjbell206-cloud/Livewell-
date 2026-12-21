@@ -85,7 +85,7 @@ export function buildIcs(r: Reminder, now: Date = new Date(), uid?: string): str
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//LiveWell by James Bell//Reminders//EN",
+    "PRODID:-//LiveWell//Reminders//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

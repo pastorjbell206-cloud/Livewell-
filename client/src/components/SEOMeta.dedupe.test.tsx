@@ -15,13 +15,13 @@ describe("dropStaticCopies", () => {
     document.head.innerHTML = [
       "<title>Static</title>",
       '<meta name="description" content="static">',
-      '<link rel="canonical" href="https://www.livewellbyjamesbell.co/about">',
+      '<link rel="canonical" href="https://readlivewell.com/about">',
       ld("Person"),
       ld("BreadcrumbList"),
       ld("VideoObject"),
       '<title data-lw-seo="">Own</title>',
       '<meta name="description" content="own" data-lw-seo="">',
-      '<link rel="canonical" href="https://www.livewellbyjamesbell.co/about" data-lw-seo="">',
+      '<link rel="canonical" href="https://readlivewell.com/about" data-lw-seo="">',
       ld("Person", true),
     ].join("");
     dropStaticCopies(document);

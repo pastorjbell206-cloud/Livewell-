@@ -39,7 +39,7 @@ export default function ToolsHub() {
           "@type": "CollectionPage",
           name: "Free Bible Study, Prayer, and Family Tools",
           description: "Free tools for families and anyone practicing the faith.",
-          url: "https://www.livewellbyjamesbell.co/tools",
+          url: "https://readlivewell.com/tools",
         }}
       />
 

@@ -158,7 +158,7 @@ export default function WisdomTopic() {
   const searchLabel = entry.id === "caregiving" ? "Caregiving" : entry.label;
   const title = /^(When|Why)\b/.test(searchLabel) ? `${searchLabel}: What the Bible Says` : `What the Bible Says About ${searchLabel}`;
   const description = entry.framing.length > 155 ? entry.framing.slice(0, 152).trimEnd() + "…" : entry.framing;
-  const canonical = `https://www.livewellbyjamesbell.co/wisdom/${entry.id}`;
+  const canonical = `https://readlivewell.com/wisdom/${entry.id}`;
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -166,15 +166,15 @@ export default function WisdomTopic() {
     description,
     about: entry.label,
     url: canonical,
-    author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
-    publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
-    isPartOf: { "@type": "CollectionPage", name: "Wisdom for All of Life", url: "https://www.livewellbyjamesbell.co/wisdom" },
+    author: { "@type": "Person", name: "James Bell", url: "https://readlivewell.com/about" },
+    publisher: { "@type": "Organization", name: "LiveWell" },
+    isPartOf: { "@type": "CollectionPage", name: "Wisdom for All of Life", url: "https://readlivewell.com/wisdom" },
   };
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Wisdom", item: "https://www.livewellbyjamesbell.co/wisdom" },
+      { "@type": "ListItem", position: 1, name: "Wisdom", item: "https://readlivewell.com/wisdom" },
       { "@type": "ListItem", position: 2, name: entry.label, item: canonical },
     ],
   };

@@ -48,7 +48,7 @@ export default function TikTok() {
       <SEOMeta
         title="From TikTok: the full answers"
         description="Every LiveWell TikTok video is the short version. Here is each question with the full answer, the evidence, and every source."
-        url="https://www.livewellbyjamesbell.co/tiktok"
+        url="https://readlivewell.com/tiktok"
       />
       <PageHead
         door="From TikTok"

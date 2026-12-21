@@ -304,7 +304,7 @@ export default function TrackSession() {
         <SEOMeta
           title={`${s.title}, Session ${s.n} of ${total}`}
           description={`${s.teaching[0].split(/(?<=[.?])\s/).slice(0, 2).join(" ")}`}
-          url={`https://www.livewellbyjamesbell.co${sessionHref(slug, s.n)}`}
+          url={`https://readlivewell.com${sessionHref(slug, s.n)}`}
         />
       )}
       <div className="tk-page">

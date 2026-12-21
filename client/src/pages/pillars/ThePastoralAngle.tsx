@@ -10,7 +10,7 @@ export default function ThePastoralAngle() {
       <SEOMeta
         title="The Pastoral Angle"
         description="Every argument on this site walks through a hospital door. Doubt, burnout, grief, and the weight of ministry — the pillar written from inside the room."
-        url="https://www.livewellbyjamesbell.co/the-pastoral-angle"
+        url="https://readlivewell.com/the-pastoral-angle"
       />
       <PillarLanding
         pillar={PILLAR}

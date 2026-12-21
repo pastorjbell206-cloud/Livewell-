@@ -25,7 +25,8 @@ interface Rule {
   source: string;
   destination: string;
   permanent?: boolean;
-  has?: unknown[];
+  statusCode?: number;
+  has?: { type: string; value: string }[];
 }
 const RULES: Rule[] = JSON.parse(read("vercel.json")).redirects;
 const PATH_RULES = RULES.filter((r) => !r.has);
@@ -179,10 +180,21 @@ const KEPT = [
 const TOOL_HREFS = Array.from(read("client/src/lib/toolsList.ts").matchAll(/^\s+href: "([^"]+)",$/gm), (m) => m[1]);
 
 describe("vercel.json redirects", () => {
-  it("runs the apex-host rule first", () => {
-    expect(RULES[0].has).toBeTruthy();
-    expect(RULES[0].destination).toBe("https://www.livewellbyjamesbell.co/$1");
-    expect(RULES.filter((r) => r.has)).toHaveLength(1);
+  it("sends both former hosts to the canonical apex in one 301 hop", () => {
+    const hostRules = RULES.filter((r) => r.has);
+    expect(hostRules).toHaveLength(2);
+    expect(hostRules.map((r) => r.has)).toEqual([
+      [{ type: "host", value: "livewellbyjamesbell.co" }],
+      [{ type: "host", value: "www.livewellbyjamesbell.co" }],
+    ]);
+    expect(RULES[0].source).toBe("/(.*)");
+    expect(RULES[1].source).toBe("/(.*)");
+    for (const rule of hostRules) {
+      expect(rule.statusCode).toBe(301);
+      expect(rule.destination.startsWith("https://readlivewell.com")).toBe(true);
+      expect(rule.destination).not.toContain("livewellbyjamesbell");
+    }
+    expect(hostRules.some((r) => r.has?.some((h: { value: string }) => h.value === "readlivewell.com"))).toBe(false);
   });
 
   it("folds each page in one permanent hop", () => {
@@ -283,7 +295,7 @@ describe("crawl surfaces", () => {
   });
 
   it("llms.txt points only at live pages", () => {
-    const urls = Array.from(read("client/public/llms.txt").matchAll(/https:\/\/www\.livewellbyjamesbell\.co(\/[^\s)]*)/g), (m) => m[1]);
+    const urls = Array.from(read("client/public/llms.txt").matchAll(/https:\/\/readlivewell\.com(\/[^\s)]*)/g), (m) => m[1]);
     expect(urls.length).toBeGreaterThan(15);
     const bad = urls.filter((u) => {
       const file = path.join(ROOT, "client/public", u);

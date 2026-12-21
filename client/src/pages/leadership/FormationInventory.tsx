@@ -626,7 +626,7 @@ export default function FormationInventory() {
       <SEOMeta
         title="The Leadership Formation Inventory — A Character-First Leadership Assessment"
         description="A character-first diagnostic for pastors and leaders. Nine domains, forty one statements, about ten minutes, scored entirely in your browser."
-        url="https://www.livewellbyjamesbell.co/leadership/inventory"
+        url="https://readlivewell.com/leadership/inventory"
       />
 
       {/* Focus ring for the hidden radio inputs; everything else is inline. */}
@@ -1030,7 +1030,7 @@ export default function FormationInventory() {
               <p className="fi-print-foot">
                 Next reading due {fmtDate(nextDue)}. Six months is long enough for the slow work to show.
                 <br />
-                livewellbyjamesbell.co/leadership/inventory
+                readlivewell.com/leadership/inventory
               </p>
             </div>
           </>

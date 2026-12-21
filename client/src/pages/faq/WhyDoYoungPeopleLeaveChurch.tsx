@@ -63,18 +63,18 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Why Do Young People Leave Church? 8 Questions Answered",
   description: "Why do young people leave church? Top reasons, the age most leave, whether they come back, and what actually works to keep them. Research-based answers from a working pastor.",
-  url: "https://www.livewellbyjamesbell.co/faq/why-do-young-people-leave-church",
-  author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
-  publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+  url: "https://readlivewell.com/faq/why-do-young-people-leave-church",
+  author: { "@type": "Person", name: "James Bell", url: "https://readlivewell.com/about" },
+  publisher: { "@type": "Organization", name: "LiveWell" },
 };
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.livewellbyjamesbell.co/" },
-    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://www.livewellbyjamesbell.co/faq" },
-    { "@type": "ListItem", position: 3, name: "Why do young people leave church?", item: "https://www.livewellbyjamesbell.co/faq/why-do-young-people-leave-church" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://readlivewell.com/" },
+    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://readlivewell.com/faq" },
+    { "@type": "ListItem", position: 3, name: "Why do young people leave church?", item: "https://readlivewell.com/faq/why-do-young-people-leave-church" },
   ],
 };
 

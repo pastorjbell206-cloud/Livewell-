@@ -239,7 +239,7 @@ export default function ScriptureMemory() {
           "@type": "WebApplication",
           name: "Memorize Scripture",
           description: "Memorize Bible verses a few words at a time, with review on spaced days. Forty key verses, any verse you choose, and the family catechism's verses.",
-          url: "https://www.livewellbyjamesbell.co/tools/scripture-memory",
+          url: "https://readlivewell.com/tools/scripture-memory",
           applicationCategory: "ReligiousApp",
           offers: { "@type": "Offer", price: "0" },
         }}
@@ -476,7 +476,7 @@ export default function ScriptureMemory() {
 
         {/* THE CARDS, PRINTED */}
         <section className="sm-print" aria-hidden="true">
-          <p className="sm-print__head">Memorize Scripture · livewellbyjamesbell.co/tools/scripture-memory · Berean Standard Bible</p>
+          <p className="sm-print__head">Memorize Scripture · readlivewell.com/tools/scripture-memory · Berean Standard Bible</p>
           <div className="sm-cards">
             {learning.map((ref) => (
               <div key={ref} className="sm-card">

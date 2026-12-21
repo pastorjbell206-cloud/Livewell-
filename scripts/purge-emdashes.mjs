@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * purge-emdashes.mjs — LiveWell by James Bell
+ * purge-emdashes.mjs — LiveWell
  *
  * Removes the em-dash (U+2014) from the reader-facing content-as-data stores.
  * The em-dash reads as an AI tell in Bell's voice; this pass converts every

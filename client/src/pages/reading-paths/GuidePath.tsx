@@ -38,7 +38,7 @@ export interface GuidePathData {
 const isFile = (x: unknown): x is { paths: GuidePathData[] } =>
   !!x && typeof x === "object" && Array.isArray((x as { paths?: unknown }).paths);
 
-/** "www.livewellbyjamesbell.co/studyguides/skeptic" to "/studyguides/skeptic". */
+/** "readlivewell.com/studyguides/skeptic" to "/studyguides/skeptic". */
 export function stopHref(url: string): string {
   const m = /\/studyguides\/([a-z0-9-]+)\/?$/.exec(url);
   return m ? `/studyguides/${m[1]}` : "/studyguides";
@@ -69,7 +69,7 @@ export default function GuidePath({ slug }: { slug: string }) {
       <SEOMeta
         title={path ? `${path.title}: Study Guides in Order` : "A Reading Path of Study Guides"}
         description={path ? path.subtitle : "Study guides in the order to take them, each one to use alone or with a group."}
-        url={`https://www.livewellbyjamesbell.co/reading-paths/${slug}`}
+        url={`https://readlivewell.com/reading-paths/${slug}`}
       />
       {failed ? (
         <section style={{ padding: "var(--s-6) var(--gutter)" }}>

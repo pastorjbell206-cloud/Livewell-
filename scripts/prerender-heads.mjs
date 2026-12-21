@@ -37,8 +37,8 @@ dotenv.config();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 const DIST_DIR = path.join(REPO_ROOT, "dist/public");
-const SITE_URL = "https://www.livewellbyjamesbell.co";
-const SITE_NAME = "LiveWell by James Bell";
+const SITE_URL = "https://readlivewell.com";
+const SITE_NAME = "LiveWell";
 // The short ending every search title carries (SEOMeta.tsx has the same).
 const TITLE_SUFFIX = "LiveWell";
 const AUTHOR_NAME = "James Bell";
@@ -52,7 +52,7 @@ const BING_VERIFICATION =
   process.env.VITE_BING_SITE_VERIFICATION || process.env.BING_SITE_VERIFICATION || "";
 // Branded default card rendered by the dynamic OG Edge function (api/og.tsx).
 // There is no static og-default.png in the repo; this endpoint always renders.
-const OG_DEFAULT = ogImageUrl("LiveWell by James Bell", "Theology for everyday life");
+const OG_DEFAULT = ogImageUrl("LiveWell", "Theology for everyday life");
 // Search titles that differ from a page's own headline (the question or the
 // essay title stays as the H1). The pages read the same file.
 const SEARCH_TITLES = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "client/src/lib/searchTitles.json"), "utf8"));
@@ -274,7 +274,7 @@ function orgSchema() {
     "@type": "Organization",
     "@id": ORG_ID,
     name: SITE_NAME,
-    alternateName: "LiveWell",
+    alternateName: "LiveWell Publishing",
     url: SITE_URL,
     description: "Connecting the depth of theology to the weight of everyday life.",
     logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-512.png`, width: 512, height: 512 },
@@ -451,7 +451,7 @@ function safeProseHtml(html) {
       if (level === "a" && !close) {
         const href = (attrs.match(/href="([^"]*)"/i) || [])[1] || "";
         const ok = /^(https?:\/\/|\/(?!\/)|mailto:)/i.test(href) && !/^javascript:/i.test(href);
-        const local = ok ? href.replace(/^https?:\/\/(www\.)?livewellbyjamesbell\.co/i, "") || "/" : "";
+        const local = ok ? href.replace(/^https?:\/\/(www\.)?(readlivewell\.com|livewellbyjamesbell\.co)/i, "") || "/" : "";
         return local ? `<a href="${escapeHtml(local)}">` : "";
       }
       return `<${close}${level}>`;

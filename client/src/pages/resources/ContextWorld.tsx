@@ -107,7 +107,7 @@ export default function ContextWorld() {
   return (
     <Layout>
       {data && (
-        <SEOMeta title={data.seoTitle} description={data.description} url={`https://www.livewellbyjamesbell.co/resources/context/world/${data.id}`} />
+        <SEOMeta title={data.seoTitle} description={data.description} url={`https://readlivewell.com/resources/context/world/${data.id}`} />
       )}
       {/* The prerendered portrait stays on screen until this one has arrived (lib/prerender-hold.ts). */}
       {!data && !missing && <span hidden data-lw-loading />}

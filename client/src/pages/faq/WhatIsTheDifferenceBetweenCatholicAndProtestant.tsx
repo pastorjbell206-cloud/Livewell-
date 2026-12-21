@@ -60,18 +60,18 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Catholic vs. Protestant: 8 Key Differences Explained",
   description: "What is the difference between Catholic and Protestant Christianity? Main differences, the Pope, Mary, saints, salvation, and which is older. Honest answers.",
-  url: "https://www.livewellbyjamesbell.co/faq/catholic-vs-protestant",
-  author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
-  publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+  url: "https://readlivewell.com/faq/catholic-vs-protestant",
+  author: { "@type": "Person", name: "James Bell", url: "https://readlivewell.com/about" },
+  publisher: { "@type": "Organization", name: "LiveWell" },
 };
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.livewellbyjamesbell.co/" },
-    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://www.livewellbyjamesbell.co/faq" },
-    { "@type": "ListItem", position: 3, name: "What divides Catholics and Protestants?", item: "https://www.livewellbyjamesbell.co/faq/catholic-vs-protestant" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://readlivewell.com/" },
+    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://readlivewell.com/faq" },
+    { "@type": "ListItem", position: 3, name: "What divides Catholics and Protestants?", item: "https://readlivewell.com/faq/catholic-vs-protestant" },
   ],
 };
 

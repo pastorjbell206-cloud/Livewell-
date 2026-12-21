@@ -64,7 +64,7 @@ export default function Membership() {
   return (
     <Layout>
       <SEOMeta
-        title="Membership — LiveWell by James Bell"
+        title="Membership — LiveWell"
         description={`Full access to ${essays.display} essays, member-only writing, curated reading paths, and the deeper room where theology meets the weight of real life.`}
         type="webpage"
       />

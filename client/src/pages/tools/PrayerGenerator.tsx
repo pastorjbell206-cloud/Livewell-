@@ -181,7 +181,7 @@ export default function PrayerGenerator() {
   };
 
   const shareLine = (label: string, text: string) =>
-    `${label} — ${text} — via LiveWell by James Bell (livewellbyjamesbell.co/tools/prayer-generator)`;
+    `${label} — ${text} — via LiveWell (readlivewell.com/tools/prayer-generator)`;
 
   const handleCopy = async () => {
     if (!prayer) return;
@@ -247,7 +247,7 @@ export default function PrayerGenerator() {
           "@type": "WebApplication",
           name: "Prayer Generator",
           description: "Guided prayers for every occasion — morning, evening, strength, guidance, and more.",
-          url: "https://www.livewellbyjamesbell.co/tools/prayer-generator",
+          url: "https://readlivewell.com/tools/prayer-generator",
           applicationCategory: "ReligiousApp",
           offers: { "@type": "Offer", price: "0" },
         }}

@@ -27,7 +27,7 @@ doc.y=2.7*PT; ctr(CFG.title,"disp",CFG.titleSize||30,INK);
 if(CFG.subtitle){doc.moveDown(0.6); ctr(CFG.subtitle,"ital",14.5,QINK);}
 doc.y=H-2.5*PT; rule(doc.y,30,1.5); doc.moveDown(0.7); ctr((CFG.author||"James Bell").toUpperCase(),"bold",12.5,INK,{characterSpacing:2.5});
 addPage(); // copyright
-doc.y=H-3.9*PT; doc.font("body").fontSize(9).fillColor(MUT).text(`${CFG.title}\n\nCopyright © 2026 by ${CFG.author||"James Bell"}. All rights reserved. No part of this book may be reproduced in any form without written permission, except for brief quotations in reviews.\n\nPublished by LiveWell by James Bell.  livewellbyjamesbell.co\n\nUnless otherwise noted, Scripture quotations are from the English Standard Version (ESV).\n\nISBN: ____________________`,ML,doc.y,{width:CW,align:"left",lineGap:2.5});
+doc.y=H-3.9*PT; doc.font("body").fontSize(9).fillColor(MUT).text(`${CFG.title}\n\nCopyright © 2026 by ${CFG.author||"James Bell"}. All rights reserved. No part of this book may be reproduced in any form without written permission, except for brief quotations in reviews.\n\nPublished by LiveWell.  readlivewell.com\n\nUnless otherwise noted, Scripture quotations are from the English Standard Version (ESV).\n\nISBN: ____________________`,ML,doc.y,{width:CW,align:"left",lineGap:2.5});
 
 // ===== CONTENTS (entries now; page numbers filled after body) =====
 addPage();

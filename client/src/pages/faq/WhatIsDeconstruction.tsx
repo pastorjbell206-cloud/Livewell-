@@ -64,18 +64,18 @@ const webPageSchema = {
   name: "What Is Deconstruction? 8 Honest Answers for Christians",
   description:
     "What does faith deconstruction mean? Is it biblical? Can you deconstruct and stay Christian? A pastor answers the questions the church avoids.",
-  url: "https://www.livewellbyjamesbell.co/faq/what-is-deconstruction",
-  author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
-  publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+  url: "https://readlivewell.com/faq/what-is-deconstruction",
+  author: { "@type": "Person", name: "James Bell", url: "https://readlivewell.com/about" },
+  publisher: { "@type": "Organization", name: "LiveWell" },
 };
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.livewellbyjamesbell.co/" },
-    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://www.livewellbyjamesbell.co/faq" },
-    { "@type": "ListItem", position: 3, name: "What is deconstruction?", item: "https://www.livewellbyjamesbell.co/faq/what-is-deconstruction" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://readlivewell.com/" },
+    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://readlivewell.com/faq" },
+    { "@type": "ListItem", position: 3, name: "What is deconstruction?", item: "https://readlivewell.com/faq/what-is-deconstruction" },
   ],
 };
 

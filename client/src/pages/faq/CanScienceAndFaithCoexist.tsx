@@ -60,18 +60,18 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Can Science and Faith Coexist? 8 Questions Answered",
   description: "Can science and religion coexist? Evolution, the Big Bang, miracles, the age of the earth, and famous believing scientists. Honest answers that refuse the false dilemma.",
-  url: "https://www.livewellbyjamesbell.co/faq/can-science-and-faith-coexist",
-  author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
-  publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+  url: "https://readlivewell.com/faq/can-science-and-faith-coexist",
+  author: { "@type": "Person", name: "James Bell", url: "https://readlivewell.com/about" },
+  publisher: { "@type": "Organization", name: "LiveWell" },
 };
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.livewellbyjamesbell.co/" },
-    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://www.livewellbyjamesbell.co/faq" },
-    { "@type": "ListItem", position: 3, name: "Can science and faith coexist?", item: "https://www.livewellbyjamesbell.co/faq/can-science-and-faith-coexist" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://readlivewell.com/" },
+    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://readlivewell.com/faq" },
+    { "@type": "ListItem", position: 3, name: "Can science and faith coexist?", item: "https://readlivewell.com/faq/can-science-and-faith-coexist" },
   ],
 };
 

@@ -19,7 +19,7 @@ import ArticleDetail, { quoteShareText, splitAtFirstSection } from "./ArticleDet
 
 const SLUG = "when-the-church-married-empire";
 const TITLE = "When the Church Married Empire";
-const CANONICAL = `https://www.livewellbyjamesbell.co/writing/${SLUG}`;
+const CANONICAL = `https://readlivewell.com/writing/${SLUG}`;
 const QUOTE = "I can do all things through him who strengthens me.";
 
 const BODY =

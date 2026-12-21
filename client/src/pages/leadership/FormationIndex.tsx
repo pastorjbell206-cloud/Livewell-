@@ -49,7 +49,7 @@ export default function FormationIndex() {
       <SEOMeta
         title="Deep Formation — The Eight-Part Method for Christian Leaders"
         description="Deep leadership topics treated with a fixed eight-part method: the real question, the biblical foundation, every view steelmanned, and the formation underneath."
-        url="https://www.livewellbyjamesbell.co/leadership/formation"
+        url="https://readlivewell.com/leadership/formation"
       />
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>

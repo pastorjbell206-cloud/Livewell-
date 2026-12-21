@@ -24,7 +24,7 @@ export default function StudyBibleGuides() {
         <SEOMeta
           title="Guides to Reading the Bible"
           description="Start here if you are new to the Bible: what it is, how the books were chosen, how we got the text, why translations differ, and how to read it."
-          url="https://www.livewellbyjamesbell.co/study/bible/guides"
+          url="https://readlivewell.com/study/bible/guides"
         />
       )}
       {data === null ? (
@@ -90,7 +90,7 @@ function GuidePage({ id, index }: { id: string; index: GuideIndex }) {
   if (guide === undefined) return <Status>Opening the guide…</Status>;
   return (
     <>
-      <SEOMeta title={guide.title} description={guide.summary} url={`https://www.livewellbyjamesbell.co/study/bible/guides/${id}`} type="article" />
+      <SEOMeta title={guide.title} description={guide.summary} url={`https://readlivewell.com/study/bible/guides/${id}`} type="article" />
       <Hero eyebrow={group ? `Guides · ${group.name}` : "Guides"} eyebrowHref="/study/bible/guides" title={guide.title}>
         <Lede>{guide.summary}</Lede>
         {guide.sections.length > 3 && (

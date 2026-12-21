@@ -33,7 +33,7 @@ export default function BeforeYouPost() {
 
   return (
     <Layout>
-      <SEOMeta title="Before You Post — An Examen for Leaders" description="A short examen for a leader with his thumb over the share button. Not a content filter, a heart filter. The questions are searching on purpose." url="https://www.livewellbyjamesbell.co/leadership/before-you-post" />
+      <SEOMeta title="Before You Post — An Examen for Leaders" description="A short examen for a leader with his thumb over the share button. Not a content filter, a heart filter. The questions are searching on purpose." url="https://readlivewell.com/leadership/before-you-post" />
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

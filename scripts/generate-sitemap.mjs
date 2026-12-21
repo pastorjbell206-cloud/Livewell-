@@ -18,7 +18,7 @@ import { assignDates } from "./lib/content-dates.mjs";
 
 dotenv.config();
 
-const BASE_URL = "https://www.livewellbyjamesbell.co";
+const BASE_URL = "https://readlivewell.com";
 const OUTPUT_PATH = "client/public/sitemap.xml";
 
 // The static essay library (served by api/index.ts behind the live DB). These

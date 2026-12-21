@@ -63,7 +63,7 @@ export default function FormationGuides() {
           title={`${g.title} — Free, Session by Session`}
           description={g.intro}
           url={`${SITE_URL}/leadership/guides/${g.slug}`}
-          structuredData={{ "@context": "https://schema.org", "@type": "Course", name: g.title, description: g.intro, provider: { "@type": "Organization", name: "LiveWell by James Bell" } }}
+          structuredData={{ "@context": "https://schema.org", "@type": "Course", name: g.title, description: g.intro, provider: { "@type": "Organization", name: "LiveWell" } }}
         />
         <section style={{ background: "var(--ink)", color: "var(--bone)", padding: "var(--s-7) var(--s-4) var(--s-6)" }}>
           <div style={prose}>

@@ -25,7 +25,7 @@ interface Essay { title: string; subtitle: string; sections: Section[]; furtherR
 
 const wrap = { maxWidth: "var(--w-default)", margin: "0 auto" } as const;
 const card = { background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", padding: "var(--s-4)", textDecoration: "none", color: "inherit", display: "block", borderTop: "3px solid var(--mustard)" } as const;
-const SITE = "https://www.livewellbyjamesbell.co";
+const SITE = "https://readlivewell.com";
 
 // When an essay does not curate its own "read next," every Christ-and-the-Nation
 // essay still carries the reader onward: to the flagship (the whole diagnosis)

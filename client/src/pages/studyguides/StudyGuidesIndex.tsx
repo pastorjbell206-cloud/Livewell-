@@ -67,7 +67,7 @@ export default function StudyGuidesIndex() {
       <SEOMeta
         title="Free Bible Study Guides for Small Groups"
         description="Free, ready-to-run study guides on the questions the church tends to avoid. Each is a full leader's toolkit with handout, script, and printable PDFs."
-        url="https://www.livewellbyjamesbell.co/studyguides"
+        url="https://readlivewell.com/studyguides"
       />
 
       <InnerHead path="/studyguides" title="Small group study guides" line="Bible studies for a group, a class, or on your own." plate="table">

@@ -13,7 +13,7 @@ export default function ExploreChurch() {
         <SEOMeta
           title="Church and Leadership: Group Studies and Leader Guides"
           description="Bible studies for small groups with leader guides, booklets on elders and church government, and reading plans for a church to walk together."
-          url="https://www.livewellbyjamesbell.co/explore/church"
+          url="https://readlivewell.com/explore/church"
         />
       }
     />

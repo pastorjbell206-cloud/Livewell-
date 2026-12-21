@@ -68,7 +68,7 @@ export default function FormationTopic() {
 
   return (
     <Layout>
-      {data && <SEOMeta title={`${data.title} — Leadership Formation`} description={data.subtitle} url={`https://www.livewellbyjamesbell.co/leadership/formation/${slug}`} />}
+      {data && <SEOMeta title={`${data.title} — Leadership Formation`} description={data.subtitle} url={`https://readlivewell.com/leadership/formation/${slug}`} />}
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>

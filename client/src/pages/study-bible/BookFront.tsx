@@ -124,9 +124,9 @@ export default function BookFront({ books, book }: { books: BibleBook[]; book: B
   return (
     <>
       {intro ? (
-        <SEOMeta title={`${book.name}: Introduction, Outline, and Study Notes`} description={intro.tagline} url={`https://www.livewellbyjamesbell.co/study/bible/${book.slug}`} />
+        <SEOMeta title={`${book.name}: Introduction, Outline, and Study Notes`} description={intro.tagline} url={`https://readlivewell.com/study/bible/${book.slug}`} />
       ) : (
-        <SEOMeta title={`${book.name}: Study Notes, Hebrew and Greek`} description={`Every chapter of ${book.name} with study notes and the original language beneath every word.`} url={`https://www.livewellbyjamesbell.co/study/bible/${book.slug}`} />
+        <SEOMeta title={`${book.name}: Study Notes, Hebrew and Greek`} description={`Every chapter of ${book.name} with study notes and the original language beneath every word.`} url={`https://readlivewell.com/study/bible/${book.slug}`} />
       )}
       {/* Held on a first load until the drawing's data has arrived (lib/prerender-hold.ts). */}
       {(intro === undefined || act === undefined || meta === undefined) && <span hidden data-lw-loading />}

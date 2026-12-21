@@ -154,7 +154,7 @@ export default function ExplorerTravels() {
       <SEOMeta
         title="Paul's travels: Bible Explorer"
         description="Paul's travels in Acts on a map that draws itself, stop by stop: the first, second and third trips and the voyage to Rome, then the churches begun and the letters written to them."
-        url="https://www.livewellbyjamesbell.co/study/explorer/pauls-travels"
+        url="https://readlivewell.com/study/explorer/pauls-travels"
       />
       <PageHead
         door="Bible Explorer"

@@ -547,7 +547,7 @@ export default function ExplorerFilm() {
           <SEOMeta
             title="Bible Explorer"
             description="The whole Bible as one story, on one map, for ages 7 to 16."
-            url={`https://www.livewellbyjamesbell.co${EXPLORER_PATH}`}
+            url={`https://readlivewell.com${EXPLORER_PATH}`}
             noindex
           />
           <LoadFailed
@@ -583,7 +583,7 @@ function FilmPage({
   const { progress, saveFailed, setLevel } = explorer;
   const level = progress.level;
   const meta = FILM_META[film.slug];
-  const url = `https://www.livewellbyjamesbell.co${filmHref(film.slug)}`;
+  const url = `https://readlivewell.com${filmHref(film.slug)}`;
   const films = (index.films ?? []).filter(f => f.status === "finished");
   const at = films.findIndex(f => f.slug === film.slug);
   const next = at >= 0 ? films[at + 1] : undefined;
@@ -598,7 +598,7 @@ function FilmPage({
         title={meta?.title ?? `${film.title}: Bible Explorer`}
         description={meta?.description ?? film.line.older}
         url={url}
-        image={`https://www.livewellbyjamesbell.co/explorer/video/${film.slug}-poster.jpg`}
+        image={`https://readlivewell.com/explorer/video/${film.slug}-poster.jpg`}
       />
       <PageHead
         door="Bible Explorer"

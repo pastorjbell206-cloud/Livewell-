@@ -146,10 +146,10 @@ describe("firstWords", () => {
 
 describe("the words as a text file", () => {
   it("is the film's name, its address, and every line as written, a verse with its reference", () => {
-    const text = wordsAsText("Can you trust the Bible?", "https://www.livewellbyjamesbell.co/books/the-reliability-of-scripture", [
+    const text = wordsAsText("Can you trust the Bible?", "https://readlivewell.com/books/the-reliability-of-scripture", [
       { lines: [{ text: "Like a game of telephone." }, { text: "The grass withers, the flower fades.", ref: "Isaiah 40:8, BSB" }] },
     ]);
-    expect(text).toBe("Can you trust the Bible?\nhttps://www.livewellbyjamesbell.co/books/the-reliability-of-scripture\n\n\nLike a game of telephone.\n\nThe grass withers, the flower fades. (Isaiah 40:8, BSB)\n");
+    expect(text).toBe("Can you trust the Bible?\nhttps://readlivewell.com/books/the-reliability-of-scripture\n\n\nLike a game of telephone.\n\nThe grass withers, the flower fades. (Isaiah 40:8, BSB)\n");
   });
 
   it("keeps a film's parts under their own headings", () => {

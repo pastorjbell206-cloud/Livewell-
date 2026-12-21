@@ -71,7 +71,7 @@ export default function Pathways() {
       <SEOMeta
         title="Topic Pathways — A Guided Route Through Each Major Topic"
         description="For each major topic, a guided route: read a few essays, do the study, then finish in the book — the opening free. The deep library, turned into a spine you can follow start to end."
-        url="https://www.livewellbyjamesbell.co/pathways"
+        url="https://readlivewell.com/pathways"
       />
 
       {/* HERO */}

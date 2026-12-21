@@ -352,7 +352,7 @@ export async function carryToLinkData(file: CarryFile): Promise<string | null> {
 
 /** The whole link, on the site the reader is on. */
 export function carryLink(data: string): string {
-  const origin = typeof window !== "undefined" ? window.location.origin : "https://www.livewellbyjamesbell.co";
+  const origin = typeof window !== "undefined" ? window.location.origin : "https://readlivewell.com";
   return `${origin}/my-library${CARRY_HASH}${data}`;
 }
 

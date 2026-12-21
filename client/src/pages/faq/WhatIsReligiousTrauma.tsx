@@ -63,18 +63,18 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "What Is Religious Trauma? 8 Questions Answered Honestly",
   description: "What is religious trauma? Symptoms, causes, healing, and how churches can prevent it. Honest answers from a pastor willing to name what the church has done.",
-  url: "https://www.livewellbyjamesbell.co/faq/what-is-religious-trauma",
-  author: { "@type": "Person", name: "James Bell", url: "https://www.livewellbyjamesbell.co/about" },
-  publisher: { "@type": "Organization", name: "LiveWell by James Bell" },
+  url: "https://readlivewell.com/faq/what-is-religious-trauma",
+  author: { "@type": "Person", name: "James Bell", url: "https://readlivewell.com/about" },
+  publisher: { "@type": "Organization", name: "LiveWell" },
 };
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.livewellbyjamesbell.co/" },
-    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://www.livewellbyjamesbell.co/faq" },
-    { "@type": "ListItem", position: 3, name: "What is religious trauma?", item: "https://www.livewellbyjamesbell.co/faq/what-is-religious-trauma" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://readlivewell.com/" },
+    { "@type": "ListItem", position: 2, name: "Questions People Ask", item: "https://readlivewell.com/faq" },
+    { "@type": "ListItem", position: 3, name: "What is religious trauma?", item: "https://readlivewell.com/faq/what-is-religious-trauma" },
   ],
 };
 
