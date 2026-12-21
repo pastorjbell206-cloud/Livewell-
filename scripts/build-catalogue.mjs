@@ -50,6 +50,7 @@ export const OUTPUT = path.join(PUB, "catalogue/index.json");
 export const KIND_ORDER = [
   "Essay",
   "Book",
+  "Review",
   "Ebook",
   "Booklet",
   "Study guide",
@@ -499,6 +500,13 @@ function answerItems() {
   );
 }
 
+function reviewItems() {
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, "client/src/data/book-reviews.json"), "utf8"));
+  return (data.reviews ?? []).map((r) =>
+    item({ kind: "Review", title: r.title, summary: clip(r.paragraphs?.[0]), href: r.href })
+  );
+}
+
 function argumentItems() {
   return ARGUMENT_CASES.filter((c) => c.published).map((c) =>
     item({ kind: "Argument", title: c.title, summary: clip(c.intro), href: `/tools/test-the-case?case=${c.slug}`, group: c.kicker })
@@ -522,6 +530,7 @@ export function assemble(dbRows) {
     ebooks: ebookItems(),
     booklets: bookletItems(),
     answers: answerItems(),
+    reviews: reviewItems(),
     arguments: argumentItems(),
     groupGuides: groupGuideItems(),
   };

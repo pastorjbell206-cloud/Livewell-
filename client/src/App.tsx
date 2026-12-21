@@ -28,6 +28,8 @@ import Home from "./pages/Home";
 const Writing = lazy(() => import("./pages/Writing"));
 const ArticleDetail = lazy(() => import("./pages/ArticleDetail"));
 const Books = lazy(() => import("./pages/Books"));
+const BookReviews = lazy(() => import("./pages/BookReviews"));
+const BookReviewPage = lazy(() => import("./pages/BookReviewPage"));
 const BookDetail = lazy(() => import("./pages/BookDetail"));
 const AloneInACrowdedChurchThankYou = lazy(() => import("./pages/books/AloneInACrowdedChurchThankYou"));
 const PropheticJustice101ThankYou = lazy(() => import("./pages/books/PropheticJustice101ThankYou"));
@@ -589,6 +591,8 @@ function Router() {
         <Route path="/downloads/thanks" component={DownloadThanks} />
         <Route path="/downloads" component={Downloads} />
         <Route path="/books" component={Books} />
+        <Route path="/books/reviews/:slug" component={BookReviewPage} />
+        <Route path="/books/reviews" component={BookReviews} />
         <Route path="/books/when-god-bless-america/thank-you" component={RenamedBook0Redirect} />
         <Route path="/books/a-higher-allegiance" component={WhenGodBlessAmerica} />
         <Route path="/books/believe/thank-you" component={ToWhyBelieveRedirect} />

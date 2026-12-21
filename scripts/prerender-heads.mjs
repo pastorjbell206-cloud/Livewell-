@@ -92,6 +92,13 @@ const STATIC_PAGES = [
     get image() { return ogImageUrl("Books by James C. Bell", "LiveWell"); },
   },
   {
+    path: "/books/reviews",
+    title: "Books James Bell Has Reviewed | LiveWell",
+    description: "Critical reviews by James C. Bell. Each book is stated at its strongest, then weighed.",
+    type: "website",
+    get image() { return ogImageUrl("Books James Bell Has Reviewed", "LiveWell"); },
+  },
+  {
     path: "/connect",
     title: "Find James Bell: Substack, Facebook and Contact | LiveWell",
     description: "Everything James Bell does, on one page: LiveWell, ENDS, his Substack, his Facebook, his books, speaking, and contact.",
@@ -544,6 +551,7 @@ const SECTION_BY_ROUTE = {
   "/family/devotions/": { name: "Family Devotions", path: "/family/devotions" },
   "/topics/": { name: "Topics", path: "/topics" },
   "/answers/": { name: "Honest Answers", path: "/answers" },
+  "/books/reviews/": { name: "Books James has reviewed", path: "/books/reviews" },
 };
 
 // ---------------------------------------------------------------------------
@@ -995,6 +1003,18 @@ const PAGE_BODIES = {
       hubListingHtml("/downloads"),
     ].join("\n");
     return { html, headExtra: `<link rel="preload" as="image" href="${escapeHtml(books[0].cover.src)}" fetchpriority="high">` };
+  },
+  "/books/reviews": async () => {
+    const data = readJsonSafe("client/src/data/book-reviews.json");
+    const reviews = data?.reviews ?? [];
+    if (!reviews.length) return null;
+    return {
+      html: article([
+        `<h1>Books James has reviewed</h1>`,
+        `<p class="pre-subtitle">A fair hearing of a book, then a verdict.</p>`,
+        `<ul>\n${reviews.map((r) => `<li><a href="${escapeHtml(r.href)}">${escapeHtml(r.title)}</a>, ${escapeHtml(r.author)}</li>`).join("\n")}\n</ul>`,
+      ]),
+    };
   },
   // The index of the Honest Answers: every question, grouped as the page
   // groups them, each linking to its own page. Each row carries the answer's
@@ -2591,6 +2611,62 @@ async function main() {
       wrote++;
     });
     console.log(`[prerender] wrote ${answers.length} Honest Answer pages`);
+  }
+
+  // A page per critical review (/books/reviews/:slug). The body is the
+  // approved review text, word for word.
+  {
+    const data = readJsonSafe("client/src/data/book-reviews.json");
+    const reviews = data?.reviews ?? [];
+    const notice = data?.esvNotice ?? "";
+    reviews.forEach((r, i) => {
+      const route = `/books/reviews/${r.slug}`;
+      const url = `${SITE_URL}${route}`;
+      const bodyText = (r.paragraphs ?? []).join("\n\n");
+      const head = buildHead({
+        title: r.seoTitle || r.title,
+        description: described(route, r.seoDescription || (r.paragraphs ?? [])[0] || r.title),
+        url,
+        image: ogImageUrl(r.title),
+        type: "article",
+        schemas: [
+          breadcrumbSchema([{ name: "Home", path: "" }, { name: "Books", path: "/books" }, SECTION_BY_ROUTE["/books/reviews/"], { name: r.title, path: route }]),
+          {
+            "@context": "https://schema.org",
+            "@type": "Review",
+            name: r.seoTitle || r.title,
+            reviewBody: bodyText,
+            url,
+            author: { "@type": "Person", name: "James C. Bell" },
+            itemReviewed: {
+              "@type": "Book",
+              name: r.title,
+              author: { "@type": "Person", name: r.author },
+              publisher: { "@type": "Organization", name: r.publisher },
+              datePublished: String(r.year),
+              isbn: r.isbn,
+            },
+          },
+        ],
+      });
+      const prev = reviews[i - 1];
+      const next = reviews[i + 1];
+      const body = article([
+        `<p class="pre-eyebrow"><a href="/books/reviews">Books James has reviewed</a></p>`,
+        `<h1>${escapeHtml(r.title)}</h1>`,
+        `<p class="pre-subtitle">${escapeHtml(`${r.author}. ${r.publisher}, ${r.year}.`)}</p>`,
+        (r.paragraphs ?? []).map((x) => `<p>${escapeHtml(x)}</p>`).join("\n"),
+        notice ? `<p>${escapeHtml(notice)}</p>` : "",
+        `<nav aria-label="Previous and next review"><ul>`,
+        prev ? `<li><a href="${escapeHtml(prev.href)}">Previous: ${escapeHtml(prev.title)}</a></li>` : "",
+        next ? `<li><a href="${escapeHtml(next.href)}">Next: ${escapeHtml(next.title)}</a></li>` : "",
+        `<li><a href="/books/reviews">All the reviews</a></li>`,
+        `</ul></nav>`,
+      ]);
+      writeRoute(template, { path: route }, head, body);
+      wrote++;
+    });
+    console.log(`[prerender] wrote ${reviews.length} book review pages`);
   }
 
   // The tracks (/tracks/:slug and /tracks/:slug/:n), from client/public/tracks.

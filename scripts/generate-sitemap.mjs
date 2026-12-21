@@ -109,6 +109,7 @@ const STATIC_PAGES = [
   { url: "", priority: "1.0", changefreq: "weekly" },
   { url: "/writing", priority: "0.9", changefreq: "daily" },
   { url: "/books", priority: "0.9", changefreq: "weekly" },
+  { url: "/books/reviews", priority: "0.8", changefreq: "monthly" },
   // LiveWell series ebooks (code-only product pages, not DB-backed).
   { url: "/skeptic-track", priority: "0.9", changefreq: "monthly" },
   { url: "/diagnostic", priority: "0.8", changefreq: "monthly" },
@@ -343,6 +344,13 @@ function manifestPages() {
     for (const m of src.matchAll(/\bslug:\s*"([a-z0-9-]+)"/g)) pages.push({ url: `/answers/${m[1]}`, priority: "0.8", changefreq: "monthly" });
   } catch (err) {
     console.warn(`[sitemap] could not read the Honest Answers: ${err.message}`);
+  }
+  // A page per critical review (/books/reviews/:slug).
+  try {
+    const data = JSON.parse(fs.readFileSync("client/src/data/book-reviews.json", "utf8"));
+    for (const r of data.reviews ?? []) if (r?.slug) pages.push({ url: `/books/reviews/${r.slug}`, priority: "0.7", changefreq: "monthly" });
+  } catch (err) {
+    console.warn(`[sitemap] could not read the book reviews: ${err.message}`);
   }
   // The questions library: live pages only (scripts/lib/questions.mjs); a
   // pending room, area or piece is noindex and never listed.

@@ -65,6 +65,9 @@ export default function Books() {
             <Link href="/downloads#ebooks" className="btn--text">
               All {SHELF_ITEMS.length} books and booklets
             </Link>
+            <Link href="/books/reviews" className="btn--text">
+              Books James has reviewed
+            </Link>
           </SupportNote>
         </div>
       </section>

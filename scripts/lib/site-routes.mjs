@@ -59,6 +59,12 @@ function answerSlugs() {
   return new Set([...read(p).matchAll(/\bslug:\s*"([a-z0-9-]+)"/g)].map((m) => m[1]));
 }
 
+/** The critical-review slugs, read from client/src/data/book-reviews.json. */
+function reviewSlugs() {
+  const data = json("client/src/data/book-reviews.json");
+  return new Set((data?.reviews ?? []).map((r) => r?.slug).filter(Boolean).map(String));
+}
+
 /** The names of the JSON files in a folder, without ".json". */
 function filesIn(dir) {
   const full = join(ROOT, dir);
@@ -96,6 +102,7 @@ function paramSources() {
     "/family/devotions/:id": slugsFrom(json("client/public/family/index.json")?.devotions, "id"),
     "/topics/:slug": slugsFrom(json("client/public/topics/index.json")?.pages),
     "/answers/:slug": answerSlugs(),
+    "/books/reviews/:slug": reviewSlugs(),
     // The Bible Explorer: a stop has its own page once it is finished.
     // Watch and learn: a moving picture has its own page once it is made.
     "/study/explorer/watch/:slug": new Set((json("client/public/explorer/index.json")?.films || []).filter((f) => f.status === "finished").map((f) => f.slug)),
