@@ -143,6 +143,23 @@ export interface HardQuestion {
 /** One or two hard questions, whichever shape the note uses. */
 export const hardQuestions = (n: ChapterNote): HardQuestion[] => (n.hard == null ? [] : Array.isArray(n.hard) ? n.hard : [n.hard]);
 
+/** Two or three sentences from an existing note, for a short answer under a question. */
+export function firstSentences(text: string, n = 3): string {
+  const parts = String(text ?? "").trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+  return parts.slice(0, n).join(" ");
+}
+
+/** Three to five questions a reader actually asks, answered from the chapter's own notes. */
+export function keyQuestions(note: ChapterNote, chapterLabel: string): { q: string; a: string }[] {
+  const out: { q: string; a: string }[] = [];
+  if (note.teach?.big) out.push({ q: `What does ${chapterLabel} teach?`, a: note.teach.big });
+  for (const h of hardQuestions(note)) {
+    if (out.length >= 5) break;
+    out.push({ q: h.q, a: firstSentences(h.a, 3) });
+  }
+  return out.slice(0, 5);
+}
+
 /** One entry of a chapter's verse-by-verse notes (one to six verses). */
 export interface VerseNote {
   v: string;
