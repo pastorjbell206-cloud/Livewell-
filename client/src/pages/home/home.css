@@ -269,6 +269,13 @@ html:root .home-signup .home-p{color:var(--ink);max-width:40em}
 .home-feature{display:flex;flex-direction:column;gap:8px;max-width:40rem;padding:22px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--ink);text-decoration:none}
 .home-filmband{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:28px;align-items:center}
 .home-piece--essay{min-height:180px}
+.home-guides{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.home-guide{display:flex;flex-direction:column;gap:8px;height:100%;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--ink);text-decoration:none;box-shadow:var(--shadow-card)}
+.home-guide img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--bone-warm)}
+.home-guide__k{font-family:var(--U);font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--mustard-text)}
+.home-guide__t{font-family:var(--F);font-size:1.45rem;font-weight:500;line-height:1.15}
+.home-guide__c{margin-top:auto;font-family:var(--U);font-size:13px;font-weight:600}
+@media(max-width:800px){.home-guides{grid-template-columns:1fr}}
 @media(max-width:800px){
   .home-paths{grid-template-columns:1fr}
   .home-filmband{grid-template-columns:1fr}

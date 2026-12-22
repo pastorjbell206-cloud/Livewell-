@@ -280,9 +280,9 @@ describe("the home page", () => {
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1.textContent).toBe(HOME_ORIENT_TITLE);
     expect(document.querySelector(".home-hero__line")?.textContent).toBe(HOME_ORIENT_LINE);
-    expect(screen.getByRole("link", { name: "Open the Bible" }).getAttribute("href")).toBe("/study/bible");
-    expect(screen.getAllByRole("link", { name: "Start here" }).some((a) => a.getAttribute("href") === "/start")).toBe(true);
-    for (const [name, href] of [["New to Faith", "/tracks/new-to-this"], ["Bible Study", "/study/bible"], ["Books & Guides", "/books"], ["For Pastors", "/help/pastors"]]) {
+    expect(screen.getByRole("link", { name: "Start Exploring" }).getAttribute("href")).toBe("/explore");
+    expect(screen.getByRole("link", { name: "Browse Study Guides" }).getAttribute("href")).toBe("/studyguides");
+    for (const [name, href] of [["Study the Bible", "/study/bible"], ["Read Essays", "/writing"], ["Shop Study Guides & Books", "/studyguides"], ["Pastoral & Church Resources", "/resources"]]) {
       expect(screen.getByRole("link", { name: new RegExp(name) }).getAttribute("href")).toBe(href);
     }
     const film = JSON.parse(fs.readFileSync(path.join(ROOT, "film/livewell-welcome-2/script.json"), "utf8"));
@@ -292,7 +292,7 @@ describe("the home page", () => {
     expect(document.querySelector(".home-hero img")).toBeNull();
     expect(document.querySelector(".home-film")).not.toBeNull();
     expect(screen.getByRole("region", { name: "The latest essay." })).toBeTruthy();
-    expect(screen.getByRole("region", { name: "Welcome, when you want it." })).toBeTruthy();
+    expect(screen.getByRole("region", { name: "The welcome film." })).toBeTruthy();
     expect(document.querySelector('footer a[href="/help"]')).not.toBeNull();
   });
 

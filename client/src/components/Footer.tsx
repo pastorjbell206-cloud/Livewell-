@@ -9,6 +9,7 @@ import { channelUrl, liveChannels } from "@/lib/channels";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import FollowRow from "@/components/FollowRow";
 import { HOME_HEADLINE } from "@/lib/positioning";
+import { ESV_NOTICE } from "@/lib/esv";
 
 // Vertical padding brings each footer link to a ~44px tap target (Apple/Google
 // minimum) so the dense footer is easy to hit on a phone; the padding provides
@@ -114,6 +115,9 @@ export default function Footer({ hideSignup = false }: { hideSignup?: boolean })
         {/* Follow James: Substack, Facebook and the feed, on every page
             (one list in lib/channels.ts). */}
         <FollowRow tone="dark" style={{ marginBottom: "20px" }} />
+        <p style={{ fontSize: "12px", lineHeight: 1.6, color: "rgba(255,255,255,0.75)", maxWidth: "68ch", margin: "0 0 16px" }}>
+          {ESV_NOTICE} As an Amazon Associate, LiveWell earns from qualifying purchases.
+        </p>
 
         {/* Bottom Bar */}
         <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: "20px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", fontSize: "12px", color: "rgba(255,255,255,0.75)" }}>

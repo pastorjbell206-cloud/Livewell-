@@ -45,6 +45,7 @@ export const HOME_HEADLINE =
 /** The front page's first screen: one line, then one sentence. */
 export const HOME_ORIENT_TITLE = "Know what you believe and why.";
 export const HOME_ORIENT_LINE = "Scripture, history, and a faith that can carry Tuesday.";
+export const HOME_LETTER_LINE = "Weekly biblical and cultural clarity, straight to your inbox. No spam, no hype.";
 
 /**
  * Why the site exists: the pull quote at the top of /about. Rewritten on

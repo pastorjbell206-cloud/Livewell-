@@ -273,8 +273,8 @@ function orgSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": ORG_ID,
-    name: SITE_NAME,
-    alternateName: "LiveWell Publishing",
+    name: "LiveWell Publishing & Media",
+    alternateName: SITE_NAME,
     url: SITE_URL,
     description: "Connecting the depth of theology to the weight of everyday life.",
     logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-512.png`, width: 512, height: 512 },
@@ -1824,10 +1824,10 @@ function homeHeroHtml() {
   const roads = "";
   // Tonight's line arrives with the app into a slot of the same height.
   const paths = [
-    ["/tracks/new-to-this", "Start", "New to Faith", "A short track for a first faith, or a return.", "Begin"],
-    ["/study/bible", "Bible", "Bible Study", "Notes beside every chapter of the Bible.", "Read"],
-    ["/books", "Shelf", "Books & Guides", "Three books, study guides, and reviews.", "Open"],
-    ["/help/pastors", "Pastors", "For Pastors", "When the work has worn you thin.", "Care"],
+    ["/study/bible", "Bible", "Study the Bible", "Notes beside every chapter.", "Read"],
+    ["/writing", "Essays", "Read Essays", "Long pieces on faith and ordinary life.", "Read"],
+    ["/studyguides", "Guides", "Shop Study Guides & Books", "Guides for a group, and the three books.", "Open"],
+    ["/resources", "Church", "Pastoral & Church Resources", "Pages a pastor can hand to a church.", "Open"],
   ]
     .map(
       ([href, kicker, title, text, cue]) =>
@@ -1840,7 +1840,7 @@ function homeHeroHtml() {
             <h1 class="home-hero__title">${esc(headline)}</h1>
 ${line ? `
             <p class="home-hero__line">${esc(line)}</p>` : ""}
-            <div class="home-orient__actions"><a class="btn" href="/study/bible">Open the Bible</a><a class="btn btn--quiet" href="/start">Start here</a></div>
+            <div class="home-orient__actions"><a class="btn" href="/explore">Start Exploring</a><a class="btn btn--quiet" href="/studyguides">Browse Study Guides</a></div>
             <ul class="home-paths">${paths}</ul>
             <form role="search" class="home-find" action="/search" method="get" aria-label="${label}">
               <div class="home-find__row">

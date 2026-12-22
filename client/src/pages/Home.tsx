@@ -15,7 +15,9 @@ import { SEOMeta, getOrganizationSchema, getWebSiteSchema } from "@/components/S
 import RoadPlate from "@/components/art/RoadPlate";
 import PlateFrame from "@/components/art/PlateFrame";
 import { useNear } from "@/components/art/useNear";
-import { HOME_ORIENT_LINE, HOME_ORIENT_TITLE, META_DESCRIPTION } from "@/lib/positioning";
+import { HOME_LETTER_LINE, HOME_ORIENT_LINE, HOME_ORIENT_TITLE, META_DESCRIPTION } from "@/lib/positioning";
+import { BOOK_SHELF } from "@/lib/bookShelf";
+import { SITE_URL } from "@/lib/site";
 import { entryById } from "@/lib/siteCatalog";
 import { channelUrl } from "@/lib/channels";
 import { SUBSTACK_URL } from "@/lib/site";
@@ -86,11 +88,32 @@ function Piece({ name, children }: { name: string; children: ReactNode }) {
 
 
 const PATHS = [
-  { href: "/tracks/new-to-this", kicker: "Start", title: "New to Faith", line: "A short track for a first faith, or a return.", cue: "Begin" },
-  { href: "/study/bible", kicker: "Bible", title: "Bible Study", line: "Notes beside every chapter of the Bible.", cue: "Read" },
-  { href: "/books", kicker: "Shelf", title: "Books & Guides", line: "Three books, study guides, and reviews.", cue: "Open" },
-  { href: "/help/pastors", kicker: "Pastors", title: "For Pastors", line: "When the work has worn you thin.", cue: "Care" },
+  { href: "/study/bible", kicker: "Bible", title: "Study the Bible", line: "Notes beside every chapter.", cue: "Read" },
+  { href: "/writing", kicker: "Essays", title: "Read Essays", line: "Long pieces on faith and ordinary life.", cue: "Read" },
+  { href: "/studyguides", kicker: "Guides", title: "Shop Study Guides & Books", line: "Guides for a group, and the three books.", cue: "Open" },
+  { href: "/resources", kicker: "Church", title: "Pastoral & Church Resources", line: "Pages a pastor can hand to a church.", cue: "Open" },
 ] as const;
+
+function shelfSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Books by James C. Bell",
+    itemListElement: BOOK_SHELF.map((book, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Book",
+        name: book.title,
+        description: book.sub,
+        url: `${SITE_URL}${book.href}`,
+        image: `${SITE_URL}${book.cover}`,
+        author: { "@type": "Person", name: "James C. Bell", url: `${SITE_URL}/about` },
+        publisher: { "@type": "Organization", name: "LiveWell Publishing & Media", url: SITE_URL },
+      },
+    })),
+  };
+}
 
 const REVIEW = entryById("review.wolfe-christian-nationalism");
 
@@ -102,7 +125,7 @@ export default function Home() {
         description={META_DESCRIPTION}
         url="https://readlivewell.com"
         type="website"
-        structuredData={[getOrganizationSchema(), getWebSiteSchema()]}
+        structuredData={[getOrganizationSchema(), getWebSiteSchema(), shelfSchema()]}
       />
 
       {/* First screen: one headline, one sentence, two actions. The film follows. Mirror this in prerender-heads.mjs. */}
@@ -111,8 +134,8 @@ export default function Home() {
           <h1 className="home-hero__title">{HOME_ORIENT_TITLE}</h1>
           <p className="home-hero__line">{HOME_ORIENT_LINE}</p>
           <div className="home-orient__actions">
-            <Link href="/study/bible" className="btn">Open the Bible</Link>
-            <Link href="/start" className="btn btn--quiet">Start here</Link>
+            <Link href="/explore" className="btn">Start Exploring</Link>
+            <Link href="/studyguides" className="btn btn--quiet">Browse Study Guides</Link>
           </div>
           <ul className="home-paths">
             {PATHS.map((p) => (
@@ -135,8 +158,8 @@ export default function Home() {
         <div className="home-wrap home-filmband">
           <div>
             <p className="home-eyebrow">A short film</p>
-            <h2 id="home-film-title" className="home-h2">Welcome, when you want it.</h2>
-            <p className="home-p">Two minutes. It waits until you press play.</p>
+            <h2 id="home-film-title" className="home-h2">The welcome film.</h2>
+            <p className="home-p">Two minutes on why this place exists. It waits until you press play.</p>
           </div>
           <HomeIntro>
             <PlateFrame className="home-hero__art" ratio={null} number="Plate I" title="The road">
@@ -173,8 +196,8 @@ export default function Home() {
         <div className="home-wrap home-signup__inner">
           <div>
             <p className="home-eyebrow">By email</p>
-            <h2 id="home-signup-title" className="home-h2">New essays, sent to you.</h2>
-            <p className="home-p">Serious writing on what Christians believe, and how to live it. Leave whenever you like.</p>
+            <h2 id="home-signup-title" className="home-h2">The weekly letter.</h2>
+            <p className="home-p">{HOME_LETTER_LINE}</p>
           </div>
           <div>
             <SubstackSignupForm source="home" />

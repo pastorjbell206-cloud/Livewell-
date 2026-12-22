@@ -163,9 +163,9 @@ describe("Home's sections", () => {
     const fetch = renderHome();
     const sections = Array.from(document.querySelectorAll("main > section.home-hero, main > section.home-sec"));
     expect(sections[0].classList.contains("home-hero")).toBe(true);
-    expect(sections[1]).toBe(screen.getByRole("region", { name: "Welcome, when you want it." }));
+    expect(sections[1]).toBe(screen.getByRole("region", { name: "The welcome film." }));
     expect(sections.some((s) => s === screen.getByRole("region", { name: "The latest essay." }))).toBe(true);
-    const signup = screen.getByRole("region", { name: "New essays, sent to you." });
+    const signup = screen.getByRole("region", { name: "The weekly letter." });
     const books = screen.getByRole("region", { name: "Books by James C. Bell" });
     expect(sections.indexOf(books)).toBeGreaterThan(sections.indexOf(sections[1]));
     expect(sections.at(-1)).toBe(signup);
@@ -184,7 +184,7 @@ describe("Home's sections", () => {
     const urls = fetch.mock.calls.map(([url]) => String(url));
     expect(urls.some((u) => u.includes("subscribers.subscribe"))).toBe(false);
     expect(books).toHaveTextContent(shelfBook("blind-spots").sub);
-    const covers = within(books).getAllByRole("link").filter((a) => a.querySelector("img"));
+    const covers = within(books).getAllByRole("link").filter((a) => a.querySelector("img") && (a.getAttribute("href") ?? "").startsWith("/books/"));
     expect(covers.map((a) => a.getAttribute("href"))).toEqual([
       "/books/blind-spots",
       "/books/a-higher-allegiance",
@@ -283,7 +283,7 @@ describe("the welcome film on Home", () => {
   it("follows the headline, loads nothing until asked, and starts inside the tap", () => {
     const play = vi.spyOn(window.HTMLMediaElement.prototype, "play").mockImplementation(() => Promise.resolve());
     renderHome();
-    const band = screen.getByRole("region", { name: "Welcome, when you want it." });
+    const band = screen.getByRole("region", { name: "The welcome film." });
     const title = document.querySelector(".home-hero__title")!;
     const film = band.querySelector(".home-film")!;
     expect(title.compareDocumentPosition(film) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -308,7 +308,7 @@ describe("the welcome film on Home", () => {
     const play = vi.spyOn(window.HTMLMediaElement.prototype, "play").mockImplementation(() => Promise.resolve());
     window.localStorage.removeItem("livewell-captions-v1");
     renderHome();
-    const band = screen.getByRole("region", { name: "Welcome, when you want it." });
+    const band = screen.getByRole("region", { name: "The welcome film." });
     const cc = within(band).getByRole("button", { name: /^Captions/ });
     expect(cc.getAttribute("aria-pressed")).toBe("false");
     // Nothing of the captions is in the page until the film is asked for.
