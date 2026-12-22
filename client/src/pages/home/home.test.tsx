@@ -6,6 +6,8 @@
  * and one field that sends a reference to the verse and anything else to
  * /search, its parser loaded on focus.
  */
+import { ACADEMY_LINE } from "@/lib/academy";
+import { DISCIPLINES } from "../preview/disciplines";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { screen, fireEvent, waitFor, within } from "@testing-library/react";
 import fs from "node:fs";
@@ -158,17 +160,18 @@ describe("Home's tonight line", () => {
 });
 
 describe("Home's sections", () => {
-  it("are the hero, the film, the latest essay, the books, a review and the email field", () => {
+  it("are the hero, the email field, the books, the films, the Academy, a hard question and tonight at the table", () => {
+    // The email band sits under the hero, then the books, then the films. The hero itself is unchanged.
     setToday(2026, 10, 27);
     const fetch = renderHome();
-    const sections = Array.from(document.querySelectorAll("main > section.home-hero, main > section.home-sec"));
+    const sections = Array.from(document.querySelectorAll("main > section, main section.home-sec, main section.home-hero"));
+    expect(sections).toHaveLength(7);
     expect(sections[0].classList.contains("home-hero")).toBe(true);
-    expect(sections[1]).toBe(screen.getByRole("region", { name: "The welcome film." }));
-    expect(sections.some((s) => s === screen.getByRole("region", { name: "The latest essay." }))).toBe(true);
-    const signup = screen.getByRole("region", { name: "The weekly letter." });
+    const signup = screen.getByRole("region", { name: "New essays, sent to you." });
+    expect(sections[1]).toBe(signup);
     const books = screen.getByRole("region", { name: "Books by James C. Bell" });
-    expect(sections.indexOf(books)).toBeGreaterThan(sections.indexOf(sections[1]));
-    expect(sections.at(-1)).toBe(signup);
+    expect(sections[2]).toBe(books);
+    expect(sections[3]).toBe(screen.getByRole("region", { name: "Press play on the whole story." }));
     expect(signup.querySelector(".home-hero")).toBeNull();
     const form = signup.querySelector("form.ss-form") as HTMLFormElement;
     expect(form.method).toBe("post");
@@ -184,7 +187,7 @@ describe("Home's sections", () => {
     const urls = fetch.mock.calls.map(([url]) => String(url));
     expect(urls.some((u) => u.includes("subscribers.subscribe"))).toBe(false);
     expect(books).toHaveTextContent(shelfBook("blind-spots").sub);
-    const covers = within(books).getAllByRole("link").filter((a) => a.querySelector("img") && (a.getAttribute("href") ?? "").startsWith("/books/"));
+    const covers = within(books).getAllByRole("link").filter((a) => a.querySelector("img"));
     expect(covers.map((a) => a.getAttribute("href"))).toEqual([
       "/books/blind-spots",
       "/books/a-higher-allegiance",
@@ -200,7 +203,9 @@ describe("Home's sections", () => {
     expect(within(books).getByRole("link", { name: "Read Blind Spots" }).getAttribute("href")).toBe("/books/blind-spots");
     expect(within(books).getByRole("link", { name: "All books" }).getAttribute("href")).toBe("/books");
     expect(screen.queryByRole("region", { name: "Where to begin." })).toBeNull();
-    expect(screen.getByRole("link", { name: "Read the review" }).getAttribute("href")).toBe("/books/reviews/the-case-for-christian-nationalism");
+    const academy = screen.getByRole("region", { name: "Five levels, one road." });
+    expect(academy).toHaveTextContent(ACADEMY_LINE);
+    expect(within(academy).getByRole("link", { name: "Open the Academy" }).getAttribute("href")).toBe("/academy");
   });
 
   it("lists every shelf book once, and no title that is not on the shelf", () => {
@@ -279,28 +284,32 @@ describe("Find on Home", () => {
   });
 });
 
-describe("the welcome film on Home", () => {
-  it("follows the headline, loads nothing until asked, and starts inside the tap", () => {
+describe("the welcome film in Home's hero", () => {
+  it("comes first, loads nothing until asked, and starts inside the tap", () => {
     const play = vi.spyOn(window.HTMLMediaElement.prototype, "play").mockImplementation(() => Promise.resolve());
     renderHome();
-    const band = screen.getByRole("region", { name: "The welcome film." });
-    const title = document.querySelector(".home-hero__title")!;
-    const film = band.querySelector(".home-film")!;
-    expect(title.compareDocumentPosition(film) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    const video = band.querySelector("video")!;
+    const hero = document.querySelector(".home-hero")!;
+    // The film first (James, 2026-12-07: "when people open it, that's the first thing they see"), then the headline and Find.
+    const film = hero.querySelector(".home-film")!;
+    expect(film.compareDocumentPosition(hero.querySelector(".home-hero__title")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(film.compareDocumentPosition(hero.querySelector(".home-find")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(film.compareDocumentPosition(hero.querySelector(".hero-steps")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const video = hero.querySelector("video")!;
     expect(video.getAttribute("preload")).toBe("none");
     expect(video.controls).toBe(false);
     // The inline drawing must leave with the play button even when motion is reduced.
-    expect(band.querySelector(".home-hero__art")).toBeTruthy();
-    expect(band.querySelector(".home-film img")).toBeNull();
+    expect(hero.querySelector(".home-hero__art")).toBeTruthy();
+    // The only pictures in the hero are the steps' film stills, which wait until they are near.
+    expect(hero.querySelector(".home-film img")).toBeNull();
+    for (const img of Array.from(hero.querySelectorAll("img"))) expect(img.closest(".hero-step__art") && img.getAttribute("loading")).toBe("lazy");
     expect(video.getAttribute("poster")).toBeNull();
-    expect(band.querySelector(".home-film__title")?.textContent).toBe("Welcome to LiveWell");
+    expect(hero.querySelector(".home-film__title")?.textContent).toBe("Welcome to LiveWell");
     fireEvent.click(screen.getByRole("button", { name: /^Play the film: Welcome to LiveWell/ }));
     // One tap: the film plays from inside it, with its own controls, and the poster button is gone.
     expect(play).toHaveBeenCalledTimes(1);
     expect(video.controls).toBe(true);
-    expect(band.querySelector(".home-film__play")).toBeNull();
-    expect(band.querySelector(".home-hero__art")).toBeNull();
+    expect(hero.querySelector(".home-film__play")).toBeNull();
+    expect(hero.querySelector(".home-hero__art")).toBeNull();
     play.mockRestore();
   });
 
@@ -308,17 +317,17 @@ describe("the welcome film on Home", () => {
     const play = vi.spyOn(window.HTMLMediaElement.prototype, "play").mockImplementation(() => Promise.resolve());
     window.localStorage.removeItem("livewell-captions-v1");
     renderHome();
-    const band = screen.getByRole("region", { name: "The welcome film." });
-    const cc = within(band).getByRole("button", { name: /^Captions/ });
+    const hero = document.querySelector(".home-hero")!;
+    const cc = within(hero as HTMLElement).getByRole("button", { name: /^Captions/ });
     expect(cc.getAttribute("aria-pressed")).toBe("false");
     // Nothing of the captions is in the page until the film is asked for.
-    expect(band.querySelector("track")).toBeNull();
+    expect(hero.querySelector("track")).toBeNull();
     fireEvent.click(cc);
     expect(cc.getAttribute("aria-pressed")).toBe("true");
     expect(JSON.parse(window.localStorage.getItem("livewell-captions-v1")!)).toBe(true);
-    expect(band.querySelector("track")).toBeNull();
+    expect(hero.querySelector("track")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /^Play the film: Welcome to LiveWell/ }));
-    const track = band.querySelector("track")!;
+    const track = hero.querySelector("track")!;
     expect(track.getAttribute("src")).toBe("/captions/films/livewell-welcome-2.vtt");
     expect(track.getAttribute("kind")).toBe("captions");
     window.localStorage.removeItem("livewell-captions-v1");

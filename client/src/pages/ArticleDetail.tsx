@@ -279,16 +279,6 @@ function TableOfContents({
 }) {
   const [items, setItems] = useState<{ id: string; text: string }[]>([]);
   const [open, setOpen] = useState(false);
-  const [wide, setWide] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return;
-    const mq = window.matchMedia("(min-width: 1100px)");
-    const on = () => setWide(mq.matches);
-    on();
-    mq.addEventListener?.("change", on);
-    return () => mq.removeEventListener?.("change", on);
-  }, []);
 
   useEffect(() => {
     const root = bodyRef.current;
@@ -321,19 +311,6 @@ function TableOfContents({
   };
 
   return (
-    <>
-    {wide && (
-      <nav className="essay-rail" aria-label="Sections in this essay">
-        <p>In this essay</p>
-        <ol>
-          {items.map((item) => (
-            <li key={item.id}>
-              <a href={`#${item.id}`} onClick={(e) => handleJump(e, item.id)}>{item.text}</a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-    )}
     <nav aria-label="In this essay" className="essay-contents" style={{ maxWidth: "var(--w-read)" }}>
       <details open={open} onToggle={e => setOpen(e.currentTarget.open)}>
         {/* The whole closed line is the tap target (44px), not its 12px label. */}
@@ -392,7 +369,6 @@ function TableOfContents({
         </ol>
       </details>
     </nav>
-    </>
   );
 }
 

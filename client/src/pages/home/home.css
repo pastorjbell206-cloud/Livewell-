@@ -254,34 +254,6 @@ html:root .home-signup .home-p{color:var(--ink);max-width:40em}
   .hh-ev b{font-size:21px}
 }
 
-/* First screen: one column, four paths, then the film beside a short line. */
-.home-hero__inner.home-orient{max-width:72rem;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:18px}
-.home-orient .home-hero__title{max-width:16ch}
-.home-orient .home-hero__line{max-width:36rem;font-size:1.15rem}
-.home-orient__actions{display:flex;flex-wrap:wrap;gap:12px}
-.home-paths{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.home-path{display:flex;flex-direction:column;gap:6px;min-height:100%;padding:18px 18px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--ink);text-decoration:none;transition:background 280ms var(--motion-ease)}
-.home-path:hover,.home-path:focus-visible{background:var(--bone-warm)}
-.home-path__k,.home-feature__k{font-family:var(--U);font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--mustard-text)}
-.home-path__t,.home-feature__t{font-family:var(--F);font-size:1.7rem;font-weight:500;line-height:1.15;letter-spacing:-0.02em}
-.home-path__l,.home-feature__l{font-family:var(--U);font-size:15px;line-height:1.45;color:var(--ink-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.home-path__c,.home-feature__c{margin-top:auto;font-family:var(--U);font-size:13px;font-weight:600;color:var(--ink)}
-.home-feature{display:flex;flex-direction:column;gap:8px;max-width:40rem;padding:22px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--ink);text-decoration:none}
-.home-filmband{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:28px;align-items:center}
-.home-piece--essay{min-height:180px}
-.home-guides{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.home-guide{display:flex;flex-direction:column;gap:8px;height:100%;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--ink);text-decoration:none;box-shadow:var(--shadow-card)}
-.home-guide img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--bone-warm)}
-.home-guide__k{font-family:var(--U);font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--mustard-text)}
-.home-guide__t{font-family:var(--F);font-size:1.45rem;font-weight:500;line-height:1.15}
-.home-guide__c{margin-top:auto;font-family:var(--U);font-size:13px;font-weight:600}
-@media(max-width:800px){.home-guides{grid-template-columns:1fr}}
-@media(max-width:800px){
-  .home-paths{grid-template-columns:1fr}
-  .home-filmband{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion: reduce){.home-path{transition:none}}
-
 /* The softer finish of the discipline pages (James, 2026-11-27): rounded frames on the pictures below the hero. */
 .home-sec .lw-frame{border-radius:14px;overflow:hidden}
 .home-sec .home-book__cover{border-radius:4px}

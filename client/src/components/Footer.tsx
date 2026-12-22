@@ -2,14 +2,11 @@ import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { useTheme } from "@/contexts/ThemeContext";
 import { Sun, Moon } from "lucide-react";
-import { HELP_ENTRY, LEGAL_LINKS } from "@/lib/siteCatalog";
-import { GIVING, supportRooms } from "@/lib/giving";
-import { footerColumns, type FootLink } from "@/components/nav/primary";
+import { APP_ENTRY, DOORS, EVERYTHING_ENTRY, HELP_ENTRY, LEGAL_LINKS, LIBRARY_ENTRY, type CatalogEntry } from "@/lib/siteCatalog";
 import { channelUrl, liveChannels } from "@/lib/channels";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import FollowRow from "@/components/FollowRow";
 import { HOME_HEADLINE } from "@/lib/positioning";
-import { ESV_NOTICE } from "@/lib/esv";
 
 // Vertical padding brings each footer link to a ~44px tap target (Apple/Google
 // minimum) so the dense footer is easy to hit on a phone; the padding provides
@@ -41,15 +38,26 @@ function usePhoneWidth(): boolean {
   return phone;
 }
 
-/** Legal pages, after Find Help. */
-const FOOT_LINE: { name: string; href: string }[] = [...LEGAL_LINKS];
+/** The one line at the foot: My Library, Everything, Downloads, then the legal pages. */
+const FOOT_LINE: { name: string; href: string }[] = [
+  { name: LIBRARY_ENTRY.name, href: LIBRARY_ENTRY.href },
+  { name: EVERYTHING_ENTRY.name, href: EVERYTHING_ENTRY.href },
+  { name: APP_ENTRY.name, href: APP_ENTRY.href },
+  { name: "Downloads", href: "/downloads" },
+  ...LEGAL_LINKS,
+];
 
 /** ENDS, the missionary work James founded (lib/channels.ts): its home page, under the brand line. */
 const ENDS_URL = channelUrl("ends");
 const ENDS_LABEL = liveChannels().find((c) => c.id === "ends")?.label ?? "ENDS";
 
-function FooterLink({ entry }: { entry: FootLink }) {
-  return (
+/** A catalogue entry as a footer link: outbound in a new tab, in-app through wouter. */
+function FooterLink({ entry }: { entry: CatalogEntry }) {
+  return entry.external ? (
+    <a href={entry.href} target="_blank" rel="noopener noreferrer" style={footerLink}>
+      {entry.name}
+    </a>
+  ) : (
     <Link href={entry.href} style={footerLink}>
       {entry.name}
     </Link>
@@ -89,35 +97,37 @@ export default function Footer({ hideSignup = false }: { hideSignup?: boolean })
             </p>
           )}
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: phone ? "1fr" : "repeat(4, minmax(0, 1fr))", gap: phone ? 0 : "clamp(20px, 3vw, 32px)", marginBottom: "36px" }}>
-          {footerColumns(supportRooms(GIVING.open)[0] ?? null).map((colGroup) => (
-            <div key={colGroup.title}>
-              {phone ? (
-                <details className="ft-group">
-                  <summary><h3 style={{ margin: 0 }}><span style={colTitleText}>{colGroup.title}</span></h3></summary>
-                  <div style={col}>{colGroup.links.map((l) => <FooterLink key={l.href} entry={l} />)}</div>
-                </details>
-              ) : (
-                <>
-                  <h3 style={colTitle}><span style={colTitleText}>{colGroup.title}</span></h3>
-                  <div style={col}>{colGroup.links.map((l) => <FooterLink key={l.href} entry={l} />)}</div>
-                </>
-              )}
-              {colGroup.title === "LiveWell" && !hideSignup && (
-                <div style={{ marginTop: "18px" }}>
-                  <NewsletterSignup variant="footer" source="footer" title="Essays by email (Substack)" />
-                </div>
-              )}
-            </div>
-          ))}
+        <div style={{ display: "grid", gridTemplateColumns: phone ? "1fr" : "repeat(auto-fit, minmax(min(140px, 100%), 1fr))", gap: phone ? 0 : "clamp(20px, 3vw, 32px)", marginBottom: "36px" }}>
+          {DOORS.map((door) => {
+            const links = [door.page, ...door.rooms];
+            return (
+              <div key={door.id}>
+                {phone ? (
+                  <details className="ft-group">
+                    <summary><h3 style={{ margin: 0 }}><span style={colTitleText}>{door.name}</span></h3></summary>
+                    <div style={col}>{links.map((l) => <FooterLink key={l.id} entry={l} />)}</div>
+                  </details>
+                ) : (
+                  <>
+                    <h3 style={colTitle}><span style={colTitleText}>{door.name}</span></h3>
+                    <div style={col}>{links.map((l) => <FooterLink key={l.id} entry={l} />)}</div>
+                  </>
+                )}
+                {/* The one real signup form, on every page that carries the
+                    footer. Anchored under About. */}
+                {door.id === "about" && !hideSignup && (
+                  <div style={{ marginTop: "18px" }}>
+                    <NewsletterSignup variant="footer" source="footer" title="Essays by email (Substack)" />
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         {/* Follow James: Substack, Facebook and the feed, on every page
             (one list in lib/channels.ts). */}
         <FollowRow tone="dark" style={{ marginBottom: "20px" }} />
-        <p style={{ fontSize: "12px", lineHeight: 1.6, color: "rgba(255,255,255,0.75)", maxWidth: "68ch", margin: "0 0 16px" }}>
-          {ESV_NOTICE} As an Amazon Associate, LiveWell earns from qualifying purchases.
-        </p>
 
         {/* Bottom Bar */}
         <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: "20px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", fontSize: "12px", color: "rgba(255,255,255,0.75)" }}>

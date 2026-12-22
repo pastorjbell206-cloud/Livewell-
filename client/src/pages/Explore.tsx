@@ -19,7 +19,6 @@ import { Link } from "wouter";
 import { Search as SearchIcon, Download } from "lucide-react";
 
 import Layout from "@/components/Layout";
-import Place from "@/components/art/Place";
 import { SEOMeta } from "@/components/SEOMeta";
 import { LoadFailed } from "@/components/LoadFailed";
 import FollowJames from "@/components/FollowJames";
@@ -184,6 +183,7 @@ export default function Explore() {
   );
 
   const idle = !filters.q.trim() && !filters.kind && !filters.subject && !filters.length && !filters.dl;
+  const fileCount = useMemo(() => items.reduce((n, it) => n + (it.files?.length ?? 0), 0), [items]);
 
   const update = (patch: Partial<Filters>) => {
     setFilters((prev) => {
@@ -200,19 +200,21 @@ export default function Explore() {
     <Layout>
       <SEOMeta
         title="Explore the Whole Library | James Bell"
-        description="Every essay, tool, study guide, book, creed, and course in one searchable place. Filter by type, or search across all of it."
+        description="Every essay, tool, study guide, book, creed, and course in one searchable place. Filter by type or search across all of it — the whole library, one front door."
         url={`${SITE_URL}/explore`}
       />
 
       {/* HEADER + SEARCH */}
       <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--s-3) var(--s-4)" }}>
         <div style={{ maxWidth: "var(--w-default)", margin: "0 auto" }}>
-          <Place path="/explore" />
-          <h1 style={{ fontFamily: "var(--F)", fontSize: "clamp(2.2rem, 5vw, 3.4rem)", fontWeight: 500, letterSpacing: "-0.02em", lineHeight: 1.08, color: "var(--ink)", margin: "10px 0 14px" }}>
+          <div className="eyebrow" style={{ color: "var(--mustard-text)", marginBottom: "14px" }}>The Library</div>
+          <h1 style={{ fontFamily: "var(--F)", fontSize: "clamp(2.2rem, 5vw, 3.4rem)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1.08, color: "var(--ink)", marginBottom: "14px" }}>
             Everything, in one place.
           </h1>
-          <p style={{ fontFamily: "var(--B)", fontSize: "1.05rem", lineHeight: 1.7, color: "var(--ink-muted)", maxWidth: "40rem", marginBottom: "var(--s-4)" }}>
-            Search the whole library, or narrow it by kind.
+          <p style={{ fontFamily: "var(--B)", fontSize: "1.05rem", lineHeight: 1.7, color: "var(--ink-muted)", maxWidth: "62ch", marginBottom: "var(--s-4)" }}>
+            {catalogue
+              ? `${items.length.toLocaleString()} essays, books, study guides, and more, with ${fileCount} free files to download. Search across all of it, or narrow it by kind.`
+              : "Every essay, book, study guide, and download on the site, searchable in one place."}
           </p>
 
           <div role="search" style={{ position: "relative", maxWidth: "720px" }}>
@@ -255,13 +257,6 @@ export default function Explore() {
           ) : !catalogue ? (
             <p role="status" style={{ fontFamily: "var(--B)", color: "var(--ink-muted)", padding: "var(--s-5) 0" }}>Opening the Library…</p>
           ) : (
-            <>
-            <div className="lw-pills" role="group" aria-label="Kind" style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "var(--s-4)" }}>
-              <button type="button" aria-pressed={!filters.kind} onClick={() => update({ kind: "" })} style={{ minHeight: "40px", padding: "0 14px", borderRadius: "var(--radius-pill)", border: "1px solid var(--border)", background: !filters.kind ? "var(--ink)" : "var(--card)", color: !filters.kind ? "var(--bone)" : "var(--ink)", fontFamily: "var(--U)", fontSize: "14px", fontWeight: 500, cursor: "pointer" }}>All</button>
-              {byKind.map(([kind]) => (
-                <button key={kind} type="button" aria-pressed={filters.kind === kind} onClick={() => update({ kind: filters.kind === kind ? "" : kind })} style={{ minHeight: "40px", padding: "0 14px", borderRadius: "var(--radius-pill)", border: "1px solid var(--border)", background: filters.kind === kind ? "var(--ink)" : "var(--card)", color: filters.kind === kind ? "var(--bone)" : "var(--ink)", fontFamily: "var(--U)", fontSize: "14px", fontWeight: 500, cursor: "pointer" }}>{kindPlural(kind)}</button>
-              ))}
-            </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s-5)", alignItems: "flex-start" }}>
               {/* FILTERS */}
               <details open={wide || undefined} style={{ flex: "1 1 220px", maxWidth: wide ? "240px" : "none", position: wide ? "sticky" : "static", top: "88px" }}>
@@ -355,7 +350,6 @@ export default function Explore() {
                 )}
               </div>
             </div>
-            </>
           )}
         </div>
       </section>
