@@ -6,7 +6,7 @@
  * shared/storefront-price-ids.json (228 live Option A prices). The browser
  * never chooses a price: the server looks up `${slug}:${tier}`.
  */
-import PRICE_IDS from "./storefront-price-ids.json";
+import PRICE_IDS from "./storefront-price-ids.json" with { type: "json" };
 
 export const STOREFRONT_CHECKOUT_STAGED_MESSAGE =
   "Checkout staged. Pending pricing approval.";
