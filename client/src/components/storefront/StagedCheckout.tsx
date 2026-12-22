@@ -2,7 +2,6 @@ import { useId, useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import {
   STOREFRONT_CHECKOUT_STAGED_MESSAGE,
-  storefrontCheckoutDecision,
   type StorefrontTier,
 } from "@shared/storefrontCheckout";
 import { priceLine } from "@/lib/storefrontCatalog";
@@ -62,13 +61,17 @@ export function useStagedCheckout() {
   });
 
   function buy(next: CheckoutTarget) {
-    const decision = storefrontCheckoutDecision(next.slug, next.tier);
-    if (!decision.ok) {
-      setTarget(next);
-      return;
-    }
+    // The server reads STAGED_CHECKOUT_ENABLED. While it is not "true",
+    // the mutation refuses and this notice opens. Nothing is charged.
     pending.current = next;
-    checkout.mutate({ slug: next.slug, tier: next.tier });
+    checkout.mutate(
+      { slug: next.slug, tier: next.tier },
+      {
+        onError() {
+          setTarget(next);
+        },
+      },
+    );
   }
 
   return { target, buy, close: () => setTarget(null) };

@@ -1,22 +1,24 @@
 /**
- * Staged checkout for the study-guide and pastor-resource storefront.
+ * Checkout for the paid LiveWell Publishing storefront.
  *
- * STAGED_CHECKOUT_ENABLED is the one switch. It stays false until James
- * approves the prices on the page and live Stripe Price IDs are filled in
- * STOREFRONT_STRIPE_PRICE_IDS. While it is false, neither runtime calls
- * Stripe. A Price ID is looked up here, never taken from the browser, and a
- * session uses that Price ID only (no inline price_data).
- *
- * Key: `${slug}:${tier}` for example `addiction-and-recovery:individual`.
+ * The switch is the environment variable STAGED_CHECKOUT_ENABLED. It stays
+ * off unless that value is exactly "true". Price IDs live in
+ * shared/storefront-price-ids.json (228 live Option A prices). The browser
+ * never chooses a price: the server looks up `${slug}:${tier}`.
  */
-export const STAGED_CHECKOUT_ENABLED = false;
+import PRICE_IDS from "./storefront-price-ids.json";
 
 export const STOREFRONT_CHECKOUT_STAGED_MESSAGE =
   "Checkout staged. Pending pricing approval.";
 
 export type StorefrontTier = "individual" | "church";
 
-export const STOREFRONT_STRIPE_PRICE_IDS: Record<string, string> = {};
+export const STOREFRONT_STRIPE_PRICE_IDS: Record<string, string> = PRICE_IDS;
+
+/** Off unless the environment says exactly "true". */
+export function storefrontCheckoutEnabled(flag: string | undefined = process.env.STAGED_CHECKOUT_ENABLED): boolean {
+  return flag === "true";
+}
 
 export function storefrontPriceId(slug: string, tier: StorefrontTier): string | null {
   const id = STOREFRONT_STRIPE_PRICE_IDS[`${slug}:${tier}`];
@@ -27,18 +29,17 @@ export type StorefrontCheckoutDecision =
   | { ok: false; reason: "staged" }
   | { ok: true; priceId: string };
 
-/** False, or a missing Price ID, both stay staged. Nothing is charged. */
-export function storefrontCheckoutDecision(slug: string, tier: StorefrontTier): StorefrontCheckoutDecision {
-  if (!STAGED_CHECKOUT_ENABLED) return { ok: false, reason: "staged" };
+export function storefrontCheckoutDecision(
+  slug: string,
+  tier: StorefrontTier,
+  enabled: boolean = storefrontCheckoutEnabled(),
+): StorefrontCheckoutDecision {
+  if (!enabled) return { ok: false, reason: "staged" };
   const priceId = storefrontPriceId(slug, tier);
   if (!priceId) return { ok: false, reason: "staged" };
   return { ok: true, priceId };
 }
 
-/**
- * The Stripe Checkout request for a Price ID James has already created.
- * Amounts are not set here.
- */
 export function storefrontSessionParams(
   priceId: string,
   origin: string,
@@ -48,8 +49,8 @@ export function storefrontSessionParams(
     mode: "payment" as const,
     line_items: [{ price: priceId, quantity: 1 }],
     allow_promotion_codes: true,
-    success_url: `${origin}/study-guides?checkout=thanks`,
-    cancel_url: `${origin}/study-guides`,
+    success_url: `${origin}/studyguides?checkout=thanks&session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}/studyguides`,
     metadata: { kind: "storefront", slug: meta.slug, tier: meta.tier },
   };
 }

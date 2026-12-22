@@ -6,8 +6,8 @@ import { books } from "../drizzle/schema";
 import { GIVING_CLOSED_MESSAGE, giftCheckoutParams, type Gift } from "@shared/giving";
 import { downloadGiftCheckoutParams, type DownloadGift } from "@shared/downloads";
 import {
-  STAGED_CHECKOUT_ENABLED,
   STOREFRONT_CHECKOUT_STAGED_MESSAGE,
+  storefrontCheckoutEnabled,
   storefrontSessionParams,
   type StorefrontTier,
 } from "@shared/storefrontCheckout";
@@ -212,7 +212,7 @@ export async function createStorefrontCheckoutSession(
   origin: string,
   meta: { slug: string; tier: StorefrontTier },
 ): Promise<{ sessionUrl: string }> {
-  if (!STAGED_CHECKOUT_ENABLED || !isStripeConfigured() || !priceId.startsWith("price_")) {
+  if (!storefrontCheckoutEnabled() || !isStripeConfigured() || !priceId.startsWith("price_")) {
     throw new Error(STOREFRONT_CHECKOUT_STAGED_MESSAGE);
   }
   const session = await stripe.checkout.sessions.create(storefrontSessionParams(priceId, origin, meta));

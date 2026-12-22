@@ -149,6 +149,7 @@ describe("the book pages", () => {
     for (const banned of BANNED) expect(text).not.toContain(banned);
     expect(shelf.querySelector('a[href$=".pdf"], a[href$=".epub"]')).toBeNull();
     expect(shelf.querySelector('a[href*="amazon.com"]')).toBeNull();
-    expect(text).not.toMatch(/\$\d/);
+    expect(text).toContain("Ebook only");
+    expect(text).toContain("Print-published");
   });
 });

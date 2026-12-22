@@ -14,7 +14,6 @@ import { HelpForThisGuide } from "@/components/HelpForThisGuide";
 import ScriptureNote from "@/components/ScriptureNote";
 import { GUIDE_TOPICS, SENSITIVE_GUIDES } from "@/lib/needs";
 import { SEOMeta } from "@/components/SEOMeta";
-import DownloadButton, { SuggestedGiftFor } from "@/components/DownloadButton";
 import PageEndNav from "@/components/PageEndNav";
 import { isPublicEssay } from "@/lib/shelf";
 import { TakeItWithYou } from "@/components/TakeItWithYou";
@@ -143,10 +142,10 @@ export default function StudyGuide() {
             <>
               <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "rgba(245,240,230,0.8)", maxWidth: "60ch", marginBottom: "8px" }}>{data.audience} · {data.sessionsLabel}</p>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "16px" }}>
-                <DownloadButton href={`/downloads/studyguides/${slug}-leader.pdf`} label="Leader's Guide (PDF)" band="charcoal" />
-                <DownloadButton href={`/downloads/studyguides/${slug}-participant.pdf`} label="Participant Handout (PDF)" band="charcoal" quiet />
+                <Link href="/studyguides" className="btn">
+                  Buy the PDF
+                </Link>
               </div>
-              <SuggestedGiftFor href={`/downloads/studyguides/${slug}-leader.pdf`} className="bk-gift bk-gift--on-dark" />
             </>
           )}
         </div>

@@ -250,7 +250,6 @@ const STATIC_PAGES = [
   { url: "/wisdom", priority: "0.8", changefreq: "monthly" },
   { url: "/how-tos", priority: "0.75", changefreq: "monthly" },
   { url: "/studyguides", priority: "0.8", changefreq: "monthly" },
-  { url: "/study-guides", priority: "0.8", changefreq: "monthly" },
   { url: "/subscribe", priority: "0.7", changefreq: "monthly" },
   // Support this work: listed only once giving is open (client/src/lib/giving.json). Held, this adds nothing.
   ...supportSitemapPages(),

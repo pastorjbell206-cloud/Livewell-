@@ -32,8 +32,11 @@ import { checkDownloadGift, downloadGiftCheckoutParams } from "../shared/downloa
 import {
   STOREFRONT_CHECKOUT_STAGED_MESSAGE,
   storefrontCheckoutDecision,
+  storefrontCheckoutEnabled,
   storefrontSessionParams,
 } from "../shared/storefrontCheckout.js";
+import { get as getPaidBlob } from "@vercel/blob";
+import { storefrontPdfBlobToken, storefrontPdfKey } from "../shared/storefrontPdf.js";
 import DOWNLOAD_ITEMS from "../shared/download-items.json" with { type: "json" };
 import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -2451,6 +2454,9 @@ async function trpcHandler(req: VercelRequest, res: VercelResponse, proc: string
       // ─── Storefront (/study-guides). Mirrors server/storefront-router.ts.
       // Staged until STAGED_CHECKOUT_ENABLED is true and a Price ID exists.
       // Refuses before Stripe. No inline price, nothing stored.
+      case "storefront.status": {
+        return trpcOk(res, { open: storefrontCheckoutEnabled() });
+      }
       case "storefront.createCheckout": {
         const slug = typeof input?.slug === "string" ? input.slug : "";
         const tier = input?.tier === "individual" || input?.tier === "church" ? input.tier : "";
@@ -3464,7 +3470,8 @@ async function ebookDownload(req: VercelRequest, res: VercelResponse) {
 // verification, which a shared catch-all serverless function cannot obtain cleanly.
 async function recordPurchase(session: Stripe.Checkout.Session): Promise<void> {
   const slug = String(session.metadata?.slug || "");
-  if (!slug || !EBOOKS[slug]) return;
+  const storefront = session.metadata?.kind === "storefront";
+  if (!slug || (!storefront && !EBOOKS[slug])) return;
   const email = session.customer_details?.email || session.customer_email || null;
   const amount = session.amount_total ?? null;
   const currency = session.currency ?? null;
@@ -3506,12 +3513,50 @@ async function recordMember(session: Stripe.Checkout.Session): Promise<void> {
 // posted body) and record the purchase durably, so a paying customer is never lost
 // even if the browser redirect to the thank-you page drops. Always answers 2xx
 // quickly so Stripe does not enter a retry storm on a transient hiccup we handle.
+async function storefrontPdf(req: VercelRequest, res: VercelResponse) {
+  const stripe = getStripe();
+  const sessionId = String(req.query.session_id || "");
+  if (!stripe) return json(res, 503, { error: "not configured" });
+  if (!sessionId) return json(res, 400, { error: "missing session_id" });
+  try {
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    const paid = session.payment_status === "paid" || session.status === "complete";
+    const slug = String(session.metadata?.slug || "");
+    if (!paid || session.metadata?.kind !== "storefront" || !slug) {
+      return json(res, 402, { error: "payment not completed" });
+    }
+    const key = storefrontPdfKey(slug);
+    const token = storefrontPdfBlobToken();
+    const blob = await getPaidBlob(key, { access: "private", token, useCache: false });
+    if (!blob || blob.statusCode !== 200 || !blob.stream) return json(res, 404, { error: "file not uploaded yet" });
+    const bytes = Buffer.from(await new Response(blob.stream).arrayBuffer());
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Disposition", `attachment; filename="${slug}.pdf"`);
+    res.setHeader("Cache-Control", "private, no-store");
+    return res.status(200).send(bytes);
+  } catch (e: any) {
+    return json(res, 500, { error: "download unavailable" });
+  }
+}
+
+// Stripe webhook. Production verifies the signature with STRIPE_WEBHOOK_SECRET
+// against the raw body, then re-retrieves the session from Stripe.
 async function stripeWebhook(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") return json(res, 405, { error: "method not allowed" });
   const stripe = getStripe();
   if (!stripe) return json(res, 200, { received: true, note: "stripe not configured" });
+  const secret = process.env.STRIPE_WEBHOOK_SECRET || "";
+  if (!secret) return json(res, 400, { error: "webhook secret missing" });
+  const signature = String(req.headers["stripe-signature"] || "");
+  const raw = (req as VercelRequest & { rawBody?: Buffer }).rawBody;
+  if (!signature || !raw) return json(res, 400, { error: "missing signature" });
+  let event: Stripe.Event;
   try {
-    const event = await readBody(req);
+    event = stripe.webhooks.constructEvent(raw, signature, secret);
+  } catch {
+    return json(res, 400, { error: "invalid signature" });
+  }
+  try {
     const type = String(event?.type || "");
     const obj: any = event?.data?.object || {};
     if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
@@ -3924,7 +3969,47 @@ async function adminCommerceStatus(req: VercelRequest, res: VercelResponse) {
   }
 }
 
+export const config = { api: { bodyParser: false } };
+
+async function readRawBody(req: VercelRequest): Promise<Buffer> {
+  const existing = (req as VercelRequest & { rawBody?: Buffer }).rawBody;
+  if (existing) return existing;
+  if (typeof req.body === "string") return Buffer.from(req.body);
+  if (Buffer.isBuffer(req.body)) return req.body;
+  const chunks: Buffer[] = [];
+  for await (const chunk of req as AsyncIterable<Buffer | string>) {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  }
+  return Buffer.concat(chunks);
+}
+
+async function attachBody(req: VercelRequest): Promise<void> {
+  if (req.body && typeof req.body === "object" && !Buffer.isBuffer(req.body)) return;
+  if (typeof (req as AsyncIterable<unknown>)[Symbol.asyncIterator] !== "function" && req.body === undefined) {
+    req.body = {};
+    return;
+  }
+  const raw = await readRawBody(req);
+  (req as VercelRequest & { rawBody?: Buffer }).rawBody = raw;
+  const text = raw.toString("utf8");
+  if (!text) {
+    req.body = {};
+    return;
+  }
+  const type = String(req.headers["content-type"] || "");
+  if (type.includes("application/json")) {
+    try {
+      req.body = JSON.parse(text);
+    } catch {
+      req.body = {};
+    }
+  } else {
+    req.body = text;
+  }
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  await attachBody(req);
   applyCors(req, res);
   if (req.method === "OPTIONS") {
     return res.status(204).end();
@@ -3985,6 +4070,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (url === "/api/contact") return contactForm(req, res);
     if (url === "/api/checkout") return ebookCheckout(req, res);
     if (url === "/api/download") return ebookDownload(req, res);
+    if (url === "/api/storefront/pdf") return storefrontPdf(req, res);
     if (url === "/api/stripe/webhook") return stripeWebhook(req, res);
     if (url === "/api/subscribe") return subscribe(req, res);
     if (url === "/api/pcn/signup") return pcnSignup(req, res);

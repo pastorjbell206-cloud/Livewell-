@@ -1,10 +1,10 @@
 /**
  * The downloadable study-guide and pastor-resource catalog.
- * Source: client/src/data/sales-catalog.json (111 verified PASS items, 3 bundles).
- * Prices are staged for review. Checkout does not charge while
- * STAGED_CHECKOUT_ENABLED is false (shared/storefrontCheckout.ts).
+ * Source: client/src/data/storefront-catalog-verified.json (111 items, 3 bundles).
+ * Each card uses its WebP cover. Checkout stays off until the server says
+ * STAGED_CHECKOUT_ENABLED is exactly "true".
  */
-import raw from "@/data/sales-catalog.json";
+import raw from "@/data/storefront-catalog-verified.json";
 import THEME_DATA from "@/data/studyguide-themes.json";
 
 export type StorefrontAudience = "everyday" | "pastors";
@@ -15,6 +15,7 @@ export interface StorefrontBundle {
   line: string;
   recommendedPriceUsd: number;
   churchLicensePriceUsd: number;
+  cover: string;
 }
 
 export interface StorefrontItem {
@@ -29,6 +30,8 @@ export interface StorefrontItem {
   audience: StorefrontAudience;
   recommendedPriceUsd: number;
   churchLicensePriceUsd: number;
+  /** Public WebP cover, 600 by 800. */
+  cover: string;
   /** Stable id. Two resources can share a slug. */
   id: string;
 }
@@ -43,6 +46,7 @@ interface RawItem {
   theme?: string | null;
   recommendedPriceUsd: number;
   churchLicensePriceUsd: number;
+  coverWebpPath?: string;
   status?: string;
 }
 
@@ -137,13 +141,19 @@ function toItem(item: RawItem, index: number): StorefrontItem {
     audience,
     recommendedPriceUsd: item.recommendedPriceUsd,
     churchLicensePriceUsd: item.churchLicensePriceUsd,
+    cover: coverUrl(item.coverWebpPath, item.slug),
     id: `${item.slug}-${index}`,
   };
 }
 
+function coverUrl(path: string | undefined, slug: string): string {
+  const file = (path || `covers/${slug}.webp`).split("/").pop() || `${slug}.webp`;
+  return `/covers/storefront/${file}`;
+}
+
 const catalog = raw as {
   items: RawItem[];
-  bundles: { slug: string; title: string; recommendedPriceUsd: number; churchLicensePriceUsd: number }[];
+  bundles: { slug: string; title: string; recommendedPriceUsd: number; churchLicensePriceUsd: number; coverWebpPath?: string }[];
 };
 
 export const STOREFRONT_ITEMS: StorefrontItem[] = catalog.items
@@ -156,6 +166,7 @@ export const STOREFRONT_BUNDLES: StorefrontBundle[] = catalog.bundles.map((b) =>
   line: BUNDLE_LINES[b.slug] ?? "A set of resources, priced as one.",
   recommendedPriceUsd: b.recommendedPriceUsd,
   churchLicensePriceUsd: b.churchLicensePriceUsd,
+  cover: coverUrl(b.coverWebpPath, b.slug),
 }));
 
 export const STOREFRONT_TOPICS: string[] = Array.from(new Set(STOREFRONT_ITEMS.map((i) => i.topic))).sort((a, b) =>

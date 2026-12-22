@@ -9,7 +9,7 @@
  */
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { STOREFRONT_CHECKOUT_STAGED_MESSAGE, storefrontCheckoutDecision } from "@shared/storefrontCheckout";
+import { STOREFRONT_CHECKOUT_STAGED_MESSAGE, storefrontCheckoutDecision, storefrontCheckoutEnabled } from "@shared/storefrontCheckout";
 import { publicProcedure, router } from "./_core/trpc";
 import { createStorefrontCheckoutSession } from "./stripe-service";
 
@@ -24,6 +24,9 @@ function siteOrigin(req: unknown): string {
 }
 
 export const storefrontRouter = router({
+  /** Whether a paid checkout can start. False until the environment switch is exactly "true". */
+  status: publicProcedure.query(() => ({ open: storefrontCheckoutEnabled() })),
+
   createCheckout: publicProcedure
     .input(z.object({ slug: z.string().min(1).max(160), tier: z.enum(["individual", "church"]) }))
     .mutation(async ({ input, ctx }) => {

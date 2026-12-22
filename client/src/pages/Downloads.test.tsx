@@ -52,7 +52,7 @@ describe("the Downloads page", () => {
     renderWithProviders(<Downloads />);
 
     expect(screen.getByRole("heading", { level: 1, name: "Downloads" })).toBeInTheDocument();
-    expect(document.getElementById("ebooks")?.querySelector("ul.bk-shelf li")).not.toBeNull();
+    expect(screen.getAllByRole("link", { name: "Books" }).some((a) => a.getAttribute("href") === "/books")).toBe(true);
     expect(screen.getByText("Gathering the files…")).toBeInTheDocument();
     const before = vi.mocked(React.startTransition).mock.calls.length;
 
@@ -60,13 +60,13 @@ describe("the Downloads page", () => {
       generatedAt: "2026-11-25",
       essaysFrom: "static-library",
       counts: {},
-      items: [{ kind: "Study guide", title: "Lament: A Bible Study on Praying Your Pain", href: "/studyguides/lament", files: [f("Leader's guide"), f("Participant handout")] }],
+      items: [{ kind: "Worksheet", title: "A worksheet", href: "/help", files: [f("Worksheet")] }],
     });
     // Drawn in a transition, so waited for as drawn (test/harness.tsx), not by a one-second clock.
-    await untilDrawn(() => document.getElementById("study-guide-title") !== null);
-    expect(document.getElementById("study-guide-title")).not.toBeNull();
+    await untilDrawn(() => document.getElementById("worksheet-title") !== null);
+    expect(document.getElementById("worksheet-title")).not.toBeNull();
     expect(screen.queryByText("Gathering the files…")).toBeNull();
-    expect(screen.getByRole("link", { name: "Lament: A Bible Study on Praying Your Pain: Leader's guide" })).toHaveAttribute("href", f("Leader's guide").href);
+    expect(screen.getByRole("link", { name: "A worksheet: Worksheet" })).toHaveAttribute("href", f("Worksheet").href);
     expect(vi.mocked(React.startTransition).mock.calls.length).toBeGreaterThan(before);
   });
 });

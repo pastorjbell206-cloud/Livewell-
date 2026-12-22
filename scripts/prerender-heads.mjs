@@ -1076,7 +1076,7 @@ const PAGE_BODIES = {
         `<ul>\n${reviews.map(card).join("\n")}\n</ul>`,
         `<p>${escapeHtml(disclosure)} Links use ?tag=${escapeHtml(tag)}.</p>`,
         `<p><a href="/books">Books by James Bell</a></p>`,
-        `<p><a href="/study-guides">Downloadable study guides and pastor resources</a></p>`,
+        `<p><a href="/studyguides">Downloadable study guides and pastor resources</a></p>`,
       ]),
     };
   },

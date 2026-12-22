@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { waitFor } from "@testing-library/react";
 import { fireEvent, screen, within } from "@testing-library/react";
 import { renderWithProviders } from "@/test/harness";
 import StudyGuideCatalog from "@/pages/studyguides/StudyGuideCatalog";
@@ -8,7 +9,7 @@ import { STOREFRONT_CHECKOUT_STAGED_MESSAGE } from "@shared/storefrontCheckout";
 const BANNED = [/Fenton/i, /Redemption Church/i, /Gather Church/i, /former atheist/i, /Grandville/i];
 
 describe("the study guide catalog", () => {
-  it("lists 111 resources and 3 bundles, and stages checkout", () => {
+  it("lists 111 resources and 3 bundles, and stages checkout", async () => {
     renderWithProviders(<StudyGuideCatalog />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Study guides and pastor resources");
     const catalog = screen.getByRole("region", { name: "Downloadable resources" });
@@ -22,7 +23,10 @@ describe("the study guide catalog", () => {
     for (const banned of BANNED) expect(catalog.textContent ?? "").not.toMatch(banned);
 
     fireEvent.click(within(catalog).getAllByRole("button", { name: "Individual PDF" })[0]);
-    expect(screen.getByRole("dialog").textContent).toContain(STOREFRONT_CHECKOUT_STAGED_MESSAGE);
+    await waitFor(() => {
+      expect(screen.getByRole("dialog").textContent).toContain(STOREFRONT_CHECKOUT_STAGED_MESSAGE);
+    });
+    expect(catalog.querySelectorAll("img.sf-cover")).toHaveLength(114);
   });
 });
 

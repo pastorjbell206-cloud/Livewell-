@@ -3,7 +3,7 @@
  * 111 resources and 3 bundles. Checkout is staged (shared/storefrontCheckout.ts).
  */
 import { useMemo, useState } from "react";
-import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
@@ -30,9 +30,8 @@ function matches(item: StorefrontItem, q: string): boolean {
 }
 
 export default function StudyGuideCatalog() {
-  const [location] = useLocation();
-  const canonicalPath = location.startsWith("/studyguides") ? "/studyguides" : "/study-guides";
   const checkout = useStagedCheckout();
+  const sessionId = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("session_id") : null;
   const [audience, setAudience] = useState<AudienceFilter>("all");
   const [topic, setTopic] = useState("all");
   const [query, setQuery] = useState("");
@@ -66,7 +65,7 @@ export default function StudyGuideCatalog() {
       <SEOMeta
         title="Downloadable Study Guides and Pastor Resources"
         description="Downloadable study guides and pastor resources from LiveWell Publishing. Individual and church prices are staged for review."
-        url={`${SITE_URL}${canonicalPath}`}
+        url={`${SITE_URL}/studyguides`}
       />
 
       <PageHead
@@ -76,7 +75,14 @@ export default function StudyGuideCatalog() {
         line="James Bell"
         plate="table"
       >
-        <p className="pg-head__lede">A short catalog. Search it, or choose who it is for.</p>
+        <p className="pg-head__lede">Paid PDFs for readers, groups, and pastors.</p>
+        {sessionId ? (
+          <p className="pg-head__lede">
+            <a className="btn" href={`/api/storefront/pdf?session_id=${encodeURIComponent(sessionId)}`}>
+              Download your PDF
+            </a>
+          </p>
+        ) : null}
       </PageHead>
 
       <section className="sf-sec" aria-label="Downloadable resources">
@@ -87,6 +93,7 @@ export default function StudyGuideCatalog() {
             {STOREFRONT_BUNDLES.map((bundle) => (
               <li key={bundle.slug}>
                 <article className="sf-card sf-card--flagship" id={bundle.slug}>
+                  <img className="sf-cover" src={bundle.cover} alt="" width={600} height={800} />
                   <p className="sf-badge">Bundle</p>
                   <h3 className="sf-title">{bundle.title}</h3>
                   <p className="sf-summary">{bundle.line}</p>
@@ -163,6 +170,7 @@ export default function StudyGuideCatalog() {
               {shown.map((item) => (
                 <li key={item.id}>
                   <article className="sf-card" id={item.id} data-audience={item.audience}>
+                    <img className="sf-cover" src={item.cover} alt="" width={600} height={800} loading="lazy" />
                     <p className="sf-badge">{audienceLabel(item.audience)}</p>
                     <h3 className="sf-title">{item.title}</h3>
                     <p className="sf-summary">{item.summary}</p>

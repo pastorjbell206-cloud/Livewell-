@@ -11,6 +11,9 @@ import AmazonDisclosure from "@/components/storefront/AmazonDisclosure";
 import AmazonSlots from "@/components/storefront/AmazonSlots";
 import { SITE_URL, ogImageUrl } from "@/lib/site";
 import { KDP_BOOKS, KDP_COMING_SOON, KDP_FLAGSHIPS, type KdpBook } from "@/lib/kdpBooks";
+import { SHELF_ITEMS } from "@/lib/shelfItems";
+import { STOREFRONT_ITEMS, priceLine } from "@/lib/storefrontCatalog";
+import { CheckoutButtons, StagedCheckoutDialog, useStagedCheckout } from "@/components/storefront/StagedCheckout";
 import "@/components/storefront/storefront.css";
 
 function Cover({ book }: { book: KdpBook }) {
@@ -26,6 +29,7 @@ function Cover({ book }: { book: KdpBook }) {
 }
 
 export default function Books() {
+  const checkout = useStagedCheckout();
   return (
     <Layout>
       <SEOMeta
@@ -51,7 +55,7 @@ export default function Books() {
                   <h3 className="sf-title">{book.href ? <Link href={book.href}>{book.title}</Link> : book.title}</h3>
                   <p className="sf-sub">{book.subtitle}</p>
                   <p className="sf-summary">{book.blurb}</p>
-                  <p className="sf-meta">James Bell. LiveWell Publishing.</p>
+                  <p className="sf-meta">James Bell. LiveWell Publishing. Print-published.</p>
                   <AmazonSlots book={book} />
                 </article>
               </li>
@@ -68,17 +72,46 @@ export default function Books() {
                   <h3 className="sf-title">{book.href ? <Link href={book.href}>{book.title}</Link> : book.title}</h3>
                   <p className="sf-sub">{book.subtitle}</p>
                   <p className="sf-summary">{book.blurb}</p>
-                  <p className="sf-status">Coming soon. Unavailable to purchase.</p>
+                  <p className="sf-status">Print-published. Coming soon. Unavailable to purchase.</p>
                 </article>
               </li>
             ))}
           </ul>
 
+          <p className="sf-kicker">Ebook only</p>
+          <h2 className="sf-h2">Ebooks and booklets</h2>
+          <p className="sf-lead">These titles are ebook only. They are not the print editions above.</p>
+          <ul className="sf-grid">
+            {SHELF_ITEMS.map((item) => {
+              const paid = STOREFRONT_ITEMS.find((entry) => entry.title === item.title);
+              return (
+                <li key={item.folder}>
+                  <article className="sf-card">
+                    <img className="sf-cover" src={item.cover.src} alt={item.cover.alt} width={400} height={640} loading="lazy" />
+                    <p className="sf-badge">Ebook only</p>
+                    <h3 className="sf-title">{item.page ? <Link href={item.page}>{item.title}</Link> : item.title}</h3>
+                    <p className="sf-sub">{item.subtitle.replace(/\s+—\s+/g, ". ")}</p>
+                    <p className="sf-summary">{item.line}</p>
+                    {paid ? (
+                      <>
+                        <p className="sf-price">{priceLine(paid.recommendedPriceUsd, paid.churchLicensePriceUsd)}</p>
+                        <CheckoutButtons onBuy={(tier) => checkout.buy({ slug: paid.slug, title: paid.title, tier, individual: paid.recommendedPriceUsd, church: paid.churchLicensePriceUsd })} />
+                      </>
+                    ) : (
+                      <p className="sf-status">Ebook only. No price is set for this title yet.</p>
+                    )}
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
+          <StagedCheckoutDialog target={checkout.target} onClose={checkout.close} />
+
           <p className="sf-lead" style={{ marginTop: "var(--s-4)" }}>
             Kindle and paperback buttons turn on when an ASIN is set. Until then they are not links.
           </p>
           <div className="sf-links">
-            <Link href="/study-guides" className="btn--text">
+            <Link href="/studyguides" className="btn--text">
               Downloadable study guides and pastor resources
             </Link>
             <Link href="/books/reviews" className="btn--text">

@@ -62,7 +62,7 @@ export default function BookReviews() {
             <Link href="/books" className="btn--text">
               Books by James Bell
             </Link>
-            <Link href="/study-guides" className="btn--text">
+            <Link href="/studyguides" className="btn--text">
               Downloadable study guides and pastor resources
             </Link>
           </div>

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { STAGED_CHECKOUT_ENABLED, storefrontCheckoutDecision, storefrontSessionParams } from "@shared/storefrontCheckout";
+import { STOREFRONT_STRIPE_PRICE_IDS, storefrontCheckoutDecision, storefrontCheckoutEnabled, storefrontSessionParams } from "@shared/storefrontCheckout";
+import fs from "node:fs";
+import path from "node:path";
 import { AMAZON_ASSOCIATE_TAG, amazonProductUrl, withAmazonTag } from "@shared/amazonAssociate";
 import { KDP_BOOKS, KDP_FLAGSHIPS, kdpKindleUrl, kdpPaperbackUrl } from "@/lib/kdpBooks";
 import { STOREFRONT_BUNDLES, STOREFRONT_ITEMS, audienceLabel } from "@/lib/storefrontCatalog";
@@ -17,6 +19,11 @@ describe("the sales catalog", () => {
       expect(item.summary.length).toBeGreaterThan(0);
       expect(item.summary.length).toBeLessThanOrEqual(160);
       expect(audienceLabel(item.audience)).toMatch(/Everyday readers|Pastors and church leaders/);
+      expect(item.cover.startsWith("/covers/storefront/")).toBe(true);
+      expect(fs.existsSync(path.join(process.cwd(), "client/public", item.cover))).toBe(true);
+    }
+    for (const bundle of STOREFRONT_BUNDLES) {
+      expect(fs.existsSync(path.join(process.cwd(), "client/public", bundle.cover))).toBe(true);
     }
   });
 
@@ -60,9 +67,15 @@ describe("KDP slots", () => {
 
 describe("staged checkout", () => {
   it("stays off, and a live session would use a Price ID rather than an amount", () => {
-    expect(STAGED_CHECKOUT_ENABLED).toBe(false);
-    expect(storefrontCheckoutDecision("addiction-and-recovery", "individual")).toEqual({ ok: false, reason: "staged" });
-    expect(storefrontCheckoutDecision("addiction-and-recovery", "church")).toEqual({ ok: false, reason: "staged" });
+    expect(storefrontCheckoutEnabled(undefined)).toBe(false);
+    expect(storefrontCheckoutEnabled("true")).toBe(true);
+    expect(Object.keys(STOREFRONT_STRIPE_PRICE_IDS)).toHaveLength(228);
+    expect(storefrontCheckoutDecision("addiction-and-recovery", "individual", false)).toEqual({ ok: false, reason: "staged" });
+    expect(storefrontCheckoutDecision("addiction-and-recovery", "church", true).ok).toBe(true);
+    expect(storefrontCheckoutDecision("addiction-and-recovery", "individual", true)).toEqual({
+      ok: true,
+      priceId: STOREFRONT_STRIPE_PRICE_IDS["addiction-and-recovery:individual"],
+    });
     const params = storefrontSessionParams("price_test", "https://readlivewell.com", {
       slug: "addiction-and-recovery",
       tier: "individual",

@@ -32,12 +32,9 @@ import SectionHead from "@/components/art/SectionHead";
 import { LoadFailed } from "@/components/LoadFailed";
 import { fetchCatalogue, formatBytes, kindRank, type Catalogue, type CatalogueFile, type CatalogueItem } from "@/lib/catalogue";
 import { SendButton } from "@/components/TakeItWithYou";
-import BookCard from "@/components/BookCard";
 import { kindCover } from "@/lib/covers";
 import { useGivingOpen } from "@/lib/downloadGift";
-import { ADVICE_LINE, GIVING, SUPPORT_PATH, SUPPORT_ROOM } from "@/lib/giving";
 import ITEMS from "@shared/download-items.json";
-import { SHELF_GROUPS, SHELF_ITEMS } from "@/lib/shelfItems";
 import { asksForGift, downloadIdForHref, formatUsd, suggestedCents } from "@shared/downloads";
 import { hasWordStarts, queryWords } from "@/lib/siteSearch";
 
@@ -107,13 +104,6 @@ const KIND_ICON: Record<string, LucideIcon> = {
   ebooks: BookMarked,
 };
 
-/** The bookshelf, shelf by shelf; the church leaders' booklets go last. */
-const EBOOK_SHELVES = SHELF_GROUPS.map((g) => ({ id: `ebooks-${g.id}`, label: g.label, line: g.line, books: SHELF_ITEMS.filter((b) => b.group === g.id) })).filter((g) => g.books.length > 0);
-const EBOOK_COUNT = SHELF_ITEMS.length;
-/** The first shelf stands at the top of the page (and in the prerendered HTML); the others follow the finder. */
-const [FIRST_SHELF, ...MORE_SHELVES] = EBOOK_SHELVES;
-const SHELF_LABEL = new Map(SHELF_GROUPS.map((g) => [g.id, g.label]));
-
 /**
  * The four reading paths (client/public/reading-paths/index.json), which the
  * catalogue does not list: named from shared/download-items.json, each one
@@ -160,25 +150,6 @@ export function fileLines(files: CatalogueFile[]): { name: string; files: { labe
   return lines;
 }
 
-/** One shelf of books: its name and count, its line, its cards. */
-function BookShelf({ shelf, eager = false }: { shelf: (typeof EBOOK_SHELVES)[number]; eager?: boolean }) {
-  return (
-    <div id={shelf.id} style={{ marginBottom: "var(--s-5)", scrollMarginTop: "80px" }}>
-      <h3 className="eyebrow" style={{ color: "var(--mustard-text)", margin: "0 0 6px" }}>
-        {shelf.label} <span style={{ color: "var(--ink-muted)" }}>· {shelf.books.length}</span>
-      </h3>
-      <p style={{ fontFamily: "var(--U)", fontSize: "15px", color: "var(--ink-muted)", margin: "0 0 var(--s-2)" }}>{shelf.line}</p>
-      <ul className="bk-shelf">
-        {shelf.books.map((b) => (
-          <li key={b.folder}>
-            <BookCard item={b} headingLevel={4} eager={eager} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 export default function Downloads() {
   const [catalogue, setCatalogue] = useState<Catalogue | null>(null);
   const [failed, setFailed] = useState(false);
@@ -203,6 +174,8 @@ export default function Downloads() {
     const byKind = new Map<string, CatalogueItem[]>();
     for (const it of catalogue ? [...catalogue.items, ...READING_PATH_ROWS] : []) {
       if (SHOWN_AS_EBOOKS.has(it.kind)) continue;
+      // Paid study-guide PDFs are sold on /studyguides, not given away here.
+      if (it.kind === "Study guide") continue;
       if (!it.files?.length) continue;
       byKind.set(it.kind, [...(byKind.get(it.kind) ?? []), it]);
     }
@@ -232,28 +205,18 @@ export default function Downloads() {
             .filter((s) => s.rows.length)
         : shelves;
   }, [shelves, q]);
-  // The books and booklets answer the same search, by title, subtitle, line and shelf.
-  const bookMatches = useMemo(() => {
-    const words = queryWords(q);
-    return words.length ? SHELF_ITEMS.filter((b) => hasWordStarts(`${b.title} ${b.subtitle} ${b.line} ${SHELF_LABEL.get(b.group) ?? ""} book booklet ebook`, words)) : [];
-  }, [q]);
-  const matchCount = bookMatches.length + visible.reduce((n, s) => n + s.rows.length, 0);
+  const matchCount = visible.reduce((n, s) => n + s.rows.length, 0);
 
-  const fileCount = shelves.reduce((n, s) => n + s.rows.reduce((m, r) => m + (r.files?.length ?? 0), 0), 0);
   // Before the list arrives the shelves are named from SHELVES (counts follow),
   // so the cards hold their place and nothing below them moves.
-  const bookCards: { id: string; label: string; n: number | null }[] = EBOOK_SHELVES.map((s) => ({ id: s.id, label: s.label, n: s.books.length }));
   const jump: { id: string; label: string; n: number | null }[] = catalogue
-    ? [...bookCards, ...shelves.map((s) => ({ id: s.id, label: s.label, n: s.rows.length }))]
+    ? shelves.map((s) => ({ id: s.id, label: s.label, n: s.rows.length }))
     : failed
-      ? bookCards
-      : [
-          ...bookCards,
-          ...Object.keys(SHELVES)
-            .filter((k) => !SHOWN_AS_EBOOKS.has(k))
-            .sort((a, b) => kindRank(a) - kindRank(b))
-            .map((k) => ({ id: idFor(k), label: SHELVES[k].label, n: null })),
-        ];
+      ? []
+      : Object.keys(SHELVES)
+          .filter((k) => !SHOWN_AS_EBOOKS.has(k) && k !== "Study guide")
+          .sort((a, b) => kindRank(a) - kindRank(b))
+          .map((k) => ({ id: idFor(k), label: SHELVES[k].label, n: null }));
 
   return (
     <Layout>
@@ -265,45 +228,17 @@ export default function Downloads() {
 
       <InnerHead path="/downloads" title="Downloads" line="Every printable, in one place" plate="jars">
         <p className="pg-head__lede">
-          {giving
-            ? fileCount > 0
-              ? `${EBOOK_COUNT} books and booklets and ${fileCount} files. Nothing is gated. Print them, hand them out, teach from them.`
-              : "Books, study guides, Find Help printables, plan booklets, and more. Nothing is gated."
-            : fileCount > 0
-              ? `${EBOOK_COUNT} ebooks and ${fileCount} files, free, nothing gated. Print them, hand them out, teach from them.`
-              : "Study guides, Find Help printables, plan booklets, and more. Free, and nothing is gated."}
+          Find Help printables, plan booklets, reading plans, and worksheets. Ebooks are on the books page. Study guide PDFs are on the study guides page.
         </p>
       </InnerHead>
 
-      {/* FIRST: the bookshelf. */}
-      <section id="ebooks" className="home-sec home-sec--warm" aria-labelledby="dl-ebooks-title" style={{ scrollMarginTop: "80px" }}>
+      <section className="home-sec home-sec--warm" aria-labelledby="dl-paid-title">
         <div className="home-wrap">
-          <SectionHead icon={BookMarked} label={giving ? `${EBOOK_COUNT} books and booklets` : `${EBOOK_COUNT} ebooks, all free`} title={giving ? "Books and booklets" : "Free ebooks"} id="dl-ebooks-title" />
-          {giving ? (
-            <>
-              <p className="bk-note" style={{ marginBottom: "4px" }}>
-                Each download carries a suggested gift. You can change the amount or skip it: no account, and no one is turned away. {GIVING.recipientLine} {GIVING.taxLine} {ADVICE_LINE} The PDF reads anywhere; the EPUB is for e-readers.
-              </p>
-              <p className="bk-note">
-                <Link href={SUPPORT_PATH} className="btn--text">
-                  {SUPPORT_ROOM.name}
-                </Link>
-              </p>
-            </>
-          ) : (
-            <p className="bk-note">Every ebook on the site is free to download. No email, no checkout. The PDF reads anywhere; the EPUB is for e-readers.</p>
-          )}
-          <BookShelf shelf={FIRST_SHELF} eager />
-          <p className="bk-note" style={{ marginBottom: 0 }}>
-            More books, further down:{" "}
-            {MORE_SHELVES.map((m, i) => (
-              <span key={m.id}>
-                {i > 0 && <span aria-hidden="true"> · </span>}
-                <a href={`#${m.id}`} className="btn--text">
-                  {m.label} ({m.books.length})
-                </a>
-              </span>
-            ))}
+          <SectionHead icon={BookMarked} label="Paid catalog" title="Books and study guides" id="dl-paid-title" />
+          <p className="bk-note">
+            <Link href="/books" className="btn--text">Books</Link>
+            {" · "}
+            <Link href="/studyguides" className="btn--text">Study guides and pastor resources</Link>
           </p>
         </div>
       </section>
@@ -375,20 +310,6 @@ export default function Downloads() {
           {!failed && !catalogue && (
             <p role="status" style={{ fontFamily: "var(--B)", fontSize: "15px", color: "var(--ink-muted)" }}>Gathering the files…</p>
           )}
-
-          {words.length > 0 && bookMatches.length > 0 && (
-            <div style={{ marginBottom: "var(--s-7)" }}>
-              <SectionHead icon={BookMarked} label={`${bookMatches.length} ${bookMatches.length === 1 ? "item" : "items"}`} title="Books and booklets" id="dl-book-matches-title" />
-              <ul className="bk-shelf">
-                {bookMatches.map((b) => (
-                  <li key={b.folder}>
-                    <BookCard item={b} headingLevel={3} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {!words.length && MORE_SHELVES.map((shelf) => <BookShelf key={shelf.id} shelf={shelf} />)}
 
           {visible.map((s) => {
             const folded = !words.length && s.rows.length > FOLD_OVER && !opened.has(s.id);
