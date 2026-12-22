@@ -213,8 +213,8 @@ export function getOrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": ORG_ID,
-    name: SITE_NAME,
-    alternateName: "LiveWell Publishing",
+    name: "LiveWell Publishing & Media",
+    alternateName: SITE_NAME,
     url: SITE_URL,
     description:
       "Connecting the depth of theology to the weight of everyday life.",
