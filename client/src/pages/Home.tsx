@@ -26,7 +26,7 @@ import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 
 import Layout from "@/components/Layout";
-import { SEOMeta, getOrganizationSchema, getWebSiteSchema } from "@/components/SEOMeta";
+import { SEOMeta, getOrganizationSchema, getPersonSchema, getWebSiteSchema } from "@/components/SEOMeta";
 import RoadPlate from "@/components/art/RoadPlate";
 import PlateFrame from "@/components/art/PlateFrame";
 import Plate from "@/components/art/Plate";
@@ -166,7 +166,7 @@ export default function Home() {
         description={META_DESCRIPTION}
         url="https://readlivewell.com"
         type="website"
-        structuredData={[getOrganizationSchema(), getWebSiteSchema()]}
+        structuredData={[getOrganizationSchema(), getWebSiteSchema(), getPersonSchema()]}
       />
 
       {/* Film first on phones and in keyboard order. Mirror this layout in prerender-heads.mjs. */}

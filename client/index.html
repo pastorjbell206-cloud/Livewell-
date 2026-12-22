@@ -13,8 +13,10 @@
          no third-party connection before first paint, no Google Fonts IP
          disclosure. Preload only the two above-the-fold latin files; the rest
          load on demand via unicode-range. Font preloads require crossorigin
-         even same-origin. -->
+         even same-origin. Source Serif 4 is the reading face, preloaded so a
+         long page does not shift when it arrives. -->
     <link rel="preload" as="font" type="font/woff2" href="/fonts/cormorant-garamond-400-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-400-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-400-latin.woff2" crossorigin />
 
     <!-- Open Graph -->

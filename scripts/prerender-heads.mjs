@@ -69,7 +69,7 @@ const STATIC_PAGES = [
     // The same description the home page's SEOMeta declares.
     description: positioningString("META_DESCRIPTION") || FALLBACK_DESC,
     type: "website",
-    schemas: [orgSchema(), webSiteSchema()],
+    schemas: [orgSchema(), webSiteSchema(), personSchema()],
   },
   {
     path: "/about",
@@ -273,8 +273,8 @@ function orgSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": ORG_ID,
-    name: SITE_NAME,
-    alternateName: "LiveWell Publishing",
+    name: "LiveWell Publishing & Media",
+    alternateName: SITE_NAME,
     url: SITE_URL,
     description: "Connecting the depth of theology to the weight of everyday life.",
     logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-512.png`, width: 512, height: 512 },
