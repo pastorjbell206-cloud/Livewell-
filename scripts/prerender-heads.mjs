@@ -684,7 +684,8 @@ const HUB_LISTINGS = {
   // script runs). (/explore, the old Library, now 301s to /writing.)
   "/downloads": { label: "Downloads", cap: 200, load: () => {
     const c = readJsonSafe("client/public/catalogue/index.json");
-    return ((c && c.items) || []).filter((i) => i.files && i.files.length)
+    const paid = new Set(["Ebook", "Booklet", "Book", "Study guide"]);
+    return ((c && c.items) || []).filter((i) => i.files && i.files.length && !paid.has(i.kind))
       .map((i) => ({ title: i.title, href: i.files[0].href, blurb: i.summary || "" }));
   } },
   // Read the whole story in 2027 (scripts/build-story-plan.mjs): each day
@@ -1033,28 +1034,13 @@ const PAGE_BODIES = {
   // the real shelf), so nothing moves when it arrives; the head preloads the
   // first one (headExtra) and the others load lazily.
   "/downloads": async () => {
-    const { SHELF_GROUPS = [], SHELF_ITEMS = [], formatLine } = await loadTs("client/src/lib/shelfItems.ts");
-    const group = SHELF_GROUPS[0];
-    const books = SHELF_ITEMS.filter((b) => group && b.group === group.id);
-    if (!books.length || typeof formatLine !== "function") return null;
-    const card = (b, i) => {
-      const img = `<img class="pre-cover" src="${escapeHtml(b.cover.src)}" alt="${escapeHtml(b.cover.alt)}" width="${b.cover.width}" height="${b.cover.height}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
-      const cover = b.page ? `<a href="${escapeHtml(b.page)}" tabindex="-1" aria-hidden="true">${img}</a>` : img;
-      const title = b.page ? `<a href="${escapeHtml(b.page)}">${escapeHtml(b.title)}</a>` : escapeHtml(b.title);
-      const file = (href, kind) => `<a href="${escapeHtml(href)}" aria-label="${escapeHtml(`Download ${b.title}, as ${kind === "PDF" ? "a PDF" : "an EPUB"}`)}">${kind}</a>`;
-      const files = [file(b.pdf, "PDF"), b.epub ? file(b.epub, "EPUB") : ""].filter(Boolean).join(" · ");
-      return `<li>${cover}<h4>${title}</h4><p class="pre-book-sub">${escapeHtml(b.subtitle)}</p><p class="pre-book-meta">${escapeHtml(formatLine(b))}</p><p class="pre-book-meta">${files}</p></li>`;
-    };
     const html = [
       `<h1>Downloads</h1>`,
       `<p class="pre-subtitle">Every printable, in one place</p>`,
-      `<h2>${givingOpen() ? "Books and booklets" : "Free ebooks"}</h2>`,
-      `<h3 class="pre-eyebrow">${escapeHtml(group.label)}</h3>`,
-      `<p>${escapeHtml(group.line)}</p>`,
-      `<ul class="pre-shelf">\n${books.map(card).join("\n")}\n</ul>`,
+      `<p>Ebooks are on the <a href="/books">books</a> page. Study guide PDFs are on the <a href="/studyguides">study guides</a> page.</p>`,
       hubListingHtml("/downloads"),
     ].join("\n");
-    return { html, headExtra: `<link rel="preload" as="image" href="${escapeHtml(books[0].cover.src)}" fetchpriority="high">` };
+    return { html };
   },
   "/books/reviews": async () => {
     const data = readJsonSafe("client/src/data/book-reviews.json");
@@ -1681,7 +1667,7 @@ function readJsonSafe(rel) {
 
 /** The sales catalog, bundles first, for the study-guide hub body. */
 function storefrontListing(href) {
-  const d = readJsonSafe("client/src/data/sales-catalog.json");
+  const d = readJsonSafe("client/src/data/storefront-catalog-verified.json");
   const bundles = (d && d.bundles) || [];
   const items = (d && d.items) || [];
   return [

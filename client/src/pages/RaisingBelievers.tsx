@@ -8,11 +8,10 @@
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import { BookNextSteps } from "@/components/BookNextSteps";
-import { StripeBuyButton } from "@/components/StripeBuyButton";
+import { Link } from "wouter";
 import { SITE_URL } from "@/lib/site";
 
 const COVER = "/books/raising-believers.jpg";
-const PAYMENT_LINK = "https://buy.stripe.com/28E6oH0B85FAbtQdDAa3u03";
 
 const CHAPTERS: [string, string][] = [
   ["1", "What We Mean When We Say Formation"],
@@ -63,9 +62,9 @@ export default function RaisingBelievers() {
               James Bell
             </p>
             <div style={{ display: "flex", alignItems: "center", gap: "18px", flexWrap: "wrap" }}>
-              <StripeBuyButton paymentLink={PAYMENT_LINK} />
+              <Link href="/books" className="btn">See it on the books page</Link>
               <span style={{ fontFamily: "var(--U)", fontSize: "13px", color: "rgba(245,240,230,.65)" }}>
-                EPUB + PDF · instant download · secure checkout by Stripe
+                Ebook only
               </span>
             </div>
           </div>
@@ -111,10 +110,10 @@ export default function RaisingBelievers() {
         <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto", textAlign: "center" }}>
           <h2 style={{ fontFamily: "var(--F)", fontSize: "30px", fontWeight: 400, margin: "0 0 14px" }}>Read it now</h2>
           <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "rgba(245,240,230,.8)", maxWidth: "52ch", margin: "0 auto 28px" }}>
-            $8.99 for the complete ebook — EPUB for your e-reader and PDF for everything else, delivered the moment you check out.
+            This title is an ebook. It is listed on the books page.
           </p>
           <div style={{ display: "flex", justifyContent: "center" }}>
-            <StripeBuyButton paymentLink={PAYMENT_LINK} />
+            <Link href="/books" className="btn">See it on the books page</Link>
           </div>
           <p style={{ fontFamily: "var(--B)", fontSize: "14px", lineHeight: 1.7, color: "rgba(245,240,230,.6)", maxWidth: "56ch", margin: "44px auto 0", borderTop: "1px solid rgba(245,240,230,.18)", paddingTop: "28px" }}>
             James Bell is a pastor and a writer. He writes for the reader whose faith has outgrown the answers they were given.
