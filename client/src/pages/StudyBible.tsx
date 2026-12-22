@@ -94,6 +94,7 @@ const VerseMarks = lazy(() => import("@/pages/study-bible/VerseMarks"));
 const ChapterMarksList = lazy(() => import("@/pages/study-bible/VerseMarks").then((m) => ({ default: m.ChapterMarksList })));
 const CrossRefList = lazy(() => import("@/pages/study-bible/CrossRefs"));
 const ChapterFilms = lazy(() => import("@/components/ChapterFilms"));
+const ContinueStudy = lazy(() => import("@/pages/study-bible/ContinueStudy"));
 
 const wrap = { maxWidth: "var(--w-default)", margin: "0 auto" } as const;
 const HEB: CSSProperties = { fontFamily: '"SBL Hebrew", "Ezra SIL", "Taamey Frank CLM", "Times New Roman", serif', direction: "rtl" };
@@ -176,6 +177,31 @@ export default function StudyBible() {
 // ── the reader ───────────────────────────────────────────────────────────────
 
 const WIDE = 1000;
+
+/** True after the first paint, then when the browser is idle (or on a short timeout). */
+function useAfterPaintIdle(on: boolean) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (!on || typeof window === "undefined") return;
+    let cancelled = false;
+    const go = () => { if (!cancelled) setReady(true); };
+    const idle = () => {
+      const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+      if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 1500 });
+      else window.setTimeout(go, 1);
+    };
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(idle);
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [on]);
+  return ready;
+}
 
 function useWide(minWidth = WIDE) {
   const [wide, setWide] = useState(false);
@@ -260,7 +286,11 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
   const full = view === "study" || walking;
   const { data: note } = useLoad<ChapterNote>(valid ? `note-${book.slug}/${chapter}` : null, () => fetchNote(book.slug, chapter));
   const place = useStoryPlace(book.slug, chapter);
-  const { data: index } = useLoad("notes-index", fetchNotesIndex);
+  // notes-index.json is ~38 KB gzipped and only tells the reader which
+  // chapters have verse notes. It waits until after first paint so the
+  // chapter text can be the LCP on a phone.
+  const indexReady = useAfterPaintIdle(valid);
+  const { data: index } = useLoad(valid && indexReady ? "notes-index" : null, fetchNotesIndex);
   const hasVerseNotes = valid && (index?.withVerses ?? []).includes(key);
   const { data: verseNotes } = useLoad<VerseNote[]>(hasVerseNotes ? `verse-notes-${key}` : null, () => fetchVerseNotes(book.slug, chapter));
   const data = loaded?.key === key ? loaded.data : null;
@@ -446,7 +476,7 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
   // below has what it shows above the fold (lib/prerender-hold.ts).
   const waiting = reading
     ? !readData && !failed
-    : (!data && !failed) || note === undefined || place === undefined || index === undefined || (hasVerseNotes && verseNotes === undefined);
+    : (!data && !failed) || note === undefined || place === undefined;
   const myMarks = Array.from(mine.values());
 
   return (
@@ -546,10 +576,8 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
             {/* On a first load the prerendered chapter stays on screen until the
                 heading, the text and the summary above it have all arrived
                 (lib/prerender-hold.ts), so none of them pushes the others down.
-                The verses' own notes are waited for too: each one puts a dot
-                beside its verse number, and a dot that came late widened the
-                number and rewrapped the lines after it. Read waits for the
-                words alone. */}
+                Verse-note dots wait for notes-index.json, which loads after
+                first paint. Read waits for the words alone. */}
             {waiting && <span hidden data-lw-loading />}
             {!reading && (
               <div id="sb-opt-about" className="sb-opt" data-open={optsOpen || undefined}>
@@ -601,6 +629,11 @@ function Reader({ books, book, chapter }: { books: BibleBook[]; book: BibleBook;
               </Suspense>
             )}
             {!reading && note && <ChapterNotesBody books={books} book={book} chapter={chapter} note={note} data={data} place={place} verseNotes={verseNotes ?? null} onWord={onWord} onVerse={onVerse} />}
+            {(reading ? readData : data) && (
+              <Suspense fallback={null}>
+                <ContinueStudy slug={book.slug} chapter={chapter} />
+              </Suspense>
+            )}
           </div>
           {wide && !reading && (
             <aside id={PANEL_ID} aria-label={panel ? undefined : "Study panel"} aria-labelledby={panel ? PANEL_TITLE_ID : undefined} style={{ flex: "0 0 380px", position: "sticky", top: "88px", maxHeight: "calc(100vh - 110px)", overflowY: "auto", background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", padding: "var(--s-4)" }}>

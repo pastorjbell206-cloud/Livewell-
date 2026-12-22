@@ -56,6 +56,12 @@ describe("page titles", () => {
     expect(prerender).toContain('const TITLE_SUFFIX = "LiveWell";');
     expect(read("client/src/components/SEOMeta.tsx")).toContain('const TITLE_SUFFIX = "LiveWell";');
   });
+
+  it("gives /writing the same meta description in the browser and in search", () => {
+    const m = prerender.match(/path: "\/writing",\s*title: "[^"]+",\s*description: "([^"]+)"/);
+    expect(m?.[1]).toBeTruthy();
+    expect(read("client/src/pages/Writing.tsx")).toContain(`"${m![1]}"`);
+  });
 });
 
 describe("capDescription", () => {
