@@ -21,7 +21,8 @@
  * interactive piece below is its own lazy chunk in a box that holds its
  * height (home.css). No photograph of James here; /about has it.
  */
-import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
+import { optional } from "@/lib/optional";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 
@@ -90,11 +91,11 @@ function Tonight() {
 }
 
 /* The things to touch, each its own chunk. */
-const QuestionPicker = lazy(() => import("./home/QuestionPicker"));
-const TonightTable = lazy(() => import("./home/TonightTable"));
-const FilmReel = lazy(() => import("./preview/PreviewFilms"));
+const QuestionPicker = optional(() => import("./home/QuestionPicker"));
+const TonightTable = optional(() => import("./home/TonightTable"));
+const FilmReel = optional(() => import("./preview/PreviewFilms"));
 /* Your path (the road picked on /start): its own chunk, read after mount, so the first paint never waits on it. */
-const PathCard = lazy(() => import("@/components/PathCard"));
+const PathCard = optional(() => import("@/components/PathCard"));
 
 /** A box that holds the piece's height (home.css) until the piece arrives. */
 function Piece({ name, children }: { name: string; children: ReactNode }) {

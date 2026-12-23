@@ -4,7 +4,8 @@
  * so nothing on the page moves when the drawing lands. A plate far down the
  * page is drawn only as it nears the screen (useNear).
  */
-import { lazy, Suspense } from "react";
+import { optional } from "@/lib/optional";
+import { Suspense } from "react";
 import { useNear } from "./useNear";
 
 export type PlateName =
@@ -26,7 +27,7 @@ export type PlateName =
   | "sundial"
   | "lectern";
 
-const PlateArt = lazy(() => import("./plates"));
+const PlateArt = optional(() => import("./plates"));
 
 export default function Plate({ name, decorative = false }: { name: PlateName; decorative?: boolean }) {
   const [ref, near] = useNear<HTMLSpanElement>();
