@@ -8,6 +8,7 @@
  * analytics: the event is the source only.
  */
 import { useId } from "react";
+import { firstTouch, firstTouchLabel } from "@/lib/firstTouch";
 import { SUBSTACK_URL } from "@/lib/site";
 import { trackNewsletterSignupStarted } from "@/lib/telemetry";
 import "./SubstackSignupForm.css";
@@ -37,8 +38,10 @@ export function SubstackSignupForm({
         };
         const here = typeof location === "undefined" ? "" : location.href;
         set("current_url", here);
-        set("first_url", here);
-        trackNewsletterSignupStarted(source);
+        // The page that brought the reader to the site, not this one: it is
+        // what Substack's subscriber report shows as the start of the visit.
+        set("first_url", firstTouch()?.url ?? here);
+        trackNewsletterSignupStarted(source, firstTouchLabel());
       }}
     >
       <input type="hidden" name="source" value="embed" />

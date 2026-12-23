@@ -44,7 +44,7 @@ describe("NewsletterSignup", () => {
     fireEvent.submit(form);
     expect(mutate).not.toHaveBeenCalled();
     expect(mockedTrack).toHaveBeenCalledTimes(1);
-    expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup_started", { source: "article" });
+    expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup_started", { source: "article", from: "direct" });
     expect(mockedTrack.mock.calls.some((call) => call[0] === "newsletter_signup")).toBe(false);
     expect(JSON.stringify(mockedTrack.mock.calls)).not.toContain("@");
   });
@@ -55,7 +55,7 @@ describe("NewsletterSignup", () => {
       const form = formOf(container);
       form.addEventListener("submit", (e) => e.preventDefault());
       fireEvent.submit(form);
-      expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup_started", { source });
+      expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup_started", { source, from: "direct" });
       unmount();
       mockedTrack.mockClear();
     }

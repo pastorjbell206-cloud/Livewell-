@@ -142,7 +142,7 @@ export default function StudyGuide() {
             <>
               <p style={{ fontFamily: "var(--B)", fontSize: "16px", lineHeight: 1.7, color: "rgba(245,240,230,0.8)", maxWidth: "60ch", marginBottom: "8px" }}>{data.audience} · {data.sessionsLabel}</p>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "16px" }}>
-                <Link href="/studyguides" className="btn">
+                <Link href={`/studyguides?guide=${slug}`} className="btn">
                   Buy the PDF
                 </Link>
               </div>

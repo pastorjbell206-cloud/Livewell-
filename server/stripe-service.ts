@@ -210,7 +210,7 @@ export async function handleStripeWebhook(event: Stripe.Event) {
 export async function createStorefrontCheckoutSession(
   priceId: string,
   origin: string,
-  meta: { slug: string; tier: StorefrontTier },
+  meta: { slug: string; tier: StorefrontTier; from?: string },
 ): Promise<{ sessionUrl: string }> {
   if (!storefrontCheckoutEnabled() || !isStripeConfigured() || !priceId.startsWith("price_")) {
     throw new Error(STOREFRONT_CHECKOUT_STAGED_MESSAGE);

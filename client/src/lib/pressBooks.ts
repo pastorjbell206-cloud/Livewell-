@@ -1,5 +1,5 @@
 /**
- * The three LiveWell Press books. One object each: status, Amazon URL, and
+ * The four LiveWell Press books. One object each: status, Amazon URL, and
  * prices, plus the fields that stay empty until a listing exists. Nothing
  * here is rendered when it is null. Prices are never printed.
  *
@@ -84,6 +84,16 @@ function book(
 }
 
 export const PRESS_BOOKS = {
+  // The subtitle is the one on the cover. It has no ebook folder yet.
+  "the-end-of-christian-america": book(
+    "the-end-of-christian-america",
+    "the-end-of-christian-america",
+    "The End of Christian America",
+    "What Comes Next for the Church",
+    "The End of Christian America: What Comes Next for the Church",
+    "How Christian America was built, why it is ending, and what faithfulness looks like when the culture no longer helps. A book by James C. Bell, from LiveWell Press.",
+    "The End of Christian America: What Comes Next for the Church",
+  ),
   "blind-spots": book(
     "the-monster-in-the-mirror",
     "blind-spots",

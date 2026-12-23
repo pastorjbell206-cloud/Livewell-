@@ -87,8 +87,8 @@ describe("BibleYearSignup", () => {
     form.addEventListener("submit", (e) => e.preventDefault());
     fireEvent.submit(form);
     expect(mockedTrack).toHaveBeenCalledTimes(1);
-    expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup_started", { source: BIBLE_YEAR_SIGNUP_SOURCE });
-    expect(mockedTrack.mock.calls[0]?.[1]).toEqual({ source: "bible-year.bible" });
+    expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup_started", { source: BIBLE_YEAR_SIGNUP_SOURCE, from: "direct" });
+    expect(mockedTrack.mock.calls[0]?.[1]).toEqual({ source: "bible-year.bible", from: "direct" });
     const payload = JSON.stringify(mockedTrack.mock.calls);
     expect(payload).not.toContain("@");
     expect(payload).not.toContain("reader@example.com");

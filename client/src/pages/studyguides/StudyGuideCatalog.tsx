@@ -143,6 +143,13 @@ function Opened({ goods, onClose, onBuy }: { goods: Goods; onClose: () => void; 
   );
 }
 
+/** "Buy the PDF" on a guide's own page opens that guide here (?guide=<slug>). */
+function askedFor(): Goods | null {
+  const slug = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("guide");
+  const item = slug ? STOREFRONT_ITEMS.find((i) => i.slug === slug && storefrontPriceId(i.slug, "individual")) : undefined;
+  return item ? fromItem(item) : null;
+}
+
 export default function StudyGuideCatalog() {
   const checkout = useStagedCheckout();
   const sessionId = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("session_id") : null;
@@ -150,7 +157,7 @@ export default function StudyGuideCatalog() {
   const [topic, setTopic] = useState("all");
   const [query, setQuery] = useState("");
   const [count, setCount] = useState(PAGE);
-  const [opened, setOpened] = useState<Goods | null>(null);
+  const [opened, setOpened] = useState<Goods | null>(askedFor);
 
   const q = query.trim().toLowerCase();
   const pricedItems = useMemo(

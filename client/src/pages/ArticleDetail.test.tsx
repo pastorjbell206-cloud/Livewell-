@@ -284,7 +284,8 @@ describe("/writing/:slug, printing", () => {
       screen.getByRole("group", { name: "Reading tools" }),
       screen.getByRole("button", { name: "Share this quote" }),
       screen.getByRole("link", { name: "Share on Facebook" }),
-      screen.getByRole("heading", { name: "New essays by email, through Substack" }),
+      document.querySelector(".go-deeper")!,
+      document.querySelector('form[action*="substack.com"]')!,
     ]) {
       expect(el.closest(".no-print"), el.textContent ?? "").not.toBeNull();
     }

@@ -1,3 +1,5 @@
+> **Do not use.** Replaced by `docs/growth/email.md` (2026-12-23). These name the Pastors Connection Network, which stays off LiveWell, and the old domain.
+
 # Welcome emails — one per audience
 
 Paste-ready welcome copy for the four signup segments the site now records

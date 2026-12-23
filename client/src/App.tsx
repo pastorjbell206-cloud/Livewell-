@@ -53,6 +53,7 @@ const TheBodyYouLeftThankYou = lazy(() => import("./pages/books/TheBodyYouLeftTh
 const SermonOnTheMountAsPoliticsThankYou = lazy(() => import("./pages/books/SermonOnTheMountAsPoliticsThankYou"));
 const WhatBelongsToThePoorThankYou = lazy(() => import("./pages/books/WhatBelongsToThePoorThankYou"));
 const WhenGodBlessAmerica = lazy(() => import("./pages/WhenGodBlessAmerica"));
+const EndOfChristianAmerica = lazy(() => import("./pages/EndOfChristianAmerica"));
 // An ebook held back (2026-11-18): seven wait for corrected files, sixteen older ones are off for now.
 const HeldEbook = lazy(() => import("./pages/HeldEbook"));
 const Believe = lazy(() => import("./pages/Believe"));
@@ -597,6 +598,7 @@ function Router() {
         <Route path="/books/reviews" component={BookReviews} />
         <Route path="/books/when-god-bless-america/thank-you" component={RenamedBook0Redirect} />
         <Route path="/books/a-higher-allegiance" component={WhenGodBlessAmerica} />
+        <Route path="/books/the-end-of-christian-america" component={EndOfChristianAmerica} />
         <Route path="/books/believe/thank-you" component={ToWhyBelieveRedirect} />
         <Route path="/books/why-believe" component={Believe} />
         <Route path="/books/deconstruction-of-faith/thank-you" component={ToDownloadsRedirect} />

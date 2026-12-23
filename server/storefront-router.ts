@@ -9,7 +9,7 @@
  */
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { STOREFRONT_CHECKOUT_STAGED_MESSAGE, storefrontCheckoutDecision, storefrontCheckoutEnabled } from "@shared/storefrontCheckout";
+import { checkoutFrom, STOREFRONT_CHECKOUT_STAGED_MESSAGE, storefrontCheckoutDecision, storefrontCheckoutEnabled } from "@shared/storefrontCheckout";
 import { publicProcedure, router } from "./_core/trpc";
 import { createStorefrontCheckoutSession } from "./stripe-service";
 
@@ -28,14 +28,14 @@ export const storefrontRouter = router({
   status: publicProcedure.query(() => ({ open: storefrontCheckoutEnabled() })),
 
   createCheckout: publicProcedure
-    .input(z.object({ slug: z.string().min(1).max(160), tier: z.enum(["individual", "church"]) }))
+    .input(z.object({ slug: z.string().min(1).max(160), tier: z.enum(["individual", "church"]), from: z.unknown().optional() }))
     .mutation(async ({ input, ctx }) => {
       const decision = storefrontCheckoutDecision(input.slug, input.tier);
       if (!decision.ok) {
         throw new TRPCError({ code: "BAD_REQUEST", message: STOREFRONT_CHECKOUT_STAGED_MESSAGE });
       }
       try {
-        const { sessionUrl } = await createStorefrontCheckoutSession(decision.priceId, siteOrigin(ctx.req), input);
+        const { sessionUrl } = await createStorefrontCheckoutSession(decision.priceId, siteOrigin(ctx.req), { slug: input.slug, tier: input.tier, from: checkoutFrom(input.from) });
         if (!sessionUrl) throw new Error("no checkout address");
         return { sessionUrl };
       } catch (error) {

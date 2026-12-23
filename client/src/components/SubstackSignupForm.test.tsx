@@ -7,6 +7,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { track as vercelTrack } from "@vercel/analytics";
 
 import { renderWithProviders } from "@/test/harness";
+import { firstTouch } from "@/lib/firstTouch";
 import { SubstackSignupForm, SUBSTACK_SIGNUP_ACTION } from "./SubstackSignupForm";
 
 vi.mock("@vercel/analytics", () => ({ track: vi.fn() }));
@@ -45,7 +46,7 @@ describe("SubstackSignupForm", () => {
     fireEvent.submit(form);
 
     expect(mockedTrack).toHaveBeenCalledTimes(1);
-    expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup_started", { source: "home" });
+    expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup_started", { source: "home", from: "direct" });
     expect(mockedTrack.mock.calls.some((call) => call[0] === "newsletter_signup")).toBe(false);
     for (const call of mockedTrack.mock.calls) {
       const props = call[1] && typeof call[1] === "object" ? Object.values(call[1] as Record<string, unknown>) : [];
@@ -57,7 +58,7 @@ describe("SubstackSignupForm", () => {
     const payload = JSON.stringify(mockedTrack.mock.calls);
     expect(payload).not.toContain("reader@example.com");
     expect((form.elements.namedItem("current_url") as HTMLInputElement).value).toBe(location.href);
-    expect((form.elements.namedItem("first_url") as HTMLInputElement).value).toBe(location.href);
+    expect((form.elements.namedItem("first_url") as HTMLInputElement).value).toBe(firstTouch()?.url);
   });
 
   it("names the source the page passes, and keeps the email off the event", () => {
@@ -66,7 +67,7 @@ describe("SubstackSignupForm", () => {
     form.addEventListener("submit", (e) => e.preventDefault());
     (form.querySelector('input[name="email"]') as HTMLInputElement).value = "other@example.com";
     fireEvent.submit(form);
-    expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup_started", { source: "subscribe-page" });
+    expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup_started", { source: "subscribe-page", from: "direct" });
     expect(JSON.stringify(mockedTrack.mock.calls)).not.toContain("other@example.com");
   });
 });

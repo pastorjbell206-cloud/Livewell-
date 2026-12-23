@@ -49,6 +49,9 @@ jobs:
           node scripts/validate-questions.mjs
           node scripts/validate-argument-cases.mjs
           node scripts/validate-links.mjs
+          node scripts/build-essay-next.mjs --check
+          node scripts/build-film-dates.mjs --check
+          node scripts/video-queue.mjs --check
           node scripts/validate-needs.mjs
           node scripts/validate-needs.mjs --drafts
           node scripts/validate-grow-links.mjs
@@ -115,6 +118,7 @@ jobs:
           pnpm run sitemap
           pnpm run prerender
           pnpm run audit:canonicals
+          node scripts/seo-audit.mjs --check
 
       # Unknown first segments are a real 404. Known pages, including every
       # sitemap URL, stay 200. This is the blocking check; the Lighthouse job

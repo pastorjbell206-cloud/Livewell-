@@ -34,9 +34,9 @@ export const KDP_BOOKS: KdpBook[] = [
   {
     slug: "the-end-of-christian-america",
     title: "The End of Christian America",
-    subtitle: "The church after the culture stops agreeing",
+    subtitle: PRESS_BOOKS["the-end-of-christian-america"].subtitle,
     blurb: "What faithfulness looks like when a Christian culture is no longer the air everyone breathes.",
-    href: null,
+    href: "/books/the-end-of-christian-america",
     cover: "/covers/press/the-end-of-christian-america-400.webp",
     alt: "The End of Christian America, by James Bell",
     shelf: "flagship",

@@ -311,6 +311,17 @@ img{display:block;max-width:100%}
 .announce__x{position:absolute;right:20px;color:rgba(255,255,255,.35);font-size:20px;cursor:pointer;line-height:1;transition:color .2s}
 .announce__x:hover{color:white}
 
+/* The two lines under an essay's "Read next" (components/RelatedEssays.tsx GoDeeper). */
+.go-deeper { max-width: var(--w-prose); margin: 0 auto; border-top: 1px solid var(--border); }
+.go-deeper > div { display: grid; grid-template-columns: 11rem 1fr; gap: 0 var(--s-3); align-items: center; border-bottom: 1px solid var(--border); }
+.go-deeper dt { font-family: var(--U); font-size: 14px; color: var(--ink-muted); }
+.go-deeper dd { margin: 0; }
+.go-deeper a { display: flex; align-items: center; min-height: 52px; padding: 8px 0; font-family: var(--F); font-size: 20px; line-height: 1.3; color: var(--ink); }
+@media (max-width: 640px) {
+  .go-deeper > div { grid-template-columns: 1fr; padding: 12px 0 2px; }
+  .go-deeper a { min-height: 44px; padding: 2px 0 10px; }
+}
+
 /* NAV */
 .nav-wrap{position:sticky;top:0;z-index:200;background:rgba(250,248,244,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
 .nav-wrap.shadow{box-shadow:0 4px 32px rgba(26,51,40,.08)}
@@ -338,6 +349,23 @@ img{display:block;max-width:100%}
 .prerender-content{max-width:calc(var(--w-prose) + 2 * var(--s-4));margin:0 auto;padding:var(--s-5) var(--s-4) var(--s-7);font-family:var(--B);font-size:17px;line-height:1.7;color:var(--ink);overflow-wrap:break-word}
 /* The held text at the reading size, as the real page sets it, so the real page's paragraph is never the larger paint (scripts/prerender-heads.mjs). */
 .prerender-content--read{font-size:var(--fs-read)}
+/* Where the page sits, as one quiet line; the last crumb is the title below. */
+.prerender-content nav[aria-label="Breadcrumb"] ol{display:flex;flex-wrap:wrap;gap:0 .9em;list-style:none;padding:0;margin:0 0 var(--s-2);font-family:var(--U);font-size:14px;line-height:1.5}
+.prerender-content nav[aria-label="Breadcrumb"] li{margin:0}
+.prerender-content nav[aria-label="Breadcrumb"] li:last-child:not(:first-child){display:none}
+/* An essay opens as its page does (.essay-head, .article-body): the same type
+   in the same places, so the paragraph painted from the HTML is the page's
+   largest paint and nothing jumps when the app arrives. */
+.prerender-content--essay{max-width:calc(640px + 2 * var(--gutter));padding:var(--s-3) var(--gutter) var(--s-7)}
+.prerender-content--essay nav[aria-label="Breadcrumb"] ol{justify-content:center}
+.prerender-content--essay h1,.prerender-content--essay .pre-subtitle,.prerender-content--essay .pre-byline{text-align:center}
+.prerender-content--essay h1{text-wrap:balance}
+.prerender-content.prerender-content--essay .pre-subtitle{font-family:var(--F);font-style:italic;font-size:var(--fs-h3);line-height:1.4;text-wrap:pretty}
+.prerender-content.prerender-content--essay .pre-byline{padding-bottom:var(--s-2);margin-bottom:var(--s-3)}
+.prerender-content--essay [itemprop="articleBody"]{font-family:var(--font-reading);line-height:var(--lh-read);font-variant-numeric:oldstyle-nums proportional-nums}
+.prerender-content--essay [itemprop="articleBody"]>p{text-wrap:pretty}
+.prerender-content--essay [itemprop="articleBody"]>p:first-child{display:flow-root}
+.prerender-content--essay [itemprop="articleBody"]>p:first-child::first-letter{font-family:var(--F);font-size:5.5em;float:left;line-height:.76;padding:.085em .07em 0 0;margin-left:-.03em;font-weight:400}
 .prerender-content .pre-far{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .prerender-content h1{font-family:var(--F);font-weight:400;font-size:var(--fs-h1);line-height:1.1;letter-spacing:-.02em;margin:0 0 var(--s-2)}
 .prerender-content h2{font-family:var(--F);font-weight:400;font-size:1.75rem;line-height:1.2;margin:var(--s-5) 0 var(--s-2)}

@@ -1,0 +1,1161 @@
+{
+ "$comment": "Written by scripts/build-essay-next.mjs from essay-next-picks.json. Do not edit.",
+ "topics": {
+  "politics": {
+   "title": "More on faith and politics, by email",
+   "line": "James writes to a divided church, and holds the right and the left to the same Scripture. New essays come through Substack, and you can unsubscribe there at any time."
+  },
+  "after": {
+   "title": "More on the church after Christian America, by email",
+   "line": "James writes about what faithfulness looks like when the culture no longer helps. New essays come through Substack, and you can unsubscribe there at any time."
+  },
+  "doubt": {
+   "title": "More honest answers, by email",
+   "line": "James takes the hard questions at their strongest before he answers them. You do not have to believe any of it to read. New essays come through Substack, and you can unsubscribe there at any time."
+  },
+  "bible": {
+   "title": "More on reading the Bible well, by email",
+   "line": "James writes about what the Bible meant to the people who first heard it, and why that changes how we read it. New essays come through Substack, and you can unsubscribe there at any time."
+  },
+  "history": {
+   "title": "More from the church's long history, by email",
+   "line": "James writes about what the church got right, what it got wrong, and what we have forgotten. New essays come through Substack, and you can unsubscribe there at any time."
+  },
+  "mirror": {
+   "title": "More on seeing ourselves clearly, by email",
+   "line": "James writes about how sincere Christians go wrong, himself included. New essays come through Substack, and you can unsubscribe there at any time."
+  },
+  "parents": {
+   "title": "More for parents, by email",
+   "line": "James writes about passing on the faith at home, without pretending it is easy. New essays come through Substack, and you can unsubscribe there at any time."
+  },
+  "everyday": {
+   "title": "More on faith in ordinary life, by email",
+   "line": "James writes about money, marriage, work and the rest of the week, with the Bible open. New essays come through Substack, and you can unsubscribe there at any time."
+  },
+  "care": {
+   "title": "New essays by email, through Substack",
+   "line": "Leave your email here and finish on Substack, where the essays are sent from. You can unsubscribe there at any time."
+  }
+ },
+ "sections": {
+  "the-mirror": {
+   "topic": "mirror",
+   "deeper": {
+    "href": "/study/how-to-study",
+    "title": "How to study the Bible"
+   }
+  },
+  "faith-and-power": {
+   "topic": "politics",
+   "deeper": {
+    "href": "/studyguides/christian-nationalism",
+    "title": "Christian Nationalism: A Five-Session Bible Study"
+   }
+  },
+  "after-christendom": {
+   "topic": "after",
+   "deeper": {
+    "href": "/studyguides/after-christendom",
+    "title": "After Christendom: A Study on Post-Christian Faith"
+   }
+  },
+  "american-church": {
+   "topic": "history",
+   "deeper": {
+    "href": "/tracks/church-history",
+    "title": "Church history in fourteen lessons"
+   }
+  },
+  "ancient-church": {
+   "topic": "history",
+   "deeper": {
+    "href": "/tracks/church-history",
+    "title": "Church history in fourteen lessons"
+   }
+  },
+  "bible-in-its-world": {
+   "topic": "bible",
+   "deeper": {
+    "href": "/tracks/study-method",
+    "title": "How to study a passage: seven steps"
+   }
+  },
+  "doubt": {
+   "topic": "doubt",
+   "deeper": {
+    "href": "/tracks/hard-questions",
+    "title": "The hardest questions, faced honestly"
+   }
+  },
+  "ordinary-faithfulness": {
+   "topic": "everyday",
+   "deeper": {
+    "href": "/tracks/living-guidance",
+    "title": "Decisions, calling and God's will"
+   }
+  }
+ },
+ "essays": {
+  "strongman-theology": {
+   "topic": "politics",
+   "next": "the-messiah-you-want-vs-the-messiah-you-need",
+   "deeper": {
+    "href": "/help/politics",
+    "title": "Politics is tearing my family apart"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "when-god-bless-america-replaces-thy-kingdom-come": {
+   "topic": "politics",
+   "next": "is-it-wrong-to-love-your-country",
+   "deeper": {
+    "href": "/studyguides/christian-nationalism",
+    "title": "Christian Nationalism: A Five-Session Bible Study"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "what-christian-nationalism-is-and-is-not": {
+   "topic": "politics",
+   "next": "how-christian-nationalism-rewrites",
+   "deeper": {
+    "href": "/questions/morality/is-christian-nationalism-christian",
+    "title": "Every nation's laws rest on somebody's morals. Why shouldn't a Christian people want a Christian nation? Is Christian nationalism Christian?"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "what-render-unto-caesar-actually-means": {
+   "topic": "politics",
+   "next": "what-romans-13-says",
+   "deeper": {
+    "href": "/answers/should-a-christian-follow-a-political-party",
+    "title": "Should a Christian follow a political party?"
+   }
+  },
+  "when-patriotism-becomes-a-gospel": {
+   "topic": "politics",
+   "next": "is-it-wrong-to-love-your-country",
+   "deeper": {
+    "href": "/studyguides/christian-nationalism",
+    "title": "Christian Nationalism: A Five-Session Bible Study"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "how-christian-nationalism-rewrites": {
+   "topic": "politics",
+   "next": "can-a-nation-be-christian",
+   "deeper": {
+    "href": "/questions/morality/is-christian-nationalism-christian",
+    "title": "Every nation's laws rest on somebody's morals. Why shouldn't a Christian people want a Christian nation? Is Christian nationalism Christian?"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "when-fear-rewrites-theology": {
+   "topic": "politics",
+   "next": "strongman-theology",
+   "deeper": {
+    "href": "/help/fear-of-the-future",
+    "title": "I'm scared about the future"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "why-jesus-wont-fit-in-either-party": {
+   "topic": "politics",
+   "next": "before-we-choose-sides-we-must-grieve",
+   "deeper": {
+    "href": "/answers/should-a-christian-follow-a-political-party",
+    "title": "Should a Christian follow a political party?"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "was-america-founded-as-a-christian-nation": {
+   "topic": "politics",
+   "next": "can-a-nation-be-christian",
+   "deeper": {
+    "href": "/theology/history/the-american-experiment",
+    "title": "How Christianity Became American, 1800 to 1950"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "can-a-nation-be-christian": {
+   "topic": "politics",
+   "next": "was-america-founded-as-a-christian-nation",
+   "deeper": {
+    "href": "/questions/morality/is-christian-nationalism-christian",
+    "title": "Every nation's laws rest on somebody's morals. Why shouldn't a Christian people want a Christian nation? Is Christian nationalism Christian?"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "should-christians-ever-go-to-war": {
+   "topic": "politics",
+   "next": "what-romans-13-says",
+   "deeper": {
+    "href": "/questions/morality/the-crusades",
+    "title": "Weren't the Crusades a holy war of conquest, and don't they show what Christianity does when it has power?"
+   }
+  },
+  "should-the-church-stay-out-of-politics": {
+   "topic": "politics",
+   "next": "why-jesus-wont-fit-in-either-party",
+   "deeper": {
+    "href": "/life/faith-and-politics",
+    "title": "How Should a Christian Think About Politics?"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "should-christians-support-the-death-penalty": {
+   "topic": "politics",
+   "next": "what-romans-13-says",
+   "deeper": {
+    "href": "/studyguides/mishpat",
+    "title": "Justice: A Bible Study on What the Bible Means by Justice"
+   }
+  },
+  "what-romans-13-says": {
+   "topic": "politics",
+   "next": "what-render-unto-caesar-actually-means",
+   "deeper": {
+    "href": "/study/bible/romans/13",
+    "title": "Romans 13"
+   }
+  },
+  "is-it-wrong-to-love-your-country": {
+   "topic": "politics",
+   "next": "when-patriotism-becomes-a-gospel",
+   "deeper": {
+    "href": "/life/the-common-good-and-citizenship",
+    "title": "What Do Christians Owe the City They Live In?"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "the-end-of-christian-america-the-political-failure-of-american-christianity": {
+   "topic": "after",
+   "next": "what-actually-killed-american-christianity",
+   "deeper": {
+    "href": "/studyguides/after-christendom",
+    "title": "After Christendom: A Study on Post-Christian Faith"
+   },
+   "book": {
+    "href": "/books/the-end-of-christian-america",
+    "title": "The End of Christian America"
+   }
+  },
+  "the-empire-is-dying-the-kingdom-isnt": {
+   "topic": "after",
+   "next": "the-collapse-of-christian-america-isnt-the-end-of-the-church",
+   "deeper": {
+    "href": "/studyguides/church-and-empire",
+    "title": "The Church and Political Power Through History: A Five-Session Study"
+   },
+   "book": {
+    "href": "/books/the-end-of-christian-america",
+    "title": "The End of Christian America"
+   }
+  },
+  "what-christian-nationalism-actually": {
+   "topic": "politics",
+   "next": "how-christian-nationalism-rewrites",
+   "deeper": {
+    "href": "/questions/morality/is-christian-nationalism-christian",
+    "title": "Every nation's laws rest on somebody's morals. Why shouldn't a Christian people want a Christian nation? Is Christian nationalism Christian?"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "what-does-the-bible-actually-say-about-immigration": {
+   "topic": "politics",
+   "next": "what-romans-13-says",
+   "deeper": {
+    "href": "/life/the-neighbor-and-the-stranger",
+    "title": "Who Is My Neighbor? What Jesus Actually Meant"
+   }
+  },
+  "the-messiah-you-want-vs-the-messiah-you-need": {
+   "topic": "politics",
+   "next": "jesus-is-lord",
+   "deeper": {
+    "href": "/tracks/who-was-jesus",
+    "title": "Who was Jesus? The history and the claims"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "why-do-the-wicked-prosper-a-biblical-theology-of-justice-divine-patience-and-the": {
+   "topic": "doubt",
+   "next": "why-does-god-allow-evil",
+   "deeper": {
+    "href": "/studyguides/mishpat",
+    "title": "Justice: A Bible Study on What the Bible Means by Justice"
+   }
+  },
+  "jesus-is-lord": {
+   "topic": "politics",
+   "next": "the-messiah-you-want-vs-the-messiah-you-need",
+   "deeper": {
+    "href": "/questions/jesus/did-jesus-claim-to-be-god",
+    "title": "In Matthew, Mark and Luke, Jesus never says \"I am God.\" Isn't the claim that he did a product of John's Gospel, written decades later?"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "before-we-choose-sides-we-must-grieve": {
+   "topic": "politics",
+   "next": "why-jesus-wont-fit-in-either-party",
+   "deeper": {
+    "href": "/studyguides/lament",
+    "title": "Lament: A Bible Study on Praying Your Pain"
+   }
+  },
+  "the-persecution-we-invented": {
+   "topic": "after",
+   "next": "the-early-church-under-rome",
+   "deeper": {
+    "href": "/theology/history/the-age-of-martyrs",
+    "title": "The Age of the Martyrs"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "what-a-christian-owes-the-city": {
+   "topic": "after",
+   "next": "how-to-be-christian-when-america-is-not",
+   "deeper": {
+    "href": "/life/the-common-good-and-citizenship",
+    "title": "What Do Christians Owe the City They Live In?"
+   }
+  },
+  "the-rise-of-the-nones": {
+   "topic": "after",
+   "next": "what-actually-killed-american-christianity",
+   "deeper": {
+    "href": "/answers/done-with-church-but-not-jesus",
+    "title": "What if I'm done with church but not with Jesus?"
+   },
+   "book": {
+    "href": "/books/the-end-of-christian-america",
+    "title": "The End of Christian America"
+   }
+  },
+  "when-the-church-married-empire": {
+   "topic": "history",
+   "next": "the-early-church-under-rome",
+   "deeper": {
+    "href": "/theology/history/the-constantinian-turn",
+    "title": "When Rome Became Christian: Constantine and What It Cost"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "what-post-christian-means": {
+   "topic": "after",
+   "next": "how-to-be-christian-when-america-is-not",
+   "deeper": {
+    "href": "/studyguides/after-christendom",
+    "title": "After Christendom: A Study on Post-Christian Faith"
+   },
+   "book": {
+    "href": "/books/the-end-of-christian-america",
+    "title": "The End of Christian America"
+   }
+  },
+  "do-i-have-to-go-to-church-to-be-a-christian": {
+   "topic": "after",
+   "next": "the-rise-of-the-nones",
+   "deeper": {
+    "href": "/answers/can-you-be-a-christian-without-church",
+    "title": "Can you be a Christian without going to church?"
+   }
+  },
+  "what-actually-killed-american-christianity": {
+   "topic": "after",
+   "next": "how-christian-america-was-built-and-why-it-is-ending",
+   "deeper": {
+    "href": "/studyguides/the-captive-church",
+    "title": "Faith and Politics: A Bible Study on the Church and Political Power"
+   },
+   "book": {
+    "href": "/books/the-end-of-christian-america",
+    "title": "The End of Christian America"
+   }
+  },
+  "the-collapse-of-christian-america-isnt-the-end-of-the-church": {
+   "topic": "after",
+   "next": "how-to-be-christian-when-america-is-not",
+   "deeper": {
+    "href": "/theology/history/the-church-that-outlived-rome",
+    "title": "The Church That Outlived Rome"
+   },
+   "book": {
+    "href": "/books/the-end-of-christian-america",
+    "title": "The End of Christian America"
+   }
+  },
+  "the-bible-after-christian-america": {
+   "topic": "after",
+   "next": "how-american-individualism-distorts",
+   "deeper": {
+    "href": "/tracks/study-method",
+    "title": "How to study a passage: seven steps"
+   },
+   "book": {
+    "href": "/books/the-end-of-christian-america",
+    "title": "The End of Christian America"
+   }
+  },
+  "how-to-be-christian-when-america-is-not": {
+   "topic": "after",
+   "next": "what-a-christian-owes-the-city",
+   "deeper": {
+    "href": "/studyguides/after-christendom",
+    "title": "After Christendom: A Study on Post-Christian Faith"
+   },
+   "book": {
+    "href": "/books/the-end-of-christian-america",
+    "title": "The End of Christian America"
+   }
+  },
+  "how-christian-america-was-built-and-why-it-is-ending": {
+   "topic": "after",
+   "next": "what-actually-killed-american-christianity",
+   "deeper": {
+    "href": "/theology/history/the-american-experiment",
+    "title": "How Christianity Became American, 1800 to 1950"
+   },
+   "book": {
+    "href": "/books/the-end-of-christian-america",
+    "title": "The End of Christian America"
+   }
+  },
+  "what-the-original-audience-heard": {
+   "topic": "bible",
+   "next": "how-american-individualism-distorts",
+   "deeper": {
+    "href": "/tracks/bible-world",
+    "title": "The world the Bible was written in"
+   },
+   "book": {
+    "href": "/books/blind-spots",
+    "title": "Blind Spots"
+   }
+  },
+  "why-didnt-the-bible-ban-slavery": {
+   "topic": "bible",
+   "next": "what-the-church-got-wrong-about-race",
+   "deeper": {
+    "href": "/questions/morality/slavery-and-conquest",
+    "title": "Christian nations conquered the Americas and built the Atlantic slave trade, and their churches blessed both. Doesn't that discredit the faith they claimed?"
+   }
+  },
+  "how-the-bible-gets-translated-by": {
+   "topic": "bible",
+   "next": "what-the-original-audience-heard",
+   "deeper": {
+    "href": "/questions/text/lost-in-translation",
+    "title": "The Bible has been translated so many times. Hasn't the meaning been lost along the way?"
+   },
+   "book": {
+    "href": "/books/blind-spots",
+    "title": "Blind Spots"
+   }
+  },
+  "how-american-individualism-distorts": {
+   "topic": "bible",
+   "next": "what-the-original-audience-heard",
+   "deeper": {
+    "href": "/tracks/study-method",
+    "title": "How to study a passage: seven steps"
+   },
+   "book": {
+    "href": "/books/blind-spots",
+    "title": "Blind Spots"
+   }
+  },
+  "the-bible-assumes-you-will-be-wrong": {
+   "topic": "bible",
+   "next": "you-are-not-the-exception",
+   "deeper": {
+    "href": "/study/how-to-study",
+    "title": "How to study the Bible"
+   },
+   "book": {
+    "href": "/books/blind-spots",
+    "title": "Blind Spots"
+   }
+  },
+  "should-women-preach": {
+   "topic": "bible",
+   "next": "women-in-church-history",
+   "deeper": {
+    "href": "/tracks/where-christians-differ",
+    "title": "Where faithful Christians differ, fairly"
+   }
+  },
+  "babies-or-believers-why-christians-baptize-differently": {
+   "topic": "bible",
+   "next": "what-is-the-lords-supper",
+   "deeper": {
+    "href": "/studyguides/baptism-and-communion",
+    "title": "Baptism and Communion: A Bible Study on the Sacraments"
+   }
+  },
+  "do-the-gifts-of-the-spirit-still-happen": {
+   "topic": "bible",
+   "next": "does-prayer-change-anything",
+   "deeper": {
+    "href": "/studyguides/holy-spirit",
+    "title": "The Holy Spirit: A Bible Study on the Forgotten God"
+   }
+  },
+  "what-is-the-lords-supper": {
+   "topic": "bible",
+   "next": "babies-or-believers-why-christians-baptize-differently",
+   "deeper": {
+    "href": "/studyguides/baptism-and-communion",
+    "title": "Baptism and Communion: A Bible Study on the Sacraments"
+   }
+  },
+  "who-decided-what-books-are-in-the-bible": {
+   "topic": "bible",
+   "next": "why-trust-the-bible",
+   "deeper": {
+    "href": "/questions/authors/did-constantine-decide-the-bible",
+    "title": "Didn't the emperor Constantine, or the Council of Nicaea in 325, decide which books went into the Bible?"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "can-a-christian-get-a-tattoo": {
+   "topic": "bible",
+   "next": "should-christians-keep-the-sabbath",
+   "deeper": {
+    "href": "/questions/old-testament/which-old-testament-laws",
+    "title": "Leviticus forbids eating shellfish and wearing clothing made of two kinds of material, and Christians ignore those laws while quoting others from the same chapters. Why do Christians keep some Old Testament laws and not others?"
+   }
+  },
+  "excavation-not-demolition": {
+   "topic": "doubt",
+   "next": "when-god-doesnt-make-sense",
+   "deeper": {
+    "href": "/tracks/stepped-back",
+    "title": "Your questions, taken seriously"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "when-god-doesnt-make-sense": {
+   "topic": "doubt",
+   "next": "why-does-god-feel-far-away",
+   "deeper": {
+    "href": "/studyguides/lament",
+    "title": "Lament: A Bible Study on Praying Your Pain"
+   }
+  },
+  "why-does-god-feel-far-away": {
+   "topic": "doubt",
+   "next": "can-i-trust-my-feelings-about-god",
+   "deeper": {
+    "href": "/questions/evil/the-hiddenness-of-god",
+    "title": "If a loving God existed, wouldn't he make himself known to everyone who is open to him? Don't sincere unbelievers show that there is no such God?"
+   }
+  },
+  "can-you-be-good-without-god": {
+   "topic": "doubt",
+   "next": "is-jesus-the-only-way",
+   "deeper": {
+    "href": "/questions/god/the-moral-argument-and-euthyphro",
+    "title": "Isn't morality just evolved instinct or social agreement? And doesn't Plato's Euthyphro show that goodness can't depend on God anyway?"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "did-god-command-genocide": {
+   "topic": "doubt",
+   "next": "is-the-god-of-the-old-testament-the-god-of-jesus",
+   "deeper": {
+    "href": "/questions/old-testament/the-command-to-destroy-the-canaanites",
+    "title": "Deuteronomy tells Israel to leave nothing alive that breathes in the cities of Canaan. How can a good God command that, and how can anyone know he did?"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "did-the-resurrection-happen": {
+   "topic": "doubt",
+   "next": "the-historical-jesus",
+   "deeper": {
+    "href": "/questions/jesus/the-appearances-and-the-alternatives",
+    "title": "Couldn't the disciples' Easter experiences be explained by grief, legend or fraud, or by Jesus surviving the cross?"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "why-trust-the-bible": {
+   "topic": "doubt",
+   "next": "who-decided-what-books-are-in-the-bible",
+   "deeper": {
+    "href": "/questions/text/copies-of-copies",
+    "title": "We don't have the originals, only copies of copies. Isn't it a telephone game?"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "why-does-god-allow-suffering": {
+   "topic": "doubt",
+   "next": "when-god-doesnt-make-sense",
+   "deeper": {
+    "href": "/help/suffering",
+    "title": "Why would God let this happen?"
+   }
+  },
+  "the-historical-jesus": {
+   "topic": "doubt",
+   "next": "did-the-resurrection-happen",
+   "deeper": {
+    "href": "/tracks/who-was-jesus",
+    "title": "Who was Jesus? The history and the claims"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "doubt-after-church-abuse": {
+   "topic": "care",
+   "next": "is-it-wrong-to-be-angry-at-god",
+   "deeper": {
+    "href": "/help/church-hurt",
+    "title": "The church hurt me"
+   }
+  },
+  "did-christianity-copy-pagan-myths": {
+   "topic": "doubt",
+   "next": "the-historical-jesus",
+   "deeper": {
+    "href": "/questions/jesus/the-virgin-birth",
+    "title": "Isn't the virgin birth a legend, built on a mistranslation of Isaiah and borrowed from pagan stories of gods who fathered heroes?"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "did-god-choose-me-or-did-i-choose-god": {
+   "topic": "doubt",
+   "next": "can-a-christian-lose-their-salvation",
+   "deeper": {
+    "href": "/answers/does-god-choose-us-or-do-we-choose-him",
+    "title": "Does God choose us, or do we choose him?"
+   }
+  },
+  "is-hell-real-and-is-it-forever": {
+   "topic": "doubt",
+   "next": "what-happens-to-people-who-never-hear-the-gospel",
+   "deeper": {
+    "href": "/answers/is-hell-forever-or-does-it-end",
+    "title": "Is hell forever, or does it end?"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "why-does-god-let-children-suffer": {
+   "topic": "care",
+   "next": "why-does-god-feel-far-away",
+   "deeper": {
+    "href": "/help/suffering",
+    "title": "Why would God let this happen?"
+   }
+  },
+  "can-a-christian-lose-their-salvation": {
+   "topic": "doubt",
+   "next": "did-god-choose-me-or-did-i-choose-god",
+   "deeper": {
+    "href": "/answers/can-you-lose-your-salvation",
+    "title": "Can you lose your salvation?"
+   }
+  },
+  "what-happens-to-people-who-never-hear-the-gospel": {
+   "topic": "doubt",
+   "next": "is-jesus-the-only-way",
+   "deeper": {
+    "href": "/questions/religions/those-who-never-heard",
+    "title": "What about the people who never heard of Jesus? Would a just God condemn them for being born in the wrong place?"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "is-christianity-good-for-women": {
+   "topic": "doubt",
+   "next": "women-in-church-history",
+   "deeper": {
+    "href": "/questions/morality/is-christianity-bad-for-women",
+    "title": "The Bible tells wives to submit and women to keep silent, and the church kept women down for centuries. Is Christianity bad for women?"
+   }
+  },
+  "is-the-bible-reliable-enough-to-build-a-life-on": {
+   "topic": "doubt",
+   "next": "why-trust-the-bible",
+   "deeper": {
+    "href": "/tracks/doctrine-scripture",
+    "title": "The doctrine of Scripture"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "does-prayer-change-anything": {
+   "topic": "doubt",
+   "next": "does-god-have-a-plan-for-my-life",
+   "deeper": {
+    "href": "/studyguides/prayer",
+    "title": "Prayer: A Bible Study on Learning to Pray"
+   }
+  },
+  "is-hell-real-and-is-it-fair": {
+   "topic": "doubt",
+   "next": "what-happens-to-people-who-never-hear-the-gospel",
+   "deeper": {
+    "href": "/questions/evil/hell-and-the-justice-of-god",
+    "title": "How could a good God punish anyone forever? Isn't the doctrine of hell itself the worst problem of evil?"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "did-god-choose-who-would-be-saved": {
+   "topic": "doubt",
+   "next": "can-a-christian-lose-their-salvation",
+   "deeper": {
+    "href": "/tracks/doctrine-salvation",
+    "title": "The doctrine of salvation"
+   }
+  },
+  "why-does-god-allow-evil": {
+   "topic": "doubt",
+   "next": "why-does-god-allow-suffering",
+   "deeper": {
+    "href": "/questions/evil/the-logical-problem-of-evil",
+    "title": "If God is all-powerful and wholly good, why is there evil at all? Didn't J. L. Mackie show that the two can't both be true?"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "is-jesus-the-only-way": {
+   "topic": "doubt",
+   "next": "what-happens-to-people-who-never-hear-the-gospel",
+   "deeper": {
+    "href": "/questions/religions/is-it-arrogant-to-say-jesus-is-the-only-way",
+    "title": "Isn't it arrogant to say that Jesus is the only way to God, and that billions of sincere believers in other faiths are wrong?"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "does-science-disprove-god": {
+   "topic": "doubt",
+   "next": "can-you-be-good-without-god",
+   "deeper": {
+    "href": "/questions/science/has-science-made-god-unnecessary",
+    "title": "Science keeps explaining what people once put down to God. Hasn't it made God unnecessary?"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "did-jesus-really-rise-from-the-dead": {
+   "topic": "doubt",
+   "next": "the-historical-jesus",
+   "deeper": {
+    "href": "/questions/jesus/the-empty-tomb",
+    "title": "Was Jesus really buried in a known tomb, and was it found empty, or is that a later legend?"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "is-depression-a-spiritual-failure": {
+   "topic": "care",
+   "next": "why-does-god-feel-far-away",
+   "deeper": {
+    "href": "/help/empty",
+    "title": "I feel empty, and I don't know why"
+   }
+  },
+  "is-the-god-of-the-old-testament-the-god-of-jesus": {
+   "topic": "doubt",
+   "next": "did-god-command-genocide",
+   "deeper": {
+    "href": "/questions/old-testament/the-god-of-the-old-testament",
+    "title": "The God of the Old Testament sends floods and plagues and commands wars, and the God Jesus called Father is love. Isn't the God of the Old Testament angry and the God of the New loving, and aren't they really two different gods?"
+   },
+   "book": {
+    "href": "/books/why-believe",
+    "title": "Why Believe?"
+   }
+  },
+  "can-i-trust-my-feelings-about-god": {
+   "topic": "doubt",
+   "next": "why-does-god-feel-far-away",
+   "deeper": {
+    "href": "/tracks/doctrine-god",
+    "title": "The doctrine of God"
+   }
+  },
+  "do-people-who-die-by-suicide-go-to-heaven": {
+   "topic": "care",
+   "next": "why-does-god-feel-far-away",
+   "deeper": {
+    "href": "/help/grief",
+    "title": "Someone I love has died"
+   }
+  },
+  "is-anxiety-a-sign-of-weak-faith": {
+   "topic": "care",
+   "next": "can-i-trust-my-feelings-about-god",
+   "deeper": {
+    "href": "/help/anxiety",
+    "title": "I can't stop worrying"
+   }
+  },
+  "is-it-wrong-to-be-angry-at-god": {
+   "topic": "care",
+   "next": "when-god-doesnt-make-sense",
+   "deeper": {
+    "href": "/studyguides/lament",
+    "title": "Lament: A Bible Study on Praying Your Pain"
+   }
+  },
+  "christianity-was-never-western": {
+   "topic": "history",
+   "next": "what-the-church-got-wrong-about-race",
+   "deeper": {
+    "href": "/theology/history/the-global-church",
+    "title": "The Church Since 1900: How Christianity Moved South and East"
+   }
+  },
+  "the-early-church-under-rome": {
+   "topic": "history",
+   "next": "the-children-rome-threw-away",
+   "deeper": {
+    "href": "/theology/history/the-age-of-martyrs",
+    "title": "The Age of the Martyrs"
+   }
+  },
+  "the-council-of-nicaea-what-was-decided-in-325": {
+   "topic": "history",
+   "next": "who-decided-what-books-are-in-the-bible",
+   "deeper": {
+    "href": "/theology/history/the-great-councils",
+    "title": "Nicaea to Chalcedon: The Councils That Wrote the Creeds"
+   }
+  },
+  "women-in-church-history": {
+   "topic": "history",
+   "next": "is-christianity-good-for-women",
+   "deeper": {
+    "href": "/tracks/church-history",
+    "title": "Church history in fourteen lessons"
+   }
+  },
+  "why-are-there-so-many-denominations": {
+   "topic": "history",
+   "next": "are-catholics-and-protestants-both-christians",
+   "deeper": {
+    "href": "/tracks/where-christians-differ",
+    "title": "Where faithful Christians differ, fairly"
+   }
+  },
+  "is-the-church-responsible-for-antisemitism": {
+   "topic": "history",
+   "next": "what-the-church-got-wrong-about-race",
+   "deeper": {
+    "href": "/questions/religions/judaism-islam-and-jesus",
+    "title": "Jews and Muslims both confess one God and refuse to worship Jesus. Isn't Christianity the faith that strayed from the God of Abraham?"
+   }
+  },
+  "are-catholics-and-protestants-both-christians": {
+   "topic": "history",
+   "next": "why-are-there-so-many-denominations",
+   "deeper": {
+    "href": "/theology/history/the-reformation",
+    "title": "The Reformation"
+   }
+  },
+  "the-children-rome-threw-away": {
+   "topic": "history",
+   "next": "the-early-church-under-rome",
+   "deeper": {
+    "href": "/questions/morality/the-first-christians-on-abortion-and-exposure",
+    "title": "The Bible never mentions abortion. What did the first Christians believe about it, and about leaving unwanted infants to die?"
+   }
+  },
+  "you-are-not-the-exception": {
+   "topic": "mirror",
+   "next": "every-generation-was-sure-it-was",
+   "deeper": {
+    "href": "/study/how-to-study",
+    "title": "How to study the Bible"
+   },
+   "book": {
+    "href": "/books/blind-spots",
+    "title": "Blind Spots"
+   }
+  },
+  "every-generation-was-sure-it-was": {
+   "topic": "mirror",
+   "next": "the-monster-is-never-the-one-in-the",
+   "deeper": {
+    "href": "/study/how-to-study",
+    "title": "How to study the Bible"
+   },
+   "book": {
+    "href": "/books/blind-spots",
+    "title": "Blind Spots"
+   }
+  },
+  "the-monster-is-never-the-one-in-the": {
+   "topic": "mirror",
+   "next": "you-are-not-the-exception",
+   "deeper": {
+    "href": "/tracks/church-history",
+    "title": "Church history in fourteen lessons"
+   },
+   "book": {
+    "href": "/books/blind-spots",
+    "title": "Blind Spots"
+   }
+  },
+  "blind-spots": {
+   "topic": "mirror",
+   "next": "the-bible-assumes-you-will-be-wrong",
+   "deeper": {
+    "href": "/study/how-to-study",
+    "title": "How to study the Bible"
+   },
+   "book": {
+    "href": "/books/blind-spots",
+    "title": "Blind Spots"
+   }
+  },
+  "the-conservative-blind-spot": {
+   "topic": "mirror",
+   "next": "the-progressive-blind-spot",
+   "deeper": {
+    "href": "/life/faith-and-politics",
+    "title": "How Should a Christian Think About Politics?"
+   },
+   "book": {
+    "href": "/books/blind-spots",
+    "title": "Blind Spots"
+   }
+  },
+  "the-progressive-blind-spot": {
+   "topic": "mirror",
+   "next": "the-conservative-blind-spot",
+   "deeper": {
+    "href": "/life/faith-and-politics",
+    "title": "How Should a Christian Think About Politics?"
+   },
+   "book": {
+    "href": "/books/blind-spots",
+    "title": "Blind Spots"
+   }
+  },
+  "when-fear-becomes-theology": {
+   "topic": "mirror",
+   "next": "when-fear-rewrites-theology",
+   "deeper": {
+    "href": "/help/fear-of-the-future",
+    "title": "I'm scared about the future"
+   },
+   "book": {
+    "href": "/books/blind-spots",
+    "title": "Blind Spots"
+   }
+  },
+  "the-good-gift-that-becomes-a-god-substitute": {
+   "topic": "mirror",
+   "next": "zanah-when-you-keep-the-vows-and-give-away-the-heart",
+   "deeper": {
+    "href": "/life/desire-and-temptation",
+    "title": "How Do You Fight Temptation and Disordered Desire?"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "zanah-when-you-keep-the-vows-and-give-away-the-heart": {
+   "topic": "mirror",
+   "next": "the-good-gift-that-becomes-a-god-substitute",
+   "deeper": {
+    "href": "/study/bible/hosea",
+    "title": "Introduction to Hosea"
+   },
+   "book": {
+    "href": "/books/a-higher-allegiance",
+    "title": "A Higher Allegiance"
+   }
+  },
+  "what-the-church-got-wrong-about-race": {
+   "topic": "history",
+   "next": "christianity-was-never-western",
+   "deeper": {
+    "href": "/life/justice-and-the-poor",
+    "title": "What Does the Bible Say About Justice and the Poor?"
+   }
+  },
+  "can-a-christian-be-rich": {
+   "topic": "everyday",
+   "next": "is-money-the-root-of-all-evil",
+   "deeper": {
+    "href": "/tracks/living-work-money",
+    "title": "Work, money and rest"
+   }
+  },
+  "divorce-remarriage-and-the-church": {
+   "topic": "care",
+   "next": "if-i-forgive-them-do-i-have-to-trust-them-again",
+   "deeper": {
+    "href": "/help/divorce",
+    "title": "My marriage has ended"
+   }
+  },
+  "is-divorce-ever-right-and-may-a-divorced-person-remarry": {
+   "topic": "care",
+   "next": "if-i-forgive-them-do-i-have-to-trust-them-again",
+   "deeper": {
+    "href": "/help/divorce",
+    "title": "My marriage has ended"
+   }
+  },
+  "should-christians-drink-alcohol": {
+   "topic": "everyday",
+   "next": "is-gambling-a-sin",
+   "deeper": {
+    "href": "/help/is-it-a-sin",
+    "title": "Is it a sin to drink, get a tattoo, or gamble?"
+   }
+  },
+  "should-christians-keep-the-sabbath": {
+   "topic": "everyday",
+   "next": "does-god-have-a-plan-for-my-life",
+   "deeper": {
+    "href": "/studyguides/sabbath",
+    "title": "Sabbath: A Bible Study on Rest and Hurry"
+   }
+  },
+  "does-god-have-a-plan-for-my-life": {
+   "topic": "everyday",
+   "next": "does-prayer-change-anything",
+   "deeper": {
+    "href": "/tracks/living-guidance",
+    "title": "Decisions, calling and God's will"
+   }
+  },
+  "is-gambling-a-sin": {
+   "topic": "everyday",
+   "next": "is-money-the-root-of-all-evil",
+   "deeper": {
+    "href": "/help/is-it-a-sin",
+    "title": "Is it a sin to drink, get a tattoo, or gamble?"
+   }
+  },
+  "is-money-the-root-of-all-evil": {
+   "topic": "everyday",
+   "next": "can-a-christian-be-rich",
+   "deeper": {
+    "href": "/tracks/living-work-money",
+    "title": "Work, money and rest"
+   }
+  },
+  "is-it-wrong-to-live-together-before-marriage": {
+   "topic": "everyday",
+   "next": "does-god-have-a-plan-for-my-life",
+   "deeper": {
+    "href": "/tracks/living-marriage",
+    "title": "Marriage that lasts"
+   }
+  },
+  "if-i-forgive-them-do-i-have-to-trust-them-again": {
+   "topic": "care",
+   "next": "is-it-wrong-to-be-angry-at-god",
+   "deeper": {
+    "href": "/help/cant-forgive",
+    "title": "I can't forgive them"
+   }
+  },
+  "why-good-christian-parents-are-losing-their-children": {
+   "topic": "parents",
+   "next": "excavation-not-demolition",
+   "deeper": {
+    "href": "/answers/when-your-teenager-says-they-dont-believe",
+    "title": "What do I do when my teenager says they don't believe?"
+   }
+  }
+ }
+}

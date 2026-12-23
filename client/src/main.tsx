@@ -1,3 +1,4 @@
+import { noteFirstTouch } from "@/lib/firstTouch";
 import { trpc } from "@/lib/trpc";
 import { UNAUTHED_ERR_MSG } from '@shared/const';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -88,6 +89,9 @@ const trpcClient = trpc.createClient({
     }),
   ],
 });
+
+// The first page of the visit and what sent it here (lib/firstTouch.ts).
+noteFirstTouch();
 
 // On "/", let the static hero's first paint be recorded before React replaces
 // it (lib/static-hero.ts); everywhere else this mounts at once.

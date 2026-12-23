@@ -66,7 +66,7 @@ describe("signup placements", () => {
   it("the essay end and a book page still mount this form with their source", () => {
     const article = readFileSync(path.resolve("client/src/pages/ArticleDetail.tsx"), "utf8");
     const book = readFileSync(path.resolve("client/src/pages/BookDetail.tsx"), "utf8");
-    expect(article).toContain('source="article"');
+    expect(article).toContain("{...essayInvitation(post)}");
     expect(article).toContain("NewsletterSignup");
     expect(book).toContain("book-${book.slug");
     expect(book).toContain("NewsletterSignup");

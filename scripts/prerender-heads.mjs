@@ -397,7 +397,7 @@ function mdToHtml(md) {
 /** The hubs a crawler can follow from every prerendered page. */
 const SHELL_FOOTER = `
 <nav class="lw-shell-foot" aria-label="Sections">
-  <a href="/study">Bible</a> <a href="/theology">Theology</a> <a href="/theology/history">Church history</a>
+  <a href="/study">Bible</a> <a href="/theology/history">Church history</a>
   <a href="/questions">Questions</a> <a href="/answers">Answers</a> <a href="/help">Find Help</a>
   <a href="/wisdom">Wisdom</a> <a href="/how-tos">How-tos</a> <a href="/plans">Plans</a>
   <a href="/life">Life</a> <a href="/family">Family</a> <a href="/topics">Topics</a>
@@ -596,7 +596,7 @@ const SECTION_BY_ROUTE = {
   "/plans/": { name: "Care Plans", path: "/plans" },
   "/tracks/": { name: "Tracks", path: "/tracks" },
   "/academy/": { name: "Academy", path: "/academy" },
-  "/theology/doctrine/": { name: "Theology", path: "/theology" },
+  "/theology/doctrine/": { name: "Questions", path: "/theology/questions" },
   "/justice/topic/": { name: "Prophetic Justice", path: "/justice" },
   "/disruption/topic/": { name: "Prophetic Disruption", path: "/disruption" },
   "/wisdom/": { name: "Wisdom", path: "/wisdom" },
@@ -624,10 +624,10 @@ const HUB_LISTINGS = {
     });
   } },
   "/books": { label: "Books", cap: 10, load: () => [
-    { title: "The End of Christian America", href: "/books", blurb: "Coming soon on Amazon. Kindle and paperback slots stay dark until an ASIN is set." },
-    { title: "A Higher Allegiance", href: "/books/a-higher-allegiance", blurb: "Coming soon on Amazon. Kindle and paperback slots stay dark until an ASIN is set." },
-    { title: "Blind Spots", href: "/books/blind-spots", blurb: "Coming soon. Unavailable to purchase." },
-    { title: "Why Believe?", href: "/books/why-believe", blurb: "Coming soon. Unavailable to purchase." },
+    { title: "The End of Christian America", href: "/books/the-end-of-christian-america", blurb: "What comes next for the church. Coming soon." },
+    { title: "A Higher Allegiance", href: "/books/a-higher-allegiance", blurb: "Reclaiming Jesus from political idolatry. Coming soon." },
+    { title: "Blind Spots", href: "/books/blind-spots", blurb: "How Christians misread the Bible, and how to see clearly. Coming soon." },
+    { title: "Why Believe?", href: "/books/why-believe", blurb: "Honest answers to the hard questions about God. Coming soon." },
   ] },
   // The five roads on /start, each step by step, the two readers' pages, then where the road for someone new goes on.
   "/start": { label: "Start where you are", cap: 42, load: () => {
@@ -641,13 +641,12 @@ const HUB_LISTINGS = {
       ...(d.next || []).map((x) => ({ title: x.link, href: x.href, blurb: x.lead })),
     ];
   } },
-  // Every track on /tracks, each of its sessions, its leader's guide when it has one, and the whole track to print, from the tracks index (scripts/build-tracks-index.mjs).
+  // Every track on /tracks (its own page lists its sessions), its leader's guide when it has one, and the whole track to print, from the tracks index (scripts/build-tracks-index.mjs).
   // A track's description whole, at the size its card sets it (dek: .pre-dek in index.css).
-  "/tracks": { label: "Tracks", cap: 120, load: () => {
+  "/tracks": { label: "Tracks", cap: 200, load: () => {
     const d = readJsonSafe("client/public/tracks/index.json") || {};
     return (d.tracks || []).flatMap((t) => [
       { title: t.title, href: `/tracks/${t.slug}`, blurb: t.subtitle, dek: true },
-      ...t.sessions.map((x) => ({ title: `Session ${x.n}: ${x.title}`, href: `/tracks/${t.slug}/${x.n}`, blurb: `About ${x.minutes} minutes. Opens: ${x.opens}.` })),
       ...(t.leader ? [{ title: `Leader's guide: ${t.title}`, href: `/tracks/${t.slug}/leader`, blurb: "How to run a small group through the track, and each session's group guide in order." }] : []),
       { title: `${t.title}: the whole track, to print`, href: `/tracks/${t.slug}/print`, blurb: "Every session on one page, a session to a sheet." },
     ]);
@@ -678,6 +677,12 @@ const HUB_LISTINGS = {
   // Every door, room and page of the site catalogue, in its words (/explore).
   "/explore": { label: "Everything on LiveWell", cap: 200, load: () => catalogEntries().filter((e) => e.href.startsWith("/")) },
   "/studyguides": { label: "Study guides", cap: 120, load: () => storefrontListing("/studyguides") },
+  "/resources/context": { label: "The world the Bible was written in", cap: 200, load: () => [
+    ...(readJsonSafe("client/public/context/guides-index.json")?.guides ?? []).map((g) => ({ title: g.title, href: `/resources/context/${g.slug}`, blurb: g.blurb })),
+    ...(readJsonSafe("client/public/context/worlds-index.json")?.worlds ?? []).map((w) => ({ title: w.title, href: `/resources/context/world/${w.id}`, blurb: w.blurb })),
+  ] },
+  "/resources/creeds": { label: "The creeds and confessions of the church", cap: 200, load: () =>
+    (readJsonSafe("client/public/creeds/documents-index.json")?.documents ?? []).map((d) => ({ title: d.title, href: `/resources/creeds/${d.slug}`, blurb: d.blurb })) },
   "/study-guides": { label: "Study guides", cap: 120, load: () => storefrontListing("/study-guides") },
   // The Downloads shelf renders from the catalogue at runtime; give crawlers
   // the same list as plain links (built by build-catalogue.mjs before this
@@ -972,7 +977,7 @@ const PAGE_BODIES = {
   // Everything on LiveWell: its head in the page's own words
   // (pages/Everything.tsx), then the catalogue as the hub listing gives it.
   "/explore": async () => {
-    const list = hubListingHtml("/explore");
+    const list = hubListingHtml("/explore", { heading: false });
     if (!list) return null;
     return {
       html: article([`<h1>Everything on LiveWell</h1>`, `<p class="pre-lede">Every door, room and tool, on one page. Type to find one.</p>`, list]),
@@ -1038,7 +1043,7 @@ const PAGE_BODIES = {
       `<h1>Downloads</h1>`,
       `<p class="pre-subtitle">Every printable, in one place</p>`,
       `<p>Ebooks are on the <a href="/books">books</a> page. Study guide PDFs are on the <a href="/studyguides">study guides</a> page.</p>`,
-      hubListingHtml("/downloads"),
+      hubListingHtml("/downloads", { heading: false }),
     ].join("\n");
     return { html };
   },
@@ -1524,7 +1529,16 @@ async function pageBody(routePath, title) {
   const make = PAGE_BODIES[routePath];
   // A page whose words live in its own component: the text the app itself
   // renders there (scripts/lib/prerender-ssr.mjs), read once in main().
-  if (!make) return SSR_BODIES[routePath] ? { html: article([SSR_BODIES[routePath]]) } : null;
+  if (!make) {
+    if (!SSR_BODIES[routePath]) return null;
+    // A press book's page opens on its cover: ask for it with the HTML.
+    const cover = /^\/books\/([a-z-]+)$/.exec(routePath)?.[1];
+    const file = cover && `/covers/press/${cover}`;
+    const headExtra = file && fs.existsSync(path.join(process.cwd(), `client/public${file}-400.webp`))
+      ? `<link rel="preload" as="image" fetchpriority="high" imagesrcset="${file}-400.webp 400w, ${file}-800.webp 800w" imagesizes="(max-width: 640px) 260px, 320px" />`
+      : undefined;
+    return { html: article([SSR_BODIES[routePath]]), headExtra };
+  }
   try { return await make(title); } catch { return null; }
 }
 
@@ -1545,17 +1559,18 @@ let SSR_BODIES = {};
 const isoDuration = (n) => `PT${Math.floor(n / 60) ? `${Math.floor(n / 60)}M` : ""}${n % 60}S`;
 
 /**
- * A film as schema.org's VideoObject, from its own data. A film's data holds
- * no date, so there is no uploadDate (Google's video results ask for one;
- * schema.org does not).
+ * A film as schema.org's VideoObject, from its own data. Its uploadDate is the
+ * day it went on the site (client/src/data/film-dates.json, read from the
+ * project's history by scripts/build-film-dates.mjs, never typed).
  */
-function videoSchema({ name, description, thumbnail, seconds, contentUrl, url }) {
+function videoSchema({ name, description, thumbnail, seconds, contentUrl, url, uploadDate }) {
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     name,
     description,
     thumbnailUrl: [thumbnail],
+    ...(uploadDate ? { uploadDate } : {}),
     ...(seconds ? { duration: isoDuration(seconds) } : {}),
     contentUrl,
     url,
@@ -1570,6 +1585,7 @@ function filmSchemas() {
   if (FILM_SCHEMAS) return FILM_SCHEMAS;
   FILM_SCHEMAS = new Map();
   const films = readJsonSafe("client/src/data/narrated-films.json")?.films ?? [];
+  const dates = readJsonSafe("client/src/data/film-dates.json")?.films ?? {};
   const lines = new Map((readJsonSafe("client/src/data/narrated-film-library.json")?.films ?? []).map((f) => [f.slug, f.line]));
   for (const f of films) {
     if (!f.page || !f.video || !f.poster || !f.title) continue;
@@ -1577,7 +1593,7 @@ function filmSchemas() {
     if (!description) continue;
     const page = f.page.split("#")[0];
     const list = FILM_SCHEMAS.get(page) ?? [];
-    list.push(videoSchema({ name: f.title, description, thumbnail: f.poster, seconds: f.seconds, contentUrl: f.video, url: `${SITE_URL}${page}#film` }));
+    list.push(videoSchema({ name: f.title, description, thumbnail: f.poster, seconds: f.seconds, contentUrl: f.video, url: `${SITE_URL}${page}#film`, uploadDate: dates[f.slug] }));
     FILM_SCHEMAS.set(page, list);
   }
   return FILM_SCHEMAS;
@@ -1655,9 +1671,10 @@ async function ssrPaths() {
     "/books/blind-spots-kit", "/books/blind-spots-kit/sample",
     "/studyguides", "/study-guides", "/books/reviews",
     "/resources", "/justice/timeline", "/justice/witnesses", "/disruption/witnesses",
+    "/theology/passage", "/resources/hard-issues-series", "/nation/policy", "/nation/scorecard",
     "/theology/glossary", "/theology/creeds", "/theology/traditions",
   ];
-  return [...new Set(["/about", "/books", ...shelf.map((b) => b.href), "/study", "/support", "/subscribe", "/contact", "/connect", ...tools, ...componentPages])].filter((p) => !PAGE_BODIES[p]);
+  return [...new Set(["/about", "/books", ...shelf.map((b) => b.href), "/books/the-end-of-christian-america", "/study", "/support", "/subscribe", "/contact", "/connect", ...tools, ...componentPages])].filter((p) => !PAGE_BODIES[p]);
 }
 
 function readJsonSafe(rel) {
@@ -1678,7 +1695,8 @@ function storefrontListing(href) {
     })),
     ...items.map((item) => ({
       title: item.title,
-      href,
+      // The 68 five-session guides have a page of their own; the rest open here.
+      href: item.category === "LiveWell 5-Session Study Guide" ? `/studyguides/${item.slug}` : href,
       blurb: item.subtitle || "",
     })),
   ];
@@ -1689,7 +1707,7 @@ function familyDevotionLinks() {
   return (index?.devotions ?? []).map((d) => ({ title: d.title, href: `/family/devotions/${d.id}`, blurb: d.description || "" }));
 }
 
-function hubListingHtml(routePath) {
+function hubListingHtml(routePath, { heading = true } = {}) {
   const cfg = HUB_LISTINGS[routePath];
   if (!cfg) return "";
   let items;
@@ -1702,7 +1720,9 @@ function hubListingHtml(routePath) {
     const blurb = !it.blurb ? "" : it.dek ? `<p class="pre-dek">${escapeHtml(it.blurb)}</p>` : `<p>${escapeHtml(String(it.blurb).slice(0, 160))}</p>`;
     return `<li><a href="${escapeHtml(it.href)}">${escapeHtml(it.title)}</a>${blurb}</li>`;
   }).join("\n");
-  return `<nav aria-label="${escapeHtml(cfg.label)}"><h2>${escapeHtml(cfg.label)}</h2><ul>\n${rows}\n</ul></nav>`;
+  // The page's one h1, as the live page has.
+  const top = heading ? `<h1>${escapeHtml(cfg.label)}</h1>\n` : "";
+  return `${top}<nav aria-label="${escapeHtml(cfg.label)}"><ul>\n${rows}\n</ul></nav>`;
 }
 
 function escapeHtml(s) {
@@ -2110,7 +2130,7 @@ function writeRoute(template, route, head, bodyHtml = "") {
   // place: the real page sets its text larger than the old 17px, and a larger
   // paragraph painted when it arrived became the page's largest paint again.
   const inPlace = !isHome;
-  const body = bodyHtml ? `\n        <div class="prerender-content${inPlace ? " prerender-content--read" : ""}">\n${bodyHtml}\n        </div>` : "";
+  const body = bodyHtml ? `\n        <div class="prerender-content${inPlace ? " prerender-content--read" : ""}${/^\/writing\/[^/]+$/.test(route.path) ? " prerender-content--essay" : ""}">\n${bodyHtml}\n        </div>` : "";
   // The static hero paints from the HTML on the front page only; every other
   // route drops the marker so a deep link never flashes the home hero.
   if (HOME_HERO_MARKER.test(html)) {
@@ -3036,6 +3056,7 @@ async function main() {
             seconds: f.seconds,
             contentUrl: `${d.host}/${f.slug}.mp4`,
             url: `${SITE_URL}${route}`,
+            uploadDate: readJsonSafe("client/src/data/film-dates.json")?.remakes?.[f.slug],
           }),
         ],
       });
@@ -3160,6 +3181,7 @@ async function main() {
       "/books/blind-spots": "/covers/press/blind-spots-og.jpg",
       "/books/why-believe": "/covers/press/why-believe-og.jpg",
       "/books/a-higher-allegiance": "/covers/press/a-higher-allegiance-og.jpg",
+      "/books/the-end-of-christian-america": "/covers/press/the-end-of-christian-america-og.jpg",
     }[routePath];
     const head = buildHead({
       title,
@@ -3170,7 +3192,7 @@ async function main() {
       noindex: pageNoindex,
       schemas: own?.schemas ?? [],
     });
-    writeRoute(template, { path: routePath }, own?.headExtra ? `${head}\n    ${own.headExtra}` : head, own?.html || hubListingHtml(routePath));
+    writeRoute(template, { path: routePath }, own?.headExtra ? `${head}\n    ${own.headExtra}` : head, (routePath === "/studyguides" && own?.html ? own.html + hubListingHtml(routePath, { heading: false }) : own?.html) || hubListingHtml(routePath));
     written.add(routePath);
     extracted++;
     wrote++;
