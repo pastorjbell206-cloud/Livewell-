@@ -1199,6 +1199,19 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   is. A key word links to its word page only where its sentence names one
   dictionary word unambiguously (`strongMatcher`); never by guess. The
   verses offered to start from are the most linked-to, by count.
+- **Growth (2026-12-23)**: `docs/growth/README.md` is the report and the map.
+  An essay's end is one next essay, one page that goes deeper, a book only
+  where the essay is on its subject, and one Substack box in the subject's
+  words. All four come from `client/src/data/essay-next-picks.json` (a hand
+  choice for every public essay), built by `scripts/build-essay-next.mjs`,
+  whose `--check` is a content gate; add a line there with each new essay. An
+  essay for someone who is hurting is `care`: Find Help first, no book.
+  `lib/firstTouch.ts` keeps the visit's first page and channel in the tab
+  only; a signup started is never called a subscriber. The prerendered essay
+  (`.prerender-content--essay`) is set in the page's own type so its first
+  paint is its largest: change `.article-body` and it together. Film upload
+  dates come from `scripts/build-film-dates.mjs`. `content/video-queue/`
+  holds scripts and posts; nothing in it goes out until James approves it.
 - **Lighthouse is pinned** to 13.6.0 in `scripts/lighthouse-median.mjs`, and
   the `quality` job runs on Node 22 (Lighthouse 13 needs it), so CI and a
   local run measure alike.

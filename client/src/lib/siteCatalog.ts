@@ -312,8 +312,9 @@ export const DOORS: Door[] = [
     page: { id: "about", name: "About James", line: "Who James Bell is, and why he writes.", href: "/about", icon: "UserRound" },
     rooms: [
       {
-        id: "about.books", name: "Books", line: "The books James wrote.", href: "/books", icon: "Library", count: { n: 3, of: "books" },
+        id: "about.books", name: "Books", line: "The books James wrote.", href: "/books", icon: "Library", count: { n: 4, of: "books" },
         inside: [
+          { id: "book.the-end-of-christian-america", name: "The End of Christian America", line: "A book by James C. Bell. Coming soon.", href: "/books/the-end-of-christian-america", icon: "Library" },
           { id: "book.when-god-bless-america", name: "A Higher Allegiance", line: "A book by James C. Bell.", href: "/books/a-higher-allegiance", icon: "Library" },
           { id: "book.blind-spots", name: "Blind Spots", line: "A book by James C. Bell.", href: "/books/blind-spots", icon: "Library" },
           { id: "book.believe", name: "Why Believe?", line: "A book by James C. Bell.", href: "/books/why-believe", icon: "Library" },

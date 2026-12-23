@@ -31,6 +31,8 @@ import GIVING_FACTS from "../client/src/lib/giving.json" with { type: "json" };
 import { checkDownloadGift, downloadGiftCheckoutParams } from "../shared/downloads.js";
 import {
   STOREFRONT_CHECKOUT_STAGED_MESSAGE,
+  checkoutFrom,
+  checkoutIsPaid,
   storefrontCheckoutDecision,
   storefrontCheckoutEnabled,
   storefrontSessionParams,
@@ -2468,7 +2470,7 @@ async function trpcHandler(req: VercelRequest, res: VercelResponse, proc: string
         let sessionUrl = "";
         try {
           const session = await stripe.checkout.sessions.create(
-            storefrontSessionParams(decision.priceId, siteOrigin(req), { slug, tier }),
+            storefrontSessionParams(decision.priceId, siteOrigin(req), { slug, tier, from: checkoutFrom(input?.from) }),
           );
           sessionUrl = session.url || "";
         } catch {
@@ -3445,7 +3447,7 @@ async function ebookDownload(req: VercelRequest, res: VercelResponse) {
     const session = await stripe.checkout.sessions.retrieve(sessionId);
     const slug = String(session.metadata?.slug || "");
     const book = EBOOKS[slug];
-    const paid = (session.payment_status === "paid" || session.status === "complete") && Boolean(book);
+    const paid = checkoutIsPaid(session) && Boolean(book);
     // Record the purchase durably on the thank-you round-trip too, so a record
     // exists even if the Stripe webhook was slow or never fired.
     if (paid) { try { await recordPurchase(session); } catch { /* best-effort */ } }
@@ -3511,8 +3513,8 @@ async function recordMember(session: Stripe.Checkout.Session): Promise<void> {
 // Stripe webhook. Stripe POSTs here when a checkout completes. We re-retrieve the
 // session from Stripe (which authenticates it far more strongly than trusting the
 // posted body) and record the purchase durably, so a paying customer is never lost
-// even if the browser redirect to the thank-you page drops. Always answers 2xx
-// quickly so Stripe does not enter a retry storm on a transient hiccup we handle.
+// even if the browser redirect to the thank-you page drops. It answers with an
+// error only when the sale could not be recorded, so Stripe tries again.
 async function storefrontPdf(req: VercelRequest, res: VercelResponse) {
   const stripe = getStripe();
   const sessionId = String(req.query.session_id || "");
@@ -3520,7 +3522,7 @@ async function storefrontPdf(req: VercelRequest, res: VercelResponse) {
   if (!sessionId) return json(res, 400, { error: "missing session_id" });
   try {
     const session = await stripe.checkout.sessions.retrieve(sessionId);
-    const paid = session.payment_status === "paid" || session.status === "complete";
+    const paid = checkoutIsPaid(session);
     const slug = String(session.metadata?.slug || "");
     if (!paid || session.metadata?.kind !== "storefront" || !slug) {
       return json(res, 402, { error: "payment not completed" });
@@ -3563,9 +3565,11 @@ async function stripeWebhook(req: VercelRequest, res: VercelResponse) {
       const sessionId = String(obj?.id || "");
       if (sessionId) {
         const session = await stripe.checkout.sessions.retrieve(sessionId);
-        const paid = session.payment_status === "paid" || session.status === "complete";
-        if (paid) {
-          try { await recordPurchase(session); } catch { /* best-effort durability */ }
+        if (checkoutIsPaid(session)) {
+          // A sale that could not be written down is answered with an error, so
+          // Stripe sends the event again. The row is keyed on the session, so a
+          // repeat never counts twice.
+          await recordPurchase(session);
           if (session.metadata?.kind === "membership") {
             try { await recordMember(session); } catch { /* best-effort */ }
           }
@@ -3574,8 +3578,10 @@ async function stripeWebhook(req: VercelRequest, res: VercelResponse) {
     }
     return json(res, 200, { received: true });
   } catch (e: any) {
-    // Still answer 2xx so Stripe does not hammer retries on a transient error.
-    return json(res, 200, { received: true, error: String(e?.message || e) });
+    // Stripe sends the event again after an error (with growing gaps, for days),
+    // so a sale survives a database that was briefly away.
+    console.error("[stripe] webhook not handled, asking for it again:", e?.code || e?.name || "error");
+    return json(res, 500, { error: "not handled, send again" });
   }
 }
 

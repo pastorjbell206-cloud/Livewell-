@@ -1,21 +1,10 @@
 /**
- * Three other essays for the end of a prerendered essay, then the shelf book
- * when the slug carries that book's argument. Same section first, then
- * neighbors in shelf order. Mirrors the shelf half of RelatedEssays.
+ * The ways on from a prerendered essay: its next essay and two neighbours, the
+ * page that goes deeper, and the book when the essay is on a book's own
+ * subject. Read from client/src/data/essay-next.json (scripts/build-essay-next.mjs),
+ * the same file the page reads (components/RelatedEssays.tsx).
  */
-const BOOK_RULES = [
-  { keywords: ["monster", "mirror", "blind-spot", "cultural-lens", "gets-the-bible-wrong", "every-generation"], href: "/books/blind-spots", title: "Blind Spots" },
-  { keywords: ["god-bless-america", "nationalis", "civil-religion", "patriot", "empire", "christendom"], href: "/books/a-higher-allegiance", title: "A Higher Allegiance" },
-  { keywords: ["atheis", "skeptic", "unbelie", "apologetic", "resurrection", "god-exist", "god-actually-exist", "suffering", "miracle", "trust-the-bible", "reliability", "is-the-bible", "never-heard", "only-way", "is-hell", "about-hell"], href: "/books/why-believe", title: "Why Believe?" },
-];
-
-export function bookForSlug(slug) {
-  const s = String(slug ?? "").toLowerCase();
-  for (const rule of BOOK_RULES) {
-    if (rule.keywords.some((k) => s.includes(k))) return { href: rule.href, title: rule.title };
-  }
-  return null;
-}
+import NEXT from "../../client/src/data/essay-next.json" with { type: "json" };
 
 export function nearestEssays(slug, live, n = 3) {
   const list = live.filter((e) => e && e.slug && e.slug !== slug);
@@ -32,9 +21,10 @@ export function nearestEssays(slug, live, n = 3) {
       }
     }
   }
+  const chosen = NEXT.essays[slug]?.next;
   const out = [];
   const seen = new Set();
-  for (const e of [...same, ...neighbors]) {
+  for (const e of [...list.filter((x) => x.slug === chosen), ...same, ...neighbors]) {
     if (seen.has(e.slug)) continue;
     seen.add(e.slug);
     out.push(e);
@@ -49,11 +39,11 @@ function esc(s) {
 
 export function relatedHtml(slug, live) {
   const essays = nearestEssays(slug, live, 3);
-  const book = bookForSlug(slug);
-  if (!essays.length && !book) return "";
+  const way = NEXT.essays[slug] ?? NEXT.sections[live.find((e) => e.slug === slug)?.section];
+  if (!essays.length && !way) return "";
   const items = [
     ...essays.map((e) => `<li><a href="/writing/${esc(e.slug)}">${esc(e.title)}</a></li>`),
-    ...(book ? [`<li><a href="${esc(book.href)}">${esc(book.title)}</a></li>`] : []),
+    ...[way?.deeper, way?.book].filter(Boolean).map((x) => `<li><a href="${esc(x.href)}">${esc(x.title)}</a></li>`),
   ];
   return `<nav class="pre-related" aria-label="Related reading"><h2>Related reading</h2><ul>\n${items.join("\n")}\n</ul></nav>`;
 }

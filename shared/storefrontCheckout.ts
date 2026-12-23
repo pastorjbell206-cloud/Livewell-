@@ -9,7 +9,7 @@
 import PRICE_IDS from "./storefront-price-ids.json" with { type: "json" };
 
 export const STOREFRONT_CHECKOUT_STAGED_MESSAGE =
-  "Checkout staged. Pending pricing approval.";
+  "Checkout could not be opened.";
 
 export type StorefrontTier = "individual" | "church";
 
@@ -43,7 +43,7 @@ export function storefrontCheckoutDecision(
 export function storefrontSessionParams(
   priceId: string,
   origin: string,
-  meta: { slug: string; tier: StorefrontTier },
+  meta: { slug: string; tier: StorefrontTier; from?: string },
 ) {
   return {
     mode: "payment" as const,
@@ -51,6 +51,25 @@ export function storefrontSessionParams(
     allow_promotion_codes: true,
     success_url: `${origin}/studyguides?checkout=thanks&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/studyguides`,
-    metadata: { kind: "storefront", slug: meta.slug, tier: meta.tier },
+    metadata: { kind: "storefront", slug: meta.slug, tier: meta.tier, ...(meta.from ? { from: meta.from } : {}) },
   };
+}
+
+/**
+ * Where the buyer's visit began ("facebook/christmas", "google.com",
+ * "direct"), as client/src/lib/firstTouch.ts words it. Written on the Stripe
+ * session so a sale can be traced to a channel. Anything not in that short
+ * shape is dropped: it never holds an address, a name or a whole URL.
+ */
+export function checkoutFrom(raw: unknown): string | undefined {
+  return typeof raw === "string" && /^[a-z0-9][a-z0-9_./-]{0,79}$/.test(raw) ? raw : undefined;
+}
+
+/**
+ * The money is in. A session can be "complete" while a bank transfer is still
+ * on its way, so its status alone never releases a file. A session a promotion
+ * code brought to nothing needs no payment and counts.
+ */
+export function checkoutIsPaid(session: { payment_status?: string | null }): boolean {
+  return session.payment_status === "paid" || session.payment_status === "no_payment_required";
 }

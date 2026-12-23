@@ -1,5 +1,5 @@
 /**
- * The three LiveWell Press books: coming soon, no price, retired titles
+ * The four LiveWell Press books: coming soon, no price, retired titles
  * only in the redirects.
  */
 import type { ReactElement } from "react";
@@ -12,6 +12,7 @@ import { PRESS_BOOKS, pressBookSchema, pressListingLive } from "@/lib/pressBooks
 import BlindSpots from "@/pages/BlindSpots";
 import Believe from "@/pages/Believe";
 import WhenGodBlessAmerica from "@/pages/WhenGodBlessAmerica";
+import EndOfChristianAmerica from "@/pages/EndOfChristianAmerica";
 import Books from "@/pages/Books";
 
 const ROOT = path.resolve(__dirname, "../../..");
@@ -129,6 +130,16 @@ describe("the book pages", () => {
     const emails = Array.from(document.querySelectorAll('input[type="email"]')).filter((el) => !chrome?.contains(el));
     expect(emails).toHaveLength(1);
     for (const banned of BANNED) expect(text).not.toContain(banned);
+  });
+
+  it("The End of Christian America sends a reader to the essays already published, and sells nothing", () => {
+    const text = rendered(<EndOfChristianAmerica />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("The End of Christian America");
+    expect(text).toContain("What Comes Next for the Church");
+    expect(text).toContain("Coming soon");
+    expect(document.querySelectorAll('ol a[href^="/writing/"]')).toHaveLength(6);
+    expect(document.querySelector('a[href*="amazon."]')).toBeNull();
+    for (const banned of [...BANNED, "—", "–"]) expect(text).not.toContain(banned);
   });
 
   it("the shelf names the KDP books, stages Amazon, and sells nothing yet", () => {

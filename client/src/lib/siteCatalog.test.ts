@@ -10,7 +10,7 @@ import path from "node:path";
 import { DOORS, SEARCH_SHORTCUT_IDS, allEntries, doorForPath, entryById, nameForHref } from "./siteCatalog";
 import { ICONS } from "./siteIcons";
 import { TOOL_GROUPS } from "./toolsList";
-import { BOOK_SHELF } from "./bookShelf";
+import { KDP_BOOKS } from "./kdpBooks";
 import { ANSWERS } from "@/data/answers";
 
 const ROOT = path.resolve(__dirname, "../../..");
@@ -128,7 +128,7 @@ describe("the counts", () => {
       "tools.practise": TOOL_GROUPS.find((g) => g.id === "pray-and-practise")!.tools.length,
       "tools.plans": json("client/public/plans/plans-index.json").plans.length,
       "tools.groups": json("client/src/data/sales-catalog.json").items.length,
-      "about.books": BOOK_SHELF.length,
+      "about.books": KDP_BOOKS.length,
       help: json("client/public/needs/index.json").needs.length,
     };
     expect(Object.fromEntries(counts)).toEqual(truth);

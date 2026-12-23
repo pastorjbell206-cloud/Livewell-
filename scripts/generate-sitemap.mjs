@@ -186,6 +186,7 @@ const STATIC_PAGES = [
   { url: "/books/blind-spots-kit", priority: "0.7", changefreq: "monthly" },
   { url: "/books/blind-spots-kit/sample", priority: "0.6", changefreq: "monthly" },
   { url: "/books/a-higher-allegiance", priority: "0.8", changefreq: "monthly" },
+  { url: "/books/the-end-of-christian-america", priority: "0.8", changefreq: "monthly" },
   // Justice / Disruption / Nation hubs
   { url: "/disruption/consistency", priority: "0.7", changefreq: "monthly" },
   // Church history James kept (linked from /study's church-history group).

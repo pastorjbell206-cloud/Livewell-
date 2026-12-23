@@ -47,7 +47,7 @@ import { EssayShare } from "@/components/EssayShare";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { CitationCopy } from "@/components/CitationCopy";
 import { AudienceShare } from "@/components/AudienceShare";
-import { NextEssay } from "@/components/RelatedEssays";
+import { GoDeeper, NextEssay, essayInvitation } from "@/components/RelatedEssays";
 import { trpc } from "@/lib/trpc";
 import { pillarToTrack } from "@/lib/taxonomy";
 import { ESV_NOTICE, owesEsvNotice } from "@/lib/esv";
@@ -1012,6 +1012,7 @@ export default function ArticleDetail() {
         {!focus && (
           <div className="no-print">
             <NextEssay post={post} />
+            <GoDeeper post={post} />
 
             <section
               style={{
@@ -1020,7 +1021,7 @@ export default function ArticleDetail() {
               }}
             >
               <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
-                <NewsletterSignup variant="inline" source="article" />
+                <NewsletterSignup variant="inline" {...essayInvitation(post)} />
               </div>
             </section>
 

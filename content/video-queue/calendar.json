@@ -1,0 +1,25 @@
+{
+  "$comment": "Two weeks of publishing from pieces that exist: the two packages in this folder, and one-minute answers already finished and on the site. Dates are a proposal. Nothing here is scheduled anywhere. `node scripts/video-queue.mjs --write` turns this into docs/growth/video/calendar.md with the tracked links.",
+  "days": [
+    { "on": "2027-01-04", "piece": "short", "id": "jesus__the-empty-tomb__1", "to": ["facebook", "instagram", "youtube"], "campaign": "resurrection" },
+    { "on": "2027-01-05", "piece": "long", "package": "why-good-christian-parents-are-losing-their-children", "to": ["youtube", "facebook"] },
+    { "on": "2027-01-05", "piece": "facebook", "package": "why-good-christian-parents-are-losing-their-children", "n": 1, "to": ["facebook"] },
+    { "on": "2027-01-06", "piece": "clip", "package": "why-good-christian-parents-are-losing-their-children", "id": "parents-1", "to": ["facebook", "instagram", "youtube"] },
+    { "on": "2027-01-07", "piece": "newsletter", "package": "why-good-christian-parents-are-losing-their-children", "to": ["substack"] },
+    { "on": "2027-01-07", "piece": "clip", "package": "why-good-christian-parents-are-losing-their-children", "id": "parents-2", "to": ["facebook", "instagram", "youtube"] },
+    { "on": "2027-01-08", "piece": "clip", "package": "why-good-christian-parents-are-losing-their-children", "id": "parents-3", "to": ["facebook", "instagram", "youtube"] },
+    { "on": "2027-01-09", "piece": "clip", "package": "why-good-christian-parents-are-losing-their-children", "id": "parents-5", "to": ["facebook", "instagram", "youtube"] },
+    { "on": "2027-01-10", "piece": "clip", "package": "why-good-christian-parents-are-losing-their-children", "id": "parents-4", "to": ["facebook", "instagram"] },
+    { "on": "2027-01-11", "piece": "short", "id": "jesus__did-jesus-exist__1", "to": ["facebook", "instagram", "youtube"], "campaign": "did-jesus-exist" },
+    { "on": "2027-01-11", "piece": "facebook", "package": "why-good-christian-parents-are-losing-their-children", "n": 2, "to": ["facebook"] },
+    { "on": "2027-01-12", "piece": "long", "package": "how-to-be-christian-when-america-is-not", "to": ["youtube", "facebook"] },
+    { "on": "2027-01-12", "piece": "facebook", "package": "how-to-be-christian-when-america-is-not", "n": 1, "to": ["facebook"] },
+    { "on": "2027-01-13", "piece": "clip", "package": "how-to-be-christian-when-america-is-not", "id": "jeremiah-1", "to": ["facebook", "instagram", "youtube"] },
+    { "on": "2027-01-14", "piece": "newsletter", "package": "how-to-be-christian-when-america-is-not", "to": ["substack"] },
+    { "on": "2027-01-14", "piece": "clip", "package": "how-to-be-christian-when-america-is-not", "id": "jeremiah-3", "to": ["facebook", "instagram", "youtube"] },
+    { "on": "2027-01-15", "piece": "clip", "package": "how-to-be-christian-when-america-is-not", "id": "jeremiah-2", "to": ["facebook", "instagram", "youtube"] },
+    { "on": "2027-01-16", "piece": "clip", "package": "how-to-be-christian-when-america-is-not", "id": "jeremiah-5", "to": ["facebook", "instagram", "youtube"] },
+    { "on": "2027-01-17", "piece": "clip", "package": "how-to-be-christian-when-america-is-not", "id": "jeremiah-4", "to": ["facebook", "instagram", "youtube"] },
+    { "on": "2027-01-17", "piece": "facebook", "package": "how-to-be-christian-when-america-is-not", "n": 2, "to": ["facebook"] }
+  ]
+}

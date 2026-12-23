@@ -20,8 +20,8 @@
     "forWhom": "For the reader in a church that has started to sound like a campaign, and for the one who suspects their own side is not innocent either.",
     "steps": [
       "state-of-the-american-church",
-      "two-kingdoms-one-pledge",
-      "the-flag-in-the-sanctuary",
+      "what-christian-nationalism-is-and-is-not",
+      "how-christian-nationalism-rewrites",
       "the-persecution-we-invented",
       "nostalgia-is-not-the-kingdom",
       "christian-nationalism",
@@ -31,7 +31,7 @@
   {
     "slug": "doubt-and-deconstruction",
     "title": "When Faith Has Questions",
-    "subtitle": "For the reader taking the faith apart: a study on doubt, and the book Believe.",
+    "subtitle": "For the reader taking the faith apart: a study on doubt, and the book Why Believe?",
     "forWhom": "For the Christian with real questions and the skeptic who left over them — anyone who would rather have an honest doubt than a dishonest certainty.",
     "steps": [
       "deconstruction-without-reconstruction",
@@ -39,7 +39,7 @@
       "suffering-without-explanation",
       "did-the-resurrection-happen",
       "doubt",
-      "believe"
+      "why-believe"
     ]
   },
   {

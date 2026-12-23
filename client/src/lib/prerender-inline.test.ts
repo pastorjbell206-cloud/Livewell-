@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { bylineHtml, inline } from "../../../scripts/lib/prerender-inline.mjs";
-import { bookForSlug, nearestEssays } from "../../../scripts/lib/essay-related.mjs";
+import { nearestEssays, relatedHtml } from "../../../scripts/lib/essay-related.mjs";
 
 describe("prerender inline links", () => {
   it("drops a javascript link, keeps a site path, and makes an absolute site URL local", () => {
@@ -29,9 +29,13 @@ describe("related reading", () => {
     { slug: "three", title: "Three", section: "other" },
   ];
 
-  it("prefers the same section, and names the book the slug belongs to", () => {
+  it("puts the chosen next essay first, then the same section, then the page that goes deeper and the book", () => {
     expect(nearestEssays("every-generation-was-sure-it-was", live).map((e) => e.slug)).toEqual(["one", "two", "three"]);
-    expect(bookForSlug("the-monster-is-never-the-one-in-the")?.href).toBe("/books/blind-spots");
-    expect(bookForSlug("a-quiet-tuesday")).toBeNull();
+    const chosen = { slug: "the-monster-is-never-the-one-in-the", title: "The Monster", section: "other" };
+    expect(nearestEssays("every-generation-was-sure-it-was", [...live, chosen])[0]).toBe(chosen);
+    const html = relatedHtml("every-generation-was-sure-it-was", live);
+    expect(html).toContain('href="/study/how-to-study"');
+    expect(html).toContain('href="/books/blind-spots"');
+    expect(relatedHtml("a-quiet-tuesday", live)).not.toContain("/books/");
   });
 });

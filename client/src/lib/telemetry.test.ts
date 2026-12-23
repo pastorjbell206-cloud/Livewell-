@@ -124,8 +124,8 @@ describe("newsletter events stay distinct and carry no address", () => {
     expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup", { source: "footer", audienceType: "pastor" });
   });
 
-  it("trackNewsletterSignupStarted is intent, source only", () => {
+  it("trackNewsletterSignupStarted is intent: the form, and what began the visit", () => {
     trackNewsletterSignupStarted("home");
-    expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup_started", { source: "home" });
+    expect(mockedTrack).toHaveBeenCalledWith("newsletter_signup_started", { source: "home", from: "direct" });
   });
 });

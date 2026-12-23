@@ -4,6 +4,8 @@ import {
   STOREFRONT_CHECKOUT_STAGED_MESSAGE,
   type StorefrontTier,
 } from "@shared/storefrontCheckout";
+import { firstTouchLabel } from "@/lib/firstTouch";
+import { track } from "@/lib/telemetry";
 import { priceLine, usd } from "@/lib/storefrontCatalog";
 
 export interface CheckoutTarget {
@@ -50,7 +52,7 @@ export function StagedCheckoutDialog({ target, onClose }: { target: CheckoutTarg
         <p>
           {target.title}. {tierName}. {priceLine(target.individual, target.church)}
         </p>
-        <p>Nothing is charged. Live checkout turns on when these prices are approved and Stripe price IDs are in place.</p>
+        <p>Nothing was charged. Please try again in a few minutes.</p>
         <button type="button" className="btn" onClick={onClose}>
           Close
         </button>
@@ -76,8 +78,9 @@ export function useStagedCheckout() {
     // The server reads STAGED_CHECKOUT_ENABLED. While it is not "true",
     // the mutation refuses and this notice opens. Nothing is charged.
     pending.current = next;
+    track("checkout_started", { item: `${next.slug}:${next.tier}`, from: firstTouchLabel() });
     checkout.mutate(
-      { slug: next.slug, tier: next.tier },
+      { slug: next.slug, tier: next.tier, from: firstTouchLabel() },
       {
         onError() {
           setTarget(next);

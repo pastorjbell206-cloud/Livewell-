@@ -12,7 +12,7 @@ checklist.
 ## 1. Verify ownership in Google Search Console (once)
 
 1. Go to Google Search Console and add the property
-   `https://www.livewellbyjamesbell.co` (use the URL-prefix property, not Domain,
+   `https://readlivewell.com` (use the URL-prefix property, not Domain,
    unless you can edit DNS).
 2. Choose the **HTML tag** verification method. Google gives you a token that
    looks like `content="abc123..."`.
@@ -32,7 +32,7 @@ Tools.
 In Search Console, under **Sitemaps**, submit:
 
 ```
-https://www.livewellbyjamesbell.co/sitemap.xml
+https://readlivewell.com/sitemap.xml
 ```
 
 Do the same in Bing Webmaster Tools. The sitemap is regenerated on every deploy

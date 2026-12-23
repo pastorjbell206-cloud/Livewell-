@@ -30,6 +30,10 @@
  *   - "newsletter_signup"          — the site's own subscribe call was accepted.
  *   - "newsletter_signup_started"  — the reader submitted the Substack form.
  *                                    Intent only. The address is never sent.
+ *   - "essay_next_click"           — a way on from the end of an essay was
+ *                                    opened (kind: next, deeper or book).
+ *   - "checkout_started"           — a Buy button was pressed. Not a sale:
+ *                                    Stripe holds those.
  */
 import { track as vercelTrack } from "@vercel/analytics";
 
@@ -157,9 +161,10 @@ export function trackNewsletterSignup(source?: string, audienceType?: string): v
  * A reader submitted the form that posts to Substack. This is intent, not a
  * subscription the site confirmed: the browser leaves for Substack and we
  * never see the result. Keep it distinct from `newsletter_signup`, which
- * means our own server accepted the address. Source only, never the email.
+ * means our own server accepted the address. `source` is the form, `from` is
+ * what began the visit (lib/firstTouch.ts); never the email.
  * Event: "newsletter_signup_started".
  */
-export function trackNewsletterSignupStarted(source?: string): void {
-  track("newsletter_signup_started", { source: source || "unknown" });
+export function trackNewsletterSignupStarted(source?: string, from?: string): void {
+  track("newsletter_signup_started", { source: source || "unknown", from: from || "direct" });
 }

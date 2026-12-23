@@ -10,11 +10,46 @@
  */
 import { Link } from "wouter";
 import { pillarToTrack } from "@/lib/taxonomy";
+import nextData from "@/data/essay-next.json";
+import { track } from "@/lib/telemetry";
 import { START_WITH, liveShelfEssays, nearestSection, overrideMeta, shelfEntry, type ShelfEssay } from "@/lib/shelf";
 
 interface PostLike {
   slug?: string | null;
   pillar?: string | null;
+}
+
+interface WayOn {
+  topic: string;
+  next?: string;
+  deeper: { href: string; title: string };
+  book?: { href: string; title: string };
+}
+
+const NEXT = nextData as unknown as {
+  topics: Record<string, { title: string; line: string }>;
+  sections: Record<string, WayOn>;
+  essays: Record<string, WayOn>;
+};
+
+/**
+ * Where this essay sends a reader (data/essay-next.json, chosen by hand for
+ * each essay). An essay James has just published is not in it yet and takes
+ * its nearest shelf section's.
+ */
+export function wayOn(post: PostLike): WayOn | null {
+  const slug = (post.slug ?? "").trim();
+  const own = NEXT.essays[slug];
+  if (own) return own;
+  const section = shelfEntry(slug)?.section ?? nearestSection(slug, pillarToTrack(post.pillar))?.slug;
+  return (section && NEXT.sections[section]) || null;
+}
+
+/** The Substack box's words for this essay, and the name its signups are counted under. */
+export function essayInvitation(post: PostLike): { title?: string; description?: string; source: string } {
+  const topic = wayOn(post)?.topic;
+  const words = topic ? NEXT.topics[topic] : undefined;
+  return words ? { title: words.title, description: words.line, source: `essay-${topic}` } : { source: "essay" };
 }
 
 interface RelatedItem {
@@ -30,7 +65,9 @@ export function pickRelated(post: PostLike): RelatedItem[] {
   const live = liveShelfEssays();
   const section =
     shelfEntry(current)?.section ?? nearestSection(current, pillarToTrack(post.pillar))?.slug ?? null;
+  const chosen = NEXT.essays[current]?.next;
   const ordered = [
+    ...live.filter((e) => e.slug === chosen),
     ...live.filter((e) => e.section === section),
     ...START_WITH.map((slug) => live.find((e) => e.slug === slug)).filter((e): e is ShelfEssay => !!e),
     ...live,
@@ -134,6 +171,36 @@ export function RelatedEssays({ post }: { post: PostLike }) {
 }
 
 /**
+ * GoDeeper: under the next essay, one page of the site on the same question
+ * and, only where the essay is about a book's own subject, that book. Two
+ * plain lines, no cards: the next essay is still the one thing asked.
+ */
+export function GoDeeper({ post }: { post: PostLike }) {
+  const way = wayOn(post);
+  if (!way) return null;
+  const rows = [
+    { kind: "deeper", label: way.topic === "care" ? "If this is yours to carry" : "Go deeper", ...way.deeper },
+    ...(way.book ? [{ kind: "book", label: "The book on this", ...way.book }] : []),
+  ];
+  return (
+    <section aria-label="Go deeper" style={{ background: "var(--bone)", padding: "0 var(--s-4) var(--s-5)" }}>
+      <dl className="go-deeper">
+        {rows.map((r) => (
+          <div key={r.kind}>
+            <dt>{r.label}</dt>
+            <dd>
+              <Link href={r.href} onClick={() => track("essay_next_click", { kind: r.kind, to: r.href })}>
+                {r.title}
+              </Link>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+/**
  * NextEssay: the one essay offered at the end of an essay (the first of
  * pickRelated: same section first, then the shelf's "Start with these").
  * One link, so the ending asks a reader for one thing and then gets out of
@@ -150,6 +217,7 @@ export function NextEssay({ post }: { post: PostLike }) {
         </div>
         <Link
           href={`/writing/${next.slug}`}
+          onClick={() => track("essay_next_click", { kind: "next", to: next.slug })}
           className="next-essay"
           style={{ display: "block", textDecoration: "none", color: "var(--ink)", backgroundImage: "none" }}
         >

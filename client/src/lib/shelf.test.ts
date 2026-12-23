@@ -5,6 +5,7 @@
  * a rewrite, anything else only if created after the cutoff, and the rest is
  * retired. These tests hold that rule and the data it rests on.
  */
+import nextData from "@/data/essay-next.json";
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -199,7 +200,7 @@ describe("nearest section", () => {
 });
 
 describe("related reading", () => {
-  it("offers only live shelf essays, never the current one, same section first", () => {
+  it("offers only live shelf essays, never the current one: the one chosen for this essay, then the same section", () => {
     const picks = pickRelated({ slug: "blind-spots", pillar: "Living Well" });
     expect(picks.length).toBeGreaterThanOrEqual(3);
     expect(picks.length).toBeLessThanOrEqual(4);
@@ -207,7 +208,8 @@ describe("related reading", () => {
       expect(p.slug).not.toBe("blind-spots");
       expect(isPublicEssay(p.slug)).toBe(true);
     }
-    expect(shelfEntry(picks[0].slug)?.section).toBe("the-mirror");
+    expect(picks[0].slug).toBe(nextData.essays["blind-spots"].next);
+    expect(shelfEntry(picks[1].slug)?.section).toBe("the-mirror");
   });
 
   it("still offers the shelf at the foot of a post-cutoff essay", () => {
