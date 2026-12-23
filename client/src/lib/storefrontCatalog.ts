@@ -177,7 +177,8 @@ export function usd(amount: number): string {
   return Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`;
 }
 
-export function priceLine(individual: number, church: number): string {
+export function priceLine(individual: number, church: number | null): string {
+  if (church == null) return `Individual PDF ${usd(individual)}.`;
   return `Individual PDF ${usd(individual)}. Church or team license ${usd(church)}.`;
 }
 

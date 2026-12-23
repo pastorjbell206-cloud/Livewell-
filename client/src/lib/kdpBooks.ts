@@ -37,7 +37,7 @@ export const KDP_BOOKS: KdpBook[] = [
     subtitle: "The church after the culture stops agreeing",
     blurb: "What faithfulness looks like when a Christian culture is no longer the air everyone breathes.",
     href: null,
-    cover: null,
+    cover: "/covers/press/the-end-of-christian-america-400.webp",
     alt: "The End of Christian America, by James Bell",
     shelf: "flagship",
     kindleAsin: "",

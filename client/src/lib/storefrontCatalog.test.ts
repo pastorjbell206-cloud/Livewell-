@@ -44,6 +44,9 @@ describe("the sales catalog", () => {
 describe("KDP slots", () => {
   it("features two flagships and keeps Blind Spots and Why Believe? off sale", () => {
     expect(KDP_FLAGSHIPS.map((b) => b.title)).toEqual(["The End of Christian America", "A Higher Allegiance"]);
+    expect(KDP_FLAGSHIPS[0]?.cover).toBe("/covers/press/the-end-of-christian-america-400.webp");
+    expect(fs.existsSync(path.join(process.cwd(), "client/public/covers/press/the-end-of-christian-america-400.webp"))).toBe(true);
+    expect(fs.existsSync(path.join(process.cwd(), "client/public/covers/press/the-end-of-christian-america-800.webp"))).toBe(true);
     const soon = KDP_BOOKS.filter((b) => b.shelf === "soon").map((b) => b.slug);
     expect(soon).toEqual(["blind-spots", "why-believe"]);
     for (const book of KDP_BOOKS) {
@@ -69,7 +72,7 @@ describe("staged checkout", () => {
   it("stays off, and a live session would use a Price ID rather than an amount", () => {
     expect(storefrontCheckoutEnabled(undefined)).toBe(false);
     expect(storefrontCheckoutEnabled("true")).toBe(true);
-    expect(Object.keys(STOREFRONT_STRIPE_PRICE_IDS)).toHaveLength(228);
+    expect(Object.keys(STOREFRONT_STRIPE_PRICE_IDS)).toHaveLength(237);
     expect(storefrontCheckoutDecision("addiction-and-recovery", "individual", false)).toEqual({ ok: false, reason: "staged" });
     expect(storefrontCheckoutDecision("addiction-and-recovery", "church", true).ok).toBe(true);
     expect(storefrontCheckoutDecision("addiction-and-recovery", "individual", true)).toEqual({

@@ -3,7 +3,7 @@
  *
  * The switch is the environment variable STAGED_CHECKOUT_ENABLED. It stays
  * off unless that value is exactly "true". Price IDs live in
- * shared/storefront-price-ids.json (228 live Option A prices). The browser
+ * shared/storefront-price-ids.json (237 live Option A prices). The browser
  * never chooses a price: the server looks up `${slug}:${tier}`.
  */
 import PRICE_IDS from "./storefront-price-ids.json" with { type: "json" };
