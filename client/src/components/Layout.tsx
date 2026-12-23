@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
+import { optional } from "@/lib/optional";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import MinimalNav from "./MinimalNav";
 import Footer from "./Footer";
 import PersistentHelpTab from "@/components/PersistentHelpTab";
@@ -8,7 +9,7 @@ import AreaMark from "./AreaMark";
 
 // The palette (and the cmdk dependency it drags in) loads on the first ⌘K /
 // Ctrl+K, not on every page. Until then this listener is the only cost.
-const CommandPalette = lazy(() => import("./CommandPalette"));
+const CommandPalette = optional(() => import("./CommandPalette"));
 
 export default function Layout({
   children,
