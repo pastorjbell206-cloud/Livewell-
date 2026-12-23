@@ -24,7 +24,7 @@ for i, t in enumerate([
     "LiveWell revenue model and weekly scorecard",
     "None of this is a forecast. It is arithmetic on assumptions you can change. Blue numbers are inputs; black numbers are formulas.",
     "\"Reported\" means James gave the figure and nobody has checked it against the platform. \"Assumption\" means it was chosen to make the arithmetic work and has no evidence behind it yet. \"Published rate\" comes from the platform's own page. Replace the first two with real numbers as they come in.",
-    "Yellow means the real figure exists and was not available when this was made. Fill those in first, starting with the Substack price.",
+    "Yellow means the real figure exists and was not available when this was made. Fill those in first, starting with the paid subscriber count.",
     "The goal of $5,000 a month is NEW media income (Facebook, YouTube, TikTok and paid Substack) over what comes in today. Books, guides, sponsors and speaking are shown separately and do not count toward it.",
     "Revenue is not profit. Every stream is shown after its own fees and printing, then operating costs come off the total.",
     "No double counting: a paid subscriber is counted once, on Substack. An Amazon sale is counted once, as the royalty. A sale on the site is counted once, from Stripe. A signup that was started on the site is never counted as a subscriber.",
@@ -53,10 +53,10 @@ def row(key, name, vals, fmt, kind, note, flag=False):
     ref[key] = r; r += 1
 section("Today")
 row("fb0", "Facebook income a month", [1000]*3, USD, "Reported", "James. Check: Meta payout statements for the last three months.", True)
-row("free0", "Free subscribers", [3000]*3, NUM, "Reported", "James. Check: Substack dashboard.", True)
-row("paid0", "Paid subscribers", [100]*3, NUM, "Reported", "James. Check: Substack dashboard. Leave out complimentary subscriptions.", True)
+row("free0", "Free subscribers", [3000]*3, NUM, "Reported", "James. Substack's public page shows 2.6K+ (23 December 2026). Check the dashboard.", True)
+row("paid0", "Paid subscribers", [100]*3, NUM, "Reported", "James. Substack's public page data puts paid in the tens, which would be under 100. Check the dashboard, and leave out complimentary subscriptions.", True)
 section("Substack")
-row("price", "Price a month", [7]*3, '"$"0.00', "Placeholder", "NOT the verified price: Substack could not be reached from here. Enter yours.", True)
+row("price", "Price a month", [5]*3, '"$"0.00', "Public page", "Substack about page, 23 December 2026: $5 a month or $40 a year on the web; $7 or $55 through the iPhone app. A yearly reader pays about $3.33 a month, so this is the high side.")
 row("newfree", "New confirmed free subscribers a month", [120, 500, 1800], NUM, "Assumption", "The number the whole plan turns on. Replace after four weeks of real counts.")
 row("conv", "Of those, share who go paid", [0.02, 0.03, 0.04], PCT, "Assumption", "Today's ratio is 100 of 3,000, about 3.3%, if both figures hold.")
 row("churn", "Paid subscribers lost each month", [0.05, 0.04, 0.03], PCT, "Assumption", "Substack's dashboard shows the real figure.")

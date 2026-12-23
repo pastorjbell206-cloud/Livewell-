@@ -21,7 +21,7 @@
 
 **The library is far ahead of the audience it reaches.** There are 3,379 pages, 121 narrated films and 222 one-minute answers. The reported Facebook reach is 18 to 25 million a month, and the reported list is 3,000. The largest opportunity is moving people from the first to the second. More content is not what is missing.
 
-**The $5,000 goal is a stretch, not a next step.** On the assumptions in the workbook, the middle scenario adds about $2,000 a month in new media income by month 12. The goal falls between the middle and the best. In the careful scenario media income slips below today's, because paid readers leave faster than new ones come. New confirmed subscribers and paid readers kept matter more than any single platform. These are assumptions, and the first month is for replacing them.
+**The $5,000 goal is a stretch, not a next step.** On the assumptions in the workbook, the middle scenario adds about $1,800 a month in new media income by month 12. The goal falls between the middle and the best. In the careful scenario media income slips below today's, because paid readers leave faster than new ones come. New confirmed subscribers and paid readers kept matter more than any single platform. These are assumptions, and the first month is for replacing them.
 
 **No book can be bought.** All four are "coming soon". A Higher Allegiance is closest.
 
@@ -49,7 +49,7 @@
 | 16 | Descriptions too short or long | 200 | 200 | Open, same reason |
 | 17 | Whether Google has moved to the new domain | Not known | Not known | Blocked: Search Console |
 | 18 | Visitors, subscribers, payouts | Not known | Not known | Blocked: James's accounts |
-| 19 | "Is Christmas Actually Pagan?" not on the site | Missing | Missing | Blocked: Substack can't be reached from here |
+| 19 | "Is Christmas Actually Pagan?" not on the site | Missing | Added | Fixed |
 | 20 | Refunds missing from our own records | Yes | Yes | Awaiting approval: database change |
 | 21 | Welcome emails | None | Five drafts | Awaiting approval |
 | 22 | Films, posts, calendar | None | Two weeks drafted | Awaiting approval |
