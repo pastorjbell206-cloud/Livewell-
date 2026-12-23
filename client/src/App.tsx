@@ -142,7 +142,6 @@ const ExploreQuestions = lazy(() => import("./pages/explore/ExploreQuestions"));
 const ExploreLiving = lazy(() => import("./pages/explore/ExploreLiving"));
 const ExploreChurch = lazy(() => import("./pages/explore/ExploreChurch"));
 const PreviewDiscipline = lazy(() => import("./pages/preview/PreviewDiscipline"));
-const PreviewLooks = lazy(() => import("./pages/preview/looks/Looks"));
 const TheologySearch = lazy(() => import("./pages/TheologySearch"));
 const PropheticConsistency = lazy(() => import("./pages/prophetic/PropheticConsistency"));
 // Church history James kept: the injustice timeline and the witnesses.
@@ -466,7 +465,6 @@ function Router() {
         <Route path="/theology/traditions" component={TheologyTraditions} />
         <Route path="/theology/reading-the-bible" component={TheologyReadingTheBible} />
         <Route path="/preview/home" component={PreviewHome} />
-        <Route path="/preview/looks" component={PreviewLooks} />
         <Route path="/preview/explore/:discipline" component={PreviewDiscipline} />
         <Route path="/theology/search" component={TheologySearch} />
         <Route path="/theology/paths" component={ToStudyRedirect} />

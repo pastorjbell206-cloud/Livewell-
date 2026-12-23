@@ -1882,6 +1882,7 @@ function homeHeroHtml() {
 ${line ? `
               <p class="home-hero__line">${esc(line)}</p>` : ""}
               <h1 class="home-hero__title">${title}</h1>
+              <a class="btn home-hero__go" href="/start">Find where to begin</a>
               <form role="search" class="home-find" action="/search" method="get" aria-label="${label}">
                 <div class="home-find__row">
                   <input class="home-find__input" type="search" name="q" autocomplete="off" placeholder="John 3:16, or your question" aria-label="${label}">
@@ -1939,10 +1940,8 @@ function homeStepsHtml(esc) {
   const items = steps.map((s, i) => {
     const m = catalog.match(new RegExp(`id: "${s.room.replace(/\./g, "\\.")}", name: "([^"]+)", line: "([^"]*)", href: "([^"]+)"`));
     if (!m) throw new Error(`home-steps.json: no room "${s.room}" in siteCatalog.ts`);
-    // The film still, as HomeSteps.stepPicture: only when the film's small picture exists.
-    const thumbs = readJsonSafe("client/src/data/film-thumbs.json") || { films: [] };
-    const pic = s.film && thumbs.films.includes(s.film) ? `${thumbs.host}/films/${s.film}-thumb.jpg` : "";
-    const art = pic ? `<span class="hero-step__art" aria-hidden="true"><img src="${esc(pic)}" alt="" width="480" height="270" loading="lazy" decoding="async"></span>` : "";
+    // The drawing's ground, empty at its full size: HomeSteps draws the plate into it when the app starts.
+    const art = `<span class="hero-step__art lw-ground lw-ground--${["blue", "olive", "clay"][i] || "blue"}" aria-hidden="true"></span>`;
     const key = ["know", "why", "live"][i] || "know";
     const line = m[2] ? `<span class="hero-step__l">${esc(m[2])}</span>` : "";
     return `<li data-step="${key}"><a href="${esc(m[3])}" class="hero-step">${art}<span class="hero-step__n" aria-hidden="true">${i + 1}</span><span class="hero-step__body"><span class="hero-step__t">${esc(s.step)}</span><span class="hero-step__r">${esc(m[1])}</span>${line}</span></a></li>`;

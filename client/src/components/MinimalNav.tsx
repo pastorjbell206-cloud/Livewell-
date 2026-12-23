@@ -1,15 +1,11 @@
 /**
- * The header (James, 2026-11-27, "Explore-led menu"): Explore, whose panel is
- * the eight disciplines as pictures (pages/explore, /explore/<discipline>),
- * then five doors from the site catalogue (lib/siteCatalog.ts): Bible,
- * Family, Tools, Essays and About, with Find Help, search and Subscribe
- * beside them. History and Questions keep their pages and rooms; in the bar
- * they are inside Explore, as Church history and Difficult questions, and
- * Explore is marked current on their pages. Each door but Essays opens a
- * compact panel of six rooms or fewer (an icon, the plain name, one line) and
- * a foot with "Everything in <door>" and "New here? Start here". On a phone
- * the menu button opens a full-screen sheet: the eight disciplines as picture
- * cards, then the same doors.
+ * The header: six doors (nav/menu.ts), then Find Help, search and Subscribe.
+ * Every door opens the same wide panel in the same place (James chose it on
+ * 2026-12-23, "look number 2"): one large picture with one action on the
+ * left (MENU_FEATURE), the door's other rooms on the right, each with its own
+ * drawing (nav/navPictures.ts, picturedRooms), and a foot with "Everything
+ * in <door>" and "New here? Start here". On a phone the menu button opens a
+ * full-screen sheet: the six doors as picture rows, each opening in place.
  *
  * Keyboard: Tab moves through the bar; Enter or Space opens a door; Left and
  * Right move between doors; Down opens a door's panel at its first room; Up
@@ -37,9 +33,8 @@ import {
 import { ICONS, ICON_STROKE } from "@/lib/siteIcons";
 import { SEARCH_SHORTCUTS } from "@/lib/siteNav";
 import Plate from "./art/Plate";
-import { ROOM_PICTURE } from "./nav/navPictures";
-import { MENU_DOORS, menuDoorForPath } from "./nav/menu";
-import { DISCIPLINES } from "@/pages/preview/disciplines";
+import { TONES, picturedRooms } from "./nav/navPictures";
+import { MENU_DOORS, MENU_FEATURE, menuDoorForPath, type MenuId } from "./nav/menu";
 import { followHash } from "@/lib/followHash";
 import type { PassageMatch } from "@/lib/siteSearch";
 import "./site-nav.css";
@@ -55,9 +50,7 @@ const loadFind = () => import("@/lib/siteSearch");
 const BAR_DOORS: Door[] = MENU_DOORS;
 const EXPLORE: Door = MENU_DOORS[0];
 type NavId = string;
-const PLATE_OF = new Map(DISCIPLINES.map((d) => [`/explore/${d.id}`, d.plate]));
-/** The picture beside a room in a panel: the discipline's plate, the room's own, or its door's. */
-const pictureFor = (door: Door, room: CatalogEntry) => PLATE_OF.get(room.href) ?? ROOM_PICTURE[room.id] ?? door.plate;
+const featureOf = (door: Door) => MENU_FEATURE[door.id as unknown as MenuId];
 const hasPanel = (door: Door) => door.rooms.length > 0;
 
 /** A catalogue entry as a link: outbound in a new tab, in-app through wouter. */
@@ -93,8 +86,9 @@ function EntryLink({
   );
 }
 
-/** The panel lines up under its door; the last doors open leftward so they stay on screen. */
-const panelSide = (i: number) => (i >= 3 ? "sn-panel--end" : "sn-panel--start");
+/** A mouse crossing another door on its way into the open panel does not switch to it at once. */
+const HOVER_SWITCH_MS = 110;
+const HOVER_LEAVE_MS = 200;
 
 /** Door controls in the bar, in order (the buttons and the Essays link). */
 const doorControls = (root: HTMLElement | null) =>
@@ -123,6 +117,9 @@ export default function MinimalNav() {
   // The door a mouse opened by hovering. The click that usually follows keeps
   // that panel open instead of folding it.
   const hoverOpened = useRef<NavId | null>(null);
+  const hoverTimer = useRef<number | undefined>(undefined);
+  const stopHover = () => window.clearTimeout(hoverTimer.current);
+  useEffect(() => stopHover, []);
 
   const currentDoor: NavId | null = menuDoorForPath(location);
 
@@ -511,7 +508,7 @@ export default function MinimalNav() {
           </div>
 
           <div ref={doorsRef} className="desktop-nav sn-doors">
-            {BAR_DOORS.map((door, i) => {
+            {BAR_DOORS.map((door) => {
               if (!hasPanel(door)) {
                 return (
                   <Link
@@ -532,12 +529,19 @@ export default function MinimalNav() {
                   key={door.id}
                   className="sn-door"
                   onMouseEnter={() => {
-                    if (!open) hoverOpened.current = door.id;
-                    setOpenDoor(door.id);
+                    stopHover();
+                    if (open) return;
+                    const show = () => {
+                      hoverOpened.current = door.id;
+                      setOpenDoor(door.id);
+                    };
+                    if (openDoor) hoverTimer.current = window.setTimeout(show, HOVER_SWITCH_MS);
+                    else show();
                   }}
                   onMouseLeave={() => {
+                    stopHover();
                     hoverOpened.current = null;
-                    if (open) setOpenDoor(null);
+                    if (openDoor) hoverTimer.current = window.setTimeout(() => setOpenDoor(null), HOVER_LEAVE_MS);
                   }}
                   onBlur={(e) => {
                     if (open && !e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenDoor(null);
@@ -553,6 +557,7 @@ export default function MinimalNav() {
                     aria-current={currentDoor === door.id ? "true" : undefined}
                     onKeyDown={onDoorKey(door)}
                     onClick={() => {
+                      stopHover();
                       if (hoverOpened.current === door.id) {
                         hoverOpened.current = null;
                         setOpenDoor(door.id);
@@ -567,17 +572,28 @@ export default function MinimalNav() {
                   {open && (
                     <div
                       id={`sn-panel-${door.id}`}
-                      className={`sn-panel sn-panel--pictures ${door === EXPLORE ? "sn-panel--explore" : panelSide(i)}`}
+                      className="sn-panel sn-panel--pictures"
                       role="region"
                       aria-label={door.name}
                       onKeyDown={onPanelKey(door)}
                     >
+                      <Link href={featureOf(door).href} className="sn-feature" onClick={closeAll}>
+                        <span className="sn-feature__art lw-ground lw-ground--gold" aria-hidden="true">
+                          <Plate name={featureOf(door).plate} decorative />
+                        </span>
+                        <span className="sn-feature__words">
+                          <span className="sn-feature__title">{featureOf(door).title}</span>
+                          <span className="sn-feature__line">{featureOf(door).line}</span>
+                          <span className="sn-feature__go">{featureOf(door).action}</span>
+                        </span>
+                      </Link>
+                      <div className="sn-panel__rooms">
                       <ul className="sn-ways">
-                        {door.rooms.map((room) => (
+                        {picturedRooms(door).map(({ room, plate, tone }) => (
                             <li key={room.id}>
                               <EntryLink entry={room} className="sn-way" onNavigate={closeAll}>
-                                <span className="sn-way__art" aria-hidden="true">
-                                  <Plate name={pictureFor(door, room)} decorative />
+                                <span className={`sn-way__art lw-ground lw-ground--${tone}`} aria-hidden="true">
+                                  <Plate name={plate} decorative />
                                 </span>
                                 <span>
                                   <span className="sn-room__name">{room.name}</span>
@@ -594,6 +610,7 @@ export default function MinimalNav() {
                         <Link href={START_LINK.href} onClick={closeAll}>
                           {START_LINK.name}
                         </Link>
+                      </div>
                       </div>
                     </div>
                   )}
@@ -650,40 +667,19 @@ export default function MinimalNav() {
         {mobileOpen && (
           <div id="mobile-nav-panel" ref={sheetRef} className="sn-sheet" role="dialog" aria-label="Menu" aria-modal="false">
             <div className="sn-sheet-in">
-              <Link href={START_LINK.href} className="sn-start" onClick={closeAll}>
-                {(() => {
-                  const Icon = ICONS[START_LINK.icon];
-                  return <Icon size={24} strokeWidth={ICON_STROKE} aria-hidden style={{ color: "var(--mustard-text)", flex: "none" }} />;
-                })()}
-                <span>
-                  <span className="sn-start__name">{START_LINK.name}</span>
-                  <span className="sn-start__line">{START_LINK.line}</span>
-                </span>
-              </Link>
-
-              <p className="sn-sheet-label">Explore</p>
-              <ul className="sn-sheet-ways">
-                {EXPLORE.rooms.map((room) => (
-                  <li key={room.id}>
-                    <Link href={room.href} className={`sn-sheet-way${location === room.href ? " is-current" : ""}`} onClick={closeAll}>
-                      <span className="sn-sheet-way__art" aria-hidden="true">
-                        <Plate name={PLATE_OF.get(room.href) ?? "compass"} decorative />
-                      </span>
-                      <span className="sn-sheet-way__name">{room.name}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-
               <ul className="sn-sheet-doors">
-                {BAR_DOORS.filter((d) => d !== EXPLORE).map((door) => {
-                  const DoorIcon = ICONS[door.icon];
+                {BAR_DOORS.map((door, i) => {
+                  const art = (
+                    <span className={`sn-sheet-door__art lw-ground lw-ground--${TONES[i % TONES.length]}`} aria-hidden="true">
+                      <Plate name={door.id === ("churches" as string) ? "basilica" : featureOf(door).plate} decorative />
+                    </span>
+                  );
                   const current = currentDoor === door.id ? " is-current" : "";
                   if (!hasPanel(door)) {
                     return (
                       <li key={door.id}>
                         <Link href={door.page.href} className={`sn-sheet-door${current}`} onClick={closeAll}>
-                          <DoorIcon className="sn-door-icon" size={24} strokeWidth={ICON_STROKE} aria-hidden />
+                          {art}
                           {door.name}
                         </Link>
                       </li>
@@ -700,17 +696,22 @@ export default function MinimalNav() {
                         aria-controls={`sn-sheet-${door.id}`}
                         onClick={() => setSheetDoor(open ? null : door.id)}
                       >
-                        <DoorIcon className="sn-door-icon" size={24} strokeWidth={ICON_STROKE} aria-hidden />
+                        {art}
                         {door.name}
                         <ChevronDown className="sn-chev" size={20} strokeWidth={ICON_STROKE} aria-hidden />
                       </button>
                       {open && (
                         <ul id={`sn-sheet-${door.id}`} className="sn-sheet-rooms">
-                          {door.rooms.map((room) => (
+                          <li>
+                            <Link href={featureOf(door).href} className="sn-sheet-room sn-sheet-room--first" onClick={closeAll}>
+                              {featureOf(door).action}
+                            </Link>
+                          </li>
+                          {picturedRooms(door).map(({ room, plate, tone }) => (
                               <li key={room.id}>
                                 <EntryLink entry={room} className="sn-sheet-room" onNavigate={closeAll}>
-                                  <span className="sn-sheet-room__art" aria-hidden="true">
-                                    <Plate name={pictureFor(door, room)} decorative />
+                                  <span className={`sn-sheet-room__art lw-ground lw-ground--${tone}`} aria-hidden="true">
+                                    <Plate name={plate} decorative />
                                   </span>
                                   {room.name}
                                 </EntryLink>
@@ -718,7 +719,7 @@ export default function MinimalNav() {
                             ))}
                           <li>
                             <Link href={door.page.href} className="sn-sheet-room sn-sheet-room--all" onClick={closeAll}>
-                              {`Everything in ${door.name}`}
+                              {door === EXPLORE ? EVERYTHING_ENTRY.name : `Everything in ${door.name}`}
                             </Link>
                           </li>
                         </ul>
@@ -727,6 +728,10 @@ export default function MinimalNav() {
                   );
                 })}
               </ul>
+
+              <Link href={START_LINK.href} className="sn-start" onClick={closeAll}>
+                {START_LINK.name}
+              </Link>
 
               <ul className="sn-sheet-more">
                 {[HELP_ENTRY, LIBRARY_ENTRY, EVERYTHING_ENTRY, APP_ENTRY].map((entry) => {

@@ -14,7 +14,7 @@
  * nothing moves when the drawing arrives.
  */
 import { useEffect, useState } from "react";
-import PageHead, { type PageHeadProps } from "./PageHead";
+import PageHead, { PLATE_TONE, type PageHeadProps } from "./PageHead";
 import Plate, { type PlateName } from "./Plate";
 import { PlaceLabel } from "./Place";
 import { trailFor, type PagePlace } from "@/lib/pagePlace";
@@ -45,6 +45,7 @@ export default function InnerHead({ path, place, className, plate, art, ...rest 
       size="inner"
       className={`lw-inner${className ? ` ${className}` : ""}`}
       door={where ? <PlaceLabel place={where} /> : undefined}
+      tone={!art && plate ? PLATE_TONE[plate] : undefined}
       art={art ?? (plate ? <LaterPlate name={plate} /> : undefined)}
     />
   );

@@ -9,6 +9,7 @@
  * (ACADEMY_PROGRAMS below). The catalogue's seven doors stay as they are: the footer, the door pages and
  * /explore still read them.
  */
+import type { PlateName } from "@/components/art/Plate";
 import { DOORS, EVERYTHING_ENTRY, entryById, type CatalogEntry, type Door, type DoorId } from "@/lib/siteCatalog";
 import { GIVING, supportRooms } from "@/lib/giving";
 import { DISCIPLINES } from "@/pages/preview/disciplines";
@@ -130,6 +131,26 @@ export const MENU_DOORS: Door[] = [
     "quill",
   ),
 ];
+
+/**
+ * What each door's panel puts first: one large picture and one action (James
+ * chose this look on 2026-12-23). The line under a title is the page's own.
+ */
+export interface MenuFeature {
+  title: string;
+  line: string;
+  action: string;
+  href: string;
+  plate: PlateName;
+}
+export const MENU_FEATURE: Record<MenuId, MenuFeature> = {
+  explore: { title: "Start where you are", line: "Pick the one that sounds like you.", action: "Find where to begin", href: "/start", plate: "tree" },
+  academy: { title: "Five levels, one road", line: ACADEMY_ENTRY.line ?? "", action: "Open the Academy", href: "/academy", plate: "lectern" },
+  bibletools: { title: "The Study Bible", line: E("bible.read").line ?? "", action: "Open the Study Bible", href: E("bible.read").href, plate: "book" },
+  families: { title: "Tonight at the table", line: E("family.tonight").line ?? "", action: "Open tonight's devotion", href: E("family.tonight").href, plate: "table" },
+  churches: { title: "Lead a group", line: E("tools.groups").line ?? "", action: "See the study guides", href: E("tools.groups").href, plate: "table" },
+  publishing: { title: "Books by James Bell", line: E("about.books").line ?? "", action: "See the books", href: E("about.books").href, plate: "books" },
+};
 
 /** Which door holds a page: the one marked current in the bar. */
 export function menuDoorForPath(path: string): MenuId | null {

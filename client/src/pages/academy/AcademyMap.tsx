@@ -30,7 +30,7 @@ export default function AcademyMap({ data, progress }: { data: AcademyData; prog
               {road.done > 0 ? "Your road so far" : "Your road starts here"}
             </h2>
             <p className="ac-map__count">
-              {road.done > 0 ? `${road.done} of ${road.total} sessions done, ${pct}%` : `${road.total} sessions, about ten minutes each`}
+              {road.done > 0 ? `${road.done} of ${road.total} sessions done, ${pct}%` : `${road.total} sessions on the road, about ten minutes each`}
             </p>
             {resume && (
               <Link href={resume.href} className="btn ac-map__go">

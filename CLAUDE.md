@@ -316,6 +316,14 @@ high the numbers.
 
 ## Color Palette
 
+> **Illustrated** (James chose it on 2026-12-23: "i want look number 2 so
+> change it and go live with it"). The black, cream and gold below stay the
+> brand. On top of them, his own drawings are shown large, each on a ground
+> mixed from the drawing's own clay, sage, slate or gold
+> (`client/src/styles/illustrated.css`, `.lw-ground--*`), and page tops are
+> pale panels on those grounds instead of black stages. Where a line below
+> disagrees with this, this wins.
+>
 > **Black and gold** (James chose it on 2026-12-09, "Yes, build it out", after
 > previews of four looks; see the Decision Log and
 > `docs/redesign/consulting-brief.md`). He keeps the cleanness of LiveWell,
@@ -338,10 +346,11 @@ high the numbers.
 | **Charcoal (calm)** | `#2A2A2A` | Page tops on Find Help and every care page | Anything that should glow |
 
 **Rules:**
-- No other hue. Parts of the site are told apart by their pictures and their
-  names, never by colour.
-- Gold is light: one bright thing on a dark stage, not a paragraph and not a
-  background on cream.
+- The four grounds (clay, sage, slate, gold) belong to the drawings and to the
+  panel or section that holds one. They never colour a button, a link, a label
+  or body text, and they never tell parts of the site apart.
+- Gold is light: the one main action on a screen. The pale gold ground is a
+  drawing's ground like the other three.
 - Long reading (Scripture, essays, answers, devotions, history) is ink on
   cream, always.
 - Care pages take the calm charcoal, no gold line, nothing that glows, no game
@@ -641,7 +650,7 @@ Real failure modes here, each framed as a guardrail.
 - **The parity trap.** A procedure added to `server/routers.ts` works in dev and 404s in prod. Mirror it in `api/index.ts`; run `api-parity.test.ts`. If it needs per-user `ctx.user.id`, record it in `KNOWN_PROD_GAPS` rather than ship a half.
 - **Hardcoded hex.** Breaks dark mode, the admin light scope, and every future brand change. Reference the `:root` token; add the token first for a new value. `scripts/validate-design.mjs` fails CI when a file in `client/src` holds more hex than its entry in `scripts/design-baseline.json`; after paying debt down, lock the gain in with `--update`.
 - **Gold creep.** Gold is the light on the stage and a mark on cream; never a background on cream, never body text.
-- **Hue creep.** No blues, reds or greens to tell parts of the site apart (James, 2026-12-07: "it's too much").
+- **Hue creep.** The grounds stay behind drawings. No blues, reds or greens on controls or labels, or to tell parts of the site apart (James, 2026-12-07: "it's too much").
 - **White page backgrounds.** Cream is the room; white is for cards and inputs that must feel lifted.
 - **Bullet sludge.** Prose is the default; lists are for things that are genuinely a list.
 - **Verified-by-vibes.** "Tests pass" without running them. Run the gate, watch it, report the real result.
@@ -703,6 +712,20 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   `www.livewellbyjamesbell.co` 301 to `https://readlivewell.com/:path*`
   (`vercel.json` host redirects). All code emits apex canonicals (`SITE_URL`,
   sitemap, robots, `llms.txt`).
+- **Illustrated, look number 2 (James, 2026-12-23)**: he asked for the site
+  "more colorful, more pop, more professional, more clean. The drop downs, all
+  of it", kept the brand, and picked the second of three looks. What it
+  changed: `styles/illustrated.css` (loaded last) sets the grounds, the softer
+  corners and the page tops; every menu opens one wide panel in one place with
+  one large picture and action (`MENU_FEATURE` in `nav/menu.ts`) and no drawing
+  used twice in a menu (`picturedRooms` in `nav/navPictures.ts`, tested); the
+  phone sheet is six doors as picture rows; `PageHead` takes its ground from
+  its plate (`data-tone`); Home's first screen is the road drawing with the
+  words on a card and the welcome film playing in its place; `/studyguides`
+  shows twelve titles at a time and opens each in a dialog with the price on
+  the button. Find Help keeps a calm grey ground. The welcome film's card, the
+  steps and the grounds are mirrored in the static hero
+  (`scripts/prerender-heads.mjs`).
 - **Black and gold (James, 2026-12-09: "Yes, build it out")**: on 2026-12-07
   James said the site looked "jumbled and wordy" and "bland with just the
   black words and the cream", and asked for an elite, interactive site for
