@@ -6,9 +6,10 @@
  * hardest for each view), a tentative weighing labeled as the author's
  * judgment, charitable disagreement, related debates, and further reading.
  */
-import { useEffect, useState } from "react";
 import { Link, useRoute } from "wouter";
 import Layout from "@/components/Layout";
+import { LoadFailed } from "@/components/LoadFailed";
+import { useJson } from "@/lib/useJson";
 import Place from "@/components/art/Place";
 import MoreOnThis from "@/components/MoreOnThis";
 import { SEOMeta } from "@/components/SEOMeta";
@@ -35,21 +36,17 @@ const wrap = { maxWidth: "var(--w-default)", margin: "0 auto" } as const;
 export default function TheologyDoctrine() {
   const [, params] = useRoute("/theology/doctrine/:slug");
   const slug = params?.slug;
-  // The fetch result is tagged with the slug it answered; doc/missing are
-  // derived per render, so navigating to a new slug resets the view without a
-  // synchronous setState in the effect.
-  const [result, setResult] = useState<{ slug: string; doc: Doctrine | null } | null>(null);
+  const { data: doc, missing, failed, retry } = useJson<Doctrine>(slug ? `/theology/${slug}.json` : null);
 
-  useEffect(() => {
-    if (!slug) return;
-    fetch(`/theology/${slug}.json`)
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => setResult({ slug, doc: d }))
-      .catch(() => setResult({ slug, doc: null }));
-  }, [slug]);
-
-  const doc = result && result.slug === slug ? result.doc : null;
-  const missing = !!result && result.slug === slug && result.doc === null;
+  if (failed) {
+    return (
+      <Layout>
+        <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--gutter)" }}>
+          <LoadFailed what="This study" onRetry={retry} backHref="/topics" backLabel="Back to Questions" />
+        </section>
+      </Layout>
+    );
+  }
 
   if (missing) {
     return (

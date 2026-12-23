@@ -6,9 +6,10 @@
  * your mind well, and the reminder that this is for the soul, not the
  * scorecard. Content: /theology/methodology.json.
  */
-import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import Layout from "@/components/Layout";
+import { LoadFailed } from "@/components/LoadFailed";
+import { useJson } from "@/lib/useJson";
 import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import { TriageBadge } from "@/components/TriageBadge";
@@ -40,14 +41,7 @@ function Block({ kicker, title, children, alt }: { kicker: string; title: string
 }
 
 export default function TheologyMethodology() {
-  const [m, setM] = useState<Methodology | null>(null);
-  useEffect(() => {
-    fetch("/theology/methodology.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setM(d))
-      .catch(() => {});
-  }, []);
-
+  const { data: m, failed, missing, retry } = useJson<Methodology>("/theology/methodology.json");
   return (
     <Layout>
       <SEOMeta
@@ -60,7 +54,7 @@ export default function TheologyMethodology() {
 
       {!m && (
         <section style={{ background: "var(--bone)", padding: "var(--s-7) var(--s-4)" }}>
-          <p style={{ ...wrap, fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center" }} role="status">Loading…</p>
+          {failed || missing ? <LoadFailed what="This page" onRetry={retry} backHref="/topics" backLabel="Back to Questions" /> : <p style={{ ...wrap, fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center" }} role="status">Loading…</p>}
         </section>
       )}
 

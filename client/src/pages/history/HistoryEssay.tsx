@@ -14,6 +14,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useRoute } from "wouter";
 import Layout from "@/components/Layout";
+import { LoadFailed } from "@/components/LoadFailed";
+import { useJson } from "@/lib/useJson";
 import MoreOnThis from "@/components/MoreOnThis";
 import { toParagraphs } from "@/lib/prose";
 import { SEOMeta } from "@/components/SEOMeta";
@@ -44,21 +46,7 @@ interface Essay {
 export default function HistoryEssay() {
   const [, params] = useRoute("/theology/history/:slug");
   const slug = params?.slug;
-  // The fetch result is tagged with the slug it answered; data/missing are
-  // derived per render, so navigating to a new slug resets the view without a
-  // synchronous setState in the effect.
-  const [result, setResult] = useState<{ slug: string; data: Essay | null } | null>(null);
-
-  useEffect(() => {
-    if (!slug) return;
-    fetch(`/history/essays/${slug}.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => setResult({ slug, data: d || null }))
-      .catch(() => setResult({ slug, data: null }));
-  }, [slug]);
-
-  const data = result && result.slug === slug ? result.data : null;
-  const missing = !!result && result.slug === slug && result.data === null;
+  const { data, missing, failed, retry } = useJson<Essay>(slug ? `/history/essays/${slug}.json` : null);
 
   // The course order, and the names an essay may link. Both are small files
   // the hub also loads; the essay reads without them and gains its place and
@@ -98,6 +86,16 @@ export default function HistoryEssay() {
   const linked = (text: string, seen: Set<string>) =>
     !names ? text : splitNames(text, names, seen).map((piece, i) =>
       typeof piece === "string" ? piece : <Link key={i} href={piece.href} className="hx-link">{piece.text}</Link>);
+
+  if (failed) {
+    return (
+      <Layout>
+        <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--gutter)" }}>
+          <LoadFailed what="This essay" onRetry={retry} backHref="/theology/history" backLabel="Back to Church history" />
+        </section>
+      </Layout>
+    );
+  }
 
   return (
     <Layout>

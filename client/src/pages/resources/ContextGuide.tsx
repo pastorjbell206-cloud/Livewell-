@@ -7,6 +7,8 @@
 import { useEffect, useState } from "react";
 import { Link, useRoute } from "wouter";
 import Layout from "@/components/Layout";
+import { LoadFailed } from "@/components/LoadFailed";
+import { useJson } from "@/lib/useJson";
 import Place from "@/components/art/Place";
 import MoreOnThis from "@/components/MoreOnThis";
 import { Prose } from "@/lib/prose";
@@ -28,22 +30,10 @@ interface IndexEntry { slug: string; title: string; blurb: string; group: string
 export default function ContextGuide() {
   const [, params] = useRoute("/resources/context/:slug");
   const slug = params?.slug;
-  // Results are tagged with the slug they answered; data/missing/related are
-  // derived per render, so a new slug resets the view without a synchronous
-  // setState in the effect.
-  const [result, setResult] = useState<{ slug: string; data: Guide | null } | null>(null);
+  const { data, missing, failed, retry } = useJson<Guide>(slug ? `/context/guides/${slug}.json` : null);
+  // Tagged with the slug it answered, so a new guide never shows the last one's list.
   const [relatedResult, setRelatedResult] = useState<{ slug: string; items: IndexEntry[] } | null>(null);
 
-  useEffect(() => {
-    if (!slug) return;
-    fetch(`/context/guides/${slug}.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => setResult({ slug, data: d || null }))
-      .catch(() => setResult({ slug, data: null }));
-  }, [slug]);
-
-  const data = result && result.slug === slug ? result.data : null;
-  const missing = !!result && result.slug === slug && result.data === null;
   const related = relatedResult && relatedResult.slug === slug ? relatedResult.items : [];
 
   // The portrait of the world this guide belongs to, where one is written (ContextWorld.tsx).
@@ -70,6 +60,16 @@ export default function ContextGuide() {
       })
       .catch(() => {});
   }, [data, slug]);
+
+  if (failed) {
+    return (
+      <Layout>
+        <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--gutter)" }}>
+          <LoadFailed what="This guide" onRetry={retry} backHref="/resources/context" backLabel="Back to Bible background" />
+        </section>
+      </Layout>
+    );
+  }
 
   return (
     <Layout>

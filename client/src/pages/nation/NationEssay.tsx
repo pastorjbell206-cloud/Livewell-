@@ -4,15 +4,17 @@
  * renders it as a serious, readable essay. Used for the Christian-nation
  * question, the Old Testament theocracy, and the danger of empire.
  */
-import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import Layout from "@/components/Layout";
+import NationTurn from "./NationTurn";
+import { LoadFailed } from "@/components/LoadFailed";
+import { useJson } from "@/lib/useJson";
 import Place from "@/components/art/Place";
 import { Prose } from "@/lib/prose";
 import { SEOMeta, getArticleSchema, getBreadcrumbSchema } from "@/components/SEOMeta";
 import { InShortFor } from "@/components/InShortBox";
 import { answerBoxFor } from "@/data/answerBoxes";
-import ArticleProgress from "@/components/ArticleProgress";
+import ReadingProgressBar from "@/components/ReadingProgressBar";
 import { AudienceShare } from "@/components/AudienceShare";
 import { useEssayCompletion } from "@/lib/useEssayCompletion";
 import { ogImageUrl } from "@/lib/site";
@@ -36,13 +38,7 @@ const DEFAULT_READNEXT: NextRead[] = [
 ];
 
 export default function NationEssay({ slug }: { slug: string }) {
-  const [e, setE] = useState<Essay | null>(null);
-  useEffect(() => {
-    fetch(`/nation/${slug}.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setE(d))
-      .catch(() => {});
-  }, [slug]);
+  const { data: e, failed, missing, retry } = useJson<Essay>(`/nation/${slug}.json`);
 
   // Structured data so answer engines can place and cite the essay: a
   // BreadcrumbList (Home › Christ and the Nation › Title) on every essay, plus
@@ -67,22 +63,33 @@ export default function NationEssay({ slug }: { slug: string }) {
     ? (e.readNext ?? DEFAULT_READNEXT).filter((r) => r.href !== `/nation/${slug}`)
     : [];
 
-  // Reading aids, shared with the /writing essays: a read-time estimate for the
-  // progress bar, and the foot-sentinel ref that records a true completion.
+  // Reading aids, shared with the /writing essays: a read-time estimate under
+  // the title, and the foot-sentinel ref that records a true completion.
   const words = e ? e.sections.reduce((n, s) => n + s.body.trim().split(/\s+/).filter(Boolean).length, 0) : 0;
   const readTime = `${Math.max(1, Math.round(words / 200))} min read`;
   const bodyEndRef = useEssayCompletion(slug, `/nation/${slug}`, !!e);
 
+  if (failed || missing) {
+    return (
+      <Layout>
+        <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--gutter)" }}>
+          <LoadFailed what="This essay" onRetry={retry} backHref="/nation" backLabel="Back to Christ and the nation" />
+        </section>
+      </Layout>
+    );
+  }
+
   return (
     <Layout>
       <SEOMeta title={(SEARCH_TITLES as Record<string, string>)[`/nation/${slug}`] ?? e?.title ?? "The Bible and American Politics"} description={answerBoxFor(`/nation/${slug}`)?.description || e?.subtitle || ""} url={url} image={e ? ogImageUrl(e.title, "Christ and the Nation") : undefined} structuredData={structuredData} />
-      {e && <ArticleProgress readTime={readTime} />}
+      {e && <ReadingProgressBar />}
 
       <section style={{ background: "var(--charcoal)", padding: "var(--s-6) var(--s-4) var(--s-5)", color: "var(--charcoal-fg)" }}>
         <div style={wrap}>
           <Place path={`/nation/${slug}`} dark style={{ marginBottom: "16px" }} />
           <h1 style={{ fontFamily: "var(--F)", fontSize: "clamp(34px, 5.5vw, 58px)", fontWeight: 400, lineHeight: 1.04, letterSpacing: "-0.025em", marginBottom: "16px", maxWidth: "22ch" }}>{e?.title ?? "Loading…"}</h1>
           {e?.subtitle && <p style={{ fontFamily: "var(--B)", fontSize: "18px", lineHeight: 1.7, color: "rgba(245,240,230,0.78)", maxWidth: "62ch" }}>{e.subtitle}</p>}
+          {e && <p style={{ fontFamily: "var(--U)", fontSize: "14px", color: "rgba(245,240,230,0.78)", marginTop: "14px" }}>{readTime}</p>}
         </div>
       </section>
 
@@ -116,6 +123,8 @@ export default function NationEssay({ slug }: { slug: string }) {
         </section>
       )}
 
+      {e && <NationTurn path={`/nation/${slug}`} />}
+
       {readNext.length > 0 && (
         <section style={{ background: "var(--bone-warm)", padding: "var(--s-6) var(--s-4)" }}>
           <div style={wrap}>
@@ -144,7 +153,7 @@ export default function NationEssay({ slug }: { slug: string }) {
                 </div>
               ))}
             </div>
-            <Link href="/nation" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard)" }}>Back to Christ and the Nation →</Link>
+            <Link href="/nation" style={{ fontFamily: "var(--U)", fontWeight: 600, color: "var(--mustard)" }}>Back to Christ and the nation</Link>
           </div>
         </section>
       )}

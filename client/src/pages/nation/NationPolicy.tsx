@@ -6,10 +6,13 @@
  * insist these are principles and not a literal code, and that a coerced
  * biblical government would betray the gospel. Data: /nation/policy.json.
  */
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "wouter";
 import { ChevronDown } from "lucide-react";
 import Layout from "@/components/Layout";
+import NationTurn from "./NationTurn";
+import { LoadFailed } from "@/components/LoadFailed";
+import { useJson } from "@/lib/useJson";
 import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 
@@ -19,15 +22,10 @@ interface Data { intro: string; laws: Law[]; closing: string; }
 const wrap = { maxWidth: "var(--w-default)", margin: "0 auto" } as const;
 
 export default function NationPolicy() {
-  const [data, setData] = useState<Data | null>(null);
-  const [open, setOpen] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetch("/nation/policy.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (d) { setData(d); setOpen(d.laws?.[0]?.name ?? null); } })
-      .catch(() => {});
-  }, []);
+  const { data, failed, missing, retry } = useJson<Data>("/nation/policy.json");
+  // The first one stands open until the reader chooses.
+  const [chosen, setOpen] = useState<string | null | undefined>(undefined);
+  const open = chosen === undefined ? data?.laws[0]?.name ?? null : chosen;
 
   return (
     <Layout>
@@ -39,7 +37,7 @@ export default function NationPolicy() {
 
       <section style={{ background: "var(--bone)", padding: "var(--s-5) var(--s-4) var(--s-6)" }}>
         <div style={{ ...wrap, display: "flex", flexDirection: "column", gap: "10px" }}>
-          {!data && <p style={{ fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center", padding: "var(--s-6) 0" }} role="status">Loading…</p>}
+          {failed || missing ? <LoadFailed what="This page" onRetry={retry} backHref="/nation" backLabel="Back to Christ and the nation" /> : !data && <p style={{ fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center", padding: "var(--s-6) 0" }} role="status">Loading…</p>}
           {data?.laws.map((law) => {
             const isOpen = open === law.name;
             return (
@@ -88,6 +86,8 @@ export default function NationPolicy() {
           </div>
         </section>
       )}
+
+      {data && <NationTurn path="/nation/policy" />}
     </Layout>
   );
 }

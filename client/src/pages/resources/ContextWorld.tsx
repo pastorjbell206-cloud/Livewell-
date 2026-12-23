@@ -18,6 +18,8 @@ import {
   Map as MapIcon, Scroll, Sparkles, Sun, Users, type LucideIcon,
 } from "lucide-react";
 import Layout from "@/components/Layout";
+import { LoadFailed } from "@/components/LoadFailed";
+import { useJson } from "@/lib/useJson";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageEndNav from "@/components/PageEndNav";
 import PageHead from "@/components/art/PageHead";
@@ -57,22 +59,11 @@ export function worldWords(w: World): number {
 export default function ContextWorld() {
   const [, params] = useRoute("/resources/context/world/:id");
   const id = params?.id;
-  const [result, setResult] = useState<{ id: string; data: World | null } | null>(null);
+  const { data, missing, failed, retry } = useJson<World>(id ? `/context/worlds/${id}.json` : null, isWorld);
   const [guides, setGuides] = useState<GuideEntry[]>([]);
   const [current, setCurrent] = useState<number>(-1);
 
-  useEffect(() => {
-    if (!id) return;
-    let live = true;
-    fetch(`/context/worlds/${id}.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (live) setResult({ id, data: isWorld(d) ? d : null }); })
-      .catch(() => { if (live) setResult({ id, data: null }); });
-    return () => { live = false; };
-  }, [id]);
 
-  const data = result && result.id === id ? result.data : null;
-  const missing = !!result && result.id === id && result.data === null;
 
   useEffect(() => {
     if (!data) return;
@@ -103,6 +94,16 @@ export default function ContextWorld() {
   const words = useMemo(() => (data ? worldWords(data) : 0), [data]);
   const minutes = Math.round(words / 230);
   const here = data && current >= 0 ? data.parts[current] : null;
+
+  if (failed) {
+    return (
+      <Layout>
+        <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--gutter)" }}>
+          <LoadFailed what="This portrait" onRetry={retry} backHref="/resources/context" backLabel="Back to Bible background" />
+        </section>
+      </Layout>
+    );
+  }
 
   return (
     <Layout>

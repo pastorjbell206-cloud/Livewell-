@@ -4,9 +4,11 @@
  * Nicene, Athanasian, Chalcedonian Definition), and short summaries of the
  * major confessions. Data: /theology/theology-creeds.json.
  */
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import Layout from "@/components/Layout";
+import { LoadFailed } from "@/components/LoadFailed";
+import { useJson } from "@/lib/useJson";
 import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 
@@ -16,16 +18,12 @@ interface Confession { name: string; tradition: string; year: string; summary: s
 const wrap = { maxWidth: "var(--w-default)", margin: "0 auto" } as const;
 
 export default function TheologyCreeds() {
-  const [creeds, setCreeds] = useState<Creed[]>([]);
-  const [confessions, setConfessions] = useState<Confession[]>([]);
-  const [open, setOpen] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetch("/theology/theology-creeds.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (d) { setCreeds(d.creeds ?? []); setConfessions(d.confessions ?? []); if (d.creeds?.[0]) setOpen(d.creeds[0].name); } })
-      .catch(() => {});
-  }, []);
+  const { data, failed, missing, retry } = useJson<{ creeds?: Creed[]; confessions?: Confession[] }>("/theology/theology-creeds.json");
+  const creeds = data?.creeds ?? [];
+  const confessions = data?.confessions ?? [];
+  // The first creed stands open until the reader chooses.
+  const [chosen, setOpen] = useState<string | null | undefined>(undefined);
+  const open = chosen === undefined ? creeds[0]?.name ?? null : chosen;
 
   return (
     <Layout>
@@ -43,7 +41,7 @@ export default function TheologyCreeds() {
       <section style={{ background: "var(--bone)", padding: "var(--s-5) var(--s-4) var(--s-4)" }}>
         <div style={{ ...wrap, display: "flex", flexDirection: "column", gap: "12px" }}>
           <h2 style={{ fontFamily: "var(--F)", fontSize: "clamp(24px, 3.5vw, 32px)", fontWeight: 400, color: "var(--ink)", marginBottom: "8px" }}>The creeds</h2>
-          {creeds.length === 0 && <p style={{ fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center", padding: "var(--s-5) 0" }} role="status">Loading…</p>}
+          {failed || missing ? <LoadFailed what="This page" onRetry={retry} backHref="/topics" backLabel="Back to Questions" /> : creeds.length === 0 && <p style={{ fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center", padding: "var(--s-5) 0" }} role="status">Loading…</p>}
           {creeds.map((c) => {
             const isOpen = open === c.name;
             return (
