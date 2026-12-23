@@ -11,18 +11,26 @@ export interface CheckoutTarget {
   title: string;
   tier: StorefrontTier;
   individual: number;
-  church: number;
+  church: number | null;
 }
 
-export function CheckoutButtons({ onBuy }: { onBuy: (tier: StorefrontTier) => void }) {
+export function CheckoutButtons({
+  onBuy,
+  church = true,
+}: {
+  onBuy: (tier: StorefrontTier) => void;
+  church?: boolean;
+}) {
   return (
     <div className="sf-actions">
       <button type="button" className="btn" onClick={() => onBuy("individual")}>
         Individual PDF
       </button>
-      <button type="button" className="btn btn--quiet" onClick={() => onBuy("church")}>
-        Church license
-      </button>
+      {church ? (
+        <button type="button" className="btn btn--quiet" onClick={() => onBuy("church")}>
+          Church license
+        </button>
+      ) : null}
     </div>
   );
 }

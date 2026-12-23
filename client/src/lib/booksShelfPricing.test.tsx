@@ -1,0 +1,113 @@
+import { describe, expect, it } from "vitest";
+import { fireEvent, screen, within } from "@testing-library/react";
+import { renderWithProviders } from "@/test/harness";
+import Books from "@/pages/Books";
+import StudyGuideCatalog from "@/pages/studyguides/StudyGuideCatalog";
+import { SHELF_ITEMS } from "@/lib/shelfItems";
+import { BOOKS_SHELF_CHECKOUT_SLUG, booksShelfOffer } from "@/lib/booksShelfPricing";
+import { STOREFRONT_BUNDLES, STOREFRONT_ITEMS } from "@/lib/storefrontCatalog";
+import { STOREFRONT_STRIPE_PRICE_IDS, storefrontCheckoutDecision, storefrontPriceId } from "@shared/storefrontCheckout";
+import { storefrontPdfKey } from "@shared/storefrontPdf";
+
+const NINE: [string, string][] = [
+  ["deconstruction-of-faith", "price_1UpewIG7Y8x20otNOT5gplu8"],
+  ["the-reliability-of-scripture", "price_1UpewKG7Y8x20otNwGFr6X5r"],
+  ["bible-and-homosexuality", "price_1UpewMG7Y8x20otNNLURTdt6"],
+  ["bible-and-transgender-identity", "price_1UpewNG7Y8x20otN8NlJhyXl"],
+  ["critical-race-theory-biblical", "price_1UpewPG7Y8x20otNjaNfCyL9"],
+  ["raising-believers-ebook", "price_1UpewRG7Y8x20otNiajTR5JR"],
+  ["church-governance", "price_1UpewTG7Y8x20otNvGjxideg"],
+  ["change-without-casualties", "price_1UpewVG7Y8x20otNlYWM7nZF"],
+  ["changing-the-unchangeable", "price_1UpewXG7Y8x20otNpfIkR2EQ"],
+];
+
+describe("the nine $6.99 ebook prices", () => {
+  it("records each live individual Price ID and leaves church unpriced", () => {
+    for (const [slug, priceId] of NINE) {
+      expect(STOREFRONT_STRIPE_PRICE_IDS[`${slug}:individual`]).toBe(priceId);
+      expect(storefrontPriceId(slug, "individual")).toBe(priceId);
+      expect(storefrontPriceId(slug, "church")).toBeNull();
+      expect(storefrontCheckoutDecision(slug, "individual", true)).toEqual({ ok: true, priceId });
+      expect(storefrontCheckoutDecision(slug, "church", true)).toEqual({ ok: false, reason: "staged" });
+      expect(storefrontPdfKey(slug)).toBe(`storefront-pdfs/${slug}.pdf`);
+    }
+    expect(storefrontPriceId("raising-believers", "individual")).toBe(
+      STOREFRONT_STRIPE_PRICE_IDS["raising-believers:individual"],
+    );
+    expect(storefrontPdfKey("raising-believers-ebook")).toBe("storefront-pdfs/raising-believers-ebook.pdf");
+    expect(storefrontPdfKey("raising-believers")).toBe("storefront-pdfs/raising-believers.pdf");
+  });
+});
+
+describe("/books ebook shelf", () => {
+  it("prices all 16 listed ebooks by folder, including Raising Believers as raising-believers-ebook", () => {
+    expect(SHELF_ITEMS).toHaveLength(16);
+    expect(Object.keys(BOOKS_SHELF_CHECKOUT_SLUG)).toHaveLength(16);
+    for (const item of SHELF_ITEMS) {
+      const offer = booksShelfOffer(item.folder);
+      expect(offer, item.folder).not.toBeNull();
+      expect(storefrontPriceId(offer!.slug, "individual")).toMatch(/^price_/);
+    }
+    expect(booksShelfOffer("raising-believers")?.slug).toBe("raising-believers-ebook");
+    expect(booksShelfOffer("raising-believers")?.individual).toBe(6.99);
+    expect(booksShelfOffer("raising-believers")?.church).toBeNull();
+    expect(booksShelfOffer("deacon-qualifications")?.slug).toBe("deacon-qualifications-and-selection");
+    expect(booksShelfOffer("finding-installing-elders")?.slug).toBe("finding-and-installing-elders");
+  });
+
+  it("shows $6.99 individual checkout on the nine new cards and hides church license there", () => {
+    renderWithProviders(<Books />);
+    const shelf = screen.getByRole("region", { name: "The books" });
+    const text = shelf.textContent ?? "";
+    expect(text).not.toContain("No price is set");
+    expect(text).toContain("Individual PDF $6.99.");
+    expect(shelf.querySelector('img[src="/covers/press/the-end-of-christian-america-400.webp"]')).not.toBeNull();
+
+    const raising = within(shelf).getByRole("heading", { name: "Raising Believers" }).closest("article");
+    expect(raising).not.toBeNull();
+    expect(raising!.textContent).toContain("Individual PDF $6.99.");
+    expect(within(raising as HTMLElement).getByRole("button", { name: "Individual PDF" })).toBeTruthy();
+    expect(within(raising as HTMLElement).queryByRole("button", { name: "Church license" })).toBeNull();
+
+    const elders = within(shelf).getByRole("heading", { name: "What Elders Are For" }).closest("article");
+    expect(elders).not.toBeNull();
+    expect(within(elders as HTMLElement).getByRole("button", { name: "Church license" })).toBeTruthy();
+
+    const nineHeadings = [
+      "The Deconstruction of Faith",
+      "The Reliability of Scripture",
+      "What Does the Bible Really Say About Homosexuality?",
+      "What Does the Bible Say About Transgender Identity?",
+      "Is Critical Race Theory Biblical?",
+      "Raising Believers",
+      "Church Governance That Works",
+      "Change Without Casualties",
+      "Changing the Unchangeable: Leading a Church Through a Hard Change",
+    ];
+    for (const title of nineHeadings) {
+      const card = within(shelf).getByRole("heading", { name: title }).closest("article");
+      expect(card, title).not.toBeNull();
+      expect(card!.textContent).toContain("$6.99");
+      expect(within(card as HTMLElement).queryByRole("button", { name: "Church license" })).toBeNull();
+    }
+
+    fireEvent.click(within(raising as HTMLElement).getByRole("button", { name: "Individual PDF" }));
+  });
+});
+
+describe("/studyguides priced catalog", () => {
+  it("lists only resources that have an individual Price ID, and every listed item is priced", () => {
+    for (const item of STOREFRONT_ITEMS) {
+      expect(storefrontPriceId(item.slug, "individual"), item.slug).toMatch(/^price_/);
+      expect(storefrontPriceId(item.slug, "church"), item.slug).toMatch(/^price_/);
+    }
+    for (const bundle of STOREFRONT_BUNDLES) {
+      expect(storefrontPriceId(bundle.slug, "individual"), bundle.slug).toMatch(/^price_/);
+      expect(storefrontPriceId(bundle.slug, "church"), bundle.slug).toMatch(/^price_/);
+    }
+    renderWithProviders(<StudyGuideCatalog />);
+    const catalog = screen.getByRole("region", { name: "Downloadable resources" });
+    expect(catalog.querySelector("[data-storefront-count]")?.getAttribute("data-storefront-count")).toBe("111");
+    expect(catalog.textContent).not.toContain("No price is set");
+  });
+});

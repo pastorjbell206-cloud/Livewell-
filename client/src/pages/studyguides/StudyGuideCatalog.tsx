@@ -18,7 +18,7 @@ import {
   type StorefrontAudience,
   type StorefrontItem,
 } from "@/lib/storefrontCatalog";
-import type { StorefrontTier } from "@shared/storefrontCheckout";
+import { storefrontPriceId, type StorefrontTier } from "@shared/storefrontCheckout";
 import "@/components/storefront/storefront.css";
 
 type AudienceFilter = "all" | StorefrontAudience;
@@ -37,9 +37,17 @@ export default function StudyGuideCatalog() {
   const [query, setQuery] = useState("");
 
   const q = query.trim().toLowerCase();
+  const pricedItems = useMemo(
+    () => STOREFRONT_ITEMS.filter((item) => storefrontPriceId(item.slug, "individual")),
+    [],
+  );
+  const pricedBundles = useMemo(
+    () => STOREFRONT_BUNDLES.filter((bundle) => storefrontPriceId(bundle.slug, "individual")),
+    [],
+  );
   const audienceItems = useMemo(
-    () => (audience === "all" ? STOREFRONT_ITEMS : STOREFRONT_ITEMS.filter((item) => item.audience === audience)),
-    [audience],
+    () => (audience === "all" ? pricedItems : pricedItems.filter((item) => item.audience === audience)),
+    [audience, pricedItems],
   );
   const topics = useMemo(() => {
     const have = new Set(audienceItems.map((item) => item.topic));
@@ -50,13 +58,16 @@ export default function StudyGuideCatalog() {
     return q ? inTopic.filter((item) => matches(item, q)) : inTopic;
   }, [audienceItems, topic, topics, q]);
 
-  function buy(item: { slug: string; title: string; recommendedPriceUsd: number; churchLicensePriceUsd: number }, tier: StorefrontTier) {
+  function buy(
+    item: { slug: string; title: string; recommendedPriceUsd: number; churchLicensePriceUsd: number },
+    tier: StorefrontTier,
+  ) {
     checkout.buy({
       slug: item.slug,
       title: item.title,
       tier,
       individual: item.recommendedPriceUsd,
-      church: item.churchLicensePriceUsd,
+      church: storefrontPriceId(item.slug, "church") ? item.churchLicensePriceUsd : null,
     });
   }
 
@@ -89,16 +100,16 @@ export default function StudyGuideCatalog() {
         <div className="sf-wrap">
           <p className="sf-kicker">Featured bundles</p>
           <h2 className="sf-h2">Three libraries</h2>
-          <ul className="sf-grid sf-grid--flagship" data-bundle-count={STOREFRONT_BUNDLES.length}>
-            {STOREFRONT_BUNDLES.map((bundle) => (
+          <ul className="sf-grid sf-grid--flagship" data-bundle-count={pricedBundles.length}>
+            {pricedBundles.map((bundle) => (
               <li key={bundle.slug}>
                 <article className="sf-card sf-card--flagship" id={bundle.slug}>
                   <img className="sf-cover" src={bundle.cover} alt="" width={600} height={800} />
                   <p className="sf-badge">Bundle</p>
                   <h3 className="sf-title">{bundle.title}</h3>
                   <p className="sf-summary">{bundle.line}</p>
-                  <p className="sf-price">{priceLine(bundle.recommendedPriceUsd, bundle.churchLicensePriceUsd)}</p>
-                  <CheckoutButtons onBuy={(tier) => buy(bundle, tier)} />
+                  <p className="sf-price">{priceLine(bundle.recommendedPriceUsd, storefrontPriceId(bundle.slug, "church") ? bundle.churchLicensePriceUsd : null)}</p>
+                  <CheckoutButtons church={Boolean(storefrontPriceId(bundle.slug, "church"))} onBuy={(tier) => buy(bundle, tier)} />
                 </article>
               </li>
             ))}
@@ -159,7 +170,7 @@ export default function StudyGuideCatalog() {
             </div>
           </div>
 
-          <p className="sf-count" data-storefront-count={STOREFRONT_ITEMS.length} data-shown={shown.length}>
+          <p className="sf-count" data-storefront-count={pricedItems.length} data-shown={shown.length}>
             {shown.length} {shown.length === 1 ? "resource" : "resources"}
           </p>
 
@@ -177,8 +188,8 @@ export default function StudyGuideCatalog() {
                     <p className="sf-meta">
                       {item.scope}. {item.topic}.
                     </p>
-                    <p className="sf-price">{priceLine(item.recommendedPriceUsd, item.churchLicensePriceUsd)}</p>
-                    <CheckoutButtons onBuy={(tier) => buy(item, tier)} />
+                    <p className="sf-price">{priceLine(item.recommendedPriceUsd, storefrontPriceId(item.slug, "church") ? item.churchLicensePriceUsd : null)}</p>
+                    <CheckoutButtons church={Boolean(storefrontPriceId(item.slug, "church"))} onBuy={(tier) => buy(item, tier)} />
                   </article>
                 </li>
               ))}

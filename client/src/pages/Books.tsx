@@ -12,7 +12,8 @@ import AmazonSlots from "@/components/storefront/AmazonSlots";
 import { SITE_URL, ogImageUrl } from "@/lib/site";
 import { KDP_BOOKS, KDP_COMING_SOON, KDP_FLAGSHIPS, type KdpBook } from "@/lib/kdpBooks";
 import { SHELF_ITEMS } from "@/lib/shelfItems";
-import { STOREFRONT_ITEMS, priceLine } from "@/lib/storefrontCatalog";
+import { booksShelfOffer } from "@/lib/booksShelfPricing";
+import { priceLine } from "@/lib/storefrontCatalog";
 import { CheckoutButtons, StagedCheckoutDialog, useStagedCheckout } from "@/components/storefront/StagedCheckout";
 import "@/components/storefront/storefront.css";
 
@@ -83,7 +84,8 @@ export default function Books() {
           <p className="sf-lead">These titles are ebook only. They are not the print editions above.</p>
           <ul className="sf-grid">
             {SHELF_ITEMS.map((item) => {
-              const paid = STOREFRONT_ITEMS.find((entry) => entry.title === item.title);
+              const paid = booksShelfOffer(item.folder);
+              if (!paid) return null;
               return (
                 <li key={item.folder}>
                   <article className="sf-card">
@@ -92,14 +94,19 @@ export default function Books() {
                     <h3 className="sf-title">{item.page ? <Link href={item.page}>{item.title}</Link> : item.title}</h3>
                     <p className="sf-sub">{item.subtitle.replace(/\s+—\s+/g, ". ")}</p>
                     <p className="sf-summary">{item.line}</p>
-                    {paid ? (
-                      <>
-                        <p className="sf-price">{priceLine(paid.recommendedPriceUsd, paid.churchLicensePriceUsd)}</p>
-                        <CheckoutButtons onBuy={(tier) => checkout.buy({ slug: paid.slug, title: paid.title, tier, individual: paid.recommendedPriceUsd, church: paid.churchLicensePriceUsd })} />
-                      </>
-                    ) : (
-                      <p className="sf-status">Ebook only. No price is set for this title yet.</p>
-                    )}
+                    <p className="sf-price">{priceLine(paid.individual, paid.church)}</p>
+                    <CheckoutButtons
+                      church={paid.church != null}
+                      onBuy={(tier) =>
+                        checkout.buy({
+                          slug: paid.slug,
+                          title: item.title,
+                          tier,
+                          individual: paid.individual,
+                          church: paid.church,
+                        })
+                      }
+                    />
                   </article>
                 </li>
               );
