@@ -52,6 +52,18 @@ describe("page titles", () => {
     for (const title of Object.values(SEARCH_TITLES)) expect(searchTitle(title).length, title).toBeLessThanOrEqual(60);
   });
 
+  it("gives every long question in the case for the faith a short search title", () => {
+    const dir = path.join(ROOT, "client/public/questions");
+    for (const area of fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+      for (const file of fs.readdirSync(path.join(dir, area.name)).filter((x) => x.endsWith(".json") && !x.startsWith("_"))) {
+        const p = JSON.parse(fs.readFileSync(path.join(dir, area.name, file), "utf8")) as { question: string; slug: string };
+        const route = `/questions/${area.name}/${p.slug}`;
+        const title = searchTitle((SEARCH_TITLES as Record<string, string>)[route] ?? p.question);
+        expect(title.length, `${route}: add a short title to searchTitles.json`).toBeLessThanOrEqual(65);
+      }
+    }
+  });
+
   it("ends every search title with the short name, in both head builders", () => {
     expect(prerender).toContain('const TITLE_SUFFIX = "LiveWell";');
     expect(read("client/src/components/SEOMeta.tsx")).toContain('const TITLE_SUFFIX = "LiveWell";');

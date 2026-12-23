@@ -70,13 +70,18 @@ James
 
 ## Free and paid
 
-This cannot be published yet. The price and the paid benefits live in Substack, which could not be opened from here, and nothing in the site states them. The $89 a year in the old membership page is retired and must not be reused.
+Read from the public Substack page on 23 December 2026. James should confirm it before it is used anywhere. The $89 a year in the old membership page is retired and must not be reused.
 
 | | Free | Paid |
 | --- | --- | --- |
-| Essays by email | Yes | Yes |
+| Essays by email | "Occasional public posts" | Every post, and the full archive |
 | Study Bible, films, Academy, tracks on the site | Yes | Yes |
-| Price | None | James to supply |
-| What paid adds | | James to supply |
+| Comments | No | Yes |
+| The Reconstruction Review | No | "Weekly" |
+| Price | None | $5 a month or $40 a year on the web; $7 or $55 through the iPhone app |
 
-Until both blanks are filled, the honest sentence is the one in email 5.
+Three things for James to settle:
+
+1. **The weekly promise.** The page promises The Reconstruction Review weekly. The last issue in the public feed is Vol. IV, 26 July 2026. Either it restarts or the promise comes off the page.
+2. **What is really paid.** The most recent long essays are open to everyone, and the site carries them free. "Full archive" is true only of posts that are actually locked.
+3. **The app price.** Someone who subscribes in the iPhone app pays $2 a month more. Point people to the web page.

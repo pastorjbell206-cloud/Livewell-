@@ -488,7 +488,7 @@ function essaySummary(post) {
 function essaySearchTitle(slug, title) {
   if (typeof slug === "string" && slug.startsWith("teen-") && !/teen/i.test(title)) return `${title}, for teenagers`;
   if (slug === "what-the-bible-actually-says-about-money-and-wealth") return "What the Bible Actually Says About Money and Wealth";
-  return title;
+  return SEARCH_TITLES[`/writing/${slug}`] || title;
 }
 
 /** The thirty "In short" boxes (client/src/data/answerBoxes.ts), loaded in main(). */
@@ -943,6 +943,23 @@ function worldBody(e) {
 }
 
 const PAGE_BODIES = {
+  // How culture reads the Bible: the page's own data file and the essays it
+  // orders (pages/TheologyReadingTheBible.tsx).
+  "/theology/reading-the-bible": async () => {
+    const d = readJsonSafe("client/public/theology/reading-the-bible.json");
+    const essays = new Map((readJsonSafe("client/public/history/essays-index.json")?.essays ?? []).map((e) => [e.slug, e]));
+    if (!d) return null;
+    const eras = d.eras.map((s) => essays.get(s)).filter(Boolean);
+    return {
+      html: article([
+        `<h1>How culture reads the Bible</h1>`,
+        mdToHtml(d.intro),
+        sec("How the church has read the Bible", `<ol>\n${eras.map((e) => `<li><a href="/theology/history/${escapeHtml(e.slug)}">${escapeHtml(e.title)}</a> (${escapeHtml(e.dateRange)}). ${escapeHtml(e.blurb)}</li>`).join("\n")}\n</ol>`),
+        sec("The scholars who help us see the lens", `<ul>\n${d.interpreters.map((x) => `<li><strong>${escapeHtml(x.name)}</strong>${x.dates ? ` (${escapeHtml(x.dates)})` : ""}, <cite>${escapeHtml(x.work)}</cite> (${escapeHtml(x.year)}). ${escapeHtml(x.saw)}</li>`).join("\n")}\n</ul>`),
+        d.guides.length ? sec("Guides on reading past your own culture", `<ul>\n${d.guides.map((g) => `<li><a href="${escapeHtml(g.href)}">${escapeHtml(g.title)}</a></li>`).join("\n")}\n</ul>`) : "",
+      ]),
+    };
+  },
   // The Study Bible's front page: its head, then the 66 books in their seven
   // sections, each a link to its book, as BookCase lays them out
   // (pages/study-bible/BibleFront.tsx; the sections from bookFacts.ts).
@@ -2504,7 +2521,7 @@ async function main() {
     { file: "client/public/plans/plans-index.json", key: "plans", route: "/plans/", ogPrefix: "plans", desc: "blurb", contentDir: "client/public/plans" },
     // The contested-doctrine pages (/theology/doctrine/:slug) — manifest
     // from scripts/build-theology-index.mjs; subtitle is the description.
-    { file: "client/public/theology/index.json", key: "docs", route: "/theology/doctrine/", ogPrefix: "theology-doctrine", desc: "subtitle", body: doctrineBody, titleFn: (t) => (String(t).includes("Theological Depth") ? t : `${t} — Theological Depth`) },
+    { file: "client/public/theology/index.json", key: "docs", route: "/theology/doctrine/", ogPrefix: "theology-doctrine", desc: "subtitle", body: doctrineBody },
     // Sermon series for all 66 books of the Bible. The manifest keys the entry
     // by `id`/`name` (not slug/title), so map them; content files are arrays of
     // markdown sermons, so the body injects at full depth.
@@ -3488,7 +3505,7 @@ function prerenderQuestions(template) {
   const room = { name: "The case for the faith", path: "/questions" };
   const write = (route, { title, description, pending, type = "website", crumbs, body }) => {
     const head = buildHead({
-      title,
+      title: SEARCH_TITLES[route] || title,
       description,
       url: `${SITE_URL}${route}`,
       image: ogImageUrl(title),
@@ -3541,7 +3558,7 @@ function prerenderQuestions(template) {
     const pg = a.page;
     write(areaRoute, {
       title: a.title,
-      description: pg.intro.split("\n\n")[0],
+      description: a.line || pg.intro.split("\n\n")[0],
       pending: !a.live,
       crumbs: [room, { name: a.title, path: areaRoute }],
       body: article([

@@ -20,6 +20,7 @@ import { ArrowLeft, ArrowRight, ArrowUp, BookOpen, MessageCircleQuestion } from 
 import Layout from "@/components/Layout";
 import PushBack from "@/components/PushBack";
 import { SEOMeta } from "@/components/SEOMeta";
+import { searchTitleFor } from "@/lib/searchTitleFor";
 import { InShortFor } from "@/components/InShortBox";
 import { answerBoxFor } from "@/data/answerBoxes";
 import PageHead from "@/components/art/PageHead";
@@ -108,7 +109,7 @@ export default function QuestionPiece() {
 
   return (
     <Layout>
-      {p && <SEOMeta title={p.question} description={answerBoxFor(pieceHref(area, slug))?.description || p.shortAnswer} url={`${SITE}${pieceHref(area, slug)}`} type="article" noindex={pending} />}
+      {p && <SEOMeta title={searchTitleFor(pieceHref(area, slug), p.question)} description={answerBoxFor(pieceHref(area, slug))?.description || p.shortAnswer} url={`${SITE}${pieceHref(area, slug)}`} type="article" noindex={pending} />}
       <Waiting when={!failed && !p} />
       <PageHead door={entry?.title ?? "The case for the faith"} doorHref={entry ? areaHref(area) : QUESTIONS_ROOM} title={listed?.question ?? "Opening the question…"} width="var(--w-read)" />
       {listed && pending && <ReviewLine width="var(--w-read)" />}

@@ -42,6 +42,7 @@ import { shareTrigger } from "@/components/AudienceShare";
 import { LoadFailed } from "@/components/LoadFailed";
 import PageEndNav from "@/components/PageEndNav";
 import ReadingProgressBar from "@/components/ReadingProgressBar";
+import { searchTitleFor } from "@/lib/searchTitleFor";
 import { SEOMeta, getArticleSchema, getBreadcrumbSchema } from "@/components/SEOMeta";
 import { EssayShare } from "@/components/EssayShare";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
@@ -752,7 +753,7 @@ export default function ArticleDetail() {
             ? `${post.title}, for teenagers`
             : post.slug === "what-the-bible-actually-says-about-money-and-wealth"
               ? "What the Bible Actually Says About Money and Wealth"
-              : post.title
+              : searchTitleFor(essayPath, post.title)
         }
         description={description}
         image={ogImage}
