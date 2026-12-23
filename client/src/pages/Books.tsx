@@ -10,6 +10,7 @@ import PageHead from "@/components/art/PageHead";
 import AmazonDisclosure from "@/components/storefront/AmazonDisclosure";
 import AmazonSlots from "@/components/storefront/AmazonSlots";
 import { SITE_URL, ogImageUrl } from "@/lib/site";
+import { REFUND_HREF, REFUND_LINE } from "@/lib/refunds";
 import { KDP_BOOKS, KDP_COMING_SOON, KDP_FLAGSHIPS, type KdpBook } from "@/lib/kdpBooks";
 import { SHELF_ITEMS } from "@/lib/shelfItems";
 import { booksShelfOffer } from "@/lib/booksShelfPricing";
@@ -80,7 +81,9 @@ export default function Books() {
 
           <p className="sf-kicker">Ebook only</p>
           <h2 className="sf-h2">Ebooks and booklets</h2>
-          <p className="sf-lead">These titles are ebook only. They are not the print editions above.</p>
+          <p className="sf-lead">
+            These titles are ebook only. They are not the print editions above. {REFUND_LINE} <Link href={REFUND_HREF}>Read the refund policy</Link>
+          </p>
           <ul className="sf-grid">
             {SHELF_ITEMS.map((item) => {
               const paid = booksShelfOffer(item.folder);

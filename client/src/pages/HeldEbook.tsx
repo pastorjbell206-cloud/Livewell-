@@ -1,9 +1,9 @@
 /**
- * The old address of an ebook that is held back (James, 2026-11-18). Every
- * ebook on the site is free; held off it are the seven whose files name the
+ * The old address of an ebook that is held back (James, 2026-11-18). Held
+ * off the shelf are the seven whose files name the
  * Pastors Connection Network, which wait for his corrected files, and the
  * sixteen older titles he is rewriting ("Keep them off for now"). The page
- * says so plainly and sends the reader on to the free ebooks. Not in the
+ * says so plainly and sends the reader on to /books. Not in the
  * sitemap; noindex.
  *
  * A past buyer's own download still works at /<slug>/thank-you (the paid
@@ -24,24 +24,24 @@ export default function HeldEbook() {
     <Layout>
       <SEOMeta
         title="This ebook is being revised"
-        description="This ebook is off the shelf while it is revised. Every other ebook on LiveWell is free to download."
+        description="This ebook is off the shelf while it is revised. The ones that are ready are on the books page."
         noindex
       />
       <PageHead
-        door="Downloads"
-        doorHref="/downloads"
+        door="Books"
+        doorHref="/books"
         title="This ebook is being revised"
         line={title ? <><em>{title}</em> is off the shelf for now. It comes back when the new edition is ready.</> : "It comes back when the new edition is ready."}
         plate="books"
         action={
           <>
-            <Link href="/downloads" className="btn">See the free ebooks</Link>
+            <Link href="/books" className="btn">See the books</Link>
             <Link href="/writing" className="btn btn--quiet">Read the essays</Link>
           </>
         }
       >
         <p className="pg-head__lede">
-          Every other ebook on the site is free to download, with no email and no checkout.
+          The ones that are ready are on the books page.
           If you bought this one before, your download page still works.
         </p>
       </PageHead>

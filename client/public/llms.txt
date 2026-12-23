@@ -237,10 +237,10 @@ https://readlivewell.com/about
   cross, with the scholars' arguments over the model stated plainly, each part
   with the passages it opens and every source named):
   https://readlivewell.com/resources/context/world/honor-and-shame
-- Study guides for groups (sixty-eight free small-group curricula, each a
+- Study guides for groups (sixty-eight small-group curricula, free to read online, each a
   facilitator-ready course of five or six sessions with full teaching,
   discussion questions, anticipated objections answered, Scripture study, and
-  prayers, and each with Leader's Guide and Participant Handout PDFs; each
+  prayers, with the PDFs for sale and a 60-day refund; each
   guide lives at /studyguides/{slug}). Topics run from books and texts of
   Scripture (the Psalms, the Beatitudes, the parables, the Lord's Prayer, the
   story of the whole Bible) through doctrine (the creeds, the image of God,
@@ -311,11 +311,9 @@ https://readlivewell.com/about
   and the eight-week plan for the curious skeptic):
   https://readlivewell.com/skeptics
 - Resources (the hub): https://readlivewell.com/resources
-- Downloads and PDFs (every ebook and every printable, free: James's books
-  and the hard-question books as PDF and EPUB, study-guide leader guides and
-  participant handouts, Find Help guides and worksheets, eight-week plan
-  booklets, Bible reading plans, workbooks for couples, Scripture cards, the
-  Hard Issues booklets): https://readlivewell.com/downloads
+- Downloads and PDFs (every printable: Find Help guides and worksheets, eight-week
+  plan booklets, Bible reading plans, workbooks for couples, Scripture cards;
+  ebooks are sold at https://readlivewell.com/books): https://readlivewell.com/downloads
 - The Hard Issues series:
   https://readlivewell.com/resources/hard-issues-series
 - Tools (every tool on the site, in one registry):

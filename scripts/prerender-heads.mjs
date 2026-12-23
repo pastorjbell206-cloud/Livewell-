@@ -1679,7 +1679,7 @@ function storefrontListing(href) {
     ...items.map((item) => ({
       title: item.title,
       href,
-      blurb: item.subtitle || item.category || "",
+      blurb: item.subtitle || "",
     })),
   ];
 }

@@ -253,6 +253,9 @@ describe("/support, open", () => {
     expect(screen.getByText(OPEN.taxLine)).toBeInTheDocument();
     expect(screen.getByText(ADVICE_LINE)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Free to read, and it stays free." })).toBeInTheDocument();
+    // Ebooks and study guides are sold (December 2026), so the page never says everything is free.
+    expect(document.body.textContent).toContain("Ebooks and study guide PDFs are sold");
+    expect(document.body.textContent).not.toMatch(/everything on LiveWell is free|no paywall/i);
   });
 
   it("when the server cannot be reached, shows the same plain state and no error", async () => {

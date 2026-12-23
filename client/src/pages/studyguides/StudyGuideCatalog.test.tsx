@@ -4,11 +4,13 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import { renderWithProviders } from "@/test/harness";
 import StudyGuideCatalog from "@/pages/studyguides/StudyGuideCatalog";
 import BookReviews from "@/pages/BookReviews";
+import { REFUND_HREF, REFUND_LINE } from "@/lib/refunds";
 import { STOREFRONT_ITEMS } from "@/lib/storefrontCatalog";
 import guides from "../../../public/studyguides/index.json";
 import { STOREFRONT_CHECKOUT_STAGED_MESSAGE } from "@shared/storefrontCheckout";
 
-const BANNED = [/Fenton/i, /Redemption Church/i, /Gather Church/i, /former atheist/i, /Grandville/i];
+// The Pastors Connection Network stays off the site, the store included (James, 2026-12-23).
+const BANNED = [/PCN/, /Pastors Connection/i, /Fenton/i, /Redemption Church/i, /Gather Church/i, /former atheist/i, /Grandville/i];
 
 describe("the study guide catalog", () => {
   it("shows twelve of 111 at a time, three starters and three libraries, and finds the rest", () => {
@@ -40,6 +42,8 @@ describe("the study guide catalog", () => {
     expect(within(item).getByRole("heading", { name: "Anxiety" })).toBeTruthy();
     expect(within(item).getByRole("link", { name: "See what is in this guide" }).getAttribute("href")).toBe("/studyguides/anxiety");
     expect(within(item).getByRole("button", { name: /^Buy for your church, \$\d+$/ })).toBeTruthy();
+    expect(item.textContent).toContain(REFUND_LINE);
+    expect(within(item).getByRole("link", { name: "How it works" }).getAttribute("href")).toBe(REFUND_HREF);
     fireEvent.click(within(item).getByRole("button", { name: /^Buy the PDF, \$\d+$/ }));
     // With no checkout behind it (this test has no server), nothing is charged and the notice says so.
     await waitFor(() => {

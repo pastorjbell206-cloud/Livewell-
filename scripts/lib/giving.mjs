@@ -32,7 +32,7 @@ export function givingOpen() {
 export const SUPPORT_HEAD = {
   path: SUPPORT_PATH,
   title: "Support This Work",
-  description: "LiveWell is free to read and stays free. Readers who want to help keep it going can give once or each month.",
+  description: "Reading on LiveWell is free. Readers who want to help keep it going can give once or each month.",
   type: "website",
 };
 
@@ -49,11 +49,11 @@ export function supportSitemapPages(open = givingOpen()) {
 /** The search index's rows for the page (MAIN_PAGES in scripts/build-search-index.mjs). */
 export function supportSearchPages(open = givingOpen()) {
   return open
-    ? [{ title: "Support this work", href: SUPPORT_PATH, blurb: "LiveWell is free and stays free. Readers who want to help keep it going can give once or each month.", keywords: "support give gift giving donate donation monthly help keep livewell free" }]
+    ? [{ title: "Support this work", href: SUPPORT_PATH, blurb: "Reading on LiveWell is free. Readers who want to help keep it going can give once or each month.", keywords: "support give gift giving donate donation monthly help keep livewell free" }]
     : [];
 }
 
-const LLMS_LINE = `- Support this work (LiveWell is free and stays free; readers who want to
+const LLMS_LINE = `- Support this work (reading on LiveWell is free; readers who want to
   help keep it going can give once or each month): ${SITE}${SUPPORT_PATH}`;
 /** The line the Support page follows in llms.txt: the newsletter, in "About James Bell". */
 const LLMS_AFTER = `- The newsletter: ${SITE}/subscribe`;

@@ -246,7 +246,7 @@ export default function Downloads() {
       {/* THEN: find a book or a printable. */}
       <section className="home-sec home-sec--dark lw-band-tight" aria-labelledby="dl-find-title">
         <div className="home-wrap">
-          <SectionHead dark icon={Search} label={giving ? "Nothing gated" : "Free, nothing gated"} title="What are you looking for?" id="dl-find-title" />
+          <SectionHead dark icon={Search} label="Printables" title="What are you looking for?" id="dl-find-title" />
           <div className="lw-find" role="search">
             <label htmlFor="dl-find" className="lw-find__label">
               Find a book or a printable

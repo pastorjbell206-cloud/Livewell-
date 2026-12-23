@@ -13,6 +13,7 @@ import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
 import { CheckoutButtons, StagedCheckoutDialog, useStagedCheckout } from "@/components/storefront/StagedCheckout";
 import { SITE_URL } from "@/lib/site";
+import { REFUND_HREF, REFUND_LINE } from "@/lib/refunds";
 import {
   STOREFRONT_BUNDLES,
   STOREFRONT_ITEMS,
@@ -29,7 +30,7 @@ type AudienceFilter = "all" | StorefrontAudience;
 
 function matches(item: StorefrontItem, q: string): boolean {
   if (!q) return true;
-  const hay = `${item.title} ${item.summary} ${item.category} ${item.topic} ${item.scope} ${item.publisher}`.toLowerCase();
+  const hay = `${item.title} ${item.summary} ${item.topic} ${item.scope}`.toLowerCase();
   return hay.includes(q);
 }
 
@@ -125,6 +126,9 @@ function Opened({ goods, onClose, onBuy }: { goods: Goods; onClose: () => void; 
           {goods.about && <p>{goods.about}</p>}
           <p className="sf-meta">{goods.scope}</p>
           <CheckoutButtons individual={goods.individual} church={goods.church} onBuy={onBuy} />
+          <p className="sf-refund">
+            {REFUND_LINE} <Link href={REFUND_HREF}>How it works</Link>
+          </p>
           {goods.page && (
             <Link href={goods.page} className="sf-item__page">
               See what is in this guide
@@ -212,7 +216,8 @@ export default function StudyGuideCatalog() {
         }
       >
         {sessionId ? (
-          <p className="pg-head__lede">
+          <p className="pg-head__lede" role="status">
+            Thank you. Your file is ready.{" "}
             <a className="btn" href={`/api/storefront/pdf?session_id=${encodeURIComponent(sessionId)}`}>
               Download your PDF
             </a>
@@ -222,6 +227,9 @@ export default function StudyGuideCatalog() {
 
       <section className="sf-sec" aria-label="Downloadable resources">
         <div className="sf-wrap">
+          <p className="sf-refund">
+            {REFUND_LINE} <Link href={REFUND_HREF}>Read the refund policy</Link>
+          </p>
           <h2 className="sf-h2">Good places to start</h2>
           <Shelf goods={starters} onOpen={setOpened} big />
 

@@ -296,3 +296,7 @@ html:root .ex-jump .ex-jump__lead svg{color:var(--on-light)}
 html:root :is(.book-detail-hero,[style*="background: var(--charcoal)"],[style*="background:var(--charcoal)"]) :is(.btn,.pg-action):not(.btn--quiet,.btn--text,.pg-action--quiet){background:var(--light);border-color:var(--light);color:var(--on-light)}
 /* The subject tabs on a phone scroll; they never squeeze into each other. */
 html:root .pv-dswitch__list>li{flex:none;min-width:max-content}
+
+/* The refund promise, beside anything that is sold. */
+.sf-refund{margin:14px 0 0;font:500 15px/1.5 var(--U);color:var(--ink)}
+.sf-refund a,html:root .sf-lead a{display:inline-flex;align-items:center;min-height:24px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--light);text-decoration-thickness:2px;text-underline-offset:4px}

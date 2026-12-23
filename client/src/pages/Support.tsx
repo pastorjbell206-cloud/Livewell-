@@ -140,7 +140,7 @@ export function GiveForm({ state, facts, cancelled = false }: { state: GiveState
         <p className="sp-closed" role="status">
           {GIVING_CLOSED_MESSAGE}
         </p>
-        <p className="sp-small">Everything on LiveWell is free to read, now and after giving opens.</p>
+        <p className="sp-small">Reading on LiveWell is free, now and after giving opens.</p>
         {factsBlock}
       </div>
     );
@@ -274,7 +274,7 @@ export function SupportPage({ facts = GIVING }: { facts?: GivingFacts }) {
     <Layout>
       <SEOMeta
         title="Support This Work"
-        description="LiveWell is free to read and stays free. Readers who want to help keep it going can give once or each month."
+        description="Reading on LiveWell is free. Readers who want to help keep it going can give once or each month."
         url="https://readlivewell.com/support"
         noindex={!facts.open}
       />
@@ -282,7 +282,7 @@ export function SupportPage({ facts = GIVING }: { facts?: GivingFacts }) {
       <InnerHead
         path={SUPPORT_PATH}
         title="Support this work"
-        line="LiveWell is free to read and stays free. Gifts from readers keep it going."
+        line="Reading is free, and gifts from readers help keep it that way."
         plate="jar"
         width="var(--w-content)"
       >
@@ -297,8 +297,8 @@ export function SupportPage({ facts = GIVING }: { facts?: GivingFacts }) {
         <div className="sp-wrap">
           <SectionHead icon={BookOpen} label="Free" title="Free to read, and it stays free." id="sp-free-title" />
           <div className="sp-prose">
-            <p>Everything on LiveWell is free: the Study Bible, the tools, the essays and the ebooks. There is no membership, no paywall and no account to open.</p>
-            <p>A gift buys nothing. Every page is already open to you, and it stays open whether you give or not.</p>
+            <p>Reading is free: the Study Bible, the Academy, the films, the essays and the tools. Ebooks and study guide PDFs are sold, and that helps pay for the rest. There is no membership and no account to open.</p>
+            <p>A gift buys nothing. Everything here to read, watch and use is already open to you, and it stays open whether you give or not.</p>
           </div>
         </div>
       </section>
@@ -317,7 +317,7 @@ export function SupportPage({ facts = GIVING }: { facts?: GivingFacts }) {
             <p>Gifts go to keep the work going. That is the pages below and the rest of the site, and the hosting that keeps all of it online. What is left after those costs goes to planting churches around the world.</p>
 {facts.open && (
                         <p>
-                You can also give when you take a book or a printable. Each download carries a suggested gift, which you can change or skip. <Link href="/downloads">See the books and downloads</Link>.
+                You can also give when you take a printable. Many carry a suggested gift, which you can change or skip. <Link href="/downloads">See the printables</Link>.
               </p>
             )}
           </div>
