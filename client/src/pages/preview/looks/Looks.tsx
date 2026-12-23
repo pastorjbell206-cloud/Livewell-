@@ -212,7 +212,7 @@ function Header() {
           <div className="lk-sheet__quick">
             <Link href="/start" className="lk-btn lk-btn--gold">New here? Start here</Link>
             <Link href="/help">Find Help</Link>
-            <Link href="/library">My Library</Link>
+            <Link href="/my-library">My Library</Link>
           </div>
         </div>
       )}
