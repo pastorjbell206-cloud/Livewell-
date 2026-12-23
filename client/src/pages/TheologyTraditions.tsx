@@ -4,10 +4,12 @@
  * want, with the deep shared core named first and the doctrinal triage held in
  * view. Data: /theology/traditions.json.
  */
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "wouter";
 import { ChevronDown } from "lucide-react";
 import Layout from "@/components/Layout";
+import { LoadFailed } from "@/components/LoadFailed";
+import { useJson } from "@/lib/useJson";
 import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import { Prose } from "@/lib/prose";
@@ -22,15 +24,8 @@ interface Data { intro: string; sharedCore: string; traditions: Tradition[]; }
 const wrap = { maxWidth: "var(--w-default)", margin: "0 auto" } as const;
 
 export default function TheologyTraditions() {
-  const [data, setData] = useState<Data | null>(null);
+  const { data, failed, missing, retry } = useJson<Data>("/theology/traditions.json");
   const [open, setOpen] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetch("/theology/traditions.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setData(d))
-      .catch(() => {});
-  }, []);
 
   const Row = ({ label, value }: { label: string; value: string }) => (
     <div style={{ marginBottom: "12px" }}>
@@ -53,7 +48,7 @@ export default function TheologyTraditions() {
 
       {!data && (
         <section style={{ background: "var(--bone)", padding: "var(--s-7) var(--s-4)" }}>
-          <p style={{ ...wrap, fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center" }} role="status">Loading…</p>
+          {failed || missing ? <LoadFailed what="This page" onRetry={retry} backHref="/theology/history" backLabel="Back to Church history" /> : <p style={{ ...wrap, fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center" }} role="status">Loading…</p>}
         </section>
       )}
 

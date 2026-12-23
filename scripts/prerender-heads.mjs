@@ -1542,6 +1542,8 @@ const PAGE_BODIES = {
 };
 
 /** A static route's own body and structured data, when it has one. */
+const NATION_PAGES = readJsonSafe("client/src/data/nation-pages.json") ?? [];
+
 async function pageBody(routePath, title) {
   const make = PAGE_BODIES[routePath];
   // A page whose words live in its own component: the text the app itself
@@ -2495,7 +2497,10 @@ async function main() {
       // (SKEPTIC_TRACK_LIVE in client/src/lib/skepticTrack.ts), as its page does.
       noindex: (page.path === "/skeptic-track" && !skepticTrackLive()) || (page.path === SUPPORT_HEAD.path && supportNoindex()),
     });
-    const pageHtml = [nationLead, own?.html || hubListingHtml(page.path)].filter(Boolean).join("\n");
+    // Previous and next, in the hub's order, as the page shows them (NationTurn.tsx).
+    const nationAt = NATION_PAGES.findIndex((p) => p.href === page.path);
+    const nationTurn = nationAt < 0 ? "" : `<nav aria-label="Previous and next in Christ and the nation"><ul>${[["Previous", NATION_PAGES[nationAt - 1]], ["Next", NATION_PAGES[nationAt + 1]]].filter(([, p]) => p).map(([l, p]) => `<li>${l}: <a href="${p.href}">${escapeHtml(p.title)}</a></li>`).join("")}</ul></nav>`;
+    const pageHtml = [nationLead, own?.html || hubListingHtml(page.path), nationTurn].filter(Boolean).join("\n");
     writeRoute(template, page, own?.headExtra ? `${head}\n    ${own.headExtra}` : head, pageHtml);
     wrote++;
   }

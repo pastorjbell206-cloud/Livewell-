@@ -10,6 +10,8 @@ import { scrollBehavior } from "@/lib/motion";
 import { Link } from "wouter";
 import { ChevronDown } from "lucide-react";
 import Layout from "@/components/Layout";
+import { LoadFailed } from "@/components/LoadFailed";
+import { fetchJson } from "@/lib/fetch-json";
 import { SEOMeta, getFAQPageSchema } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import { Prose } from "@/lib/prose";
@@ -26,23 +28,23 @@ const wrap = { maxWidth: "var(--w-default)", margin: "0 auto" } as const;
 export default function TheologyQuestions() {
   const [questions, setQuestions] = useState<Q[]>([]);
   const [open, setOpen] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [nonce, setNonce] = useState(0);
 
   useEffect(() => {
-    fetch("/theology/questions.json")
-      .then((r) => (r.ok ? r.json() : null))
+    fetchJson<{ questions: Q[] }>("/theology/questions.json")
       .then((d) => {
-        if (!d?.questions) return;
         setQuestions(d.questions);
         // Open and scroll to a question if the URL carries its id as a hash —
         // handled here, once the data arrives, rather than in a second effect.
         const hash = window.location.hash.replace("#", "");
-        if (hash && (d.questions as Q[]).some((q) => q.id === hash)) {
+        if (hash && d.questions.some((q) => q.id === hash)) {
           setOpen(hash);
           setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" }), 80);
         }
       })
-      .catch(() => {});
-  }, []);
+      .catch(() => setFailed(true));
+  }, [nonce]);
 
   const groups = useMemo(() => {
     const order: string[] = [];
@@ -89,7 +91,7 @@ export default function TheologyQuestions() {
 
       <section style={{ background: "var(--bone)", padding: "var(--s-5) var(--s-4) var(--s-7)" }}>
         <div style={wrap}>
-          {questions.length === 0 && <p style={{ fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center", padding: "var(--s-6) 0" }} role="status">Loading…</p>}
+          {failed ? <LoadFailed what="This page" onRetry={() => { setFailed(false); setNonce((n) => n + 1); }} backHref="/topics" backLabel="Back to Questions" /> : questions.length === 0 && <p style={{ fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center", padding: "var(--s-6) 0" }} role="status">Loading…</p>}
           {groups.map(({ category, items }) => (
             <div key={category} style={{ marginBottom: "var(--s-5)" }}>
               <h2 style={{ fontFamily: "var(--F)", fontSize: "clamp(20px, 2.8vw, 26px)", fontWeight: 400, color: "var(--ink)", marginBottom: "var(--s-3)", paddingBottom: "6px", borderBottom: "2px solid var(--mustard)" }}>{category}</h2>

@@ -6,9 +6,11 @@
  * week, checkable progress kept in localStorage, and grace built in - a
  * missed week is named as normal, never failure.
  */
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link, useRoute } from "wouter";
 import Layout from "@/components/Layout";
+import { LoadFailed } from "@/components/LoadFailed";
+import { useJson } from "@/lib/useJson";
 import Place from "@/components/art/Place";
 import { SEOMeta } from "@/components/SEOMeta";
 import { CrisisHelp } from "@/components/CrisisHelp";
@@ -62,22 +64,10 @@ export default function CarePlan() {
   const [, params] = useRoute("/plans/:slug");
   const slug = params?.slug;
   // Keyed by slug at the route, so this remounts per plan. Saved progress is
-  // restored in a lazy initializer; the fetch result is tagged with the slug it
-  // answered and data/missing derive per render — no synchronous reset effect.
+  // restored in a lazy initializer.
   const [progress, setProgress] = useState<Progress | null>(() => (slug ? loadProgress(slug) : null));
-  const [result, setResult] = useState<{ slug: string; data: Plan | null } | null>(null);
+  const { data, missing, failed, retry } = useJson<Plan>(slug ? `/plans/${slug}.json` : null);
   const [saveFailed, setSaveFailed] = useState(false);
-
-  useEffect(() => {
-    if (!slug) return;
-    fetch(`/plans/${slug}.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => setResult({ slug, data: d || null }))
-      .catch(() => setResult({ slug, data: null }));
-  }, [slug]);
-
-  const data = result && result.slug === slug ? result.data : null;
-  const missing = !!result && result.slug === slug && result.data === null;
 
   const start = () => {
     if (!slug) return;
@@ -113,6 +103,16 @@ export default function CarePlan() {
     () => (progress && data ? data.weeks.filter((w) => progress.done[w.n]).length : 0),
     [progress, data]
   );
+
+  if (failed) {
+    return (
+      <Layout>
+        <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--gutter)" }}>
+          <LoadFailed what="This plan" onRetry={retry} backHref="/help" backLabel="Go to Find Help" />
+        </section>
+      </Layout>
+    );
+  }
 
   return (
     <Layout>

@@ -5,10 +5,13 @@
  * split, the right nearer on some themes, the left on others, the center often
  * mixed. Data: /nation/scorecard.json.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import { ChevronDown } from "lucide-react";
 import Layout from "@/components/Layout";
+import NationTurn from "./NationTurn";
+import { LoadFailed } from "@/components/LoadFailed";
+import { useJson } from "@/lib/useJson";
 import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 
@@ -21,15 +24,10 @@ const wrap = { maxWidth: "var(--w-default)", margin: "0 auto" } as const;
 const VERDICT: Record<string, string> = { Nearer: "var(--ok)", Further: "var(--alert)", Mixed: "var(--strain)" };
 
 export default function NationScorecard() {
-  const [data, setData] = useState<Data | null>(null);
-  const [open, setOpen] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetch("/nation/scorecard.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (d) { setData(d); setOpen(d.themes?.[0]?.name ?? null); } })
-      .catch(() => {});
-  }, []);
+  const { data, failed, missing, retry } = useJson<Data>("/nation/scorecard.json");
+  // The first one stands open until the reader chooses.
+  const [chosen, setOpen] = useState<string | null | undefined>(undefined);
+  const open = chosen === undefined ? data?.themes[0]?.name ?? null : chosen;
 
   const tally = useMemo(() => {
     const t = { left: 0, center: 0, right: 0 };
@@ -71,7 +69,7 @@ export default function NationScorecard() {
 
       <section style={{ background: "var(--bone)", padding: "var(--s-5) var(--s-4) var(--s-6)" }}>
         <div style={{ ...wrap, display: "flex", flexDirection: "column", gap: "10px" }}>
-          {!data && <p style={{ fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center", padding: "var(--s-6) 0" }} role="status">Loading…</p>}
+          {failed || missing ? <LoadFailed what="This page" onRetry={retry} backHref="/nation" backLabel="Back to Christ and the nation" /> : !data && <p style={{ fontFamily: "var(--U)", color: "var(--ink-muted)", textAlign: "center", padding: "var(--s-6) 0" }} role="status">Loading…</p>}
           {data?.themes.map((th) => {
             const isOpen = open === th.name;
             return (
@@ -119,6 +117,8 @@ export default function NationScorecard() {
           </div>
         </section>
       )}
+
+      {data && <NationTurn path="/nation/scorecard" />}
     </Layout>
   );
 }
