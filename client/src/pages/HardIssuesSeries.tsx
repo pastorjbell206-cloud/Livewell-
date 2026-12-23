@@ -14,8 +14,6 @@ import { SEOMeta } from "@/components/SEOMeta";
 import InnerHead from "@/components/art/InnerHead";
 import { SITE_URL } from "@/lib/site";
 import { Link } from "wouter";
-import { FreeEbookButtons } from "@/components/FreeEbookButtons";
-import { SuggestedGiftFor } from "@/components/DownloadButton";
 import { useGivingOpen } from "@/lib/downloadGift";
 import SupportNote from "@/components/SupportNote";
 import { BOOKLETS, HELD_BOOKLETS, type Booklet } from "@/data/booklets";
@@ -84,9 +82,8 @@ function BookletCard({ b }: { b: Booklet }) {
           {b.note}
         </p>
         {b.pages ? <p className="bk-meta">{b.pages} pages · PDF and EPUB</p> : null}
-        <SuggestedGiftFor href={b.pdf} />
         <div style={{ marginTop: "var(--s-2)" }}>
-          <FreeEbookButtons title={b.title} pdf={b.pdf} epub={b.epub} size="sm" />
+          <Link href="/books" className="btn">See it on the books page</Link>
         </div>
       </div>
     </article>

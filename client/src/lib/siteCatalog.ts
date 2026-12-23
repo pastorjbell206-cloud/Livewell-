@@ -279,7 +279,7 @@ export const DOORS: Door[] = [
       { id: "tools.practise", name: "Pray and practice", line: "Prayer, rest, worry and the week you are in.", href: "/tools#pray-and-practise", icon: "HeartHandshake", count: { n: 7, of: "tools" } },
       { id: "tools.plans", name: "Eight-week plans", line: "A plan for a hard season, one week at a time.", href: "/plans", icon: "Milestone", count: { n: 29, of: "plans" } },
       {
-        id: "tools.groups", name: "Small group study guides", line: "Bible studies for a group, a class, or on your own.", href: "/studyguides", icon: "Users", count: { n: 68, of: "guides" },
+        id: "tools.groups", name: "Small group study guides", line: "Downloadable guides and pastor resources.", href: "/studyguides", icon: "Users", count: { n: 111, of: "resources" },
         inside: [
           { id: "path.skeptic", name: "The skeptic's reading path", line: "Four study guides, in order, for the honest doubter.", href: "/reading-paths/skeptic", icon: "Route" },
           { id: "path.doubt", name: "When faith has questions", line: "Four study guides, in order, for a faith under strain.", href: "/reading-paths/doubt", icon: "Route" },

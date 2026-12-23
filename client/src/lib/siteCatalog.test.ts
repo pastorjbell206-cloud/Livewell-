@@ -127,7 +127,7 @@ describe("the counts", () => {
       "tools.checks": TOOL_GROUPS.find((g) => g.id === "check-yourself")!.tools.length,
       "tools.practise": TOOL_GROUPS.find((g) => g.id === "pray-and-practise")!.tools.length,
       "tools.plans": json("client/public/plans/plans-index.json").plans.length,
-      "tools.groups": json("client/public/studyguides/index.json").guides.length,
+      "tools.groups": json("client/src/data/sales-catalog.json").items.length,
       "about.books": BOOK_SHELF.length,
       help: json("client/public/needs/index.json").needs.length,
     };

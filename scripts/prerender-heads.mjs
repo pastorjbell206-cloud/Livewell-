@@ -89,17 +89,17 @@ const STATIC_PAGES = [
   },
   {
     path: "/books",
-    title: "Books by James C. Bell | LiveWell",
-    description: "Three books by James C. Bell, from LiveWell Press: Blind Spots, Why Believe?, and A Higher Allegiance. Coming soon.",
+    title: "Books by James Bell | LiveWell Publishing",
+    description: "The End of Christian America and A Higher Allegiance, with Kindle and paperback ready for Amazon. Blind Spots and Why Believe? are coming soon.",
     type: "website",
-    get image() { return ogImageUrl("Books by James C. Bell", "LiveWell"); },
+    get image() { return ogImageUrl("Books by James Bell", "LiveWell Publishing"); },
   },
   {
     path: "/books/reviews",
-    title: "Books James Bell Has Reviewed | LiveWell",
+    title: "Theological Book Reviews | LiveWell",
     description: "Critical reviews by James C. Bell. Each book is stated at its strongest, then weighed.",
     type: "website",
-    get image() { return ogImageUrl("Books James Bell Has Reviewed", "LiveWell"); },
+    get image() { return ogImageUrl("Theological Book Reviews", "LiveWell Publishing"); },
   },
   {
     path: "/connect",
@@ -624,9 +624,10 @@ const HUB_LISTINGS = {
     });
   } },
   "/books": { label: "Books", cap: 10, load: () => [
-    { title: "A Higher Allegiance", href: "/books/a-higher-allegiance", blurb: "A pastor's critique of political idolatry in the American church." },
-    { title: "Blind Spots", href: "/books/blind-spots", blurb: "How Christians misread the Bible, and how to read it with humility." },
-    { title: "Why Believe?", href: "/books/why-believe", blurb: "Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell." },
+    { title: "The End of Christian America", href: "/books", blurb: "Coming soon on Amazon. Kindle and paperback slots stay dark until an ASIN is set." },
+    { title: "A Higher Allegiance", href: "/books/a-higher-allegiance", blurb: "Coming soon on Amazon. Kindle and paperback slots stay dark until an ASIN is set." },
+    { title: "Blind Spots", href: "/books/blind-spots", blurb: "Coming soon. Unavailable to purchase." },
+    { title: "Why Believe?", href: "/books/why-believe", blurb: "Coming soon. Unavailable to purchase." },
   ] },
   // The five roads on /start, each step by step, the two readers' pages, then where the road for someone new goes on.
   "/start": { label: "Start where you are", cap: 42, load: () => {
@@ -676,16 +677,15 @@ const HUB_LISTINGS = {
   } },
   // Every door, room and page of the site catalogue, in its words (/explore).
   "/explore": { label: "Everything on LiveWell", cap: 200, load: () => catalogEntries().filter((e) => e.href.startsWith("/")) },
-  "/studyguides": { label: "Study guides", cap: 80, load: () => {
-    const d = readJsonSafe("client/public/studyguides/index.json");
-    return ((d && d.guides) || []).map((g) => ({ title: g.title, href: `/studyguides/${g.slug}`, blurb: g.blurb || "" }));
-  } },
+  "/studyguides": { label: "Study guides", cap: 120, load: () => storefrontListing("/studyguides") },
+  "/study-guides": { label: "Study guides", cap: 120, load: () => storefrontListing("/study-guides") },
   // The Downloads shelf renders from the catalogue at runtime; give crawlers
   // the same list as plain links (built by build-catalogue.mjs before this
   // script runs). (/explore, the old Library, now 301s to /writing.)
   "/downloads": { label: "Downloads", cap: 200, load: () => {
     const c = readJsonSafe("client/public/catalogue/index.json");
-    return ((c && c.items) || []).filter((i) => i.files && i.files.length)
+    const paid = new Set(["Ebook", "Booklet", "Book", "Study guide"]);
+    return ((c && c.items) || []).filter((i) => i.files && i.files.length && !paid.has(i.kind))
       .map((i) => ({ title: i.title, href: i.files[0].href, blurb: i.summary || "" }));
   } },
   // Read the whole story in 2027 (scripts/build-story-plan.mjs): each day
@@ -1034,38 +1034,35 @@ const PAGE_BODIES = {
   // the real shelf), so nothing moves when it arrives; the head preloads the
   // first one (headExtra) and the others load lazily.
   "/downloads": async () => {
-    const { SHELF_GROUPS = [], SHELF_ITEMS = [], formatLine } = await loadTs("client/src/lib/shelfItems.ts");
-    const group = SHELF_GROUPS[0];
-    const books = SHELF_ITEMS.filter((b) => group && b.group === group.id);
-    if (!books.length || typeof formatLine !== "function") return null;
-    const card = (b, i) => {
-      const img = `<img class="pre-cover" src="${escapeHtml(b.cover.src)}" alt="${escapeHtml(b.cover.alt)}" width="${b.cover.width}" height="${b.cover.height}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
-      const cover = b.page ? `<a href="${escapeHtml(b.page)}" tabindex="-1" aria-hidden="true">${img}</a>` : img;
-      const title = b.page ? `<a href="${escapeHtml(b.page)}">${escapeHtml(b.title)}</a>` : escapeHtml(b.title);
-      const file = (href, kind) => `<a href="${escapeHtml(href)}" aria-label="${escapeHtml(`Download ${b.title}, as ${kind === "PDF" ? "a PDF" : "an EPUB"}`)}">${kind}</a>`;
-      const files = [file(b.pdf, "PDF"), b.epub ? file(b.epub, "EPUB") : ""].filter(Boolean).join(" · ");
-      return `<li>${cover}<h4>${title}</h4><p class="pre-book-sub">${escapeHtml(b.subtitle)}</p><p class="pre-book-meta">${escapeHtml(formatLine(b))}</p><p class="pre-book-meta">${files}</p></li>`;
-    };
     const html = [
       `<h1>Downloads</h1>`,
       `<p class="pre-subtitle">Every printable, in one place</p>`,
-      `<h2>${givingOpen() ? "Books and booklets" : "Free ebooks"}</h2>`,
-      `<h3 class="pre-eyebrow">${escapeHtml(group.label)}</h3>`,
-      `<p>${escapeHtml(group.line)}</p>`,
-      `<ul class="pre-shelf">\n${books.map(card).join("\n")}\n</ul>`,
+      `<p>Ebooks are on the <a href="/books">books</a> page. Study guide PDFs are on the <a href="/studyguides">study guides</a> page.</p>`,
       hubListingHtml("/downloads"),
     ].join("\n");
-    return { html, headExtra: `<link rel="preload" as="image" href="${escapeHtml(books[0].cover.src)}" fetchpriority="high">` };
+    return { html };
   },
   "/books/reviews": async () => {
     const data = readJsonSafe("client/src/data/book-reviews.json");
     const reviews = data?.reviews ?? [];
     if (!reviews.length) return null;
+    const amazonMod = await loadTs("shared/amazonAssociate.ts");
+    const tagLink = amazonMod.withAmazonTag || ((href) => href);
+    const disclosure = amazonMod.AMAZON_ASSOCIATE_DISCLOSURE || "As an Amazon Associate, LiveWell Publishing earns from qualifying purchases.";
+    const tag = amazonMod.AMAZON_ASSOCIATE_TAG || "livewell0b41-20";
+    const card = (r) => {
+      const amazon = r.amazonUrl ? `<p><a href="${escapeHtml(tagLink(r.amazonUrl))}">Find it on Amazon</a></p>` : "";
+      const lead = (r.paragraphs && r.paragraphs[0]) || "";
+      return `<li><a href="${escapeHtml(r.href)}">${escapeHtml(r.title)}</a><p>${escapeHtml(`${r.author}. ${r.publisher}, ${r.year}.`)}</p><p>${escapeHtml(lead)}</p>${amazon}</li>`;
+    };
     return {
       html: article([
-        `<h1>Books James has reviewed</h1>`,
-        `<p class="pre-subtitle">A fair hearing of a book, then a verdict.</p>`,
-        `<ul>\n${reviews.map((r) => `<li><a href="${escapeHtml(r.href)}">${escapeHtml(r.title)}</a>, ${escapeHtml(r.author)}</li>`).join("\n")}\n</ul>`,
+        `<h1>Theological book reviews</h1>`,
+        `<p class="pre-subtitle">James Bell. LiveWell Publishing.</p>`,
+        `<ul>\n${reviews.map(card).join("\n")}\n</ul>`,
+        `<p>${escapeHtml(disclosure)} Links use ?tag=${escapeHtml(tag)}.</p>`,
+        `<p><a href="/books">Books by James Bell</a></p>`,
+        `<p><a href="/studyguides">Downloadable study guides and pastor resources</a></p>`,
       ]),
     };
   },
@@ -1656,6 +1653,7 @@ async function ssrPaths() {
     "/explore/culture", "/explore/questions", "/explore/living", "/explore/church",
     "/study/bible/search",
     "/books/blind-spots-kit", "/books/blind-spots-kit/sample",
+    "/studyguides", "/study-guides", "/books/reviews",
     "/resources", "/justice/timeline", "/justice/witnesses", "/disruption/witnesses",
     "/theology/glossary", "/theology/creeds", "/theology/traditions",
   ];
@@ -1665,6 +1663,25 @@ async function ssrPaths() {
 function readJsonSafe(rel) {
   try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), rel), "utf8")); }
   catch { return null; }
+}
+
+/** The sales catalog, bundles first, for the study-guide hub body. */
+function storefrontListing(href) {
+  const d = readJsonSafe("client/src/data/storefront-catalog-verified.json");
+  const bundles = (d && d.bundles) || [];
+  const items = (d && d.items) || [];
+  return [
+    ...bundles.map((b) => ({
+      title: b.title,
+      href: `${href}#${b.slug}`,
+      blurb: `Individual PDF $${b.recommendedPriceUsd}. Church or team license $${b.churchLicensePriceUsd}.`,
+    })),
+    ...items.map((item) => ({
+      title: item.title,
+      href,
+      blurb: item.subtitle || item.category || "",
+    })),
+  ];
 }
 
 function familyDevotionLinks() {
@@ -2679,6 +2696,10 @@ async function main() {
     const data = readJsonSafe("client/src/data/book-reviews.json");
     const reviews = data?.reviews ?? [];
     const notice = data?.esvNotice ?? "";
+    const amazonMod = await loadTs("shared/amazonAssociate.ts");
+    const tagLink = amazonMod.withAmazonTag || ((href) => href);
+    const disclosure = amazonMod.AMAZON_ASSOCIATE_DISCLOSURE || "As an Amazon Associate, LiveWell Publishing earns from qualifying purchases.";
+    const tag = amazonMod.AMAZON_ASSOCIATE_TAG || "livewell0b41-20";
     reviews.forEach((r, i) => {
       const route = `/books/reviews/${r.slug}`;
       const url = `${SITE_URL}${route}`;
@@ -2717,6 +2738,8 @@ async function main() {
         `<p class="pre-subtitle">${escapeHtml(`${r.author}. ${r.publisher}, ${r.year}.`)}</p>`,
         (r.paragraphs ?? []).map((x) => `<p>${escapeHtml(x)}</p>`).join("\n"),
         notice ? `<p>${escapeHtml(notice)}</p>` : "",
+        r.amazonUrl ? `<p><a href="${escapeHtml(tagLink(r.amazonUrl))}">Find it on Amazon</a></p>` : "",
+        `<p>${escapeHtml(disclosure)} Links use ?tag=${escapeHtml(tag)}.</p>`,
         `<nav aria-label="Previous and next review"><ul>`,
         prev ? `<li><a href="${escapeHtml(prev.href)}">Previous: ${escapeHtml(prev.title)}</a></li>` : "",
         next ? `<li><a href="${escapeHtml(next.href)}">Next: ${escapeHtml(next.title)}</a></li>` : "",

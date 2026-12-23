@@ -13,7 +13,7 @@
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import { BookNextSteps } from "@/components/BookNextSteps";
-import { FreeEbookButtons } from "@/components/FreeEbookButtons";
+import { Link } from "wouter";
 import { freeEbook } from "@/data/ebooks";
 import Place from "@/components/art/Place";
 import { EbookLabel, OfferLine, OfferMeta } from "@/components/BookOffer";
@@ -78,7 +78,7 @@ export default function DeconstructionOfFaith() {
               James Bell
             </p>
             <div style={{ display: "flex", alignItems: "center", gap: "18px", flexWrap: "wrap" }}>
-              <FreeEbookButtons title={EBOOK.title} pdf={EBOOK.pdf} epub={EBOOK.epub} band="charcoal" />
+              <Link href="/books" className="btn">See it on the books page</Link>
               <span style={{ fontFamily: "var(--U)", fontSize: "13px", color: "rgba(245,240,230,.65)" }}>
                 <OfferMeta pdf={EBOOK.pdf} />
               </span>
@@ -129,7 +129,7 @@ export default function DeconstructionOfFaith() {
             <OfferLine />
           </p>
           <div style={{ display: "flex", justifyContent: "center" }}>
-            <FreeEbookButtons title={EBOOK.title} pdf={EBOOK.pdf} epub={EBOOK.epub} band="charcoal" />
+            <Link href="/books" className="btn">See it on the books page</Link>
           </div>
           <p style={{ fontFamily: "var(--B)", fontSize: "14px", lineHeight: 1.7, color: "rgba(245,240,230,.6)", maxWidth: "56ch", margin: "44px auto 0", borderTop: "1px solid rgba(245,240,230,.18)", paddingTop: "28px" }}>
             James Bell is a pastor and a writer. He writes for the reader whose faith has outgrown the answers they were given.

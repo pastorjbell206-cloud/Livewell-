@@ -131,7 +131,7 @@ describe("the book pages", () => {
     for (const banned of BANNED) expect(text).not.toContain(banned);
   });
 
-  it("the shelf names the three books and shows no price or download", () => {
+  it("the shelf names the KDP books, stages Amazon, and sells nothing yet", () => {
     renderWithProviders(<Books />);
     const shelf = screen.getByRole("region", { name: "The books" });
     const hrefs = (name: RegExp) => within(shelf).getAllByRole("link", { name }).map((a) => a.getAttribute("href"));
@@ -139,8 +139,17 @@ describe("the book pages", () => {
     expect(hrefs(/Why Believe\?/)).toContain("/books/why-believe");
     expect(hrefs(/A Higher Allegiance/)).toContain("/books/a-higher-allegiance");
     const text = shelf.textContent ?? "";
+    expect(text).toContain("The End of Christian America");
     expect(text).toContain("Coming soon");
+    expect(text).toContain("Coming soon on Amazon");
+    expect(text).toContain("Unavailable to purchase");
+    expect(text).toContain("As an Amazon Associate, LiveWell Publishing earns from qualifying purchases.");
+    expect(text).toContain("tag=livewell0b41-20");
+    expect(text).toContain("LiveWell Publishing");
     for (const banned of BANNED) expect(text).not.toContain(banned);
     expect(shelf.querySelector('a[href$=".pdf"], a[href$=".epub"]')).toBeNull();
+    expect(shelf.querySelector('a[href*="amazon.com"]')).toBeNull();
+    expect(text).toContain("Ebook only");
+    expect(text).toContain("Print-published");
   });
 });

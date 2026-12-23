@@ -17,6 +17,8 @@ export interface BookReview {
   seoTitle: string;
   seoDescription: string;
   paragraphs: string[];
+  /** An Amazon search or product URL. The page adds the associate tag. */
+  amazonUrl?: string;
 }
 
 export interface BookReviewShelf {

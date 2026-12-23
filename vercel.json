@@ -44,8 +44,18 @@
     },
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "livewell-tn9v.vercel.app" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+      "has": [
+        {
+          "type": "host",
+          "value": "livewell-tn9v.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     },
     {
       "source": "/(.*)",
@@ -80,15 +90,870 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "livewellbyjamesbell.co" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "livewellbyjamesbell.co"
+        }
+      ],
       "destination": "https://readlivewell.com/$1",
       "statusCode": 301
     },
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.livewellbyjamesbell.co" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.livewellbyjamesbell.co"
+        }
+      ],
       "destination": "https://readlivewell.com/$1",
       "statusCode": 301
+    },
+    {
+      "source": "/study-guides",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/deconstruction-of-faith/The-Deconstruction-of-Faith.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/deconstruction-of-faith/The-Deconstruction-of-Faith.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/the-reliability-of-scripture/The-Reliability-of-Scripture.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/the-reliability-of-scripture/The-Reliability-of-Scripture.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/bible-and-homosexuality/What-the-Bible-Says-About-Homosexuality.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/bible-and-homosexuality/What-the-Bible-Says-About-Homosexuality.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/bible-and-transgender-identity/What-the-Bible-Says-About-Transgender-Identity.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/bible-and-transgender-identity/What-the-Bible-Says-About-Transgender-Identity.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/critical-race-theory-biblical/Is-Critical-Race-Theory-Biblical.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/critical-race-theory-biblical/Is-Critical-Race-Theory-Biblical.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/raising-believers/Raising-Believers.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/raising-believers/Raising-Believers.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/deacon-qualifications/Deacon-Qualifications-and-Selection.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/deacon-qualifications/Deacon-Qualifications-and-Selection.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/church-governance/Church-Governance-That-Works.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/church-governance/Church-Governance-That-Works.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/change-without-casualties/Change-Without-Casualties.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/change-without-casualties/Change-Without-Casualties.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/what-elders-are-for/What-Elders-Are-For.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/what-elders-are-for/What-Elders-Are-For.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/qualified-elder/Qualified.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/qualified-elder/Qualified.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/finding-installing-elders/Finding-and-Installing-Elders.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/finding-installing-elders/Finding-and-Installing-Elders.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/when-elders-disagree/When-Elders-Disagree.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/when-elders-disagree/When-Elders-Disagree.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/removing-an-elder/Removing-an-Elder.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/removing-an-elder/Removing-an-Elder.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/the-patient-pastor/The-Patient-Pastor.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/the-patient-pastor/The-Patient-Pastor.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/changing-the-unchangeable/Changing-the-Unchangeable.pdf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/changing-the-unchangeable/Changing-the-Unchangeable.epub",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/addiction-and-recovery-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/addiction-and-recovery-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/waiting-for-the-light-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/waiting-for-the-light-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/after-christendom-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/after-christendom-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/aging-and-legacy-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/aging-and-legacy-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/alone-in-a-crowded-church-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/alone-in-a-crowded-church-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/anger-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/anger-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/anxiety-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/anxiety-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/attention-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/attention-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/baptism-and-communion-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/baptism-and-communion-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/believe-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/believe-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/womanhood-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/womanhood-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/character-before-competence-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/character-before-competence-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/christian-nationalism-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/christian-nationalism-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/contentment-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/contentment-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/deconstruction-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/deconstruction-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/deep-roots-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/deep-roots-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/divorce-and-blended-families-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/divorce-and-blended-families-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/doubt-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/doubt-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/witness-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/witness-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-captive-church-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-captive-church-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-undivided-life-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-undivided-life-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/fatherhood-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/fatherhood-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/forgiveness-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/forgiveness-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/friendship-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/friendship-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/generosity-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/generosity-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/gratitude-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/gratitude-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/grief-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/grief-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/heaven-and-hell-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/heaven-and-hell-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/hospitality-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/hospitality-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/identity-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/identity-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/mishpat-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/mishpat-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/lament-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/lament-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/forty-days-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/forty-days-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/manhood-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/manhood-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/marriage-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/marriage-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/mental-health-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/mental-health-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/economic-justice-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/economic-justice-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/money-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/money-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/new-believer-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/new-believer-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/parenting-formation-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/parenting-formation-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/pastoral-health-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/pastoral-health-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/prayer-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/prayer-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/skeptic-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/skeptic-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/raising-believers-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/raising-believers-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/sabbath-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/sabbath-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/singleness-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/singleness-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/habits-and-formation-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/habits-and-formation-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/spiritual-warfare-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/spiritual-warfare-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/suffering-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/suffering-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-beatitudes-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-beatitudes-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/church-and-empire-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/church-and-empire-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-church-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-church-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-creeds-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-creeds-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/end-times-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/end-times-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/fruit-of-the-spirit-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/fruit-of-the-spirit-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/holy-spirit-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/holy-spirit-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-image-of-god-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-image-of-god-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-lords-prayer-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-lords-prayer-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-parables-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-parables-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-psalms-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-psalms-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/resurrection-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/resurrection-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/sermon-on-the-mount-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/sermon-on-the-mount-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-story-of-the-bible-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/the-story-of-the-bible-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/knowing-god-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/knowing-god-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/when-our-parents-grow-old-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/when-our-parents-grow-old-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/providence-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/providence-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/youth-who-am-i-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/youth-who-am-i-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/work-and-vocation-leader.pdf",
+      "destination": "/studyguides",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/studyguides/work-and-vocation-participant.pdf",
+      "destination": "/studyguides",
+      "permanent": true
     },
     {
       "source": "/church-history",
@@ -1444,11 +2309,11 @@
       "destination": "/api/index.ts"
     },
     {
-      "source": "/(404|about|academy|accessibility|admin|after-christendom|alone-in-a-crowded-church|answers|app|article-collections|articles|assessments|authors|babylon|be-true-to-yourself|book-bundles|books|born-again-from-atheism|capture-by-the-left|capture-by-the-right|church-history|church-hurt|compare|connect|consider-the-birds|contact|covenant|dashboard|deconstruction|diagnostic|disciple-making|discipleship|disruption|doubt|downloads|exile|explore|faith-after-deconstruction|faith-crisis|family|faq|for-families|for-leaders|for-pastors|framework|grief|group-guide|healwell|heaven-is-not-your-reward|help|historic-faith|honest-questions|how-to-read-the-bible|how-tos|james|justice|lament|leadership|library|life|living-well|map|marriage|marriage-crisis|marriage-in-ministry|membership|my-library|nation|ordinary-holiness|parenting|parenting-help|pastoral-burnout|pastors|pastors-resource-wall|pathways|pillars|plans|post-christian|prayer-in-the-dark|preview|privacy|prophetic-justice-101|questions|quiz|read|reading-paths|reading-scripture-past-our-politics|resources|roadmap|rule-of-life|search|sermon-on-the-mount-as-politics|sermon-series|skeptic-track|skeptics|speaking|start|start-here|study|studyguides|subscribe|substack|support|table|terms|the-body-you-left|the-god-who-is-not-nice|the-loneliness-of-the-pastor|the-pastoral-angle|the-scandal-of-the-cross|theology|tiktok|tools|topics|tracks|what-belongs-to-the-poor|where-your-treasure-is|why-not-what|wisdom|work-with-james|writing)",
+      "source": "/(404|about|academy|accessibility|admin|after-christendom|alone-in-a-crowded-church|answers|app|article-collections|articles|assessments|authors|babylon|be-true-to-yourself|book-bundles|books|born-again-from-atheism|capture-by-the-left|capture-by-the-right|church-history|church-hurt|compare|connect|consider-the-birds|contact|covenant|dashboard|deconstruction|diagnostic|disciple-making|discipleship|disruption|doubt|downloads|exile|explore|faith-after-deconstruction|faith-crisis|family|faq|for-families|for-leaders|for-pastors|framework|grief|group-guide|healwell|heaven-is-not-your-reward|help|historic-faith|honest-questions|how-to-read-the-bible|how-tos|james|justice|lament|leadership|library|life|living-well|map|marriage|marriage-crisis|marriage-in-ministry|membership|my-library|nation|ordinary-holiness|parenting|parenting-help|pastoral-burnout|pastors|pastors-resource-wall|pathways|pillars|plans|post-christian|prayer-in-the-dark|preview|privacy|prophetic-justice-101|questions|quiz|read|reading-paths|reading-scripture-past-our-politics|resources|roadmap|rule-of-life|search|sermon-on-the-mount-as-politics|sermon-series|skeptic-track|skeptics|speaking|start|start-here|study|study-guides|studyguides|subscribe|substack|support|table|terms|the-body-you-left|the-god-who-is-not-nice|the-loneliness-of-the-pastor|the-pastoral-angle|the-scandal-of-the-cross|theology|tiktok|tools|topics|tracks|what-belongs-to-the-poor|where-your-treasure-is|why-not-what|wisdom|work-with-james|writing)",
       "destination": "/index.html"
     },
     {
-      "source": "/(404|about|academy|accessibility|admin|after-christendom|alone-in-a-crowded-church|answers|app|article-collections|articles|assessments|authors|babylon|be-true-to-yourself|book-bundles|books|born-again-from-atheism|capture-by-the-left|capture-by-the-right|church-history|church-hurt|compare|connect|consider-the-birds|contact|covenant|dashboard|deconstruction|diagnostic|disciple-making|discipleship|disruption|doubt|downloads|exile|explore|faith-after-deconstruction|faith-crisis|family|faq|for-families|for-leaders|for-pastors|framework|grief|group-guide|healwell|heaven-is-not-your-reward|help|historic-faith|honest-questions|how-to-read-the-bible|how-tos|james|justice|lament|leadership|library|life|living-well|map|marriage|marriage-crisis|marriage-in-ministry|membership|my-library|nation|ordinary-holiness|parenting|parenting-help|pastoral-burnout|pastors|pastors-resource-wall|pathways|pillars|plans|post-christian|prayer-in-the-dark|preview|privacy|prophetic-justice-101|questions|quiz|read|reading-paths|reading-scripture-past-our-politics|resources|roadmap|rule-of-life|search|sermon-on-the-mount-as-politics|sermon-series|skeptic-track|skeptics|speaking|start|start-here|study|studyguides|subscribe|substack|support|table|terms|the-body-you-left|the-god-who-is-not-nice|the-loneliness-of-the-pastor|the-pastoral-angle|the-scandal-of-the-cross|theology|tiktok|tools|topics|tracks|what-belongs-to-the-poor|where-your-treasure-is|why-not-what|wisdom|work-with-james|writing)/((?!.*\\.).*)",
+      "source": "/(404|about|academy|accessibility|admin|after-christendom|alone-in-a-crowded-church|answers|app|article-collections|articles|assessments|authors|babylon|be-true-to-yourself|book-bundles|books|born-again-from-atheism|capture-by-the-left|capture-by-the-right|church-history|church-hurt|compare|connect|consider-the-birds|contact|covenant|dashboard|deconstruction|diagnostic|disciple-making|discipleship|disruption|doubt|downloads|exile|explore|faith-after-deconstruction|faith-crisis|family|faq|for-families|for-leaders|for-pastors|framework|grief|group-guide|healwell|heaven-is-not-your-reward|help|historic-faith|honest-questions|how-to-read-the-bible|how-tos|james|justice|lament|leadership|library|life|living-well|map|marriage|marriage-crisis|marriage-in-ministry|membership|my-library|nation|ordinary-holiness|parenting|parenting-help|pastoral-burnout|pastors|pastors-resource-wall|pathways|pillars|plans|post-christian|prayer-in-the-dark|preview|privacy|prophetic-justice-101|questions|quiz|read|reading-paths|reading-scripture-past-our-politics|resources|roadmap|rule-of-life|search|sermon-on-the-mount-as-politics|sermon-series|skeptic-track|skeptics|speaking|start|start-here|study|study-guides|studyguides|subscribe|substack|support|table|terms|the-body-you-left|the-god-who-is-not-nice|the-loneliness-of-the-pastor|the-pastoral-angle|the-scandal-of-the-cross|theology|tiktok|tools|topics|tracks|what-belongs-to-the-poor|where-your-treasure-is|why-not-what|wisdom|work-with-james|writing)/((?!.*\\.).*)",
       "destination": "/index.html"
     }
   ]

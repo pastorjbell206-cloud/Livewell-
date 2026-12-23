@@ -7,6 +7,8 @@ import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
 import { SITE_URL, ogImageUrl } from "@/lib/site";
+import { withAmazonTag } from "@shared/amazonAssociate";
+import AmazonDisclosure from "@/components/storefront/AmazonDisclosure";
 import {
   BOOK_REVIEW_ESV_NOTICE,
   BOOK_REVIEW_SHELF,
@@ -14,6 +16,7 @@ import {
   bookReview,
   reviewText,
 } from "@/lib/bookReviews";
+import "@/components/storefront/storefront.css";
 
 export default function BookReviewPage() {
   const [, params] = useRoute("/books/reviews/:slug");
@@ -93,6 +96,15 @@ export default function BookReviewPage() {
               <p key={n}>{p}</p>
             ))}
             <p className="bk-note">{BOOK_REVIEW_ESV_NOTICE}</p>
+            {review.amazonUrl && (
+              <p>
+                <a href={withAmazonTag(review.amazonUrl)} target="_blank" rel="noopener noreferrer">
+                  Find {review.title} on Amazon
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </p>
+            )}
+            <AmazonDisclosure />
           </article>
 
           <nav className="qa-turn" aria-label="Previous and next review">

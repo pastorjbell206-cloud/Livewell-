@@ -69,8 +69,9 @@ describe("holdPrerenderedPage", () => {
     const opensOnPicture = new RegExp(rule![1]);
     expect(opensOnPicture.test('<ul class="pre-shelf">\n<li><a href="/books/blind-spots"><img class="pre-cover" src="/covers/the-monster-in-the-mirror-400.webp" alt="" width="400" height="600" fetchpriority="high"></a></li>')).toBe(true);
     expect(opensOnPicture.test('<article><h1>John 3</h1><p>Nicodemus came by night.</p><img src="/plates/a.webp" loading="lazy"></article>')).toBe(false);
-    // The Downloads page's held shelf writes its first cover as that picture.
-    expect(src).toMatch(/\$\{i === 0 \? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'\}/);
+    // /downloads no longer opens on a free ebook cover. Paid files are not listed there.
+    expect(src).toContain('href="/books"');
+    expect(src).not.toContain("Free ebooks");
   });
 
   it("never holds the front page, which has its own static hero", () => {

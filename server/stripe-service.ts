@@ -5,6 +5,12 @@ import { getDb } from "./db";
 import { books } from "../drizzle/schema";
 import { GIVING_CLOSED_MESSAGE, giftCheckoutParams, type Gift } from "@shared/giving";
 import { downloadGiftCheckoutParams, type DownloadGift } from "@shared/downloads";
+import {
+  STOREFRONT_CHECKOUT_STAGED_MESSAGE,
+  storefrontCheckoutEnabled,
+  storefrontSessionParams,
+  type StorefrontTier,
+} from "@shared/storefrontCheckout";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "sk_test_placeholder");
 
@@ -197,6 +203,22 @@ export async function handleStripeWebhook(event: Stripe.Event) {
 /**
  * Verify Stripe webhook signature
  */
+/**
+ * A storefront Checkout session for a Price ID already created in Stripe.
+ * Refuses while checkout is staged, before any session is created.
+ */
+export async function createStorefrontCheckoutSession(
+  priceId: string,
+  origin: string,
+  meta: { slug: string; tier: StorefrontTier },
+): Promise<{ sessionUrl: string }> {
+  if (!storefrontCheckoutEnabled() || !isStripeConfigured() || !priceId.startsWith("price_")) {
+    throw new Error(STOREFRONT_CHECKOUT_STAGED_MESSAGE);
+  }
+  const session = await stripe.checkout.sessions.create(storefrontSessionParams(priceId, origin, meta));
+  return { sessionUrl: session.url || "" };
+}
+
 export function verifyWebhookSignature(
   body: string,
   signature: string,
