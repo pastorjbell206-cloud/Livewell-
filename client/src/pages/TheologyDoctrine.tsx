@@ -12,6 +12,7 @@ import Layout from "@/components/Layout";
 import Place from "@/components/art/Place";
 import MoreOnThis from "@/components/MoreOnThis";
 import { SEOMeta } from "@/components/SEOMeta";
+import { searchTitleFor } from "@/lib/searchTitleFor";
 import { TriageBadge } from "@/components/TriageBadge";
 import type { Doctrine } from "@/lib/theology";
 import { Prose } from "@/lib/prose";
@@ -77,7 +78,7 @@ export default function TheologyDoctrine() {
   return (
     <Layout>
       <SEOMeta
-        title={`${doc.title} — Theological Depth`}
+        title={searchTitleFor(`/theology/doctrine/${doc.slug}`, doc.title)}
         description={doc.subtitle}
         url={`https://readlivewell.com/theology/doctrine/${doc.slug}`}
       />

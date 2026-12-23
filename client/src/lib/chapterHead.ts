@@ -15,6 +15,7 @@
 const MAX_TITLE = 60;
 const SUFFIX = " | LiveWell";
 const MAX_DESCRIPTION = 155;
+const SHORT_DESCRIPTION = 70;
 
 const fits = (t: string) => t.length + SUFFIX.length <= MAX_TITLE;
 
@@ -55,7 +56,12 @@ export function chapterSearchDescription(
   const tools = `study notes, cross-references, and the ${language} beneath every word.`;
   if (!note?.summary) return `${name} ${chapter} with ${tools}`;
   const whole = wholeSentences(note.summary);
-  if (whole) return whole;
+  if (whole) {
+    // A summary that opens on one short sentence ("At last God speaks.") says
+    // little in a search result, so what the page holds follows it.
+    const longer = `${whole} ${name} ${chapter} with ${tools}`;
+    return whole.length < SHORT_DESCRIPTION && longer.length <= MAX_DESCRIPTION ? longer : whole;
+  }
   const written = note.title ? `${name} ${chapter}, ${note.title}: ${tools}` : `${name} ${chapter} with ${tools}`;
   return written.length <= MAX_DESCRIPTION ? written : `${name} ${chapter} with ${tools}`;
 }
