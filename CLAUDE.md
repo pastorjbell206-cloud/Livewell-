@@ -712,6 +712,15 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   `www.livewellbyjamesbell.co` 301 to `https://readlivewell.com/:path*`
   (`vercel.json` host redirects). All code emits apex canonicals (`SITE_URL`,
   sitemap, robots, `llms.txt`).
+- **Selling, refunds and the word "free" (James, 2026-12-23)**: ebooks (/books)
+  and study guide PDFs (/studyguides) are sold through Stripe, so no page says
+  everything is free. Reading is: the Study Bible, the Academy, the films, the
+  essays and the tools. Anything bought is refunded in full within 60 days for
+  any reason ("give a generous refund policy"); the policy is one file,
+  `client/src/lib/refunds.ts`, shown whole at `/terms#refunds` and linked
+  beside everything sold. No product name carries the Pastors Connection
+  Network ("no", the same day). Older entries here that call the ebooks free
+  or a suggested gift are history.
 - **Illustrated, look number 2 (James, 2026-12-23)**: he asked for the site
   "more colorful, more pop, more professional, more clean. The drop downs, all
   of it", kept the brand, and picked the second of three looks. What it

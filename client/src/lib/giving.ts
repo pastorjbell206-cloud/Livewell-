@@ -41,7 +41,7 @@ export const ADVICE_LINE = "Nothing on this page is tax or financial advice.";
 export const SUPPORT_PATH = "/support";
 
 /** The page's one name and line, wherever it is offered once it is open. */
-export const SUPPORT_ROOM: Room = { id: "about.support", name: "Support this work", line: "Help keep LiveWell free for everyone.", href: SUPPORT_PATH, icon: "HeartHandshake" };
+export const SUPPORT_ROOM: Room = { id: "about.support", name: "Support this work", line: "Help keep the reading free for everyone.", href: SUPPORT_PATH, icon: "HeartHandshake" };
 
 /** The About door's sixth room while giving is open; nothing while it is held. */
 export function supportRooms(open: boolean): Room[] {

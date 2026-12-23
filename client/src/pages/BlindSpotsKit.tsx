@@ -2,6 +2,7 @@
  * Church study kit for Blind Spots. The free Session 1 sample is public.
  * No checkout, no buy button, and no on-sale date.
  */
+import { REFUND_DAYS, REFUND_HREF } from "@/lib/refunds";
 import { Link } from "wouter";
 import Layout from "@/components/Layout";
 import Place from "@/components/art/Place";
@@ -150,7 +151,7 @@ export default function BlindSpotsKit() {
             <li>$79 for churches under 100</li>
           </ul>
           <p style={{ margin: 0 }}>
-            The license has no end date. If the kit is not right for your congregation, write to us within 30 days of purchase and we will refund the full price.
+            The license has no end date. If the kit is not right for your congregation, write within {REFUND_DAYS} days of purchase and you will get the full price back. <Link href={REFUND_HREF}>The whole refund policy</Link>.
           </p>
           <h2 style={{ fontFamily: "var(--F)", fontSize: "30px", fontWeight: 500, margin: "1.6em 0 12px" }}>Licensing</h2>
           <p style={{ margin: 0 }}>The kit opens for licensing in January 2027.</p>
