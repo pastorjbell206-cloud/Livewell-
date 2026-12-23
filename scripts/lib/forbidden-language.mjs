@@ -28,6 +28,7 @@ export const ALLOWED = [
   /\bFoster\b/g,
   /\bage of authenticity\b/gi,
   /\bThe Ethics of Authenticity\b/g,
+  /\bReligious Landscape Study\b/g,
   /\bUnpacking Forgiveness\b/g,
   /\bUnlocking the Stress Cycle\b/g,
   /\bjourney to Jerusalem\b/gi,

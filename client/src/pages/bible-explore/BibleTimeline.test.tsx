@@ -190,5 +190,6 @@ describe("the timeline page", () => {
     renderWithProviders(<BibleTimeline />);
     await waitFor(() => expect(document.querySelector("[data-lw-failed]")).toBeTruthy());
     expect(screen.getByRole("link", { name: "Back to Study the Bible" })).toBeTruthy();
-  });
+    // Draws every event twice: about two seconds alone, past the default five on a busy machine.
+  }, 20_000);
 });
