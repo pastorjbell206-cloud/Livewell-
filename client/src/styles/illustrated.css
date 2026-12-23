@@ -139,10 +139,10 @@ html:root .home-h2{font-size:clamp(2.4rem,1.5rem + 2.9vw,3.8rem);line-height:1;f
 html:root .home-tlink{border-bottom:2px solid var(--light);font-weight:600;font-size:16px}
 html:root .home-sec--books{background:var(--card)}
 html:root .home-books{justify-items:stretch;gap:26px;margin-top:var(--s-4);padding-top:0;border:0}
-.home-book__stand{display:grid;place-items:center;height:clamp(290px,32vw,440px);border-radius:var(--ill-r);background:var(--g-clay)}
+.home-book__stand{container-type:size;display:grid;place-items:center;height:clamp(290px,32vw,440px);border-radius:var(--ill-r);background:var(--g-clay)}
 .home-books>li:nth-child(2) .home-book__stand{background:var(--g-blue)}
 .home-books>li:nth-child(3) .home-book__stand{background:var(--g-olive)}
-html:root .home-book .home-book__cover{width:auto;max-width:78%;height:80%;border-radius:4px;box-shadow:0 22px 40px -14px color-mix(in srgb,var(--stage-deep) 62%,transparent)}
+html:root .home-book .home-book__cover{width:min(78cqw,50cqh);max-width:none;height:auto;border-radius:4px;box-shadow:0 22px 40px -14px color-mix(in srgb,var(--stage-deep) 62%,transparent)}
 html:root .home-book:is(:hover,:focus-visible) .home-book__cover{transform:translateY(-6px) scale(1.02)}
 html:root .home-book__title{font-size:clamp(1.15rem,2.2vw,1.85rem);font-weight:600}
 html:root .pv-reel__body{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px}
