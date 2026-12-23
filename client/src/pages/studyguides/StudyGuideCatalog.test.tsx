@@ -4,29 +4,52 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import { renderWithProviders } from "@/test/harness";
 import StudyGuideCatalog from "@/pages/studyguides/StudyGuideCatalog";
 import BookReviews from "@/pages/BookReviews";
+import { STOREFRONT_ITEMS } from "@/lib/storefrontCatalog";
+import guides from "../../../public/studyguides/index.json";
 import { STOREFRONT_CHECKOUT_STAGED_MESSAGE } from "@shared/storefrontCheckout";
 
 const BANNED = [/Fenton/i, /Redemption Church/i, /Gather Church/i, /former atheist/i, /Grandville/i];
 
 describe("the study guide catalog", () => {
-  it("lists 111 resources and 3 bundles, and stages checkout", async () => {
+  it("shows twelve of 111 at a time, three starters and three libraries, and finds the rest", () => {
     renderWithProviders(<StudyGuideCatalog />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Study guides and pastor resources");
     const catalog = screen.getByRole("region", { name: "Downloadable resources" });
-    expect(catalog.querySelectorAll("article")).toHaveLength(114);
     expect(catalog.querySelector("[data-bundle-count]")?.getAttribute("data-bundle-count")).toBe("3");
     expect(catalog.querySelector("[data-storefront-count]")?.getAttribute("data-storefront-count")).toBe("111");
-    expect(catalog.textContent).toContain("Individual PDF");
-    expect(catalog.textContent).toContain("Church or team license");
+    expect(catalog.querySelectorAll("article")).toHaveLength(3 + 3 + 12);
+    expect(catalog.querySelectorAll("img.sf-cover")).toHaveLength(18);
+    fireEvent.click(within(catalog).getByRole("button", { name: "Show 12 more" }));
+    expect(catalog.querySelectorAll("article")).toHaveLength(3 + 3 + 24);
+    // Every title is reachable: twelve more until none are left.
+    for (let more = within(catalog).queryByRole("button", { name: /^Show \d+ more$/ }); more; more = within(catalog).queryByRole("button", { name: /^Show \d+ more$/ })) fireEvent.click(more);
+    expect(catalog.querySelectorAll("article")).toHaveLength(3 + 3 + 111);
     expect(document.body.textContent).toContain("LiveWell Publishing");
     expect(document.body.textContent).toContain("James Bell");
     for (const banned of BANNED) expect(catalog.textContent ?? "").not.toMatch(banned);
+    // A search starts again from the top.
+    fireEvent.change(within(catalog).getByLabelText("Search resources"), { target: { value: "anger" } });
+    expect(catalog.querySelectorAll("article").length).toBeLessThan(18);
+  });
 
-    fireEvent.click(within(catalog).getAllByRole("button", { name: "Individual PDF" })[0]);
+  it("opens a title with what it is, its own page, and each price on the button that buys it", async () => {
+    renderWithProviders(<StudyGuideCatalog />);
+    const catalog = screen.getByRole("region", { name: "Downloadable resources" });
+    fireEvent.click(within(catalog).getAllByRole("button", { name: /^Anxiety/ })[0]);
+    const item = screen.getByRole("dialog");
+    expect(within(item).getByRole("heading", { name: "Anxiety" })).toBeTruthy();
+    expect(within(item).getByRole("link", { name: "See what is in this guide" }).getAttribute("href")).toBe("/studyguides/anxiety");
+    expect(within(item).getByRole("button", { name: /^Buy for your church, \$\d+$/ })).toBeTruthy();
+    fireEvent.click(within(item).getByRole("button", { name: /^Buy the PDF, \$\d+$/ }));
+    // With no checkout behind it (this test has no server), nothing is charged and the notice says so.
     await waitFor(() => {
       expect(screen.getByRole("dialog").textContent).toContain(STOREFRONT_CHECKOUT_STAGED_MESSAGE);
     });
-    expect(catalog.querySelectorAll("img.sf-cover")).toHaveLength(114);
+  });
+
+  it("links each guide's own page only where the site has one", () => {
+    const pages = new Set((guides.guides as { slug: string }[]).map((g) => g.slug));
+    for (const item of STOREFRONT_ITEMS.filter((i) => i.category === "LiveWell 5-Session Study Guide")) expect(pages.has(item.slug), item.slug).toBe(true);
   });
 });
 

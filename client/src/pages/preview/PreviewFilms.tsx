@@ -15,6 +15,7 @@ import { ArrowRight, Play, X } from "lucide-react";
 import { fetchExplorerIndex, fetchFilm, filmHref, type Film, type FilmSummary } from "@/lib/explorer";
 import { useLoad } from "../study-bible/shared";
 import { FilmMark } from "../explorer/Watch";
+import filmCount from "@/data/narrated-film-count.json";
 import "./preview.css";
 
 const FilmPlayer = lazy(() => import("../explorer/films/FilmPlayer"));
@@ -132,7 +133,7 @@ export default function PreviewFilms({ start = "books" }: { start?: string } = {
         )}
       </div>
       <Link href="/study/films" className="home-tlink pv-reel__all">
-        All {finished.length} films <ArrowRight aria-hidden="true" size={18} strokeWidth={1.75} />
+        All {filmCount.films} films <ArrowRight aria-hidden="true" size={18} strokeWidth={1.75} />
       </Link>
     </div>
   );

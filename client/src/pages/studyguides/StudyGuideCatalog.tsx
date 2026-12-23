@@ -1,9 +1,13 @@
 /**
- * /study-guides and /studyguides: the downloadable catalog.
- * 111 resources and 3 bundles. Checkout is staged (shared/storefrontCheckout.ts).
+ * /study-guides and /studyguides: the bookstore for study guides and pastor
+ * resources (111 titles and 3 bundles). Twelve at a time, by search, audience
+ * and topic. A cover opens the title in a dialog: what it is, its own page
+ * where it has one, and what each choice costs, on the button that buys it.
+ * Checkout is shared/storefrontCheckout.ts.
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
+import { X } from "lucide-react";
 import Layout from "@/components/Layout";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageHead from "@/components/art/PageHead";
@@ -13,12 +17,12 @@ import {
   STOREFRONT_BUNDLES,
   STOREFRONT_ITEMS,
   STOREFRONT_TOPICS,
-  audienceLabel,
-  priceLine,
+  usd,
   type StorefrontAudience,
   type StorefrontItem,
 } from "@/lib/storefrontCatalog";
 import { storefrontPriceId, type StorefrontTier } from "@shared/storefrontCheckout";
+import { TONES } from "@/components/nav/navPictures";
 import "@/components/storefront/storefront.css";
 
 type AudienceFilter = "all" | StorefrontAudience;
@@ -29,12 +33,120 @@ function matches(item: StorefrontItem, q: string): boolean {
   return hay.includes(q);
 }
 
+/** One thing on the shelf: a title, or a bundle of them. */
+interface Goods {
+  id: string;
+  slug: string;
+  name: string;
+  sub: string;
+  about: string;
+  scope: string;
+  cover: string;
+  individual: number;
+  church: number | null;
+  /** The guide's own page, where it has one. */
+  page: string | null;
+}
+
+const PAGE = 12;
+/** The first shelf: three guides most groups can begin with. */
+const FIRST = ["believe", "anxiety", "waiting-for-the-light"];
+
+/** "Anxiety: A Bible Study on Worry" is a name and the line under it. */
+function nameAndLine(title: string): [string, string] {
+  const at = title.indexOf(": ");
+  return at > 0 ? [title.slice(0, at), title.slice(at + 2)] : [title, ""];
+}
+const churchPrice = (slug: string, usdPrice: number) => (storefrontPriceId(slug, "church") ? usdPrice : null);
+
+function fromItem(item: StorefrontItem): Goods {
+  const [name, line] = nameAndLine(item.title);
+  return {
+    id: item.id,
+    slug: item.slug,
+    name,
+    sub: line || item.summary,
+    about: line ? item.summary : "",
+    scope: `${item.scope}. ${item.topic}.`,
+    cover: item.cover,
+    individual: item.recommendedPriceUsd,
+    church: churchPrice(item.slug, item.churchLicensePriceUsd),
+    page: item.category === "LiveWell 5-Session Study Guide" ? `/studyguides/${item.slug}` : null,
+  };
+}
+
+function Shelf({ goods, onOpen, big, first = 0 }: { goods: Goods[]; onOpen: (g: Goods) => void; big?: boolean; first?: number }) {
+  return (
+    <ul className={big ? "sf-shelf sf-shelf--big" : "sf-shelf"}>
+      {goods.map((g, i) => (
+        <li key={g.id}>
+          <article id={g.id}>
+            <button type="button" className="sf-good" aria-haspopup="dialog" onClick={() => onOpen(g)}>
+              <span className={`sf-stand lw-ground lw-ground--${TONES[(i + first) % TONES.length]}`}>
+                <img className="sf-cover" src={g.cover} alt="" width={600} height={800} loading={big ? undefined : "lazy"} />
+              </span>
+              <span className="sf-good__name">{g.name}</span>
+              <span className="sf-good__sub">{g.sub}</span>
+              <span className="sf-good__price">{usd(g.individual)}</span>
+            </button>
+          </article>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The title that was opened, with what each choice costs. */
+function Opened({ goods, onClose, onBuy }: { goods: Goods; onClose: () => void; onBuy: (tier: StorefrontTier) => void }) {
+  const box = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = box.current;
+    if (!d || d.open) return;
+    if (typeof d.showModal === "function") d.showModal();
+    else d.setAttribute("open", "");
+  }, []);
+  return (
+    <dialog
+      ref={box}
+      className="sf-item"
+      aria-labelledby="sf-item-title"
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) box.current?.close?.();
+      }}
+    >
+      <div className="sf-item__in">
+        <span className="sf-stand lw-ground lw-ground--clay">
+          <img className="sf-cover" src={goods.cover} alt="" width={600} height={800} />
+        </span>
+        <div className="sf-item__words">
+          <h2 id="sf-item-title">{goods.name}</h2>
+          <p className="sf-sub">{goods.sub}</p>
+          {goods.about && <p>{goods.about}</p>}
+          <p className="sf-meta">{goods.scope}</p>
+          <CheckoutButtons individual={goods.individual} church={goods.church} onBuy={onBuy} />
+          {goods.page && (
+            <Link href={goods.page} className="sf-item__page">
+              See what is in this guide
+            </Link>
+          )}
+        </div>
+        <button type="button" className="sf-item__close" aria-label="Close" onClick={() => (box.current?.close ? box.current.close() : onClose())}>
+          <X size={22} strokeWidth={1.75} aria-hidden="true" />
+        </button>
+      </div>
+    </dialog>
+  );
+}
+
 export default function StudyGuideCatalog() {
   const checkout = useStagedCheckout();
   const sessionId = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("session_id") : null;
   const [audience, setAudience] = useState<AudienceFilter>("all");
   const [topic, setTopic] = useState("all");
   const [query, setQuery] = useState("");
+  const [count, setCount] = useState(PAGE);
+  const [opened, setOpened] = useState<Goods | null>(null);
 
   const q = query.trim().toLowerCase();
   const pricedItems = useMemo(
@@ -58,24 +170,31 @@ export default function StudyGuideCatalog() {
     return q ? inTopic.filter((item) => matches(item, q)) : inTopic;
   }, [audienceItems, topic, topics, q]);
 
-  function buy(
-    item: { slug: string; title: string; recommendedPriceUsd: number; churchLicensePriceUsd: number },
-    tier: StorefrontTier,
-  ) {
-    checkout.buy({
-      slug: item.slug,
-      title: item.title,
-      tier,
-      individual: item.recommendedPriceUsd,
-      church: storefrontPriceId(item.slug, "church") ? item.churchLicensePriceUsd : null,
-    });
+  const bundles: Goods[] = pricedBundles.map((b) => ({
+    id: b.slug,
+    slug: b.slug,
+    name: b.title.replace(/ \(.*\)$/, ""),
+    sub: b.line,
+    about: "",
+    scope: `${/\((.*)\)$/.exec(b.title)?.[1] ?? "Bundle"}.`,
+    cover: b.cover,
+    individual: b.recommendedPriceUsd,
+    church: churchPrice(b.slug, b.churchLicensePriceUsd),
+    page: null,
+  }));
+  const starters = FIRST.map((slug) => pricedItems.find((i) => i.slug === slug)).filter((i): i is StorefrontItem => !!i).map(fromItem);
+  const seen = shown.slice(0, count);
+
+  function buy(goods: Goods, tier: StorefrontTier) {
+    setOpened(null);
+    checkout.buy({ slug: goods.slug, title: goods.name, tier, individual: goods.individual, church: goods.church });
   }
 
   return (
     <Layout>
       <SEOMeta
         title="Downloadable Study Guides and Pastor Resources"
-        description="Downloadable study guides and pastor resources from LiveWell Publishing. Individual and church prices are staged for review."
+        description="Downloadable study guides and pastor resources from LiveWell Publishing. Print one, gather a few people, and lead it."
         url={`${SITE_URL}/studyguides`}
       />
 
@@ -83,10 +202,15 @@ export default function StudyGuideCatalog() {
         door="LiveWell Publishing"
         doorHref="/"
         title="Study guides and pastor resources"
-        line="James Bell"
+        line="PDFs by James Bell for readers, groups and pastors. Print one, gather a few people, and lead it."
         plate="table"
+        className="pg-head--big"
+        action={
+          <a className="btn" href="#every-guide">
+            Browse {pricedItems.length} titles
+          </a>
+        }
       >
-        <p className="pg-head__lede">Paid PDFs for readers, groups, and pastors.</p>
         {sessionId ? (
           <p className="pg-head__lede">
             <a className="btn" href={`/api/storefront/pdf?session_id=${encodeURIComponent(sessionId)}`}>
@@ -98,26 +222,17 @@ export default function StudyGuideCatalog() {
 
       <section className="sf-sec" aria-label="Downloadable resources">
         <div className="sf-wrap">
-          <p className="sf-kicker">Featured bundles</p>
-          <h2 className="sf-h2">Three libraries</h2>
-          <ul className="sf-grid sf-grid--flagship" data-bundle-count={pricedBundles.length}>
-            {pricedBundles.map((bundle) => (
-              <li key={bundle.slug}>
-                <article className="sf-card sf-card--flagship" id={bundle.slug}>
-                  <img className="sf-cover" src={bundle.cover} alt="" width={600} height={800} />
-                  <p className="sf-badge">Bundle</p>
-                  <h3 className="sf-title">{bundle.title}</h3>
-                  <p className="sf-summary">{bundle.line}</p>
-                  <p className="sf-price">{priceLine(bundle.recommendedPriceUsd, storefrontPriceId(bundle.slug, "church") ? bundle.churchLicensePriceUsd : null)}</p>
-                  <CheckoutButtons church={Boolean(storefrontPriceId(bundle.slug, "church"))} onBuy={(tier) => buy(bundle, tier)} />
-                </article>
-              </li>
-            ))}
-          </ul>
+          <h2 className="sf-h2">Good places to start</h2>
+          <Shelf goods={starters} onOpen={setOpened} big />
 
-          <h2 className="sf-h2">All resources</h2>
+          <h2 className="sf-h2">Three libraries</h2>
+          <div data-bundle-count={bundles.length}>
+            <Shelf goods={bundles} onOpen={setOpened} big first={1} />
+          </div>
+
+          <h2 className="sf-h2" id="every-guide">Every guide and resource</h2>
           <div className="sf-tools">
-            <div className="sf-tabs" role="tablist" aria-label="Audience">
+            <div className="sf-tabs" role="group" aria-label="Audience">
               {(
                 [
                   ["all", "All resources"],
@@ -133,6 +248,7 @@ export default function StudyGuideCatalog() {
                   onClick={() => {
                     setAudience(id);
                     setTopic("all");
+                    setCount(PAGE);
                   }}
                 >
                   {label}
@@ -147,7 +263,10 @@ export default function StudyGuideCatalog() {
                 id="sf-topic"
                 className="sf-select"
                 value={topics.includes(topic) ? topic : "all"}
-                onChange={(e) => setTopic(e.target.value)}
+                onChange={(e) => {
+                  setTopic(e.target.value);
+                  setCount(PAGE);
+                }}
               >
                 <option value="all">All topics</option>
                 {topics.map((name) => (
@@ -164,36 +283,30 @@ export default function StudyGuideCatalog() {
                 className="sf-search"
                 type="search"
                 value={query}
-                placeholder="Search titles"
-                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search: grief, elders, marriage"
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setCount(PAGE);
+                }}
               />
             </div>
           </div>
 
-          <p className="sf-count" data-storefront-count={pricedItems.length} data-shown={shown.length}>
+          <p className="sf-count" role="status" data-storefront-count={pricedItems.length} data-shown={shown.length}>
             {shown.length} {shown.length === 1 ? "resource" : "resources"}
           </p>
 
           {shown.length === 0 ? (
             <p className="sf-lead">Nothing matches. Try another word, or show all resources.</p>
           ) : (
-            <ul className="sf-grid">
-              {shown.map((item) => (
-                <li key={item.id}>
-                  <article className="sf-card" id={item.id} data-audience={item.audience}>
-                    <img className="sf-cover" src={item.cover} alt="" width={600} height={800} loading="lazy" />
-                    <p className="sf-badge">{audienceLabel(item.audience)}</p>
-                    <h3 className="sf-title">{item.title}</h3>
-                    <p className="sf-summary">{item.summary}</p>
-                    <p className="sf-meta">
-                      {item.scope}. {item.topic}.
-                    </p>
-                    <p className="sf-price">{priceLine(item.recommendedPriceUsd, storefrontPriceId(item.slug, "church") ? item.churchLicensePriceUsd : null)}</p>
-                    <CheckoutButtons church={Boolean(storefrontPriceId(item.slug, "church"))} onBuy={(tier) => buy(item, tier)} />
-                  </article>
-                </li>
-              ))}
-            </ul>
+            <Shelf goods={seen.map(fromItem)} onOpen={setOpened} />
+          )}
+          {count < shown.length && (
+            <p className="sf-moreline">
+              <button type="button" className="btn" onClick={() => setCount(count + PAGE)}>
+                Show {Math.min(PAGE, shown.length - count)} more
+              </button>
+            </p>
           )}
 
           <div className="sf-links">
@@ -206,6 +319,7 @@ export default function StudyGuideCatalog() {
           </div>
         </div>
       </section>
+      {opened && <Opened goods={opened} onClose={() => setOpened(null)} onBuy={(tier) => buy(opened, tier)} />}
       <StagedCheckoutDialog target={checkout.target} onClose={checkout.close} />
     </Layout>
   );

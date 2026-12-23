@@ -191,6 +191,9 @@ export default function Home() {
                 <span key={i}>{i > 0 && " "}{part}{i < parts.length - 1 && "."}</span>
               ))}
             </h1>
+            <Link href="/start" className="btn home-hero__go">
+              Find where to begin
+            </Link>
             <HomeFind />
           </div>
           <div className="home-hero__more">

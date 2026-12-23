@@ -60,18 +60,18 @@ describe("/books ebook shelf", () => {
     const shelf = screen.getByRole("region", { name: "The books" });
     const text = shelf.textContent ?? "";
     expect(text).not.toContain("No price is set");
-    expect(text).toContain("Individual PDF $6.99.");
+    expect(text).toContain("Buy the PDF, $6.99");
     expect(shelf.querySelector('img[src="/covers/press/the-end-of-christian-america-400.webp"]')).not.toBeNull();
 
     const raising = within(shelf).getByRole("heading", { name: "Raising Believers" }).closest("article");
     expect(raising).not.toBeNull();
-    expect(raising!.textContent).toContain("Individual PDF $6.99.");
-    expect(within(raising as HTMLElement).getByRole("button", { name: "Individual PDF" })).toBeTruthy();
-    expect(within(raising as HTMLElement).queryByRole("button", { name: "Church license" })).toBeNull();
+    expect(raising!.textContent).toContain("Buy the PDF, $6.99");
+    expect(within(raising as HTMLElement).getByRole("button", { name: "Buy the PDF, $6.99" })).toBeTruthy();
+    expect(within(raising as HTMLElement).queryByRole("button", { name: /^Buy for your church, \$/ })).toBeNull();
 
     const elders = within(shelf).getByRole("heading", { name: "What Elders Are For" }).closest("article");
     expect(elders).not.toBeNull();
-    expect(within(elders as HTMLElement).getByRole("button", { name: "Church license" })).toBeTruthy();
+    expect(within(elders as HTMLElement).getByRole("button", { name: /^Buy for your church, \$/ })).toBeTruthy();
 
     const nineHeadings = [
       "The Deconstruction of Faith",
@@ -88,10 +88,10 @@ describe("/books ebook shelf", () => {
       const card = within(shelf).getByRole("heading", { name: title }).closest("article");
       expect(card, title).not.toBeNull();
       expect(card!.textContent).toContain("$6.99");
-      expect(within(card as HTMLElement).queryByRole("button", { name: "Church license" })).toBeNull();
+      expect(within(card as HTMLElement).queryByRole("button", { name: /^Buy for your church, \$/ })).toBeNull();
     }
 
-    fireEvent.click(within(raising as HTMLElement).getByRole("button", { name: "Individual PDF" }));
+    fireEvent.click(within(raising as HTMLElement).getByRole("button", { name: "Buy the PDF, $6.99" }));
   });
 });
 

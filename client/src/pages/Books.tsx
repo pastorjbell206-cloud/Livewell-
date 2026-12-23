@@ -13,7 +13,6 @@ import { SITE_URL, ogImageUrl } from "@/lib/site";
 import { KDP_BOOKS, KDP_COMING_SOON, KDP_FLAGSHIPS, type KdpBook } from "@/lib/kdpBooks";
 import { SHELF_ITEMS } from "@/lib/shelfItems";
 import { booksShelfOffer } from "@/lib/booksShelfPricing";
-import { priceLine } from "@/lib/storefrontCatalog";
 import { CheckoutButtons, StagedCheckoutDialog, useStagedCheckout } from "@/components/storefront/StagedCheckout";
 import "@/components/storefront/storefront.css";
 
@@ -94,9 +93,9 @@ export default function Books() {
                     <h3 className="sf-title">{item.page ? <Link href={item.page}>{item.title}</Link> : item.title}</h3>
                     <p className="sf-sub">{item.subtitle.replace(/\s+—\s+/g, ". ")}</p>
                     <p className="sf-summary">{item.line}</p>
-                    <p className="sf-price">{priceLine(paid.individual, paid.church)}</p>
                     <CheckoutButtons
-                      church={paid.church != null}
+                      individual={paid.individual}
+                      church={paid.church}
                       onBuy={(tier) =>
                         checkout.buy({
                           slug: paid.slug,
@@ -114,9 +113,6 @@ export default function Books() {
           </ul>
           <StagedCheckoutDialog target={checkout.target} onClose={checkout.close} />
 
-          <p className="sf-lead" style={{ marginTop: "var(--s-4)" }}>
-            Kindle and paperback buttons turn on when an ASIN is set. Until then they are not links.
-          </p>
           <div className="sf-links">
             <Link href="/studyguides" className="btn--text">
               Downloadable study guides and pastor resources

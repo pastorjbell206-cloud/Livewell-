@@ -11,7 +11,8 @@
 import { DISCIPLINES } from "@/pages/preview/disciplines";
 import filmHeads from "@/data/narrated-film-heads.json";
 import filmPages from "@/data/narrated-film-pages.json";
-import { ACADEMY_PROGRAMS, ACADEMY_ROOMS, MENU_DOORS, menuDoorForPath } from "@/components/nav/menu";
+import { ACADEMY_PROGRAMS, ACADEMY_ROOMS, MENU_DOORS, menuDoorForPath, MENU_FEATURE, type MenuId } from "@/components/nav/menu";
+import { picturedRooms } from "@/components/nav/navPictures";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -130,7 +131,7 @@ describe("the header", () => {
     expect(MENU_DOORS[0].rooms.map((r) => r.href)).toEqual(DISCIPLINES.map((d) => `/explore/${d.id}`));
   });
 
-  it("opens each door's panel on its rooms in pictures, then Everything in the door and Start here", () => {
+  it("opens each door's panel on its one large picture, then its other rooms, each with its own drawing, then Everything in the door and Start here", () => {
     renderWithProviders(<MinimalNav />);
     for (const door of MENU_DOORS) {
       const button = screen.getByRole("button", { name: new RegExp(`^${door.name}$`) });
@@ -138,9 +139,15 @@ describe("the header", () => {
       expect(button.getAttribute("aria-expanded")).toBe("true");
       const panel = document.getElementById(`sn-panel-${door.id}`)!;
       const shown = within(panel).getAllByRole("link").map((a) => a.getAttribute("href"));
-      expect(shown, door.name).toEqual([...door.rooms.map((r) => r.href), door.page.href, START_LINK.href]);
-      expect(panel.querySelectorAll(".sn-way__art"), door.name).toHaveLength(door.rooms.length);
-      for (const r of door.rooms) {
+      const feature = MENU_FEATURE[door.id as unknown as MenuId];
+      const rooms = door.rooms.filter((r) => r.href !== feature.href);
+      expect(shown, door.name).toEqual([feature.href, ...rooms.map((r) => r.href), door.page.href, START_LINK.href]);
+      expect(panel.querySelector(".sn-feature")!.textContent).toContain(feature.action);
+      expect(panel.querySelectorAll(".sn-way__art"), door.name).toHaveLength(rooms.length);
+      // No drawing twice in one menu, the large one included.
+      const plates = [feature.plate, ...picturedRooms(door).map((r) => r.plate)];
+      expect(new Set(plates).size, `${door.name}: ${plates.join(", ")}`).toBe(plates.length);
+      for (const r of rooms) {
         const a = within(panel).getByRole("link", { name: new RegExp(`^${r.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`) });
         expect(a.textContent).toContain(r.line);
       }
@@ -221,16 +228,19 @@ describe("the header", () => {
 });
 
 describe("the phone sheet", () => {
-  it("leads with Start here, the eight disciplines as pictures, the other five doors, then Find Help, My Library, Everything and Subscribe", () => {
+  it("leads with the six doors as picture rows, then Start here, Find Help, My Library, Everything and Subscribe", () => {
     renderWithProviders(<MinimalNav />);
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
     const sheet = document.getElementById("mobile-nav-panel")!;
     const links = within(sheet).getAllByRole("link");
     expect(links[0].getAttribute("href")).toBe("/start");
-    expect(links.slice(1, 9).map((a) => a.getAttribute("href"))).toEqual(DISCIPLINES.map((d) => `/explore/${d.id}`));
-    expect(sheet.querySelectorAll(".sn-sheet-way__art")).toHaveLength(8);
+    expect(sheet.querySelectorAll(".sn-sheet-door__art")).toHaveLength(6);
     const doorNames = Array.from(sheet.querySelectorAll(".sn-sheet-door")).map((el) => el.textContent);
-    expect(doorNames).toEqual(MENU_NAMES.slice(1));
+    expect(doorNames).toEqual([...MENU_NAMES]);
+    // Explore still opens on the eight disciplines.
+    fireEvent.click(within(sheet).getByRole("button", { name: "Explore" }));
+    const inside = within(document.getElementById("sn-sheet-explore")!).getAllByRole("link").map((a) => a.getAttribute("href"));
+    expect(inside).toEqual(expect.arrayContaining(DISCIPLINES.map((d) => `/explore/${d.id}`)));
     for (const [name, href] of [["Find Help", "/help"], ["My Library", "/my-library"], [EVERYTHING_ENTRY.name, "/explore"], ["Subscribe", "/subscribe"]]) {
       expect(within(sheet).getAllByRole("link", { name }).some((a) => a.getAttribute("href") === href), name).toBe(true);
     }
@@ -241,14 +251,14 @@ describe("the phone sheet", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
     const sheet = document.getElementById("mobile-nav-panel")!;
     fireEvent.click(within(sheet).getByRole("button", { name: "Churches" }));
-    expect(within(sheet).getByRole("link", { name: "Small group study guides" }).getAttribute("href")).toBe("/studyguides");
+    expect(within(sheet).getByRole("link", { name: "See the study guides" }).getAttribute("href")).toBe("/studyguides");
     expect(sheet.querySelectorAll(".sn-sheet-room__art").length).toBeGreaterThan(0);
     const families = within(sheet).getByRole("button", { name: "Families" });
     fireEvent.mouseDown(families);
-    expect(within(sheet).getByRole("link", { name: "Small group study guides" })).toBeTruthy();
+    expect(within(sheet).getByRole("link", { name: "See the study guides" })).toBeTruthy();
     fireEvent.click(families);
-    expect(within(sheet).getByRole("link", { name: "Tonight's devotion" }).getAttribute("href")).toBe("/family/tonight");
-    expect(within(sheet).queryByRole("link", { name: "Small group study guides" })).toBeNull();
+    expect(within(sheet).getByRole("link", { name: "Open tonight's devotion" }).getAttribute("href")).toBe("/family/tonight");
+    expect(within(sheet).queryByRole("link", { name: "See the study guides" })).toBeNull();
   });
 });
 

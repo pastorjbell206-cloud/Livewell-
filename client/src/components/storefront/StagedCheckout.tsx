@@ -4,7 +4,7 @@ import {
   STOREFRONT_CHECKOUT_STAGED_MESSAGE,
   type StorefrontTier,
 } from "@shared/storefrontCheckout";
-import { priceLine } from "@/lib/storefrontCatalog";
+import { priceLine, usd } from "@/lib/storefrontCatalog";
 
 export interface CheckoutTarget {
   slug: string;
@@ -14,21 +14,25 @@ export interface CheckoutTarget {
   church: number | null;
 }
 
+/** What each button buys and what it costs, on the button itself. */
 export function CheckoutButtons({
   onBuy,
-  church = true,
+  individual,
+  church,
 }: {
   onBuy: (tier: StorefrontTier) => void;
-  church?: boolean;
+  individual: number;
+  /** The church price, or null when the title has no church license. */
+  church: number | null;
 }) {
   return (
     <div className="sf-actions">
       <button type="button" className="btn" onClick={() => onBuy("individual")}>
-        Individual PDF
+        Buy the PDF, {usd(individual)}
       </button>
-      {church ? (
+      {church != null ? (
         <button type="button" className="btn btn--quiet" onClick={() => onBuy("church")}>
-          Church license
+          Buy for your church, {usd(church)}
         </button>
       ) : null}
     </div>

@@ -27,15 +27,19 @@ export default function HomeBooks() {
             return (
               <li key={slug}>
                 <Link href={book.href} className="home-book">
+                  <span className="home-book__stand">
                   <img
                     className="home-book__cover"
                     src={book.thumb}
+                    srcSet={`${book.thumb} 400w, ${book.cover} 800w`}
+                    sizes="(max-width: 760px) 30vw, 260px"
                     width={400}
                     height={640}
                     alt={book.alt}
                     loading="lazy"
                     decoding="async"
                   />
+                  </span>
                   <span className="home-book__title">{book.title}</span>
                 </Link>
               </li>

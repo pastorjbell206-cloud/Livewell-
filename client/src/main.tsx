@@ -17,6 +17,7 @@ import { holdPrerenderedPage } from "@/lib/prerender-hold";
 import { markArea } from "@/lib/area";
 import "./styles/black-and-gold.css";
 import "./styles/reading.css";
+import "./styles/illustrated.css";
 
 // The page's part of the site, for its colour (lib/area.ts), before the first paint.
 markArea(window.location.pathname);

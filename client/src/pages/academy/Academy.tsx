@@ -45,6 +45,7 @@ export default function Academy() {
       />
       <div className="tk-page ac-page">
         <InnerHead
+          className="pg-head--big"
           path="/academy"
           title="The LiveWell Academy"
           line={ACADEMY_LINE}

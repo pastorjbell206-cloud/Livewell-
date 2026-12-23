@@ -25,6 +25,13 @@ import { Link } from "wouter";
 import Plate, { type PlateName } from "./Plate";
 import PlateFrame from "./PlateFrame";
 
+/** The ground each drawing stands on in a page top (styles/illustrated.css). */
+type PlateTone = "clay" | "blue" | "olive" | "gold";
+export const PLATE_TONE: Record<PlateName, PlateTone> = {
+  book: "blue", basilica: "olive", lantern: "blue", house: "clay", tree: "olive", jar: "clay", compass: "blue", quill: "gold", books: "clay",
+  letter: "gold", jars: "clay", tomb: "blue", table: "clay", arch: "gold", lens: "blue", sundial: "olive", lectern: "gold",
+};
+
 export interface PageHeadProps {
   /** The door this page belongs to ("Bible", "About"): a small label over the title. */
   door?: ReactNode;
@@ -40,6 +47,8 @@ export interface PageHeadProps {
   size?: "door" | "inner";
   /** A plate from the kit, shown in its frame. */
   plate?: PlateName;
+  /** The ground the picture stands on, when `art` is itself a plate (InnerHead). A `plate` brings its own. */
+  tone?: PlateTone;
   /** Any other picture for the frame (a portrait), in place of a plate. */
   art?: ReactNode;
   /** Anything that must stay with the head (a jump list, a second short paragraph). */
@@ -61,6 +70,7 @@ export default function PageHead({
   action,
   size = "inner",
   plate,
+  tone,
   art,
   children,
   titleId,
@@ -71,7 +81,7 @@ export default function PageHead({
   const picture = art ?? (plate ? <Plate name={plate} decorative /> : null);
   const cls = `pg-head pg-head--${size}${picture ? " pg-head--art" : ""}${className ? ` ${className}` : ""}`;
   return (
-    <div className={cls}>
+    <div className={cls} data-tone={tone ?? (plate && !art ? PLATE_TONE[plate] : undefined)}>
       <div className="pg-head__inner" style={width ? ({ "--pg-w": width } as CSSProperties) : undefined}>
         <div className="pg-head__words">
           {door && <p className="eyebrow pg-head__eyebrow">{doorHref ? <Link href={doorHref}>{door}</Link> : door}</p>}
