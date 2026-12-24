@@ -173,28 +173,30 @@ export default function BookCase({ books, start = "john" }: { books: BibleBook[]
   return (
     <div className="bc">
       <div className="bc-tools">
-        <div className="hs-legend bc-legend" role="group" aria-label="Show one kind of writing">
-          {KINDS.map(({ kind: k, label }) => (
-            <button
-              key={k}
-              type="button"
-              className={`home-chip sp-${k}`}
-              aria-pressed={kind === k}
-              disabled={asList}
-              onClick={() => {
-                const next = kind === k ? null : k;
-                setKind(next);
-                if (next && meta) {
-                  const first = books.findIndex((b) => KIND_OF[meta[b.name]?.genre ?? ""] === next);
-                  if (first >= 0) show(first);
-                }
-              }}
-            >
-              <i aria-hidden="true" />
-              {label}
-            </button>
-          ))}
-        </div>
+        {/* The kinds light up spines on the shelf, so the list has no use for them. */}
+        {!asList && (
+          <div className="hs-legend bc-legend" role="group" aria-label="Show one kind of writing">
+            {KINDS.map(({ kind: k, label }) => (
+              <button
+                key={k}
+                type="button"
+                className={`home-chip sp-${k}`}
+                aria-pressed={kind === k}
+                onClick={() => {
+                  const next = kind === k ? null : k;
+                  setKind(next);
+                  if (next && meta) {
+                    const first = books.findIndex((b) => KIND_OF[meta[b.name]?.genre ?? ""] === next);
+                    if (first >= 0) show(first);
+                  }
+                }}
+              >
+                <i aria-hidden="true" />
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         <button type="button" className="home-chip bc-view" aria-pressed={asList} onClick={() => setAsList((v) => !v)}>
           {asList ? <Library aria-hidden="true" size={18} strokeWidth={1.75} /> : <LayoutList aria-hidden="true" size={18} strokeWidth={1.75} />}
           {asList ? "As a shelf" : "As a list"}

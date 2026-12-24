@@ -27,17 +27,16 @@ export const clusterFor = (path: string): Cluster | undefined => BY_PAGE.get(pat
  * starts below the screen.
  */
 const STILL_MS = 600;
-function usePageSettled(on: boolean): boolean {
-  const [settled, setSettled] = useState(false);
+function usePageSettled(path: string, on: boolean): boolean {
+  const [settledPath, setSettledPath] = useState<string | null>(null);
   useEffect(() => {
-    setSettled(false);
     if (!on) return;
     const main = document.getElementById("main");
     if (!main) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const wait = () => {
       clearTimeout(timer);
-      if (pageIsReady(main)) timer = setTimeout(() => setSettled(true), STILL_MS);
+      if (pageIsReady(main)) timer = setTimeout(() => setSettledPath(path), STILL_MS);
     };
     const changes = new MutationObserver(wait);
     changes.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-lw-loading"] });
@@ -49,14 +48,14 @@ function usePageSettled(on: boolean): boolean {
       changes.disconnect();
       sizes?.disconnect();
     };
-  }, [on]);
-  return settled;
+  }, [path, on]);
+  return on && settledPath === path;
 }
 
 export default function ClusterMain() {
   const [path] = useLocation();
   const c = clusterFor(path);
-  const settled = usePageSettled(Boolean(c));
+  const settled = usePageSettled(path, Boolean(c));
   if (!c || !settled) return null;
   return (
     <div style={{ background: "var(--bone)", padding: "0 var(--gutter) var(--s-5)" }}>

@@ -176,7 +176,12 @@ jobs:
         run: node scripts/lighthouse-median.mjs http://localhost:4173/study/bible/john/3 chapter --min performance=70,accessibility=95,seo=95 --max-cls 0.1
       - name: Lighthouse (an essay, three runs)
         if: always()
-        run: node scripts/lighthouse-median.mjs http://localhost:4173/writing/what-post-christian-means essay --min performance=70,accessibility=95,seo=95 --max-cls 0.1
+        run: node scripts/lighthouse-median.mjs http://localhost:4173/writing/what-post-christian-means essay --min performance=80,accessibility=95,seo=95 --max-cls 0.1
+      # A Find Help page: its saved text must be as large as the live text, or
+      # the browser counts the late redraw (5 s instead of 1 s, 2026-12-24).
+      - name: Lighthouse (a Find Help page, three runs)
+        if: always()
+        run: node scripts/lighthouse-median.mjs http://localhost:4173/help/anxiety help --min performance=80,accessibility=95,seo=95 --max-cls 0.1
       - name: Axe (home)
         run: |
           # axe exits 1 on real accessibility violations and 2 on environment

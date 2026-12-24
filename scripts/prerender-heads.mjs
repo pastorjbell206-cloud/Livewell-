@@ -421,7 +421,7 @@ function extractReadableText(obj, acc = [], depth = 0) {
   }
   if (obj && typeof obj === "object") {
     // Prefer the fields most likely to be prose, in a sensible reading order.
-    const ordered = ["heading", "title", "kicker", "subtitle", "summary", "body", "content", "text", "sections", "chapters", "parts"];
+    const ordered = ["heading", "title", "kicker", "subtitle", "summary", "intro", "body", "content", "text", "sections", "chapters", "parts"];
     const keys = [...ordered.filter((k) => k in obj), ...Object.keys(obj).filter((k) => !ordered.includes(k))];
     for (const k of keys) {
       if (["slug", "id", "url", "href", "image", "coverImage", "author", "date", "readTime", "group", "topic", "pillar"].includes(k)) continue;
@@ -459,7 +459,7 @@ function safeProseHtml(html) {
 }
 
 /** Build the crawlable <article> body block for #root. */
-function renderArticleBody({ title, subtitle, contentHtml, sectionLabel, published, modified, related, summary, leadHtml }) {
+function renderArticleBody({ title, subtitle, bare, contentHtml, sectionLabel, published, modified, related, summary, leadHtml }) {
   const parts = [
     `<article itemscope itemtype="https://schema.org/Article">`,
     sectionLabel ? `<p class="pre-eyebrow">${escapeHtml(sectionLabel)}</p>` : "",
@@ -467,7 +467,7 @@ function renderArticleBody({ title, subtitle, contentHtml, sectionLabel, publish
     subtitle ? `<p class="pre-subtitle">${escapeHtml(subtitle)}</p>` : "",
     leadHtml || "",
     summary ? `<aside aria-label="In short"><p class="pre-eyebrow">In short</p><p>${escapeHtml(summary)}</p></aside>` : "",
-    bylineHtml(AUTHOR_NAME, published, modified),
+    bare ? "" : bylineHtml(AUTHOR_NAME, published, modified),
     `<div itemprop="articleBody">`,
     contentHtml,
     `</div>`,
@@ -476,6 +476,31 @@ function renderArticleBody({ title, subtitle, contentHtml, sectionLabel, publish
   ];
   // writeRoute wraps this in .prerender-content (styled in index.css).
   return parts.filter(Boolean).join("\n");
+}
+
+/**
+ * The top of a Find Help page, in the order the page itself has it
+ * (client/src/pages/help/CarePage.tsx): on a sensitive subject the crisis
+ * lines come first, before the page's own code has arrived.
+ */
+function careBody(e, contentObj) {
+  const { answer, ...rest } = contentObj;
+  const crisis = e.sensitivity && e.sensitivity !== "ordinary"
+    ? `<p class="pre-crisis">In danger or thinking about ending your life? Call or text <a class="crisis-tap" href="tel:988">988</a>, text <a class="crisis-tap" href="sms:741741?&amp;body=HOME">HOME to 741741</a>, or call <a class="crisis-tap" href="tel:911">911</a>. <a href="/help#help-now">More help lines</a></p>`
+    : "";
+  return [
+    `<article itemscope itemtype="https://schema.org/Article">`,
+    `<header class="pre-care">`,
+    crisis,
+    `<nav aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/help">Find Help</a></li><li><a href="/help/${escapeHtml(e.slug)}">${escapeHtml(e.title)}</a></li></ol></nav>`,
+    `<h1 itemprop="headline">${escapeHtml(e.title)}</h1>`,
+    mdToHtml(answer ?? ""),
+    `</header>`,
+    `<div itemprop="articleBody">`,
+    ...extractReadableText(rest).map((p) => mdToHtml(p)).filter(Boolean),
+    `</div>`,
+    `</article>`,
+  ].filter(Boolean).join("\n");
 }
 
 /** Turn a content object (or raw markdown) into the injected body HTML. */
@@ -504,17 +529,22 @@ function inShortHtml(box) {
   return `<aside class="in-short" aria-label="In short"><h2>${escapeHtml(box.question)}</h2><p><strong>In short.</strong> ${escapeHtml(box.text)}</p></aside>`;
 }
 
-function bodyFromContent({ title, subtitle, sectionLabel, markdown, contentObj, published, modified, related, summary, routePath }) {
+function bodyFromContent({ title, subtitle, bare, sectionLabel, markdown, contentObj, published, modified, related, summary, routePath }) {
   let contentHtml = "";
   if (markdown) {
     contentHtml = isHtmlBody(markdown) ? safeProseHtml(markdown) : mdToHtml(markdown);
   } else if (contentObj) {
-    const paras = extractReadableText(contentObj);
+    // The title and the line under it are already above the text; a file that
+    // opens by repeating them would say each twice.
+    const said = new Set([title, subtitle].filter(Boolean).map((s) => String(s).trim()));
+    const paras = extractReadableText(contentObj).filter((p, i) => i > 5 || !said.has(p));
     contentHtml = paras.map((p) => mdToHtml(p)).filter(Boolean).join("\n");
   }
   const leadHtml = inShortHtml(answerBox(routePath));
   if (!contentHtml && !related && !leadHtml) return "";
-  return renderArticleBody({ title, subtitle, contentHtml, sectionLabel, published, modified, related, summary: summary || "", leadHtml });
+  // `bare`: the page itself opens straight onto its text, with no line or
+  // byline under the title; "byline" leaves out the byline alone.
+  return renderArticleBody({ title, subtitle: bare === true ? undefined : subtitle, bare, contentHtml, sectionLabel, published, modified, related, summary: summary || "", leadHtml });
 }
 
 function articleSchema(post, url, image) {
@@ -1085,6 +1115,60 @@ const PAGE_BODIES = {
         `<p>${escapeHtml(disclosure)} Links use ?tag=${escapeHtml(tag)}.</p>`,
         `<p><a href="/books">Books by James Bell</a></p>`,
         `<p><a href="/studyguides">Downloadable study guides and pastor resources</a></p>`,
+      ]),
+    };
+  },
+  // Three pages whose words arrive by fetch, so a crawler read an empty page
+  // until 2026-12-24: the short answers, the glossary, the traditions. Each
+  // carries its own data file's words, and nothing else.
+  "/theology/questions": async () => {
+    const qs = readJsonSafe("client/public/theology/questions.json")?.questions ?? [];
+    if (!qs.length) return null;
+    const groups = [...new Set(qs.map((q) => q.category))];
+    return {
+      schemas: [{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: qs.map((q) => ({ "@type": "Question", name: q.question, acceptedAnswer: { "@type": "Answer", text: q.shortAnswer } })),
+      }],
+      html: article([
+        `<h1>More questions, answered short</h1>`,
+        `<p class="pre-lede">Nobody starts by searching for a doctrine. They start with a question that keeps them up at night. Here are the real ones, answered plainly and without flinching, each one opening a door to the fuller study behind it. The plain-language versions live at <a href="/answers">questions people ask</a>.</p>`,
+        ...groups.map((g, i) => far(i, g, qs.filter((q) => q.category === g).map((q) =>
+          `<h3>${escapeHtml(q.question)}</h3>\n${mdToHtml(q.shortAnswer)}${q.doctrine ? `<p><a href="/theology/doctrine/${escapeHtml(q.doctrine)}">${escapeHtml(q.doctrineTitle)}</a></p>` : ""}`).join("\n"))),
+      ]),
+    };
+  },
+  "/theology/glossary": async () => {
+    const terms = readJsonSafe("client/public/theology/theology-glossary.json")?.terms ?? [];
+    if (!terms.length) return null;
+    return {
+      html: article([
+        `<h1>Theology glossary</h1>`,
+        `<p class="pre-subtitle">Every word, explained plainly.</p>`,
+        ...Array.from({ length: Math.ceil(terms.length / 20) }, (_, k) => `<dl${k ? ' class="pre-far"' : ""}>\n${terms.slice(k * 20, k * 20 + 20).map((x) => `<dt>${escapeHtml(x.term)}</dt><dd>${escapeHtml(x.definition || x.short)}</dd>`).join("\n")}\n</dl>`),
+      ]),
+    };
+  },
+  "/theology/traditions": async () => {
+    const d = readJsonSafe("client/public/theology/traditions.json");
+    if (!d?.traditions?.length) return null;
+    return {
+      html: article([
+        `<h1>Christian traditions</h1>`,
+        `<p class="pre-subtitle">Why are there so many churches?</p>`,
+        mdToHtml(d.intro),
+        far(1, "The one faith underneath", mdToHtml(d.sharedCore)),
+        ...d.traditions.map((x) => far(1, x.name, [x.born, x.treasures, x.distinctives, x.howItReadsTheDebates, x.aFairWord].filter(Boolean).map((s) => mdToHtml(s)).join("\n"))),
+      ]),
+    };
+  },
+  "/family/devotions": async () => {
+    return {
+      html: article([
+        `<h1>A devotion a week, together.</h1>`,
+        `<p class="pre-lede">Seventy-two weekly devotions, more than a year of them, plus daily readings for Thanksgiving week, Advent, and Holy Week.</p>`,
+        hubListingHtml("/family/devotions", { heading: false }),
       ]),
     };
   },
@@ -1780,6 +1864,9 @@ function buildHead({ title, description: rawDescription, url, image, type, publi
       ? bareTitle
       : `${bareTitle} | ${TITLE_SUFFIX}`;
   const description = capDescription(rawDescription);
+  // A page with no card of its own shares under its own title, never the bare
+  // site name (799 pages did, until 2026-12-24).
+  const card = image || ogImageUrl(bareTitle);
   const lines = [
     `<title>${escapeHtml(fullTitle)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}" />`,
@@ -1798,14 +1885,14 @@ function buildHead({ title, description: rawDescription, url, image, type, publi
     `<meta property="og:url" content="${escapeHtml(url)}" />`,
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
-    `<meta property="og:image" content="${escapeHtml(image || OG_DEFAULT)}" />`,
+    `<meta property="og:image" content="${escapeHtml(card)}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
-    `<meta name="twitter:image" content="${escapeHtml(image || OG_DEFAULT)}" />`
+    `<meta name="twitter:image" content="${escapeHtml(card)}" />`
   );
   if (publishedDate) lines.push(`<meta property="article:published_time" content="${escapeHtml(publishedDate)}" />`);
   if (modifiedDate) lines.push(`<meta property="article:modified_time" content="${escapeHtml(modifiedDate)}" />`);
@@ -1962,7 +2049,7 @@ function homeFilmHtml(esc) {
   const words = (intro.lines || []).map((l) => `<li>${esc(l)}</li>`).join("");
   return `
           <div class="home-film" data-home-intro>
-            <div class="home-film__frame"><button type="button" class="home-film__play" aria-label="${esc(`Play the film: ${intro.title} (${label})`)}"><span class="home-film__card" aria-hidden="true"><span class="home-film__kicker">Start here</span><span class="home-film__title">${esc(intro.title)}</span><span class="home-film__sub">The whole site in two minutes</span><span class="home-film__pill"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>Play the welcome</span></span></button></div>
+            <div class="home-film__frame"><button type="button" class="home-film__play" aria-label="${esc(`Play the welcome: ${intro.title} (${label})`)}"><span class="home-film__card" aria-hidden="true"><span class="home-film__kicker">Start here</span><span class="home-film__title">${esc(intro.title)}</span><span class="home-film__sub">The whole site in two minutes</span><span class="home-film__pill"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>Play the welcome</span></span></button></div>
             <div class="home-film__under"><p class="home-film__note">${esc(note)}</p><button type="button" class="home-film__cc" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2" ry="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg>Captions<span class="home-film__cc-state" aria-hidden="true">Off</span></button><details class="home-film__words"><summary>Read transcript</summary><ol>${words}</ol></details></div>
           </div>`;
 }
@@ -2114,6 +2201,13 @@ function withShellFooter(html) {
   return html.replace(/(<div id="lw-shell"\b[^>]*>[\s\S]*)\n(\s*)<\/div>/, `$1\n${SHELL_FOOTER}\n$2</div>`);
 }
 
+/** Pages whose own top is laid out differently get the same top while they load. */
+const HELD_KIND = [
+  [/^\/help\/[^/]+$/, " prerender-content--care"],
+  [/^\/questions\/[^/]+\/[^/]+$/, " prerender-content--question"],
+  [/^\/(how-tos|resources\/creeds)\/[^/]+$/, " prerender-content--serif"],
+];
+
 function writeRoute(template, route, head, bodyHtml = "") {
   const isHome = route.path === "" || route.path === "/";
   const target = isHome
@@ -2133,7 +2227,7 @@ function writeRoute(template, route, head, bodyHtml = "") {
   // A page on a subject the site covers on many pages names the main one,
   // as the page itself does at its end (client/src/data/topic-clusters.json).
   const crumbs = visibleCrumbs(head);
-  if (bodyHtml && crumbs) bodyHtml = `${crumbs}\n${bodyHtml}`;
+  if (bodyHtml && crumbs && !bodyHtml.includes('<nav aria-label="Breadcrumb">')) bodyHtml = `${crumbs}\n${bodyHtml}`;
   const cluster = clusterOf(route.path);
   if (bodyHtml && cluster) bodyHtml = `${bodyHtml}\n<p>The main page on ${escapeHtml(cluster.name)}: <a href="${escapeHtml(cluster.main)}">${escapeHtml(cluster.title)}</a></p>`;
   let html = rewriteIndexHtml(template, preloads ? `${head}\n    ${preloads}` : head);
@@ -2149,7 +2243,7 @@ function writeRoute(template, route, head, bodyHtml = "") {
   // place: the real page sets its text larger than the old 17px, and a larger
   // paragraph painted when it arrived became the page's largest paint again.
   const inPlace = !isHome;
-  const body = bodyHtml ? `\n        <div class="prerender-content${inPlace ? " prerender-content--read" : ""}${/^\/writing\/[^/]+$/.test(route.path) ? " prerender-content--essay" : ""}">\n${bodyHtml}\n        </div>` : "";
+  const body = bodyHtml ? `\n        <div class="prerender-content${inPlace ? " prerender-content--read" : ""}${/^\/writing\/[^/]+$/.test(route.path) ? " prerender-content--essay" : ""}${HELD_KIND.find(([re]) => re.test(route.path))?.[1] ?? ""}">\n${bodyHtml}\n        </div>` : "";
   // The static hero paints from the HTML on the front page only; every other
   // route drops the marker so a deep link never flashes the home hero.
   if (HOME_HERO_MARKER.test(html)) {
@@ -2516,14 +2610,14 @@ async function main() {
     // SEOMeta title; the body is the whole portrait (worldBody).
     { file: "client/public/context/worlds-index.json", key: "worlds", route: "/resources/context/world/", ogPrefix: "resources-context-world", slugField: "id", titleField: "seoTitle", preferTitleField: true, desc: "blurb", body: worldBody },
     { file: "client/public/life/domains-index.json", key: "domains", route: "/life/", ogPrefix: "life", contentDir: "client/public/life/domains" },
-    { file: "client/public/creeds/documents-index.json", key: "documents", route: "/resources/creeds/", ogPrefix: "resources-creeds", contentDir: "client/public/creeds/documents" },
+    { file: "client/public/creeds/documents-index.json", key: "documents", route: "/resources/creeds/", ogPrefix: "resources-creeds", bare: "byline", contentDir: "client/public/creeds/documents" },
     { file: "client/public/history/essays-index.json", key: "essays", route: "/theology/history/", ogPrefix: "theology-history", contentDir: "client/public/history/essays" },
     // The four families the sitemap already lists but the prerender didn't
     // (audit 02 #4): study-guide toolkits, Table studies, the How-To library,
     // and the read-online books.
     { file: "client/public/studyguides/index.json", key: "guides", route: "/studyguides/", ogPrefix: "studyguides", desc: "eyebrow", contentDir: "client/public/studyguides" },
-    { file: "client/public/howtos/index.json", key: "articles", route: "/how-tos/", ogPrefix: "howtos", desc: "excerpt", contentDir: "client/public/howtos/a" },
-    { file: "client/public/plans/plans-index.json", key: "plans", route: "/plans/", ogPrefix: "plans", desc: "blurb", contentDir: "client/public/plans" },
+    { file: "client/public/howtos/index.json", key: "articles", route: "/how-tos/", ogPrefix: "howtos", desc: "excerpt", bare: true, contentDir: "client/public/howtos/a" },
+    { file: "client/public/plans/plans-index.json", key: "plans", route: "/plans/", ogPrefix: "plans", desc: "blurb", bare: true, contentDir: "client/public/plans" },
     // The contested-doctrine pages (/theology/doctrine/:slug) — manifest
     // from scripts/build-theology-index.mjs; subtitle is the description.
     { file: "client/public/theology/index.json", key: "docs", route: "/theology/doctrine/", ogPrefix: "theology-doctrine", desc: "subtitle", body: doctrineBody },
@@ -2553,7 +2647,7 @@ async function main() {
     {
       file: "client/public/needs/index.json", key: "needs", route: "/help/", ogPrefix: "help", desc: "description",
       contentDir: "client/public/needs", titleField: "seoTitle", preferTitleField: true, faq: true,
-      heading: (e) => e.title,
+      contentBody: careBody,
       filter: (e) => e.page === true,
       omitKeys: ["slug", "page", "rank", "title", "seoTitle", "description", "summary", "askedAs", "states", "sensitivity", "crisisTopics", "kit", "related", "slots", "sources", "reviewed"],
     },
@@ -2597,7 +2691,7 @@ async function main() {
       const ogRel = `client/public/og/${src.ogPrefix}-${slug}.png`;
       const image = fs.existsSync(path.join(REPO_ROOT, ogRel))
         ? `${SITE_URL}/og/${src.ogPrefix}-${slug}.png`
-        : OG_DEFAULT;
+        : undefined;
       const routePath = `${src.route}${slug}`.replace(/\/$/, "");
       const description = described(routePath, e[src.desc || "blurb"] || e.blurb || e.subtitle
         || (src.descTemplate ? src.descTemplate.replace(/\{title\}/g, title) : title));
@@ -2671,7 +2765,7 @@ async function main() {
         } catch { /* leave head-only */ }
       } else if (contentObj) {
         try {
-          bodyHtml = bodyFromContent({ title: (src.heading && src.heading(e)) || title, subtitle: e.subtitle || description, sectionLabel: e.group || e.kicker, contentObj, routePath });
+          bodyHtml = src.contentBody ? src.contentBody(e, contentObj) : bodyFromContent({ title: (src.heading && src.heading(e)) || title, subtitle: e.subtitle || description, bare: src.bare, sectionLabel: e.group || e.kicker, contentObj, routePath });
           if (bodyHtml) withBody++;
         } catch { /* leave head-only */ }
       }

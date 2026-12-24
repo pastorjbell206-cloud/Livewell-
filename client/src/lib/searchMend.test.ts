@@ -15,7 +15,7 @@ const ENTRIES = indexEntries(JSON.parse(fs.readFileSync(path.resolve(__dirname, 
 
 describe("findEntries", () => {
   it("leaves a search that works exactly as it was", () => {
-    for (const q of ["how do i pray", "is the bible true", "church history", "anxiety"]) {
+    for (const q of ["how do i pray", "is the bible true", "church history", "sabbath"]) {
       const found = findEntries(ENTRIES, q);
       expect(found.mended, q).toBeUndefined();
       expect(found.nearest, q).toBeUndefined();

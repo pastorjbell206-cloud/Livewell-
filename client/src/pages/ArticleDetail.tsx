@@ -66,7 +66,7 @@ import {
 } from "@/lib/shelf";
 import { fetchJson } from "@/lib/fetch-json";
 import { RetiredEssayNotice } from "@/components/RetiredEssayNotice";
-import { articleUrl, OG_DEFAULT_IMAGE, SITE_URL } from "@/lib/site";
+import { articleUrl, ogImageUrl, SITE_URL } from "@/lib/site";
 import { trackEssayComplete, trackPathStep } from "@/lib/telemetry";
 import { markEssayRead } from "@/lib/readProgress";
 import { readStoredJSON, writeStoredJSON } from "@/lib/storage";
@@ -732,7 +732,7 @@ export default function ArticleDetail() {
   const inShort = typeof post.summary === "string" ? post.summary.trim() : "";
   const essayPath = `/writing/${post.slug}`;
   const description = answerBoxFor(essayPath)?.description || inShort || post.excerpt || post.title;
-  const ogImage = post.coverImage || OG_DEFAULT_IMAGE;
+  const ogImage = post.coverImage || ogImageUrl(post.title);
   const publishedIso = String(post.publishedAt || post.createdAt || "");
   const author = ARTICLE_AUTHORS[post.slug] ?? "James Bell";
   // Save and send carry the essay's own path, so a saved essay is one entry in

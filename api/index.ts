@@ -1326,7 +1326,7 @@ async function readPreviewEssays(slug?: string): Promise<any[]> {
 // getBySlug) so the response stays small even with 400+ posts, then the static
 // essay library is merged in behind the DB rows.
 async function listSlimPosts(): Promise<any[]> {
-  let dbRows: any[] = [];
+  let dbRows: any[];
   try {
     dbRows = await withConn(async (c) => {
       const base = "id, slug, title, excerpt, pillar, readTime, published, featured, publishedAt, createdAt";
