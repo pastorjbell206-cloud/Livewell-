@@ -254,7 +254,7 @@ export default function BibleOnTopic() {
                   onClick={() => { setTopicId(t.id); setCopied(false); setCopyFailed(false); }}
                   aria-pressed={on}
                   style={{
-                    cursor: "pointer", padding: "8px 14px",
+                    cursor: "pointer", minHeight: "44px", padding: "8px 14px",
                     background: on ? "var(--mustard)" : "var(--card)",
                     color: on ? "var(--charcoal)" : "var(--ink)",
                     border: "1px solid rgba(20,17,12,0.12)",
@@ -270,7 +270,7 @@ export default function BibleOnTopic() {
           <div style={{ maxWidth: "720px", borderTop: "2px solid var(--mustard)", paddingTop: "var(--s-4)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", marginBottom: "var(--s-3)" }}>
               <h2 style={{ fontFamily: "var(--F)", fontSize: "clamp(24px, 3.4vw, 32px)", fontWeight: 400, letterSpacing: "-0.02em", color: "var(--ink)" }}>{topic.label}</h2>
-              <button onClick={copyTopic} aria-live="polite" style={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "6px", padding: "9px 16px", background: "var(--charcoal)", color: "var(--charcoal-fg)", border: "none", fontFamily: "var(--U)", fontWeight: 600, fontSize: "13px" }}>
+              <button onClick={copyTopic} aria-live="polite" style={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "6px", minHeight: "44px", padding: "9px 16px", background: "var(--charcoal)", color: "var(--charcoal-fg)", border: "none", fontFamily: "var(--U)", fontWeight: 600, fontSize: "13px" }}>
                 {copied ? <Check size={15} /> : <Copy size={15} />} {copied ? "Copied" : "Copy"}
               </button>
             </div>

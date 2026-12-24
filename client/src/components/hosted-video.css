@@ -67,10 +67,12 @@
 /* Once the film is going, the words scroll in their own box so the film stays in sight. */
 [data-fw="live"] { max-height: min(46vh, 26rem); overflow-y: auto; padding-top: 4px; padding-bottom: 4px; border-block: 1px solid var(--line); }
 .fw-play {
-  display: inline-flex; align-items: center; gap: 5px; min-height: 26px; padding: 0 8px; vertical-align: 0.1em;
+  position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 26px; padding: 0 8px; vertical-align: 0.1em;
   font-family: var(--U); font-size: 12px; font-weight: 500; font-style: normal; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink-muted);
   background: transparent; border: 1px solid var(--border); border-radius: var(--radius-pill); cursor: pointer; white-space: nowrap;
 }
+/* A finger's worth of room around it, without moving the words. */
+.fw-play::after { content: ""; position: absolute; inset: -9px -4px; }
 .fw-play:hover { color: var(--ink); border-color: var(--ink); }
 .fw-play:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; color: var(--ink); }
 /* "Download the words", with the words. */

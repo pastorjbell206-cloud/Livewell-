@@ -943,6 +943,14 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   writes one file per chapter under `client/public/index/chapters/`, read by
   "Go deeper" on a chapter and by the walk's last step. Rerun it after a
   library's references change; CI drift-checks it.
+- **Plain questions lead to their page (2026-12-24)**: a search in words the
+  right page does not use ("how do i become a christian", "how to forgive my
+  dad") is led by `client/src/data/search-leads.json`, a reviewed list of what
+  people ask and the pages that answer it (`leadsFor` in `lib/searchMend.ts`).
+  Judgments only: read a page before naming it, never lead with a page that
+  only shares a word, and write no title there (it comes from the page).
+  `search-leads.test.ts` holds every address and every ask. The short answers
+  of /theology/questions are in the search index, each opening at its place.
 - **Finding your way (2026-11-20; James: "make this website very easy to
   navigate")**: three parts, each read from the catalogue or the page's own
   data, never a typed list. `components/art/Place.tsx` is the one line that

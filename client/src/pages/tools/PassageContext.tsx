@@ -268,17 +268,17 @@ export default function PassageContext() {
           {/* Fallback picker */}
           {books.length > 0 && (
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center", marginTop: "14px" }}>
-              <span style={{ fontFamily: "var(--U)", fontSize: "12px", color: "rgba(245,240,230,0.6)" }}>or pick</span>
+              <span style={{ fontFamily: "var(--U)", fontSize: "13px", color: "rgba(245,240,230,0.6)" }}>or pick</span>
               <select value={pickBook} onChange={(e) => { setPickBook(e.target.value); setPickChapter(1); }} aria-label="Book of the Bible"
-                style={{ fontFamily: "var(--B)", fontSize: "14px", padding: "8px 10px", borderRadius: "var(--radius-sm)", border: "1px solid rgba(245,240,230,0.3)", background: "var(--bone)", color: "var(--ink)" }}>
+                style={{ fontFamily: "var(--B)", fontSize: "16px", minHeight: "44px", padding: "8px 10px", borderRadius: "var(--radius-sm)", border: "1px solid rgba(245,240,230,0.3)", background: "var(--bone)", color: "var(--ink)" }}>
                 {books.map((b) => <option key={b.book} value={b.book}>{b.book}</option>)}
               </select>
               <select value={pickChapter} onChange={(e) => setPickChapter(parseInt(e.target.value, 10))} aria-label="Chapter"
-                style={{ fontFamily: "var(--B)", fontSize: "14px", padding: "8px 10px", borderRadius: "var(--radius-sm)", border: "1px solid rgba(245,240,230,0.3)", background: "var(--bone)", color: "var(--ink)" }}>
+                style={{ fontFamily: "var(--B)", fontSize: "16px", minHeight: "44px", padding: "8px 10px", borderRadius: "var(--radius-sm)", border: "1px solid rgba(245,240,230,0.3)", background: "var(--bone)", color: "var(--ink)" }}>
                 {Array.from({ length: pickBookMeta?.chapters ?? 1 }, (_, i) => i + 1).map((c) => <option key={c} value={c}>Chapter {c}</option>)}
               </select>
               <button type="button" onClick={onPick}
-                style={{ fontFamily: "var(--U)", fontSize: "14px", fontWeight: 600, padding: "8px 16px", borderRadius: "var(--radius-sm)", border: "1px solid var(--mustard)", background: "transparent", color: "var(--mustard)", cursor: "pointer" }}>
+                style={{ fontFamily: "var(--U)", fontSize: "14px", fontWeight: 600, minHeight: "44px", padding: "8px 18px", borderRadius: "var(--radius-sm)", border: "1px solid var(--mustard)", background: "transparent", color: "var(--mustard)", cursor: "pointer" }}>
                 Go
               </button>
             </div>

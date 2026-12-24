@@ -10,6 +10,7 @@
  *   Wisdom topics        client/public/wisdom/topics.json      -> /wisdom/<id>
  *   Wisdom in depth      client/public/wisdom/deep/<id>.json   -> /wisdom/<id>#misread, #whole, #differ
  *   Honest Answers       client/src/data/answers.ts            -> /answers/<slug>
+ *   Short answers        client/public/theology/questions.json -> /theology/questions#<id>
  *   Family devotions     client/public/family-devotions*.json  -> /family/devotions/<id> (every live strand)
  *   Family Catechism     client/public/family-catechism.json   -> /family/catechism
  *   Christ and the Nation client/public/nation/<slug>.json     -> /nation/<slug>
@@ -162,6 +163,11 @@ function answers() {
   }));
 }
 
+/** The short answers on /theology/questions; each opens at its own place there. */
+function shortAnswers() {
+  return readJson("theology/questions.json").questions.map((q) => ({ title: q.question, href: `/theology/questions#${q.id}`, blurb: clip(q.shortAnswer) }));
+}
+
 /** The questions library's live pieces (scripts/lib/questions.mjs); a pending piece is never searched. */
 function questions() {
   return loadQuestions(ROOT).areas.flatMap((a) => [
@@ -260,6 +266,7 @@ const MAIN_PAGES = [
   { title: "Self-checks", href: "/assessments", blurb: "Every self-check on the site in one place.", keywords: "assessment assessments quiz test inventory self-checks self checks" },
   { title: "Tools and resources", href: "/tools", blurb: "Every tool on the site, in one list.", keywords: "tools planners builders generators" },
   { title: "How-to guides", href: "/how-tos", blurb: "Step-by-step guides for the practices of the Christian life.", keywords: "how to guide guides practical steps" },
+  { title: "Terms of Use and Refunds", href: "/terms", blurb: "A full refund within 60 days on anything bought from LiveWell, for any reason, and the terms of use for the site.", keywords: "refund refunds money back return cancel purchase order policy terms" },
   { title: "Downloads and PDFs", href: "/downloads", blurb: "Everything on the site that can be printed or saved.", keywords: "download pdf print printable booklet ebook ebooks epub free books" },
   { title: "All resources", href: "/resources", blurb: "Everything to use, on one page.", keywords: "resources library everything" },
   { title: "Find Help", href: "/help", blurb: "Help for a hard season, starting from what you are facing.", keywords: "help hard season struggling care support" },
@@ -612,6 +619,8 @@ export function buildSearchIndex() {
       // the nation essays and church history, so that on a tie a search for a
       // council or for the Christian-nation question still opens the page it did.
       ...(questions().length ? [source("The case for the faith", "/questions", questions())] : []),
+      // The short answers come after the fuller pages on the same questions, so on a tie those lead.
+      source("Short answers", "/theology/questions", shortAnswers()),
       // After the pages the films sit on, so on a tie a book or a doctrine still opens as itself.
       source("Films", "/study/films", filmLibrary()),
       source("Family Devotions", "/family/devotions", [...devotions(), ...seasonal()]),
