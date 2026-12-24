@@ -1,20 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Command } from "cmdk";
 import { useLocation } from "wouter";
-import { trpc } from "@/lib/trpc";
-import { essayDate, isPublicEssay } from "@/lib/shelf";
-
-interface SearchResult {
-  id: number;
-  type: "article" | "resource" | "book";
-  title: string;
-  excerpt?: string;
-  slug?: string;
-  url?: string;
-  category?: string;
-  publishedAt?: unknown;
-  createdAt?: unknown;
-}
+import { findEntries } from "@/lib/searchMend";
+import { groupSearchHits, loadSiteSearchEntries } from "@/lib/loadSiteSearch";
+import {
+  loadPassageParser,
+  passageFor,
+  type PassageMatch,
+  type SearchEntry,
+} from "@/lib/siteSearch";
 
 const STATIC_PAGES: { label: string; path: string }[] = [
   { label: "Home", path: "/" },
@@ -24,25 +18,6 @@ const STATIC_PAGES: { label: string; path: string }[] = [
   { label: "Study", path: "/study" },
   { label: "About", path: "/about" },
 ];
-
-const TYPE_LABEL: Record<SearchResult["type"], string> = {
-  article: "Article",
-  resource: "Resource",
-  book: "Book",
-};
-
-function resultPath(r: SearchResult): string {
-  switch (r.type) {
-    case "article":
-      return `/writing/${r.slug}`;
-    case "resource":
-      return r.url || "/resources";
-    case "book":
-      return "/books";
-    default:
-      return "/";
-  }
-}
 
 export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: boolean }) {
   // defaultOpen lets Layout's lazy-mount open the palette on the same ⌘K
@@ -61,8 +36,10 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
     }
   }, [open]);
   const [input, setInput] = useState("");
-  const [query, setQuery] = useState("");
   const [, navigate] = useLocation();
+  const [entries, setEntries] = useState<SearchEntry[]>([]);
+  const [entriesReady, setEntriesReady] = useState(false);
+  const [parser, setParser] = useState<Awaited<ReturnType<typeof loadPassageParser>> | null>(null);
 
   // Global ⌘K / Ctrl+K shortcut + Escape close.
   useEffect(() => {
@@ -79,30 +56,25 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // Debounce the raw input into the query that hits the server (~200ms).
+  // The same corpus and passage parser as the header search and /search.
   useEffect(() => {
-    const id = setTimeout(() => setQuery(input.trim()), 200);
-    return () => clearTimeout(id);
-  }, [input]);
+    if (!open) return;
+    let live = true;
+    loadSiteSearchEntries()
+      .then((list) => { if (live) { setEntries(list); setEntriesReady(true); } })
+      .catch(() => { if (live) setEntriesReady(true); });
+    loadPassageParser().then((p) => { if (live) setParser(p); }).catch(() => {});
+    return () => { live = false; };
+  }, [open]);
 
-  const searchQuery = trpc.search.global.useQuery(
-    { query, limit: 10 },
-    { enabled: query.length > 1 },
-  );
-
-  // Retired essays never surface in search (lib/shelf.ts). The post-cutoff
-  // rule reads the same date everywhere: publishedAt, else createdAt.
-  const results: SearchResult[] = (searchQuery.data?.results ?? []).filter(
-    (r) => r.type !== "article" || isPublicEssay(r.slug ?? "", essayDate(r))
-  );
-  const articles = results.filter((r) => r.type === "article");
-  const resources = results.filter((r) => r.type === "resource");
-  const books = results.filter((r) => r.type === "book");
+  const query = input.trim();
+  const passage: PassageMatch | null = parser && query ? passageFor(query, parser) : null;
+  const found = useMemo(() => (query.length > 1 ? findEntries(entries, query, 24).items : []), [entries, query]);
+  const groups = useMemo(() => groupSearchHits(found), [found]);
 
   const close = () => {
     setOpen(false);
     setInput("");
-    setQuery("");
   };
 
   const go = (path: string) => {
@@ -111,6 +83,9 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
   };
 
   if (!open) return null;
+
+  const searching = query.length > 1;
+  const nothing = searching && entriesReady && !passage && found.length === 0;
 
   return (
     <div
@@ -187,7 +162,7 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
               padding: 8,
             }}
           >
-            {query.length > 1 && !searchQuery.isLoading && results.length === 0 && (
+            {nothing && (
               <Command.Empty
                 style={{
                   padding: "24px 12px",
@@ -200,7 +175,7 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
               </Command.Empty>
             )}
 
-            {searchQuery.isLoading && query.length > 1 && (
+            {searching && !entriesReady && (
               <div
                 style={{
                   padding: "20px 12px",
@@ -213,56 +188,55 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
               </div>
             )}
 
-            {articles.length > 0 && (
-              <ResultGroup heading="Articles">
-                {articles.map((r) => (
-                  <ResultItem
-                    key={`article-${r.id}`}
-                    title={r.title}
-                    label={TYPE_LABEL[r.type]}
-                    onSelect={() => go(resultPath(r))}
-                  />
-                ))}
-              </ResultGroup>
-            )}
-
-            {resources.length > 0 && (
-              <ResultGroup heading="Resources">
-                {resources.map((r) => (
-                  <ResultItem
-                    key={`resource-${r.id}`}
-                    title={r.title}
-                    label={TYPE_LABEL[r.type]}
-                    onSelect={() => go(resultPath(r))}
-                  />
-                ))}
-              </ResultGroup>
-            )}
-
-            {books.length > 0 && (
-              <ResultGroup heading="Books">
-                {books.map((r) => (
-                  <ResultItem
-                    key={`book-${r.id}`}
-                    title={r.title}
-                    label={TYPE_LABEL[r.type]}
-                    onSelect={() => go(resultPath(r))}
-                  />
-                ))}
-              </ResultGroup>
-            )}
-
-            <ResultGroup heading="Go to">
-              {STATIC_PAGES.map((p) => (
+            {passage && (
+              <ResultGroup heading="Bible">
                 <ResultItem
-                  key={`page-${p.path}`}
-                  value={`page ${p.label} ${p.path}`}
-                  title={p.label}
-                  label="Page"
-                  onSelect={() => go(p.path)}
+                  title={passage.label}
+                  label="Passage"
+                  value={`passage ${passage.label} ${query}`}
+                  onSelect={() => go(passage.href)}
                 />
-              ))}
-            </ResultGroup>
+              </ResultGroup>
+            )}
+
+            {groups.map((g) => (
+              <ResultGroup heading={g.label} key={g.label}>
+                {g.items.map((r) => (
+                  <ResultItem
+                    key={`${r.href}|${r.title}`}
+                    title={r.title}
+                    label={g.label}
+                    value={`${g.label} ${r.title} ${r.href}`}
+                    onSelect={() => go(r.href)}
+                  />
+                ))}
+              </ResultGroup>
+            ))}
+
+            {searching && found.length > 0 && (
+              <ResultGroup heading="All results">
+                <ResultItem
+                  title={`See all results for "${query}"`}
+                  label="Search"
+                  value={`see all ${query}`}
+                  onSelect={() => go(`/search?q=${encodeURIComponent(query)}`)}
+                />
+              </ResultGroup>
+            )}
+
+            {!searching && (
+              <ResultGroup heading="Go to">
+                {STATIC_PAGES.map((p) => (
+                  <ResultItem
+                    key={`page-${p.path}`}
+                    value={`page ${p.label} ${p.path}`}
+                    title={p.label}
+                    label="Page"
+                    onSelect={() => go(p.path)}
+                  />
+                ))}
+              </ResultGroup>
+            )}
           </Command.List>
 
           <div

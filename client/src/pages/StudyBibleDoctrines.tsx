@@ -35,6 +35,7 @@ import {
 import { buildIndex, fetchCatalogue, search, type CatalogueItem } from "@/lib/catalogue";
 import { refHref } from "@/lib/scripture-ref";
 import { Band, Credits, H2, H3, Hero, Lede, Prose, RelatedList, Status, card, kicker, quietLink, useLoad, wrap } from "@/pages/study-bible/shared";
+import { doctrineSearchDescription } from "@/lib/doctrineHead";
 
 type Data = { doctrines: Doctrine[]; loci: Locus[]; index: NotesIndex; books: BibleBook[] };
 const loadAll = (): Promise<Data> =>
@@ -192,7 +193,7 @@ function DoctrinePage({ data, id }: { data: Data; id: string }) {
 
   return (
     <>
-      <SEOMeta title={`${d.name}: What the Bible Teaches`} description={firstSentence(d.summary)} url={`https://readlivewell.com/study/bible/doctrines/${d.id}`} />
+      <SEOMeta title={`${d.name}: What the Bible Teaches`} description={doctrineSearchDescription(d.summary)} url={`https://readlivewell.com/study/bible/doctrines/${d.id}`} />
       <Hero eyebrow={locus ? `The Doctrines of the Bible · ${locus.name}` : "The Doctrines of the Bible"} eyebrowHref="/study/bible/doctrines" title={d.name}>
         <Prose text={d.summary} size={18} />
         {d.page && (

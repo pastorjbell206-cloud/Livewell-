@@ -52,7 +52,7 @@ export default function HowToArticle() {
     <Layout>
       {article && (
         <SEOMeta
-          title={`${article.title} | How-To Guides`}
+          title={article.title}
           description={article.excerpt}
           url={`https://readlivewell.com/how-tos/${article.slug}`}
           type="article"
