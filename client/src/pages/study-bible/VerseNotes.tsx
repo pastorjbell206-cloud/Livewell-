@@ -16,7 +16,7 @@ import { kicker, quietLink } from "@/pages/study-bible/shared";
 const HEB: CSSProperties = { fontFamily: '"SBL Hebrew", "Ezra SIL", "Taamey Frank CLM", "Times New Roman", serif', direction: "rtl" };
 const GRK: CSSProperties = { fontFamily: '"SBL Greek", "Gentium Plus", "Times New Roman", serif' };
 
-const label: CSSProperties = { ...kicker, fontSize: "10.5px", margin: "12px 0 4px" };
+const label: CSSProperties = { ...kicker, fontSize: "12px", letterSpacing: "0.12em", margin: "12px 0 4px" };
 const body: CSSProperties = { fontFamily: "var(--font-reading)", fontSize: "16.5px", lineHeight: 1.6, color: "var(--ink)", margin: "0 0 8px" };
 
 export type Layer = "all" | "grammar" | "history" | "theology" | "text";

@@ -1056,7 +1056,7 @@ function VerseStudy({ books, book, chapter, verse, lang, setSel, data, verseNote
                   {related.map((it) => (
                     <li key={`${it.kind}|${it.href}|${it.title}`}>
                       <Link href={it.href} style={{ ...quietLink, textDecoration: "none", display: "block" }}>
-                        <span style={{ display: "block", fontFamily: "var(--U)", fontSize: "10.5px", fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--mustard-text)" }}>{it.kind}</span>
+                        <span style={{ display: "block", fontFamily: "var(--U)", fontSize: "12px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--mustard-text)" }}>{it.kind}</span>
                         <span style={{ fontFamily: "var(--F)", fontSize: "17px", color: "var(--ink)" }}>{it.title}</span>
                       </Link>
                     </li>

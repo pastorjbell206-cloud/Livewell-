@@ -2184,7 +2184,7 @@ export default function DeepBibleCompanion() {
                         opacity: hasContent ? 1 : 0.5, transition: "all 240ms ease",
                       }}>
                         <div style={{ fontFamily: "var(--F, 'Cormorant Garamond', serif)", fontSize: "1.1rem", fontWeight: 400, color: "var(--ink, #14110C)", marginBottom: "0.25rem" }}>{book.name}</div>
-                        <div style={{ fontSize: "0.75rem", color: "var(--ink-muted)", lineHeight: 1.4 }}>{book.hook}</div>
+                        <div style={{ fontSize: "0.875rem", color: "var(--ink-muted)", lineHeight: 1.45 }}>{book.hook}</div>
                         {!hasContent && <div style={{ fontSize: "0.65rem", color: "var(--mustard, #D4A017)", marginTop: "0.5rem", fontFamily: "var(--U, Inter, sans-serif)" }}>Coming soon</div>}
                       </button>
                     );

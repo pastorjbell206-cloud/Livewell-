@@ -13,7 +13,8 @@
  * swap of neighbours counts as one). This module is loaded by the search page
  * alone, never by the header.
  */
-import { normalizeText, rankEntries, searchWords, type Searchable } from "@/lib/siteSearch";
+import leadRules from "@/data/search-leads.json";
+import { normalizeText, rankEntries, sameWord, searchWords, type Searchable } from "@/lib/siteSearch";
 
 /**
  * The number of single-letter edits (insert, delete, change, or two neighbours
@@ -111,8 +112,50 @@ function nearest<T extends Searchable>(items: T[], all: string[], limit: number)
     .map(([it]) => it);
 }
 
-/** The plain search; failing that, the search with its spelling mended; failing that, the nearest pages. */
-export function findEntries<T extends Searchable>(items: T[], q: string, limit = 8): Found<T> {
+interface Ask {
+  words: string[];
+  /** The ask as written, when it holds small words that carry its meaning ("had an abortion"). */
+  phrase: string | null;
+  to: string[];
+}
+const ASKS: Ask[] = leadRules.leads.flatMap(({ asks, to }) =>
+  asks.map((ask) => {
+    const phrase = normalizeText(ask);
+    const words = searchWords(ask);
+    return { words, phrase: words.join(" ") === phrase ? null : phrase, to };
+  })
+);
+
+/**
+ * The addresses that lead a search which asks for a page in words the page
+ * does not use ("how do i become a christian"), best first, from the reviewed
+ * list in data/search-leads.json; empty for almost every search.
+ */
+export function leadsFor(q: string): string[] {
+  const words = searchWords(q);
+  const text = ` ${normalizeText(q)} `;
+  const fits = ASKS.filter(
+    (ask) =>
+      (!ask.phrase || text.includes(` ${ask.phrase} `)) &&
+      (ask.words.length === 1 ? words.length === 1 : ask.words.length * 2 >= words.length) &&
+      ask.words.every((a) => words.some((w) => sameWord(a, w)))
+  ).sort((a, b) => b.words.length - a.words.length || (b.phrase?.length ?? 0) - (a.phrase?.length ?? 0));
+  return fits[0]?.to ?? [];
+}
+
+/**
+ * The plain search; failing that, the search with its spelling mended; failing
+ * that, the nearest pages. The pages leadsFor names come first, and stand in
+ * place of the nearest pages, which are only a guess.
+ */
+export function findEntries<T extends Searchable & { href?: string }>(items: T[], q: string, limit = 8): Found<T> {
+  const found = plainFind(items, q, limit);
+  const leads = leadsFor(q).flatMap((href) => items.find((it) => it.href === href) ?? []);
+  if (!leads.length) return found;
+  return { items: found.nearest ? leads : [...leads, ...found.items.filter((it) => !leads.includes(it))] };
+}
+
+function plainFind<T extends Searchable>(items: T[], q: string, limit = 8): Found<T> {
   const exact = rankEntries(items, q);
   if (exact.length || !q.trim() || !items.length) return { items: exact };
   const vocab = vocabulary(items);

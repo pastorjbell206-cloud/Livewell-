@@ -118,6 +118,11 @@ function forms(w: string): readonly string[] {
   return FAMILY.get(w) ?? (s === w ? [w] : [w, s]);
 }
 
+/** Whether two query words are the same word, in any of their forms ("forgive" and "forgiving", "kids" and "children"). */
+export function sameWord(a: string, b: string): boolean {
+  return a === b || forms(a).some((f) => forms(b).includes(f));
+}
+
 // "Main Pages" are the hubs (scripts/build-search-index.mjs): on a tie a section comes before the entries inside it.
 const PRIORITY: Record<string, number> = { "Main Pages": 4, "Find Help": 3, Tools: 2, "Honest Answers": 2, "Eight-Week Plans": 1 };
 
