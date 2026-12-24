@@ -146,13 +146,13 @@ export function leadsFor(q: string): string[] {
 /**
  * The plain search; failing that, the search with its spelling mended; failing
  * that, the nearest pages. The pages leadsFor names come first, and stand in
- * place of the nearest pages, which are only a guess.
+ * place of a mended spelling's pages or the nearest ones, which are a guess.
  */
 export function findEntries<T extends Searchable & { href?: string }>(items: T[], q: string, limit = 8): Found<T> {
   const found = plainFind(items, q, limit);
   const leads = leadsFor(q).flatMap((href) => items.find((it) => it.href === href) ?? []);
   if (!leads.length) return found;
-  return { items: found.nearest ? leads : [...leads, ...found.items.filter((it) => !leads.includes(it))] };
+  return { items: found.nearest || found.mended ? leads : [...leads, ...found.items.filter((it) => !leads.includes(it))] };
 }
 
 function plainFind<T extends Searchable>(items: T[], q: string, limit = 8): Found<T> {

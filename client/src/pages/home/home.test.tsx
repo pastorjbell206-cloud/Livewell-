@@ -304,7 +304,7 @@ describe("the welcome film in Home's hero", () => {
     for (const img of Array.from(hero.querySelectorAll("img"))) expect(img.closest(".hero-step__art") && img.getAttribute("loading")).toBe("lazy");
     expect(video.getAttribute("poster")).toBeNull();
     expect(hero.querySelector(".home-film__title")?.textContent).toBe("Welcome to LiveWell");
-    fireEvent.click(screen.getByRole("button", { name: /^Play the film: Welcome to LiveWell/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Play the welcome: Welcome to LiveWell/ }));
     // One tap: the film plays from inside it, with its own controls, and the poster button is gone.
     expect(play).toHaveBeenCalledTimes(1);
     expect(video.controls).toBe(true);
@@ -326,7 +326,7 @@ describe("the welcome film in Home's hero", () => {
     expect(cc.getAttribute("aria-pressed")).toBe("true");
     expect(JSON.parse(window.localStorage.getItem("livewell-captions-v1")!)).toBe(true);
     expect(hero.querySelector("track")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: /^Play the film: Welcome to LiveWell/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Play the welcome: Welcome to LiveWell/ }));
     const track = hero.querySelector("track")!;
     expect(track.getAttribute("src")).toBe("/captions/films/livewell-welcome-2.vtt");
     expect(track.getAttribute("kind")).toBe("captions");

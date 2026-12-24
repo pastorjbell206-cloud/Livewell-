@@ -83,7 +83,7 @@ export default function HomeIntro({ children }: { children?: ReactNode }) {
             <a href={intro.video}>Download the film</a>
           </video>
           {!started && (
-            <button type="button" className="home-film__play" onClick={play} aria-label={`Play the film: ${intro.title} (${label})`}>
+            <button type="button" className="home-film__play" onClick={play} aria-label={`Play the welcome: ${intro.title} (${label})`}>
               <span className="home-film__card" aria-hidden="true">
                 <span className="home-film__kicker">Start here</span>
                 <span className="home-film__title">{intro.title}</span>
