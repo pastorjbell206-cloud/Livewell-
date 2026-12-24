@@ -64,7 +64,7 @@ const CATEGORIES: Category[] = [
     ],
     scripture: {
       ref: "2 Timothy 1:6--7",
-      text: "For this reason I remind you to fan into flame the gift of God, which is in you through the laying on of my hands. For the Spirit God gave us does not make us timid, but gives us power, love and self-discipline.",
+      text: "For this reason I remind you to fan into flame the gift of God, which is in you through the laying on of my hands. For God has not given us a spirit of fear, but of power, love, and self-control.",
     },
     recovery: {
       low: [
@@ -105,7 +105,7 @@ const CATEGORIES: Category[] = [
     ],
     scripture: {
       ref: "Psalm 42:1--2",
-      text: "As the deer pants for streams of water, so my soul pants for you, my God. My soul thirsts for God, for the living God. When can I go and meet with God?",
+      text: "As the deer pants for streams of water, so my soul longs after You, O God. My soul thirsts for God, the living God. When shall I come and appear in God’s presence?",
     },
     recovery: {
       low: [
@@ -146,7 +146,7 @@ const CATEGORIES: Category[] = [
     ],
     scripture: {
       ref: "1 Timothy 3:4--5",
-      text: "He must manage his own family well and see that his children obey him, and he must do so in a manner worthy of full respect. If anyone does not know how to manage his own family, how can he take care of God's church?",
+      text: "An overseer must manage his own household well and keep his children under control, with complete dignity. For if someone does not know how to manage his own household, how can he care for the church of God?",
     },
     recovery: {
       low: [
@@ -187,7 +187,7 @@ const CATEGORIES: Category[] = [
     ],
     scripture: {
       ref: "1 Corinthians 6:19--20",
-      text: "Do you not know that your bodies are temples of the Holy Spirit, who is in you, whom you have received from God? You are not your own; you were bought at a price. Therefore honor God with your bodies.",
+      text: "Do you not know that your body is a temple of the Holy Spirit who is in you, whom you have received from God? You are not your own; you were bought at a price. Therefore glorify God with your body.",
     },
     recovery: {
       low: [
@@ -228,7 +228,7 @@ const CATEGORIES: Category[] = [
     ],
     scripture: {
       ref: "Ecclesiastes 4:9--10",
-      text: "Two are better than one, because they have a good return for their labor: If either of them falls down, one can help the other up. But pity anyone who falls and has no one to help them up.",
+      text: "Two are better than one, because they have a good return for their labor. For if one falls down, his companion can lift him up; but pity the one who falls without another to help him up!",
     },
     recovery: {
       low: [
@@ -269,7 +269,7 @@ const CATEGORIES: Category[] = [
     ],
     scripture: {
       ref: "Hebrews 13:17",
-      text: "Have confidence in your leaders and submit to their authority, because they keep watch over you as those who must give an account. Do this so that their work will be a joy, not a burden, for that would be of no benefit to you.",
+      text: "Obey your leaders and submit to them, for they watch over your souls as those who must give an account. To this end, allow them to lead with joy and not with grief, for that would be of no advantage to you.",
     },
     recovery: {
       low: [
@@ -310,7 +310,7 @@ const CATEGORIES: Category[] = [
     ],
     scripture: {
       ref: "1 Peter 5:2--3",
-      text: "Be shepherds of God's flock that is under your care, watching over them -- not because you must, but because you are willing, as God wants you to be; not pursuing dishonest gain, but eager to serve; not lording it over those entrusted to you, but being examples to the flock.",
+      text: "Be shepherds of God’s flock that is among you, watching over them not out of compulsion, but because it is God’s will; not out of greed, but out of eagerness; not lording it over those entrusted to you, but being examples to the flock.",
     },
     recovery: {
       low: [
@@ -351,7 +351,7 @@ const CATEGORIES: Category[] = [
     ],
     scripture: {
       ref: "1 Timothy 5:17--18",
-      text: "The elders who direct the affairs of the church well are worthy of double honor, especially those whose work is preaching and teaching. For Scripture says, 'Do not muzzle an ox while it is treading out the grain,' and 'The worker deserves his wages.'",
+      text: "Elders who lead effectively are worthy of double honor, especially those who work hard at preaching and teaching. For the Scripture says, “Do not muzzle an ox while it is treading out the grain,” and, “The worker is worthy of his wages.”",
     },
     recovery: {
       low: [
@@ -2159,7 +2159,7 @@ export default function PastorBurnout() {
                     >
                       {cat.scripture.ref} — read the full passage
                     </Link>
-                    <ScriptureNote rendering="unverified" />
+                    <ScriptureNote rendering="bsb" />
                   </div>
 
                   {/* Recovery Recommendations */}

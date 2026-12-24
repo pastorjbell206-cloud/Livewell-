@@ -36,7 +36,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Genesis 1:1-2:3",
         summary: "Creation and the God who speaks order into chaos",
-        text: "In the beginning God created the heavens and the earth. Now the earth was formless and empty, darkness was over the surface of the deep, and the Spirit of God was hovering over the waters. And God said, 'Let there be light,' and there was light...",
+        text: "In the beginning God created the heavens and the earth. Now the earth was formless and void, and darkness was over the surface of the deep. And the Spirit of God was hovering over the surface of the waters. And God said, “Let there be light,” and there was light.",
         paraphrase: "Before anything existed, there was God, and the first thing God did was speak. The universe is the overflow of a God who talks. Creation is not an accident; it is an utterance, and everything God spoke, God called good.",
         keyWords: [
           { word: "created", original: "bara (Hebrew)", meaning: "To create from nothing. Only God is the subject of bara in the Old Testament. Humans make (asah) and form (yatsar), but only God creates ex nihilo. The word carries divine exclusivity." },
@@ -78,12 +78,12 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Genesis 3:1-24",
         summary: "The Fall and why everything is harder than it should be",
-        text: "Now the serpent was more crafty than any of the wild animals the Lord God had made. He said to the woman, 'Did God really say...?'",
+        text: "Now the serpent was more crafty than any beast of the field that the LORD God had made. And he said to the woman, “Did God really say, ‘You must not eat from any tree in the garden?’”",
         paraphrase: "The serpent did not begin with a command or a temptation. He began with a question: 'Did God really say?' The first move of evil in the Bible is not violence. It is doubt planted in the form of a question. And once the question took root, everything unraveled. Not because the fruit was irresistible, but because the question made God seem untrustworthy.",
         keyWords: [
           { word: "crafty", original: "arum (Hebrew)", meaning: "Shrewd, cunning. A wordplay: in Genesis 2:25, Adam and Eve are 'naked' (arummim). In 3:1, the serpent is 'crafty' (arum). The same root. Their vulnerability met his cunning. The pun is intentional and devastating." },
           { word: "Did God really say", original: "aph ki-amar Elohim (Hebrew)", meaning: "The serpent's first words introduce doubt not about God's existence but about God's word. The strategy is not atheism. It is suspicion. 'Perhaps God is not as generous as he seems.'" },
-          { word: "eyes were opened", original: "watippaqachna (Hebrew)", meaning: "They gained knowledge, but it was the knowledge of their own nakedness and shame. The 'enlightenment' the serpent promised turned out to be self-consciousness. They saw more, but they lost more." },
+          { word: "eyes … were opened", original: "watippaqachna (Hebrew)", meaning: "They gained knowledge, but it was the knowledge of their own nakedness and shame. The 'enlightenment' the serpent promised turned out to be self-consciousness. They saw more, but they lost more." },
         ],
         historical: [
           "The serpent (nachash) in the ancient Near East was associated with both wisdom and chaos. In Egyptian iconography, the uraeus serpent represented divine wisdom and royal power. The Genesis narrative takes a figure of wisdom and shows it deployed for destruction.",
@@ -125,12 +125,12 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Psalm 23",
         summary: "The shepherd psalm and why it works when nothing else does",
-        text: "The Lord is my shepherd, I lack nothing. He makes me lie down in green pastures, he leads me beside quiet waters, he refreshes my soul. He guides me along the right paths for his name's sake. Even though I walk through the darkest valley, I will fear no evil, for you are with me...",
+        text: "The LORD is my shepherd; I shall not want. He makes me lie down in green pastures; He leads me beside quiet waters. He restores my soul; He guides me in the paths of righteousness for the sake of His name. Even though I walk through the valley of the shadow of death, I will fear no evil, for You are with me; Your rod and Your staff, they comfort me.",
         paraphrase: "God is not my boss. God is not my judge. God is my shepherd. And shepherds do not drive sheep. They lead them. They know where the water is. They know where the danger is. And when the valley gets dark — not if, when — the shepherd does not remove the valley. He walks through it with you. That is what 'I will fear no evil' means. Not that evil is absent. But that you are not alone in it.",
         keyWords: [
           { word: "shepherd", original: "ro'eh (Hebrew)", meaning: "One who tends, feeds, and guards. In the ancient Near East, 'shepherd' was a royal title. Kings were called shepherds of their people. David — himself a shepherd — is claiming God as his king who leads not from a throne but from the front of the flock." },
-          { word: "I lack nothing", original: "lo echsar (Hebrew)", meaning: "Not 'I have everything I want' but 'I am not in want.' The difference is crucial. Contentment, not abundance. Sufficiency, not surplus. The shepherd provides what is needed, not what is craved." },
-          { word: "darkest valley", original: "gey tsalmawet (Hebrew)", meaning: "Traditionally 'shadow of death.' The compound may mean 'deep darkness' or literally 'death-shadow.' Either way, David does not avoid the valley. He walks through it. The preposition matters: through, not around." },
+          { word: "I shall not want", original: "lo echsar (Hebrew)", meaning: "Not 'I have everything I want' but 'I am not in want.' The difference is crucial. Contentment, not abundance. Sufficiency, not surplus. The shepherd provides what is needed, not what is craved." },
+          { word: "valley of the shadow of death", original: "gey tsalmawet (Hebrew)", meaning: "Some translations have 'the darkest valley.' The compound may mean 'deep darkness' or literally 'death-shadow.' Either way, David does not avoid the valley. He walks through it. The preposition matters: through, not around." },
         ],
         historical: [
           "David wrote this psalm from experience. As a shepherd boy, he fought lions and bears to protect his flock (1 Samuel 17:34-36). He knew what a good shepherd risks. When he calls God his shepherd, he is saying: God will fight for me the way I fought for my sheep.",
@@ -167,7 +167,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Psalm 51",
         summary: "David's confession and how to pray when you are the problem",
-        text: "Have mercy on me, O God, according to your unfailing love; according to your great compassion blot out my transgressions. Wash me, and I will be whiter than snow... Create in me a pure heart, O God, and renew a steadfast spirit within me.",
+        text: "Have mercy on me, O God, according to Your loving devotion; according to Your great compassion, blot out my transgressions. … Create in me a clean heart, O God, and renew a right spirit within me.",
         paraphrase: "David does not make excuses. He does not explain. He does not minimize. He says: I did it. It was wrong. I cannot fix it. I cannot undo it. Only you can make me clean. And the shocking thing is that David does not expect God to reject him. He expects God to restore him. That is either arrogance or faith.",
         keyWords: [
           { word: "mercy", original: "chanan (Hebrew)", meaning: "To show grace, to be gracious. From the root meaning 'to bend down.' God's mercy is not reluctant tolerance. It is God bending down to reach the person who cannot stand up." },
@@ -214,7 +214,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Romans 8:1-17",
         summary: "No condemnation and the life the Spirit actually gives",
-        text: "Therefore, there is now no condemnation for those who are in Christ Jesus, because through Christ Jesus the law of the Spirit who gives life has set you free from the law of sin and death...",
+        text: "Therefore, there is now no condemnation for those who are in Christ Jesus. For in Christ Jesus the law of the Spirit of life set you free from the law of sin and death.",
         paraphrase: "The verdict is in, and it is not guilty. Not 'not guilty because you tried really hard,' and not 'not guilty pending future review,' but no condemnation at all. And the reason is not your performance. It is your position, in Christ. The Spirit who raised Jesus from the dead now lives in you, not as a guest but as a resident, and that Spirit is not a feeling you chase. It is a power that has already declared you free.",
         keyWords: [
           { word: "no condemnation", original: "ouden katakrima (Greek)", meaning: "No verdict of guilt. A judicial declaration. The courtroom has spoken. The case is closed. Paul does not say 'less condemnation' or 'conditional acquittal.' He says none. Zero. The word is absolute." },
@@ -256,7 +256,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Romans 12:1-2",
         summary: "The transformed mind and what worship actually looks like on a Tuesday",
-        text: "Therefore, I urge you, brothers and sisters, in view of God's mercy, to offer your bodies as a living sacrifice, holy and pleasing to God — this is your true and proper worship. Do not conform to the pattern of this world, but be transformed by the renewing of your mind.",
+        text: "Therefore I urge you, brothers, on account of God’s mercy, to offer your bodies as living sacrifices, holy and pleasing to God, which is your spiritual service of worship. Do not be conformed to this world, but be transformed by the renewing of your mind. Then you will be able to test and approve what is the good, pleasing, and perfect will of God.",
         paraphrase: "After eleven chapters of theology, Paul finally says 'therefore.' Everything that follows is built on everything that came before. And the first command is not 'believe the right things' or 'attend the right church.' It is: give God your body. Your actual, physical, Monday-through-Saturday body. That is worship, not a song or a feeling but your life.",
         keyWords: [
           { word: "living sacrifice", original: "thysian zōsan (Greek)", meaning: "In the old system, sacrifices were killed. They were done. Paul says: you are a sacrifice that stays alive. Which means you have to keep choosing it. A dead sacrifice is offered once. A living sacrifice crawls off the altar every morning and has to climb back on." },
@@ -303,7 +303,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Matthew 5:1-12",
         summary: "The Beatitudes and the upside-down kingdom",
-        text: "Now when Jesus saw the crowds, he went up on a mountainside and sat down. His disciples came to him, and he began to teach them. He said: 'Blessed are the poor in spirit, for theirs is the kingdom of heaven. Blessed are those who mourn, for they will be comforted...'",
+        text: "When Jesus saw the crowds, He went up on the mountain and sat down. His disciples came to Him, and He began to teach them, saying: “Blessed are the poor in spirit, for theirs is the kingdom of heaven. Blessed are those who mourn, for they will be comforted.”",
         paraphrase: "Jesus looked at the people the world had forgotten and said: You are the blessed ones. Not the powerful. Not the successful. Not the ones with the right answers. The mourners. The meek. The hungry. The peacemakers. The persecuted. The kingdom belongs to you. Not because suffering is good, but because God is drawn to the place where pretense has been stripped away.",
         keyWords: [
           { word: "blessed", original: "makarios (Greek)", meaning: "Blessed, happy, fortunate. In Greek literature, makarios described the gods — they were blessed because they were beyond suffering. Jesus takes the word and gives it to sufferers. The blessed are not beyond pain. They are in the middle of it and held by God." },
@@ -345,7 +345,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Matthew 28:18-20",
         summary: "The Great Commission and why it starts with authority, not activity",
-        text: "Then Jesus came to them and said, 'All authority in heaven and on earth has been given to me. Therefore go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, and teaching them to obey everything I have commanded you. And surely I am with you always, to the very end of the age.'",
+        text: "Then Jesus came to them and said, “All authority in heaven and on earth has been given to Me. Therefore go and make disciples of all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Spirit, and teaching them to obey all that I have commanded you. And surely I am with you always, even to the end of the age.”",
         paraphrase: "Before Jesus says 'go,' he says 'all authority is mine.' The mission is not built on your competence. It is built on his authority. And the command is not 'make converts.' It is 'make disciples.' There is a difference. A convert agrees with you. A disciple becomes like you. And the last word is not 'go' but 'I am with you.' The mission begins and ends with presence.",
         keyWords: [
           { word: "all authority", original: "pasa exousia (Greek)", meaning: "Every kind of authority in every realm. Not 'some authority in spiritual matters.' All authority. In heaven and on earth. Political, spiritual, cosmic. The risen Christ holds everything. The mission proceeds from that total claim." },
@@ -392,12 +392,12 @@ const BOOKS: BibleBook[] = [
       {
         ref: "John 1:1-18",
         summary: "The Prologue and the scandal of God becoming flesh",
-        text: "In the beginning was the Word, and the Word was with God, and the Word was God...",
+        text: "In the beginning was the Word, and the Word was with God, and the Word was God.",
         paraphrase: "Before anything existed, there was a Word. Not a book. Not a statement. A person. And that person was with God and was God. And then the unthinkable happened: the Word became flesh. God, as Eugene Peterson rendered it in The Message, moved into the neighborhood.",
         keyWords: [
           { word: "Word", original: "logos (Greek)", meaning: "Word, Reason, Logic. In Stoic philosophy, logos was the rational principle holding the universe together. In Jewish wisdom tradition, it echoes the creative speech of Genesis 1 and personified Wisdom in Proverbs 8. John takes a Greek concept and fills it with Jewish meaning." },
           { word: "became flesh", original: "sarx (Greek)", meaning: "Flesh. Scandalous to Greeks who saw the physical as inferior to the spiritual. God did not merely appear in a body. God became flesh — vulnerable, tired, hungry, mortal. The scandal is not that God exists but that God became material." },
-          { word: "dwelt", original: "eskenosen (Greek)", meaning: "Literally 'tabernacled' or 'pitched a tent.' The Word set up camp among us, echoing the wilderness tabernacle where God's presence dwelt with Israel. The incarnation is the new tabernacle." },
+          { word: "made His dwelling", original: "eskenosen (Greek)", meaning: "Literally 'tabernacled' or 'pitched a tent.' The Word set up camp among us, echoing the wilderness tabernacle where God's presence dwelt with Israel. The incarnation is the new tabernacle." },
         ],
         historical: [
           "Logos was a concept in Stoic philosophy meaning the rational principle of the universe. Heraclitus used it five centuries before John. John takes a term his Greek readers would recognize and claims it is not a principle but a person.",
@@ -434,10 +434,10 @@ const BOOKS: BibleBook[] = [
       {
         ref: "John 15:1-17",
         summary: "The Vine and Branches and what it means to stay",
-        text: "I am the true vine, and my Father is the gardener. He cuts off every branch in me that bears no fruit, while every branch that does bear fruit he prunes so that it will be even more fruitful. Remain in me, as I also remain in you...",
+        text: "“I am the true vine, and My Father is the keeper of the vineyard. He cuts off every branch in Me that bears no fruit, and every branch that does bear fruit, He prunes to make it even more fruitful.”",
         paraphrase: "Jesus does not say 'try harder.' He says 'stay connected.' The vine does not demand performance from the branches. The vine offers itself. Fruit is not the goal you achieve. Fruit is the byproduct of remaining attached to the source.",
         keyWords: [
-          { word: "abide", original: "meno (Greek)", meaning: "Remain, stay, dwell. Appears 11 times in this passage alone. Not a feeling. Not a spiritual high. A decision to stay connected when everything in you wants to detach." },
+          { word: "remain", original: "meno (Greek)", meaning: "Remain, stay, dwell. Appears 11 times in this passage alone. Not a feeling. Not a spiritual high. A decision to stay connected when everything in you wants to detach." },
           { word: "prune", original: "kathairo (Greek)", meaning: "To prune, to clean. Same root as katharos (pure). The pruning is not punishment. It is purification. God cuts away what prevents growth." },
           { word: "friends", original: "philos (Greek)", meaning: "Jesus elevates the disciples from servants (doulos) to friends. In the ancient world, a 'friend of the king' had access to the inner court. Jesus is granting intimacy, not just instruction." },
         ],
@@ -481,7 +481,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Galatians 2:15-21",
         summary: "Justified by faith — the thesis that rewired Christianity",
-        text: "We who are Jews by birth and not sinful Gentiles know that a person is not justified by the works of the law, but by faith in Jesus Christ. So we, too, have put our faith in Christ Jesus that we may be justified by faith in Christ and not by the works of the law, because by the works of the law no one will be justified... I have been crucified with Christ and I no longer live, but Christ lives in me.",
+        text: "We who are Jews by birth and not Gentile “sinners” know that a man is not justified by works of the law, but by faith in Jesus Christ. So we, too, have believed in Christ Jesus, that we may be justified by faith in Christ and not by works of the law, because by works of the law no one will be justified. … I have been crucified with Christ, and I no longer live, but Christ lives in me. The life I live in the body, I live by faith in the Son of God, who loved me and gave Himself up for me.",
         paraphrase: "Even we — Jews who grew up inside the covenant, who had the law from birth — even we had to admit the law could not make us right with God. We put our faith in Christ not because we ran out of other options but because the law was never designed to do what we asked it to do. And now? I died with Christ. The person who used to perform for God's approval is dead. The life I live now is not my own striving. It is Christ living through me.",
         keyWords: [
           { word: "justified", original: "dikaioo (Greek)", meaning: "To declare righteous, to vindicate. A legal term from the courtroom. Not 'made righteous' but 'declared righteous.' The distinction matters: justification is a status change, not a behavior change." },
@@ -523,7 +523,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Galatians 5:16-26",
         summary: "The fruit of the Spirit and the war inside you",
-        text: "So I say, walk by the Spirit, and you will not gratify the desires of the flesh. For the flesh desires what is contrary to the Spirit, and the Spirit what is contrary to the flesh... But the fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness, gentleness and self-control. Against such things there is no law.",
+        text: "So I say, walk by the Spirit, and you will not gratify the desires of the flesh. For the flesh craves what is contrary to the Spirit, and the Spirit what is contrary to the flesh. They are opposed to each other, so that you do not do what you want. … But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control. Against such things there is no law.",
         paraphrase: "There is a war inside you, and pretending it does not exist will not make it stop. But Paul does not tell you to try harder. He tells you to walk. To keep step with the Spirit. And when you do, what grows is not a checklist of behaviors but a single crop with nine expressions: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control. It is fruit, not fruits. One tree. One life. Nine flavors.",
         keyWords: [
           { word: "walk", original: "peripateō (Greek)", meaning: "To walk around, to conduct one's life. A Hebrew idiom (halakh) for the pattern of daily living. Not a single decision but a sustained direction." },
@@ -570,12 +570,12 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Ephesians 2:1-10",
         summary: "Dead, alive, and saved by grace through faith",
-        text: "As for you, you were dead in your transgressions and sins, in which you used to live when you followed the ways of this world... But because of his great love for us, God, who is rich in mercy, made us alive with Christ even when we were dead in transgressions — it is by grace you have been saved. And God raised us up with Christ and seated us with him in the heavenly realms... For it is by grace you have been saved, through faith — and this is not from yourselves, it is the gift of God — not by works, so that no one can boast. For we are God's handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do.",
+        text: "And you were dead in your trespasses and sins, in which you used to walk when you conformed to the ways of this world and of the ruler of the power of the air, the spirit who is now at work in the sons of disobedience. … But because of His great love for us, God, who is rich in mercy, made us alive with Christ even when we were dead in our trespasses. It is by grace you have been saved! And God raised us up with Christ and seated us with Him in the heavenly realms in Christ Jesus. … For it is by grace you have been saved through faith, and this not from yourselves; it is the gift of God, not by works, so that no one can boast. For we are God’s workmanship, created in Christ Jesus to do good works, which God prepared in advance as our way of life.",
         paraphrase: "You were dead. Not sick or struggling, but dead, and dead people do not save themselves. God did it. While you were still in the grave of your own making, God — out of sheer, unreasonable love — made you alive. Raised you up. Seated you in a position of honor you did not earn. You are saved by grace through faith. Not by your effort. Not by your resume. It is a gift. And the good works you do afterward? God prepared those in advance too. Even your obedience is a gift. You contribute nothing but the need.",
         keyWords: [
           { word: "dead", original: "nekros (Greek)", meaning: "Dead, lifeless, corpse. Not 'sick' or 'struggling' but dead. The metaphor is absolute: a dead person cannot contribute to their own resurrection. Spiritual death means total inability apart from God's intervention." },
           { word: "grace", original: "charis (Greek)", meaning: "Unmerited favor, gift. The word carries the sense of something beautiful freely given. Grace is not God overlooking your sin. Grace is God acting at full cost to himself while you contributed nothing but the need." },
-          { word: "handiwork", original: "poiēma (Greek)", meaning: "Something made, a work of art. English 'poem' comes from this word. You are God's poem. Not your own self-made project. A work of art crafted by the divine artist." },
+          { word: "workmanship", original: "poiēma (Greek)", meaning: "Something made, a work of art. English 'poem' comes from this word. You are God's poem. Not your own self-made project. A work of art crafted by the divine artist." },
         ],
         historical: [
           "Ephesians was likely a circular letter sent to multiple churches in Asia Minor. The theology is not occasional (addressing a specific problem) but foundational: here is who you are in Christ. The letter reads like a theological constitution for the church.",
@@ -612,7 +612,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Ephesians 5:21-33",
         summary: "Marriage as a mystery pointing beyond itself",
-        text: "Submit to one another out of reverence for Christ. Wives, submit yourselves to your own husbands as you do to the Lord... Husbands, love your wives, just as Christ loved the church and gave himself up for her... 'For this reason a man will leave his father and mother and be united to his wife, and the two will become one flesh.' This is a profound mystery — but I am talking about Christ and the church.",
+        text: "Submit to one another out of reverence for Christ. Wives, submit to your husbands as to the Lord. … Husbands, love your wives, just as Christ loved the church and gave Himself up for her … “For this reason a man will leave his father and mother and be united to his wife, and the two will become one flesh.” This mystery is profound, but I am speaking about Christ and the church.",
         paraphrase: "Before Paul says anything about husbands and wives, he says 'submit to one another.' Mutual submission is the atmosphere. Then he specifies: wives, your submission mirrors the church's trust in Christ. Husbands, your love must mirror Christ's sacrifice for the church — which means dying, not dominating. And then the reveal: this passage was never primarily about marriage. It is about Christ and the church. Marriage is the metaphor. Christ's love is the reality.",
         keyWords: [
           { word: "submit", original: "hypotassō (Greek)", meaning: "To arrange oneself under, to voluntarily yield. A military term for arranging troops under a commander. Not about inferiority but about voluntary ordering for a purpose. The first use (v.21) is mutual — everyone submitting to everyone." },
@@ -659,7 +659,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Revelation 1:9-20",
         summary: "The vision of the risen Christ that John could barely describe",
-        text: "I, John, your brother and companion in the suffering and kingdom and patient endurance that are ours in Jesus, was on the island of Patmos because of the word of God and the testimony of Jesus. On the Lord's Day I was in the Spirit, and I heard behind me a loud voice like a trumpet... I turned around to see the voice that was speaking to me. And when I turned I saw... someone like a son of man, dressed in a robe reaching down to his feet and with a golden sash around his chest. The hair on his head was white like wool, as white as snow, and his eyes were like blazing fire.",
+        text: "I, John, your brother and partner in the tribulation and kingdom and perseverance that are in Jesus, was on the island of Patmos because of the word of God and my testimony about Jesus. On the Lord’s day I was in the Spirit, and I heard behind me a loud voice like a trumpet. … Then I turned to see the voice that was speaking with me. And having turned, I saw seven golden lampstands, and among the lampstands was One like the Son of Man, dressed in a long robe, with a golden sash around His chest. The hair of His head was white like wool, as white as snow, and His eyes were like a blazing fire.",
         paraphrase: "John was in exile. Not on retreat. In exile — banished to a rock in the Aegean for refusing to bow to Caesar. And there, in the loneliest place on earth, he saw Jesus. Not the gentle Jesus of the Galilean ministry. A Jesus with eyes like fire, a voice like a waterfall, a face like the sun at full strength. John — who had leaned on Jesus' chest at supper — fell at his feet like a dead man. This is what the risen Christ actually looks like when the veil is pulled back.",
         keyWords: [
           { word: "son of man", original: "huios anthrōpou (Greek)", meaning: "Echoes Daniel 7:13-14. The figure who receives all authority from the Ancient of Days. Jesus' preferred self-title during his ministry, now seen in its full apocalyptic glory. Not a humble designation. A cosmic claim." },
@@ -701,7 +701,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Revelation 21:1-8",
         summary: "New heaven, new earth, and God wiping every tear",
-        text: "Then I saw 'a new heaven and a new earth,' for the first heaven and the first earth had passed away, and there was no longer any sea. I saw the Holy City, the new Jerusalem, coming down out of heaven from God, prepared as a bride beautifully dressed for her husband. And I heard a loud voice from the throne saying, 'Look! God's dwelling place is now among the people, and he will dwell with them...' He will wipe every tear from their eyes. There will be no more death or mourning or crying or pain, for the old order of things has passed away.",
+        text: "Then I saw a new heaven and a new earth, for the first heaven and earth had passed away, and the sea was no more. I saw the holy city, the new Jerusalem, coming down out of heaven from God, prepared as a bride adorned for her husband. And I heard a loud voice from the throne saying: “Behold, the dwelling place of God is with man, and He will dwell with them. They will be His people, and God Himself will be with them as their God. ‘He will wipe away every tear from their eyes,’ and there will be no more death or mourning or crying or pain, for the former things have passed away.”",
         paraphrase: "The end of the Bible is not escape from earth. It is heaven coming to earth. God does not evacuate his people to a distant paradise. He moves his throne room into the neighborhood. The new Jerusalem comes down. And in that city, God himself wipes every tear. Not explains every tear. Not justifies every tear. Wipes them. The last word in the Bible is not judgment. It is tenderness.",
         keyWords: [
           { word: "new", original: "kainos (Greek)", meaning: "New in quality, not merely new in time (neos). Not a replacement earth but a renewed earth. The same creation, liberated from decay. Continuity with transformation, not annihilation and restart." },
@@ -748,12 +748,12 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Exodus 3:1-15",
         summary: "The burning bush and the God who names himself",
-        text: "Now Moses was tending the flock of Jethro his father-in-law, the priest of Midian, and he led the flock to the far side of the wilderness and came to Horeb, the mountain of God. There the angel of the Lord appeared to him in flames of fire from within a bush. Moses saw that though the bush was on fire it did not burn up...",
+        text: "Meanwhile, Moses was shepherding the flock of his father-in-law Jethro, the priest of Midian. He led the flock to the far side of the wilderness and came to Horeb, the mountain of God. There the angel of the LORD appeared to him in a blazing fire from within a bush. Moses saw the bush ablaze with fire, but it was not consumed.",
         paraphrase: "Moses was a fugitive working his father-in-law's sheep in the middle of nowhere. God showed up in a bush that burned without being consumed and told Moses to go back to the place he had fled. Moses asked for God's name. God gave him one that refuses to be pinned down: I AM WHO I AM.",
         keyWords: [
           { word: "I AM WHO I AM", original: "ehyeh asher ehyeh (Hebrew)", meaning: "The most debated phrase in the Old Testament. It can mean 'I am who I am,' 'I will be what I will be,' or 'I cause to be what I cause to be.' God's name is not a label. It is an unfinished sentence." },
           { word: "holy ground", original: "admat qodesh (Hebrew)", meaning: "Qodesh means 'set apart.' The ground was not inherently sacred. It became holy because God was present. Holiness is not a property of places. It is a consequence of presence." },
-          { word: "burning bush", original: "seneh bo'er (Hebrew)", meaning: "The bush (seneh) may be a wordplay on Sinai. The fire that does not consume is a theophany — God's visible manifestation. Fire in the OT signals God's presence and his refusal to be domesticated." },
+          { word: "bush ablaze with fire", original: "seneh bo'er (Hebrew)", meaning: "The bush (seneh) may be a wordplay on Sinai. The fire that does not consume is a theophany — God's visible manifestation. Fire in the OT signals God's presence and his refusal to be domesticated." },
         ],
         historical: [
           "Moses had been in Midian for forty years. He was eighty years old. He had killed an Egyptian, fled Pharaoh, and settled into obscurity. God's call came not at the height of Moses' competence but at the far end of his failure.",
@@ -790,7 +790,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Exodus 20:1-17",
         summary: "The Ten Commandments and why they are gift before demand",
-        text: "And God spoke all these words: 'I am the Lord your God, who brought you out of Egypt, out of the land of slavery. You shall have no other gods before me...'",
+        text: "And God spoke all these words: “I am the LORD your God, who brought you out of the land of Egypt, out of the house of slavery. You shall have no other gods before Me.”",
         paraphrase: "Before God gave a single command, he reminded Israel who he was and what he had done. The law begins with grace. The first word is not 'thou shalt.' It is 'I am the Lord who set you free.' Every command that follows is built on that foundation.",
         keyWords: [
           { word: "I am the Lord your God", original: "anokhi YHWH elohekha (Hebrew)", meaning: "The prologue before the commands. In suzerainty treaties, the great king identified himself and named what he had done before listing obligations. Grace before law." },
@@ -837,7 +837,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Proverbs 1:1-7",
         summary: "The fear of the Lord and why wisdom starts with surrender",
-        text: "The proverbs of Solomon son of David, king of Israel: for gaining wisdom and instruction; for understanding words of insight... The fear of the Lord is the beginning of knowledge, but fools despise wisdom and instruction.",
+        text: "These are the proverbs of Solomon son of David, king of Israel, for gaining wisdom and discipline, for comprehending words of insight. … The fear of the LORD is the beginning of knowledge, but fools despise wisdom and discipline.",
         paraphrase: "Before Solomon gives a single piece of practical advice, he tells you the foundation: wisdom begins with the fear of the Lord. Not terror. Not groveling. A proper reckoning with the fact that you are not the smartest person in the room. God is. And until you accept that, every clever strategy you devise will be built on sand.",
         keyWords: [
           { word: "fear of the Lord", original: "yir'at YHWH (Hebrew)", meaning: "Reverence, awe, proper respect for God's sovereignty. Not the fear of a slave before a master but the awe of a creature before its Creator. The starting point of all wisdom is the acknowledgment that you are not God." },
@@ -884,7 +884,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Isaiah 52:13-53:12",
         summary: "The Suffering Servant and the God who saves through pain",
-        text: "See, my servant will act wisely; he will be raised and lifted up and highly exalted... He was despised and rejected by mankind, a man of suffering, and familiar with pain... Surely he took up our pain and bore our suffering, yet we considered him punished by God... But he was pierced for our transgressions, he was crushed for our iniquities; the punishment that brought us peace was on him, and by his wounds we are healed.",
+        text: "Behold, My Servant will prosper; He will be raised and lifted up and highly exalted. … He was despised and rejected by men, a man of sorrows, acquainted with grief. Like one from whom men hide their faces, He was despised, and we esteemed Him not. Surely He took on our infirmities and carried our sorrows; yet we considered Him stricken by God, struck down and afflicted. But He was pierced for our transgressions, He was crushed for our iniquities; the punishment that brought us peace was upon Him, and by His stripes we are healed.",
         paraphrase: "This is the servant nobody wanted. Despised. Rejected. Acquainted with grief. The scandal is that his suffering was not his own punishment; it was ours. He carried what we deserved. He was pierced for what we did. And by his wounds — not despite them, but by them — we are healed. Pain became the instrument of salvation.",
         keyWords: [
           { word: "servant", original: "eved (Hebrew)", meaning: "Servant, slave. The title carries echoes of Moses, David, and the prophets — all called 'servants.' But this servant surpasses them all: he does not merely speak God's word. He embodies God's redemption in his body." },
@@ -931,7 +931,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Daniel 7:1-14",
         summary: "The Son of Man vision and who gets the last kingdom",
-        text: "In my vision at night I looked, and there before me were the four winds of heaven churning up the great sea. Four great beasts, each different from the others, came up out of the sea... As I looked, thrones were set in place, and the Ancient of Days took his seat... In my vision at night I looked, and there before me was one like a son of man, coming with the clouds of heaven. He approached the Ancient of Days and was led into his presence. He was given authority, glory and sovereign power...",
+        text: "Daniel declared: “In my vision in the night I looked, and suddenly the four winds of heaven were churning up the great sea. Then four great beasts came up out of the sea, each one different from the others:” … As I continued to watch, thrones were set in place, and the Ancient of Days took His seat. His clothing was white as snow, and the hair of His head was like pure wool. His throne was flaming with fire, and its wheels were all ablaze. … “In my vision in the night I continued to watch, and I saw One like the Son of Man coming with the clouds of heaven. He approached the Ancient of Days and was led into His presence.”",
         paraphrase: "Daniel sees the empires of the world as beasts rising from the sea of chaos — violent, predatory, temporary. Then the scene shifts to heaven. The Ancient of Days — God, eternal and unhurried — takes his seat. And someone 'like a son of man' approaches the throne and receives an everlasting kingdom. Not a beast. A human. The empires devour. The Son of Man receives. The kingdoms built by violence will end. The kingdom given by God will not.",
         keyWords: [
           { word: "Ancient of Days", original: "attiq yomin (Aramaic)", meaning: "A title for God that appears only in Daniel 7. White hair and clothing signal purity and age beyond measure. This is not a frail elder. This is the one who was old when the mountains were young." },
@@ -978,10 +978,10 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Ruth 1:1-18",
         summary: "Naomi and Ruth and the loyalty that outlasts loss",
-        text: "In the days when the judges ruled, there was a famine in the land. So a man from Bethlehem in Judah, together with his wife and two sons, went to live for a while in the country of Moab... But Ruth replied, 'Don't urge me to leave you or to turn back from you. Where you go I will go, and where you stay I will stay. Your people will be my people and your God my God.'",
+        text: "In the days when the judges ruled, there was a famine in the land. And a certain man from Bethlehem in Judah, with his wife and two sons, went to reside in the land of Moab. … But Ruth replied: “Do not urge me to leave you or to turn from following you. For wherever you go, I will go, and wherever you live, I will live; your people will be my people, and your God will be my God.”",
         paraphrase: "Naomi lost everything. Her husband. Both sons. Her future. She had nothing left to offer Ruth — no inheritance, no prospects, no reason to stay. And Ruth stayed anyway. Not because it made sense. Not because Naomi asked. Because loyalty does not calculate returns. Ruth chose a widow with empty hands over a homeland with open doors. That is not romance. That is covenant.",
         keyWords: [
-          { word: "cling", original: "davaq (Hebrew)", meaning: "To cling, to hold fast, to adhere. The same word used in Genesis 2:24 for a man clinging to his wife. Ruth's attachment to Naomi carries the weight of a marriage covenant. She is choosing permanent, irrevocable belonging." },
+          { word: "clung", original: "davaq (Hebrew)", meaning: "To cling, to hold fast, to adhere. The same word used in Genesis 2:24 for a man clinging to his wife. Ruth's attachment to Naomi carries the weight of a marriage covenant. She is choosing permanent, irrevocable belonging." },
           { word: "return", original: "shuv (Hebrew)", meaning: "To return, to turn back. Used twelve times in this chapter alone. Naomi tells her daughters-in-law to return to Moab. Orpah returns. Ruth refuses. The word becomes the pivot of the entire story: who turns back, and who presses forward." },
           { word: "your people will be my people", original: "ammek ammi (Hebrew)", meaning: "Your people, my people. Ruth does not merely adopt Naomi's address. She adopts Naomi's identity. She is renouncing her Moabite gods, her Moabite people, her Moabite future. This is conversion by covenant, not by ceremony." },
         ],
@@ -1020,7 +1020,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Ruth 4:1-17",
         summary: "The kinsman-redeemer and why this story is in the genealogy of Jesus",
-        text: "Meanwhile Boaz went up to the town gate and sat down there... Then Boaz announced to the elders and all the people, 'Today you are witnesses that I have bought from Naomi all the property of Elimelek, Kilion and Mahlon. I have also acquired Ruth the Moabite, Mahlon's widow, as my wife...' So Boaz took Ruth and she became his wife... And they named him Obed. He was the father of Jesse, the father of David.",
+        text: "Meanwhile, Boaz went to the gate and sat down there. Soon the kinsman-redeemer of whom he had spoken came along, and Boaz said, “Come over here, my friend, and sit down.” So he went over and sat down. … At this, Boaz said to the elders and all the people, “You are witnesses today that I am buying from Naomi all that belonged to Elimelech, Chilion, and Mahlon. Moreover, I have acquired Ruth the Moabitess, Mahlon’s widow, as my wife, to raise up the name of the deceased through his inheritance, so that his name will not disappear from among his brothers or from the gate of his home. You are witnesses today.” … So Boaz took Ruth, and she became his wife. And when he had relations with her, the LORD enabled her to conceive, and she gave birth to a son. … The neighbor women said, “A son has been born to Naomi,” and they named him Obed. He became the father of Jesse, the father of David.",
         paraphrase: "Boaz did not have to act. Another kinsman had the first right. But when the closer relative heard that redeeming the land meant also taking responsibility for Ruth — a Moabite widow with no status — he stepped back. Too costly. Too complicated. Boaz stepped forward. He redeemed the land, married Ruth, and in doing so became the great-grandfather of King David. The man who was willing to bear the cost became the ancestor of the king. And through that king, the ancestor of Jesus.",
         keyWords: [
           { word: "redeem", original: "ga'al (Hebrew)", meaning: "To act as kinsman-redeemer, to buy back, to restore. The go'el was the family member responsible for buying back land, freeing relatives from slavery, or marrying a widow to preserve the family line. The word carries the full weight of restoration at personal cost." },
@@ -1067,7 +1067,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Job 1:1-22",
         summary: "The test and why easy answers about suffering collapse",
-        text: "In the land of Uz there lived a man whose name was Job. This man was blameless and upright; he feared God and shunned evil... The Lord said to Satan, 'Have you considered my servant Job? There is no one on earth like him...' Job fell to the ground in worship and said, 'Naked I came from my mother's womb, and naked I will depart. The Lord gave and the Lord has taken away; may the name of the Lord be praised.'",
+        text: "There was a man in the land of Uz whose name was Job. And this man was blameless and upright, fearing God and shunning evil. … Then the LORD said to Satan, “Have you considered My servant Job? For there is no one on earth like him, a man who is blameless and upright, who fears God and shuns evil.” … “The LORD gave, and the LORD has taken away. Blessed be the name of the LORD.”",
         paraphrase: "Job is not a sinner being punished. The narrator says so in the first verse: blameless, upright, fears God. And still everything is taken. Children. Wealth. Health. The book begins by destroying the most popular theology in history: that suffering is always punishment for sin. It is not. Job proves it. And his response — worship in the ashes — is not a platitude. It is the hardest sentence anyone has ever spoken.",
         keyWords: [
           { word: "blameless", original: "tam (Hebrew)", meaning: "Complete, whole, having integrity. Not sinless but morally integrated — a person whose inner life matches their outer life. The narrator establishes Job's innocence before the suffering begins. The suffering is not retribution. The whole point of the book depends on that." },
@@ -1109,7 +1109,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Job 38:1-18",
         summary: "God answers from the whirlwind — and the answer is not what anyone expected",
-        text: "Then the Lord spoke to Job out of the storm. He said: 'Who is this that obscures my plans without knowledge? Brace yourself like a man; I will question you, and you shall answer me. Where were you when I laid the earth's foundation? Tell me, if you understand. Who marked off its dimensions? Surely you know!'",
+        text: "Then the LORD answered Job out of the whirlwind and said: “Who is this who obscures My counsel by words without knowledge? Now brace yourself like a man; I will question you, and you shall inform Me. Where were you when I laid the foundations of the earth? Tell Me, if you have understanding.”",
         paraphrase: "After thirty-five chapters of debate — Job demanding answers, friends offering bad theology — God finally speaks. And God does not answer the question. God does not explain the suffering. God does not apologize. Instead, God asks questions. Seventy of them. Where were you when I made the sea? Can you command the morning? Do you know where light lives? The answer to suffering is not an explanation. It is a revelation of the one who holds it all.",
         keyWords: [
           { word: "whirlwind", original: "se'arah (Hebrew)", meaning: "Storm, tempest, whirlwind. God speaks from the chaos itself. Not from a calm study. Not from a temple. From the storm. The medium matches the message: God is present in the chaos, not absent from it." },
@@ -1156,10 +1156,10 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Ecclesiastes 1:1-18",
         summary: "The teacher's verdict on everything under the sun",
-        text: "The words of the Teacher, son of David, king in Jerusalem: 'Meaningless! Meaningless!' says the Teacher. 'Utterly meaningless! Everything is meaningless.' What does man gain from all his labor at which he toils under the sun? Generations come and generations go, but the earth remains forever...",
+        text: "These are the words of the Teacher, the son of David, king in Jerusalem: “Futility of futilities,” says the Teacher, “futility of futilities! Everything is futile!” What does a man gain from all his labor, at which he toils under the sun? Generations come and generations go, but the earth remains forever.",
         paraphrase: "The Teacher looks at everything we spend our lives chasing — work, knowledge, pleasure, legacy — and renders a verdict: hevel. Vapor. Smoke. Not 'meaningless' in the nihilistic sense but fleeting, ungraspable, like trying to catch the wind. You build and someone else inherits. You learn and discover how much you do not know. You achieve and it does not satisfy. The Teacher is not depressed. The Teacher is honest. And his honesty is more useful than our optimism.",
         keyWords: [
-          { word: "meaningless", original: "hevel (Hebrew)", meaning: "Vapor, breath, smoke. The traditional translation 'vanity' or 'meaningless' is misleading. Hevel means fleeting, insubstantial, like morning mist that burns off by noon. The Teacher is not saying life has no meaning. He is saying life cannot be grasped or controlled. It slips through your fingers." },
+          { word: "futility", original: "hevel (Hebrew)", meaning: "Vapor, breath, smoke. The translations 'vanity,' 'futility' and 'meaningless' can mislead. Hevel means fleeting, insubstantial, like morning mist that burns off by noon. The Teacher is not saying life has no meaning. He is saying life cannot be grasped or controlled. It slips through your fingers." },
           { word: "under the sun", original: "tachat ha-shemesh (Hebrew)", meaning: "Under the sun — the human realm, life as experienced from ground level without revelation from above. This phrase appears twenty-nine times in Ecclesiastes. Everything the Teacher evaluates is life 'under the sun' — life as it appears to human observation alone. The qualifier matters." },
           { word: "toil", original: "amal (Hebrew)", meaning: "Labor, toil, trouble. Not neutral work but burdensome effort. The Teacher asks: what is the profit (yitron) of all this straining? The answer, under the sun, is: there is no lasting profit. The word carries exhaustion in its bones." },
         ],
@@ -1198,7 +1198,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Ecclesiastes 3:1-15",
         summary: "A time for everything and what it means that God set eternity in our hearts",
-        text: "There is a time for everything, and a season for every activity under the heavens: a time to be born and a time to die, a time to plant and a time to uproot, a time to kill and a time to heal, a time to tear down and a time to build, a time to weep and a time to laugh...",
+        text: "To everything there is a season, and a time for every purpose under heaven: a time to be born and a time to die, a time to plant and a time to uproot, a time to kill and a time to heal, a time to break down and a time to build, a time to weep and a time to laugh, a time to mourn and a time to dance.",
         paraphrase: "There is a season for everything. Birth and death. Planting and uprooting. Weeping and laughing. War and peace. The Teacher is not offering a motivational calendar. He is making a harder point: you do not control which season you are in. God does. And the deepest ache in your life — the one you cannot name — comes from this: God set eternity in your heart, but you cannot see the whole picture. You know there is more. You cannot reach it. That tension is the human condition.",
         keyWords: [
           { word: "time", original: "et (Hebrew)", meaning: "Appointed time, season, proper moment. Not chronological time (chronos) but kairos — the right time, the fitting moment. The Teacher is not describing a schedule. He is describing a sovereignty. God determines the seasons. You inhabit them." },
@@ -1245,12 +1245,12 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Jeremiah 1:4-19",
         summary: "The call of Jeremiah and why God chooses the reluctant",
-        text: "The word of the Lord came to me, saying, 'Before I formed you in the womb I knew you, before you were born I set you apart; I appointed you as a prophet to the nations.' 'Alas, Sovereign Lord,' I said, 'I do not know how to speak; I am too young.'",
+        text: "The word of the LORD came to me, saying: “Before I formed you in the womb I knew you, and before you were born I set you apart and appointed you as a prophet to the nations.” “Ah, Lord GOD,” I said, “I surely do not know how to speak, for I am only a child!”",
         paraphrase: "God tells Jeremiah: I knew you before your mother did. Before you had a name, you had a calling. And Jeremiah's first response is: I cannot do this. I am too young. I do not have the words. God does not argue. God touches his mouth and says: now you do. The calling was never based on Jeremiah's ability. It was based on God's appointment. And that is either the most terrifying thing you will ever hear or the most liberating. It depends on whether you trust the one who calls.",
         keyWords: [
           { word: "knew", original: "yada (Hebrew)", meaning: "To know intimately, to be in relationship with. Not mere awareness but deep, personal knowing — the same word used for the most intimate human relationships. God did not merely know about Jeremiah. God knew Jeremiah the way a parent knows a child before birth." },
           { word: "set apart", original: "hiqdish (Hebrew)", meaning: "To consecrate, to make holy, to set apart for a specific purpose. Before Jeremiah was born, God had already designated him for prophetic ministry. The calling precedes the person. Purpose comes before personality." },
-          { word: "too young", original: "na'ar (Hebrew)", meaning: "A youth, a boy, a servant. Jeremiah's objection echoes Moses ('I am not eloquent') and Gideon ('I am the least in my family'). God's pattern: calling people who know they are not enough. That is not a bug. It is the design." },
+          { word: "only a child", original: "na'ar (Hebrew)", meaning: "A youth, a boy, a servant. Jeremiah's objection echoes Moses ('I am not eloquent') and Gideon ('I am the least in my family'). God's pattern: calling people who know they are not enough. That is not a bug. It is the design." },
         ],
         historical: [
           "Jeremiah was called to prophesy during the reign of Josiah (around 627 BC), a time of reform but also impending disaster. Within Jeremiah's lifetime, the Babylonians would destroy Jerusalem and the temple (586 BC). He was called to deliver a message no one wanted to hear: judgment is coming, and reform has come too late.",
@@ -1287,12 +1287,12 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Jeremiah 29:4-14",
         summary: "The letter to the exiles and what God's plans actually look like",
-        text: "This is what the Lord Almighty, the God of Israel, says to all those I carried into exile from Jerusalem to Babylon: 'Build houses and settle down; plant gardens and eat what they produce. Marry and have sons and daughters... seek the peace and prosperity of the city to which I have carried you into exile. Pray to the Lord for it, because if it prospers, you too will prosper.' ... 'For I know the plans I have for you,' declares the Lord, 'plans to prosper you and not to harm you, plans to give you hope and a future.'",
+        text: "This is what the LORD of Hosts, the God of Israel, says to all the exiles who were carried away from Jerusalem to Babylon: “Build houses and settle down. Plant gardens and eat their produce.” … “Seek the prosperity of the city to which I have sent you as exiles. Pray to the LORD on its behalf, for if it prospers, you too will prosper.” … For I know the plans I have for you, declares the LORD, plans to prosper you and not to harm you, to give you a future and a hope.",
         paraphrase: "The exiles wanted escape. God told them to settle in. Build houses. Plant gardens. Marry. Have children. Pray for the pagan city that holds you captive. Seek its welfare. The plan is not rescue. The plan is faithfulness inside the mess. And that verse everyone quotes on graduation cards — 'I know the plans I have for you' — was written to people in exile. In Babylon. In captivity. The promise of a future was given to people who had lost everything. God's plans do not always look like what you expected. Sometimes they look like seventy years in a place you did not choose.",
         keyWords: [
-          { word: "seek the peace", original: "dirshu et-shalom (Hebrew)", meaning: "Seek the shalom — the wholeness, prosperity, flourishing — of the city. Shalom is not merely the absence of conflict. It is the presence of comprehensive well-being. God commands the exiles to invest in the flourishing of their captors' city. This is not survival. It is mission." },
+          { word: "seek the prosperity", original: "dirshu et-shalom (Hebrew)", meaning: "Seek the shalom — the wholeness, prosperity, flourishing — of the city. Shalom is not merely the absence of conflict. It is the presence of comprehensive well-being. God commands the exiles to invest in the flourishing of their captors' city. This is not survival. It is mission." },
           { word: "plans", original: "machshavot (Hebrew)", meaning: "Plans, thoughts, intentions. The word carries the sense of deliberate design. God's plans are not improvised responses to disaster. They are intentional, considered, purposeful. And they span seventy years — longer than most exiles would live to see fulfilled." },
-          { word: "hope and a future", original: "tikvah ve-acharit (Hebrew)", meaning: "Hope and an end-result, a future. Tikvah means a cord or rope — something to hold onto. Acharit means the latter end, the outcome. God promises that the exile has an ending. But the ending is seventy years away. Hope requires patience." },
+          { word: "a future and a hope", original: "tikvah ve-acharit (Hebrew)", meaning: "Hope and an end-result, a future. Tikvah means a cord or rope — something to hold onto. Acharit means the latter end, the outcome. God promises that the exile has an ending. But the ending is seventy years away. Hope requires patience." },
         ],
         historical: [
           "Jeremiah writes this letter around 597 BC, after Nebuchadnezzar's first deportation of Jews to Babylon. False prophets were telling the exiles that the captivity would be brief — two years, maybe less (Jeremiah 28: Hananiah's false prophecy). Jeremiah's letter contradicts them: settle in. This will last seventy years. The truth was harder than the lie, but it was the truth.",
@@ -1334,12 +1334,12 @@ const BOOKS: BibleBook[] = [
       {
         ref: "1 Corinthians 13:1-13",
         summary: "Love defined by what it costs, not what it feels",
-        text: "If I speak in the tongues of men or of angels, but do not have love, I am only a resounding gong or a clanging cymbal. If I have the gift of prophecy and can fathom all mysteries and all knowledge, and if I have a faith that can move mountains, but do not have love, I am nothing...",
+        text: "If I speak in the tongues of men and of angels, but have not love, I am only a ringing gong or a clanging cymbal. If I have the gift of prophecy and can fathom all mysteries and all knowledge, and if I have absolute faith so as to move mountains, but have not love, I am nothing.",
         paraphrase: "This chapter is not about weddings. Paul wrote it to a church tearing itself apart over spiritual gifts. The Corinthians were competing for the most impressive gifts — tongues, prophecy, knowledge — and Paul says: without love, your most spectacular abilities are noise. Empty noise. Love is not a feeling you have at a ceremony. It is patient when patience costs you. It is kind when kindness is not returned. It does not keep score. It does not quit. It is the only thing that survives when everything else burns away.",
         keyWords: [
           { word: "love", original: "agape (Greek)", meaning: "Self-giving, sacrificial love. Not eros (desire) or philia (affection) but a love defined by its cost to the lover, not its benefit. Paul's definition (v.4-7) is entirely behavioral — what love does and does not do. Feeling is absent from the list." },
           { word: "nothing", original: "ouden (Greek)", meaning: "Nothing, zero, no-thing. Without love, Paul says you are not merely diminished. You are nothing. You gain nothing. The absoluteness of the word is intentional. Love is not one factor among many. It is the only factor that matters." },
-          { word: "remains", original: "menei (Greek)", meaning: "Abides, stays, endures permanently. Faith, hope, and love remain — but love is the greatest because it is the only one that continues into eternity. Faith becomes sight. Hope becomes possession. Love continues unchanged." },
+          { word: "remain", original: "menei (Greek)", meaning: "Abides, stays, endures permanently. Faith, hope, and love remain — but love is the greatest because it is the only one that continues into eternity. Faith becomes sight. Hope becomes possession. Love continues unchanged." },
         ],
         historical: [
           "First Corinthians 13 is not a standalone poem. It sits between chapters 12 (spiritual gifts and the body) and 14 (the proper use of tongues and prophecy). The 'love chapter' is Paul's corrective to a church obsessed with spiritual performance. They wanted to be impressive. Paul says: be loving.",
@@ -1376,7 +1376,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "1 Corinthians 15:1-28",
         summary: "The resurrection argument and the foundation of everything",
-        text: "Now, brothers and sisters, I want to remind you of the gospel I preached to you, which you received and on which you have taken your stand... For what I received I passed on to you as of first importance: that Christ died for our sins according to the Scriptures, that he was buried, that he was raised on the third day according to the Scriptures, and that he appeared to Cephas, and then to the Twelve...",
+        text: "Now, brothers, I want to remind you of the gospel I preached to you, which you received, and in which you stand firm. … For what I received I passed on to you as of first importance: that Christ died for our sins according to the Scriptures, that He was buried, that He was raised on the third day according to the Scriptures, and that He appeared to Cephas and then to the Twelve.",
         paraphrase: "Some in Corinth were saying there is no resurrection. Paul says: then everything collapses. If Christ has not been raised, your faith is empty. Your preaching is pointless. Your dead are gone. You are still in your sins. And we — the apostles — are the most pathetic liars in history. But Christ has been raised. And his resurrection is not a standalone miracle. It is the first installment of a cosmic renewal. The dead will rise. Death itself will be destroyed. And in the end, God will be all in all. The resurrection is not an appendix to the gospel. It is the gospel.",
         keyWords: [
           { word: "raised", original: "egēgertai (Greek)", meaning: "Has been raised. Perfect tense: a past event with ongoing results. Christ was raised and remains raised. The resurrection is not a past event only. It is a present reality. The risen Christ is alive now." },
@@ -1423,12 +1423,12 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Philippians 2:1-11",
         summary: "The Christ Hymn and what power actually looks like",
-        text: "Therefore if you have any encouragement from being united with Christ... then make my joy complete by being like-minded, having the same love... In your relationships with one another, have the same mindset as Christ Jesus: Who, being in very nature God, did not consider equality with God something to be used to his own advantage; rather, he made himself nothing by taking the very nature of a servant, being made in human likeness...",
+        text: "Therefore if you have any encouragement in Christ, if any comfort from His love, if any fellowship with the Spirit, if any affection and compassion, then make my joy complete by being like-minded, having the same love, being united in spirit and purpose. … Who, existing in the form of God, did not consider equality with God something to be grasped, but emptied Himself, taking the form of a servant, being made in human likeness.",
         paraphrase: "Jesus was God. That is where the hymn starts. And being God, he did not clutch his status. He did not spend his position on himself. He emptied himself. Took the form of a slave. Died on a cross. The one who held all power surrendered all power. And because he went down — all the way down — God exalted him to the highest place. This is not a motivational example. This is the shape of reality. Power in God's kingdom does not climb. It descends. And the one who descends furthest is the one God lifts highest.",
         keyWords: [
           { word: "emptied himself", original: "heauton ekenōsen (Greek)", meaning: "He poured himself out, he made himself nothing. The great kenosis — the self-emptying of God. Christ did not subtract divinity. He added humanity. He did not stop being God. He chose not to deploy the privileges of divinity for his own benefit." },
           { word: "form of a servant", original: "morphē doulou (Greek)", meaning: "The nature or essential character of a slave. Morphē means the inner reality, not just the outward appearance. Christ did not pretend to be a servant. He became one in his essential nature. God took the form of the lowest social status in the Roman world." },
-          { word: "highly exalted", original: "hyperypōsen (Greek)", meaning: "Super-exalted, exalted above every other exaltation. A word Paul may have coined — the prefix hyper- intensifies an already superlative verb. God did not merely restore Jesus to his former position. God gave him a position above every position. Descent led to the highest ascent." },
+          { word: "exalted Him to the highest place", original: "hyperypōsen (Greek)", meaning: "Super-exalted, exalted above every other exaltation. A word Paul may have coined — the prefix hyper- intensifies an already superlative verb. God did not merely restore Jesus to his former position. God gave him a position above every position. Descent led to the highest ascent." },
         ],
         historical: [
           "Most scholars believe Philippians 2:6-11 is a pre-Pauline hymn — a song the early church was already singing before Paul wrote this letter. If so, it is one of the earliest christological statements in Christianity, dating to within twenty years of the crucifixion. The church was worshiping Jesus as divine before the New Testament was complete.",
@@ -1465,7 +1465,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Philippians 4:4-13",
         summary: "Contentment, anxiety, and the strength that is not your own",
-        text: "Rejoice in the Lord always. I will say it again: Rejoice! Let your gentleness be evident to all. The Lord is near. Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus... I have learned the secret of being content in any and every situation, whether well fed or hungry, whether living in plenty or in want. I can do all this through him who gives me strength.",
+        text: "Rejoice in the Lord always. I will say it again: Rejoice! Let your gentleness be apparent to all. The Lord is near. Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus. … I am not saying this out of need, for I have learned to be content regardless of my circumstances. I know how to live humbly, and I know how to abound. I am accustomed to any and every situation—to being filled and being hungry, to having plenty and having need. I can do all things through Christ who gives me strength.",
         paraphrase: "Paul is in prison when he writes 'rejoice always.' That is not denial. It is defiance. And the command about anxiety is not 'stop worrying.' It is: take your worry to God. Every situation. Every fear. Bring it. With thanksgiving. And God's peace — a peace you cannot manufacture or explain — will stand guard over your heart like a Roman soldier at a prison door. And that verse everyone prints on gym walls — 'I can do all things through Christ who strengthens me' — was written by a man in chains. He is not talking about athletic performance. He is talking about surviving deprivation. I can endure hunger. I can endure poverty. I can endure prison. Not because I am strong. Because Christ is.",
         keyWords: [
           { word: "rejoice", original: "chairete (Greek)", meaning: "Rejoice, be glad. Present imperative: keep on rejoicing. Not a suggestion but a command. And Paul repeats it: 'I will say it again: Rejoice!' The repetition is not rhetorical. It is pastoral — he knows they need to hear it twice because the circumstances make it hard to hear once." },
@@ -1512,11 +1512,11 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Hebrews 11:1-16",
         summary: "Faith defined by what it risked, not what it felt",
-        text: "Now faith is confidence in what we hope for and assurance about what we do not see. This is what the ancients were commended for... By faith Abraham, when called to go to a place he would later receive as his inheritance, obeyed and went, even though he did not know where he was going...",
+        text: "Now faith is the assurance of what we hope for and the certainty of what we do not see. This is why the ancients were commended. … By faith Abraham, when called to go to a place he would later receive as his inheritance, obeyed and went, without knowing where he was going.",
         paraphrase: "Faith is not a feeling. It is not certainty. It is the substance of what you hope for — the Greek word means title deed. Faith is holding the deed to a house you have never seen. And the people in this hall of fame did not have it figured out. Abraham left home without knowing the destination. Sarah laughed at the promise. They all died without receiving what was promised. Faith is not getting what you were promised. Faith is trusting the one who promised, even when you die before the delivery.",
         keyWords: [
-          { word: "substance", original: "hypostasis (Greek)", meaning: "Substance, foundation, title deed, confident assurance. In legal papyri, hypostasis referred to the documents that proved ownership. Faith is the title deed to what you cannot yet see. You hold the proof even without the possession." },
-          { word: "assurance", original: "elenchos (Greek)", meaning: "Proof, conviction, evidence. Faith is the evidence of things not seen — not blind belief but conviction based on the character of the one who promised. The evidence is not visible, but it is real." },
+          { word: "assurance", original: "hypostasis (Greek)", meaning: "Substance, foundation, title deed, confident assurance. In legal papyri, hypostasis referred to the documents that proved ownership. Faith is the title deed to what you cannot yet see. You hold the proof even without the possession." },
+          { word: "certainty", original: "elenchos (Greek)", meaning: "Proof, conviction, evidence. Faith is the evidence of things not seen — not blind belief but conviction based on the character of the one who promised. The evidence is not visible, but it is real." },
           { word: "strangers", original: "xenoi kai parepidēmoi (Greek)", meaning: "Foreigners and temporary residents. The heroes of faith lived as aliens in the land of promise. They did not settle. They did not belong. They were looking for a better country — a heavenly one. Faith makes you a stranger everywhere except home." },
         ],
         historical: [
@@ -1554,11 +1554,11 @@ const BOOKS: BibleBook[] = [
       {
         ref: "Hebrews 12:1-13",
         summary: "The race set before us and the discipline that proves sonship",
-        text: "Therefore, since we are surrounded by such a great cloud of witnesses, let us throw off everything that hinders and the sin that so easily entangles. And let us run with perseverance the race marked out for us, fixing our eyes on Jesus, the pioneer and perfecter of faith. For the joy set before him he endured the cross, scorning its shame, and sat down at the right hand of the throne of God... Endure hardship as discipline; God is treating you as his children.",
+        text: "Therefore, since we are surrounded by such a great cloud of witnesses, let us throw off every encumbrance and the sin that so easily entangles, and let us run with endurance the race set out for us. Let us fix our eyes on Jesus, the author and perfecter of our faith, who for the joy set before Him endured the cross, scorning its shame, and sat down at the right hand of the throne of God. … Endure suffering as discipline; God is treating you as sons. For what son is not disciplined by his father?",
         paraphrase: "You are not running alone. The hall of faith from chapter 11 — Abel, Abraham, Sarah, all of them — they surround you like a stadium of witnesses. Not spectators. Witnesses. People who ran their race and finished. And the one you fix your eyes on is not behind you shouting instructions. He is ahead of you, having already run the course. Jesus endured the cross. Not despite the joy set before him but for it. And the pain you are experiencing right now? It is not punishment. It is discipline. And discipline is what fathers do for children they intend to keep.",
         keyWords: [
           { word: "cloud of witnesses", original: "nephos martyrōn (Greek)", meaning: "A mass, a great throng. Nephos is a cloud so dense you cannot see through it. These witnesses are not watching from a distance. They are surrounding you — the accumulated testimony of everyone who trusted God and did not let go. Their lives are evidence that the race can be run." },
-          { word: "pioneer", original: "archēgos (Greek)", meaning: "Pioneer, author, originator, leader who goes first. Jesus does not direct the race from the sidelines. He blazed the trail. He went first. The path of suffering and glory that he walked is the path you are walking. He did not send you ahead. He went ahead of you." },
+          { word: "author", original: "archēgos (Greek)", meaning: "Pioneer, author, originator, leader who goes first. Jesus does not direct the race from the sidelines. He blazed the trail. He went first. The path of suffering and glory that he walked is the path you are walking. He did not send you ahead. He went ahead of you." },
           { word: "discipline", original: "paideia (Greek)", meaning: "Training, education, discipline. In Greek culture, paideia was the entire process of raising a child to maturity — instruction, correction, formation. God's discipline is not punishment. It is parenting. And the author's argument is: if God does not discipline you, you are not actually his child." },
         ],
         historical: [
@@ -1601,7 +1601,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "James 1:2-18",
         summary: "Trials, temptation, and why God sends one but not the other",
-        text: "Consider it pure joy, my brothers and sisters, whenever you face trials of many kinds, because you know that the testing of your faith produces perseverance. Let perseverance finish its work so that you may be mature and complete, not lacking anything... When tempted, no one should say, 'God is tempting me.' For God cannot be tempted by evil, nor does he tempt anyone...",
+        text: "Consider it pure joy, my brothers, when you encounter trials of many kinds, because you know that the testing of your faith develops perseverance. Allow perseverance to finish its work, so that you may be mature and complete, not lacking anything. … When tempted, no one should say, “God is tempting me.” For God cannot be tempted by evil, nor does He tempt anyone.",
         paraphrase: "James opens with a sentence nobody wants to hear: consider it joy when trials come. Not if. When. And the reason is not that suffering is good. The reason is that suffering produces something nothing else can: perseverance. Maturity. Completeness. But James draws a hard line: trials come from God. Temptation does not. God tests you to grow you. The devil tempts you to destroy you. The experience may feel identical. The source and the purpose are opposite.",
         keyWords: [
           { word: "trials", original: "peirasmois (Greek)", meaning: "Trials, tests, ordeals. The word can mean both external trials (suffering) and internal temptations. James uses the same root word for both but distinguishes the source: trials come from God's permission (v.2-4). Temptation comes from human desire (v.14-15). Same word. Different origin. Different purpose." },
@@ -1643,7 +1643,7 @@ const BOOKS: BibleBook[] = [
       {
         ref: "James 2:14-26",
         summary: "Faith and works — the passage Luther hated",
-        text: "What good is it, my brothers and sisters, if someone claims to have faith but has no deeds? Can such faith save them? Suppose a brother or a sister is without clothes and daily food. If one of you says to them, 'Go in peace; keep warm and well fed,' but does nothing about their physical needs, what good is it?... You see that a person is considered righteous by what they do and not by faith alone... As the body without the spirit is dead, so faith without deeds is dead.",
+        text: "What good is it, my brothers, if someone claims to have faith, but has no deeds? Can such faith save him? Suppose a brother or sister is without clothes and daily food. If one of you tells him, “Go in peace; stay warm and well fed,” but does not provide for his physical needs, what good is that? … As you can see, a man is justified by his deeds and not by faith alone. … As the body without the spirit is dead, so faith without deeds is dead.",
         paraphrase: "James is not arguing with Paul. He is arguing with people who misuse Paul. The person who says 'I have faith' and walks past a hungry brother has nothing worth calling faith. That is not belief. That is opinion. Real faith moves your hands. It opens your wallet. It costs you something. James does not say works earn salvation. He says: if your faith does not produce works, your faith is a corpse. The body without the spirit is dead. Faith without works is the same kind of dead.",
         keyWords: [
           { word: "faith", original: "pistis (Greek)", meaning: "Trust, belief, fidelity. James and Paul use the same word but address different problems. Paul fights legalism: you cannot earn God's favor. James fights cheap grace: your claim to faith means nothing if it produces nothing. They are not contradicting each other. They are facing different directions in the same war." },
@@ -2289,7 +2289,7 @@ export default function DeepBibleCompanion() {
                   <blockquote style={{ fontFamily: "var(--F, 'Cormorant Garamond', serif)", fontSize: "1.1rem", fontStyle: "italic", lineHeight: 1.7, color: "var(--ink, #14110C)", borderLeft: "2px solid var(--mustard, #D4A017)", paddingLeft: "1.5rem", margin: "0 0 2rem" }}>
                     {selectedPassage.text}
                   </blockquote>
-                  <ScriptureNote rendering="unverified" />
+                  <ScriptureNote rendering="bsb" />
                   {/* The note tells the reader to follow a reference. The
                       flagship study tool had no way out to the passage itself. */}
                   <p style={{ margin: "0 0 2rem" }}>

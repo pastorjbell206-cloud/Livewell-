@@ -42,9 +42,9 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "Proverbs 10:4; 13:11; 22:7",
-        text: "Lazy hands make for poverty, but diligent hands bring wealth. ... Dishonest money dwindles away, but whoever gathers money little by little makes it grow. ... The rich rule over the poor, and the borrower is slave to the lender.",
+        text: "Idle hands make one poor, but diligent hands bring wealth. … Dishonest wealth will dwindle, but what is earned through hard work will be multiplied. … The rich rule over the poor, and the borrower is slave to the lender.",
         context:
-          "Proverbs is wisdom literature, not promise literature. The original audience understood these as general observations about how the world tends to work, not iron-clad guarantees that faithfulness produces financial reward. They sit alongside passages like Proverbs 13:23 ('A poor person's field may produce abundant food, but injustice sweeps it away'), which qualifies the simplistic reading.",
+          "Proverbs is wisdom literature, not promise literature. The original audience understood these as general observations about how the world tends to work, not iron-clad guarantees that faithfulness produces financial reward. They sit alongside passages like Proverbs 13:23 ('Abundant food is in the fallow ground of the poor, but without justice it is swept away'), which qualifies the simplistic reading.",
         misuse:
           "Prosperity preachers extract individual proverbs to teach that poverty is always the result of laziness or lack of faith. This ignores the genre entirely. Proverbs observes patterns; it does not issue contracts. Using these verses to blame the poor contradicts the very book they come from.",
         teaches:
@@ -52,9 +52,9 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Matthew 6:24",
-        text: "No one can serve two masters. Either you will hate the one and love the other, or you will be devoted to the one and despise the other. You cannot serve both God and mammon.",
+        text: "No one can serve two masters: Either he will hate the one and love the other, or he will be devoted to the one and despise the other. You cannot serve both God and money.",
         context:
-          "Jesus is speaking in the Sermon on the Mount, not issuing economic policy. 'Mammon' was an Aramaic term for wealth personified. The audience lived in a Roman economy where patron-client relationships defined survival. Jesus is naming a spiritual reality: money demands the same loyalty God does.",
+          "Jesus is speaking in the Sermon on the Mount, not issuing economic policy. The word behind 'money' is mammon, an Aramaic term for wealth personified. The audience lived in a Roman economy where patron-client relationships defined survival. Jesus is naming a spiritual reality: money demands the same loyalty God does.",
         misuse:
           "Sometimes used to condemn all wealth or to demand that Christians take vows of poverty. But Jesus does not say money is evil; he says it is a rival master. The problem is not possession but allegiance.",
         teaches:
@@ -62,7 +62,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Philippians 4:11-13",
-        text: "I have learned to be content whatever the circumstances. I know what it is to be in need, and I know what it is to have plenty. I have learned the secret of being content in any and every situation. ... I can do all this through him who gives me strength.",
+        text: "I am not saying this out of need, for I have learned to be content regardless of my circumstances. I know how to live humbly, and I know how to abound. I am accustomed to any and every situation—to being filled and being hungry, to having plenty and having need. I can do all things through Christ who gives me strength.",
         context:
           "Paul writes from prison, thanking the Philippians for their financial gift. The 'contentment' he describes is not passive acceptance; it is a hard-won discipline forged through shipwreck, hunger, beatings, and chains. Verse 13 ('I can do all things') refers specifically to enduring deprivation, not achieving goals.",
         misuse:
@@ -72,9 +72,9 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Mark 12:41-44",
-        text: "Jesus sat down opposite the place where the offerings were put and watched the crowd putting their money into the temple treasury. Many rich people threw in large amounts. But a poor widow came and put in two very small copper coins. ... 'This poor widow has put more into the treasury than all the others.'",
+        text: "Then one poor widow came and put in two small copper coins, which amounted to a small fraction of a denarius. Jesus called His disciples to Him and said, “Truly I tell you, this poor widow has put more than all the others into the treasury. For they all contributed out of their surplus, but she out of her poverty has put in all she had to live on.”",
         context:
-          "This occurs in Mark's narrative immediately after Jesus condemns religious leaders who 'devour widows' houses.' Some scholars argue Jesus is not praising the widow's generosity but lamenting a system that takes her last coins. Either way, Jesus sees what the system ignores: the cost behind the gift.",
+          "This occurs in Mark's narrative immediately after Jesus condemns religious leaders who 'defraud widows of their houses.' Some scholars argue Jesus is not praising the widow's generosity but lamenting a system that takes her last coins. Either way, Jesus sees what the system ignores: the cost behind the gift.",
         misuse:
           "Often used to pressure low-income people to give sacrificially to church budgets without questioning whether the institution deserves or needs that sacrifice. The passage can become the very exploitation it may be critiquing.",
         teaches:
@@ -82,7 +82,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Mark 10:17-27",
-        text: "A man ran up to [Jesus] and fell on his knees. 'Good teacher,' he asked, 'what must I do to inherit eternal life?' ... Jesus looked at him and loved him. 'One thing you lack,' he said. 'Go, sell everything you have and give to the poor, and you will have treasure in heaven. Then come, follow me.' At this the man's face fell. He went away sad, because he had great wealth.",
+        text: "As Jesus started on His way, a man ran up and knelt before Him. “Good Teacher,” he asked, “what must I do to inherit eternal life?” … Jesus looked at him, loved him, and said to him, “There is one thing you lack: Go, sell everything you own and give to the poor, and you will have treasure in heaven. Then come, follow Me.” But the man was saddened by these words and went away in sorrow, because he had great wealth.",
         context:
           "The rich young ruler has kept the commandments. He is morally upright. But Jesus identifies the one thing that owns him. The command to sell is not a universal economic policy; it is a surgical diagnosis of this man's specific idol. The disciples' shock ('Who then can be saved?') reveals that they, like most ancient people, assumed wealth was a sign of God's favor.",
         misuse:
@@ -92,7 +92,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Leviticus 25:8-17 (Jubilee)",
-        text: "Consecrate the fiftieth year and proclaim liberty throughout the land to all its inhabitants. It shall be a jubilee for you; each of you is to return to your family property and to your own clan.",
+        text: "So you are to consecrate the fiftieth year and proclaim liberty in the land for all its inhabitants. It shall be your Jubilee, when each of you is to return to his property and to his clan.",
         context:
           "The Jubilee was an economic reset built into Israel's legal code: every fifty years, land reverts to original families, debts are cancelled, and slaves are freed. Whether it was ever fully practiced is debated, but the principle is embedded in Torah: no permanent underclass, no indefinite accumulation, because the land belongs to God.",
         misuse:
@@ -116,7 +116,7 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "Job 1-2; 38-42",
-        text: "The Lord gave and the Lord has taken away; may the name of the Lord be praised. ... Then the Lord spoke to Job out of the storm: 'Where were you when I laid the earth's foundation?'",
+        text: "“The LORD gave, and the LORD has taken away. Blessed be the name of the LORD.” … Where were you when I laid the foundations of the earth? Tell Me, if you have understanding.",
         context:
           "Job is righteous. His suffering is not punishment. The book spends 35 chapters with Job's friends offering theological explanations for his pain, and God rejects every one of them. When God finally speaks, he does not explain the suffering; he reveals himself. The answer to Job's 'why' is not a reason but a presence.",
         misuse:
@@ -126,7 +126,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Psalm 88",
-        text: "You have put me in the lowest pit, in the darkest depths. ... I am overwhelmed with troubles and my life draws near to death. ... Darkness is my closest friend.",
+        text: "For my soul is full of troubles, and my life draws near to Sheol. … You have laid me in the lowest Pit, in the darkest of the depths. … You have removed my beloved and my friend; darkness is my closest companion.",
         context:
           "Psalm 88 is the only psalm with no turn toward hope. It begins in darkness and ends in darkness. The canonical placement matters: Israel included this psalm in its worship book without requiring it to resolve. The original audience sang this in the temple, which means corporate worship has always had a place for unresolved pain.",
         misuse:
@@ -136,7 +136,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Romans 8:28",
-        text: "And we know that in all things God works for the good of those who love him, who have been called according to his purpose.",
+        text: "And we know that God works all things together for the good of those who love Him, who are called according to His purpose.",
         context:
           "Paul writes to a persecuted community. The 'good' is defined in verse 29: conformity to the image of Christ, not personal comfort. The Greek grammar (synergei) suggests God is working within all circumstances, not that God causes all circumstances. This is a statement about God's character amid suffering, not a statement that suffering is secretly beneficial.",
         misuse:
@@ -146,7 +146,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "2 Corinthians 12:7-10",
-        text: "There was given me a thorn in my flesh, a messenger of Satan, to torment me. Three times I pleaded with the Lord to take it away from me. But he said to me, 'My grace is sufficient for you, for my power is made perfect in weakness.'",
+        text: "So to keep me from becoming conceited, I was given a thorn in my flesh, a messenger of Satan, to torment me. Three times I pleaded with the Lord to take it away from me. But He said to me, “My grace is sufficient for you, for My power is perfected in weakness.” Therefore I will boast all the more gladly in my weaknesses, so that the power of Christ may rest on me.",
         context:
           "Paul describes an unidentified affliction that God did not remove despite repeated prayer. The 'thorn' has been variously interpreted as a physical ailment, a spiritual struggle, or persecution. What matters is that Paul prayed specifically, God said no, and the response was not removal but sustaining grace.",
         misuse:
@@ -156,7 +156,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Matthew 26:36-46",
-        text: "'My soul is overwhelmed with sorrow to the point of death,' he said to them. ... Going a little farther, he fell with his face to the ground and prayed, 'My Father, if it is possible, may this cup be taken from me. Yet not as I will, but as you will.'",
+        text: "Then He said to them, “My soul is consumed with sorrow to the point of death. Stay here and keep watch with Me.” Going a little farther, He fell facedown and prayed, “My Father, if it is possible, let this cup pass from Me. Yet not as I will, but as You will.”",
         context:
           "Gethsemane is the moment when the incarnation costs the most. Jesus does not approach the cross with stoic detachment; his sweat falls like drops of blood. He asks for another way. The disciples fall asleep, which means he faces this alone. The one who told others not to be anxious is himself overwhelmed with sorrow.",
         misuse:
@@ -166,7 +166,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Revelation 21:1-5",
-        text: "'He will wipe every tear from their eyes. There will be no more death or mourning or crying or pain, for the old order of things has passed away.' He who was seated on the throne said, 'I am making everything new!'",
+        text: "“‘He will wipe away every tear from their eyes,’ and there will be no more death or mourning or crying or pain, for the former things have passed away.”",
         context:
           "John writes to churches under Roman persecution. This is not escapist fantasy; it is resistance literature. The promise of a renewed creation where suffering ends is written to people whose present reality includes imprisonment, execution, and exile. The future tense matters: this has not happened yet.",
         misuse:
@@ -190,7 +190,7 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "Genesis 2:18-25",
-        text: "The Lord God said, 'It is not good for the man to be alone. I will make a helper suitable for him.' ... For this reason a man will leave his father and mother and be united to his wife, and they will become one flesh.",
+        text: "The LORD God also said, “It is not good for the man to be alone. I will make for him a suitable helper.” … For this reason a man will leave his father and mother and be united to his wife, and they will become one flesh.",
         context:
           "This is the only 'not good' in the creation narrative. Everything else is declared good or very good; aloneness is the exception. 'Helper' (ezer) is not a subordinate term; it is used of God himself in the Psalms (Psalm 121:2). 'One flesh' describes not just sexual union but a new kinship bond that supersedes the birth family.",
         misuse:
@@ -200,7 +200,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Song of Solomon (selections)",
-        text: "'Let him kiss me with the kisses of his mouth, for your love is more delightful than wine.' ... 'Place me like a seal over your heart, like a seal on your arm; for love is as strong as death, its jealousy unyielding as the grave.'",
+        text: "Let him kiss me with the kisses of his mouth! For your love is more delightful than wine. … Set me as a seal over your heart, as a seal upon your arm. For love is as strong as death, its jealousy as unrelenting as Sheol. Its sparks are fiery flames, the fiercest blaze of all.",
         context:
           "The Song of Solomon is erotic poetry in the biblical canon. The original audience heard it as a celebration of sexual desire within covenanted love. Attempts to make it purely allegorical (Christ and the church) are historically common but miss the plain reading: the Bible includes a book that celebrates sexual pleasure without embarrassment.",
         misuse:
@@ -210,7 +210,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Ephesians 5:21-33",
-        text: "'Submit to one another out of reverence for Christ. Wives, submit yourselves to your own husbands as you do to the Lord. ... Husbands, love your wives, just as Christ loved the church and gave himself up for her.'",
+        text: "Submit to one another out of reverence for Christ. Wives, submit to your husbands as to the Lord. … Husbands, love your wives, just as Christ loved the church and gave Himself up for her",
         context:
           "Verse 21 ('submit to one another') is the heading that governs the entire passage. In a patriarchal culture where wives were property, Paul tells husbands to die for their wives. The radical move in this passage is not the instruction to wives (which mirrored cultural expectations) but the instruction to husbands (which overturned them). Christ's sacrifice is the model, and sacrifice is the opposite of domination.",
         misuse:
@@ -220,7 +220,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "1 Corinthians 7:1-16",
-        text: "Each man should have sexual relations with his own wife, and each woman with her own husband. The wife does not have authority over her own body but yields it to the husband. In the same way, the husband does not have authority over his own body but yields it to the wife.",
+        text: "But because there is so much sexual immorality, each man should have his own wife, and each woman her own husband. The husband should fulfill his marital duty to his wife, and likewise the wife to her husband. The wife does not have authority over her own body, but the husband. Likewise the husband does not have authority over his own body, but the wife.",
         context:
           "Paul is responding to questions from the Corinthian church, some of whom believed that spiritual maturity required abstinence from sex, even within marriage. Paul's response is strikingly mutual: both spouses have authority over each other's bodies. In a world where wives were considered property, this symmetry was radical. Paul also permits singleness as a high calling, not a consolation prize.",
         misuse:
@@ -230,7 +230,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Malachi 2:13-16",
-        text: "\"The Lord is the witness between you and the wife of your youth. You have been unfaithful to her, though she is your partner, the wife of your marriage covenant. ... 'The man who hates and divorces his wife,' says the Lord, the God of Israel, 'does violence to the one he should protect.'\"",
+        text: "Yet you ask, “Why?” It is because the LORD has been a witness between you and the wife of your youth, against whom you have broken faith, though she is your companion and your wife by covenant. … “For I hate divorce,” says the LORD, the God of Israel. “He who divorces his wife covers his garment with violence,” says the LORD of Hosts. So guard yourselves in your spirit and do not break faith.",
         context:
           "Malachi addresses Israelite men who are divorcing their wives to marry younger women or foreign wives. The prophet frames divorce as covenant-breaking violence. The language is legal and theological: God himself is the witness to the marriage covenant, and breaking it is a form of treachery. The target audience is not people in abusive marriages; it is men using the legal system to discard wives for personal advantage.",
         misuse:
@@ -254,9 +254,9 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "Psalm 23",
-        text: "The Lord is my shepherd, I lack nothing. ... Even though I walk through the darkest valley, I will fear no evil, for you are with me.",
+        text: "The LORD is my shepherd; I shall not want. … Even though I walk through the valley of the shadow of death, I will fear no evil, for You are with me; Your rod and Your staff, they comfort me.",
         context:
-          "David writes as a former shepherd who knows that the 'darkest valley' (literally 'the valley of the shadow of death') is a real geographic feature: a narrow ravine where predators lurk and sheep cannot see the way forward. The psalm does not promise avoidance of the valley but presence within it. The table 'in the presence of my enemies' means the threat is still there; you eat anyway.",
+          "David writes as a former shepherd who knows that the 'valley of the shadow of death' (some translations have 'the darkest valley') is a real geographic feature: a narrow ravine where predators lurk and sheep cannot see the way forward. The psalm does not promise avoidance of the valley but presence within it. The table 'in the presence of my enemies' means the threat is still there; you eat anyway.",
         misuse:
           "Often presented as a soothing lullaby, which strips it of its context. This is not a poem about feeling calm. It is a declaration that God's presence is sufficient even when the danger is real and ongoing. The enemies are still at the table.",
         teaches:
@@ -264,7 +264,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Psalm 46:1-3, 10",
-        text: "God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear, though the earth give way and the mountains fall into the heart of the sea. ... 'Be still, and know that I am God.'",
+        text: "God is our refuge and strength, an ever-present help in times of trouble. Therefore we will not fear, though the earth is transformed and the mountains are toppled into the depths of the seas. … “Be still and know that I am God; I will be exalted among the nations, I will be exalted over the earth.”",
         context:
           "This psalm was written for corporate worship amid national crisis, likely military threat. The images are not metaphorical; the original audience lived with real enemies at the gates. 'Be still' (raphah) means 'cease striving' or 'let go.' It is a command to stop fighting for your own survival and recognize that God is acting.",
         misuse:
@@ -274,7 +274,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Matthew 6:25-34",
-        text: "Therefore I tell you, do not worry about your life, what you will eat or drink; or about your body, what you will wear. ... Can any one of you by worrying add a single hour to your life?",
+        text: "Therefore I tell you, do not worry about your life, what you will eat or drink; or about your body, what you will wear. Is not life more than food, and the body more than clothes? … Who of you by worrying can add a single hour to his life?",
         context:
           "Jesus speaks to subsistence-level workers in an agrarian economy. These people were not worried about investment portfolios; they were worried about whether they would eat tomorrow. Jesus' argument is not 'stop feeling anxious' but 'look at the evidence: God feeds birds, God clothes flowers, and you are more valuable than either.' It is an argument from lesser to greater, not a dismissal of legitimate concern.",
         misuse:
@@ -284,7 +284,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Philippians 4:6-7",
-        text: "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus.",
+        text: "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus.",
         context:
           "Paul writes from prison to a church he loves. His instruction is not 'stop worrying'; it is 'bring your worry to God through prayer.' The word 'present' (gnorizestho) means to make known, to lay out openly. The peace that follows is described as transcending understanding, which means it does not arrive through comprehension but through relationship.",
         misuse:
@@ -294,7 +294,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "1 Peter 5:7",
-        text: "Cast all your anxiety on him because he cares for you.",
+        text: "Cast all your anxiety on Him, because He cares for you.",
         context:
           "Peter writes to persecuted Christians scattered across Asia Minor. 'Cast' (epiripsantes) is a violent word; it means to hurl. These are not people experiencing mild worry. They are being hunted. The instruction is not polite; it is urgent: take the weight that is crushing you and throw it at God.",
         misuse:
@@ -304,7 +304,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Isaiah 41:10",
-        text: "So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand.",
+        text: "Do not fear, for I am with you; do not be afraid, for I am your God. I will strengthen you; I will surely help you; I will uphold you with My right hand of righteousness.",
         context:
           "God speaks to Israel in exile, a nation that has lost everything: land, temple, political sovereignty. The command not to fear is followed immediately by the reason: 'for I am with you.' This is not a command to produce an emotional state; it is a promise that the grounds for fear have been addressed by presence.",
         misuse:
@@ -328,7 +328,7 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "Matthew 18:21-35",
-        text: "Then Peter came to Jesus and asked, 'Lord, how many times shall I forgive my brother or sister who sins against me? Up to seven times?' Jesus answered, 'I tell you, not seven times, but seventy-seven times.'",
+        text: "Then Peter came to Jesus and asked, “Lord, how many times shall I forgive my brother who sins against me? Up to seven times?” Jesus answered, “I tell you, not just seven times, but seventy-seven times!”",
         context:
           "Peter thinks he is being generous: rabbinical teaching suggested forgiving three times. Jesus' response is not a mathematical formula but a way of saying 'stop counting.' The parable that follows tells of a servant forgiven an unpayable debt (10,000 talents, roughly 200,000 years of wages) who then chokes a colleague over pocket change. The logic: you cannot receive limitless forgiveness and ration your own.",
         misuse:
@@ -338,7 +338,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Luke 15:11-32",
-        text: "'Father, I have sinned against heaven and against you. I am no longer worthy to be called your son.' But the father said to his servants, 'Quick! Bring the best robe and put it on him. Put a ring on his finger and sandals on his feet.'",
+        text: "The son declared, ‘Father, I have sinned against heaven and against you. I am no longer worthy to be called your son.’ But the father said to his servants, ‘Quick! Bring the best robe and put it on him. Put a ring on his finger and sandals on his feet.",
         context:
           "The prodigal son parable is told in response to Pharisees who grumble that Jesus 'welcomes sinners and eats with them.' The father's response to the returning son is scandalous: no probation period, no public shaming, immediate restoration of status (robe, ring, sandals are symbols of sonship and authority). The older brother's anger reveals that he has been keeping score, which is its own form of lostness.",
         misuse:
@@ -348,7 +348,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Colossians 3:13",
-        text: "Bear with each other and forgive one another if any of you has a grievance against someone. Forgive as the Lord forgave you.",
+        text: "Bear with one another and forgive any complaint you may have against someone else. Forgive as the Lord forgave you.",
         context:
           "Paul writes to a church torn along ethnic and cultural lines (Jew, Greek, barbarian, Scythian, slave, free). Forgiveness here is not abstract; it is the social glue for a community made up of people who would normally have nothing to do with each other. 'Bear with' (anechomenoi) means to endure, to put up with, to carry the weight of someone's differences.",
         misuse:
@@ -358,9 +358,9 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Psalm 103:8-12",
-        text: "The Lord is compassionate and gracious, slow to anger, abounding in love. He will not always accuse, nor will he harbor his anger forever; he does not treat us as our sins deserve or repay us according to our iniquities. ... As far as the east is from the west, so far has he removed our transgressions from us.",
+        text: "The LORD is compassionate and gracious, slow to anger, abounding in loving devotion. He will not always accuse us, nor harbor His anger forever. He has not dealt with us according to our sins or repaid us according to our iniquities. … As far as the east is from the west, so far has He removed our transgressions from us.",
         context:
-          "David writes this psalm as a personal reflection on God's character. The image of removing transgressions 'as far as the east is from the west' is deliberately infinite: east and west never meet. The psalm also frames God's compassion in terms of a father's tenderness toward his children (v. 13), 'for he knows how we are formed, he remembers that we are dust.'",
+          "David writes this psalm as a personal reflection on God's character. The image of removing transgressions 'as far as the east is from the west' is deliberately infinite: east and west never meet. The psalm also frames God's compassion in terms of a father's tenderness toward his children (v. 13), 'For He knows our frame; He is mindful that we are dust.'",
         misuse:
           "Sometimes used to suggest that God simply overlooks sin or that forgiveness means consequences disappear. But the psalm is about God's character, not about the absence of discipline. God forgives fully; that does not mean he pretends nothing happened.",
         teaches:
@@ -368,7 +368,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Genesis 45:1-15; 50:15-21",
-        text: "'I am your brother Joseph, the one you sold into Egypt! And now, do not be distressed and do not be angry with yourselves for selling me here, because it was to save lives that God sent me ahead of you.' ... 'You intended to harm me, but God intended it for good.'",
+        text: "And now, do not be distressed or angry with yourselves that you sold me into this place, because it was to save lives that God sent me before you. … As for you, what you intended against me for evil, God intended for good, in order to accomplish a day like this—to preserve the lives of many people.",
         context:
           "Joseph speaks to the brothers who sold him into slavery, after decades of separation, false imprisonment, and suffering. His forgiveness does not deny what they did ('you sold me,' 'you intended to harm me'). It reframes it within God's larger purposes without erasing the brothers' culpability. Joseph weeps, which means the forgiveness is costly and emotional, not detached.",
         misuse:
@@ -392,7 +392,7 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "Colossians 3:23-24",
-        text: "Whatever you do, work at it with all your heart, as working for the Lord, not for human masters, since you know that you will receive an inheritance from the Lord as a reward. It is the Lord Christ you are serving.",
+        text: "Whatever you do, work at it with your whole being, for the Lord and not for men, because you know that you will receive an inheritance from the Lord as your reward. It is the Lord Christ you are serving.",
         context:
           "Paul writes to a community that included slaves. His instruction applies to all work, but its original audience included people with no choice about their labor. The reframing is radical: your ultimate employer is Christ, regardless of your earthly boss. This dignifies even forced labor without endorsing the system that compels it.",
         misuse:
@@ -402,7 +402,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Genesis 1:28; 2:15",
-        text: "God blessed them and said to them, 'Be fruitful and increase in number; fill the earth and subdue it.' ... The Lord God took the man and put him in the Garden of Eden to work it and take care of it.",
+        text: "God blessed them and said to them, “Be fruitful and multiply, and fill the earth and subdue it; rule over the fish of the sea and the birds of the air and every creature that crawls upon the earth.” … Then the LORD God took the man and placed him in the Garden of Eden to cultivate and keep it.",
         context:
           "The command to 'work and keep' the garden comes before the fall. Work is part of the original good creation, not a result of sin. 'Subdue' (kabash) implies cultivation and stewardship, not exploitation. The same verbs (abad, shamar: work and keep) are used later to describe priestly service in the tabernacle, which means ordinary work and sacred work share the same vocabulary.",
         misuse:
@@ -412,17 +412,17 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Ecclesiastes 2:17-26; 3:12-13",
-        text: "So I hated life, because the work that is done under the sun was grievous to me. All of it is meaningless, a chasing after the wind. ... I know that there is nothing better for people than to be happy and to do good while they live. That each of them may eat and drink, and find satisfaction in all their toil -- this is the gift of God.",
+        text: "So I hated life, because the work that is done under the sun was grievous to me. For everything is futile and a pursuit of the wind. … I know that there is nothing better for them than to rejoice and do good while they live, and also that every man should eat and drink and find satisfaction in all his labor—this is the gift of God.",
         context:
           "The Teacher (Qoheleth) has tried everything: wealth, projects, pleasure, wisdom. His conclusion about work swings between despair and gratitude, which is itself the point. Under the sun (without reference to eternity), work is futile. But as a gift from God, ordinary labor carries genuine satisfaction. Ecclesiastes holds both truths simultaneously without resolving the tension.",
         misuse:
-          "Either cherry-picked for its cynicism ('everything is meaningless') or its encouragement ('find satisfaction in your toil') without holding the two together. The book's power is in the tension: work is both frustrating and gift, both futile and meaningful.",
+          "Either cherry-picked for its cynicism ('everything is futile') or its encouragement ('find satisfaction in all his labor') without holding the two together. The book's power is in the tension: work is both frustrating and gift, both futile and meaningful.",
         teaches:
           "You will not find ultimate meaning in your work, and you are not supposed to. But you can find genuine satisfaction in it, and that satisfaction is a gift from God. The person who expects work to save them will despair. The person who receives it as gift will eat and drink with gratitude.",
       },
       {
         reference: "Proverbs 6:6-11; 10:4-5; 12:11; 18:9",
-        text: "Go to the ant, you sluggard; consider its ways and be wise! ... Lazy hands make for poverty, but diligent hands bring wealth. ... Those who work their land will have abundant food, but those who chase fantasies have no sense. ... One who is slack in his work is brother to one who destroys.",
+        text: "Walk in the manner of the ant, O slacker; observe its ways and become wise. … Idle hands make one poor, but diligent hands bring wealth. He who gathers in summer is a wise son, but he who sleeps during harvest is a disgraceful son. … The one who works his land will have plenty of food, but whoever chases fantasies lacks judgment. … Whoever is slothful in his work is brother to him who destroys.",
         context:
           "Proverbs is a collection of wisdom observations, many directed at young men entering adult life. The warnings about laziness are practical, not moralistic. In an agrarian economy, sloth was not just a character flaw; it was a survival risk. The connection between laziness and destruction (18:9) is particularly strong: passivity does not just fail to build; it actively tears down.",
         misuse:
@@ -432,7 +432,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Acts 18:1-4; 1 Thessalonians 2:9",
-        text: "Paul went to see [Aquila and Priscilla], and because he was a tentmaker as they were, he stayed and worked with them. ... Surely you remember, brothers and sisters, our toil and hardship; we worked night and day in order not to be a burden to anyone while we preached the gospel of God to you.",
+        text: "and he stayed and worked with them because they were tentmakers by trade, just as he was. … Surely you recall, brothers, our labor and toil. We worked night and day so that we would not be a burden to anyone while we proclaimed to you the gospel of God.",
         context:
           "Paul, the greatest theologian in Christian history, made tents. He worked with his hands to fund his ministry. In the Greco-Roman world, manual labor was considered beneath intellectuals. Paul's choice to work was deliberate and counter-cultural: it demonstrated that the gospel was free and that ordinary work had dignity.",
         misuse:
@@ -456,7 +456,7 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "Psalm 23:4",
-        text: "Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me; your rod and your staff, they comfort me.",
+        text: "Even though I walk through the valley of the shadow of death, I will fear no evil, for You are with me; Your rod and Your staff, they comfort me.",
         context:
           "The 'valley of the shadow of death' is a shepherd's term for a narrow ravine where danger is real and visibility is low. David writes as someone who has been in actual valleys with actual predators. The rod and staff are weapons and tools of guidance; comfort here is not sentimental. It is the assurance that the shepherd is armed and present.",
         misuse:
@@ -466,7 +466,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "John 11:17-44",
-        text: "When Jesus saw her weeping, and the Jews who had come along with her also weeping, he was deeply moved in spirit and troubled. ... Jesus wept.",
+        text: "When Jesus saw her weeping, and the Jews who had come with her also weeping, He was deeply moved in spirit and troubled. … Jesus wept.",
         context:
           "Jesus knows he is about to raise Lazarus. He has already told the disciples that Lazarus's sickness will not end in death (v. 4). And he weeps anyway. The Greek word for 'deeply moved' (embrimaomai) implies anger, not just sorrow; Jesus may be angry at death itself. The shortest verse in the Bible is also one of the most theologically loaded: God incarnate, standing at a grave he is about to empty, weeps.",
         misuse:
@@ -476,9 +476,9 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "1 Thessalonians 4:13-18",
-        text: "Brothers and sisters, we do not want you to be uninformed about those who sleep in death, so that you do not grieve like the rest of mankind, who have no hope. For we believe that Jesus died and rose again, and so we believe that God will bring with Jesus those who have fallen asleep in him.",
+        text: "Brothers, we do not want you to be uninformed about those who sleep in death, so that you will not grieve like the rest, who are without hope. For since we believe that Jesus died and rose again, we also believe that God will bring with Jesus those who have fallen asleep in Him.",
         context:
-          "The Thessalonian church was confused: members had died before Jesus returned, and the living wondered if the dead had missed the resurrection. Paul's response is not 'do not grieve.' It is 'do not grieve like those who have no hope.' The distinction is everything. Christian grief is real grief anchored to a real future.",
+          "The Thessalonian church was confused: members had died before Jesus returned, and the living wondered if the dead had missed the resurrection. Paul's response is not 'do not grieve.' It is that you 'will not grieve like the rest, who are without hope.' The distinction is everything. Christian grief is real grief anchored to a real future.",
         misuse:
           "Misread as 'Christians should not grieve,' which is the opposite of what Paul says. He explicitly permits grief; he just distinguishes it from hopeless grief. Using this passage to shame someone for mourning deeply is to misread the Greek and misrepresent the apostle.",
         teaches:
@@ -486,7 +486,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Revelation 21:4",
-        text: "He will wipe every tear from their eyes. There will be no more death or mourning or crying or pain, for the old order of things has passed away.",
+        text: "“‘He will wipe away every tear from their eyes,’ and there will be no more death or mourning or crying or pain, for the former things have passed away.”",
         context:
           "Written to churches under imperial persecution, many of whom had lost members to execution. The promise is not that pain is unreal but that it is temporary. The image of God wiping tears implies that there will be tears to wipe. The future hope is not the denial of present suffering; it is the promise of its end.",
         misuse:
@@ -496,7 +496,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Ecclesiastes 3:1-4",
-        text: "There is a time for everything, and a season for every activity under the heavens: a time to be born and a time to die ... a time to weep and a time to laugh, a time to mourn and a time to dance.",
+        text: "To everything there is a season, and a time for every purpose under heaven: a time to be born and a time to die, a time to plant and a time to uproot, a time to kill and a time to heal, a time to break down and a time to build, a time to weep and a time to laugh, a time to mourn and a time to dance.",
         context:
           "The Teacher arranges human experience into paired opposites to acknowledge that life includes all of them. Mourning is not a deviation from the plan; it has its own appointed time. In the Hebrew worldview, there is no rush to move from weeping to laughing. Each season is given its proper weight.",
         misuse:
@@ -506,13 +506,13 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Lamentations 3:19-26",
-        text: "I remember my affliction and my wandering, the bitterness and the gall. I well remember them, and my soul is downcast within me. Yet this I call to mind and therefore I have hope: Because of the Lord's great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness.",
+        text: "Remember my affliction and wandering, the wormwood and the gall. Surely my soul remembers and is humbled within me. Yet I call this to mind, and therefore I have hope: Because of the loving devotion of the LORD we are not consumed, for His mercies never fail. They are new every morning; great is Your faithfulness!",
         context:
-          "Lamentations is written in the rubble of Jerusalem after its destruction by Babylon. The city is burned. The temple is gone. People are starving. Into this absolute devastation, the poet writes the line most often quoted on coffee mugs: 'His compassions never fail.' The hope in Lamentations 3 is not sentimental; it is wrested from the darkest possible circumstances by an act of will: 'Yet this I call to mind.'",
+          "Lamentations is written in the rubble of Jerusalem after its destruction by Babylon. The city is burned. The temple is gone. People are starving. Into this absolute devastation, the poet writes the line most often quoted on coffee mugs: 'His mercies never fail.' The hope in Lamentations 3 is not sentimental; it is wrested from the darkest possible circumstances by an act of will: 'Yet I call this to mind.'",
         misuse:
           "'Great is thy faithfulness' is extracted and sung in comfortable churches without acknowledging that it was first spoken in a ruin. The hope of Lamentations is not optimism; it is defiance. The poet decides to remember God's character when every visible evidence says God has abandoned them.",
         teaches:
-          "The most honest hope is the hope that comes from the worst place. The person who can say 'his mercies are new every morning' while sitting in ashes has a faith that no comfortable theology can produce. Biblical hope is not the absence of despair; it is the presence of God remembered in the middle of it.",
+          "The most honest hope is the hope that comes from the worst place. The person who can say 'They are new every morning' while sitting in ashes has a faith that no comfortable theology can produce. Biblical hope is not the absence of despair; it is the presence of God remembered in the middle of it.",
       },
     ],
     interpretiveRange:
@@ -530,9 +530,9 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "Ephesians 4:26-27",
-        text: "'In your anger do not sin': Do not let the sun go down while you are still angry, and do not give the devil a foothold.",
+        text: "“Be angry, yet do not sin.” Do not let the sun set upon your anger, and do not give the devil a foothold.",
         context:
-          "Paul quotes Psalm 4:4, acknowledging that anger is inevitable. His instruction is not 'do not be angry' but 'do not let anger lead you into sin.' The 'sun going down' is a practical time limit: deal with anger quickly, because unresolved anger calcifies into bitterness and gives destructive patterns a 'foothold' (topon, literally a place to stand).",
+          "Paul quotes Psalm 4:4, acknowledging that anger is inevitable. His instruction is not 'do not be angry' but 'do not let anger lead you into sin.' The sun setting is a practical time limit: deal with anger quickly, because unresolved anger calcifies into bitterness and gives destructive patterns a 'foothold' (topon, literally a place to stand).",
         misuse:
           "Used to pressure people into premature resolution: 'We cannot go to bed angry, so let us fix this tonight.' But the point is not a legalistic bedtime deadline; it is a warning against letting anger harden into a permanent posture. Some conflicts take more than a day to resolve; the instruction is about trajectory, not timeline.",
         teaches:
@@ -540,7 +540,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "James 1:19-20",
-        text: "My dear brothers and sisters, take note of this: Everyone should be quick to listen, slow to speak and slow to become angry, because human anger does not produce the righteousness that God desires.",
+        text: "My beloved brothers, understand this: Everyone should be quick to listen, slow to speak, and slow to anger, for man’s anger does not bring about the righteousness that God desires.",
         context:
           "James writes to a community of Jewish Christians scattered by persecution. 'Quick to listen, slow to speak, slow to anger' is a triad that reveals the order: listening precedes speaking, and both precede anger. The problem with human anger is not that it exists but that it rarely produces God's justice (dikaiosynen). Our anger tends to produce our agenda dressed in righteous clothing.",
         misuse:
@@ -550,17 +550,17 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Proverbs 14:29; 15:1; 16:32; 29:11",
-        text: "Whoever is patient has great understanding, but one who is quick-tempered displays folly. ... A gentle answer turns away wrath, but a harsh word stirs up anger. ... Better a patient person than a warrior, one with self-control than one who takes a city. ... Fools give full vent to their rage, but the wise bring calm in the end.",
+        text: "A patient man has great understanding, but a quick-tempered man promotes folly. … A gentle answer turns away wrath, but a harsh word stirs up anger. … He who is slow to anger is better than a warrior, and he who controls his temper is greater than one who captures a city. … A fool vents all his anger, but a wise man holds it back.",
         context:
-          "The Proverbs tradition prizes self-mastery as one of the highest virtues. In a world where honor culture demanded immediate retaliation for insult, the wisdom tradition reframes restraint as strength, not weakness. 'Better than one who takes a city' is a military comparison: the person who controls their anger is mightier than a conqueror.",
+          "The Proverbs tradition prizes self-mastery as one of the highest virtues. In a world where honor culture demanded immediate retaliation for insult, the wisdom tradition reframes restraint as strength, not weakness. 'Greater than one who captures a city' is a military comparison: the person who controls their anger is mightier than a conqueror.",
         misuse:
-          "Used to shame people who struggle with anger rather than to train them toward self-control. Proverbs describes the goal; it does not pretend the goal is easy. The person who 'gives full vent to their rage' is called a fool, but the solution is wisdom, not repression.",
+          "Used to shame people who struggle with anger rather than to train them toward self-control. Proverbs describes the goal; it does not pretend the goal is easy. The person who 'vents all his anger' is called a fool, but the solution is wisdom, not repression.",
         teaches:
           "Self-control with anger is a form of strength, not a form of passivity. The ability to feel anger deeply and express it wisely is harder than giving in to it. Restraint is not the absence of feeling; it is the mastery of it.",
       },
       {
         reference: "John 2:13-17",
-        text: "So he made a whip out of cords, and drove all from the temple courts, both sheep and cattle; he scattered the coins of the money changers and overturned their tables. 'Get these out of here! Stop turning my Father's house into a market!'",
+        text: "So He made a whip out of cords and drove all from the temple courts, both sheep and cattle. He poured out the coins of the money changers and overturned their tables. To those selling doves He said, “Get these out of here! How dare you turn My Father’s house into a marketplace!”",
         context:
           "Jesus does not quietly protest. He makes a whip. He overturns tables. He drives animals and merchants out of the temple courts. This is premeditated (he made the whip) and targeted (he attacks the commercial system, not random people). The money changers were charging exploitative exchange rates for temple currency, profiting from poor worshippers who had no alternative.",
         misuse:
@@ -570,13 +570,13 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Jonah 4:1-11",
-        text: "But to Jonah this seemed very wrong, and he became angry. He prayed to the Lord, 'Isn't this what I said, Lord, when I was still at home? ... I knew that you are a gracious and compassionate God, slow to anger and abounding in love.' ... But the Lord said, 'Is it right for you to be angry?'",
+        text: "Jonah, however, was greatly displeased, and he became angry. So he prayed to the LORD, saying, “O LORD, is this not what I said while I was still in my own country? This is why I was so quick to flee toward Tarshish. I knew that You are a gracious and compassionate God, slow to anger, abounding in loving devotion—One who relents from sending disaster.” … But the LORD replied, “Have you any right to be angry?”",
         context:
-          "Jonah is angry because God showed mercy to Nineveh, Israel's enemy. His anger is theological: he believes Nineveh deserves destruction and that God's compassion toward them is an injustice toward Israel. God's response is a question, not a condemnation: 'Is it right for you to be angry?' The book ends without resolution; we never hear Jonah's answer.",
+          "Jonah is angry because God showed mercy to Nineveh, Israel's enemy. His anger is theological: he believes Nineveh deserves destruction and that God's compassion toward them is an injustice toward Israel. God's response is a question, not a condemnation: 'Have you any right to be angry?' The book ends without resolution; we never hear Jonah's answer.",
         misuse:
           "Jonah is often treated as a children's story about a man and a fish. But the book is a sophisticated exploration of what happens when your theology of justice collides with God's scandalous mercy. Jonah is not stupid; he is theologically consistent. He is also wrong.",
         teaches:
-          "Some anger reveals that you love your own sense of justice more than you love the people God is being merciful to. Jonah's anger was not about Nineveh; it was about his own need to be right. God's question ('Is it right for you to be angry?') is one every angry person should sit with.",
+          "Some anger reveals that you love your own sense of justice more than you love the people God is being merciful to. Jonah's anger was not about Nineveh; it was about his own need to be right. God's question ('Have you any right to be angry?') is one every angry person should sit with.",
       },
     ],
     interpretiveRange:
@@ -594,19 +594,19 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "Deuteronomy 6:4-9",
-        text: "Hear, O Israel: The Lord our God, the Lord is one. Love the Lord your God with all your heart and with all your soul and with all your strength. These commandments that I give you today are to be on your hearts. Impress them on your children. Talk about them when you sit at home and when you walk along the road, when you lie down and when you get up.",
+        text: "Hear, O Israel: The LORD our God, the LORD is One. And you shall love the LORD your God with all your heart and with all your soul and with all your strength. These words I am commanding you today are to be upon your hearts. And you shall teach them diligently to your children and speak of them when you sit at home and when you walk along the road, when you lie down and when you get up.",
         context:
           "The Shema is the foundational confession of Israelite faith. Its instruction to parents is embedded in daily rhythms, not formal lessons. The assumption is that faith is transmitted through proximity and ordinary conversation, not through curriculum. 'When you sit, when you walk, when you lie down, when you get up' covers the entire day. Formation happens in the mundane.",
         misuse:
           "Used to burden parents with the belief that every moment must be a teaching moment, creating exhaustion and performance anxiety. But the Shema assumes a natural, unhurried integration of faith and life. It is about presence and rhythm, not about constant instruction.",
         teaches:
-          "The most important thing you can do as a parent is to live your faith in front of your children. The Shema does not say 'teach your children about God.' It says 'these words shall be on your heart,' and then 'impress them on your children.' Your heart comes first. You cannot transmit what you do not possess.",
+          "The most important thing you can do as a parent is to live your faith in front of your children. The Shema does not begin with the children. It says that these words 'are to be upon your hearts,' and then 'teach them diligently to your children.' Your heart comes first. You cannot transmit what you do not possess.",
       },
       {
         reference: "Proverbs 22:6",
-        text: "Start children off on the way they should go, and even when they are old they will not turn from it.",
+        text: "Train up a child in the way he should go, and when he is old he will not depart from it.",
         context:
-          "This is wisdom literature, not a divine guarantee. The Hebrew for 'the way they should go' (al pi darko) more literally means 'according to their own way,' which may suggest parenting that accounts for the child's unique temperament and calling. Proverbs observes general patterns; it does not issue contracts. Many faithful parents have raised children who, for a time or permanently, walked away from faith.",
+          "This is wisdom literature, not a divine guarantee. The Hebrew for 'the way he should go' (al pi darko) more literally means 'according to their own way,' which may suggest parenting that accounts for the child's unique temperament and calling. Proverbs observes general patterns; it does not issue contracts. Many faithful parents have raised children who, for a time or permanently, walked away from faith.",
         misuse:
           "This is the most guilt-inducing verse in the Bible for parents of wayward children. It is read as a promise: 'If you raise them right, they will turn out right.' This weaponizes wisdom literature into a performance contract and blames parents for outcomes that involve another human being's agency.",
         teaches:
@@ -614,17 +614,17 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Ephesians 6:4",
-        text: "Fathers, do not exasperate your children; instead, bring them up in the training and instruction of the Lord.",
+        text: "Fathers, do not provoke your children to wrath; instead, bring them up in the discipline and instruction of the Lord.",
         context:
-          "In the Greco-Roman world, fathers had absolute legal authority over their children, including the right to abandon, sell, or execute them (patria potestas). Paul's instruction to not exasperate children was counter-cultural: it assigned children dignity and put limits on parental authority. The word 'exasperate' (parorgizete) means to provoke to frustrated anger through unreasonable demands, harshness, or inconsistency.",
+          "In the Greco-Roman world, fathers had absolute legal authority over their children, including the right to abandon, sell, or execute them (patria potestas). Paul's instruction not to provoke children was counter-cultural: it assigned children dignity and put limits on parental authority. The word 'provoke' (parorgizete) means to provoke to frustrated anger through unreasonable demands, harshness, or inconsistency.",
         misuse:
-          "The positive command ('bring them up in training and instruction') is emphasized; the negative command ('do not exasperate') is often ignored. But Paul leads with the negative because authoritarian parenting was the default. The instruction restrains power before it directs formation.",
+          "The positive command ('bring them up in the discipline and instruction of the Lord') is emphasized; the negative command ('do not provoke') is often ignored. But Paul leads with the negative because authoritarian parenting was the default. The instruction restrains power before it directs formation.",
         teaches:
           "Parenting is not the exercise of authority for its own sake. The first command is restraint: do not crush your child's spirit through rigidity, unfairness, or emotional cruelty. The second is direction: form them in the Lord's way. The order matters. Restraint precedes instruction.",
       },
       {
         reference: "Psalm 127:3-5",
-        text: "Children are a heritage from the Lord, offspring a reward from him. Like arrows in the hands of a warrior are children born in one's youth. Blessed is the man whose quiver is full of them.",
+        text: "Children are indeed a heritage from the LORD, and the fruit of the womb is His reward. Like arrows in the hand of a warrior, so are children born in one’s youth. Blessed is the man whose quiver is full of them. He will not be put to shame when he confronts the enemies at the gate.",
         context:
           "The psalm is attributed to Solomon and is a 'Song of Ascents,' sung by pilgrims traveling to Jerusalem. The arrow metaphor is significant: arrows are made to be launched. They are shaped carefully and then released. The goal of parenting, in this image, is not to keep your children close but to shape them and send them out.",
         misuse:
@@ -634,7 +634,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Mark 10:13-16",
-        text: "People were bringing little children to Jesus for him to place his hands on them, but the disciples rebuked them. When Jesus saw this, he was indignant. He said to them, 'Let the little children come to me, and do not hinder them, for the kingdom of God belongs to such as these.'",
+        text: "Now people were bringing the little children to Jesus for Him to place His hands on them, and the disciples rebuked those who brought them. But when Jesus saw this, He was indignant and told them, “Let the little children come to Me, and do not hinder them! For the kingdom of God belongs to such as these. Truly I tell you, anyone who does not receive the kingdom of God like a little child will never enter it.” And He took the children in His arms, placed His hands on them, and blessed them.",
         context:
           "In first-century Palestine, children had no legal rights and minimal social status. The disciples considered them unworthy of Jesus' time. Jesus' response is indignation (aganakteo, a strong word), not gentle correction. He does not just tolerate children; he makes them the model for kingdom entry. The reversal is complete: the lowest-status members of society become the image of what faithfulness looks like.",
         misuse:
@@ -658,7 +658,7 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "Genesis 1:27-28; 2:23-25",
-        text: "So God created mankind in his own image, in the image of God he created them; male and female he created them. ... The man said, 'This is now bone of my bones and flesh of my flesh.' ... Adam and his wife were both naked, and they felt no shame.",
+        text: "So God created man in His own image; in the image of God He created him; male and female He created them. God blessed them and said to them, “Be fruitful and multiply, and fill the earth and subdue it; rule over the fish of the sea and the birds of the air and every creature that crawls upon the earth.” … And the man said: “This is now bone of my bones and flesh of my flesh; she shall be called ‘woman,’ for out of man she was taken.” … And the man and his wife were both naked, and they were not ashamed.",
         context:
           "The creation narrative establishes two things: humans are embodied image-bearers, and sexual difference is part of what it means to reflect God's image. The 'no shame' of Genesis 2:25 is a statement about unbroken relationship: vulnerability without fear. The fall introduces shame, which means shame about the body is a consequence of sin, not a feature of creation.",
         misuse:
@@ -668,7 +668,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Song of Solomon 4:1-7; 7:1-9",
-        text: "'How beautiful you are, my darling! Oh, how beautiful!' ... 'Your stature is like that of the palm, and your breasts like clusters of fruit. I said, \"I will climb the palm tree; I will take hold of its fruit.\"'",
+        text: "How beautiful you are, my darling—how very beautiful! … Your stature is like a palm tree; your breasts are clusters of fruit.",
         context:
           "This is explicit erotic poetry in the canon of Scripture. The lovers describe each other's bodies in extravagant detail. The woman is not passive; she initiates and pursues. The poetry celebrates sensual pleasure as a good within covenanted love. The Song has no children, no instructions, no rules; it is pure celebration of desire.",
         misuse:
@@ -678,9 +678,9 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "1 Corinthians 6:12-20",
-        text: "'I have the right to do anything,' you say, but not everything is beneficial. ... Do you not know that your bodies are temples of the Holy Spirit, who is in you, whom you have received from God? You are not your own; you were bought at a price. Therefore honor God with your bodies.",
+        text: "“Everything is permissible for me,” but not everything is beneficial. “Everything is permissible for me,” but I will not be mastered by anything. … Do you not know that your body is a temple of the Holy Spirit who is in you, whom you have received from God? You are not your own; you were bought at a price. Therefore glorify God with your body.",
         context:
-          "Paul addresses a Corinthian church living in a city famous for sexual license. Some Corinthians argued that since the body is temporary, sexual behavior does not matter spiritually ('food for the stomach, the stomach for food'). Paul's response is that the body is not disposable; it is the temple of the Holy Spirit. Sexual union creates a one-flesh bond, which means casual sex is never actually casual.",
+          "Paul addresses a Corinthian church living in a city famous for sexual license. Some Corinthians argued that since the body is temporary, sexual behavior does not matter spiritually ('Food for the stomach and the stomach for food'). Paul's response is that the body is not disposable; it is the temple of the Holy Spirit. Sexual union creates a one-flesh bond, which means casual sex is never actually casual.",
         misuse:
           "The 'temple of the Holy Spirit' language has been used to create shame about bodies, enforce purity-culture standards that treat sexual sin as uniquely damaging, and reduce bodily ethics to sexual behavior alone. But Paul's argument is about the dignity of the body, not its shame. You honor a temple; you do not despise it.",
         teaches:
@@ -688,7 +688,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "1 Corinthians 7:1-9, 32-35",
-        text: "Now for the matters you wrote about: 'It is good for a man not to have sexual relations with a woman.' But since sexual immorality is occurring, each man should have sexual relations with his own wife, and each woman with her own husband. ... I wish that all of you were as I am [unmarried]. But each of you has your own gift from God.",
+        text: "Now for the matters you wrote about: It is good to abstain from sexual relations. But because there is so much sexual immorality, each man should have his own wife, and each woman her own husband. … I wish that all men were as I am. But each man has his own gift from God; one has this gift, another has that.",
         context:
           "Paul treats both marriage and singleness as legitimate callings with their own gifts. He is not anti-sex; he is pro-calling. His preference for singleness is practical (he believes the end is near) and vocational (singleness allows undivided attention to the Lord). But he is equally clear that marriage is good, sexual desire is normal, and mutual sexual fulfillment within marriage is expected.",
         misuse:
@@ -722,7 +722,7 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "Micah 6:8",
-        text: "He has shown you, O mortal, what is good. And what does the Lord require of you? To act justly and to love mercy and to walk humbly with your God.",
+        text: "He has shown you, O man, what is good. And what does the LORD require of you but to act justly, to love mercy, and to walk humbly with your God?",
         context:
           "Micah writes to a nation going through the motions of religion while exploiting the poor. The people ask what God wants: more sacrifices? More elaborate worship? Micah's answer is devastating in its simplicity: three things. Justice (mishpat: right ordering of relationships), mercy (chesed: loyal, covenant love), and humble walk with God. This is not a menu; it is a single life.",
         misuse:
@@ -732,7 +732,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Amos 5:21-24",
-        text: "'I hate, I despise your religious festivals; your assemblies are a stench to me. Even though you bring me burnt offerings and grain offerings, I will not accept them. ... But let justice roll on like a river, righteousness like a never-failing stream!'",
+        text: "“I hate, I despise your feasts! I cannot stand the stench of your solemn assemblies. Even though you offer Me burnt offerings and grain offerings, I will not accept them; for your peace offerings of fattened cattle I will have no regard. Take away from Me the noise of your songs! I will not listen to the music of your harps. But let justice roll on like a river, and righteousness like an ever-flowing stream.”",
         context:
           "Amos is a shepherd called to prophesy to the wealthy northern kingdom of Israel during a time of economic prosperity and religious activity. The rich are getting richer, the poor are being sold for sandals (Amos 2:6), and the worship services are crowded. God's response through Amos is visceral: 'I hate your worship.' Not because worship is wrong but because worship without justice is offensive to God.",
         misuse:
@@ -742,7 +742,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Isaiah 58:1-12",
-        text: "'Is not this the kind of fasting I have chosen: to loose the chains of injustice and untie the cords of the yoke, to set the oppressed free and break every yoke? Is it not to share your food with the hungry and to provide the poor wanderer with shelter?'",
+        text: "Isn’t this the fast that I have chosen: to break the chains of wickedness, to untie the cords of the yoke, to set the oppressed free and tear off every yoke? Isn’t it to share your bread with the hungry, to bring the poor and homeless into your home, to clothe the naked when you see him, and not to turn away from your own flesh and blood?",
         context:
           "Israel is fasting and wondering why God does not notice. God's answer: your fasting is self-serving while your workers are exploited and your neighbors are hungry. True fasting is not about food; it is about justice. The passage redefines spiritual discipline as inseparable from economic and social action.",
         misuse:
@@ -752,7 +752,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Matthew 25:31-46",
-        text: "'For I was hungry and you gave me something to eat, I was thirsty and you gave me something to drink, I was a stranger and you invited me in, I needed clothes and you clothed me, I was sick and you looked after me, I was in prison and you came to visit me.' ... 'Whatever you did for one of the least of these brothers and sisters of mine, you did for me.'",
+        text: "For I was hungry and you gave Me something to eat, I was thirsty and you gave Me something to drink, I was a stranger and you took Me in, I was naked and you clothed Me, I was sick and you looked after Me, I was in prison and you visited Me.’ … And the King will reply, ‘Truly I tell you, whatever you did for one of the least of these brothers of Mine, you did for Me.’",
         context:
           "Jesus tells a parable about the final judgment in which the criterion for division between 'sheep' and 'goats' is not doctrinal correctness or worship attendance but care for the hungry, thirsty, naked, sick, stranger, and imprisoned. The surprise is that both groups are shocked: neither knew they were serving or neglecting Jesus himself.",
         misuse:
@@ -762,7 +762,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "James 2:14-17",
-        text: "What good is it, my brothers and sisters, if someone claims to have faith but has no deeds? Can such faith save them? Suppose a brother or a sister is without clothes and daily food. If one of you says to them, 'Go in peace; keep warm and well fed,' but does nothing about their physical needs, what good is it?",
+        text: "What good is it, my brothers, if someone claims to have faith, but has no deeds? Can such faith save him? Suppose a brother or sister is without clothes and daily food. If one of you tells him, “Go in peace; stay warm and well fed,” but does not provide for his physical needs, what good is that? So too, faith by itself, if it does not result in action, is dead.",
         context:
           "James writes to a community where wealthy members receive preferential treatment in worship (2:1-4). His argument is not that works save; it is that faith without works is dead, a corpse. The example is specific and physical: if someone is hungry and you give them theology instead of food, your faith is not faith at all.",
         misuse:
@@ -772,9 +772,9 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Proverbs 14:31; 19:17; 22:22-23; 31:8-9",
-        text: "Whoever oppresses the poor shows contempt for their Maker, but whoever is kind to the needy honors God. ... Whoever is kind to the poor lends to the Lord. ... Do not exploit the poor because they are poor and do not crush the needy in court. ... Speak up for those who cannot speak for themselves, for the rights of all who are destitute.",
+        text: "Whoever oppresses the poor taunts their Maker, but whoever is kind to the needy honors Him. … Kindness to the poor is a loan to the LORD, and He will repay the lender. … Do not rob a poor man because he is poor, and do not crush the afflicted at the gate, for the LORD will take up their case and will plunder those who rob them. … Open your mouth for those with no voice, for the cause of all the dispossessed. Open your mouth, judge righteously, and defend the cause of the poor and needy.",
         context:
-          "The Proverbs tradition consistently links treatment of the poor to relationship with God. This is not occasional emphasis; it is structural. The claim is theological: the poor bear God's image, and to oppress them is to insult their Maker. The instruction to 'speak up for those who cannot speak for themselves' (31:8) is one of the clearest advocacy mandates in Scripture.",
+          "The Proverbs tradition consistently links treatment of the poor to relationship with God. This is not occasional emphasis; it is structural. The claim is theological: the poor bear God's image, and to oppress them is to insult their Maker. The instruction to 'open your mouth for those with no voice' (31:8) is one of the clearest advocacy mandates in Scripture.",
         misuse:
           "Sometimes dismissed as Old Testament ethics superseded by New Testament grace. But Jesus, James, and the entire prophetic tradition reinforce these themes. The Bible has no era in which justice for the poor is optional.",
         teaches:
@@ -796,7 +796,7 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "Psalm 22:1-2",
-        text: "My God, my God, why have you forsaken me? Why are you so far from saving me, so far from my cries of anguish? My God, I cry out by day, but you do not answer, by night, but I find no rest.",
+        text: "My God, my God, why have You forsaken me? Why are You so far from saving me, so far from my words of groaning? I cry out by day, O my God, but You do not answer, and by night, but I have no rest.",
         context:
           "This is the psalm Jesus quotes from the cross (Matthew 27:46). David writes from a place of genuine abandonment: God is not answering, not saving, not present. The psalm does eventually turn toward trust (v. 22-31), but the turn is not quick or easy. The first 21 verses are sustained complaint, accusation, and bewilderment.",
         misuse:
@@ -806,19 +806,19 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Habakkuk 1:2-4, 13",
-        text: "How long, Lord, must I call for help, but you do not listen? Or cry out to you, 'Violence!' but you do not save? ... Your eyes are too pure to look on evil; you cannot tolerate wrongdoing. Why then do you tolerate the treacherous? Why are you silent while the wicked swallow up those more righteous than themselves?",
+        text: "How long, O LORD, must I call for help but You do not hear, or cry out to You, “Violence!” but You do not save? Why do You make me see iniquity? Why do You tolerate wrongdoing? Destruction and violence are before me. Strife is ongoing, and conflict abounds. Therefore the law is paralyzed, and justice never goes forth. For the wicked hem in the righteous, so that justice is perverted. … Your eyes are too pure to look upon evil, and You cannot tolerate wrongdoing. So why do You tolerate the faithless? Why are You silent while the wicked swallow up those more righteous than themselves?",
         context:
           "Habakkuk is a prophet who lodges a formal complaint against God. He does not doubt God's existence; he doubts God's justice. His argument is logical: if you are good and powerful, why do you allow this? God's response (using Babylon as an instrument of judgment) does not satisfy Habakkuk, and he says so. The book ends not with answers but with trust that persists without answers (3:17-19).",
         misuse:
           "Rarely referenced because it is uncomfortable. Habakkuk questions God's governance of the world and is not rebuked for it. Using other passages to silence people who have Habakkuk's questions dishonors a canonical prophet.",
         teaches:
-          "Questioning God's justice is a prophetic act, not a faithless one. Habakkuk does not stop believing; he stops pretending that belief requires the absence of hard questions. His final declaration ('yet I will rejoice in the Lord') is the most honest form of faith: trust that persists when understanding fails.",
+          "Questioning God's justice is a prophetic act, not a faithless one. Habakkuk does not stop believing; he stops pretending that belief requires the absence of hard questions. His final declaration ('yet I will exult in the LORD') is the most honest form of faith: trust that persists when understanding fails.",
       },
       {
         reference: "John 20:24-29",
-        text: "Thomas said to them, 'Unless I see the nail marks in his hands and put my finger where the nails were, and put my hand into his side, I will not believe.' ... Then [Jesus] said to Thomas, 'Put your finger here; see my hands. Reach out your hand and put it into my side. Stop doubting and believe.'",
+        text: "So the other disciples told him, “We have seen the Lord!” But he replied, “Unless I see the nail marks in His hands, and put my finger where the nails have been, and put my hand into His side, I will never believe.” … Then Jesus said to Thomas, “Put your finger here and look at My hands. Reach out your hand and put it into My side. Stop doubting and believe.”",
         context:
-          "Thomas is absent when Jesus first appears to the disciples. He demands physical evidence, which is often treated as a failure. But Jesus does not condemn Thomas; he shows up and provides exactly what Thomas asked for. The 'blessed are those who have not seen and yet believe' (v. 29) is not a rebuke of Thomas but a word for future believers. Thomas's doubt resulted in one of the strongest confessions in the New Testament: 'My Lord and my God!' (v. 28).",
+          "Thomas is absent when Jesus first appears to the disciples. He demands physical evidence, which is often treated as a failure. But Jesus does not condemn Thomas; he shows up and provides exactly what Thomas asked for. The 'blessed are those who have not seen and yet have believed' (v. 29) is not a rebuke of Thomas but a word for future believers. Thomas's doubt resulted in one of the strongest confessions in the New Testament: 'My Lord and my God!' (v. 28).",
         misuse:
           "'Doubting Thomas' has become a pejorative term for people who question. But Jesus met Thomas on Thomas's terms. He did not demand blind faith; he offered evidence. Thomas's doubt did not disqualify him; it deepened his confession.",
         teaches:
@@ -826,29 +826,29 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Job 3; 7:17-21; 10:1-3",
-        text: "'May the day of my birth perish, and the night that said, \"A boy is conceived!\"' ... 'What is mankind that you make so much of them, that you give them so much attention? ... If I have sinned, what have I done to you, you who see everything we do? Why have you made me your target?'",
+        text: "“May the day of my birth perish, and the night it was said, ‘A boy is conceived.’” … What is man that You should exalt him, that You should set Your heart upon him. … “If I have sinned, what have I done to You, O watcher of mankind? Why have You made me Your target, so that I am a burden to You?”",
         context:
           "Job's complaint is sustained across dozens of chapters. He curses the day of his birth. He accuses God of treating him as a target. He demands a hearing in court. His friends tell him to stop. God does not. When God finally speaks (chapters 38-41), he does not rebuke Job for questioning; he rebukes the friends for their bad theology (42:7).",
         misuse:
-          "Job's friends are often treated as wise counselors who got a little overzealous. But God explicitly condemns their theology: 'You have not spoken the truth about me, as my servant Job has' (42:7). The honest doubter spoke more truly about God than the confident theologians.",
+          "Job's friends are often treated as wise counselors who got a little overzealous. But God explicitly condemns their theology: 'you have not spoken about Me accurately, as My servant Job has' (42:7). The honest doubter spoke more truly about God than the confident theologians.",
         teaches:
           "Honest complaint, even accusation, directed at God is more truthful than pious explanations that protect God from difficult questions. Job's doubt was not a failure of faith; it was the most honest form of faith available in the ash heap.",
       },
       {
         reference: "Ecclesiastes 1:2-3; 8:14-17",
-        text: "'Meaningless! Meaningless!' says the Teacher. 'Utterly meaningless! Everything is meaningless.' What do people gain from all their labors? ... There is something else meaningless that occurs on earth: the righteous who get what the wicked deserve, and the wicked who get what the righteous deserve.",
+        text: "“Futility of futilities,” says the Teacher, “futility of futilities! Everything is futile!” What does a man gain from all his labor, at which he toils under the sun? … There is a futility that is done on the earth: There are righteous men who get what the actions of the wicked deserve, and there are wicked men who get what the actions of the righteous deserve. I say that this too is futile.",
         context:
           "Ecclesiastes is canonical skepticism. The Teacher looks at life 'under the sun' and finds it absurd: the righteous suffer, the wicked prosper, death erases all distinctions. This book is in the Bible. Its doubts are not footnoted with corrections. Its presence in the canon means the tradition considered honest reckoning with life's absurdity to be a form of worship.",
         misuse:
           "Either dismissed as irrelevant pessimism or cherry-picked for its positive moments ('there is a time for everything'). But the book's power is in its willingness to say what many people feel and few will say in church: sometimes life does not make sense, and pretending otherwise is its own form of dishonesty.",
         teaches:
-          "The Bible includes a book that says 'everything is meaningless' because the community of faith decided that honest doubt belongs in the worship book. If Ecclesiastes is canonical, then your deepest questions about meaning are not a departure from faith. They are part of it.",
+          "The Bible includes a book that says 'everything is futile' because the community of faith decided that honest doubt belongs in the worship book. If Ecclesiastes is canonical, then your deepest questions about meaning are not a departure from faith. They are part of it.",
       },
       {
         reference: "Psalm 13:1-2; Psalm 44:23-24; Psalm 74:1",
-        text: "How long, Lord? Will you forget me forever? How long will you hide your face from me? ... Awake, Lord! Why do you sleep? Rouse yourself! Do not reject us forever. Why do you hide your face and forget our misery and oppression? ... Why have you rejected us forever, O God? Why does your anger smolder against the sheep of your pasture?",
+        text: "How long, O LORD? Will You forget me forever? How long will You hide Your face from me? How long must I wrestle in my soul, with sorrow in my heart each day? How long will my enemy dominate me? … Wake up, O Lord! Why are You sleeping? Arise! Do not reject us forever. Why do You hide Your face and forget our affliction and oppression? … Why have You rejected us forever, O God? Why does Your anger smolder against the sheep of Your pasture?",
         context:
-          "The psalms of complaint (sometimes called lament psalms) make up roughly a third of the Psalter. They are not aberrations; they are the dominant form. Israel worshipped with these prayers, which means communal faith included communal doubt. The questions are direct, urgent, and sometimes accusatory: 'Why do you sleep?' 'Why have you rejected us?'",
+          "The psalms of complaint (sometimes called lament psalms) make up roughly a third of the Psalter. They are not aberrations; they are the dominant form. Israel worshipped with these prayers, which means communal faith included communal doubt. The questions are direct, urgent, and sometimes accusatory: 'Why are You sleeping?' 'Why have You rejected us forever, O God?'",
         misuse:
           "Most churches skip the complaint psalms in worship, creating the impression that faith should be consistently upbeat. But the canonical worship book of Israel was dominated by lament. A church that only sings praise has a smaller worship repertoire than the Bible provides.",
         teaches:
@@ -870,7 +870,7 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "Ezekiel 34:1-10",
-        text: "'Woe to you shepherds of Israel who only take care of yourselves! Should not shepherds take care of the flock? You eat the curds, clothe yourselves with the wool and slaughter the choice animals, but you do not take care of the flock. You have not strengthened the weak or healed the sick or bound up the injured.'",
+        text: "“Son of man, prophesy against the shepherds of Israel. Prophesy and tell them that this is what the Lord GOD says: ‘Woe to the shepherds of Israel, who only feed themselves! Should not the shepherds feed their flock? You eat the fat, wear the wool, and butcher the fattened sheep, but you do not feed the flock. You have not strengthened the weak, healed the sick, bound up the injured, brought back the strays, or searched for the lost. Instead, you have ruled them with violence and cruelty.”",
         context:
           "Ezekiel prophesies against Israel's leaders (kings, priests, and prophets) who have exploited the people. The shepherd metaphor was universally understood in the ancient Near East: kings were shepherds of their people. God's indictment is specific: neglect of the weak, sick, injured, strayed, and lost. The consequence is that God himself will become the shepherd (v. 11-16), which is the background for Jesus' claim to be the Good Shepherd.",
         misuse:
@@ -880,7 +880,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Mark 10:42-45",
-        text: "'You know that those who are regarded as rulers of the Gentiles lord it over them, and their high officials exercise authority over them. Not so with you. Instead, whoever wants to become great among you must be your servant, and whoever wants to be first must be slave of all. For even the Son of Man did not come to be served, but to serve, and to give his life as a ransom for many.'",
+        text: "So Jesus called them together and said, “You know that those regarded as rulers of the Gentiles lord it over them, and their superiors exercise authority over them. But it shall not be this way among you. Instead, whoever wants to become great among you must be your servant, and whoever wants to be first must be the slave of all. For even the Son of Man did not come to be served, but to serve, and to give His life as a ransom for many.”",
         context:
           "James and John have just asked for positions of power in Jesus' kingdom. Jesus does not rebuke their ambition but redirects it. The contrast is between Gentile rulers who 'lord it over' others and kingdom leaders who serve. The word 'servant' (diakonos) is the root of 'deacon,' and 'slave' (doulos) is the lowest status in Roman society. Jesus applies both terms to himself.",
         misuse:
@@ -890,9 +890,9 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "1 Timothy 3:1-7",
-        text: "Here is a trustworthy saying: Whoever aspires to be an overseer desires a noble task. Now the overseer is to be above reproach, faithful to his wife, temperate, self-controlled, respectable, hospitable, able to teach, not given to drunkenness, not violent but gentle, not quarrelsome, not a lover of money.",
+        text: "This is a trustworthy saying: If anyone aspires to be an overseer, he desires a noble task. An overseer, then, must be above reproach, the husband of but one wife, temperate, self-controlled, respectable, hospitable, able to teach, not dependent on wine, not violent but gentle, peaceable, and free of the love of money.",
         context:
-          "Paul provides qualifications for church leaders (overseers/elders). The list is almost entirely about character, not skill. There is only one competency listed (able to teach); everything else is a character trait. The emphasis on 'not a lover of money,' 'not violent,' 'not quarrelsome' suggests these were actual problems in the early church, not theoretical concerns.",
+          "Paul provides qualifications for church leaders (overseers/elders). The list is almost entirely about character, not skill. There is only one competency listed (able to teach); everything else is a character trait. The emphasis on 'not violent but gentle, peaceable, and free of the love of money' suggests these were actual problems in the early church, not theoretical concerns.",
         misuse:
           "Applied selectively: churches screen for doctrinal precision and theological education but often ignore character traits like gentleness, self-control, and freedom from the love of money. Paul's list has been reduced to a doctrinal checklist when it is actually a character profile.",
         teaches:
@@ -900,7 +900,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Nehemiah 1:1-4; 2:1-5, 17-18; 4:14-23",
-        text: "'When I heard these things, I sat down and wept. For some days I mourned and fasted and prayed.' ... 'Come, let us rebuild the wall of Jerusalem.' ... 'Those who carried materials did their work with one hand and held a weapon in the other.'",
+        text: "When I heard these words, I sat down and wept. I mourned for days, fasting and praying before the God of heaven. … Then I said to them, “You see the trouble we are in. Jerusalem lies in ruins, and its gates have been burned down. Come, let us rebuild the wall of Jerusalem, so that we will no longer be a disgrace.” I also told them about the gracious hand of my God upon me, and what the king had said to me. “Let us start rebuilding,” they replied, and they set their hands to this good work. … The laborers who carried materials worked with one hand and held a weapon with the other.",
         context:
           "Nehemiah is a cupbearer to a foreign king who hears that Jerusalem's walls are in ruins. His response is not a strategic plan; it is weeping and prayer. The actual rebuilding requires political courage (asking the king for permission), practical organization (assigning sections of wall), and personal risk (arming the workers against enemies). Nehemiah leads from grief to action to sustained effort under threat.",
         misuse:
@@ -910,13 +910,13 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Exodus 3:10-4:17",
-        text: "'So now, go. I am sending you to Pharaoh to bring my people the Israelites out of Egypt.' But Moses said to God, 'Who am I that I should go to Pharaoh?' ... 'Pardon your servant, Lord. I have never been eloquent. ... Please send someone else.'",
+        text: "“Therefore, go! I am sending you to Pharaoh to bring My people the Israelites out of Egypt.” But Moses asked God, “Who am I, that I should go to Pharaoh and bring the Israelites out of Egypt?” … “Please, Lord,” Moses replied, “I have never been eloquent, neither in the past nor since You have spoken to Your servant, for I am slow of speech and tongue.” … But Moses replied, “Please, Lord, send someone else.”",
         context:
           "Moses resists God's call five separate times. He questions his identity ('Who am I?'), God's identity ('Who are you?'), the people's response, his own ability, and finally just asks God to send someone else. God gets angry (4:14) but does not withdraw the call. The most important leader in Israelite history did not want the job.",
         misuse:
           "Moses' reluctance is sometimes romanticized as humility. But it is also stubbornness and fear. God does not celebrate reluctance; he accommodates it (by providing Aaron) while insisting on the call. Reluctance is not a virtue in itself; what matters is whether you go when the conversation is over.",
         teaches:
-          "God's call does not require your confidence. Moses' qualifications were not his eloquence or his self-assurance; they were God's presence ('I will be with you'). Leaders who wait until they feel ready will never start. The call is not about your competence; it is about God's commission.",
+          "God's call does not require your confidence. Moses' qualifications were not his eloquence or his self-assurance; they were God's presence ('I will surely be with you'). Leaders who wait until they feel ready will never start. The call is not about your competence; it is about God's commission.",
       },
     ],
     interpretiveRange:
@@ -934,7 +934,7 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "Genesis 2:2-3",
-        text: "By the seventh day God had finished the work he had been doing; so on the seventh day he rested from all his work. Then God blessed the seventh day and made it holy, because on it he rested from all the work of creating that he had done.",
+        text: "And by the seventh day God had finished the work He had been doing; so on that day He rested from all His work. Then God blessed the seventh day and sanctified it, because on that day He rested from all the work of creation that He had accomplished.",
         context:
           "God rests. The Almighty, who does not grow weary (Isaiah 40:28), stops. This is not about fatigue; it is about completion and delight. The seventh day is blessed and made holy, which means it has a different quality than the other six. Rest is embedded in the architecture of creation before the fall, before the law, before Israel exists.",
         misuse:
@@ -944,7 +944,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Exodus 20:8-11",
-        text: "Remember the Sabbath day by keeping it holy. Six days you shall labor and do all your work, but the seventh day is a sabbath to the Lord your God. On it you shall not do any work, neither you, nor your son or daughter, nor your male or female servant, nor your animals, nor any foreigner residing in your towns.",
+        text: "Remember the Sabbath day by keeping it holy. Six days you shall labor and do all your work, but the seventh day is a Sabbath to the LORD your God, on which you must not do any work—neither you, nor your son or daughter, nor your manservant or maidservant or livestock, nor the foreigner within your gates. For in six days the LORD made the heavens and the earth and the sea and all that is in them, but on the seventh day He rested. Therefore the LORD blessed the Sabbath day and set it apart as holy.",
         context:
           "The Sabbath command is the longest of the Ten Commandments, which suggests its importance. It is also the most socially radical: servants, foreigners, and animals all rest. In a world where slaves had no rights and economic production never stopped, the Sabbath was a weekly economic disruption that declared every person's dignity. It is not a personal spiritual practice; it is a communal justice practice.",
         misuse:
@@ -954,7 +954,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Mark 2:27-28",
-        text: "'The Sabbath was made for man, not man for the Sabbath. So the Son of Man is Lord even of the Sabbath.'",
+        text: "Then Jesus declared, “The Sabbath was made for man, not man for the Sabbath. Therefore, the Son of Man is Lord even of the Sabbath.”",
         context:
           "Jesus speaks in response to Pharisees who criticize his disciples for picking grain on the Sabbath. His argument is that the Sabbath is a gift, not a burden. It was created for human flourishing, not as a test of religious compliance. Jesus does not abolish the Sabbath; he restores it to its original purpose.",
         misuse:
@@ -964,7 +964,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Hebrews 4:1-11",
-        text: "Therefore, since the promise of entering his rest still stands, let us be careful that none of you be found to have fallen short of it. ... There remains, then, a Sabbath-rest for the people of God; for anyone who enters God's rest also rests from their works, just as God did from his.",
+        text: "Therefore, while the promise of entering His rest still stands, let us be careful that none of you be deemed to have fallen short of it. … There remains, then, a Sabbath rest for the people of God. For whoever enters God’s rest also rests from his own work, just as God did from His.",
         context:
           "The author of Hebrews connects Sabbath rest to salvation rest. The argument is multi-layered: Israel failed to enter the promised land because of unbelief (a failure to rest in God's promise), and a deeper rest remains for God's people. This rest is both present (ceasing from self-effort in salvation) and future (the eternal rest that Sabbath points toward).",
         misuse:
@@ -974,7 +974,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Psalm 46:10",
-        text: "Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth.",
+        text: "“Be still and know that I am God; I will be exalted among the nations, I will be exalted over the earth.”",
         context:
           "As noted earlier, 'be still' (raphah) means 'let go, cease striving, release your grip.' This is not a meditation instruction; it is a military command. In the context of the psalm, nations are raging and kingdoms are falling. God's command to stop is not a suggestion for personal peace but a declaration that he is in control of history.",
         misuse:
@@ -984,7 +984,7 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Mark 1:35; Luke 5:16",
-        text: "Very early in the morning, while it was still dark, Jesus got up, left the house and went off to a solitary place, where he prayed. ... But Jesus often withdrew to lonely places and prayed.",
+        text: "Early in the morning, while it was still dark, Jesus got up and slipped out to a solitary place to pray. … Yet He frequently withdrew to the wilderness to pray.",
         context:
           "Jesus regularly withdraws from ministry to pray. This happens after healings, before major decisions, and during periods of intense demand. The Son of God, who has infinite power, chooses to stop, leave, and be alone. If Jesus needed to withdraw from the crowds, you are not exempt from the same need.",
         misuse:
@@ -1008,7 +1008,7 @@ const TOPICS: Topic[] = [
     passages: [
       {
         reference: "James 3:1-12",
-        text: "The tongue also is a fire, a world of evil among the parts of the body. It corrupts the whole body, sets the whole course of one's life on fire, and is itself set on fire by hell. ... With the tongue we praise our Lord and Father, and with it we curse human beings, who have been made in God's likeness. Out of the same mouth come praise and cursing. My brothers and sisters, this should not be.",
+        text: "The tongue also is a fire, a world of wickedness among the parts of the body. It pollutes the whole person, sets the course of his life on fire, and is itself set on fire by hell. … With the tongue we bless our Lord and Father, and with it we curse men, who have been made in God’s likeness. Out of the same mouth come blessing and cursing. My brothers, this should not be!",
         context:
           "James uses three images in rapid succession: a bit in a horse's mouth, a rudder on a ship, and a spark in a forest. Each illustrates the same principle: something small controls something large. The tongue is disproportionately powerful relative to its size. James does not say the tongue can be tamed; he says no human being can tame it (v. 8). This is not pessimism; it is realism that points toward the need for divine transformation.",
         misuse:
@@ -1018,19 +1018,19 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Proverbs 12:18; 15:1, 4; 16:24; 18:21; 25:11",
-        text: "The words of the reckless pierce like swords, but the tongue of the wise brings healing. ... A gentle answer turns away wrath. ... The soothing tongue is a tree of life, but a perverse tongue crushes the spirit. ... Gracious words are a honeycomb, sweet to the soul and healing to the bones. ... The tongue has the power of life and death. ... Like apples of gold in settings of silver is a ruling rightly given.",
+        text: "Speaking rashly is like a piercing sword, but the tongue of the wise brings healing. … A gentle answer turns away wrath, but a harsh word stirs up anger. … A soothing tongue is a tree of life, but a perverse tongue crushes the spirit. … Pleasant words are a honeycomb, sweet to the soul and healing to the bones. … Life and death are in the power of the tongue, and those who love it will eat its fruit. … A word fitly spoken is like apples of gold in settings of silver.",
         context:
           "Proverbs returns to the subject of speech more than any other topic. The variety of images (swords, trees, honeycomb, gold, fire) reveals how seriously the wisdom tradition takes language. These are not abstract observations; they are practical instructions for a community where words were contracts, reputations were currency, and a careless sentence could destroy a family.",
         misuse:
-          "Sometimes reduced to 'be nice,' which flattens the wisdom. Proverbs does not command niceness; it commands wisdom in speech. Sometimes wise speech is confrontational (Proverbs 27:5-6, 'Better is open rebuke than hidden love'). The issue is not tone but truth and timing.",
+          "Sometimes reduced to 'be nice,' which flattens the wisdom. Proverbs does not command niceness; it commands wisdom in speech. Sometimes wise speech is confrontational (Proverbs 27:5-6, 'Better an open rebuke than love that is concealed'). The issue is not tone but truth and timing.",
         teaches:
           "Your words carry the power of life and death. This is not metaphorical in its effect, even if it is metaphorical in form. Words heal or wound, build or demolish, give life or take it. The person who says 'it was just words' has not understood what words are.",
       },
       {
         reference: "Ephesians 4:29",
-        text: "Do not let any unwholesome talk come out of your mouths, but only what is helpful for building others up according to their needs, that it may benefit those who listen.",
+        text: "Let no unwholesome talk come out of your mouths, but only what is helpful for building up the one in need and bringing grace to those who listen.",
         context:
-          "Paul provides a practical test for speech: is it building the other person up according to their needs? The emphasis on 'their needs' is significant. The question is not whether the speech makes you feel righteous but whether it serves the person hearing it. This reorients speech from self-expression to other-service.",
+          "Paul provides a practical test for speech: is it building up the person in need? The emphasis on 'the one in need' is significant. The question is not whether the speech makes you feel righteous but whether it serves the person hearing it. This reorients speech from self-expression to other-service.",
         misuse:
           "Applied as a ban on all negative or critical speech, which would eliminate most of the prophetic tradition. But 'building up' (oikodome) can include correction, rebuke, and hard truth. The criterion is not whether the words feel good to the hearer but whether they serve the hearer's genuine need.",
         teaches:
@@ -1038,17 +1038,17 @@ const TOPICS: Topic[] = [
       },
       {
         reference: "Matthew 12:33-37",
-        text: "Make a tree good and its fruit will be good, or make a tree bad and its fruit will be bad, for a tree is recognized by its fruit. ... For the mouth speaks what the heart is full of. ... But I tell you that everyone will have to give account on the day of judgment for every empty word they have spoken.",
+        text: "Make a tree good and its fruit will be good, or make a tree bad and its fruit will be bad; for a tree is known by its fruit. You brood of vipers, how can you who are evil say anything good? For out of the overflow of the heart, the mouth speaks. … But I tell you that men will give an account on the day of judgment for every careless word they have spoken.",
         context:
-          "Jesus connects speech to the heart: your words are not random; they reveal what is inside you. The tree metaphor makes the point that speech reform without heart transformation is impossible. 'Empty words' (argon) means idle, careless, unproductive words, the things you say when you are not trying to be careful. Those reveal the heart more accurately than your prepared statements.",
+          "Jesus connects speech to the heart: your words are not random; they reveal what is inside you. The tree metaphor makes the point that speech reform without heart transformation is impossible. The 'careless word' (argon) means idle, careless, unproductive words, the things you say when you are not trying to be careful. Those reveal the heart more accurately than your prepared statements.",
         misuse:
-          "The 'account for every word' language has been used to create terror about speech, as though God is a recording device tracking violations. But Jesus' point is diagnostic, not punitive: your careless words reveal your heart condition. The judgment is not about a word count but about what your speech patterns reveal about your inner life.",
+          "The 'account … for every careless word' language has been used to create terror about speech, as though God is a recording device tracking violations. But Jesus' point is diagnostic, not punitive: your careless words reveal your heart condition. The judgment is not about a word count but about what your speech patterns reveal about your inner life.",
         teaches:
           "Your unguarded words are the truest picture of who you are. The thing you say when you are tired, angry, or not performing is more revealing than your Sunday morning vocabulary. Speech reform begins with heart transformation, and your words will show you where the transformation has not yet reached.",
       },
       {
         reference: "Psalm 141:3",
-        text: "Set a guard over my mouth, Lord; keep watch over the door of my lips.",
+        text: "Set a guard, O LORD, over my mouth; keep watch at the door of my lips.",
         context:
           "David prays for help with his speech, recognizing that self-discipline alone is insufficient. The prayer treats speech control as something that requires divine assistance, which echoes James's claim that no human can tame the tongue. The image of a guard at a door implies that not every thought deserves to exit the mouth.",
         misuse:
@@ -1187,7 +1187,7 @@ function PassageCard({ passage }: { passage: Passage }) {
             >
               {passage.text}
             </p>
-            <ScriptureNote rendering="abridged" />
+            <ScriptureNote rendering="bsb" />
             {/* The note above tells the reader to follow a reference. Until this
                 existed, there was nothing on the page to follow — the deepest
                 reference tool on the site linked out nowhere at all. */}
