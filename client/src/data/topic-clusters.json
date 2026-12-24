@@ -1,5 +1,5 @@
 {
-  "$comment": "One main page for each subject the site covers on many pages (the audit of 2026-12-02: anxiety, suffering, the Trinity, Christian nationalism). Each page in 'pages' shows a link to 'main' at the end of its content (components/ClusterMain.tsx, under Layout's main) and in its prerendered text (scripts/prerender-heads.mjs). 'title' is the main page's own title; topic-clusters.test.ts holds it to the page's data. No canonical changes: every page keeps its own.",
+  "$comment": "One main page for each subject the site covers on many pages (the audit of 2026-12-02: anxiety, suffering, the Trinity, Christian nationalism; eleven more on 2026-12-24). Each page in 'pages' shows a link to 'main' at the end of its content (components/ClusterMain.tsx, under Layout's main) and in its prerendered text (scripts/prerender-heads.mjs). 'title' is the main page's own title; topic-clusters.test.ts holds it to the page's data. No canonical changes: every page keeps its own.",
   "clusters": [
     {
       "id": "anxiety",
@@ -57,6 +57,118 @@
         "/studyguides/christian-nationalism",
         "/pathways/christian-nationalism",
         "/questions/morality/is-christian-nationalism-christian"
+      ]
+    },
+    {
+      "id": "only-way",
+      "name": "Jesus as the only way",
+      "main": "/answers/is-jesus-the-only-way",
+      "title": "Is Jesus really the only way to God?",
+      "pages": [
+        "/questions/religions/is-it-arrogant-to-say-jesus-is-the-only-way",
+        "/writing/is-jesus-the-only-way"
+      ]
+    },
+    {
+      "id": "losing-salvation",
+      "name": "losing salvation",
+      "main": "/writing/can-a-christian-lose-their-salvation",
+      "title": "Can a Christian Lose Their Salvation?",
+      "pages": [
+        "/answers/can-you-lose-your-salvation"
+      ]
+    },
+    {
+      "id": "hell",
+      "name": "hell",
+      "main": "/answers/is-hell-forever-or-does-it-end",
+      "title": "Is hell forever, or does it end?",
+      "pages": [
+        "/questions/evil/hell-and-the-justice-of-god",
+        "/wisdom/hell-and-judgment",
+        "/writing/is-hell-real-and-is-it-fair",
+        "/writing/is-hell-real-and-is-it-forever"
+      ]
+    },
+    {
+      "id": "never-heard",
+      "name": "those who never heard",
+      "main": "/answers/what-about-those-who-never-heard",
+      "title": "What about those who never heard of Jesus?",
+      "pages": [
+        "/questions/religions/those-who-never-heard",
+        "/writing/what-happens-to-people-who-never-hear-the-gospel"
+      ]
+    },
+    {
+      "id": "trusting-the-bible",
+      "name": "trusting the Bible",
+      "main": "/answers/why-would-anyone-trust-the-bible",
+      "title": "Why would anyone trust the Bible?",
+      "pages": [
+        "/questions/text/copies-of-copies",
+        "/writing/is-the-bible-reliable-enough-to-build-a-life-on",
+        "/writing/why-trust-the-bible"
+      ]
+    },
+    {
+      "id": "divorce",
+      "name": "divorce and remarriage",
+      "main": "/writing/is-divorce-ever-right-and-may-a-divorced-person-remarry",
+      "title": "Is Divorce Ever Right, and May a Divorced Person Remarry?",
+      "pages": [
+        "/answers/what-does-the-bible-say-about-divorce-and-remarriage",
+        "/writing/divorce-remarriage-and-the-church"
+      ]
+    },
+    {
+      "id": "slavery",
+      "name": "the Bible and slavery",
+      "main": "/answers/why-didnt-the-bible-just-ban-slavery",
+      "title": "Why didn't the Bible just ban slavery?",
+      "pages": [
+        "/writing/why-didnt-the-bible-ban-slavery"
+      ]
+    },
+    {
+      "id": "resurrection",
+      "name": "the resurrection",
+      "main": "/answers/did-the-resurrection-actually-happen",
+      "title": "Did the resurrection actually happen?",
+      "pages": [
+        "/wisdom/the-resurrection",
+        "/writing/did-the-resurrection-happen"
+      ]
+    },
+    {
+      "id": "problem-of-evil",
+      "name": "the problem of evil",
+      "main": "/writing/why-does-god-allow-evil",
+      "title": "Why Does God Allow Evil?",
+      "pages": [
+        "/questions/evil/the-logical-problem-of-evil",
+        "/questions/evil/the-evidential-problem-of-evil",
+        "/questions/evil/natural-evil-and-animal-suffering",
+        "/wisdom/the-problem-of-evil"
+      ]
+    },
+    {
+      "id": "science",
+      "name": "faith and science",
+      "main": "/answers/do-i-have-to-choose-between-faith-and-science",
+      "title": "Do I have to choose between faith and science?",
+      "pages": [
+        "/writing/does-science-disprove-god",
+        "/questions/science/has-science-made-god-unnecessary"
+      ]
+    },
+    {
+      "id": "women",
+      "name": "women and the faith",
+      "main": "/writing/is-christianity-good-for-women",
+      "title": "Is Christianity Good for Women?",
+      "pages": [
+        "/questions/morality/is-christianity-bad-for-women"
       ]
     }
   ]

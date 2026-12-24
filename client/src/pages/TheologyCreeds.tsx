@@ -28,7 +28,7 @@ export default function TheologyCreeds() {
   return (
     <Layout>
       <SEOMeta
-        title="Creeds and Confessions — The Faith in Its Own Words"
+        title="Creeds and Confessions: The Faith in Its Own Words"
         description="The historic creeds in full, from the Apostles' Creed to the Chalcedonian Definition, plus summaries of the great confessions that shaped the traditions."
         url="https://readlivewell.com/theology/creeds"
       />

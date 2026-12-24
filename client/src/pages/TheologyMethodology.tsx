@@ -46,7 +46,7 @@ export default function TheologyMethodology() {
     <Layout>
       <SEOMeta
         title="How to Use the Doctrine Studies"
-        description="Before the doctrines, the ground rules: the first, second, and third order triage framework, the author's interpretive lens, and how to disagree well."
+        description="Before the doctrines, the ground rules: the first, second, and third order triage framework, what the Bible clearly says, and how to disagree well."
         url="https://readlivewell.com/theology/how-to-use"
       />
 
@@ -74,15 +74,13 @@ export default function TheologyMethodology() {
             </div>
           </Block>
 
-          {/* AUTHOR'S LENS */}
-          <Block kicker="Honesty about the writer" title={m.lensHeading} alt>
-            {m.lensFlag && (
-              <div style={{ background: "rgba(212,160,23,0.14)", border: "1px solid var(--mustard)", borderRadius: "var(--radius-sm)", padding: "12px 16px", marginBottom: "var(--s-4)", maxWidth: "68ch" }}>
-                <p style={{ fontFamily: "var(--U)", fontSize: "13px", fontWeight: 600, lineHeight: 1.6, color: "var(--mustard-text)" }}>{m.lensFlag}</p>
-              </div>
-            )}
-            <Prose text={m.lensBody} />
-          </Block>
+          {/* AUTHOR'S LENS: James's own convictions in the first person, shown only once
+              he confirms them (then lensFlag comes out of methodology.json). */}
+          {!m.lensFlag && (
+            <Block kicker="Honesty about the writer" title={m.lensHeading} alt>
+              <Prose text={m.lensBody} />
+            </Block>
+          )}
 
           {/* CLEARLY SAYS VS TRADITION */}
           <Block kicker="Two sentences to tell apart" title={m.clearlyHeading}>
