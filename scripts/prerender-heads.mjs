@@ -20,6 +20,7 @@
 import mysql from "mysql2/promise";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 import { buildSync } from "esbuild";
@@ -757,6 +758,14 @@ const article = (parts) => `<article>\n${parts.filter(Boolean).join("\n")}\n</ar
 // the file for a reader without scripts.
 const far = (i, heading, body) => (body ? `<section${i ? ' class="pre-far"' : ""}><h2>${escapeHtml(heading)}</h2>\n${body}</section>` : "");
 
+/** A list of plain data written inside a page's own file (`const NAME: Type[] = [ ... ];`), read as it stands. */
+function pageData(file, name) {
+  const src = fs.readFileSync(path.join(REPO_ROOT, file), "utf8");
+  const m = src.match(new RegExp(`^const ${name}: \\w+\\[\\] = (\\[\\n[\\s\\S]*?\\n\\]);`, "m"));
+  if (!m) throw new Error(`${file} has no list named ${name}`);
+  return vm.runInNewContext(m[1]);
+}
+
 /** An argued answer's parts and sources (answers.ts `sections`, `sources`), as plain HTML. */
 function argued(a) {
   const parts = (a.sections ?? []).map((sec) => {
@@ -1160,6 +1169,99 @@ const PAGE_BODIES = {
         mdToHtml(d.intro),
         far(1, "The one faith underneath", mdToHtml(d.sharedCore)),
         ...d.traditions.map((x) => far(1, x.name, [x.born, x.treasures, x.distinctives, x.howItReadsTheDebates, x.aFairWord].filter(Boolean).map((s) => mdToHtml(s)).join("\n"))),
+      ]),
+    };
+  },
+  // Six more whose words arrived by fetch, or sat inside a tool a crawler
+  // cannot press (2026-12-24). Heading and line are each page's own.
+  "/theology/creeds": async () => {
+    const d = readJsonSafe("client/public/theology/theology-creeds.json");
+    if (!d?.creeds?.length) return null;
+    return {
+      html: article([
+        `<h1>The creeds in brief</h1>`,
+        `<p class="pre-subtitle">The faith, in its own words.</p>`,
+        ...d.creeds.map((c, i) => far(i, c.name, `<p>${escapeHtml(c.era)}</p>\n${mdToHtml(c.note)}\n${mdToHtml(c.text)}`)),
+        far(1, "The confessions", d.confessions.map((c) => `<h3>${escapeHtml(c.name)}</h3>\n<p>${escapeHtml(`${c.tradition} · ${c.year}`)}</p>\n${mdToHtml(c.summary)}`).join("\n")),
+      ]),
+    };
+  },
+  // The lens section is left to the page: its data still marks it a draft for James.
+  "/theology/how-to-use": async () => {
+    const m = readJsonSafe("client/public/theology/methodology.json");
+    if (!m?.triageLevels?.length) return null;
+    return {
+      html: article([
+        `<h1>How to use the doctrine studies</h1>`,
+        `<p class="pre-subtitle">${escapeHtml(m.subtitle)}</p>`,
+        far(0, m.triageHeading, mdToHtml(m.triageIntro) + m.triageLevels.map((l) => `<h3>${escapeHtml(l.label)}: ${escapeHtml(l.headline)}</h3>\n${mdToHtml(l.body)}`).join("\n")),
+        far(1, m.clearlyHeading, mdToHtml(m.clearlyBody)),
+        far(1, m.humilityHeading, mdToHtml(m.humilityBody)),
+        far(1, m.formationHeading, mdToHtml(m.formationBody)),
+      ]),
+    };
+  },
+  "/theology/which-view": async () => {
+    const quizzes = readJsonSafe("client/public/theology/theology-diagnostics.json")?.quizzes ?? [];
+    if (!quizzes.length) return null;
+    return {
+      html: article([
+        `<h1>Where do you lean, and why?</h1>`,
+        ...quizzes.map((q, i) => far(i, q.title, `${mdToHtml(q.intro)}\n${mdToHtml(q.disclaimer)}\n<ul>${q.results.map((r) => `<li>${escapeHtml(r.name)}. ${escapeHtml(r.blurb)}</li>`).join("")}</ul>`)),
+      ]),
+    };
+  },
+  "/nation/scorecard": async () => {
+    const d = readJsonSafe("client/public/nation/scorecard.json");
+    if (!d?.themes?.length) return null;
+    return {
+      html: article([
+        `<h1>How close is each party to the Bible?</h1>`,
+        mdToHtml(d.intro),
+        ...d.themes.map((x) => far(1, x.name, `${mdToHtml(x.biblicalTeaching)}\n${d.parties.map((y) => `<h3>${escapeHtml(y.label)}: ${escapeHtml(x.scores[y.id].verdict)}</h3>\n${mdToHtml(x.scores[y.id].note)}`).join("\n")}`)),
+        mdToHtml(d.closing),
+      ]),
+    };
+  },
+  "/nation/policy": async () => {
+    const d = readJsonSafe("client/public/nation/policy.json");
+    if (!d?.laws?.length) return null;
+    return {
+      html: article([
+        `<h1>What would a biblical government look like?</h1>`,
+        `<p class="pre-subtitle">If we actually had a biblical government.</p>`,
+        mdToHtml(d.intro),
+        ...d.laws.map((l) => far(1, l.name, [`${l.reference}`, l.whatItWas, l.thePrinciple, l.modernPolicy, l.leftEcho, l.rightEcho, l.theCatch].map((s) => mdToHtml(s)).join("\n"))),
+        mdToHtml(d.closing),
+      ]),
+    };
+  },
+  "/tools/parenting-guide": async () => {
+    const groups = pageData("client/src/pages/tools/ParentingGuide.tsx", "AGE_GROUPS");
+    if (!groups?.length) return null;
+    return {
+      html: article([
+        `<h1>What Your Child Needs at Each Age</h1>`,
+        ...groups.map((g, i) => far(i, `${g.label}, ${g.range.replace(/^Ages/, "ages")}`, [
+          ...g.needs.map((n) => `<h3>${escapeHtml(n.title)}</h3>\n<p>${escapeHtml(n.description)}</p>`),
+          ...g.talkAboutGod.map((s) => `<p>${escapeHtml(s)}</p>`),
+          ...g.mistakes.map((m) => `<h3>${escapeHtml(m.mistake)}</h3>\n<p>${escapeHtml(m.why)}</p>\n<p>${escapeHtml(m.instead)}</p>`),
+          `<h3>${escapeHtml(g.practice.title)}</h3>\n<p>${escapeHtml(g.practice.description)}</p>`,
+        ].join("\n"))),
+      ]),
+    };
+  },
+  "/tools/bible-says": async () => {
+    const topics = pageData("client/src/pages/tools/BibleReference.tsx", "TOPICS");
+    if (!topics?.length) return null;
+    return {
+      html: article([
+        `<h1>Misused Bible Verses: What They Actually Mean</h1>`,
+        ...topics.map((x, i) => far(i, x.title, [
+          `<p>${escapeHtml(x.introduction)}</p>`,
+          ...x.passages.map((v) => `<h3>${escapeHtml(v.reference)}</h3>\n<p>${escapeHtml(v.misuse)}</p>\n<p>${escapeHtml(v.teaches)}</p>`),
+          `<p>${escapeHtml(x.takeaway)}</p>`,
+        ].join("\n"))),
       ]),
     };
   },

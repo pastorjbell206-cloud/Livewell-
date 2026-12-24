@@ -24,16 +24,21 @@ const isRoute = (href: string) =>
 /** Each main page's own title, from the data its page renders. */
 const OWN_TITLE: Record<string, () => string> = {
   "/help/anxiety": () => json("client/public/needs/anxiety.json").title,
-  "/answers/if-god-is-good-why-suffering": () => ANSWERS.find((a) => a.slug === "if-god-is-good-why-suffering")!.question,
   "/theology/doctrine/trinity": () => json("client/public/theology/trinity.json").title,
   "/nation/christian-nationalism": () => json("client/public/nation/christian-nationalism.json").title,
+};
+const ownTitle = (href: string): string | undefined => {
+  const [, kind, slug] = href.split("/");
+  if (kind === "answers") return ANSWERS.find((a) => a.slug === slug)?.question;
+  if (kind === "writing") return json(`client/public/essays/${slug}.json`).title;
+  return OWN_TITLE[href]?.();
 };
 
 describe("the subjects' main pages", () => {
   it("names each main page by its own title, and lists only live pages, each once", () => {
     const seen = new Set<string>();
     for (const c of data.clusters) {
-      expect(OWN_TITLE[c.main]?.(), c.main).toBe(c.title);
+      expect(ownTitle(c.main), c.main).toBe(c.title);
       for (const p of [c.main, ...c.pages]) {
         expect(isRoute(p), p).toBe(true);
         expect(REDIRECTS.has(p), p).toBe(false);
