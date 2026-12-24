@@ -23,10 +23,10 @@ You are not here to add. The library is already far larger than the audience it 
 Confirm each of these is still true, then start here.
 
 - **Strong; protect it.** In the lab, the front page and Bible chapters score 100 for speed, and the front page, chapters and essays 100 for accessibility. The checks on Scripture, links and content all pass. About 3,000 tests pass.
-- **Essays load slower than the rest.** The test essay scores 80 for speed, with its main text settling at 5.0 seconds on a slow phone. The opening paragraph paints at about 2 seconds, then moves or resizes when the live page takes over. Help pages and study guides do it too: their saved text is 19.2px, the live text 16 to 17.5px.
-- **Packages.** 29 known vulnerabilities in the packages the site ships with, 2 critical and 17 high. Work out which can reach production; the local Express server cannot.
+- **Essays, help pages and guides were slow; fixed on 24 December.** They now score 92 to 99 in the lab. See `SITE-REVIEW-2026-12-24.md` for the cause, and check that it holds.
+- **Packages.** One moderate warning is left after 24 December (`satori`, through `@vercel/og`). Fixing it needs a major version.
 - **Dead code.** A rough scan found 192 source files, about 36,000 lines, that nothing imports. Many are pages whose addresses now redirect.
-- **Lint.** 8 errors and 533 warnings, 478 of them `any`.
+- **Lint.** 533 warnings, 478 of them `any`. No errors.
 - **Open pull requests.** 19 or more, some from October.
 - **Overlap.** The same question is often answered on three or four pages (`/answers`, `/questions`, `/theology/questions`, `/writing`). "Is Jesus the only way" has four.
 - **Missing.** No page answers "How do I become a Christian?" directly. No book can be bought.

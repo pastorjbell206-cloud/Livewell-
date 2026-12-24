@@ -44,13 +44,13 @@ const STEP = 20;
 export function WordFinder({ index, note }: { index: WordIndex; note?: string }) {
   const [query, setQuery] = useState("");
   const [found, setFound] = useState<{ q: string; rows: FoundWord[] } | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failedFor, setFailedFor] = useState<string | null>(null);
   const q = query.trim();
+  const failed = failedFor === q;
 
   useEffect(() => {
     if (q.length < 2) return;
     let stale = false;
-    setFailed(false);
     const byNumber = async (): Promise<FoundWord[]> => {
       // A number alone could be either language's: both are looked up, and only a word the dictionary has is offered.
       const keys = /^\d{1,4}[A-Za-z]?$/.test(q) ? [strongKey(`H${q}`), strongKey(`G${q}`)] : [strongKey(q)];
@@ -62,8 +62,12 @@ export function WordFinder({ index, note }: { index: WordIndex; note?: string })
       return out;
     };
     (/^[HhGg]?\d/.test(q) ? byNumber() : findWords(q, index))
-      .then((rows) => !stale && setFound({ q, rows }))
-      .catch(() => !stale && setFailed(true));
+      .then((rows) => {
+        if (stale) return;
+        setFailedFor(null);
+        setFound({ q, rows });
+      })
+      .catch(() => !stale && setFailedFor(q));
     return () => {
       stale = true;
     };

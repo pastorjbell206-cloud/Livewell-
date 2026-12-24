@@ -1,3 +1,4 @@
+/* global URL, fetch, Headers, Response */
 /**
  * Unknown slugs under the content prefixes are a real 404.
  *

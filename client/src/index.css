@@ -30,6 +30,22 @@
 @font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/source-serif-4-400-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/source-serif-4-600-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/source-serif-4-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* While a serif file is on its way, the device's own serif stands in for it at
+ * the same average width, so lines break where they will and nothing below
+ * them moves (2026-12-24). Widths measured on the site's essays; Georgia is
+ * measured by Gelasio, which shares its widths. */
+@font-face{font-family:"Cormorant Garamond on Georgia";font-style:normal;size-adjust:88.4%;src:local("Georgia")}
+@font-face{font-family:"Cormorant Garamond on Georgia";font-style:italic;size-adjust:78.8%;src:local("Georgia Italic"),local("Georgia-Italic")}
+@font-face{font-family:"Cormorant Garamond on Noto";font-style:normal;size-adjust:81.6%;src:local("Noto Serif")}
+@font-face{font-family:"Cormorant Garamond on Noto";font-style:italic;size-adjust:76.2%;src:local("Noto Serif Italic"),local("NotoSerif-Italic")}
+@font-face{font-family:"Cormorant Garamond on Times";font-style:normal;size-adjust:96.9%;src:local("Times New Roman"),local("Liberation Serif")}
+@font-face{font-family:"Cormorant Garamond on Times";font-style:italic;size-adjust:87.8%;src:local("Times New Roman Italic"),local("TimesNewRomanPS-ItalicMT"),local("Liberation Serif Italic")}
+@font-face{font-family:"Source Serif 4 on Georgia";font-style:normal;size-adjust:108.1%;src:local("Georgia")}
+@font-face{font-family:"Source Serif 4 on Georgia";font-style:italic;size-adjust:97.2%;src:local("Georgia Italic"),local("Georgia-Italic")}
+@font-face{font-family:"Source Serif 4 on Noto";font-style:normal;size-adjust:99.7%;src:local("Noto Serif")}
+@font-face{font-family:"Source Serif 4 on Noto";font-style:italic;size-adjust:94.0%;src:local("Noto Serif Italic"),local("NotoSerif-Italic")}
+@font-face{font-family:"Source Serif 4 on Times";font-style:normal;size-adjust:118.5%;src:local("Times New Roman"),local("Liberation Serif")}
+@font-face{font-family:"Source Serif 4 on Times";font-style:italic;size-adjust:108.3%;src:local("Times New Roman Italic"),local("TimesNewRomanPS-ItalicMT"),local("Liberation Serif Italic")}
 
 /* The site reset lives in the lowest cascade layer so Tailwind utilities can
  * override it. Unlayered, this rule silently beat every layered margin/padding
@@ -123,14 +139,14 @@
   --sage:#5A5448;--plum:#2A2A2A;
 
   /*  Type  */
-  --F:"Cormorant Garamond","EB Garamond",Georgia,serif;
+  --F:"Cormorant Garamond","Cormorant Garamond on Georgia","Cormorant Garamond on Noto","Cormorant Garamond on Times",Georgia,serif;
   --B:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
   --U:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,monospace;
-  --display:"Cormorant Garamond",Georgia,serif;--serif:"Cormorant Garamond","EB Garamond",Georgia,serif;--sans:"Inter",-apple-system,sans-serif;
+  --display:"Cormorant Garamond",Georgia,serif;--serif:"Cormorant Garamond","Cormorant Garamond on Georgia","Cormorant Garamond on Noto","Cormorant Garamond on Times",Georgia,serif;--sans:"Inter",-apple-system,sans-serif;
   /* The reading face: essays, Scripture, devotions, history, answers. Cormorant
      stays the display voice and Inter the interface. */
-  --font-reading:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
+  --font-reading:"Source Serif 4","Source Serif 4 on Georgia","Source Serif 4 on Noto","Source Serif 4 on Times",Georgia,"Times New Roman",serif;
   /* One scale (phone to desktop). Page titles, section titles and subheads
      take these; --fs-display is for Home and a door's own page (the kit's
      PageHead at its door size). */
@@ -348,7 +364,7 @@ img{display:block;max-width:100%}
    to the swap. */
 .prerender-content{max-width:calc(var(--w-prose) + 2 * var(--s-4));margin:0 auto;padding:var(--s-5) var(--s-4) var(--s-7);font-family:var(--B);font-size:17px;line-height:1.7;color:var(--ink);overflow-wrap:break-word}
 /* The held text at the reading size, as the real page sets it, so the real page's paragraph is never the larger paint (scripts/prerender-heads.mjs). */
-.prerender-content--read{font-size:var(--fs-read)}
+.prerender-content--read{font-size:var(--fs-read);line-height:var(--lh-read)}
 /* Where the page sits, as one quiet line; the last crumb is the title below. */
 .prerender-content nav[aria-label="Breadcrumb"] ol{display:flex;flex-wrap:wrap;gap:0 .9em;list-style:none;padding:0;margin:0 0 var(--s-2);font-family:var(--U);font-size:14px;line-height:1.5}
 .prerender-content nav[aria-label="Breadcrumb"] li{margin:0}
@@ -360,6 +376,8 @@ img{display:block;max-width:100%}
 .prerender-content--essay nav[aria-label="Breadcrumb"] ol{justify-content:center}
 .prerender-content--essay h1,.prerender-content--essay .pre-subtitle,.prerender-content--essay .pre-byline{text-align:center}
 .prerender-content--essay h1{text-wrap:balance}
+/* The essay page's own title height, so the text under it does not move. */
+.prerender-content.prerender-content--essay h1{line-height:1.06}
 .prerender-content.prerender-content--essay .pre-subtitle{font-family:var(--F);font-style:italic;font-size:var(--fs-h3);line-height:1.4;text-wrap:pretty}
 .prerender-content.prerender-content--essay .pre-byline{padding-bottom:var(--s-2);margin-bottom:var(--s-3)}
 .prerender-content--essay [itemprop="articleBody"]{font-family:var(--font-reading);line-height:var(--lh-read);font-variant-numeric:oldstyle-nums proportional-nums}
@@ -389,6 +407,27 @@ img{display:block;max-width:100%}
 .prerender-content .pre-byline{font-family:var(--U);font-size:.8125rem;color:var(--ink-muted);padding-bottom:var(--s-3);border-bottom:1px solid var(--border);margin-bottom:var(--s-4)}
 /* The first shelf of /downloads in the prerendered page (scripts/prerender-heads.mjs):
    each cover keeps its 2 by 3 box at the width the real shelf gives it. */
+/* A Find Help page opens as the page itself does: dark, the crisis lines first (pages/help/CarePage.tsx). */
+.prerender-content.prerender-content--care{max-width:none;padding:0}
+.prerender-content--care .pre-care{background:var(--charcoal);color:var(--charcoal-fg);padding:var(--s-5) var(--s-4)}
+.prerender-content--care nav[aria-label="Breadcrumb"] ol{margin-bottom:10px}
+.prerender-content--care nav[aria-label="Breadcrumb"] a{color:inherit}
+.prerender-content--care .pre-care>*,.prerender-content--care [itemprop="articleBody"]>*,.prerender-content--care>p{max-width:var(--w-prose);margin-left:auto;margin-right:auto}
+.prerender-content--care [itemprop="articleBody"]{padding:var(--s-5) var(--s-4)}
+.prerender-content--care>p{padding:0 var(--s-4) var(--s-5)}
+.prerender-content--care .pre-care p{font-size:17.5px;line-height:1.75}
+.prerender-content--care .pre-care a{color:inherit}
+.prerender-content--care .pre-care h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.025em;margin-bottom:var(--s-3)}
+.prerender-content--care .pre-care .pre-crisis{font-family:var(--U);font-size:14px;line-height:1.6;margin-bottom:var(--s-3);padding:10px 14px;border:1px solid var(--charcoal-soft);border-left:3px solid var(--mustard);border-radius:var(--radius-sm)}
+.prerender-content--care .pre-care .pre-crisis a{font-weight:700}
+/* A question's page: its area is named once, and its title is the page's own size. */
+.prerender-content--question nav[aria-label="Breadcrumb"] li:nth-child(n+3){display:none}
+.prerender-content--question h1{font-size:34.88px;line-height:1.055}
+.prerender-content--question nav[aria-label="Breadcrumb"] ol{margin-bottom:10px}
+/* Pages set in the reading serif load in it, so no line breaks anew. */
+.prerender-content--question p,.prerender-content--serif [itemprop="articleBody"]{font-family:var(--font-reading)}
+.prerender-content--question .pre-eyebrow{font-family:var(--U)}
+.prerender-content--essay nav[aria-label="Breadcrumb"] ol{margin-bottom:calc(var(--s-2) - 4px)}
 .prerender-content .pre-shelf{list-style:none;padding:0;margin:0 0 var(--s-5);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:var(--s-4)}
 .prerender-content .pre-shelf li{margin:0}
 .prerender-content .pre-cover{display:block;width:100%;max-width:230px;height:auto;aspect-ratio:2 / 3;margin:0 0 var(--s-2)}

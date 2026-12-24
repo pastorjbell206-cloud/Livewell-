@@ -14,7 +14,7 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { META_DESCRIPTION } from "@/lib/positioning";
-import { SITE_URL, SITE_NAME, AUTHOR_NAME, OG_DEFAULT_IMAGE } from "@/lib/site";
+import { SITE_URL, SITE_NAME, AUTHOR_NAME, OG_DEFAULT_IMAGE, ogImageUrl } from "@/lib/site";
 import { ORG_ID, ORG_SAME_AS, PERSON_ID, PERSON_SAME_AS, SITE_ID } from "@/lib/channels";
 
 interface SEOMetaProps {
@@ -63,7 +63,7 @@ export function SEOMeta({
   title,
   description: rawDescription,
   keywords,
-  image = OG_DEFAULT_IMAGE,
+  image: ownImage,
   url,
   type = "website",
   author = AUTHOR_NAME,
@@ -77,6 +77,8 @@ export function SEOMeta({
   // "— by James Bell", which then shipped doubled.
   const fullTitle = searchTitle(title);
   const description = capDescription(rawDescription);
+  // With no card of its own, a page shares under its own title.
+  const image = ownImage || ogImageUrl(title.trim());
   // Canonical: an explicit `url` always wins. Otherwise derive it from the
   // current route so each page self-canonicalizes — without this, every page
   // that omits `url` would canonicalize to the homepage (SITE_URL), telling

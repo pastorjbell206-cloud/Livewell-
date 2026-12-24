@@ -33,8 +33,12 @@ describe("a care page's heading", () => {
     }
     const prerender = fs.readFileSync(path.join(ROOT, "scripts/prerender-heads.mjs"), "utf8");
     const needs = prerender.slice(prerender.indexOf('file: "client/public/needs/index.json"'), prerender.indexOf("filter: (e) => e.page === true"));
-    expect(needs).toContain("heading: (e) => e.title");
-    expect(prerender).toContain("bodyFromContent({ title: (src.heading && src.heading(e)) || title,");
+    expect(needs).toContain("contentBody: careBody");
+    const care = prerender.slice(prerender.indexOf("function careBody"), prerender.indexOf("/** Turn a content object"));
+    expect(care).toContain('<h1 itemprop="headline">${escapeHtml(e.title)}</h1>');
+    // On a sensitive subject 988 comes before the title, as on the page itself.
+    expect(care.indexOf("tel:988")).toBeGreaterThan(-1);
+    expect(care.indexOf("    crisis,")).toBeLessThan(care.indexOf("<h1 itemprop"));
   });
 
   it("holds the prerendered page until the loaded heading is there, with no 'Loading…' between", async () => {

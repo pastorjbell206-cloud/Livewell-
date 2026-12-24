@@ -35,3 +35,5 @@ To change weights or add a family: request the CSS from
 `fonts.googleapis.com/css2` with a woff2-capable User-Agent, download the
 latin/latin-ext subset URLs it lists, drop them here, and mirror the
 `@font-face` blocks (keep `font-display: swap` and the `unicode-range`).
+
+`og/` holds two static cuts (Cormorant Garamond 600, Inter 500; same OFL licenses) made from the variable files above. Only `api/og.tsx` reads them, to draw share cards; no page loads them.
