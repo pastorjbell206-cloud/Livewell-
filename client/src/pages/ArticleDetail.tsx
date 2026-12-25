@@ -51,7 +51,8 @@ import { AudienceShare } from "@/components/AudienceShare";
 import { GoDeeper, NextEssay, essayInvitation } from "@/components/RelatedEssays";
 import { trpc } from "@/lib/trpc";
 import { pillarToTrack } from "@/lib/taxonomy";
-import { ESV_NOTICE, owesEsvNotice } from "@/lib/esv";
+import { owesEsvNotice } from "@/lib/esv";
+import EsvNotice from "@/components/EsvNotice";
 import {
   cleanExcerpt,
   essayDate,
@@ -966,21 +967,7 @@ export default function ArticleDetail() {
 
           {/* Crossway's notice, for an essay that quotes the ESV (lib/esv).
               Printed with the essay, since the quotations are. */}
-          {esvNotice && (
-            <p
-              className="essay-esv-notice"
-              style={{
-                maxWidth: measure,
-                margin: "var(--s-4) auto 0",
-                fontFamily: "var(--U)",
-                fontSize: "12px",
-                lineHeight: 1.6,
-                color: "var(--ink-muted)",
-              }}
-            >
-              {ESV_NOTICE}
-            </p>
-          )}
+          {esvNotice && <EsvNotice measure={measure} />}
 
           {/* Depth-telemetry sentinel — a 1px, aria-hidden anchor at the foot
               of the essay body; entering the viewport marks a completed read.

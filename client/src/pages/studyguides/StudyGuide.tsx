@@ -14,6 +14,8 @@ import MoreOnThis from "@/components/MoreOnThis";
 import { CrisisBlock } from "@/components/CrisisBlock";
 import { HelpForThisGuide } from "@/components/HelpForThisGuide";
 import ScriptureNote from "@/components/ScriptureNote";
+import EsvNotice from "@/components/EsvNotice";
+import { quotesScripture } from "@/lib/esv";
 import { GUIDE_TOPICS, SENSITIVE_GUIDES } from "@/lib/needs";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageEndNav from "@/components/PageEndNav";
@@ -345,6 +347,8 @@ export default function StudyGuide() {
             </div>
           </section>
 
+          {/* A guide is written to the house rule, the ESV, unless it says BSB. */}
+          {data.translation !== "BSB" && quotesScripture(JSON.stringify(data)) && <EsvNotice inset />}
           {data.translation === "BSB" && (
             <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto", padding: "0 var(--s-4)" }}>
               <ScriptureNote rendering="bsb" />

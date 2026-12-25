@@ -16,6 +16,8 @@ import { Link, useRoute } from "wouter";
 import Layout from "@/components/Layout";
 import { LoadFailed } from "@/components/LoadFailed";
 import { useJson } from "@/lib/useJson";
+import EsvNotice from "@/components/EsvNotice";
+import { quotesScripture } from "@/lib/esv";
 import MoreOnThis from "@/components/MoreOnThis";
 import { toParagraphs } from "@/lib/prose";
 import { SEOMeta } from "@/components/SEOMeta";
@@ -236,6 +238,7 @@ export default function HistoryEssay() {
         </div>
       </section>
 
+      {data && quotesScripture(JSON.stringify(data)) && <EsvNotice inset />}
       {data && slug && <MoreOnThis href={`/theology/history/${slug}`} />}
       {data && <PageEndNav back={{ href: "/theology/history" }} />}
     </Layout>
