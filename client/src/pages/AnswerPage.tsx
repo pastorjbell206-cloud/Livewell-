@@ -12,6 +12,8 @@
  * The prerendered page (scripts/prerender-heads.mjs) carries the same
  * title, description and text, built from the same data at build time.
  */
+import EsvNotice from "@/components/EsvNotice";
+import { quotesScripture } from "@/lib/esv";
 import FilmsHere from "@/components/FilmsHere";
 import { useState } from "react";
 import { Link, useRoute } from "wouter";
@@ -159,6 +161,7 @@ export default function AnswerPage() {
                 </ul>
               </section>
             )}
+            {quotesScripture(JSON.stringify(a)) && <EsvNotice measure="none" />}
             <FilmsHere path={`/answers/${a.slug}`} />
           </article>
 

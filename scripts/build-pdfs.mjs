@@ -207,10 +207,14 @@ function labelBody(doc, label, text) {
 // Study-guide toolkits: a Leader's Guide and a Participant Handout per series
 // ---------------------------------------------------------------------------
 
-/** The notice a guide that quotes the Berean Standard Bible carries. */
-function scriptureNotice(doc) {
+/** Crossway's notice, read from the one place the site keeps its wording. */
+const ESV_NOTICE = fs.readFileSync(path.join(ROOT, "client/src/lib/esv.ts"), "utf8").match(/ESV_NOTICE =\s*"([^"]+)"/)[1];
+const BSB_NOTICE = "Scripture quotations are from the Berean Standard Bible, which is in the public domain.";
+
+/** Which Bible a guide quotes: the ESV, the house rule, unless it says BSB. */
+function scriptureNotice(doc, g) {
   doc.font("Times-Italic").fontSize(9.5).fillColor(MUTED)
-    .text("Scripture quotations are from the Berean Standard Bible, which is in the public domain.", { lineGap: 2 });
+    .text(g.translation === "BSB" ? BSB_NOTICE : ESV_NOTICE, { lineGap: 2 });
   doc.moveDown(0.8);
 }
 
@@ -220,7 +224,7 @@ async function buildStudyGuideLeader(g) {
     coverPage(doc, { kicker: "Leader's Guide · " + g.sessionsLabel, title: g.title, subtitle: g.subtitle || g.audience + "." });
     sectionHeading(doc, { kicker: "About this study", title: g.title });
     bodyParagraphs(doc, g.summary);
-    if (g.translation === "BSB") scriptureNotice(doc);
+    scriptureNotice(doc, g);
     if (SENSITIVE_GUIDES.has(g.slug)) studyGuideHelpBox(doc, CRISIS, "leader", GUIDE_TOPICS[g.slug]);
 
     if (g.leaderPrimer) {
@@ -352,7 +356,7 @@ async function buildStudyGuideParticipant(g) {
     for (const s of g.sessions) {
       doc.addPage();
       if (s.n === g.sessions[0].n && SENSITIVE_GUIDES.has(g.slug)) studyGuideHelpBox(doc, CRISIS, "participant", GUIDE_TOPICS[g.slug]);
-      if (s.n === g.sessions[0].n && g.translation === "BSB") scriptureNotice(doc);
+      if (s.n === g.sessions[0].n) scriptureNotice(doc, g);
       sectionHeading(doc, { kicker: "Session " + s.n, title: s.title });
       bodyParagraphs(doc, s.summary);
       labelBody(doc, "Key Scripture", s.keyScripture.ref);
