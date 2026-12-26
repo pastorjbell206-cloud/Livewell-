@@ -1186,7 +1186,6 @@ const PAGE_BODIES = {
       ]),
     };
   },
-  // The lens section is left to the page: its data still marks it a draft for James.
   "/theology/how-to-use": async () => {
     const m = readJsonSafe("client/public/theology/methodology.json");
     if (!m?.triageLevels?.length) return null;
@@ -1195,6 +1194,7 @@ const PAGE_BODIES = {
         `<h1>How to use the doctrine studies</h1>`,
         `<p class="pre-subtitle">${escapeHtml(m.subtitle)}</p>`,
         far(0, m.triageHeading, mdToHtml(m.triageIntro) + m.triageLevels.map((l) => `<h3>${escapeHtml(l.label)}: ${escapeHtml(l.headline)}</h3>\n${mdToHtml(l.body)}`).join("\n")),
+        far(1, m.lensHeading, mdToHtml(m.lensBody)),
         far(1, m.clearlyHeading, mdToHtml(m.clearlyBody)),
         far(1, m.humilityHeading, mdToHtml(m.humilityBody)),
         far(1, m.formationHeading, mdToHtml(m.formationBody)),
