@@ -207,14 +207,16 @@ function labelBody(doc, label, text) {
 // Study-guide toolkits: a Leader's Guide and a Participant Handout per series
 // ---------------------------------------------------------------------------
 
-/** Crossway's notice, read from the one place the site keeps its wording. */
-const ESV_NOTICE = fs.readFileSync(path.join(ROOT, "client/src/lib/esv.ts"), "utf8").match(/ESV_NOTICE =\s*"([^"]+)"/)[1];
-const BSB_NOTICE = "Scripture quotations are from the Berean Standard Bible, which is in the public domain.";
+/** The Berean line and Crossway's notice, read from the one place the site keeps their wording. */
+const NOTICES = fs.readFileSync(path.join(ROOT, "client/src/lib/esv.ts"), "utf8");
+const ESV_NOTICE = NOTICES.match(/ESV_NOTICE =\s*"([^"]+)"/)[1];
+const BSB_NOTICE = NOTICES.match(/BSB_NOTICE =\s*"([^"]+)"/)[1];
+const ESV_MARKED_NOTICE = ESV_NOTICE.replace("Scripture quotations are", "Scripture quotations marked ESV are");
 
-/** Which Bible a guide quotes: the ESV, the house rule, unless it says BSB. */
+/** Which Bible a guide quotes: the Berean, and the ESV where it names it. */
 function scriptureNotice(doc, g) {
   doc.font("Times-Italic").fontSize(9.5).fillColor(MUTED)
-    .text(g.translation === "BSB" ? BSB_NOTICE : ESV_NOTICE, { lineGap: 2 });
+    .text(/\bESV\b/.test(JSON.stringify(g)) ? `${BSB_NOTICE} ${ESV_MARKED_NOTICE}` : BSB_NOTICE, { lineGap: 2 });
   doc.moveDown(0.8);
 }
 

@@ -13,7 +13,7 @@
  * title, description and text, built from the same data at build time.
  */
 import EsvNotice from "@/components/EsvNotice";
-import { quotesScripture } from "@/lib/esv";
+import { scriptureNotice } from "@/lib/esv";
 import FilmsHere from "@/components/FilmsHere";
 import { useState } from "react";
 import { Link, useRoute } from "wouter";
@@ -90,6 +90,7 @@ export default function AnswerPage() {
   const box = answerBoxFor(`/answers/${a.slug}`);
   const essay = isPublicEssay(a.essaySlug);
   const more = companionsFor(a);
+  const notice = scriptureNotice(JSON.stringify(a));
 
   return (
     <Layout>
@@ -161,7 +162,7 @@ export default function AnswerPage() {
                 </ul>
               </section>
             )}
-            {quotesScripture(JSON.stringify(a)) && <EsvNotice measure="none" />}
+            {notice && <EsvNotice measure="none" text={notice} />}
             <FilmsHere path={`/answers/${a.slug}`} />
           </article>
 

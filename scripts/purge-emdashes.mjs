@@ -39,13 +39,13 @@ const ROOT = path.resolve(__dirname, "..");
 const WRITE = process.argv.includes("--write");
 
 // The reader-facing stores in scope (chosen with the owner). Directories are
-// globbed for *.json; single files are listed outright.
+// globbed for *.json; single files are listed outright. The study guides are
+// left out: they quote the Berean Bible, whose own em-dashes must stay.
 const DIRS = [
   "client/public/books",
   "client/public/leadership",
   "client/public/howtos",
   "client/public/creeds",
-  "client/public/studyguides",
   // The how-to store is GENERATED from here (build-howtos-index reads it), so the
   // upstream source must be purged too or a rebuild pulls the em-dashes back.
   "scripts/articles",

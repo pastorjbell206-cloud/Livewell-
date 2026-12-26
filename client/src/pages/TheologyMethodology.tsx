@@ -20,7 +20,7 @@ interface TriageLevel { level: Triage; label: string; headline: string; body: st
 interface Methodology {
   title: string; subtitle: string;
   triageHeading: string; triageIntro: string; triageLevels: TriageLevel[];
-  lensHeading: string; lensFlag: string; lensBody: string;
+  lensHeading: string; lensBody: string;
   clearlyHeading: string; clearlyBody: string;
   humilityHeading: string; humilityBody: string;
   formationHeading: string; formationBody: string;
@@ -74,13 +74,10 @@ export default function TheologyMethodology() {
             </div>
           </Block>
 
-          {/* AUTHOR'S LENS: James's own convictions in the first person, shown only once
-              he confirms them (then lensFlag comes out of methodology.json). */}
-          {!m.lensFlag && (
-            <Block kicker="Honesty about the writer" title={m.lensHeading} alt>
-              <Prose text={m.lensBody} />
-            </Block>
-          )}
+          {/* AUTHOR'S LENS: James's own convictions, shown with his approval (2026-12-26). */}
+          <Block kicker="Honesty about the writer" title={m.lensHeading} alt>
+            <Prose text={m.lensBody} />
+          </Block>
 
           {/* CLEARLY SAYS VS TRADITION */}
           <Block kicker="Two sentences to tell apart" title={m.clearlyHeading}>

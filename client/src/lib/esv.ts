@@ -1,5 +1,9 @@
 /**
- * The ESV on this site: Crossway's notice, and which essays owe it.
+ * Which Bible a page quotes, and the line that says so.
+ *
+ * The house rule is the Berean Standard Bible (James, 2026-12-26). A page of
+ * ours carries the Berean line, and Crossway's notice too where it names the
+ * ESV for a quotation that has to stay in it.
  *
  * The notice is Crossway's own wording and is never paraphrased. Source:
  * Crossway's permissions page, https://www.crossway.org/permissions/, read on
@@ -18,6 +22,12 @@
  */
 export const ESV_NOTICE =
   "Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.";
+
+/** The Berean line. Its text is in the public domain, so it owes no notice; the reader is owed the name. */
+export const BSB_NOTICE = "Scripture quotations are from the Berean Standard Bible, which is in the public domain.";
+
+/** Crossway's notice on a page that quotes mostly from the Berean: only its opening words differ. */
+export const ESV_MARKED_NOTICE = ESV_NOTICE.replace("Scripture quotations are", "Scripture quotations marked ESV are");
 
 /**
  * A chapter-and-verse reference: "John 3:16", "1 Peter 2:9", "Song of Songs
@@ -38,6 +48,12 @@ const NAMES_THE_ESV = /\bESV\b|English Standard Version/;
 /** True when the Markdown quotes Scripture with its reference beside it. */
 export function quotesScripture(markdown: string): boolean {
   return QUOTED_THEN_REFERENCE.test(markdown) || BLOCK_ENDING_IN_REFERENCE.test(markdown);
+}
+
+/** The notice under a page of ours written to the house rule, or null when it quotes no Scripture. */
+export function scriptureNotice(text: string): string | null {
+  if (NAMES_THE_ESV.test(text)) return `${BSB_NOTICE} ${ESV_MARKED_NOTICE}`;
+  return quotesScripture(text) ? BSB_NOTICE : null;
 }
 
 /**
