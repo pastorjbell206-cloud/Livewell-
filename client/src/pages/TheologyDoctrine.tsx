@@ -12,7 +12,7 @@ import { LoadFailed } from "@/components/LoadFailed";
 import { useJson } from "@/lib/useJson";
 import Place from "@/components/art/Place";
 import EsvNotice from "@/components/EsvNotice";
-import { quotesScripture } from "@/lib/esv";
+import { scriptureNotice } from "@/lib/esv";
 import MoreOnThis from "@/components/MoreOnThis";
 import { SEOMeta } from "@/components/SEOMeta";
 import { searchTitleFor } from "@/lib/searchTitleFor";
@@ -63,6 +63,8 @@ export default function TheologyDoctrine() {
       </Layout>
     );
   }
+
+  const notice = doc ? scriptureNotice(JSON.stringify(doc)) : null;
 
   if (!doc) {
     return (
@@ -249,7 +251,7 @@ export default function TheologyDoctrine() {
         </div>
       </section>
 
-      {quotesScripture(JSON.stringify(doc)) && <EsvNotice inset />}
+      {notice && <EsvNotice inset text={notice} />}
       {slug && <MoreOnThis href={`/theology/doctrine/${slug}`} />}
       <PageEndNav back={{ href: "/theology/compare" }} />
     </Layout>

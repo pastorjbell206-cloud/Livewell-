@@ -216,8 +216,11 @@ not is worse than one that is plainly true.
 - **Dates and events are concrete.** 1517, 1648, 1789, 1965 — the turns are named, not gestured at.
 - **Quotations are verbatim; paraphrase is offered as paraphrase.** Inventing a plausible quotation is the one unforgivable scholarly act here; it poisons every true thing around it.
 
-**Scripture.** Verbatim, ESV by default (named only when a translation choice is
-doing work), the reference traveling with the quote so a reader can check it. In
+**Scripture.** Verbatim, the Berean Standard Bible by default (James,
+2026-12-26), the reference traveling with the quote so a reader can check it.
+Another translation is used only where the point rests on its wording, and is
+named beside the reference: "(1 Timothy 6:10, ESV)". `quotedVerses.test.ts`
+holds the study guides, doctrine, history and Honest Answers to this. In
 context, against the proof-text reflex — a verse is not a missile. The whole
 canon, not a favorite shelf.
 
@@ -426,7 +429,7 @@ govern *how* the writing sounds; these govern what it is allowed to claim and ho
 it treats the person reading. They are the trust contract of a serious
 publication.
 
-- **Never fabricate.** Quote Scripture verbatim (ESV unless noted), with the
+- **Never fabricate.** Quote Scripture verbatim (Berean unless noted), with the
   reference. Name only scholars, books, dates, and studies that are real; if a
   citation cannot be verified, leave it out rather than invent it. Paraphrase
   sources in our own words and attribute them. Never pass another writer's
