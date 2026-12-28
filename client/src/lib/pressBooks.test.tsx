@@ -31,7 +31,7 @@ const REDIRECTS: [string, string][] = [
 ];
 
 describe("LiveWell Press listings", () => {
-  it.each(Object.values(PRESS_BOOKS))("$title is coming soon, with no price and no listing facts", (book) => {
+  it.each(Object.values(PRESS_BOOKS))("$title is coming to Amazon, with no Amazon price and no listing facts", (book) => {
     expect(book.status).toBe("coming-soon");
     expect(pressListingLive(book)).toBe(false);
     expect(book.amazonUrl).toBeNull();
@@ -46,7 +46,9 @@ describe("LiveWell Press listings", () => {
     expect(schema.isbn).toBeUndefined();
     expect(schema.numberOfPages).toBeUndefined();
     expect(schema.datePublished).toBeUndefined();
-    expect(schema.offers).toBeUndefined();
+    // The ebook is sold here; the book with no ebook yet has no offer.
+    if (book.slug === "the-end-of-christian-america") expect(schema.offers).toBeUndefined();
+    else expect(schema.offers).toMatchObject({ price: "6.99", priceCurrency: "USD" });
     expect(schema.aggregateRating).toBeUndefined();
     expect(json).not.toMatch(/AMAZON_URL|\[ISBN|\[PAGE|\[RELEASE|TBD/);
     expect(json).not.toMatch(/Susanna|five sons|wife|raised without|Gather|Saturate|church plant/i);
@@ -95,8 +97,9 @@ describe("the book pages", () => {
     const text = rendered(<BlindSpots />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Blind Spots");
+    expect(screen.getByRole("button", { name: "Buy the PDF, $6.99" })).toBeTruthy();
     expect(text).toContain("How Christians Misread the Bible and How to See Clearly");
-    expect(text).toContain("Coming soon");
+    expect(text).toContain("Paperback and Kindle coming soon");
     expect(text).toContain("James C. Bell is a pastor and author who writes about how Christians read the Bible and live faithfully in their culture.");
     expect(text).toContain("LiveWell Press");
     const chrome = document.querySelector("footer, [role='contentinfo']");
@@ -111,8 +114,9 @@ describe("the book pages", () => {
   it("Why Believe? keeps the questions and drops the old title", () => {
     const text = rendered(<Believe />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Why Believe?");
+    expect(screen.getByRole("button", { name: "Buy the PDF, $6.99" })).toBeTruthy();
     expect(text).toContain("Honest Answers to the Hard Questions About God");
-    expect(text).toContain("Coming soon");
+    expect(text).toContain("Paperback and Kindle coming soon");
     expect(text).not.toMatch(/from atheism|once an atheist|was an atheist|former atheist/i);
     const chrome = document.querySelector("footer, [role='contentinfo']");
     const emails = Array.from(document.querySelectorAll('input[type="email"]')).filter((el) => !chrome?.contains(el));
@@ -123,8 +127,9 @@ describe("the book pages", () => {
   it("A Higher Allegiance uses the new subtitle", () => {
     const text = rendered(<WhenGodBlessAmerica />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("A Higher Allegiance");
+    expect(screen.getByRole("button", { name: "Buy the PDF, $6.99" })).toBeTruthy();
     expect(text).toContain("Reclaiming Jesus from Political Idolatry");
-    expect(text).toContain("Coming soon");
+    expect(text).toContain("Paperback and Kindle coming soon");
     expect(text).not.toMatch(/from atheism|once an atheist|was an atheist/i);
     const chrome = document.querySelector("footer, [role='contentinfo']");
     const emails = Array.from(document.querySelectorAll('input[type="email"]')).filter((el) => !chrome?.contains(el));
@@ -142,7 +147,7 @@ describe("the book pages", () => {
     for (const banned of [...BANNED, "—", "–"]) expect(text).not.toContain(banned);
   });
 
-  it("the shelf names the KDP books, stages Amazon, and sells nothing yet", () => {
+  it("the shelf names the KDP books, stages Amazon, and links no Amazon page yet", () => {
     renderWithProviders(<Books />);
     const shelf = screen.getByRole("region", { name: "The books" });
     const hrefs = (name: RegExp) => within(shelf).getAllByRole("link", { name }).map((a) => a.getAttribute("href"));
@@ -151,9 +156,8 @@ describe("the book pages", () => {
     expect(hrefs(/A Higher Allegiance/)).toContain("/books/a-higher-allegiance");
     const text = shelf.textContent ?? "";
     expect(text).toContain("The End of Christian America");
-    expect(text).toContain("Coming soon");
+    expect(text).toContain("coming soon");
     expect(text).toContain("Coming soon on Amazon");
-    expect(text).toContain("Unavailable to purchase");
     expect(text).toContain("As an Amazon Associate, LiveWell Publishing earns from qualifying purchases.");
     expect(text).toContain("tag=livewell0b41-20");
     expect(text).toContain("LiveWell Publishing");
@@ -161,7 +165,7 @@ describe("the book pages", () => {
     expect(shelf.querySelector('a[href$=".pdf"], a[href$=".epub"]')).toBeNull();
     expect(shelf.querySelector('a[href*="amazon.com"]')).toBeNull();
     expect(text).toContain("Ebook only");
-    expect(text).toContain("Print-published");
+    expect(text).toContain("Coming in print");
     // What can be bought today comes before what cannot (James, 2026-12-28).
     expect(text.indexOf("The Deconstruction of Faith")).toBeLessThan(text.indexOf("The End of Christian America"));
   });

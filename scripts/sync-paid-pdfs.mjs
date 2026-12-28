@@ -26,7 +26,7 @@ const PREFIX = "storefront-pdfs";
 export function soldEbooks() {
   const src = fs.readFileSync(path.join(ROOT, "client/src/lib/booksShelfPricing.ts"), "utf8");
   const block = /BOOKS_SHELF_CHECKOUT_SLUG[^{]*\{([\s\S]*?)\n\};/.exec(src)?.[1] ?? "";
-  return [...block.matchAll(/"([a-z0-9-]+)":\s*"([a-z0-9-]+)"/g)].map(([, folder, slug]) => {
+  return [...block.matchAll(/"?([a-z0-9-]+)"?:\s*"([a-z0-9-]+)"/g)].map(([, folder, slug]) => {
     const meta = path.join(ROOT, "content/books-src", folder, "book.json");
     if (!fs.existsSync(meta)) return null;
     const file = path.join(ROOT, "client/public/ebook", folder, JSON.parse(fs.readFileSync(meta, "utf8")).files.pdf);

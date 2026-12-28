@@ -19,8 +19,9 @@ import { booksShelfOffer } from "@/lib/booksShelfPricing";
 import { CheckoutButtons, StagedCheckoutDialog, useStagedCheckout } from "@/components/storefront/StagedCheckout";
 import "@/components/storefront/storefront.css";
 
-/** The ebooks for sale, in the two groups the shelf already has. */
+/** The ebooks for sale, in the groups the shelf already has. */
 const EBOOK_SHELVES = [
+  { group: "james", id: "new-books", title: "New books", line: "On faith and politics, on how Christians misread the Bible, and on whether there are good reasons to believe." },
   { group: "questions", id: "hard-questions", title: "Hard questions", line: "For any reader with a question the church tends to avoid, and for parents." },
   { group: "leaders", id: "church-leaders", title: "For church leaders", line: "Short books for elders, deacons and pastors. Some can be bought with a license to share across your church." },
 ] as const;
@@ -43,14 +44,14 @@ export default function Books() {
     <Layout>
       <SEOMeta
         title="Books by James Bell | LiveWell Publishing"
-        description="Ebooks by James Bell you can buy and read today, on hard questions, parenting and leading a church, and four new books coming to Amazon."
+        description="Ebooks by James Bell you can buy and read today, on hard questions, parenting and leading a church, and new books on faith, politics and the Bible."
         image={ogImageUrl("Books by James Bell", "LiveWell Publishing")}
         url={`${SITE_URL}/books`}
       />
 
       <PageHead door="LiveWell Publishing" doorHref="/" title="Books" line="James Bell" plate="books">
         <p className="pg-head__lede">
-          {SHELF_ITEMS.length} ebooks you can buy and read today, and {KDP_BOOKS.length} new books on their way to Amazon.
+          {SHELF_ITEMS.length} ebooks you can buy and read today, and {KDP_BOOKS.length} books on their way to Amazon in print and on Kindle.
         </p>
       </PageHead>
 
@@ -82,7 +83,7 @@ export default function Books() {
                         <h3 className="sf-title">{item.page ? <Link href={item.page}>{item.title}</Link> : item.title}</h3>
                         <p className="sf-sub">{item.subtitle.replace(/\s+—\s+/g, ". ")}</p>
                         <p className="sf-summary">{item.line}</p>
-                        <p className="sf-badge">{item.pages ? `Ebook only, ${item.pages} pages` : "Ebook only"}</p>
+                        <p className="sf-badge">{s.group === "james" ? "Ebook" : "Ebook only"}{item.pages ? `, ${item.pages} pages` : ""}</p>
                         <CheckoutButtons
                           individual={paid.individual}
                           church={paid.church}
@@ -101,7 +102,7 @@ export default function Books() {
 
           <p className="sf-kicker" id="coming">Coming to Amazon</p>
           <h2 className="sf-h2">The next four books</h2>
-          <p className="sf-lead">In print and on Kindle. Each has its own page, where you can leave your email to hear when it is out.</p>
+          <p className="sf-lead">In print and on Kindle. Three of them can be read today as PDF ebooks, above.</p>
           <ul className="sf-grid sf-grid--flagship">
             {KDP_FLAGSHIPS.map((book) => (
               <li key={book.slug}>
@@ -110,7 +111,7 @@ export default function Books() {
                   <h3 className="sf-title">{book.href ? <Link href={book.href}>{book.title}</Link> : book.title}</h3>
                   <p className="sf-sub">{book.subtitle}</p>
                   <p className="sf-summary">{book.blurb}</p>
-                  <p className="sf-meta">James Bell. LiveWell Publishing. Print-published.</p>
+                  <p className="sf-meta">James Bell. LiveWell Publishing. Coming in print.</p>
                   <AmazonSlots book={book} />
                 </article>
               </li>
@@ -125,7 +126,7 @@ export default function Books() {
                   <h3 className="sf-title">{book.href ? <Link href={book.href}>{book.title}</Link> : book.title}</h3>
                   <p className="sf-sub">{book.subtitle}</p>
                   <p className="sf-summary">{book.blurb}</p>
-                  <p className="sf-status">Print-published. Coming soon. Unavailable to purchase.</p>
+                  <p className="sf-status">Paperback and Kindle coming soon.</p>
                 </article>
               </li>
             ))}

@@ -2455,7 +2455,8 @@ async function trpcHandler(req: VercelRequest, res: VercelResponse, proc: string
 
       // ─── Storefront (/study-guides). Mirrors server/storefront-router.ts.
       // Staged until STAGED_CHECKOUT_ENABLED is true and a Price ID exists.
-      // Refuses before Stripe. No inline price, nothing stored.
+      // Refuses before Stripe. The price is looked up here (three books carry
+      // their own, OWN_PRICES), never sent by the browser. Nothing stored.
       case "storefront.status": {
         return trpcOk(res, { open: storefrontCheckoutEnabled() });
       }

@@ -31,7 +31,7 @@ export interface ShelfItem {
 }
 
 export const SHELF_GROUPS: { id: ShelfGroup; label: string; line: string }[] = [
-  { id: "james", label: "Books by James Bell", line: "The three he wrote by hand." },
+  { id: "james", label: "Books by James Bell", line: "On politics and worship, on reading the Bible, and on whether any of it is true." },
   { id: "questions", label: "Hard questions", line: "One hard question to a book, worked through from Scripture." },
   { id: "leaders", label: "For church leaders", line: "Short booklets for elders, deacons and pastors on governing a local church." },
 ];

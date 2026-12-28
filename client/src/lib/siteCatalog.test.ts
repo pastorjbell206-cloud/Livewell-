@@ -129,7 +129,8 @@ describe("the counts", () => {
       "tools.practise": TOOL_GROUPS.find((g) => g.id === "pray-and-practise")!.tools.length,
       "tools.plans": json("client/public/plans/plans-index.json").plans.length,
       "tools.groups": json("client/src/data/sales-catalog.json").items.length,
-      "about.books": KDP_BOOKS.length + SHELF_ITEMS.length,
+      // A book on its way to Amazon that is also sold here as an ebook is one book.
+      "about.books": new Set([...KDP_BOOKS.map((b) => b.href), ...SHELF_ITEMS.map((i) => (i.page?.startsWith("/books/") ? i.page : i.id))]).size,
       help: json("client/public/needs/index.json").needs.length,
     };
     expect(Object.fromEntries(counts)).toEqual(truth);

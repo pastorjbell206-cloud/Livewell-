@@ -3,8 +3,9 @@
  *
  * The switch is the environment variable STAGED_CHECKOUT_ENABLED. It stays
  * off unless that value is exactly "true". Price IDs live in
- * shared/storefront-price-ids.json (237 live Option A prices). The browser
- * never chooses a price: the server looks up `${slug}:${tier}`.
+ * shared/storefront-price-ids.json (237 live Option A prices), and three books
+ * carry their own price in OWN_PRICES. The browser never chooses a price: the
+ * server looks up `${slug}:${tier}`.
  */
 import PRICE_IDS from "./storefront-price-ids.json" with { type: "json" };
 
@@ -15,14 +16,35 @@ export type StorefrontTier = "individual" | "church";
 
 export const STOREFRONT_STRIPE_PRICE_IDS: Record<string, string> = PRICE_IDS;
 
+/**
+ * Books sold at a price set here and sent with the checkout, so nothing has to
+ * be made in the Stripe dashboard first. The key is the checkout slug, which
+ * is also the name of the buyer's file (storefrontPdf.ts).
+ */
+export const OWN_PRICES: Record<string, { title: string; cents: number }> = {
+  "a-higher-allegiance": { title: "A Higher Allegiance (PDF ebook)", cents: 699 },
+  "blind-spots": { title: "Blind Spots (PDF ebook)", cents: 699 },
+  "why-believe": { title: "Why Believe? (PDF ebook)", cents: 699 },
+};
+const OWN = "own:";
+
 /** Off unless the environment says exactly "true". */
 export function storefrontCheckoutEnabled(flag: string | undefined = process.env.STAGED_CHECKOUT_ENABLED): boolean {
   return flag === "true";
 }
 
+/** A Stripe Price ID, or "own:<slug>" for a book in OWN_PRICES; null when it is not sold. */
 export function storefrontPriceId(slug: string, tier: StorefrontTier): string | null {
+  if (tier === "individual" && Object.hasOwn(OWN_PRICES, slug)) return `${OWN}${slug}`;
   const id = STOREFRONT_STRIPE_PRICE_IDS[`${slug}:${tier}`];
   return typeof id === "string" && id.startsWith("price_") ? id : null;
+}
+
+/** What Stripe is asked to charge for a price from storefrontPriceId. */
+export function storefrontLineItem(priceId: string) {
+  if (!priceId.startsWith(OWN)) return { price: priceId, quantity: 1 };
+  const { title, cents } = OWN_PRICES[priceId.slice(OWN.length)];
+  return { price_data: { currency: "usd", unit_amount: cents, product_data: { name: title } }, quantity: 1 };
 }
 
 export type StorefrontCheckoutDecision =
@@ -46,6 +68,7 @@ export const BOOKS_PAGE_SLUGS = new Set([
   "critical-race-theory-biblical", "raising-believers-ebook", "church-governance", "change-without-casualties",
   "changing-the-unchangeable", "deacon-qualifications-and-selection", "what-elders-are-for", "qualified-elder",
   "finding-and-installing-elders", "when-elders-disagree", "removing-an-elder", "the-patient-pastor",
+  "a-higher-allegiance", "blind-spots", "why-believe",
 ]);
 
 export function storefrontSessionParams(
@@ -55,7 +78,7 @@ export function storefrontSessionParams(
 ) {
   return {
     mode: "payment" as const,
-    line_items: [{ price: priceId, quantity: 1 }],
+    line_items: [storefrontLineItem(priceId)],
     allow_promotion_codes: true,
     success_url: `${origin}/studyguides?checkout=thanks&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}${BOOKS_PAGE_SLUGS.has(meta.slug) ? "/books" : "/studyguides"}`,

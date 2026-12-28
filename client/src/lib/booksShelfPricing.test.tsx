@@ -46,14 +46,26 @@ describe("the nine $6.99 ebook prices", () => {
   });
 });
 
+describe("the three books priced here", () => {
+  it.each(["a-higher-allegiance", "blind-spots", "why-believe"])("%s sends its own $6.99 to Stripe, one PDF, no church price", (slug) => {
+    const decision = storefrontCheckoutDecision(slug, "individual", true);
+    if (!decision.ok) throw new Error("not for sale");
+    expect(storefrontSessionParams(decision.priceId, "https://x.test", { slug, tier: "individual" }).line_items).toEqual([
+      { price_data: { currency: "usd", unit_amount: 699, product_data: { name: expect.stringContaining("PDF ebook") } }, quantity: 1 },
+    ]);
+    expect(storefrontCheckoutDecision(slug, "church", true).ok).toBe(false);
+    expect(storefrontCheckoutDecision(slug, "individual", false).ok).toBe(false);
+  });
+});
+
 describe("/books ebook shelf", () => {
-  it("prices all 16 listed ebooks by folder, including Raising Believers as raising-believers-ebook", () => {
-    expect(SHELF_ITEMS).toHaveLength(16);
-    expect(Object.keys(BOOKS_SHELF_CHECKOUT_SLUG)).toHaveLength(16);
+  it("prices all 19 listed ebooks by folder, including Raising Believers as raising-believers-ebook", () => {
+    expect(SHELF_ITEMS).toHaveLength(19);
+    expect(Object.keys(BOOKS_SHELF_CHECKOUT_SLUG)).toHaveLength(19);
     for (const item of SHELF_ITEMS) {
       const offer = booksShelfOffer(item.folder);
       expect(offer, item.folder).not.toBeNull();
-      expect(storefrontPriceId(offer!.slug, "individual")).toMatch(/^price_/);
+      expect(storefrontPriceId(offer!.slug, "individual")).toMatch(/^(price_|own:)/);
     }
     expect(booksShelfOffer("raising-believers")?.slug).toBe("raising-believers-ebook");
     expect(booksShelfOffer("raising-believers")?.individual).toBe(6.99);

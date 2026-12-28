@@ -6,6 +6,7 @@
  * Retired titles stay in data/book-names.json and in the redirects. They are
  * not printed.
  */
+import { OWN_PRICES } from "@shared/storefrontCheckout";
 import { SITE_URL } from "@/lib/site";
 
 export const PRESS_AUTHOR = "James C. Bell";
@@ -143,8 +144,8 @@ export function pressListingLive(book: PressBook): boolean {
 }
 
 /**
- * Book JSON-LD. Keys whose values are null are omitted. No price, no rating,
- * no review, no placeholder.
+ * Book JSON-LD. Keys whose values are null are omitted. No rating, no
+ * review, no placeholder. The ebook price is given when the site sells it.
  */
 export function pressBookSchema(book: PressBook): Record<string, unknown> {
   const schema: Record<string, unknown> = {
@@ -170,6 +171,16 @@ export function pressBookSchema(book: PressBook): Record<string, unknown> {
       url: SITE_URL,
     },
   };
+  const cents = OWN_PRICES[book.slug]?.cents;
+  if (cents) {
+    schema.offers = {
+      "@type": "Offer",
+      url: `${SITE_URL}/books/${book.slug}`,
+      price: (cents / 100).toFixed(2),
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    };
+  }
   if (book.genre?.length) schema.genre = book.genre;
   if (book.isbn) schema.isbn = book.isbn;
   if (book.releaseDate) schema.datePublished = book.releaseDate;

@@ -116,6 +116,36 @@
       "permanent": true
     },
     {
+      "source": "/ebook/the-monster-in-the-mirror/Blind-Spots.pdf",
+      "destination": "/books/blind-spots",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/the-monster-in-the-mirror/Blind-Spots.epub",
+      "destination": "/books/blind-spots",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/when-god-bless-america/A-Higher-Allegiance.pdf",
+      "destination": "/books/a-higher-allegiance",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/when-god-bless-america/A-Higher-Allegiance.epub",
+      "destination": "/books/a-higher-allegiance",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/believe/Believe.pdf",
+      "destination": "/books/why-believe",
+      "permanent": true
+    },
+    {
+      "source": "/ebook/believe/Believe.epub",
+      "destination": "/books/why-believe",
+      "permanent": true
+    },
+    {
       "source": "/ebook/deconstruction-of-faith/The-Deconstruction-of-Faith.pdf",
       "destination": "/books",
       "permanent": true
@@ -2207,22 +2237,22 @@
     },
     {
       "source": "/ebook/the-monster-in-the-mirror/The-Monster-in-the-Mirror.pdf",
-      "destination": "/ebook/the-monster-in-the-mirror/Blind-Spots.pdf",
+      "destination": "/books/blind-spots",
       "permanent": true
     },
     {
       "source": "/ebook/the-monster-in-the-mirror/The-Monster-in-the-Mirror.epub",
-      "destination": "/ebook/the-monster-in-the-mirror/Blind-Spots.epub",
+      "destination": "/books/blind-spots",
       "permanent": true
     },
     {
       "source": "/ebook/when-god-bless-america/When-God-Bless-America.pdf",
-      "destination": "/ebook/when-god-bless-america/A-Higher-Allegiance.pdf",
+      "destination": "/books/a-higher-allegiance",
       "permanent": true
     },
     {
       "source": "/ebook/when-god-bless-america/When-God-Bless-America.epub",
-      "destination": "/ebook/when-god-bless-america/A-Higher-Allegiance.epub",
+      "destination": "/books/a-higher-allegiance",
       "permanent": true
     },
     {

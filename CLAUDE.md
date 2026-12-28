@@ -883,6 +883,15 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   `A-Higher-Allegiance.pdf` and their EPUBs); each old file address 301s
   once to its new file. `docs/work/elite/bookshelf.md` section 8 has the
   design, the proof and the commands.
+- **The three LiveWell Press books are sold as ebooks here (James,
+  2026-12-28: "Can you put the ebook on my website of the new ones?")**: A
+  Higher Allegiance, Blind Spots and Why Believe? are on `/books` and their
+  own pages at $6.99, like the other ebooks. Their price is `OWN_PRICES` in
+  `shared/storefrontCheckout.ts`, sent to Stripe with the checkout, so no
+  Stripe price has to be made first. Their old open file addresses 301 to the
+  book's page. Paperback and Kindle stay "coming soon" until an Amazon link is
+  set. He wants every ebook on the site on Amazon too; never tick KDP Select
+  for one that is sold here (Amazon asks for the ebook to be sold nowhere else).
 - **Covers are drawn by a script (2026-11-22)**: `scripts/build-covers.mjs`
   draws every listed ebook's cover and a card for each kind of printable
   from `client/src/data/covers.json`, in the site's engraved hand, the

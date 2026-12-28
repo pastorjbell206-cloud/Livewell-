@@ -662,9 +662,9 @@ const HUB_LISTINGS = {
     { title: "What Does the Bible Really Say About Homosexuality?", href: "/books/bible-and-homosexuality", blurb: "The passages, the arguments and the people. Ebook." },
     { title: "What Does the Bible Say About Transgender Identity?", href: "/books/bible-and-transgender-identity", blurb: "Gender, the body and the church. Ebook." },
     { title: "The End of Christian America", href: "/books/the-end-of-christian-america", blurb: "What comes next for the church. Coming soon." },
-    { title: "A Higher Allegiance", href: "/books/a-higher-allegiance", blurb: "Reclaiming Jesus from political idolatry. Coming soon." },
-    { title: "Blind Spots", href: "/books/blind-spots", blurb: "How Christians misread the Bible, and how to see clearly. Coming soon." },
-    { title: "Why Believe?", href: "/books/why-believe", blurb: "Honest answers to the hard questions about God. Coming soon." },
+    { title: "A Higher Allegiance", href: "/books/a-higher-allegiance", blurb: "Reclaiming Jesus from political idolatry. Ebook." },
+    { title: "Blind Spots", href: "/books/blind-spots", blurb: "How Christians misread the Bible, and how to see clearly. Ebook." },
+    { title: "Why Believe?", href: "/books/why-believe", blurb: "Honest answers to the hard questions about God. Ebook." },
   ] },
   // The five roads on /start, each step by step, the two readers' pages, then where the road for someone new goes on.
   "/start": { label: "Start where you are", cap: 42, load: () => {
