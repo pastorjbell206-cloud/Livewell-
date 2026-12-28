@@ -136,6 +136,7 @@ const MORE: { title: string; icon: LucideIcon; links: { href: string; label: str
       { href: "/wisdom/parenting-struggles", label: "What the Bible says about parenting" },
       { href: "/help/parenting", label: "When parenting is hard" },
       { href: "/tools/parenting-guide", label: toolName("parenting-guide") },
+      { href: "/books/raising-believers", label: "Raising Believers, an ebook by James" },
       { href: "/writing/what-fatherhood-requires", label: "What fatherhood requires" },
       { href: "/life/raising-children-in-grace", label: "Raising children in grace" },
       { href: "/life/the-home-and-the-family", label: "The home and the family" },

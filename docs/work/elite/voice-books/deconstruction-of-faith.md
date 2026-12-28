@@ -572,3 +572,7 @@ The chapters were not read whole for this list. It comes from reading every bloc
 ## The files
 
 Rebuilt after the last chapter: still 180 pages (`client/src/data/ebooks.ts` says 180), PDF 1.3 MB, EPUB 338 KB. `--verify`: the EPUB carries exactly the source folder's text with the listed typesetting (47,777 words compared, no difference); the PDF's pages carry the same text character for character (227,712 against 227,712). A chapter's second page (a heading at its top) was looked at as an image.
+
+## 2026-12-28: Berean Bible, and errors corrected
+
+Scripture quotations were moved to the Berean Standard Bible from the site's own Bible files, and the copyright line now names it. Quotations from other people that could not be traced were removed or paraphrased, and certain errors of fact were corrected. Sentences saying James came to faith as an atheist were reworded without the claim, and years of ministry now agree with the 16 he gives. Corrected: the Lewis line is from the film Shadowlands; Luke, not Paul, commends the Bereans; Paul's prison letters; James K. A. Smith is Reformed; Augustine's century.

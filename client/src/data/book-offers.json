@@ -1,0 +1,37 @@
+{
+  "_about": "The ebook a page offers (components/BookHere.tsx), by the book's folder under /ebook/. Only a book about the page's own question; never a care page.",
+  "offers": {
+    "the-reliability-of-scripture": [
+      "/questions/text/an-angry-jesus-mark-1-41",
+      "/questions/text/compared-with-other-ancient-books",
+      "/questions/text/copies-of-copies",
+      "/questions/text/did-scribes-make-jesus-more-divine",
+      "/questions/text/king-james-and-the-missing-verses",
+      "/questions/text/lost-in-translation",
+      "/questions/text/more-variants-than-words",
+      "/questions/text/passages-not-in-the-earliest-bibles",
+      "/questions/text/who-decides-what-the-text-says",
+      "/questions/contradictions/how-did-judas-die",
+      "/questions/contradictions/numbers-in-samuel-kings-and-chronicles",
+      "/questions/contradictions/the-census-of-quirinius",
+      "/questions/contradictions/the-day-of-the-crucifixion",
+      "/questions/contradictions/the-two-genealogies",
+      "/questions/authors/did-constantine-decide-the-bible",
+      "/questions/authors/forgeries-in-the-new-testament",
+      "/questions/authors/four-gospels-and-the-rest",
+      "/questions/authors/is-john-history-or-theology",
+      "/questions/authors/stories-changed-in-the-telling",
+      "/questions/authors/the-gospels-are-anonymous",
+      "/questions/authors/the-synoptic-problem",
+      "/questions/authors/what-kind-of-writing-are-the-gospels",
+      "/questions/authors/written-decades-later",
+      "/questions/old-testament/what-archaeology-shows",
+      "/questions/old-testament/when-was-daniel-written",
+      "/questions/old-testament/who-wrote-the-first-five-books",
+      "/answers/why-would-anyone-trust-the-bible"
+    ],
+    "deconstruction-of-faith": [
+      "/answers/what-happens-after-deconstruction"
+    ]
+  }
+}

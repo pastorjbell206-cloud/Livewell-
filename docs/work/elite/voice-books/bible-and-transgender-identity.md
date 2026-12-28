@@ -421,3 +421,7 @@ Rebuilt after the last chapter: still 181 pages (`client/src/data/ebooks.ts` say
 
 - **First Baptist Church of Fenton's young people** (item 7 above). James: "take the young people out". Chapter 12 (`sec13.xhtml`) now reads "We have families confused about what to do, leaders learning …"; the words "young people who experience gender dysphoria," are gone. No other word changed. The PDF and EPUB were rebuilt (`--verify` identical; 181 pages, unchanged).
 - **"Rachel"** in the introduction. James: "Rachel has not been named." Read as: Rachel is not her real name. The passage is unchanged. It still names FBC and describes her daughter (eleven, blonde ponytail, Girl Scout uniform); left for him, since together those details could still let someone at FBC recognise the family.
+
+## 2026-12-28: Berean Bible, and errors corrected
+
+Scripture quotations were moved to the Berean Standard Bible from the site's own Bible files, and the copyright line now names it. Quotations from other people that could not be traced were removed or paraphrased, and certain errors of fact were corrected. Sentences saying James came to faith as an atheist were reworded without the claim, and years of ministry now agree with the 16 he gives. The Cass Review is now paraphrased except for one sentence of its foreword; a Wendell Berry quotation and a DSM-5 quotation were removed; Philip is one of the seven; the Dutch Protocol is dated to the 1990s.

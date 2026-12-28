@@ -1826,11 +1826,6 @@
       "permanent": true
     },
     {
-      "source": "/books/raising-believers",
-      "destination": "/downloads",
-      "permanent": true
-    },
-    {
       "source": "/books/when-god-bless-america/thank-you",
       "destination": "/books/a-higher-allegiance",
       "permanent": true

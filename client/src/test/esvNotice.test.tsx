@@ -1,8 +1,7 @@
 /**
- * A page that quotes the ESV carries Crossway's notice (2026-12-25). Essays
- * already did; the study guides, the Honest Answers, the history essays and
- * the doctrine pages quoted it without. A guide marked BSB carries the
- * Berean line instead, never both.
+ * A page that quotes Scripture says which Bible (2026-12-26). The house rule
+ * is the Berean; a page that names the ESV for a quotation carries Crossway's
+ * notice as well.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
@@ -10,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
-import { ESV_NOTICE, quotesScripture } from "@/lib/esv";
+import { BSB_NOTICE, ESV_MARKED_NOTICE, ESV_NOTICE, quotesScripture, scriptureNotice } from "@/lib/esv";
 import { ANSWERS } from "@/data/answers";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import EsvNotice from "@/components/EsvNotice";
@@ -27,20 +26,30 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("Crossway's notice", () => {
+describe("the translation notice", () => {
   it("is Crossway's own wording, whole", () => {
     render(<EsvNotice />);
     expect(screen.getByText(ESV_NOTICE)).toBeTruthy();
   });
 
-  it("is owed by every study guide that is not marked BSB", () => {
-    const esv = guides.filter(({ raw }) => (JSON.parse(raw) as { translation?: string }).translation !== "BSB");
-    expect(esv.length).toBeGreaterThan(50);
-    expect(esv.filter(({ raw }) => !quotesScripture(JSON.stringify(JSON.parse(raw)))).map(({ f }) => f)).toEqual([]);
+  it("names the Berean on every study guide, and the ESV only where the guide does", () => {
+    expect(guides.length).toBeGreaterThan(60);
+    for (const { f, raw } of guides) {
+      expect((JSON.parse(raw) as { translation?: string }).translation, f).toBe("BSB");
+      const notice = scriptureNotice(JSON.stringify(JSON.parse(raw)));
+      expect(notice, f).toContain(BSB_NOTICE);
+      expect(notice?.includes(ESV_MARKED_NOTICE), f).toBe(/\bESV\b/.test(raw));
+    }
+  });
+
+  it("changes only the opening words of Crossway's notice", () => {
+    expect(ESV_MARKED_NOTICE).toBe(ESV_NOTICE.replace("quotations are", "quotations marked ESV are"));
+    expect(ESV_MARKED_NOTICE).not.toBe(ESV_NOTICE);
+    expect(scriptureNotice("No Scripture here.")).toBeNull();
   });
 
   it("stands on an Honest Answer that quotes Scripture", async () => {
-    const quoting = ANSWERS.find((a) => quotesScripture(JSON.stringify(a)))!;
+    const quoting = ANSWERS.find((a) => quotesScripture(JSON.stringify(a)) && !/\bESV\b/.test(JSON.stringify(a)))!;
     const { default: AnswerPage } = await import("@/pages/AnswerPage");
     const { hook } = memoryLocation({ path: `/answers/${quoting.slug}` });
     render(
@@ -50,6 +59,6 @@ describe("Crossway's notice", () => {
         </ThemeProvider>
       </Router>
     );
-    expect(screen.getByText(ESV_NOTICE)).toBeTruthy();
+    expect(screen.getByText(BSB_NOTICE)).toBeTruthy();
   });
 });

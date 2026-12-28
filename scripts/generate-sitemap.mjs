@@ -179,8 +179,14 @@ const STATIC_PAGES = [
   { url: "/compare/evangelical-vs-mainline", priority: "0.8", changefreq: "monthly" },
   { url: "/compare/liturgical-vs-contemporary", priority: "0.8", changefreq: "monthly" },
   { url: "/compare/orthodox-vs-catholic", priority: "0.8", changefreq: "monthly" },
-  // The three books on the /books shelf (client/src/lib/bookShelf.ts). The
-  // off-shelf book pages stay reachable but are noindex and not listed.
+  // The books coming to Amazon (client/src/lib/bookShelf.ts), and the ebooks
+  // for sale that have a page of their own (components/EbookPage.tsx).
+  { url: "/books/deconstruction-of-faith", priority: "0.8", changefreq: "monthly" },
+  { url: "/books/the-reliability-of-scripture", priority: "0.8", changefreq: "monthly" },
+  { url: "/books/raising-believers", priority: "0.8", changefreq: "monthly" },
+  { url: "/books/critical-race-theory-biblical", priority: "0.8", changefreq: "monthly" },
+  { url: "/books/bible-and-homosexuality", priority: "0.8", changefreq: "monthly" },
+  { url: "/books/bible-and-transgender-identity", priority: "0.8", changefreq: "monthly" },
   { url: "/books/why-believe", priority: "0.8", changefreq: "monthly" },
   { url: "/books/blind-spots", priority: "0.8", changefreq: "monthly" },
   { url: "/books/blind-spots-kit", priority: "0.7", changefreq: "monthly" },
@@ -462,6 +468,10 @@ function buildXml(staticPages, articles, books, readingPaths) {
 }
 
 async function main() {
+  // The live reading paths come from the site's own file, not the database.
+  const readingPaths = JSON.parse(
+    fs.readFileSync(new URL("../client/public/reading-paths/index.json", import.meta.url), "utf8")
+  ).paths;
   if (!process.env.DATABASE_URL) {
     console.error("[sitemap] DATABASE_URL not set — essay URLs will be MISSING from the sitemap.");
     if (process.env.VERCEL_ENV === "production") {
@@ -475,7 +485,7 @@ async function main() {
     // does not need essay URLs, and hard-failing here is what turned every
     // branch deploy red.
     console.error("[sitemap] writing static fallback (non-production build without a database).");
-    const xml = buildXml(LISTED_PAGES, mergeArticles([]), [], []);
+    const xml = buildXml(LISTED_PAGES, mergeArticles([]), [], readingPaths);
     fs.writeFileSync(OUTPUT_PATH, xml);
     return;
   }
@@ -488,7 +498,7 @@ async function main() {
     });
   } catch (err) {
     console.warn(`[sitemap] DB connect failed (${err.message}) — writing fallback sitemap`);
-    fs.writeFileSync(OUTPUT_PATH, buildXml(LISTED_PAGES, mergeArticles([]), [], []));
+    fs.writeFileSync(OUTPUT_PATH, buildXml(LISTED_PAGES, mergeArticles([]), [], readingPaths));
     return;
   }
 
@@ -504,16 +514,6 @@ async function main() {
     const [books] = await conn.query(
       "SELECT slug, updatedAt FROM books WHERE published = true AND slug IS NOT NULL ORDER BY updatedAt DESC"
     );
-
-    let readingPaths = [];
-    try {
-      const [paths] = await conn.query(
-        "SELECT slug, updatedAt FROM reading_paths WHERE published = true ORDER BY updatedAt DESC"
-      );
-      readingPaths = paths;
-    } catch {
-      // table may not exist on legacy DBs — skip silently
-    }
 
     const xml = buildXml(LISTED_PAGES, mergeArticles(articles, unpublished), books, readingPaths);
     fs.writeFileSync(OUTPUT_PATH, xml);

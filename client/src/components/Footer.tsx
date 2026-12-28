@@ -97,7 +97,7 @@ export default function Footer({ hideSignup = false }: { hideSignup?: boolean })
             </p>
           )}
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: phone ? "1fr" : "repeat(auto-fit, minmax(min(140px, 100%), 1fr))", gap: phone ? 0 : "clamp(20px, 3vw, 32px)", marginBottom: "36px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: phone ? "1fr" : "repeat(auto-fit, minmax(min(120px, 100%), 1fr))", gap: phone ? 0 : "clamp(20px, 3vw, 32px)", marginBottom: "36px" }}>
           {DOORS.map((door) => {
             const links = [door.page, ...door.rooms];
             return (

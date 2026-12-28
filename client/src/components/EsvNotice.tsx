@@ -1,10 +1,11 @@
 import { ESV_NOTICE } from "@/lib/esv";
 
 /**
- * Crossway's notice under a page that quotes the ESV (lib/esv says which).
- * It prints with the page, since the quotations do.
+ * The line under a page that quotes Scripture, naming its Bible (lib/esv says
+ * which). Crossway's notice unless told otherwise. It prints with the page,
+ * since the quotations do.
  */
-export default function EsvNotice({ measure = "var(--w-prose)", inset = false }: { measure?: string; inset?: boolean }) {
+export default function EsvNotice({ measure = "var(--w-prose)", inset = false, text = ESV_NOTICE }: { measure?: string; inset?: boolean; text?: string }) {
   return (
     <p
       className="essay-esv-notice"
@@ -18,7 +19,7 @@ export default function EsvNotice({ measure = "var(--w-prose)", inset = false }:
         color: "var(--ink-muted)",
       }}
     >
-      {ESV_NOTICE}
+      {text}
     </p>
   );
 }

@@ -59,7 +59,7 @@ export default function SavedItems() {
     <Layout>
       <SEOMeta
         title="Saved Items"
-        description="Everything you saved across the LiveWell tools — verses, prayers, quotes, and wisdom entries — in one place."
+        description="Everything you saved across the LiveWell tools, in one place: verses, prayers, quotes, and wisdom entries."
       />
 
       <InnerHead path="/tools/saved" place={{ door: { name: "Tools", href: "/tools" } }} title="Saved Items" line={<>{totalCount} {totalCount === 1 ? "item" : "items"} saved across your tools.</>} plate="book" />

@@ -229,7 +229,7 @@ export default function WhichLens() {
     <Layout>
       <SEOMeta
         title="What Shapes How You Read the Bible? A Self-Check"
-        description="Thirteen honest choices. Five lenses that do your thinking before you do — the flag, the cause, the highlighter, the rearview, the marketplace. Named, then dismantled."
+        description="Thirteen honest choices. Five lenses that do your thinking before you do: the flag, the cause, the highlighter, the rearview, the marketplace. Named, then dismantled."
         url="https://readlivewell.com/tools/which-lens"
       />
 

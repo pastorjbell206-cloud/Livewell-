@@ -439,3 +439,7 @@ The chapters were not read whole for this list. It comes from reading every bloc
 ## The files
 
 Rebuilt after the last chapter: still 167 pages (`client/src/data/ebooks.ts` says 167), PDF 1.3 MB, EPUB 302 KB. `--verify`: the EPUB carries exactly the source folder's text with the listed typesetting (45,183 words compared, no difference); the PDF's pages carry the same text character for character (233,806 against 233,806).
+
+## 2026-12-28: Berean Bible, and errors corrected
+
+Scripture quotations were moved to the Berean Standard Bible from the site's own Bible files, and the copyright line now names it. Quotations from other people that could not be traced were removed or paraphrased, and certain errors of fact were corrected. Sentences saying James came to faith as an atheist were reworded without the claim, and years of ministry now agree with the 16 he gives. Corrected: Wesley Hill (celibate, not married to a woman); the names of Matthew Vines, James Brownson and Robert Gagnon; Exodus International's closing (2013); what *toevah* is used of; *arsenokoitai* (used twice by Paul).

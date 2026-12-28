@@ -13,9 +13,8 @@ import { useJson } from "@/lib/useJson";
 import MoreOnThis from "@/components/MoreOnThis";
 import { CrisisBlock } from "@/components/CrisisBlock";
 import { HelpForThisGuide } from "@/components/HelpForThisGuide";
-import ScriptureNote from "@/components/ScriptureNote";
 import EsvNotice from "@/components/EsvNotice";
-import { quotesScripture } from "@/lib/esv";
+import { scriptureNotice } from "@/lib/esv";
 import { GUIDE_TOPICS, SENSITIVE_GUIDES } from "@/lib/needs";
 import { SEOMeta } from "@/components/SEOMeta";
 import PageEndNav from "@/components/PageEndNav";
@@ -112,6 +111,7 @@ export default function StudyGuide() {
 
   const hasDevotional = !!data?.sessions.some((s) => s.devotional && s.devotional.length > 0);
   const tabs = useMemo(() => ALL_TABS.filter((t) => t !== "Devotional" || hasDevotional), [hasDevotional]);
+  const notice = useMemo(() => (data ? scriptureNotice(JSON.stringify(data)) : null), [data]);
   const para = (text: string, st: React.CSSProperties = {}) =>
     toParagraphs(text).map((p, i) => <p key={i} style={{ ...body, marginBottom: "16px", maxWidth: "68ch", ...st }}>{p}</p>);
 
@@ -347,13 +347,7 @@ export default function StudyGuide() {
             </div>
           </section>
 
-          {/* A guide is written to the house rule, the ESV, unless it says BSB. */}
-          {data.translation !== "BSB" && quotesScripture(JSON.stringify(data)) && <EsvNotice inset />}
-          {data.translation === "BSB" && (
-            <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto", padding: "0 var(--s-4)" }}>
-              <ScriptureNote rendering="bsb" />
-            </div>
-          )}
+          {notice && <EsvNotice inset text={notice} />}
           {slug && <NarratedFilm page={`/studyguides/${slug}`} />}
           {slug && SENSITIVE_GUIDES.has(slug) && <CrisisBlock variant="compact" topics={["suicide", ...(GUIDE_TOPICS[slug] ?? [])]} />}
           {slug && <HelpForThisGuide slug={slug} />}

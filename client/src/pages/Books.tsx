@@ -1,5 +1,7 @@
 /**
- * /books: James's KDP shelf. None of the editions are live on Amazon yet.
+ * /books: what a reader can buy today comes first (James, 2026-12-28: "make
+ * sure that it's easy for people to get to the books"), for every reader and
+ * then for church leaders; after them James's KDP shelf, none of it live yet.
  * Flagship titles keep Kindle and paperback slots that stay dark until an
  * ASIN is set in client/src/lib/kdpBooks.ts.
  */
@@ -16,6 +18,12 @@ import { SHELF_ITEMS } from "@/lib/shelfItems";
 import { booksShelfOffer } from "@/lib/booksShelfPricing";
 import { CheckoutButtons, StagedCheckoutDialog, useStagedCheckout } from "@/components/storefront/StagedCheckout";
 import "@/components/storefront/storefront.css";
+
+/** The ebooks for sale, in the two groups the shelf already has. */
+const EBOOK_SHELVES = [
+  { group: "questions", id: "hard-questions", title: "Hard questions", line: "For any reader with a question the church tends to avoid, and for parents." },
+  { group: "leaders", id: "church-leaders", title: "For church leaders", line: "Short books for elders, deacons and pastors. Some can be bought with a license to share across your church." },
+] as const;
 
 function Cover({ book }: { book: KdpBook }) {
   if (book.cover) {
@@ -35,19 +43,65 @@ export default function Books() {
     <Layout>
       <SEOMeta
         title="Books by James Bell | LiveWell Publishing"
-        description="The End of Christian America and A Higher Allegiance, with Kindle and paperback ready for Amazon. Blind Spots and Why Believe? are coming soon."
+        description="Ebooks by James Bell you can buy and read today, on hard questions, parenting and leading a church, and four new books coming to Amazon."
         image={ogImageUrl("Books by James Bell", "LiveWell Publishing")}
         url={`${SITE_URL}/books`}
       />
 
       <PageHead door="LiveWell Publishing" doorHref="/" title="Books" line="James Bell" plate="books">
-        <p className="pg-head__lede">Four books. None of them are on Amazon yet.</p>
+        <p className="pg-head__lede">
+          {SHELF_ITEMS.length} ebooks you can buy and read today, and {KDP_BOOKS.length} new books on their way to Amazon.
+        </p>
       </PageHead>
 
       <section className="sf-sec" aria-label="The books">
         <div className="sf-wrap">
-          <p className="sf-kicker">Flagship</p>
-          <h2 className="sf-h2">Start here</h2>
+          <nav className="sf-jump" aria-label="On this page">
+            {EBOOK_SHELVES.map((s) => (
+              <a key={s.group} href={`#${s.id}`}>{s.title}</a>
+            ))}
+            <a href="#coming">Coming to Amazon</a>
+          </nav>
+          <p className="sf-lead sf-lead--terms">
+            Every ebook is a PDF you download as soon as you pay. {REFUND_LINE} <Link href={REFUND_HREF}>Refund policy</Link>
+          </p>
+          {EBOOK_SHELVES.map((s) => (
+            <div key={s.group} className="sf-shelfpart">
+              <p className="sf-kicker" id={s.id}>Read today</p>
+              <h2 className="sf-h2">{s.title}</h2>
+              <p className="sf-lead">{s.line}</p>
+              <ul className="sf-grid sf-grid--ebooks">
+                {SHELF_ITEMS.filter((item) => item.group === s.group).map((item) => {
+                  const paid = booksShelfOffer(item.folder);
+                  if (!paid) return null;
+                  const own = item.page?.startsWith("/books/") ? item.page : undefined;
+                  return (
+                    <li key={item.folder}>
+                      <article className="sf-card sf-card--ebook">
+                        <img className="sf-cover" src={item.cover.src} alt={item.cover.alt} width={400} height={600} loading="lazy" />
+                        <h3 className="sf-title">{item.page ? <Link href={item.page}>{item.title}</Link> : item.title}</h3>
+                        <p className="sf-sub">{item.subtitle.replace(/\s+—\s+/g, ". ")}</p>
+                        <p className="sf-summary">{item.line}</p>
+                        <p className="sf-badge">{item.pages ? `Ebook only, ${item.pages} pages` : "Ebook only"}</p>
+                        <CheckoutButtons
+                          individual={paid.individual}
+                          church={paid.church}
+                          onBuy={(tier) =>
+                            checkout.buy({ slug: paid.slug, title: item.title, tier, individual: paid.individual, church: paid.church })
+                          }
+                        />
+                        {own ? <Link href={own} className="sf-more">What is in it</Link> : null}
+                      </article>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+
+          <p className="sf-kicker" id="coming">Coming to Amazon</p>
+          <h2 className="sf-h2">The next four books</h2>
+          <p className="sf-lead">In print and on Kindle. Each has its own page, where you can leave your email to hear when it is out.</p>
           <ul className="sf-grid sf-grid--flagship">
             {KDP_FLAGSHIPS.map((book) => (
               <li key={book.slug}>
@@ -63,8 +117,6 @@ export default function Books() {
             ))}
           </ul>
 
-          <p className="sf-kicker">Not for sale yet</p>
-          <h2 className="sf-h2">Coming soon</h2>
           <ul className="sf-grid">
             {KDP_COMING_SOON.map((book) => (
               <li key={book.slug}>
@@ -79,41 +131,6 @@ export default function Books() {
             ))}
           </ul>
 
-          <p className="sf-kicker">Ebook only</p>
-          <h2 className="sf-h2">Ebooks and booklets</h2>
-          <p className="sf-lead">
-            These titles are ebook only. They are not the print editions above. {REFUND_LINE} <Link href={REFUND_HREF}>Read the refund policy</Link>
-          </p>
-          <ul className="sf-grid">
-            {SHELF_ITEMS.map((item) => {
-              const paid = booksShelfOffer(item.folder);
-              if (!paid) return null;
-              return (
-                <li key={item.folder}>
-                  <article className="sf-card">
-                    <img className="sf-cover" src={item.cover.src} alt={item.cover.alt} width={400} height={640} loading="lazy" />
-                    <p className="sf-badge">Ebook only</p>
-                    <h3 className="sf-title">{item.page ? <Link href={item.page}>{item.title}</Link> : item.title}</h3>
-                    <p className="sf-sub">{item.subtitle.replace(/\s+—\s+/g, ". ")}</p>
-                    <p className="sf-summary">{item.line}</p>
-                    <CheckoutButtons
-                      individual={paid.individual}
-                      church={paid.church}
-                      onBuy={(tier) =>
-                        checkout.buy({
-                          slug: paid.slug,
-                          title: item.title,
-                          tier,
-                          individual: paid.individual,
-                          church: paid.church,
-                        })
-                      }
-                    />
-                  </article>
-                </li>
-              );
-            })}
-          </ul>
           <StagedCheckoutDialog target={checkout.target} onClose={checkout.close} />
 
           <div className="sf-links">
@@ -125,9 +142,6 @@ export default function Books() {
             </Link>
           </div>
           <AmazonDisclosure />
-          <p className="sf-meta" hidden>
-            {KDP_BOOKS.length} books on the shelf.
-          </p>
         </div>
       </section>
     </Layout>

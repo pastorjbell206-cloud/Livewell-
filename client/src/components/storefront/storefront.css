@@ -329,3 +329,54 @@ a.sf-slot:hover { text-decoration: underline; text-decoration-color: var(--musta
   color: var(--ink-muted);
 }
 .sf-dialog .btn { min-height: 44px; }
+
+/* /books: jump to a shelf, and the ebook cards as rows on a phone. */
+.sf-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--s-4); }
+.sf-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--U);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.sf-jump a:hover { border-color: var(--mustard); }
+.sf-kicker[id] { scroll-margin-top: 96px; }
+.sf-shelfpart { margin-bottom: var(--s-6); }
+.sf-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--U);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--mustard);
+}
+.sf-lead--terms { margin-bottom: 0; }
+html:root .sf-jump + .sf-lead + .sf-shelfpart > .sf-kicker { margin-top: var(--s-4); }
+@media (max-width: 620px) {
+  html:root .sf-grid--ebooks .sf-card--ebook { display: grid; grid-template-columns: 116px minmax(0, 1fr); column-gap: 16px; row-gap: 8px; align-content: start; padding: 0 18px 18px 0; }
+  html:root .sf-grid--ebooks .sf-card--ebook > * { grid-column: 2; margin-inline: 0; }
+  html:root .sf-grid--ebooks .sf-card--ebook > .sf-cover { grid-column: 1; grid-row: 1 / span 8; width: 100%; height: 100%; padding: 14px 12px; object-position: top; }
+  .sf-card--ebook > .sf-title { padding-top: 16px; }
+  .sf-card--ebook > .sf-actions .btn { width: 100%; justify-content: center; }
+}
+
+/* The buy button on an ebook's own page, on its charcoal band. */
+.buy-book .btn--quiet { color: var(--charcoal-fg); border-color: var(--charcoal-fg-muted); }
+.buy-book__note { margin: 14px 0 0; max-width: 46ch; font-family: var(--U); font-size: 14px; line-height: 1.6; color: var(--charcoal-fg-muted); }
+.buy-book__note a { color: var(--charcoal-fg); }
+
+/* One book that goes with the page being read. */
+.book-here { display: flex; gap: 16px; align-items: center; margin: var(--s-4) 0 0; padding: 14px; background: var(--card); border-radius: var(--radius-sm); box-shadow: var(--shadow-card); color: var(--ink); text-decoration: none; }
+html:root .qx-prose a.book-here, html:root a.book-here { text-decoration: none; border: 0; background-image: none; }
+.book-here img { flex: none; width: 64px; height: auto; border-radius: 2px; }
+.book-here strong { display: block; font-family: var(--F); font-size: 1.3rem; font-weight: 500; line-height: 1.2; }
+.book-here span span { display: block; margin-top: 4px; font-family: var(--U); font-size: 0.92rem; line-height: 1.45; color: var(--ink-muted); }

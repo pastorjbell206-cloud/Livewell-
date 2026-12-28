@@ -19,6 +19,10 @@
  * an em-dash. Title and excerpt carry none at all. validate-essays.mjs is
  * their full gate.
  *
+ * The study guides quote the Berean Standard Bible, which prints em-dashes of
+ * its own. A dash there passes only when the words on both sides of it stand,
+ * with that dash, in the Berean text; any other dash still fails.
+ *
  * Run: node scripts/validate-no-emdash.mjs   (exits non-zero on any em-dash)
  *      node scripts/validate-no-emdash.mjs --essays <dir>   only the essay files in <dir> (the seeded-file test)
  */
@@ -78,12 +82,34 @@ const essayTargets = fs.existsSync(ESSAYS_DIR)
   ? fs.readdirSync(ESSAYS_DIR).filter((f) => f.endsWith(".json")).sort().map((f) => path.join(ESSAYS_DIR, f))
   : [];
 
+const flat = (s) =>
+  s.toLowerCase().replace(/\\[nt]/g, " ").replace(/\s*—\s*/g, " — ").replace(/[^a-z0-9— ]/g, "").replace(/\s+/g, " ");
+let bereanText = "";
+/** The whole Berean text, flattened once, and only if a study guide holds a dash. */
+function berean() {
+  if (bereanText) return bereanText;
+  const dir = path.join(ROOT, "client/public/bible/text");
+  for (const book of fs.readdirSync(dir))
+    for (const f of fs.readdirSync(path.join(dir, book)).filter((n) => n.endsWith(".json")).sort((a, b) => parseInt(a) - parseInt(b)))
+      bereanText += " " + JSON.parse(fs.readFileSync(path.join(dir, book, f), "utf8")).verses.map((v) => v.t).join(" ");
+  return (bereanText = flat(bereanText));
+}
+
+/** Em-dashes that are not the Berean Bible's own: two words before and after must match its text. */
+function ownDashes(text) {
+  return [...text.matchAll(/—/g)].filter((m) => {
+    const before = flat(text.slice(Math.max(0, m.index - 60), m.index)).trim().split(" ").slice(-2);
+    const after = flat(text.slice(m.index + 1, m.index + 60)).trim().split(" ").slice(0, 2);
+    return !berean().includes(` ${before.join(" ")} — ${after.join(" ")}`);
+  }).length;
+}
+
 let offenders = 0;
 let total = 0;
 let essayOffenders = 0;
 for (const rel of targets.sort()) {
   const text = fs.readFileSync(path.join(ROOT, rel), "utf8");
-  const n = (text.match(/—/g) || []).length;
+  const n = !text.includes("—") ? 0 : rel.startsWith("client/public/studyguides") ? ownDashes(text) : text.match(/—/g).length;
   if (n) {
     offenders++;
     total += n;

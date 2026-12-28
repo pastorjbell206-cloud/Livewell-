@@ -4,7 +4,7 @@
   "author": "James Bell",
   "identifier": "urn:livewell:monster-v1",
   "language": "en",
-  "modified": "2026-11-25T23:45:00Z",
+  "modified": "2026-12-28T12:00:00Z",
   "edited": {
     "date": "2026-11-25",
     "instruction": "James: \"i also want you to go through all the book, pdfs, and downloadable content to make it sound human and like me\"; and, the same day, \"use full paragraphs in the books too\".",
@@ -12,8 +12,8 @@
   },
   "copyright": [
     "Copyright © 2026 by James Bell. All rights reserved. No part of this book may be reproduced in any form without written permission, except for brief quotations in reviews.",
-    "Published by LiveWell by James Bell. livewellbyjamesbell.co",
-    "Unless otherwise noted, Scripture quotations are from the English Standard Version (ESV)."
+    "Published by LiveWell by James Bell. readlivewell.com",
+    "Unless otherwise noted, Scripture quotations are from the Berean Standard Bible (BSB), which is in the public domain."
   ],
   "files": { "pdf": "Blind-Spots.pdf", "epub": "Blind-Spots.epub" },
   "original": { "pdf": "The-Monster-in-the-Mirror.pdf", "epub": "The-Monster-in-the-Mirror.epub" },

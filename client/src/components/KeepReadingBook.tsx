@@ -1,18 +1,35 @@
 /**
  * KeepReadingBook — the essay-to-book card. An essay ends with the book that
  * carries its argument to full length, chosen from the essay's slug and
- * pillar/track so the match is topical. Only books on the /books shelf
- * (lib/bookShelf.ts) are ever offered; when none of them fits the essay, no
+ * pillar/track so the match is topical. An ebook on sale comes first where one
+ * takes the essay's subject up (lib/shelfItems.ts), then the three books on
+ * the way (lib/bookShelf.ts); when none of them fits the essay, no
  * card renders, because a book that does not carry the argument is an ad.
  */
 import { Link } from "wouter";
 import { pillarForPost, resolveTrack } from "@/lib/taxonomy";
 import { trackBookClick } from "@/lib/telemetry";
 import { shelfBook, type ShelfBook } from "@/lib/bookShelf";
+import { SHELF_ITEMS } from "@/lib/shelfItems";
 
 interface PostLike {
   slug?: string | null;
   pillar?: string | null;
+}
+
+/** Essays an ebook on sale takes up at length, tried before the three books not out yet. */
+const EBOOK_RULES: Array<{ keywords: string[]; folder: string }> = [
+  { keywords: ["deconstruct", "exvangelical", "leaving-the-church", "why-people-leave"], folder: "deconstruction-of-faith" },
+  { keywords: ["trust-the-bible", "reliab", "manuscript", "canon-of", "inerran"], folder: "the-reliability-of-scripture" },
+  { keywords: ["parenting", "raising-", "fatherhood"], folder: "raising-believers" },
+  { keywords: ["critical-race"], folder: "critical-race-theory-biblical" },
+];
+
+/** The ebook in the shape the card reads. */
+function ebookCard(folder: string): ShelfBook | null {
+  const b = SHELF_ITEMS.find((i) => i.folder === folder);
+  if (!b?.page) return null;
+  return { slug: folder, href: b.page, cover: b.cover.large ?? b.cover.src, thumb: b.cover.src, alt: b.cover.alt, title: b.title, sub: b.subtitle, kicker: "Ebook", blurb: b.line };
 }
 
 /** Slug-keyword rules: first match wins; most specific rules first. */
@@ -33,6 +50,9 @@ const SLUG_BOOK_RULES: Array<{ keywords: string[]; book: string }> = [
 export function bookFor(post: PostLike): ShelfBook | null {
   const slug = (post.slug ?? "").toLowerCase();
   if (slug) {
+    for (const rule of EBOOK_RULES) {
+      if (rule.keywords.some((k) => slug.includes(k))) return ebookCard(rule.folder);
+    }
     for (const rule of SLUG_BOOK_RULES) {
       if (rule.keywords.some((k) => slug.includes(k))) return shelfBook(rule.book);
     }
@@ -139,7 +159,7 @@ export function KeepReadingBook({
             {book.blurb}
           </p>
           <Link href={book.href} onClick={() => trackBookClick(post.slug ?? "", book.slug)} style={{ display: "inline-block", fontFamily: "var(--U)", fontWeight: 600, fontSize: "14px", color: "var(--charcoal)", background: "var(--mustard)", padding: "13px 26px", borderRadius: "var(--radius-sm)", textDecoration: "none" }}>
-            Read the book →
+            See the book
           </Link>
         </div>
       </div>

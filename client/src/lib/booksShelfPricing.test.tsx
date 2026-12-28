@@ -2,11 +2,18 @@ import { describe, expect, it } from "vitest";
 import { fireEvent, screen, within } from "@testing-library/react";
 import { renderWithProviders } from "@/test/harness";
 import Books from "@/pages/Books";
+import RaisingBelievers from "@/pages/RaisingBelievers";
+import DeconstructionOfFaith from "@/pages/DeconstructionOfFaith";
+import TheReliabilityOfScripture from "@/pages/TheReliabilityOfScripture";
+import BibleAndHomosexuality from "@/pages/BibleAndHomosexuality";
+import BibleAndTransgenderIdentity from "@/pages/BibleAndTransgenderIdentity";
+import IsCriticalRaceTheoryBiblical from "@/pages/IsCriticalRaceTheoryBiblical";
+import OFFERS from "@/data/book-offers.json";
 import StudyGuideCatalog from "@/pages/studyguides/StudyGuideCatalog";
 import { SHELF_ITEMS } from "@/lib/shelfItems";
 import { BOOKS_SHELF_CHECKOUT_SLUG, booksShelfOffer } from "@/lib/booksShelfPricing";
 import { STOREFRONT_BUNDLES, STOREFRONT_ITEMS } from "@/lib/storefrontCatalog";
-import { STOREFRONT_STRIPE_PRICE_IDS, storefrontCheckoutDecision, storefrontPriceId } from "@shared/storefrontCheckout";
+import { BOOKS_PAGE_SLUGS, STOREFRONT_STRIPE_PRICE_IDS, storefrontSessionParams, storefrontCheckoutDecision, storefrontPriceId } from "@shared/storefrontCheckout";
 import { storefrontPdfKey } from "@shared/storefrontPdf";
 
 const NINE: [string, string][] = [
@@ -109,5 +116,38 @@ describe("/studyguides priced catalog", () => {
     const catalog = screen.getByRole("region", { name: "Downloadable resources" });
     expect(catalog.querySelector("[data-storefront-count]")?.getAttribute("data-storefront-count")).toBe("111");
     expect(catalog.textContent).not.toContain("No price is set");
+  });
+});
+
+describe("an ebook's own page", () => {
+  it.each([
+    ["Raising Believers", RaisingBelievers],
+    ["The Deconstruction of Faith", DeconstructionOfFaith],
+    ["The Reliability of Scripture", TheReliabilityOfScripture],
+    ["What Does the Bible Really Say About Homosexuality?", BibleAndHomosexuality],
+    ["What Does the Bible Say About Transgender Identity?", BibleAndTransgenderIdentity],
+    ["Is Critical Race Theory Biblical?", IsCriticalRaceTheoryBiblical],
+  ])("%s can be bought from its page, with the refund line, and links no file", (title, Page) => {
+    renderWithProviders(<Page />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(title);
+    expect(screen.getAllByRole("button", { name: "Buy the PDF, $6.99" })).toHaveLength(2);
+    expect(document.body.textContent).toContain("Full refund within 60 days");
+    expect(document.body.textContent).not.toMatch(/—|former atheist|from atheism/i);
+    expect(document.querySelector('a[href$=".pdf"], a[href$=".epub"]')).toBeNull();
+    expect(document.querySelector('meta[name="robots"][content*="noindex"]')).toBeNull();
+  });
+
+  it("sends a buyer who backs out to the books page, and a study guide's buyer to the study guides", () => {
+    expect(BOOKS_PAGE_SLUGS).toEqual(new Set(Object.values(BOOKS_SHELF_CHECKOUT_SLUG)));
+    const back = (slug: string) => storefrontSessionParams("price_x", "https://x.test", { slug, tier: "individual" }).cancel_url;
+    expect(back("raising-believers-ebook")).toBe("https://x.test/books");
+    expect(back("raising-believers")).toBe("https://x.test/studyguides");
+  });
+
+  it("is offered only on pages that exist, and never beside a care page", () => {
+    for (const [folder, pages] of Object.entries(OFFERS.offers)) {
+      expect(booksShelfOffer(folder), folder).not.toBeNull();
+      for (const p of pages) expect(p).toMatch(/^\/(questions\/[a-z-]+|answers)\/[a-z0-9-]+$/);
+    }
   });
 });

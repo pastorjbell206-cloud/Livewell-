@@ -12,6 +12,7 @@
  * Scripture references open as verse sheets; the wording is not changed. A
  * pending piece says noindex and carries the review line.
  */
+import BookHere from "@/components/BookHere";
 import FilmsHere from "@/components/FilmsHere";
 import NarratedFilm from "@/components/NarratedFilm";
 import { Suspense, lazy } from "react";
@@ -220,6 +221,7 @@ export default function QuestionPiece() {
               <Back />
             </section>
             <FilmsHere path={`/questions/${params?.area ?? ""}/${params?.slug ?? ""}`} />
+            <BookHere path={pieceHref(area, slug)} />
 
             {/* For the reader who thinks the piece is wrong: where to say so. */}
             <PushBack what="piece" />

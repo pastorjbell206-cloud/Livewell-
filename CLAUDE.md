@@ -216,8 +216,11 @@ not is worse than one that is plainly true.
 - **Dates and events are concrete.** 1517, 1648, 1789, 1965 — the turns are named, not gestured at.
 - **Quotations are verbatim; paraphrase is offered as paraphrase.** Inventing a plausible quotation is the one unforgivable scholarly act here; it poisons every true thing around it.
 
-**Scripture.** Verbatim, ESV by default (named only when a translation choice is
-doing work), the reference traveling with the quote so a reader can check it. In
+**Scripture.** Verbatim, the Berean Standard Bible by default (James,
+2026-12-26), the reference traveling with the quote so a reader can check it.
+Another translation is used only where the point rests on its wording, and is
+named beside the reference: "(1 Timothy 6:10, ESV)". `quotedVerses.test.ts`
+holds the study guides, doctrine, history and Honest Answers to this. In
 context, against the proof-text reflex — a verse is not a missile. The whole
 canon, not a favorite shelf.
 
@@ -426,7 +429,7 @@ govern *how* the writing sounds; these govern what it is allowed to claim and ho
 it treats the person reading. They are the trust contract of a serious
 publication.
 
-- **Never fabricate.** Quote Scripture verbatim (ESV unless noted), with the
+- **Never fabricate.** Quote Scripture verbatim (Berean unless noted), with the
   reference. Name only scholars, books, dates, and studies that are real; if a
   citation cannot be verified, leave it out rather than invent it. Paraphrase
   sources in our own words and attribute them. Never pass another writer's
@@ -1220,6 +1223,28 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   paint is its largest: change `.article-body` and it together. Film upload
   dates come from `scripts/build-film-dates.mjs`. `content/video-queue/`
   holds scripts and posts; nothing in it goes out until James approves it.
+- **The books are one tap away and sold on their own pages (James,
+  2026-12-28: "easy for people to get to the books. I want this to really make
+  good money")**: "Books" sits in the header bar and the phone menu. `/books`
+  puts what can be bought today first (hard questions, then church leaders),
+  then the four coming to Amazon. Six ebooks have a page with the buy button
+  (`components/EbookPage.tsx`; `/books/raising-believers` is one again, no
+  longer a redirect), open to search engines, with the price in their Book
+  data (`lib/ebookSchema.ts`). `components/BookHere.tsx` offers an ebook on a
+  question or answer page only where `data/book-offers.json` names it: a book
+  truly about that question, never a care page.
 - **Lighthouse is pinned** to 13.6.0 in `scripts/lighthouse-median.mjs`, and
   the `quality` job runs on Node 22 (Lighthouse 13 needs it), so CI and a
   local run measure alike.
+- **Books on sale: Berean, and one way to the buyer (2026-12-28)**: every book
+  in `content/books-src/` quotes the Berean Standard Bible, matched to the
+  site's own Bible files. After changing one, run `build-book-files.mjs <id>`
+  then `--verify`. `scripts/sync-paid-pdfs.mjs` runs only in the production
+  build and copies a sold ebook's rebuilt PDF to the private store buyers
+  download from, so a merge changes what buyers get: tell James before one.
+  A quotation in a book that cannot be traced is paraphrased or cut.
+- **Search descriptions (2026-12-28)**: a page whose own description is too
+  short or long for a search result has a written one, by path, in
+  `client/src/lib/searchDescriptions.json`, read by `SEOMeta` and
+  `prerender-heads.mjs` alike. The four live reading paths are prerendered and
+  listed from `client/public/reading-paths/index.json`, not the database.
