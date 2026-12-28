@@ -2,6 +2,7 @@
  * The action on a LiveWell Press book: "Coming soon" and one email field,
  * or an Amazon button once amazonUrl is set. No price is printed.
  */
+import { Link } from "wouter";
 import { SubstackSignupForm } from "@/components/SubstackSignupForm";
 import { track } from "@/lib/telemetry";
 import { pressListingLive, type PressBook } from "@/lib/pressBooks";
@@ -27,6 +28,11 @@ export function PressBookCta({ book, tone = "dark" }: { book: PressBook; tone?: 
         <SubstackSignupForm source={`book-${book.slug}`} buttonLabel={guide ? "Get the study guide" : "Notify me"} tone={tone} />
         <p style={{ fontFamily: "var(--U)", fontSize: "13px", color: quiet, margin: "10px 0 0" }}>
           Substack will email you a link to confirm.
+        </p>
+        <p style={{ fontFamily: "var(--U)", fontSize: "15px", margin: "18px 0 0" }}>
+          <Link href="/books" style={{ color: ink }}>
+            Ebooks by James you can read today
+          </Link>
         </p>
       </div>
     );

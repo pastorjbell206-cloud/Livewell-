@@ -162,5 +162,7 @@ describe("the book pages", () => {
     expect(shelf.querySelector('a[href*="amazon.com"]')).toBeNull();
     expect(text).toContain("Ebook only");
     expect(text).toContain("Print-published");
+    // What can be bought today comes before what cannot (James, 2026-12-28).
+    expect(text.indexOf("The Deconstruction of Faith")).toBeLessThan(text.indexOf("The End of Christian America"));
   });
 });

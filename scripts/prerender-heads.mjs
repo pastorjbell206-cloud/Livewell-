@@ -91,7 +91,7 @@ const STATIC_PAGES = [
   {
     path: "/books",
     title: "Books by James Bell | LiveWell Publishing",
-    description: "The End of Christian America and A Higher Allegiance, with Kindle and paperback ready for Amazon. Blind Spots and Why Believe? are coming soon.",
+    description: "Ebooks by James Bell you can buy and read today, on hard questions, parenting and leading a church, and four new books coming to Amazon.",
     type: "website",
     get image() { return ogImageUrl("Books by James Bell", "LiveWell Publishing"); },
   },
@@ -654,7 +654,13 @@ const HUB_LISTINGS = {
       return { title: rewrite?.title || e.title, href: `/writing/${e.slug}`, blurb: rewrite ? rewrite.excerpt : e.blurb || "" };
     });
   } },
-  "/books": { label: "Books", cap: 10, load: () => [
+  "/books": { label: "Books", cap: 16, load: () => [
+    { title: "The Deconstruction of Faith", href: "/books/deconstruction-of-faith", blurb: "Why people are leaving the church, and what comes after. Ebook." },
+    { title: "The Reliability of Scripture", href: "/books/the-reliability-of-scripture", blurb: "Why we can trust the Bible we have. Ebook." },
+    { title: "Raising Believers", href: "/books/raising-believers", blurb: "Christian parenting in a post-Christian world. Ebook." },
+    { title: "Is Critical Race Theory Biblical?", href: "/books/critical-race-theory-biblical", blurb: "Race, justice, and what the church owes the world. Ebook." },
+    { title: "What Does the Bible Really Say About Homosexuality?", href: "/books/bible-and-homosexuality", blurb: "The passages, the arguments and the people. Ebook." },
+    { title: "What Does the Bible Say About Transgender Identity?", href: "/books/bible-and-transgender-identity", blurb: "Gender, the body and the church. Ebook." },
     { title: "The End of Christian America", href: "/books/the-end-of-christian-america", blurb: "What comes next for the church. Coming soon." },
     { title: "A Higher Allegiance", href: "/books/a-higher-allegiance", blurb: "Reclaiming Jesus from political idolatry. Coming soon." },
     { title: "Blind Spots", href: "/books/blind-spots", blurb: "How Christians misread the Bible, and how to see clearly. Coming soon." },
@@ -1806,9 +1812,19 @@ function filmSchemas() {
 
 /** A book on the shelf (client/src/lib/bookShelf.ts) as schema.org's Book, an ebook by James Bell. */
 let BOOK_SCHEMAS = null;
+const EBOOK_CRUMBS = new Map();
 async function loadBookSchemas() {
   const { PRESS_BOOKS = {}, pressBookSchema } = await loadTs("client/src/lib/pressBooks.ts");
   BOOK_SCHEMAS = new Map(Object.values(PRESS_BOOKS).map((b) => [`/books/${b.slug}`, pressBookSchema(b)]));
+  // The ebooks for sale, with the price their own page shows.
+  const { SHELF_ITEMS = [] } = await loadTs("client/src/lib/shelfItems.ts");
+  const { ebookSchema } = await loadTs("client/src/lib/ebookSchema.ts");
+  for (const b of SHELF_ITEMS) {
+    if (!b.page?.startsWith("/books/") || BOOK_SCHEMAS.has(b.page)) continue;
+    const [book, crumbs] = ebookSchema(b.folder);
+    BOOK_SCHEMAS.set(b.page, book);
+    EBOOK_CRUMBS.set(b.page, crumbs);
+  }
 }
 
 /**
@@ -1822,7 +1838,7 @@ async function loadHubCrumbs() {
   const { nameForHref } = await loadTs("client/src/lib/siteCatalog.ts");
   const { BOOK_SHELF = [] } = await loadTs("client/src/lib/bookShelf.ts");
   const own = { "/academy": "The LiveWell Academy" };
-  HUB_CRUMBS = new Map();
+  HUB_CRUMBS = new Map(EBOOK_CRUMBS);
   for (const p of [...HUB_PATHS, ...BOOK_SHELF.map((b) => b.href)]) {
     const t = trailFor?.(p);
     const name = own[p] ?? BOOK_SHELF.find((b) => b.href === p)?.title ?? nameForHref?.(p);
@@ -1874,6 +1890,9 @@ async function ssrPaths() {
     "/explore/culture", "/explore/questions", "/explore/living", "/explore/church",
     "/study/bible/search",
     "/books/blind-spots-kit", "/books/blind-spots-kit/sample",
+    // The ebooks for sale, each on its own page (components/EbookPage.tsx).
+    "/books/deconstruction-of-faith", "/books/the-reliability-of-scripture", "/books/raising-believers",
+    "/books/critical-race-theory-biblical", "/books/bible-and-homosexuality", "/books/bible-and-transgender-identity",
     "/studyguides", "/study-guides", "/books/reviews",
     "/resources", "/justice/timeline", "/justice/witnesses", "/disruption/witnesses",
     "/theology/passage", "/resources/hard-issues-series", "/nation/policy", "/nation/scorecard",
@@ -3501,6 +3520,8 @@ async function main() {
         `SELECT ${await selectList(conn, "books", ["slug", "title", "description", "author", "coverImage"])} FROM books WHERE published = true AND slug IS NOT NULL`
       );
       for (const book of books) {
+        // A book with a page of its own keeps the head and the words that page wrote.
+        if (SSR_BODIES[`/books/${book.slug}`]) continue;
         const url = `${SITE_URL}/books/${book.slug}`;
         const image = book.coverImage || OG_DEFAULT;
         const description = book.description || book.title;

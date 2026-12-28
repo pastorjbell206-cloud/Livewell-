@@ -40,6 +40,14 @@ export function storefrontCheckoutDecision(
   return { ok: true, priceId };
 }
 
+/** The ebooks sold on /books. Someone who backs out of paying returns there, not to the study guides. */
+export const BOOKS_PAGE_SLUGS = new Set([
+  "deconstruction-of-faith", "the-reliability-of-scripture", "bible-and-homosexuality", "bible-and-transgender-identity",
+  "critical-race-theory-biblical", "raising-believers-ebook", "church-governance", "change-without-casualties",
+  "changing-the-unchangeable", "deacon-qualifications-and-selection", "what-elders-are-for", "qualified-elder",
+  "finding-and-installing-elders", "when-elders-disagree", "removing-an-elder", "the-patient-pastor",
+]);
+
 export function storefrontSessionParams(
   priceId: string,
   origin: string,
@@ -50,7 +58,7 @@ export function storefrontSessionParams(
     line_items: [{ price: priceId, quantity: 1 }],
     allow_promotion_codes: true,
     success_url: `${origin}/studyguides?checkout=thanks&session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}/studyguides`,
+    cancel_url: `${origin}${BOOKS_PAGE_SLUGS.has(meta.slug) ? "/books" : "/studyguides"}`,
     metadata: { kind: "storefront", slug: meta.slug, tier: meta.tier, ...(meta.from ? { from: meta.from } : {}) },
   };
 }

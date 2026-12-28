@@ -64,6 +64,7 @@ const BlindSpotsKitSample = lazy(() => import("./pages/BlindSpotsKitSample"));
 const TheReliabilityOfScripture = lazy(() => import("./pages/TheReliabilityOfScripture"));
 const BibleAndHomosexuality = lazy(() => import("./pages/BibleAndHomosexuality"));
 const BibleAndTransgenderIdentity = lazy(() => import("./pages/BibleAndTransgenderIdentity"));
+const RaisingBelievers = lazy(() => import("./pages/RaisingBelievers"));
 const IsCriticalRaceTheoryBiblical = lazy(() => import("./pages/IsCriticalRaceTheoryBiblical"));
 const ConsiderTheBirdsThankYou = lazy(() => import("./pages/ConsiderTheBirdsThankYou"));
 const WhereYourTreasureIsThankYou = lazy(() => import("./pages/WhereYourTreasureIsThankYou"));
@@ -526,7 +527,6 @@ function Router() {
         <Route path="/tools/discipleship-table" component={ToToolsRedirect} />
         <Route path="/read/*?" component={ToBooksRedirect} />
         <Route path="/book-bundles" component={ToBooksRedirect} />
-        <Route path="/books/raising-believers" component={ToDownloadsRedirect} />
         <Route path="/consider-the-birds" component={HeldEbook} />
         <Route path="/where-your-treasure-is" component={HeldEbook} />
         <Route path="/alone-in-a-crowded-church" component={HeldEbook} />
@@ -603,6 +603,7 @@ function Router() {
         <Route path="/books/why-believe" component={Believe} />
         <Route path="/books/deconstruction-of-faith/thank-you" component={ToDownloadsRedirect} />
         <Route path="/books/deconstruction-of-faith" component={DeconstructionOfFaith} />
+        <Route path="/books/raising-believers" component={RaisingBelievers} />
         <Route path="/books/raising-believers/thank-you" component={ToDownloadsRedirect} />
         <Route path="/books/the-monster-in-the-mirror/thank-you" component={RenamedBook1Redirect} />
         <Route path="/books/blind-spots" component={BlindSpots} />

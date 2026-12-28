@@ -179,8 +179,14 @@ const STATIC_PAGES = [
   { url: "/compare/evangelical-vs-mainline", priority: "0.8", changefreq: "monthly" },
   { url: "/compare/liturgical-vs-contemporary", priority: "0.8", changefreq: "monthly" },
   { url: "/compare/orthodox-vs-catholic", priority: "0.8", changefreq: "monthly" },
-  // The three books on the /books shelf (client/src/lib/bookShelf.ts). The
-  // off-shelf book pages stay reachable but are noindex and not listed.
+  // The books coming to Amazon (client/src/lib/bookShelf.ts), and the ebooks
+  // for sale that have a page of their own (components/EbookPage.tsx).
+  { url: "/books/deconstruction-of-faith", priority: "0.8", changefreq: "monthly" },
+  { url: "/books/the-reliability-of-scripture", priority: "0.8", changefreq: "monthly" },
+  { url: "/books/raising-believers", priority: "0.8", changefreq: "monthly" },
+  { url: "/books/critical-race-theory-biblical", priority: "0.8", changefreq: "monthly" },
+  { url: "/books/bible-and-homosexuality", priority: "0.8", changefreq: "monthly" },
+  { url: "/books/bible-and-transgender-identity", priority: "0.8", changefreq: "monthly" },
   { url: "/books/why-believe", priority: "0.8", changefreq: "monthly" },
   { url: "/books/blind-spots", priority: "0.8", changefreq: "monthly" },
   { url: "/books/blind-spots-kit", priority: "0.7", changefreq: "monthly" },

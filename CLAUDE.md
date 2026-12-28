@@ -1223,6 +1223,16 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
   paint is its largest: change `.article-body` and it together. Film upload
   dates come from `scripts/build-film-dates.mjs`. `content/video-queue/`
   holds scripts and posts; nothing in it goes out until James approves it.
+- **The books are one tap away and sold on their own pages (James,
+  2026-12-28: "easy for people to get to the books. I want this to really make
+  good money")**: "Books" sits in the header bar and the phone menu. `/books`
+  puts what can be bought today first (hard questions, then church leaders),
+  then the four coming to Amazon. Six ebooks have a page with the buy button
+  (`components/EbookPage.tsx`; `/books/raising-believers` is one again, no
+  longer a redirect), open to search engines, with the price in their Book
+  data (`lib/ebookSchema.ts`). `components/BookHere.tsx` offers an ebook on a
+  question or answer page only where `data/book-offers.json` names it: a book
+  truly about that question, never a care page.
 - **Lighthouse is pinned** to 13.6.0 in `scripts/lighthouse-median.mjs`, and
   the `quality` job runs on Node 22 (Lighthouse 13 needs it), so CI and a
   local run measure alike.

@@ -173,6 +173,7 @@ export const FREE_EBOOKS: Ebook[] = [
     cover: "/covers/raising-believers-400.webp",
     pdf: "/ebook/raising-believers/Raising-Believers.pdf",
     epub: "/ebook/raising-believers/Raising-Believers.epub",
+    page: "/books/raising-believers",
   },
 ];
 

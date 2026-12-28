@@ -8,6 +8,7 @@
  * catalogue's own rules (counts, one name per address) are in
  * siteCatalog.test.ts.
  */
+import { SHELF_ITEMS } from "@/lib/shelfItems";
 import { DISCIPLINES } from "@/pages/preview/disciplines";
 import filmHeads from "@/data/narrated-film-heads.json";
 import filmPages from "@/data/narrated-film-pages.json";
@@ -304,7 +305,7 @@ describe("book links", () => {
   it("ends an essay only with a shelf book, or with none when nothing fits", () => {
     for (const e of SHELF_ESSAYS) {
       const book = bookFor({ slug: e.slug, pillar: null });
-      if (book) expect(isShelfBookHref(book.href), e.slug).toBe(true);
+      if (book) expect(isShelfBookHref(book.href) || SHELF_ITEMS.some((i) => i.page === book.href), e.slug).toBe(true);
     }
     expect(bookFor({ slug: "when-the-church-married-empire" })?.slug).toBe("a-higher-allegiance");
     expect(bookFor({ slug: "the-monster-is-never-the-one-in-the" })?.slug).toBe("blind-spots");

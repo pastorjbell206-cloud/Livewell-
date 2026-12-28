@@ -20,7 +20,7 @@ export default function HomeBooks() {
         <h2 id="home-books-title" className="home-h2">
           Books by James C. Bell
         </h2>
-        <p className="home-p">{lead.sub}</p>
+        <p className="home-p">Three books coming to Amazon, and ebooks you can read today.</p>
         <ul className="home-books">
           {HOME_BOOK_ORDER.map((slug) => {
             const book = shelfBook(slug);
@@ -47,11 +47,11 @@ export default function HomeBooks() {
           })}
         </ul>
         <p className="home-books__links">
-          <Link href={lead.href} className="btn">
-            Read Blind Spots
+          <Link href="/books" className="btn">
+            Ebooks you can read today
           </Link>
-          <Link href="/books" className="btn--text">
-            All books
+          <Link href={lead.href} className="btn--text">
+            About Blind Spots
           </Link>
         </p>
       </div>

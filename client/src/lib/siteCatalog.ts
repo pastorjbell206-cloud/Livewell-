@@ -312,8 +312,14 @@ export const DOORS: Door[] = [
     page: { id: "about", name: "About James", line: "Who James Bell is, and why he writes.", href: "/about", icon: "UserRound" },
     rooms: [
       {
-        id: "about.books", name: "Books", line: "The books James wrote.", href: "/books", icon: "Library", count: { n: 4, of: "books" },
+        id: "about.books", name: "Books", line: "Ebooks to read today, and the four coming to Amazon.", href: "/books", icon: "Library", count: { n: 20, of: "books" },
         inside: [
+          { id: "ebook.deconstruction-of-faith", name: "The Deconstruction of Faith", line: "Why people are leaving the church, and what comes after. Ebook.", href: "/books/deconstruction-of-faith", icon: "Library" },
+          { id: "ebook.the-reliability-of-scripture", name: "The Reliability of Scripture", line: "Why we can trust the Bible we have. Ebook.", href: "/books/the-reliability-of-scripture", icon: "Library" },
+          { id: "ebook.raising-believers", name: "Raising Believers", line: "Christian parenting in a post-Christian world. Ebook.", href: "/books/raising-believers", icon: "Library" },
+          { id: "ebook.critical-race-theory-biblical", name: "Is Critical Race Theory Biblical?", line: "Race, justice, and what the church owes the world. Ebook.", href: "/books/critical-race-theory-biblical", icon: "Library" },
+          { id: "ebook.bible-and-homosexuality", name: "What Does the Bible Really Say About Homosexuality?", line: "The passages, the arguments and the people. Ebook.", href: "/books/bible-and-homosexuality", icon: "Library" },
+          { id: "ebook.bible-and-transgender-identity", name: "What Does the Bible Say About Transgender Identity?", line: "Gender, the body and the church. Ebook.", href: "/books/bible-and-transgender-identity", icon: "Library" },
           { id: "book.the-end-of-christian-america", name: "The End of Christian America", line: "A book by James C. Bell. Coming soon.", href: "/books/the-end-of-christian-america", icon: "Library" },
           { id: "book.when-god-bless-america", name: "A Higher Allegiance", line: "A book by James C. Bell.", href: "/books/a-higher-allegiance", icon: "Library" },
           { id: "book.blind-spots", name: "Blind Spots", line: "A book by James C. Bell.", href: "/books/blind-spots", icon: "Library" },

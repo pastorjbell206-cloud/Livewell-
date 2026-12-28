@@ -14,6 +14,7 @@
  */
 import EsvNotice from "@/components/EsvNotice";
 import { scriptureNotice } from "@/lib/esv";
+import BookHere from "@/components/BookHere";
 import FilmsHere from "@/components/FilmsHere";
 import { useState } from "react";
 import { Link, useRoute } from "wouter";
@@ -164,6 +165,7 @@ export default function AnswerPage() {
             )}
             {notice && <EsvNotice measure="none" text={notice} />}
             <FilmsHere path={`/answers/${a.slug}`} />
+            <BookHere path={`/answers/${a.slug}`} />
           </article>
 
           {(essay || (a.bookHref && a.bookTitle) || more.length > 0) && (

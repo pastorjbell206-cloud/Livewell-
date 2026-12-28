@@ -29,6 +29,7 @@ import {
   type CatalogEntry,
   type Door,
 
+  entryById,
 } from "@/lib/siteCatalog";
 import { ICONS, ICON_STROKE } from "@/lib/siteIcons";
 import { SEARCH_SHORTCUTS } from "@/lib/siteNav";
@@ -38,6 +39,9 @@ import { MENU_DOORS, MENU_FEATURE, menuDoorForPath, type MenuId } from "./nav/me
 import { followHash } from "@/lib/followHash";
 import type { PassageMatch } from "@/lib/siteSearch";
 import "./site-nav.css";
+
+/** The books, one tap from the bar and the phone menu. */
+const BOOKS_ENTRY = entryById("about.books")!;
 
 /**
  * Search, with the reference parser behind it. Both load the first time the
@@ -618,6 +622,11 @@ export default function MinimalNav() {
               );
             })}
 
+            {/* The books, one tap from any page (James, 2026-12-28). */}
+            <Link href={BOOKS_ENTRY.href} className="sn-util" aria-current={location === BOOKS_ENTRY.href ? "page" : undefined}>
+              {BOOKS_ENTRY.name}
+            </Link>
+
             <Link href={HELP_ENTRY.href} className="sn-util">
               {HELP_ENTRY.name}
             </Link>
@@ -734,7 +743,7 @@ export default function MinimalNav() {
               </Link>
 
               <ul className="sn-sheet-more">
-                {[HELP_ENTRY, LIBRARY_ENTRY, EVERYTHING_ENTRY, APP_ENTRY].map((entry) => {
+                {[HELP_ENTRY, BOOKS_ENTRY, LIBRARY_ENTRY, EVERYTHING_ENTRY, APP_ENTRY].map((entry) => {
                   const Icon = ICONS[entry.icon];
                   return (
                     <li key={entry.id}>

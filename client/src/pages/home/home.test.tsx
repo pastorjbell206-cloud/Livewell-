@@ -186,7 +186,7 @@ describe("Home's sections", () => {
     fireEvent.submit(form);
     const urls = fetch.mock.calls.map(([url]) => String(url));
     expect(urls.some((u) => u.includes("subscribers.subscribe"))).toBe(false);
-    expect(books).toHaveTextContent(shelfBook("blind-spots").sub);
+    expect(books).toHaveTextContent("Three books coming to Amazon, and ebooks you can read today.");
     const covers = within(books).getAllByRole("link").filter((a) => a.querySelector("img"));
     expect(covers.map((a) => a.getAttribute("href"))).toEqual([
       "/books/blind-spots",
@@ -200,8 +200,8 @@ describe("Home's sections", () => {
       expect(img.getAttribute("width")).toBe("400");
       expect(img.getAttribute("height")).toBe("640");
     }
-    expect(within(books).getByRole("link", { name: "Read Blind Spots" }).getAttribute("href")).toBe("/books/blind-spots");
-    expect(within(books).getByRole("link", { name: "All books" }).getAttribute("href")).toBe("/books");
+    expect(within(books).getByRole("link", { name: "About Blind Spots" }).getAttribute("href")).toBe("/books/blind-spots");
+    expect(within(books).getByRole("link", { name: "Ebooks you can read today" }).getAttribute("href")).toBe("/books");
     expect(screen.queryByRole("region", { name: "Where to begin." })).toBeNull();
     const academy = screen.getByRole("region", { name: "Five levels, one road." });
     expect(academy).toHaveTextContent(ACADEMY_LINE);
