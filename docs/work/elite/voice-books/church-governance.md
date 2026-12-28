@@ -250,3 +250,7 @@ The booklet was read for this list in its dash contexts and searched for referen
 ## The files
 
 Rebuilt after the last chapter: still 44 pages (`client/src/data/booklets.ts` says 44), PDF 510 KB, EPUB 248 KB. `--verify`: the EPUB carries exactly the source folder's text (6,703 words compared, no difference); the PDF's pages carry the same text character for character (39,393 against 39,393). The conclusion and the appendix were looked at as images on the first build.
+
+## 2026-12-28: Berean Bible, and errors corrected
+
+Scripture quotations were moved to the Berean Standard Bible from the site's own Bible files, and the copyright line now names it. Quotations from other people that could not be traced were removed or paraphrased, and certain errors of fact were corrected. Sentences saying James came to faith as an atheist were reworded without the claim, and years of ministry now agree with the 16 he gives. Chapter labels left at the foot of sections were removed.

@@ -571,3 +571,7 @@ The chapters were not read whole for this list. It comes from reading every bloc
 ## The files
 
 Rebuilt after the last chapter: still 193 pages (`client/src/data/ebooks.ts` says 193), PDF 1.4 MB, EPUB 337 KB. `--verify`: the EPUB carries exactly the source folder's text with the listed typesetting (47,244 words compared, no difference); the PDF's pages carry the same text character for character (243,255 against 243,255).
+
+## 2026-12-28: Berean Bible, and errors corrected
+
+Scripture quotations were moved to the Berean Standard Bible from the site's own Bible files, and the copyright line now names it. Quotations from other people that could not be traced were removed or paraphrased, and certain errors of fact were corrected. Sentences saying James came to faith as an atheist were reworded without the claim, and years of ministry now agree with the 16 he gives. Three quotations of Dr. King were wrong or stitched and now follow the Letter from Birmingham Jail and Beyond Vietnam; a Falwell quotation was removed; Resolution 9 is described by its own words; Stringfellow (1841), Dabney (1867) and the Bob Jones rule were corrected. The six "Expansions" are now "Going Deeper".

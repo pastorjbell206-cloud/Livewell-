@@ -69,9 +69,10 @@ export function ReadingPathDetail() {
   return (
     <Layout>
       <SEOMeta
-        title={`${path.title} — A Reading Path`}
+        title={`${path.title}: A Reading Path`}
         description={path.description.length > 155 ? path.description.slice(0, 152) + "…" : path.description}
         type="website"
+        noindex
       />
 
       {/* HEADER */}

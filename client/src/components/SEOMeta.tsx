@@ -13,6 +13,7 @@
  */
 import { useEffect } from "react";
 import { useLocation } from "wouter";
+import SEARCH_DESCRIPTIONS from "@/lib/searchDescriptions.json";
 import { META_DESCRIPTION } from "@/lib/positioning";
 import { SITE_URL, SITE_NAME, AUTHOR_NAME, OG_DEFAULT_IMAGE, ogImageUrl } from "@/lib/site";
 import { ORG_ID, ORG_SAME_AS, PERSON_ID, PERSON_SAME_AS, SITE_ID } from "@/lib/channels";
@@ -37,10 +38,11 @@ interface SEOMetaProps {
 const TITLE_SUFFIX = "LiveWell";
 
 /** Search title. The site name is left off when the page title already names
- *  the site, or when the page title is already longer than 55 characters. */
+ *  the site, or when the page title is already longer than 54 characters. */
 export function searchTitle(title: string): string {
-  const bare = title.trim();
-  if (bare.includes("James Bell") || bare.includes("LiveWell") || bare.length > 55) return bare;
+  const whole = title.trim();
+  const bare = whole.length > 65 ? whole.replace(/ \| LiveWell$/, "") : whole;
+  if (bare.includes("James Bell") || bare.includes("LiveWell") || bare.length > 54) return bare;
   return `${bare} | ${TITLE_SUFFIX}`;
 }
 
@@ -76,7 +78,6 @@ export function SEOMeta({
   // the brand. Matching the full SITE_NAME missed titles ending "| LiveWell" or
   // "— by James Bell", which then shipped doubled.
   const fullTitle = searchTitle(title);
-  const description = capDescription(rawDescription);
   // With no card of its own, a page shares under its own title.
   const image = ownImage || ogImageUrl(title.trim());
   // Canonical: an explicit `url` always wins. Otherwise derive it from the
@@ -85,6 +86,8 @@ export function SEOMeta({
   // search engines those pages are duplicates of "/". Query-content pages
   // (e.g. /writing?pillar=…) pass an explicit `url` and are unaffected.
   const [pathname] = useLocation();
+  // A page whose own opening line says too little to a searcher has a written one.
+  const description = capDescription((SEARCH_DESCRIPTIONS as Record<string, string>)[pathname] ?? rawDescription);
   const canonicalUrl = url ?? `${SITE_URL}${pathname === "/" ? "" : pathname}`;
   // "webpage" is a legacy alias for "website" (Open Graph never had a webpage type).
   const ogType: "website" | "article" | "book" | "profile" =

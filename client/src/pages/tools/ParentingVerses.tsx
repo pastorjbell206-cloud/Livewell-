@@ -161,7 +161,7 @@ export default function ParentingVerses() {
     <Layout>
       <SEOMeta
         title="Bible Verses for Parents"
-        description="Bible verses for the real moments of parenting — fear, anger, identity, obedience, screens, doubt — each with a short, honest note for the parent."
+        description="Bible verses for the real moments of parenting: fear, anger, identity, obedience, screens and doubt, each with a short, honest note for the parent."
         url="https://readlivewell.com/tools/parenting-verses"
       />
       <FoldedNote id="parenting-verses" />

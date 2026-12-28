@@ -1236,3 +1236,15 @@ and leave a one-line pointer. Length is not the enemy; dead weight is.
 - **Lighthouse is pinned** to 13.6.0 in `scripts/lighthouse-median.mjs`, and
   the `quality` job runs on Node 22 (Lighthouse 13 needs it), so CI and a
   local run measure alike.
+- **Books on sale: Berean, and one way to the buyer (2026-12-28)**: every book
+  in `content/books-src/` quotes the Berean Standard Bible, matched to the
+  site's own Bible files. After changing one, run `build-book-files.mjs <id>`
+  then `--verify`. `scripts/sync-paid-pdfs.mjs` runs only in the production
+  build and copies a sold ebook's rebuilt PDF to the private store buyers
+  download from, so a merge changes what buyers get: tell James before one.
+  A quotation in a book that cannot be traced is paraphrased or cut.
+- **Search descriptions (2026-12-28)**: a page whose own description is too
+  short or long for a search result has a written one, by path, in
+  `client/src/lib/searchDescriptions.json`, read by `SEOMeta` and
+  `prerender-heads.mjs` alike. The four live reading paths are prerendered and
+  listed from `client/public/reading-paths/index.json`, not the database.

@@ -188,7 +188,7 @@ const STATIC_PAGES = [
   },
   {
     path: "/nation/render",
-    title: "Render to Caesar — What a Christian Owes the State",
+    title: "Render to Caesar: What a Christian Owes the State",
     description: "The coin, the image, and dual citizenship: what a Christian owes the state, what a Christian owes God, and the difference that orders a whole life ahead.",
     type: "website",
   },
@@ -207,7 +207,7 @@ const STATIC_PAGES = [
   {
     path: "/nation/power-and-church",
     title: "When Power Takes the Church: What History Keeps Showing Us",
-    description: "From Constantine to apartheid, the recurring bargain in which the church trades its independent voice for a place beside power — and the few who refused.",
+    description: "From Constantine to apartheid, the recurring bargain in which the church trades its independent voice for a place beside power, and the few who refused.",
     type: "website",
   },
   {
@@ -219,7 +219,7 @@ const STATIC_PAGES = [
   {
     path: "/nation/compassion-and-coercion",
     title: "When Compassion Hardens Into Coercion",
-    description: "A real virtue turns dangerous when it fuses with power to compel — the mirror the left holds up to the right's will to power, taken with equal seriousness.",
+    description: "A real virtue turns dangerous when it fuses with power to compel: the mirror the left holds up to the right's will to power, taken with equal seriousness.",
     type: "website",
   },
 ];
@@ -1977,14 +1977,16 @@ function capDescription(text, max = 155) {
 }
 
 // Build the head block for one route. Returns string of <meta>/<link>/<script>.
+const SEARCH_DESCRIPTIONS = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "client/src/lib/searchDescriptions.json"), "utf8"));
 function buildHead({ title, description: rawDescription, url, image, type, publishedDate, modifiedDate, schemas = [], noindex = false }) {
   // Brand-once, mirroring SEOMeta.tsx.
-  const bareTitle = String(title).trim();
+  const wholeTitle = String(title).trim();
+  const bareTitle = wholeTitle.length > 65 ? wholeTitle.replace(/ \| LiveWell$/, "") : wholeTitle;
   const fullTitle =
-    bareTitle.includes("James Bell") || bareTitle.includes("LiveWell") || bareTitle.length > 55
+    bareTitle.includes("James Bell") || bareTitle.includes("LiveWell") || bareTitle.length > 54
       ? bareTitle
       : `${bareTitle} | ${TITLE_SUFFIX}`;
-  const description = capDescription(rawDescription);
+  const description = capDescription(SEARCH_DESCRIPTIONS[String(url).replace(SITE_URL, "")] ?? rawDescription);
   // A page with no card of its own shares under its own title, never the bare
   // site name (799 pages did, until 2026-12-24).
   const card = image || ogImageUrl(bareTitle);
@@ -3545,25 +3547,6 @@ async function main() {
         writeRoute(template, { path: `/books/${book.slug}` }, head);
         wrote++;
       }
-
-      try {
-        const [paths] = await conn.query(
-          "SELECT slug, title, description FROM reading_paths WHERE published = true"
-        );
-        for (const p of paths) {
-          const url = `${SITE_URL}/reading-paths/${p.slug}`;
-          const head = buildHead({
-            title: `${p.title} — Reading Path`,
-            description: p.description || `Curated reading path: ${p.title}.`,
-            url,
-            type: "website",
-          });
-          writeRoute(template, { path: `/reading-paths/${p.slug}` }, head);
-          wrote++;
-        }
-      } catch {
-        // table may not exist
-      }
     } catch (e) {
       // A database problem costs the database pages only; the static essay
       // library below must still be written (it used to be skipped entirely,
@@ -3572,6 +3555,36 @@ async function main() {
     } finally {
       await conn.end();
     }
+  }
+
+  // The reading paths. Their pages read a file and a code list, never the
+  // database, so they are written here with or without one. Until 2026-12-28
+  // nothing wrote them, and each answered a search engine with the front page.
+  const guidePaths = readJsonSafe("client/public/reading-paths/index.json")?.paths ?? [];
+  for (const p of guidePaths) {
+    const route = `/reading-paths/${p.slug}`;
+    const stop = (u) => `/studyguides/${String(u).split("/studyguides/")[1] ?? ""}`;
+    writeRoute(template, { path: route }, buildHead({
+      title: `${p.title}: Study Guides in Order`,
+      description: p.subtitle,
+      url: `${SITE_URL}${route}`,
+      type: "website",
+      schemas: [breadcrumbSchema([{ name: "Home", path: "" }, { name: "Study guides", path: "/studyguides" }, { name: p.title, path: route }])],
+    }), article([
+      `<p class="pre-eyebrow"><a href="/tools">Tools</a></p>`,
+      `<h1>${escapeHtml(p.title)}</h1>`,
+      `<p class="pre-lede">${escapeHtml(p.subtitle)}</p>`,
+      mdToHtml(p.intro.trim()),
+      sec("The studies, in order", `<ol>\n${p.stops.map((x) => `<li><a href="${escapeHtml(stop(x.url))}">${escapeHtml(x.guide)}</a>. ${escapeHtml(x.why)}</li>`).join("\n")}\n</ol>`),
+      `<p>${escapeHtml(p.closing)}</p>`,
+    ]));
+    wrote++;
+  }
+  // The older essay paths stay open but unlisted: most of their essays are off the shelf.
+  const pathsMod = await loadTs("client/src/lib/readingPaths.ts");
+  for (const p of (pathsMod.readingPaths ?? pathsMod.READING_PATHS ?? []).filter((x) => !x.externalHref)) {
+    writeRoute(template, { path: `/reading-paths/${p.slug}` }, buildHead({ title: `${p.title}: A Reading Path`, description: p.description, url: `${SITE_URL}/reading-paths/${p.slug}`, type: "website", noindex: true }));
+    wrote++;
   }
 
   // Static-library essays. These are served by api/index.ts behind the live DB

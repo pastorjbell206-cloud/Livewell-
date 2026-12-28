@@ -1213,16 +1213,14 @@ export default function TheologyGlossary() {
           >
             {ALPHABET.map((letter) => {
               const isActive = activeLetters.has(letter);
+              // A letter with no entries is plain text, not a dead link.
+              const Letter = isActive ? "a" : "span";
               return (
-                <a
+                <Letter
                   key={letter}
-                  aria-disabled={!isActive}
                   href={isActive ? `#letter-${letter}` : undefined}
-                  onClick={(e) => {
-                    if (!isActive) {
-                      e.preventDefault();
-                      return;
-                    }
+                  onClick={(e: React.MouseEvent) => {
+                    if (!isActive) return;
                     e.preventDefault();
                     document.getElementById(`letter-${letter}`)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
                   }}
@@ -1244,7 +1242,7 @@ export default function TheologyGlossary() {
                   }}
                 >
                   {letter}
-                </a>
+                </Letter>
               );
             })}
           </div>

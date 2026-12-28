@@ -403,7 +403,7 @@ export default function QuoteLibrary() {
     <Layout>
       <SEOMeta
         title="Quotes From James Bell's Essays and Books"
-        description="Pull quotes mined verbatim from James Bell's essays, books, and study guides — searchable, saveable, and linked back to the work each line came from."
+        description="Pull quotes mined verbatim from James Bell's essays, books, and study guides, to search, save, and follow back to the work each line came from."
         url="/tools/quotes"
       />
 
