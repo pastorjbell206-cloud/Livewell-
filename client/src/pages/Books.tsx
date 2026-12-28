@@ -111,7 +111,7 @@ export default function Books() {
                   <h3 className="sf-title">{book.href ? <Link href={book.href}>{book.title}</Link> : book.title}</h3>
                   <p className="sf-sub">{book.subtitle}</p>
                   <p className="sf-summary">{book.blurb}</p>
-                  <p className="sf-meta">James Bell. LiveWell Publishing. Coming in print.</p>
+                  <p className="sf-meta">James Bell. LiveWell Publishing. {book.paperbackAsin ? "In print." : "Coming in print."}</p>
                   <AmazonSlots book={book} />
                 </article>
               </li>

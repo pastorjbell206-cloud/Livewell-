@@ -1,7 +1,7 @@
 /**
  * The action on a LiveWell Press book: the ebook, when it is for sale
- * here, then "Coming soon" and one email field, or an Amazon button once
- * amazonUrl is set. No Amazon price is printed.
+ * here, then where the book stands with Amazon and one email field, or a
+ * Buy button for each edition once data/amazon.json marks it live. No Amazon price is printed.
  */
 import { Link } from "wouter";
 import BuyBook from "@/components/BookOffer";
@@ -20,7 +20,9 @@ export function PressBookCta({ book, tone = "dark" }: { book: PressBook; tone?: 
       <div>
         {ebook ? <div style={{ margin: "0 0 var(--s-5)" }}><BuyBook folder={book.folder} /></div> : null}
         <p className="eyebrow" style={{ color: "var(--mustard)", margin: "0 0 10px" }}>
-          {ebook ? "Paperback and Kindle coming soon" : "Coming soon"}
+          {book.status === "in-review"
+            ? "In review at Amazon now"
+            : ebook ? "Paperback and Kindle coming soon" : "Coming soon"}
         </p>
         <h2 style={{ fontFamily: "var(--F)", fontSize: "30px", fontWeight: 400, margin: "0 0 12px", color: "inherit" }}>
           {guide ? "Get the free study guide" : "Hear when it is on Amazon"}
@@ -42,33 +44,30 @@ export function PressBookCta({ book, tone = "dark" }: { book: PressBook; tone?: 
       </div>
     );
   }
+  const editions = [["Paperback", book.paperbackUrl], ["Kindle", book.kindleUrl]].filter(
+    (e): e is [string, string] => Boolean(e[1]),
+  );
   return (
     <div>
       {booksShelfOffer(book.folder) ? <div style={{ margin: "0 0 var(--s-4)" }}><BuyBook folder={book.folder} /></div> : null}
-      <a
-        className={tone === "dark" ? "btn btn--on-dark" : "btn"}
-        href={book.amazonUrl!}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => track("book_cta_click", { book: book.slug, destination: "amazon" })}
-      >
-        Available on Amazon
-      </a>
-      {(book.kindleUrl || book.paperbackUrl) && (
-        <p style={{ fontFamily: "var(--U)", fontSize: "14px", margin: "14px 0 0" }}>
-          {book.kindleUrl && (
-            <a href={book.kindleUrl} target="_blank" rel="noopener noreferrer" style={{ color: ink }}>
-              Kindle edition
-            </a>
-          )}
-          {book.kindleUrl && book.paperbackUrl ? " · " : null}
-          {book.paperbackUrl && (
-            <a href={book.paperbackUrl} target="_blank" rel="noopener noreferrer" style={{ color: ink }}>
-              Paperback
-            </a>
-          )}
-        </p>
-      )}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+        {editions.map(([name, href]) => (
+          <a
+            key={name}
+            className={tone === "dark" ? "btn btn--on-dark" : "btn"}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track("book_cta_click", { book: book.slug, destination: "amazon", edition: name.toLowerCase() })}
+          >
+            {name} on Amazon
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        ))}
+      </div>
+      <p style={{ fontFamily: "var(--U)", fontSize: "13px", color: quiet, margin: "12px 0 0" }}>
+        As an Amazon Associate, LiveWell Publishing earns from qualifying purchases.
+      </p>
     </div>
   );
 }

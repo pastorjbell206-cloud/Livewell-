@@ -35,11 +35,15 @@ export function PageTracker() {
     if (typeof window === "undefined") return;
     if (location.startsWith("/admin")) return; // never count admin visits
     if (last.current === location) return; // dedupe repeated fires for one path
+    // Where the visit began belongs to its first page only. document.referrer
+    // does not change as a reader moves around the site, so sending it again
+    // would count every later page as another visit from Google.
+    const landing = last.current === null;
     last.current = location;
     try {
       const body = JSON.stringify({
         path: location,
-        referrer: document.referrer || null,
+        referrer: landing ? document.referrer || null : null,
         visitorId: visitorId(),
       });
       // keepalive lets the beacon survive a navigation; failures are ignored.

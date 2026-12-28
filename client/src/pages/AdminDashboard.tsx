@@ -33,6 +33,7 @@ export default function AdminDashboard() {
     daily: { date: string; views: number }[];
     referrers?: { host: string; views: number }[];
     reads?: { last30: number; allTime: number };
+    search?: { last7: number; last30: number; landings: { path: string; visitors: number }[] };
   };
   const [analytics, setAnalytics] = useState<Analytics | null>(null);
   const [analyticsError, setAnalyticsError] = useState(false);
@@ -301,6 +302,7 @@ export default function AdminDashboard() {
                   { label: "Visits · 7 days", value: analytics.views.last7.toLocaleString(), sub: `${analytics.visitors.last7.toLocaleString()} unique visitors`, color: "var(--adm-forest)" },
                   { label: "Visits · 30 days", value: analytics.views.last30.toLocaleString(), sub: `${analytics.visitors.last30.toLocaleString()} unique visitors`, color: "var(--adm-gold)" },
                   { label: "All-time views", value: analytics.views.allTime.toLocaleString(), sub: "since tracking began", color: "var(--adm-violet)" },
+                  ...(analytics.search ? [{ label: "From Google & search", value: analytics.search.last30.toLocaleString(), sub: `people in 30d · ${analytics.search.last7.toLocaleString()} in 7d`, color: "var(--adm-slate)" }] : []),
                   ...(analytics.reads ? [{ label: "Essays finished", value: analytics.reads.last30.toLocaleString(), sub: `read to the end · 30d (${analytics.reads.allTime.toLocaleString()} all-time)`, color: "var(--adm-forest)" }] : []),
                 ].map((m) => (
                   <div key={m.label} className="flex flex-col p-6 rounded-lg" style={{ backgroundColor: "var(--card)", borderTop: `5px solid ${m.color}`, boxShadow: "0 1px 3px rgba(26,26,26,0.08)" }}>
@@ -310,7 +312,7 @@ export default function AdminDashboard() {
                   </div>
                 ))}
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Last 14 days — simple CSS bar chart */}
                 <div style={{ background: "var(--card)", border: "1px solid var(--adm-gray-line)", borderRadius: "8px", padding: "16px 18px" }}>
                   <div className="font-ui text-xs uppercase tracking-wider mb-3" style={{ color: "var(--adm-gray)" }}>Last 14 days</div>
@@ -343,6 +345,22 @@ export default function AdminDashboard() {
                     ))
                   )}
                 </div>
+                {/* The first page each person from a search engine landed on, 30 days */}
+                {analytics.search && (
+                  <div style={{ background: "var(--card)", border: "1px solid var(--adm-gray-line)", borderRadius: "8px", padding: "16px 18px" }}>
+                    <div className="font-ui text-xs uppercase tracking-wider mb-3" style={{ color: "var(--adm-gray)" }}>Pages Google sends people to · 30 days</div>
+                    {analytics.search.landings.length === 0 ? (
+                      <div className="font-body text-sm" style={{ color: "var(--adm-gray-soft)" }}>No one has come from a search engine yet.</div>
+                    ) : (
+                      analytics.search.landings.map((p) => (
+                        <div key={p.path} className="flex items-center justify-between py-1" style={{ fontFamily: "var(--U)", fontSize: "13px", gap: "12px" }}>
+                          <a href={p.path} target="_blank" rel="noreferrer" style={{ color: "var(--charcoal)", textDecoration: "none", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.path}</a>
+                          <span style={{ color: "var(--adm-gray)", flexShrink: 0 }}>{p.visitors.toLocaleString()}</span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                )}
                 {/* Where visitors come from, 30 days */}
                 <div style={{ background: "var(--card)", border: "1px solid var(--adm-gray-line)", borderRadius: "8px", padding: "16px 18px" }}>
                   <div className="font-ui text-xs uppercase tracking-wider mb-3" style={{ color: "var(--adm-gray)" }}>Visitors come from · 30 days</div>

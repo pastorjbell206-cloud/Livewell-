@@ -1,11 +1,11 @@
 /**
- * James's KDP bookshelf as of 21 December 2026: none of these editions are
- * live on Amazon. Kindle and paperback ASINs stay empty until he publishes.
- * A filled ASIN is the only thing that turns a slot into an Amazon link
+ * The books James is bringing to Amazon. Their Kindle and paperback ASINs are
+ * read from data/amazon.json, and only for a book marked "live" there. A
+ * filled ASIN is the only thing that turns a slot into an Amazon link
  * (shared/amazonAssociate.ts, tag livewell0b41-20).
  */
 import { amazonProductUrl } from "@shared/amazonAssociate";
-import { PRESS_BOOKS } from "@/lib/pressBooks";
+import { PRESS_BOOKS, amazonListing } from "@/lib/pressBooks";
 
 export type KdpShelf = "flagship" | "soon";
 
@@ -20,10 +20,20 @@ export interface KdpBook {
   alt: string;
   /** Flagship books show Kindle and paperback slots. The others are not for sale. */
   shelf: KdpShelf;
-  /** Leave "" until the Kindle edition is live on Amazon. */
+  /** James has submitted it and Amazon is reviewing it. */
+  inReview: boolean;
   kindleAsin: string;
-  /** Leave "" until the paperback is live on Amazon. */
   paperbackAsin: string;
+}
+
+function amazonState(slug: string) {
+  const { status, kindleAsin, paperbackAsin } = amazonListing(slug);
+  const live = status === "live";
+  return {
+    inReview: status === "in-review",
+    kindleAsin: live ? kindleAsin : "",
+    paperbackAsin: live ? paperbackAsin : "",
+  };
 }
 
 const allegiance = PRESS_BOOKS["a-higher-allegiance"];
@@ -40,8 +50,7 @@ export const KDP_BOOKS: KdpBook[] = [
     cover: "/covers/press/the-end-of-christian-america-400.webp",
     alt: "The End of Christian America, by James Bell",
     shelf: "flagship",
-    kindleAsin: "",
-    paperbackAsin: "",
+    ...amazonState("the-end-of-christian-america"),
   },
   {
     slug: "a-higher-allegiance",
@@ -52,8 +61,7 @@ export const KDP_BOOKS: KdpBook[] = [
     cover: allegiance.cover400,
     alt: allegiance.alt,
     shelf: "flagship",
-    kindleAsin: "",
-    paperbackAsin: "",
+    ...amazonState("a-higher-allegiance"),
   },
   {
     slug: "blind-spots",
@@ -64,8 +72,7 @@ export const KDP_BOOKS: KdpBook[] = [
     cover: spots.cover400,
     alt: spots.alt,
     shelf: "soon",
-    kindleAsin: "",
-    paperbackAsin: "",
+    ...amazonState("blind-spots"),
   },
   {
     slug: "why-believe",
@@ -76,8 +83,7 @@ export const KDP_BOOKS: KdpBook[] = [
     cover: believe.cover400,
     alt: believe.alt,
     shelf: "soon",
-    kindleAsin: "",
-    paperbackAsin: "",
+    ...amazonState("why-believe"),
   },
 ];
 

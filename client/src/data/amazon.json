@@ -1,0 +1,9 @@
+{
+  "_about": "Each press book's place on Amazon, and the only place it is written. status: \"none\", \"in-review\" (James has submitted it to KDP) or \"live\". An ASIN is the ten-character code after /dp/ in the Amazon link. TO PUT A BOOK LIVE: set status to \"live\" and paste the ASIN of each edition Amazon shows. The Buy buttons on its page and on /books follow.",
+  "books": {
+    "the-end-of-christian-america": { "status": "in-review", "kindleAsin": "", "paperbackAsin": "" },
+    "a-higher-allegiance": { "status": "in-review", "kindleAsin": "", "paperbackAsin": "" },
+    "blind-spots": { "status": "none", "kindleAsin": "", "paperbackAsin": "" },
+    "why-believe": { "status": "none", "kindleAsin": "", "paperbackAsin": "" }
+  }
+}
