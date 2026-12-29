@@ -1,8 +1,8 @@
 /**
- * The End of Christian America, LiveWell Press. Coming soon: no price, no
- * date, no Amazon link until pressBooks.ts holds one. The page is made of the
+ * The End of Christian America, LiveWell Press. Where it stands
+ * with Amazon comes from data/amazon.json. The page has the book's contents and the
  * essays James has already published on its subject, in his words, so a reader
- * can weigh the argument before the book exists to buy.
+ * can weigh the argument before buying.
  */
 import { Link } from "wouter";
 import Layout from "@/components/Layout";
@@ -24,6 +24,42 @@ const READ_NOW = [
   "the-collapse-of-christian-america-isnt-the-end-of-the-church",
   "the-bible-after-christian-america",
   "how-to-be-christian-when-america-is-not",
+];
+
+/** The contents, as the book prints them. */
+const PARTS = [
+  {
+    part: "Part One",
+    title: "What Is Happening",
+    chapters: [
+      "The American Church Is Confused",
+      "The Numbers Are the Terrain",
+      "Four Ways of Seeing the Decline",
+      "Sixteen Hundred Years: How Christendom Was Built",
+      "The American Arrangement and Why It Is Ending"
+    ]
+  },
+  {
+    part: "Part Two",
+    title: "What Went Wrong",
+    chapters: [
+      "Every Strategy We Tried",
+      "What Actually Killed American Christianity",
+      "Buildings, Budgets, and Pulpits"
+    ]
+  },
+  {
+    part: "Part Three",
+    title: "What Comes Next",
+    chapters: [
+      "The Bible After Christian America",
+      "The Church Has Been Here Before",
+      "How to Be Christian When America Is Not",
+      "The Strongest Arguments Against This Book",
+      "The Little Church: Passing On Faith After Christian America",
+      "What Is Rising"
+    ]
+  }
 ];
 
 const h2: React.CSSProperties = { fontFamily: "var(--F)", fontSize: "30px", fontWeight: 500, color: "var(--ink)", margin: "0 0 12px" };
@@ -102,6 +138,25 @@ export default function EndOfChristianAmerica() {
 
       <section style={{ background: "var(--bone-warm)", padding: "var(--s-6) var(--s-4)" }}>
         <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
+          <h2 style={h2}>Inside the book</h2>
+          <p style={{ ...body, margin: "0 0 8px" }}>
+            {PARTS.reduce((n, p) => n + p.chapters.length, 0)} chapters in three parts, each with questions for a small group or for one reader.
+          </p>
+          {PARTS.map((p, i) => (
+            <div key={p.part} style={{ margin: "24px 0 0" }}>
+              <h3 style={{ fontFamily: "var(--F)", fontSize: "22px", fontWeight: 500, color: "var(--ink)", margin: "0 0 6px" }}>
+                {p.part}: {p.title}
+              </h3>
+              <ol start={1 + PARTS.slice(0, i).reduce((n, q) => n + q.chapters.length, 0)} style={{ ...body, margin: 0, paddingLeft: "1.6em" }}>
+                {p.chapters.map((c) => <li key={c} style={{ padding: "3px 0" }}>{c}</li>)}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--s-4)" }}>
+        <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
           <h2 style={h2}>Read James on this now</h2>
           <p style={{ ...body, margin: "0 0 20px" }}>{essays.length} essays on the subject of the book, open to read, in order.</p>
           <ol style={{ margin: 0, paddingLeft: "1.4em", fontFamily: "var(--F)", fontSize: "20px", lineHeight: 1.35, color: "var(--ink)" }}>
@@ -115,7 +170,7 @@ export default function EndOfChristianAmerica() {
         </div>
       </section>
 
-      <section style={{ background: "var(--bone)", padding: "var(--s-6) var(--s-4)" }}>
+      <section style={{ background: "var(--bone-warm)", padding: "var(--s-6) var(--s-4)" }}>
         <div style={{ maxWidth: "var(--w-prose)", margin: "0 auto" }}>
           <h2 style={h2}>About the author</h2>
           <p style={{ ...body, margin: 0 }}>{PRESS_BIO}</p>

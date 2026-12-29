@@ -1,11 +1,11 @@
 /**
- * Paid checkout for the 16 ebook-only titles on /books.
+ * Paid checkout for the ebooks on /books.
  * Mapped by shelf folder, never by title: the Raising Believers ebook is
  * raising-believers-ebook, and the study guide keeps raising-believers.
  * Church license is offered only when shared/storefront-price-ids.json
  * has a `${slug}:church` price.
  */
-import { storefrontPriceId } from "@shared/storefrontCheckout";
+import { OWN_PRICES, storefrontPriceId } from "@shared/storefrontCheckout";
 import { STOREFRONT_ITEMS } from "@/lib/storefrontCatalog";
 
 export interface BooksShelfOffer {
@@ -32,6 +32,9 @@ export const BOOKS_SHELF_CHECKOUT_SLUG: Record<string, string> = {
   "when-elders-disagree": "when-elders-disagree",
   "removing-an-elder": "removing-an-elder",
   "the-patient-pastor": "the-patient-pastor",
+  "when-god-bless-america": "a-higher-allegiance",
+  "the-monster-in-the-mirror": "blind-spots",
+  believe: "why-believe",
 };
 
 const CHARTER_EBOOK_USD = 6.99;
@@ -44,7 +47,7 @@ export function booksShelfOffer(folder: string): BooksShelfOffer | null {
   const churchId = storefrontPriceId(slug, "church");
   return {
     slug,
-    individual: catalog?.recommendedPriceUsd ?? CHARTER_EBOOK_USD,
+    individual: slug in OWN_PRICES ? OWN_PRICES[slug].cents / 100 : (catalog?.recommendedPriceUsd ?? CHARTER_EBOOK_USD),
     church: churchId ? (catalog?.churchLicensePriceUsd ?? null) : null,
   };
 }

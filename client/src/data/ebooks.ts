@@ -37,8 +37,8 @@ export interface Ebook {
   /** Pages in the PDF. Omitted from the page when the book is not a download. */
   pages: number;
   /**
-   * When false, the PDF and EPUB stay in the repo and are not linked from
-   * any public page. The three LiveWell Press books are coming soon.
+   * When false, the book is left off the shelf: its files stay in the repo
+   * and no page offers it. None is held this way now.
    */
   download?: boolean;
   /** The cover, 400 wide. Press books use the v4 front in client/public/covers/press/. */
@@ -71,7 +71,6 @@ export const FREE_EBOOKS: Ebook[] = [
     sub: "Reclaiming Jesus from Political Idolatry",
     line: "A pastor's critique of political idolatry in the American church, drawn from Scripture, from church history, and from inside the sanctuary.",
     pages: 209,
-    download: false,
     cover: "/covers/press/a-higher-allegiance-400.webp",
     pdf: "/ebook/when-god-bless-america/A-Higher-Allegiance.pdf",
     epub: "/ebook/when-god-bless-america/A-Higher-Allegiance.epub",
@@ -84,7 +83,6 @@ export const FREE_EBOOKS: Ebook[] = [
     sub: "How Christians Misread the Bible and How to See Clearly",
     line: "Why sincere Christians in every generation misread the Bible, and how to read it with humility.",
     pages: 246,
-    download: false,
     cover: "/covers/press/blind-spots-400.webp",
     pdf: "/ebook/the-monster-in-the-mirror/Blind-Spots.pdf",
     epub: "/ebook/the-monster-in-the-mirror/Blind-Spots.epub",
@@ -97,7 +95,6 @@ export const FREE_EBOOKS: Ebook[] = [
     sub: "Honest Answers to the Hard Questions About God",
     line: "Rational answers to the hardest questions skeptics ask about God, the Bible, the resurrection, suffering, and hell.",
     pages: 195,
-    download: false,
     cover: "/covers/press/why-believe-400.webp",
     pdf: "/ebook/believe/Believe.pdf",
     epub: "/ebook/believe/Believe.epub",

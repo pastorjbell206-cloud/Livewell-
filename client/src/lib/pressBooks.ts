@@ -6,6 +6,9 @@
  * Retired titles stay in data/book-names.json and in the redirects. They are
  * not printed.
  */
+import { amazonProductUrl } from "@shared/amazonAssociate";
+import { OWN_PRICES } from "@shared/storefrontCheckout";
+import amazon from "@/data/amazon.json";
 import { SITE_URL } from "@/lib/site";
 
 export const PRESS_AUTHOR = "James C. Bell";
@@ -15,7 +18,19 @@ export const PRESS_PUBLISHER = "LiveWell Press";
 export const PRESS_BIO =
   "James C. Bell is a pastor and author who writes about how Christians read the Bible and live faithfully in their culture.";
 
-export type PressStatus = "coming-soon" | "available";
+export type PressStatus = "coming-soon" | "in-review" | "available";
+
+export interface AmazonListing {
+  status: string;
+  kindleAsin: string;
+  paperbackAsin: string;
+}
+
+/** A book's Amazon state, from data/amazon.json: the one place it is written. */
+export function amazonListing(slug: string): AmazonListing {
+  const books: Record<string, AmazonListing> = amazon.books;
+  return books[slug] ?? { status: "none", kindleAsin: "", paperbackAsin: "" };
+}
 
 export interface PressBook {
   /** Ebook folder under client/public/ebook/. A rename does not change it. */
@@ -57,6 +72,11 @@ function book(
   genre?: string[],
 ): PressBook {
   const base = `/covers/press/${slug}`;
+  const listing = amazonListing(slug);
+  const live = listing.status === "live";
+  const kindleUrl = live ? amazonProductUrl(listing.kindleAsin) : null;
+  const paperbackUrl = live ? amazonProductUrl(listing.paperbackAsin) : null;
+  const amazonUrl = paperbackUrl ?? kindleUrl;
   return {
     folder,
     slug,
@@ -65,10 +85,10 @@ function book(
     fullTitle,
     description,
     seoTitle,
-    status: "coming-soon",
-    amazonUrl: null,
-    kindleUrl: null,
-    paperbackUrl: null,
+    status: amazonUrl ? "available" : listing.status === "in-review" ? "in-review" : "coming-soon",
+    amazonUrl,
+    kindleUrl,
+    paperbackUrl,
     prices: { kindle: null, paperback: null },
     isbn: null,
     pageCount: null,
@@ -143,8 +163,8 @@ export function pressListingLive(book: PressBook): boolean {
 }
 
 /**
- * Book JSON-LD. Keys whose values are null are omitted. No price, no rating,
- * no review, no placeholder.
+ * Book JSON-LD. Keys whose values are null are omitted. No rating, no
+ * review, no placeholder. The ebook price is given when the site sells it.
  */
 export function pressBookSchema(book: PressBook): Record<string, unknown> {
   const schema: Record<string, unknown> = {
@@ -170,6 +190,16 @@ export function pressBookSchema(book: PressBook): Record<string, unknown> {
       url: SITE_URL,
     },
   };
+  const cents = OWN_PRICES[book.slug]?.cents;
+  if (cents) {
+    schema.offers = {
+      "@type": "Offer",
+      url: `${SITE_URL}/books/${book.slug}`,
+      price: (cents / 100).toFixed(2),
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    };
+  }
   if (book.genre?.length) schema.genre = book.genre;
   if (book.isbn) schema.isbn = book.isbn;
   if (book.releaseDate) schema.datePublished = book.releaseDate;

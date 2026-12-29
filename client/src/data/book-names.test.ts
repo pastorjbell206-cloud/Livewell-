@@ -9,8 +9,8 @@
  *    file is rebuilt under the new one (both were, on 2026-11-23, by
  *    scripts/build-book-files.mjs) the card says nothing and the book's own
  *    page keeps the short "Published earlier as <old title>."
- *  - the rebuilt files are served under the new name, each old file address
- *    goes there in one hop, and the original files are kept, unserved
+ *  - the rebuilt files carry the new name, every open file address goes to
+ *    the book's page in one hop since the books went on sale (2026-12-28), and the original files are kept, unserved
  *  - every listed ebook and booklet has a drawn cover at the sizes the pages
  *    use; no held book has one
  *  - scripts/sync-book-names.mjs and scripts/build-covers.mjs agree with what
@@ -45,7 +45,9 @@ describe("the renamed books", () => {
   it.each(NAMES.books)("$title: on its page, the shelf and the downloads", (book) => {
     const ebook = freeEbook(book.slug);
     expect(ebook?.title).toBe(book.title);
-    expect(ebook?.download).toBe(false);
+    // On the shelf since 2026-12-28, when James put the ebooks on sale.
+    expect(ebook?.download).toBeUndefined();
+    expect(SHELF_ITEMS.find((i) => i.folder === book.id)?.page).toBe(`/books/${book.slug}`);
     expect(ebook?.page).toBe(`/books/${book.slug}`);
     expect(ebook?.pdf.startsWith(`/ebook/${book.id}/`)).toBe(true);
     expect(BOOK_SHELF.find((b) => b.slug === book.slug)).toMatchObject({ title: book.title, sub: book.subtitle, href: `/books/${book.slug}` });
@@ -71,13 +73,13 @@ describe("the renamed books", () => {
       const ebook = freeEbook(book.slug)!;
       expect(ebook.formerly).toBeUndefined();
       expect(earlierLine(ebook)).toBeNull();
-      expect(SHELF_ITEMS.find((i) => i.folder === book.id)).toBeUndefined();
+      expect(SHELF_ITEMS.find((i) => i.folder === book.id)?.formerly).toBeUndefined();
     }
     expect(NAMES.books.every((b) => b.fileTitle === b.title)).toBe(true);
     expect(earlierLine({ slug: "why-believe" })).toBeNull();
   });
 
-  it.each(NAMES.books)("$title: its files are served under its name, and the old file names go there in one hop", (book) => {
+  it.each(NAMES.books)("$title: its files are under its name, and every open file address goes to its page in one hop", (book) => {
     const ebook = freeEbook(book.slug)!;
     const meta = JSON.parse(read(`content/books-src/${book.id}/book.json`));
     for (const kind of ["pdf", "epub"] as const) {
@@ -85,15 +87,15 @@ describe("the renamed books", () => {
       expect(served).toBe(`/ebook/${book.id}/${meta.files[kind]}`);
       expect(fs.existsSync(path.join(ROOT, "client/public", served)), served).toBe(true);
       const old = `/ebook/${book.id}/${meta.original[kind]}`;
-      if (old === served) {
-        expect(fs.existsSync(path.join(ROOT, "client/public", served)), served).toBe(true);
-        continue;
+      // The book is sold (scripts/sync-paid-pdfs.mjs copies the file for buyers),
+      // so no open address hands it out.
+      for (const address of new Set([old, served])) {
+        const rules = RULES.filter((r) => r.source === address);
+        expect(rules, address).toHaveLength(1);
+        expect(rules[0].destination).toBe(`/books/${book.slug}`);
       }
+      if (old === served) continue;
       expect(fs.existsSync(path.join(ROOT, "client/public", old)), old).toBe(false);
-      const rules = RULES.filter((r) => r.source === old);
-      expect(rules, old).toHaveLength(1);
-      expect(rules[0].destination).toBe(served);
-      expect(RULES.some((r) => r.source === served)).toBe(false);
       // The original file is kept, outside the served folder.
       expect(fs.existsSync(path.join(ROOT, "content/held-downloads/originals", meta.original[kind])), meta.original[kind]).toBe(true);
     }

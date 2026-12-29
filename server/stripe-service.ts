@@ -204,7 +204,7 @@ export async function handleStripeWebhook(event: Stripe.Event) {
  * Verify Stripe webhook signature
  */
 /**
- * A storefront Checkout session for a Price ID already created in Stripe.
+ * A storefront Checkout session for a price from storefrontPriceId.
  * Refuses while checkout is staged, before any session is created.
  */
 export async function createStorefrontCheckoutSession(
@@ -212,7 +212,7 @@ export async function createStorefrontCheckoutSession(
   origin: string,
   meta: { slug: string; tier: StorefrontTier; from?: string },
 ): Promise<{ sessionUrl: string }> {
-  if (!storefrontCheckoutEnabled() || !isStripeConfigured() || !priceId.startsWith("price_")) {
+  if (!storefrontCheckoutEnabled() || !isStripeConfigured()) {
     throw new Error(STOREFRONT_CHECKOUT_STAGED_MESSAGE);
   }
   const session = await stripe.checkout.sessions.create(storefrontSessionParams(priceId, origin, meta));

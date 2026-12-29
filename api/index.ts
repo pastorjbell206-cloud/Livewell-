@@ -2455,7 +2455,8 @@ async function trpcHandler(req: VercelRequest, res: VercelResponse, proc: string
 
       // ─── Storefront (/study-guides). Mirrors server/storefront-router.ts.
       // Staged until STAGED_CHECKOUT_ENABLED is true and a Price ID exists.
-      // Refuses before Stripe. No inline price, nothing stored.
+      // Refuses before Stripe. The price is looked up here (three books carry
+      // their own, OWN_PRICES), never sent by the browser. Nothing stored.
       case "storefront.status": {
         return trpcOk(res, { open: storefrontCheckoutEnabled() });
       }
@@ -3815,7 +3816,25 @@ async function adminAnalytics(req: VercelRequest, res: VercelResponse) {
         const [rows]: any = await c.query("SELECT path, COUNT(*) AS n FROM read_events WHERE createdAt >= DATE_SUB(NOW(), INTERVAL 30 DAY) GROUP BY path ORDER BY n DESC LIMIT 8");
         topReads = (rows as any[]).map((x) => ({ path: x.path, reads: Number(x.n) }));
       } catch { /* noop */ }
-      return { views, visitors, topPaths, daily, referrers, reads, topReads };
+      // People a search engine sent, counted once each, and the first page each
+      // one landed on (the lowest id among that visitor's search-referred rows).
+      const fromSearch = (days: number) =>
+        "visitorId IS NOT NULL AND referrer REGEXP '^(https?://(www[.]google|google|www[.]bing|bing|duckduckgo|search[.]yahoo|[a-z]+[.]search[.]yahoo|search[.]brave|www[.]ecosia)[.]|android-app://com[.]google[.]android[.]googlequicksearchbox)' " +
+        `AND createdAt >= DATE_SUB(NOW(), INTERVAL ${days} DAY)`;
+      const search = {
+        last7: await one(`SELECT COUNT(DISTINCT visitorId) AS n FROM page_views WHERE ${fromSearch(7)}`),
+        last30: await one(`SELECT COUNT(DISTINCT visitorId) AS n FROM page_views WHERE ${fromSearch(30)}`),
+        landings: [] as { path: string; visitors: number }[],
+      };
+      try {
+        const [rows]: any = await c.query(
+          "SELECT p.path AS path, COUNT(*) AS n FROM page_views p " +
+          `JOIN (SELECT MIN(id) AS id FROM page_views WHERE ${fromSearch(30)} GROUP BY visitorId) f ON f.id = p.id ` +
+          "GROUP BY p.path ORDER BY n DESC LIMIT 12"
+        );
+        search.landings = (rows as any[]).map((x) => ({ path: x.path, visitors: Number(x.n) }));
+      } catch { /* noop */ }
+      return { views, visitors, topPaths, daily, referrers, reads, topReads, search };
     });
     json(res, 200, { ok: true, ...out });
   } catch (e: any) {

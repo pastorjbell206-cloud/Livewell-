@@ -912,7 +912,7 @@ function printHtml(book, plan) {
   out.push(`<div class="cover-verso"></div>`);
   out.push(`<div class="fm half"><div class="t">${esc(book.title)}</div></div>`);
   out.push(`<div class="fm-blank"></div>`);
-  out.push(`<div class="fm tp"><div class="t">${esc(book.title)}</div>${book.subtitle ? `<div class="s">${esc(book.subtitle)}</div>` : ""}<div class="rule"></div><div class="art">${artSvg(book).svg}</div><div class="a">${esc(book.author)}</div></div>`);
+  out.push(`<div class="fm tp"><div class="t"${/\S{14}/.test(book.title) ? ' style="font-size:30pt;line-height:33pt"' : ""}>${esc(book.title)}</div>${book.subtitle ? `<div class="s">${esc(book.subtitle)}</div>` : ""}<div class="rule"></div><div class="art">${artSvg(book).svg}</div><div class="a">${esc(book.author)}</div></div>`);
   out.push(`<div class="fm cr"><p>${esc(full)}</p>${copyrightLines(book).map((l) => `<p>${esc(l)}</p>`).join("")}</div>`);
   if (book.dedication.length) out.push(`<div class="fm ded">${book.dedication.map((l) => `<p>${inline(l)}</p>`).join("")}</div>`, `<div class="fm-blank"></div>`);
 

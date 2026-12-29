@@ -360,3 +360,7 @@ Added one section, "The Conversation This Book Joins", before "The Shape of What
 ## 2026-12-28: Berean Bible, and errors corrected
 
 Scripture quotations were moved to the Berean Standard Bible from the site's own Bible files, and the copyright line now names it. Quotations from other people that could not be traced were removed or paraphrased, and certain errors of fact were corrected. Sentences saying James came to faith as an atheist were reworded without the claim, and years of ministry now agree with the 16 he gives. Corrected: Kaisar kyrios, Constantine with Licinius, the date Christianity became the official religion (380), Ephesians 2:12.
+
+## 2026-12-28: Hosea and the temple
+
+Five sentences (introduction and chapter 1) said that the Israel Hosea addressed kept "the temple". Hosea spoke to the northern kingdom, which worshiped at its own shrines and altars, not at the temple in Jerusalem. They now say altars, feasts or shrines. Nothing else changed.
