@@ -580,7 +580,7 @@ const SMALL_WORDS = new Set(["a", "an", "and", "at", "by", "for", "in", "of", "o
 const labelCase = (e) =>
   /[a-z]/.test(e)
     ? e
-    : e.replace(/[A-Z]+/g, (w, at) => (at > 0 && SMALL_WORDS.has(w.toLowerCase()) ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase()));
+    : e.replace(/[A-Z]+/g, (w, at) => (at > 0 && at + w.length < e.length && SMALL_WORDS.has(w.toLowerCase()) ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase()));
 
 const tocLabel = (s) => (s.kind === "part" ? `${labelCase(s.eyebrow)}: ${s.title}` : s.kind === "chapter" ? `${chapterNumber(s.eyebrow)}. ${s.title}` : s.eyebrow ? `${labelCase(s.eyebrow)}: ${s.title}` : labelCase(s.title));
 

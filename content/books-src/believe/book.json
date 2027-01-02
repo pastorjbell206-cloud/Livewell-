@@ -5,7 +5,7 @@
   "identifier": "urn:livewell:believe-v2",
   "language": "en",
   "date": "2026",
-  "modified": "2026-12-28T12:00:00Z",
+  "modified": "2027-01-01T12:00:00Z",
   "edited": {
     "date": "2026-11-25",
     "instruction": "James: \"i also want you to go through all the book, pdfs, and downloadable content to make it sound human and like me\"; and, the same day, \"use full paragraphs in the books too\".",
@@ -17,8 +17,7 @@
   ],
   "dedication": [
     "For Susanna, who stayed when the questions were sharper than the answers.",
-    "For five sons, who asked the first questions that made me find my own.",
-    "For the atheist I was, who would have read this and walked outside to think."
+    "For five sons, who asked the first questions that made me find my own."
   ],
   "files": {
     "pdf": "Believe.pdf",

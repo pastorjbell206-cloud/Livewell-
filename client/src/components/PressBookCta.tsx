@@ -6,8 +6,9 @@
 import { Link } from "wouter";
 import BuyBook from "@/components/BookOffer";
 import { SubstackSignupForm } from "@/components/SubstackSignupForm";
+import AmazonButtons from "@/components/storefront/AmazonButtons";
+import { AMAZON_ASSOCIATE_DISCLOSURE } from "@shared/amazonAssociate";
 import { booksShelfOffer } from "@/lib/booksShelfPricing";
-import { track } from "@/lib/telemetry";
 import { pressListingLive, type PressBook } from "@/lib/pressBooks";
 
 export function PressBookCta({ book, tone = "dark" }: { book: PressBook; tone?: "dark" | "light" }) {
@@ -44,30 +45,19 @@ export function PressBookCta({ book, tone = "dark" }: { book: PressBook; tone?: 
       </div>
     );
   }
-  const editions = [["Paperback", book.paperbackUrl], ["Kindle", book.kindleUrl]].filter(
-    (e): e is [string, string] => Boolean(e[1]),
-  );
   return (
     <div>
-      {booksShelfOffer(book.folder) ? <div style={{ margin: "0 0 var(--s-4)" }}><BuyBook folder={book.folder} /></div> : null}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-        {editions.map(([name, href]) => (
-          <a
-            key={name}
-            className={tone === "dark" ? "btn btn--on-dark" : "btn"}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track("book_cta_click", { book: book.slug, destination: "amazon", edition: name.toLowerCase() })}
-          >
-            {name} on Amazon
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        ))}
-      </div>
+      <p className="eyebrow" style={{ color: "var(--mustard)", margin: "0 0 14px" }}>Out now</p>
+      <AmazonButtons slug={book.slug} title={book.title} paperbackUrl={book.paperbackUrl} kindleUrl={book.kindleUrl} tone={tone} />
       <p style={{ fontFamily: "var(--U)", fontSize: "13px", color: quiet, margin: "12px 0 0" }}>
-        As an Amazon Associate, LiveWell Publishing earns from qualifying purchases.
+        {AMAZON_ASSOCIATE_DISCLOSURE}
       </p>
+      {booksShelfOffer(book.folder) ? (
+        <div style={{ margin: "var(--s-5) 0 0" }}>
+          <p style={{ fontFamily: "var(--B)", fontSize: "16px", color: ink, margin: "0 0 12px" }}>Or buy the PDF here:</p>
+          <BuyBook folder={book.folder} />
+        </div>
+      ) : null}
     </div>
   );
 }

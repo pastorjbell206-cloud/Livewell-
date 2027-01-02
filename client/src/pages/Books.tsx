@@ -1,9 +1,8 @@
 /**
  * /books: what a reader can buy today comes first (James, 2026-12-28: "make
- * sure that it's easy for people to get to the books"), for every reader and
- * then for church leaders; after them James's KDP shelf, none of it live yet.
- * Flagship titles keep Kindle and paperback slots that stay dark until an
- * ASIN is set in client/src/lib/kdpBooks.ts.
+ * sure that it's easy for people to get to the books"): the books on Amazon,
+ * then the ebooks sold here, then what is still coming to Amazon. A book moves
+ * up by itself when client/src/data/amazon.json marks it live with an ASIN.
  */
 import { Link } from "wouter";
 import Layout from "@/components/Layout";
@@ -13,7 +12,7 @@ import AmazonDisclosure from "@/components/storefront/AmazonDisclosure";
 import AmazonSlots from "@/components/storefront/AmazonSlots";
 import { SITE_URL, ogImageUrl } from "@/lib/site";
 import { REFUND_HREF, REFUND_LINE } from "@/lib/refunds";
-import { KDP_BOOKS, KDP_COMING_SOON, KDP_FLAGSHIPS, type KdpBook } from "@/lib/kdpBooks";
+import { KDP_BOOKS, kdpLive, type KdpBook } from "@/lib/kdpBooks";
 import { SHELF_ITEMS } from "@/lib/shelfItems";
 import { booksShelfOffer } from "@/lib/booksShelfPricing";
 import { CheckoutButtons, StagedCheckoutDialog, useStagedCheckout } from "@/components/storefront/StagedCheckout";
@@ -38,7 +37,31 @@ function Cover({ book }: { book: KdpBook }) {
   );
 }
 
-export default function Books() {
+/** The large cards, each with its Kindle and paperback slots. */
+function FlagshipGrid({ books }: { books: KdpBook[] }) {
+  return (
+    <ul className="sf-grid sf-grid--flagship">
+      {books.map((book) => (
+        <li key={book.slug}>
+          <article className="sf-card sf-card--flagship">
+            <Cover book={book} />
+            <h3 className="sf-title">{book.href ? <Link href={book.href}>{book.title}</Link> : book.title}</h3>
+            <p className="sf-sub">{book.subtitle}</p>
+            <p className="sf-summary">{book.blurb}</p>
+            <p className="sf-meta">James Bell. LiveWell Publishing. {book.paperbackAsin ? "In print." : "Coming in print."}</p>
+            <AmazonSlots book={book} />
+          </article>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The page for a given list of books, so a test can show it with one live. */
+export function BooksPage({ books }: { books: KdpBook[] }) {
+  const live = books.filter(kdpLive);
+  const coming = books.filter((b) => !kdpLive(b));
+  const waiting = coming.filter((b) => b.shelf === "flagship");
   const checkout = useStagedCheckout();
   return (
     <Layout>
@@ -51,20 +74,31 @@ export default function Books() {
 
       <PageHead door="LiveWell Publishing" doorHref="/" title="Books" line="James Bell" plate="books">
         <p className="pg-head__lede">
-          {SHELF_ITEMS.length} ebooks you can buy and read today, and {KDP_BOOKS.length} books on their way to Amazon in print and on Kindle.
+          {live.length > 0
+            ? `New in print and on Kindle at Amazon, and ${SHELF_ITEMS.length} ebooks you can buy and read here today.`
+            : `${SHELF_ITEMS.length} ebooks you can buy and read today, and ${books.length} books on their way to Amazon in print and on Kindle.`}
         </p>
       </PageHead>
 
       <section className="sf-sec" aria-label="The books">
         <div className="sf-wrap">
           <nav className="sf-jump" aria-label="On this page">
+            {live.length > 0 ? <a href="#amazon">On Amazon now</a> : null}
             {EBOOK_SHELVES.map((s) => (
               <a key={s.group} href={`#${s.id}`}>{s.title}</a>
             ))}
-            <a href="#coming">Coming to Amazon</a>
+            {coming.length > 0 ? <a href="#coming">Coming to Amazon</a> : null}
           </nav>
+          {live.length > 0 ? (
+            <div className="sf-shelfpart">
+              <p className="sf-kicker" id="amazon">Out now</p>
+              <h2 className="sf-h2">On Amazon</h2>
+              <p className="sf-lead">Choose the paperback to hold or the Kindle book to read now.</p>
+              <FlagshipGrid books={live} />
+            </div>
+          ) : null}
           <p className="sf-lead sf-lead--terms">
-            Every ebook is a PDF you download as soon as you pay. {REFUND_LINE} <Link href={REFUND_HREF}>Refund policy</Link>
+            Every ebook below is a PDF you download as soon as you pay. {REFUND_LINE} <Link href={REFUND_HREF}>Refund policy</Link>
           </p>
           {EBOOK_SHELVES.map((s) => (
             <div key={s.group} className="sf-shelfpart">
@@ -100,26 +134,15 @@ export default function Books() {
             </div>
           ))}
 
+          {coming.length > 0 ? (
+          <>
           <p className="sf-kicker" id="coming">Coming to Amazon</p>
-          <h2 className="sf-h2">The next four books</h2>
-          <p className="sf-lead">In print and on Kindle. Three of them can be read today as PDF ebooks, above.</p>
-          <ul className="sf-grid sf-grid--flagship">
-            {KDP_FLAGSHIPS.map((book) => (
-              <li key={book.slug}>
-                <article className="sf-card sf-card--flagship">
-                  <Cover book={book} />
-                  <h3 className="sf-title">{book.href ? <Link href={book.href}>{book.title}</Link> : book.title}</h3>
-                  <p className="sf-sub">{book.subtitle}</p>
-                  <p className="sf-summary">{book.blurb}</p>
-                  <p className="sf-meta">James Bell. LiveWell Publishing. {book.paperbackAsin ? "In print." : "Coming in print."}</p>
-                  <AmazonSlots book={book} />
-                </article>
-              </li>
-            ))}
-          </ul>
+          <h2 className="sf-h2">{live.length > 0 ? "The next books" : "The next four books"}</h2>
+          <p className="sf-lead">In print and on Kindle. What is ready to read today is above, as PDF ebooks.</p>
+          {waiting.length > 0 ? <FlagshipGrid books={waiting} /> : null}
 
           <ul className="sf-grid">
-            {KDP_COMING_SOON.map((book) => (
+            {coming.filter((b) => b.shelf === "soon").map((book) => (
               <li key={book.slug}>
                 <article className="sf-card">
                   {book.cover ? <Cover book={book} /> : null}
@@ -131,6 +154,8 @@ export default function Books() {
               </li>
             ))}
           </ul>
+          </>
+          ) : null}
 
           <StagedCheckoutDialog target={checkout.target} onClose={checkout.close} />
 
@@ -147,4 +172,8 @@ export default function Books() {
       </section>
     </Layout>
   );
+}
+
+export default function Books() {
+  return <BooksPage books={KDP_BOOKS} />;
 }
