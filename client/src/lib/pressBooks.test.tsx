@@ -14,7 +14,9 @@ import BlindSpots from "@/pages/BlindSpots";
 import Believe from "@/pages/Believe";
 import WhenGodBlessAmerica from "@/pages/WhenGodBlessAmerica";
 import EndOfChristianAmerica from "@/pages/EndOfChristianAmerica";
-import Books from "@/pages/Books";
+import Books, { BooksPage } from "@/pages/Books";
+import HomeBooks from "@/pages/home/HomeBooks";
+import { KDP_BOOKS } from "@/lib/kdpBooks";
 
 const ROOT = path.resolve(__dirname, "../../..");
 const RULES: { source: string; destination: string; permanent?: boolean }[] = JSON.parse(
@@ -109,6 +111,29 @@ describe("a book that is live on Amazon", () => {
     expect(screen.queryByRole("link", { name: /Paperback on Amazon/ })).toBeNull();
     expect(text).toContain("As an Amazon Associate");
     expect(text).not.toContain("In review");
+  });
+});
+
+describe("the front page and /books once a book is live", () => {
+  const books = KDP_BOOKS.map((b) =>
+    b.slug === "a-higher-allegiance" ? { ...b, inReview: false, kindleAsin: "B00TEST123", paperbackAsin: "B00TEST456" } : { ...b, kindleAsin: "", paperbackAsin: "" },
+  );
+
+  it("the front page leads with it, and with no book still waiting", () => {
+    const text = rendered(<HomeBooks live={books.filter((b) => b.kindleAsin)} />);
+    expect(screen.getByRole("link", { name: /A Higher Allegiance,\s*Paperback on Amazon/ }).getAttribute("href")).toContain("/dp/B00TEST456?tag=");
+    expect(screen.getByRole("link", { name: /A Higher Allegiance,\s*Kindle on Amazon/ }).getAttribute("href")).toContain("/dp/B00TEST123?tag=");
+    expect(text).toContain("As an Amazon Associate");
+    expect(text).not.toContain("coming to Amazon");
+    expect(text).not.toContain("The End of Christian America");
+  });
+
+  it("/books puts it first and leaves the others under Coming to Amazon", () => {
+    const text = rendered(<BooksPage books={books} />);
+    expect(document.querySelectorAll('a[href*="amazon.com/dp/"]')).toHaveLength(2);
+    const at = (needle: string) => text.indexOf(needle);
+    expect(at("The cross is not the mascot of a party.")).toBeLessThan(at("The Deconstruction of Faith"));
+    expect(at("The Deconstruction of Faith")).toBeLessThan(at("The End of Christian America"));
   });
 });
 

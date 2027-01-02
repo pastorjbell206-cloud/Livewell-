@@ -87,8 +87,6 @@ export const KDP_BOOKS: KdpBook[] = [
   },
 ];
 
-export const KDP_FLAGSHIPS = KDP_BOOKS.filter((b) => b.shelf === "flagship");
-export const KDP_COMING_SOON = KDP_BOOKS.filter((b) => b.shelf === "soon");
 
 export function kdpKindleUrl(book: KdpBook): string | null {
   return amazonProductUrl(book.kindleAsin);
@@ -97,3 +95,12 @@ export function kdpKindleUrl(book: KdpBook): string | null {
 export function kdpPaperbackUrl(book: KdpBook): string | null {
   return amazonProductUrl(book.paperbackAsin);
 }
+
+/** On sale at Amazon in at least one edition. */
+export function kdpLive(book: KdpBook): boolean {
+  return Boolean(kdpKindleUrl(book) || kdpPaperbackUrl(book));
+}
+
+export const KDP_LIVE = KDP_BOOKS.filter(kdpLive);
+export const KDP_FLAGSHIPS = KDP_BOOKS.filter((b) => b.shelf === "flagship");
+export const KDP_COMING_SOON = KDP_BOOKS.filter((b) => b.shelf === "soon");

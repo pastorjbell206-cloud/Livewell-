@@ -448,3 +448,7 @@ Added: an opening paragraph on 1 Peter 3:15 and *apologia*; four new sections: "
 ## 2026-12-28: Berean Bible, and errors corrected
 
 Scripture quotations were moved to the Berean Standard Bible from the site's own Bible files, and the copyright line now names it. Quotations from other people that could not be traced were removed or paraphrased, and certain errors of fact were corrected. Sentences saying James came to faith as an atheist were reworded without the claim, and years of ministry now agree with the 16 he gives. Corrected: chapter reference in chapter 3, Luke 15, Gehenna, the deaths of the apostles (stated with their real evidence), metanoia, Romans' setting. The "Yes. It is." question below stays for James.
+
+## 2027-01-01: read cover to cover before print
+
+The whole book was read for errors of fact, misattributed quotations, overclaims and contradictions before the paperback goes to print. About 120 passages were corrected: the starred items above (natsach, the Isaiah scroll, Daniel's date, the deaths of the apostles) and questions 3, 5 and 6 are now settled in the text. Chapter 11 is titled "The Common Objections Answered", since the chapter itself says no book answers every objection. Two recommendations were removed because of confirmed findings about their authors (Zacharias, Stackhouse), and one because the book was not by the author named. The dedication keeps its first two lines. No Scripture quotation was changed.

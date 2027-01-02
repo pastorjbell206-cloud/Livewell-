@@ -468,3 +468,7 @@ Added one section, "The Mechanism in the Scholarship", before "What Would I Have
 ## 2026-12-28: Berean Bible, and errors corrected
 
 Scripture quotations were moved to the Berean Standard Bible from the site's own Bible files, and the copyright line now names it. Quotations from other people that could not be traced were removed or paraphrased, and certain errors of fact were corrected. Sentences saying James came to faith as an atheist were reworded without the claim, and years of ministry now agree with the 16 he gives. Corrected: what *toevah* is used of, Bonhoeffer's cheap grace and his arrest, learned ignorance (Nicholas of Cusa), the seven churches, Matthew's five sermons, the curse on Canaan.
+
+## 2027-01-01: read cover to cover before print
+
+The whole book was read for errors of fact, misattributed ideas and contradictions before the paperback goes to print. About 60 passages were corrected, most of them in Appendix A. Two Scripture quotations that stopped before the clause under debate (1 Timothy 6:2 and 1 Corinthians 14:35) now run to the end of it, and 1 Timothy 2:13 is named as the strongest ground of the reading it supports.

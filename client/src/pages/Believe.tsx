@@ -23,7 +23,7 @@ const CHAPTERS: [string, string][] = [
   ["8", "What About People Who've Never Heard?"],
   ["9", "Why Christianity and Not Other Religions?"],
   ["10", "Why Atheism Can't Sustain the Human Heart"],
-  ["11", "Every Objection Answered"],
+  ["11", "The Common Objections Answered"],
   ["12", "What Does God Actually Want From You?"],
 ];
 
